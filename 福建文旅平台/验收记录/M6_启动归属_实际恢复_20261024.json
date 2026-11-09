@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-24T08:16:39.179267+08:00",
+  "scope": "actual original launcher restoration after stale PID null StartTime failure; no main data reset",
+  "sources": {
+    "scripts/Project-Common.ps1": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+    "scripts/Start-Project.ps1": "8c1cc1f98ff2ef9dd9462e8d8de2ebb71b37005f29e9d099143d682798083b2c",
+    "验收记录/脚本快照/Project_Common_修复前_20261024.ps1": "e6a7bd68cfaa38b5b515339922223099eefa57027646df0eff83c8c70f65c191"
+  },
+  "checks": [
+    {
+      "name": "恢复后重复启动复用相同登记进程",
+      "passed": true
+    },
+    {
+      "name": "恢复后全27表四配置106媒体与上一轮基线一致",
+      "passed": true
+    }
+  ],
+  "registeredPorts": {
+    "admin": 5173,
+    "backend": 8081
+  },
+  "startupLogNames": [
+    "start-project-20261024-081015-21524.log",
+    "start-project-20261024-081143-19752.log"
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "at": "2026-10-29T08:51:31.298Z",
+  "runId": "20261029T164504+0800-58befd9a",
+  "fixtureStamp": "20261029T084508Z",
+  "browser": "chrome",
+  "attempt": "01",
+  "scope": "Headless branded desktop browser, real Vue UI and isolated backend/MySQL; not physical mobile, user first-use or native OS picker testing",
+  "driverSha256": "79fc9b5df01230c5a9c5f9356bfea4e0ae2051e02c08c08020fa9623348dbc99",
+  "driverSnapshot": "脚本快照/后台跨浏览器_20261029/admin_browser_acceptance_chrome_20261029T164504+0800-58befd9a_01.cjs",
+  "complete": true,
+  "checks": [
+    {
+      "name": "品牌与浏览器版本真实可读",
+      "passed": true,
+      "evidence": {
+        "version": "156.0.8078.73"
+      }
+    },
+    {
+      "name": "实际表单登录成功",
+      "passed": true
+    },
+    {
+      "name": "宽屏景点操作列未覆盖前一列",
+      "passed": true,
+      "evidence": [
+        {
+          "left": 265,
+          "right": 680
+        },
+        {
+          "left": 680,
+          "right": 790
+        },
+        {
+          "left": 790,
+          "right": 920
+        },
+        {
+          "left": 920,
+          "right": 1030
+        },
+        {
+          "left": 1030,
+          "right": 1251
+        },
+        {
+          "left": 1251,
+          "right": 1401
+        }
+      ]
+    },
+    {
+      "name": "真实签名封面实际解码显示",
+      "passed": true
+    },
+    {
+      "name": "景点关键词筛选",
+      "passed": true
+    },
+    {
+      "name": "无结果仍保留查询与重置入口",
+      "passed": true
+    },
+    {
+      "name": "景点草稿编辑保存后可重新读取",
+      "passed": true
+    },
+    {
+      "name": "分类通过实际弹窗创建",
+      "passed": true
+    },
+    {
+      "name": "分类编辑与停用状态保存",
+      "passed": true
+    },
+    {
+      "name": "富文本通过实际编辑器保存",
+      "passed": true
+    },
+    {
+      "name": "下架原因弹窗实际提交",
+      "passed": true
+    },
+    {
+      "name": "发布确认后公开接口读取相同正文",
+      "passed": true
+    },
+    {
+      "name": "中等宽度自动改为可操作卡片",
+      "passed": true
+    },
+    {
+      "name": "640宽度文档没有横向溢出",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：分类与标签",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：用户管理",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：资讯与活动",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：门票与库存",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：酒店住宿",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：预订订单",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：内容审核",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：数据看板",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "窄屏面板加载及边界：操作日志",
+      "passed": true,
+      "evidence": {
+        "viewport": 640,
+        "document": 640
+      }
+    },
+    {
+      "name": "真实离线请求显示网络错误",
+      "passed": true
+    },
+    {
+      "name": "恢复联网后实际重试成功",
+      "passed": true
+    },
+    {
+      "name": "刷新页面后正常恢复服务端会话",
+      "passed": true
+    },
+    {
+      "name": "服务端真实撤销后401回到登录页",
+      "passed": true,
+      "evidence": {
+        "injection": "normal isolated logout API; no mocked 401"
+      }
+    },
+    {
+      "name": "正常退出后登录界面与会话清理",
+      "passed": true
+    },
+    {
+      "name": "流程无未处理页面异常",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "screenshots": [
+    "T37_后台跨浏览器_chrome_20261029T164504+0800-58befd9a_01_1440景点.png",
+    "T37_后台跨浏览器_chrome_20261029T164504+0800-58befd9a_01_640景点.png"
+  ],
+  "pageErrors": [],
+  "observedRequests": [
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots/2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots/2/audios",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/spots/2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/categories",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/categories/6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/articles",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/articles/1",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/articles/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/articles",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/articles/1/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/articles",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/articles/1/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/articles",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/articles",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tickets",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/hotels",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/notes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats/hot-spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats/overview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/operation-logs",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/auth/logout",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/auth/logout",
+      "status": 200
+    }
+  ],
+  "headless": true,
+  "distribution": {
+    "name": "Google Chrome for Testing",
+    "version": "156.0.8078.73",
+    "officialManifest": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json",
+    "source": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.73/win64/chrome-win64.zip",
+    "packageSha256": "5db0ad4c070907a791ec895b9de5ed15334b27f79af2556a131c3c11b3913a2b"
+  },
+  "browserVersion": "156.0.8078.73",
+  "playwrightVersion": "1.62.1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "ownedBrowserClosed": true,
+  "finishedAt": "2026-10-29T08:51:44.501Z"
+}

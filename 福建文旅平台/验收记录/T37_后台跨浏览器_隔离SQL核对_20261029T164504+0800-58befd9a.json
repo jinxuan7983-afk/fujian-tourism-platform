@@ -1,0 +1,16 @@
+{
+  "scope": "isolated t37_e2e, never main3307",
+  "orders": 0,
+  "browserCategories": 3,
+  "disabledBrowserCategories": 3,
+  "publishedArticleVersion": 8,
+  "draftSpotVersion": 4,
+  "adminActiveAfterCleanup": 0,
+  "initialCounterDiagnostic": {
+    "label": "adminActiveBeforeCleanup",
+    "value": 6,
+    "correction": "Counted non-expired rows including revoked sessions, not active sessions. Do not use as active count."
+  },
+  "adminRows": 6,
+  "normallyRevokedAdminRows": 5
+}

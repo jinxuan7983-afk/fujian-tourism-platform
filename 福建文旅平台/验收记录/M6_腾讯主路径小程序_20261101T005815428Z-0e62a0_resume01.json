@@ -1,0 +1,377 @@
+{
+  "at": "2026-11-01T00:58:42.567Z",
+  "runId": "20261101T005815428Z-0e62a0",
+  "scope": "Windows WeChat simulator, actual local backend + Tencent routes, fixed public Fuzhou map tap; not physical GPS or Android/iOS; screenshot visual review recorded separately",
+  "complete": true,
+  "visualReviewRequired": true,
+  "driverSha256": "5a527700ca8b4212e51d072d7f7c01f2fd98fb8503350de3fc9d3fe182f9daee",
+  "sourceSha256": {
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "miniprogram/pages/map/index.js": "6d26646dac1212706e704026b327cb287ff5aee28781d3dcd372f95df691e5ec",
+    "miniprogram/pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338",
+    "miniprogram/pages/map/index.wxss": "b5e0d604a4bf5c2b88cfdf497d7815618f418614fa91c8fcc99f842d6adbe5d3"
+  },
+  "checks": [
+    {
+      "name": "existing test project copy verified before reconnect",
+      "passed": true
+    },
+    {
+      "name": "production map source and WXML unchanged in test copy",
+      "passed": true
+    },
+    {
+      "name": "actual backend and separate anonymous storage",
+      "passed": true
+    },
+    {
+      "name": "real public scenic markers rendered",
+      "passed": true,
+      "evidence": {
+        "spots": 11,
+        "markers": 11
+      }
+    },
+    {
+      "name": "destination list initially previews six actual controls",
+      "passed": true
+    },
+    {
+      "name": "full destination list expands through its button",
+      "passed": true
+    },
+    {
+      "name": "destination list collapses to six controls",
+      "passed": true
+    },
+    {
+      "name": "category search selects a nonempty category from the actual dataset",
+      "passed": true,
+      "evidence": {
+        "categories": [
+          {
+            "name": "自然风光",
+            "count": 5
+          },
+          {
+            "name": "历史人文",
+            "count": 5
+          },
+          {
+            "name": "自然风光",
+            "count": 5
+          },
+          {
+            "name": "非遗文化",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "category search uses the loaded actual dataset",
+      "passed": true,
+      "evidence": {
+        "keyword": "自然风光",
+        "matches": 5
+      }
+    },
+    {
+      "name": "six or fewer category results are fully visible without expansion",
+      "passed": true
+    },
+    {
+      "name": "clear search restores the initial preview",
+      "passed": true
+    },
+    {
+      "name": "usage help opens from its rendered button",
+      "passed": true
+    },
+    {
+      "name": "usage help closes from the same control",
+      "passed": true
+    },
+    {
+      "name": "explicit map selection sets public landmark origin and origin marker",
+      "passed": true
+    },
+    {
+      "name": "public destination exists in the loaded dataset",
+      "passed": true
+    },
+    {
+      "name": "WALKING real Tencent result in rendered page",
+      "passed": true,
+      "evidence": {
+        "error": "",
+        "requestId": ""
+      }
+    },
+    {
+      "name": "WALKING decoded page polyline coordinates match response",
+      "passed": true,
+      "evidence": {
+        "points": 141,
+        "boundPoints": 141,
+        "firstBound": {
+          "latitude": 26.080607,
+          "longitude": 119.296528
+        },
+        "firstRoute": {
+          "latitude": 26.080607,
+          "longitude": 119.296528
+        }
+      }
+    },
+    {
+      "name": "WALKING rendered distance and minute units",
+      "passed": true
+    },
+    {
+      "name": "WALKING result heading, metrics and three-step preview rendered",
+      "passed": true,
+      "evidence": {
+        "heading": "步行路线路线已更新",
+        "metrics": "1.7 公里约 26 分钟",
+        "steps": 9,
+        "previewSteps": 3
+      }
+    },
+    {
+      "name": "WALKING all navigation steps expand from actual control",
+      "passed": true
+    },
+    {
+      "name": "WALKING navigation steps collapse back to three",
+      "passed": true
+    },
+    {
+      "name": "WALKING full-route fit retains geometry bounds and both endpoints",
+      "passed": true,
+      "evidence": {
+        "fitPoints": [
+          {
+            "latitude": 26.0806,
+            "longitude": 119.2965
+          },
+          {
+            "latitude": 26.0908,
+            "longitude": 119.291
+          },
+          {
+            "latitude": 26.079251,
+            "longitude": 119.294469
+          },
+          {
+            "latitude": 26.090284,
+            "longitude": 119.290355
+          },
+          {
+            "latitude": 26.080001,
+            "longitude": 119.297061
+          }
+        ],
+        "expectedBounds": [
+          26.079251,
+          26.0908,
+          119.290355,
+          119.297061
+        ]
+      }
+    },
+    {
+      "name": "WALKING normal map tap protects selected origin and completed route",
+      "passed": true
+    },
+    {
+      "name": "WALKING explicit reselect keeps completed route until confirmation",
+      "passed": true
+    },
+    {
+      "name": "WALKING cancelling origin selection restores unchanged journey",
+      "passed": true
+    },
+    {
+      "name": "WALKING full-route control reuses completed route",
+      "passed": true
+    },
+    {
+      "name": "DRIVING real Tencent result in rendered page",
+      "passed": true,
+      "evidence": {
+        "error": "",
+        "requestId": ""
+      }
+    },
+    {
+      "name": "DRIVING decoded page polyline coordinates match response",
+      "passed": true,
+      "evidence": {
+        "points": 50,
+        "boundPoints": 50,
+        "firstBound": {
+          "latitude": 26.080099,
+          "longitude": 119.296995
+        },
+        "firstRoute": {
+          "latitude": 26.080099,
+          "longitude": 119.296995
+        }
+      }
+    },
+    {
+      "name": "DRIVING rendered distance and minute units",
+      "passed": true
+    },
+    {
+      "name": "DRIVING result heading, metrics and three-step preview rendered",
+      "passed": true,
+      "evidence": {
+        "heading": "驾车路线路线已更新",
+        "metrics": "2.5 公里约 10 分钟",
+        "steps": 6,
+        "previewSteps": 3
+      }
+    },
+    {
+      "name": "DRIVING all navigation steps expand from actual control",
+      "passed": true
+    },
+    {
+      "name": "DRIVING navigation steps collapse back to three",
+      "passed": true
+    },
+    {
+      "name": "DRIVING full-route fit retains geometry bounds and both endpoints",
+      "passed": true,
+      "evidence": {
+        "fitPoints": [
+          {
+            "latitude": 26.0806,
+            "longitude": 119.2965
+          },
+          {
+            "latitude": 26.0908,
+            "longitude": 119.291
+          },
+          {
+            "latitude": 26.079251,
+            "longitude": 119.294469
+          },
+          {
+            "latitude": 26.091984,
+            "longitude": 119.294554
+          },
+          {
+            "latitude": 26.080001,
+            "longitude": 119.297062
+          }
+        ],
+        "expectedBounds": [
+          26.079251,
+          26.091984,
+          119.291,
+          119.297062
+        ]
+      }
+    },
+    {
+      "name": "DRIVING normal map tap protects selected origin and completed route",
+      "passed": true
+    },
+    {
+      "name": "DRIVING explicit reselect keeps completed route until confirmation",
+      "passed": true
+    },
+    {
+      "name": "DRIVING cancelling origin selection restores unchanged journey",
+      "passed": true
+    },
+    {
+      "name": "DRIVING full-route control reuses completed route",
+      "passed": true
+    },
+    {
+      "name": "exactly two route planning button taps",
+      "passed": true
+    }
+  ],
+  "routes": [
+    {
+      "mode": "WALKING",
+      "provider": "TENCENT",
+      "distanceMeters": 1747,
+      "durationSeconds": 1560,
+      "pointCount": 141,
+      "stepCount": 9,
+      "heading": "步行路线路线已更新",
+      "metrics": "1.7 公里约 26 分钟"
+    },
+    {
+      "mode": "DRIVING",
+      "provider": "TENCENT",
+      "distanceMeters": 2464,
+      "durationSeconds": 600,
+      "pointCount": 50,
+      "stepCount": 6,
+      "heading": "驾车路线路线已更新",
+      "metrics": "2.5 公里约 10 分钟"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_腾讯路线_WALKING_地图_20261101T005815428Z-0e62a0.png",
+      "sha256": "0c5bd200007cd172a72b03f32a177c0d015f9fbff4a26aac9cd83bd4d8ceaf84"
+    },
+    {
+      "file": "M6_腾讯路线_WALKING_结果_20261101T005815428Z-0e62a0.png",
+      "sha256": "54d72a2cb2d3c834397047229afcbc823ebcda326af590d975645cd948c668cb"
+    },
+    {
+      "file": "M6_腾讯路线_DRIVING_地图_20261101T005815428Z-0e62a0.png",
+      "sha256": "15d3513f5d7c79e6ef7f3739962a8530c51fb39a3e70bec999922e406431611f"
+    },
+    {
+      "file": "M6_腾讯路线_DRIVING_结果_20261101T005815428Z-0e62a0.png",
+      "sha256": "d1ff600f3496cda81686b52d05a9a81a44073a05205d68064d1bd8995556a6ef"
+    }
+  ],
+  "loginCalls": 0,
+  "gpsCalls": 0,
+  "routeButtonTaps": 2,
+  "resumedFrom": "M6_腾讯主路径小程序_20261101T005815428Z-0e62a0.json",
+  "automationPort": 8094,
+  "privateCopySha256": {
+    "app.js": "d096afead774a830f87a42f047dca97bef641717c1b06de119276a647137a9e5",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "utils/session.js": "c8ef69f4260f7201f853302f54bd08e89f8930148135d71fc4aaf59e7fe26c7c",
+    "project.config.json": "3e902941c9f19622b7975f9d12285ea20e39f3e61ed58342eb22175b80dc3058",
+    "pages/map/index.js": "6d26646dac1212706e704026b327cb287ff5aee28781d3dcd372f95df691e5ec",
+    "pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338"
+  },
+  "SDKVersion": "3.17.5",
+  "searchExpansionCoverage": {
+    "testedInThisRun": false,
+    "keyword": "自然风光",
+    "actualMatches": 5,
+    "reason": "Actual public category has six or fewer matches; no business data added.",
+    "supplementalChecks": [
+      "tests/map_route_race.cjs: eight fictional local HTTP spots, rendered search and expand controls",
+      "tests/mini-map-ux.test.cjs: local search and list expansion regression"
+    ]
+  },
+  "lastMapPropertyObservation": {
+    "rawType": "string",
+    "rawIsArray": false,
+    "rawPreview": "\"[object Object]\""
+  },
+  "ownedTestWindowClosed": true,
+  "productionSourcesUnchanged": true,
+  "finishedAt": "2026-11-01T00:58:57.904Z"
+}

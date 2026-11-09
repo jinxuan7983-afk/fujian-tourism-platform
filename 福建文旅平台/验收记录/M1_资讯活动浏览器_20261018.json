@@ -1,0 +1,74 @@
+{
+  "time": "2026-10-18T14:13:41.904Z",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "后台搜索演示资讯",
+      "pass": true
+    },
+    {
+      "name": "可视化正文和两次文件选择上传完成",
+      "pass": true
+    },
+    {
+      "name": "浏览器新建资讯保存为草稿并显示在查询结果",
+      "pass": true
+    },
+    {
+      "name": "资讯发布确认后列表显示已发布",
+      "pass": true
+    },
+    {
+      "name": "活动列表同时展示即将开始和已结束阶段",
+      "pass": true
+    },
+    {
+      "name": "活动编辑回显北京时间和永久引用正文图片",
+      "pass": true
+    },
+    {
+      "name": "活动编辑保存成功并保留发布状态",
+      "pass": true
+    },
+    {
+      "name": "资讯下架必须填写原因",
+      "pass": true
+    },
+    {
+      "name": "资讯下架后列表状态刷新",
+      "pass": true
+    },
+    {
+      "name": "手机宽度四个导航入口及活动卡片无横向溢出",
+      "pass": true,
+      "geometry": {
+        "cards": 2,
+        "nav": [
+          {
+            "client": 150,
+            "scroll": 150,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "client": 150,
+            "scroll": 150,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "client": 150,
+            "scroll": 150,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "client": 148,
+            "scroll": 148,
+            "whiteSpace": "nowrap"
+          }
+        ],
+        "scrollWidth": 340,
+        "width": 354
+      }
+    }
+  ]
+}

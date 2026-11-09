@@ -1,0 +1,25 @@
+<view class="community-page">
+  <text class="eyebrow">MY COMMENTS</text>
+  <view class="community-title">我的评论</view>
+  <view wx:if="{{!loggedIn}}" class="demo-banner">登录后可以查看自己的评论与审核状态。<button class="booking-primary" bindtap="login">微信登录</button></view>
+  <block wx:else>
+    <view class="filter-tabs"><button wx:for="{{filters}}" wx:key="key" class="{{status === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="filter">{{item.label}}</button></view>
+    <view wx:for="{{items}}" wx:key="id" class="note-card">
+      <view class="note-body">
+        <view class="note-meta"><text class="pill-status {{item.status}}">{{item.statusText}}</text><text>{{item.createdText}}</text></view>
+        <view class="comment-body">{{item.content}}</view>
+        <view class="note-meta"><text>来自《{{item.noteTitle || '已删除'}}》</text><text wx:if="{{item.noteStatus !== 'PUBLISHED'}}">· 游记{{item.noteStatusText}}</text></view>
+        <view wx:if="{{item.reviewReason}}" class="editor-tip">处理原因：{{item.reviewReason}}</view>
+        <view class="note-actions">
+          <button data-id="{{item.noteId}}" data-state="{{item.noteStatus}}" bindtap="openNote">查看游记</button>
+          <button class="danger" data-id="{{item.id}}" data-version="{{item.version}}" loading="{{busyId === item.id}}" disabled="{{!!busyId}}" bindtap="remove">删除评论</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新加载</button></view>
+    <view wx:if="{{loading}}" class="state-box">正在加载我的评论…</view>
+    <view wx:elif="{{!items.length && !error}}" class="empty-community"><view>还没有评论</view><view>在公开游记下写下见闻，审核通过后会展示。</view></view>
+    <view wx:elif="{{hasMore}}" class="state-box" bindtap="onReachBottom">继续加载</view>
+  </block>
+  <view class="page-footer">山海有约 · 闽地相逢</view>
+</view>

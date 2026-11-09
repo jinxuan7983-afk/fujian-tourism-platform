@@ -1,0 +1,397 @@
+TAP version 13
+# Subtest: 加载已有游记正确设置页面编号与版本
+not ok 1 - 加载已有游记正确设置页面编号与版本
+  ---
+  duration_ms: 11.0216
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '9'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '9'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:18:64)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: 作者可打开HIDDEN并看到原因，继续修改为草稿
+not ok 2 - 作者可打开HIDDEN并看到原因，继续修改为草稿
+  ---
+  duration_ms: 3.8254
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:19:79)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 保存等待时的新标题正文和景点仍是未保存草稿
+not ok 3 - 保存等待时的新标题正文和景点仍是未保存草稿
+  ---
+  duration_ms: 3.5655
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:20:300)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 保存等待中移除图片，旧回执不能恢复图片
+not ok 4 - 保存等待中移除图片，旧回执不能恢复图片
+  ---
+  duration_ms: 3.3517
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:21:155)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 新建回执接纳ID但保留新稿，下次用PUT不重复POST
+not ok 5 - 新建回执接纳ID但保留新稿，下次用PUT不重复POST
+  ---
+  duration_ms: 2.9867
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:22:209)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 提交保存阶段继续编辑，不静默提交旧快照
+not ok 6 - 提交保存阶段继续编辑，不静默提交旧快照
+  ---
+  duration_ms: 2.812
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:23:150)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 提交POST等待时继续编辑，保留新稿并接纳回执版本且不跳走
+not ok 7 - 提交POST等待时继续编辑，保留新稿并接纳回执版本且不跳走
+  ---
+  duration_ms: 3.1724
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:24:271)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 提交成功到延迟跳转前输入会取消旧跳转
+not ok 8 - 提交成功到延迟跳转前输入会取消旧跳转
+  ---
+  duration_ms: 2.438
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:25:173)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 当前无新修改仍保存后按返回版本提交并正常跳转
+ok 9 - 当前无新修改仍保存后按返回版本提交并正常跳转
+  ---
+  duration_ms: 3.0632
+  type: 'test'
+  ...
+# Subtest: 重复删除只打开一个确认框，取消后可重新操作
+not ok 10 - 重复删除只打开一个确认框，取消后可重新操作
+  ---
+  duration_ms: 2.866
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:27:104)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 删除确认等待期间保存提交选择图片均不并行
+not ok 11 - 删除确认等待期间保存提交选择图片均不并行
+  ---
+  duration_ms: 5006.3929
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:28:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 5000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: DELETE等待期间不得保存提交上传或改图
+not ok 12 - DELETE等待期间不得保存提交上传或改图
+  ---
+  duration_ms: 5011.2025
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:29:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 5000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 选择器等待即占锁，返回取消后释放
+not ok 13 - 选择器等待即占锁，返回取消后释放
+  ---
+  duration_ms: 5001.4435
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:30:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 5000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 图片上传期间删除不并行，正常图片仍加入草稿
+not ok 14 - 图片上传期间删除不并行，正常图片仍加入草稿
+  ---
+  duration_ms: 3.5695
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:31:183)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 当前保存401正常收尾并保留未保存稿供重新登录
+not ok 15 - 当前保存401正常收尾并保留未保存稿供重新登录
+  ---
+  duration_ms: 3.9453
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:32:286)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 卸载后save响应不再写页面或跳转
+not ok 16 - 卸载后save响应不再写页面或跳转
+  ---
+  duration_ms: 4.1949
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:33:42'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    6 !== 4
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 4
+  actual: 6
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:33:434)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 卸载后submit响应不再写页面或跳转
+not ok 17 - 卸载后submit响应不再写页面或跳转
+  ---
+  duration_ms: 2.3494
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:33:42'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 4
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 4
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:33:434)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: A保存旧错误不覆盖B身份变化提示
+not ok 18 - A保存旧错误不覆盖B身份变化提示
+  ---
+  duration_ms: 3.9715
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '受控请求失败'
+    - '登录身份已变化，请从我的游记重新打开'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '登录身份已变化，请从我的游记重新打开'
+  actual: '受控请求失败'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:34:207)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 自然过期保留本次草稿，同作者新会话恢复且不静默提交
+not ok 19 - 自然过期保留本次草稿，同作者新会话恢复且不静默提交
+  ---
+  duration_ms: 3.123
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '需要恢复的未提交标题'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '需要恢复的未提交标题'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:35:205)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 显式退出清除私有草稿，重新登录同作者也不恢复旧缓存
+ok 20 - 显式退出清除私有草稿，重新登录同作者也不恢复旧缓存
+  ---
+  duration_ms: 3.1669
+  type: 'test'
+  ...
+# Subtest: 版本冲突保留标题图片与原版本，不自动重试
+ok 21 - 版本冲突保留标题图片与原版本，不自动重试
+  ---
+  duration_ms: 3.6877
+  type: 'test'
+  ...
+# Subtest: 当前空草稿可正常保存，重复点击不重复请求
+ok 22 - 当前空草稿可正常保存，重复点击不重复请求
+  ---
+  duration_ms: 2.8725
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 4
+# fail 15
+# cancelled 3
+# skipped 0
+# todo 0
+# duration_ms 15101.7223

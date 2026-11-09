@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-20T00:32:05.092Z",
+  "viewportNote": "浏览器缩放影响CSS实测宽度，分别保留请求尺寸与DOM尺寸",
+  "observations": [
+    {
+      "clientWidth": 1358,
+      "documentWidth": 1358,
+      "overlappingButtons": 0,
+      "page": "酒店住宿",
+      "table": true,
+      "width": 1358,
+      "requestedWidth": 1440
+    },
+    {
+      "clientWidth": 966,
+      "documentWidth": 966,
+      "overlappingButtons": 0,
+      "page": "酒店住宿",
+      "table": false,
+      "width": 966,
+      "requestedWidth": 1024
+    },
+    {
+      "clientWidth": 724,
+      "documentWidth": 724,
+      "overlappingButtons": 0,
+      "page": "酒店住宿",
+      "table": false,
+      "width": 724,
+      "requestedWidth": 768
+    },
+    {
+      "clientWidth": 354,
+      "documentWidth": 354,
+      "overlappingButtons": 0,
+      "page": "酒店住宿",
+      "table": false,
+      "width": 368,
+      "requestedWidth": 390
+    },
+    {
+      "clientWidth": 368,
+      "dates": [
+        {
+          "value": "2026-10-20",
+          "width": 277.60614013671875
+        },
+        {
+          "value": "2026-11-02",
+          "width": 277.60614013671875
+        }
+      ],
+      "documentWidth": 368,
+      "page": "逐夜房量",
+      "width": 368
+    },
+    {
+      "clientWidth": 354,
+      "documentWidth": 354,
+      "page": "预订订单",
+      "table": false,
+      "width": 368,
+      "requestedWidth": 390
+    },
+    {
+      "clientWidth": 710,
+      "documentWidth": 710,
+      "page": "预订订单",
+      "table": false,
+      "width": 724,
+      "requestedWidth": 768
+    },
+    {
+      "clientWidth": 966,
+      "documentWidth": 966,
+      "page": "预订订单",
+      "table": false,
+      "width": 966,
+      "requestedWidth": 1024
+    },
+    {
+      "clientWidth": 1358,
+      "documentWidth": 1358,
+      "page": "预订订单",
+      "table": false,
+      "width": 1358,
+      "requestedWidth": 1440
+    }
+  ],
+  "complete": true
+}

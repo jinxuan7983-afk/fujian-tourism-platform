@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-26T13:11:10.572Z",
+  "complete": true,
+  "decision": "PASS_SCOPED_AUDIO_SWITCH_RACE",
+  "scope": "本轮音频切换竞态修复及其受控桌面证据通过独立审查，不关闭M6或自然到期/真机待验。",
+  "reviewer": {
+    "task": "/root/audio_race_acceptance",
+    "configuredModel": "gpt-6-astra",
+    "configuredReasoningEffort": "xhigh",
+    "identityBasis": "依据调用者配置；未声称由代理自识别验证运行时型号。",
+    "independence": "未修改产品、测试或文档，未重跑原生或业务回归，仅在获准后写本报告。"
+  },
+  "historicalExecutionProvenance": {
+    "basis": "历史退出码由父代理当时持有的工具/子进程句柄取得；本评审只读复核原件和回执，未持有这些历史句柄。",
+    "nativeFailure": {
+      "runId": "20261026T205716+0800-e0240c6b",
+      "session": 7533,
+      "completionChunk": "9b18c3",
+      "outerExit": 1,
+      "nativeChildExit": 1
+    },
+    "nativeSuccess": {
+      "runId": "20261026T205922+0800-9dcb467c",
+      "session": 6948,
+      "completionChunk": "c871d3",
+      "outerExit": 0,
+      "nativeChildExit": 0
+    },
+    "logicRegression": "父代理f80ea7 exit1，11项9通过2失败；修正后27aa37 exit0，专项11通过/客户端126通过。"
+  },
+  "checks": [
+    {
+      "name": "组件实例隔离与释放顺序",
+      "passed": true,
+      "evidence": "独立审查所有原生事件及recover的成功/catch/finally均校验alive与捕获context身份；release先清引用再stop/destroy；A→B→A按实例区分。"
+    },
+    {
+      "name": "预审发现的当前下架终态回归已修复",
+      "passed": true,
+      "evidence": "初修removed/404先release使finally失效，recovering未清零；新增2项得到11项9通过2失败，再显式清recovering后11项全过。WXML不使用该标志，不声称已观察到界面转圈。"
+    },
+    {
+      "name": "逻辑回归与历史失败真实分层",
+      "passed": true,
+      "evidence": "原始9项2通过7失败；初修9/9及客户端124；最终专项11/11及客户端126/126，均与JSON退出码相符。原始Node退出1已落盘，后续父包装GBK打印失败未冒称成功。"
+    },
+    {
+      "name": "输入摘要、旧源码与执行快照绑定",
+      "passed": true,
+      "evidence": "最终专项3、客户端48、原生10个sourceFiles均与当前原字节匹配；原始/初修组件及测试、首轮失败driver快照匹配对应历史报告；外层归档与实际.local执行器逐字节相同。"
+    },
+    {
+      "name": "原生观察屏障有效",
+      "passed": true,
+      "evidence": "真实tap后先等A/B currentId与context；真实A onError且恢复HTTP仍等待，再确认B currentTime>1、paused=false、playing=true才放行；对应requestId的Promise结算及服务端finish之后继续观察B。私有API仅追加被动then观察器，原样返回/抛出。"
+    },
+    {
+      "name": "迟到200与404结算后B保持播放",
+      "passed": true,
+      "evidence": {
+        "runId": "20261026T205922+0800-9dcb467c",
+        "checksPassed": 11,
+        "requests": 9,
+        "samples": 28,
+        "partialSocketCloses": 2,
+        "success": {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "status": 200,
+          "settled": "resolved",
+          "progressSeconds": [
+            1.16,
+            2.570666666666667
+          ]
+        },
+        "notFound": {
+          "requestId": "2a9bb1b9-60b9-46d3-b7f0-c301db11f9d6",
+          "status": 404,
+          "settled": "rejected/NOT_FOUND",
+          "progressSeconds": [
+            1.072000000000001,
+            2.650666666666668
+          ]
+        },
+        "both": "context及URL保持B，playing=true、paused=false、recovering=false、notice为空。"
+      }
+    },
+    {
+      "name": "首轮原生失败保留而不计通过",
+      "passed": true,
+      "evidence": "e0240c6b在tap后过早取_context，onError观察器注册报错；complete=false、原生及外层exit1。追加A/B实例可见性屏障后的9dcb467c才通过，失败原件与driver快照保留。"
+    },
+    {
+      "name": "两张截图已实际目视核对",
+      "passed": true,
+      "evidence": "view_image实际打开success与not-found两图，均显示A未选中、B播放，进度约0:02/0:03；摘要匹配原生报告。连续播放依据JSON前后原生进度，截图仅为静态旁证。"
+    },
+    {
+      "name": "两轮副本与主环境保护",
+      "passed": true,
+      "evidence": "独立核对每轮11份私有副本摘要，原生JSON与回执SHA匹配；两轮main-before/main-after原件deepStrictEqual，均27表/4配置/106媒体。两轮ownedWindowClosed/httpServerStopped/sourceFilesUnchanged均true。"
+    },
+    {
+      "name": "外层超时防护与边界",
+      "passed": true,
+      "evidence": "已审查实际Popen返回码采集和超时清理：限定私有项目路径/projectname再CLI close，并继续生成after/失败回执；本轮未触发超时，仅代码审查，不记为故障测试通过。"
+    },
+    {
+      "name": "已暂存组件还原后与执行字节相同",
+      "passed": true,
+      "evidence": {
+        "restoredCRLFSHA256": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+        "workingAndExecutedSHA256": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+        "scope": "仅已暂存生产组件；全部交付索引绑定与提交由父代理随后核对。"
+      }
+    },
+    {
+      "name": "最新文档范围及统计一致",
+      "passed": true,
+      "evidence": "00导航第42行已并入表格；42改为成功轮两分支共9次请求，与两次运行主环境核对分开。00/08/42/README保留38直接/6部分、TC30/TC31及M6未整体完成；11/126/11分层重叠不相加。"
+    },
+    {
+      "name": "独立只读当前健康和端口",
+      "passed": true,
+      "evidence": {
+        "observedAt": "2026-10-26T21:06:00.1633433+08:00",
+        "health": "GET http://127.0.0.1:8081/actuator/health -> 200 {status:UP}",
+        "loopbackListeners": [
+          8081,
+          5173,
+          3307
+        ],
+        "testPortsWithoutListeners": [
+          10119,
+          10120,
+          9442,
+          9443
+        ],
+        "note": "不把测试业务端口释放等同整个IDE停机；27669在本次查询未列出。"
+      }
+    }
+  ],
+  "remainingLimitations": [
+    "本轮用虚构合成MP3真实部分TCP断流触发错误，不证明生产签名自然600秒到期续播。",
+    "旧200/404两分支有原生证据；旧下架列表/其他失败/事件迟到/A→B→A由VM专项覆盖。",
+    "真机后台/退出、腾讯主路径、首次使用者及论文仍待验，未重复探测设备或重跑旧MP3/M4A限速负例。",
+    "父代理随后执行敏感扫描、链接核对、全交付索引绑定、Git提交及提交后环境核对。"
+  ],
+  "reviewedFilesSha256": {
+    "开发文档/00_文档导航与设计基线.md": "65848ca3546753b788882ace6f297c29e82c26cffe2250db0015793c9b7bc523",
+    "开发文档/08_开发任务与验收清单.md": "70e8d0c0c57f46158363fb1268507209d3bddc97389a26b55d16cd622d39ab26",
+    "开发文档/42_音频切换异步竞态修复与验收.md": "ffe130ed51ffc3632d99cea5295217c495b880096aa4025dc916bae57481dc99",
+    "福建文旅平台/README.md": "d4ca6938a5c5bab2387cbc60890322a882789f132683107da1a572440b5e41da",
+    "福建文旅平台/miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "福建文旅平台/miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "福建文旅平台/miniprogram/components/audio-panel/.gitattributes": "3eec19bfdc6a89605f96c76f5fbb9894aea2b0d4a9f7528c2e037e25b640d785",
+    "福建文旅平台/miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "福建文旅平台/miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "福建文旅平台/miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "福建文旅平台/miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "福建文旅平台/miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "福建文旅平台/miniprogram/utils/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "福建文旅平台/tests/.gitattributes": "d44e4b69accffa63650a6f40263247b71b928320ab245bc0c032c315a6aae2b8",
+    "福建文旅平台/tests/audio_switch_race.cjs": "b19dd56831eb10a34a1441221032e213b34d1308327ff2f6263330e2a07cfd55",
+    "福建文旅平台/tests/mini-audio-race.test.cjs": "5ec1be414a5dfd58b78aeeec050e382d7b8cad10f00c70f36f24bc19da03d21a",
+    "福建文旅平台/tests/package.json": "e5bfe4942263feff1cd4bd521c6654ba4033d48c67563a7009173857813fd79e",
+    "福建文旅平台/tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "福建文旅平台/tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "福建文旅平台/验收记录/.gitattributes": "dbe6a901bbc4284c1e336715c1ce4f1aba8483615acd2d011d1b2023663fca89",
+    "福建文旅平台/验收记录/M6_音频切换竞态_not-found_20261026T205922+0800-9dcb467c.png": "2bba9651be6ee6446473e1c8b946297a0375bb72a24c0a45af8d65d0b881354f",
+    "福建文旅平台/验收记录/M6_音频切换竞态_success_20261026T205922+0800-9dcb467c.png": "f015df4139100a98a91ec829dae33fdcc1f3560bb19729fab8036ea17d93f859",
+    "福建文旅平台/验收记录/M6_音频切换竞态_下架状态修复前_20261026.json": "fa02b01bfe94c6c8f291fc1711956011f5c05c8019dae11b0458db2281cc1ebe",
+    "福建文旅平台/验收记录/M6_音频切换竞态_主环境核对_20261026T205716+0800-e0240c6b.json": "435526ca03f346f94cfd80eaa47d00fbfdb95d75926a8b8b4bb89c9771c2269d",
+    "福建文旅平台/验收记录/M6_音频切换竞态_主环境核对_20261026T205922+0800-9dcb467c.json": "24a776a00e6ecdc1605b1901e33680ac1bea32b61be3f7d593ae056c3de61a6c",
+    "福建文旅平台/验收记录/M6_音频切换竞态_修复前_20261026.json": "1b8cdfbc506d349f58687071ce1bb4d46e6d6ad2f0c090e2500d09983d232d17",
+    "福建文旅平台/验收记录/M6_音频切换竞态_修复后_20261026.json": "6f0b9bbb4cb697b76c9a9b2e69f16714d407d4fb32b1780b3c9c9651a7c8ee82",
+    "福建文旅平台/验收记录/M6_音频切换竞态_全量客户端回归_20261026.json": "b9f285a9d89faa2ec9f2cd2a72d27b8e0b48cc5ce18a28bba1cc7fda1b0f17d2",
+    "福建文旅平台/验收记录/M6_音频切换竞态_原生受控_20261026T205716+0800-e0240c6b.json": "54bff63e55c803733226fb9fe14de4f283a61b5ef0c9afeaf1200cc794b11431",
+    "福建文旅平台/验收记录/M6_音频切换竞态_原生受控_20261026T205922+0800-9dcb467c.json": "b2bdf81ed2d96664c990dc3cf675559ba76e066cf84a4b4f3e240c1db086c76a",
+    "福建文旅平台/验收记录/M6_音频切换竞态_最终专项_20261026.json": "a37b1ff27da5b9eb4adbd969795415df4de00c2d13742f0919997a335afc0881",
+    "福建文旅平台/验收记录/M6_音频切换竞态_最终全量客户端_20261026.json": "ea000ff48b35b6c15f8a60aa1c1c0d4cb37bea104c8b0e6aa2eb1c74ae8a2f89",
+    "福建文旅平台/验收记录/脚本快照/音频切换竞态_下架状态修复前_20261026/index.js": "fca8d9d01b3470d8bd3eadd99b69727c1e9ececb726efce1950ff73f93577db5",
+    "福建文旅平台/验收记录/脚本快照/音频切换竞态_下架状态修复前_20261026/mini-audio-race.test.cjs": "5ec1be414a5dfd58b78aeeec050e382d7b8cad10f00c70f36f24bc19da03d21a",
+    "福建文旅平台/验收记录/脚本快照/音频切换竞态_修复前_20261026/index.js": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49",
+    "福建文旅平台/验收记录/脚本快照/音频切换竞态_修复前_20261026/mini-audio-race.test.cjs": "a9c9f3bd583d0e025f1de5543d0f2dca877204fd518bb4b7f54fc5196e6df603",
+    "福建文旅平台/验收记录/脚本快照/音频切换竞态_原生观察屏障修复前_20261026/audio_switch_race.cjs": "0dd8db6ede1afd576f7233f53d82f1cbc032fc27cb3deaacfa29587e9862cb11",
+    "福建文旅平台/验收记录/脚本快照/音频切换竞态_外层执行_20261026/audio-race-runtime.py": "ec93d548f34bc46378e7d753485a66ea099c632f4ec6fd2024e6518a3e9f90f5"
+  }
+}

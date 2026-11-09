@@ -1,0 +1,194 @@
+{
+  "complete": true,
+  "scenarioPassed": false,
+  "newBusinessScenariosPassed": 0,
+  "reviewedAt": "2026-10-28T19:39:03.567441+08:00",
+  "scope": "交付文档同步与外部条件证据的有限范围独立只读验收；完成的是证据核对，不是TC31/M6或首次使用者验收。",
+  "modelConfiguration": {
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "source": "调用方任务配置声明，未调用运行时配置接口读取。"
+  },
+  "runId": "20261028T191129+0800-978965c8",
+  "checks": [
+    {
+      "name": "交付三文档V1.1及V1.0快照完整",
+      "passed": true,
+      "evidence": "27/28/29当前版本V1.1；三份修订前V1.0原字节与既有HEAD一致，47新增记录区分历史执行与文档同步。"
+    },
+    {
+      "name": "景点收藏与游记分享修正符合实现",
+      "passed": true,
+      "evidence": "手册及演示不再虚构游记收藏；游记为点赞/分享/评论，收藏在景点详情，未新增业务功能。"
+    },
+    {
+      "name": "作者操作同步46且保稿范围不扩大",
+      "passed": true,
+      "evidence": "撤公开确认、HIDDEN重新审核、异步新稿、同作者本页过期恢复、冲突确认重读及离开菜单已同步；未承诺关闭应用恢复，也不以agent复现替代首次使用者。"
+    },
+    {
+      "name": "矩阵44行实际38直接6部分且补证有据",
+      "passed": true,
+      "evidence": "TC04引用40真实凭证并发补证；TC16引用30真实丢响应/原号重试/单订单与冲突拒绝。证据分层按历史日期，不将重复检查或音频记录相加为新场景。"
+    },
+    {
+      "name": "旧性能原值保留且按本机交付",
+      "passed": true,
+      "evidence": "历史253项、29661请求及49.435次/秒、各P95/采样窗口等原值未改；当前255/220/20/10按46另引。云端/其他规格保留未来条件，未计通过也不硬卡本次交付。"
+    },
+    {
+      "name": "腾讯仅一次200/121零路线且未冒称可用",
+      "passed": true,
+      "evidence": {
+        "actualExit": "调用方记录exec35a7c5 exit0。",
+        "result": "单次固定公开坐标请求；只证明当时该Key主路径不可用，不推断额度配置/付费或未来恢复时间；无重试轮询。"
+      }
+    },
+    {
+      "name": "设备观察仅限PresentOnly过滤范围",
+      "passed": true,
+      "evidence": "调用方已执行PresentOnly名称过滤无匹配；独立审查未重测设备。不推断全部设备不存在，不记手机业务/iOS或首次使用者通过。"
+    },
+    {
+      "name": "SDK变化限定一次新前置复核",
+      "passed": true,
+      "evidence": "仅因实际3.17.4→3.17.5变化重测本轮；唯一项目/运行号经SDK核验，不把同环境重复低速负例算新进展。"
+    },
+    {
+      "name": "真实1200秒M4A及三资产前置完整",
+      "passed": true,
+      "evidence": "单次真实编码/完整解码0，faststart索引在媒体体前；FAST/SHAPED/NATURAL资产及景点分离，未重编码/播放验证。"
+    },
+    {
+      "name": "FAST存在真实onPlay及时间推进",
+      "passed": true,
+      "evidence": "全速可播仅证明全速前置；不据此推断低速流式、Range或自然到期恢复。"
+    },
+    {
+      "name": "限速首错在起播与签名到期之前",
+      "passed": true,
+      "evidence": {
+        "requestToFirstErrorSeconds": 60.001378536224365,
+        "secondsBeforeExpiry": 536.0759999752045,
+        "beforeFirstErrorSamples": 176,
+        "result": "原生前置失败，不是自然过期恢复失败或通过。"
+      }
+    },
+    {
+      "name": "无Range和NATURAL且网络字节不冒充缓存",
+      "passed": true,
+      "evidence": "三次有效签名200，FAST一完整、慢速两提前结束，无Range/过期401；未进入NATURAL或拖动。socket handoff字节不代表浏览器缓存地图。"
+    },
+    {
+      "name": "旧context观察边界明确且不外推平台",
+      "passed": true,
+      "evidence": "结论只用首个真实error及之前样本；恢复可更换context，不拿旧context后续属性判断新context，不把约60秒外推为所有平台政策。"
+    },
+    {
+      "name": "probe失败与两个外层正常收尾分列",
+      "passed": true,
+      "evidence": "Node exit事件捕获原生exit1；SDK包装session97877/69c842和runtime session28214/abd60b实际exit0只代表记录/清理完成，不代表业务前置通过。"
+    },
+    {
+      "name": "30项证据核对不改写首个失败或旧验证器",
+      "passed": true,
+      "evidence": "首版FileExistsError及一项不完整原件/旧源保留；新finalized标签只修进度写入并核对同一份原件，55863/7f545f实际exit0。不把30项当业务通过，不改3.17.4旧验证器。"
+    },
+    {
+      "name": "本轮正常停机与五端口释放有据",
+      "passed": true,
+      "evidence": "STOP仅本轮已核实目录，实际MySQL正常关闭，SDK仅关闭核实窗口，5隔离端口释放及8081/5173=200按执行核对记录；独审未重启或重新探测。"
+    },
+    {
+      "name": "主保护与当前运行包保持",
+      "passed": true,
+      "evidence": "本代理实读四配置/106媒体/JAR匹配开轮快照；27表保护核对执行记录的完整摘要比较，未再次连接数据库。正式服务200是已执行收尾证据，非本轮重复探测。"
+    },
+    {
+      "name": "能力源码及所有原件摘要闭合",
+      "passed": true,
+      "evidence": "生产四组件与私有执行副本逐字节相同，探针/环境/helper及SDK唯一运行报告绑定；未修改生产组件、600秒TTL、系统时钟或原生回调。"
+    },
+    {
+      "name": "公开交付无实际配置凭据字面量",
+      "passed": true,
+      "evidence": {
+        "publicFilesScanned": 20,
+        "privateSensitiveValuesChecked": 6,
+        "literalLeaks": 0,
+        "scope": "只读扫描可直接取得的本机配置/环境敏感字面量，不输出值；腾讯查询串与密钥不公开，异常仅记类型/脱敏上游消息。"
+      }
+    },
+    {
+      "name": "同步版本与M6未完成范围一致",
+      "passed": true,
+      "evidence": "本轮只同步交付文档并核对条件；TC31/腾讯主路径、实体手机、首次使用者及论文/M6仍待验，不重复业务或性能回归。"
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "本次未执行测试、服务、设备查询、HTTP请求或数据库查询；仅新增本JSON。",
+    "设备过滤与终端实际exit观察来源为调用方已执行记录；不推定所有设备不存在。",
+    "旧观察器后续样本不证明替换context状态；约60秒并非所有平台固定超时，socket字节非缓存地图。",
+    "原生probe exit1、scenarioPassed=false；外层及30项证据核对exit0不改变该结论。",
+    "不新增业务/性能场景通过，TC31及M6、真机、首次使用者和论文暂缓条件继续保持。"
+  ],
+  "reviewedFilesSha256": {
+    "开发文档/.gitattributes": "3651ea9fc44163b3978f7604f28a03fb1f6afc5a1b018a3473961684109f808e",
+    "开发文档/00_文档导航与设计基线.md": "4899e199e5778aac697d45e5e0e810b05e629c0c709b060d4196c2ad2b7b63e0",
+    "开发文档/08_开发任务与验收清单.md": "0f371435095a9503049b7f6555be2403e5d06590eb2da461dffadef8e36ebcef",
+    "开发文档/27_用户与后台操作手册.md": "3771d61fe42c927e871c88ebc6fbf2740023239fbed6ad57a4d65dacf0bb0533",
+    "开发文档/28_系统测试报告.md": "e80e1de0a7b56bce9212e24818c570b10611a7ed73473a9efd33233d6605cf4e",
+    "开发文档/29_演示流程与可重置数据说明.md": "a38faa2a59b15c5f88f3c659a940e1ae97259b55d40de16c5fe5f77cb5359515",
+    "开发文档/30_TC16丢响应与TC31自然到期补充验收.md": "8155723ef2997fb0505583b744fcf097023ff808f70c30b7d33df51e14fad1e6",
+    "开发文档/39_TC31真实M4A流式前置诊断.md": "3af167ba47ee81b3cc997ff7eaf8bc86a0d2afeab66f4ed8224d6061471d5793",
+    "开发文档/40_TC04真实微信并发身份补充验收.md": "49eac3599c1d58e14ee327aede9739d90838123cf64e47766456b69d1fc2d976",
+    "开发文档/46_游记作者草稿与重提流程修复验收.md": "2f9a4881029944afcadf1b69aa2669d239edc1d6fc6ba70c2ea574959d1987f1",
+    "开发文档/47_交付文档同步与外部条件复核.md": "fee8df99f16d969c477300e8fec45112a8aa488ff5ee5676bd1ada90798833d6",
+    "福建文旅平台/.local/demo/20261028T191129+0800-978965c8/status.json": "7ee4f2486ec9f2629bfdf01947ad026c4890c461c359402f6ec83ecb97e391de",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/STOP": "a0634033e17e2e8aedd71810d0d6a81f8ac448a10e6da298f8bfc3411bef88f7",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/decode-private.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/encode-private.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/main-before-private.json": "a54ec2f03c8eec5850a5c691430b1f17ae784f1ff2b7c25b05534ffaec13aacf",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/mini-TC31/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/mini-TC31/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/mini-TC31/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/mini-TC31/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/network.json": "08c0129f8ed16b491e2274ee73ff5a1bfc3dcf3732916b74959972f729d238a4",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/runtime-private.json": "357f0131c3512ec4a49476524e21082cd8f61575f9606d25b1b0bfe761c98c40",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/sdk-bootstrap-private.log": "02009cc2a55f08b02d4cf815c55e0ce23ef90875bf15eef0f9ad840923170652",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/sdk-probe-private.log": "e19e6f715f54178da331dcc232cbfaff311c56815da38c9093a04cb5c4b24195",
+    "福建文旅平台/.local/resilience-20261028T191129+0800-978965c8/single-encoded-faststart-private.m4a": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+    "福建文旅平台/README.md": "a7a5ab9608d650a8834faa505ac26310e60dc9bb72d5249eb69ed9729687d6f9",
+    "福建文旅平台/backend/target/tourism-0.1.0.jar": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "福建文旅平台/miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "福建文旅平台/miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "福建文旅平台/miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "福建文旅平台/miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "福建文旅平台/scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "福建文旅平台/scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "福建文旅平台/tests/.gitattributes": "84aee66f468bc3ab9ac9e46e5d3d74813f4403435c17defefb2095b2b9eccbd6",
+    "福建文旅平台/tests/fixtures/media/demo-guide.mp3": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "福建文旅平台/tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "福建文旅平台/tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "福建文旅平台/tests/tc31_sdk_update_finalize.py": "43561e7f438cb11beece6ce009408c732003562eae77a5299c4fc9611ae6edd5",
+    "福建文旅平台/tests/tc31_stream_finalize.py": "06b45eff94a8ecf4cb17d5335092ffb5e672096bc0a31709b534297e5add169c",
+    "福建文旅平台/tests/tc31_stream_probe.cjs": "bffc797057ed7128f9bc1aff55cc331a2067b5474fc99bb0da0bd83deaa4642e",
+    "福建文旅平台/tests/tc31_stream_runtime.py": "7a0509ffaff52840c7904ba98d9281a390bfcf7caac4e6754e7ca00a2a7c33be",
+    "福建文旅平台/验收记录/.gitattributes": "a369858ebc870274f922bfb8e768c3c0f35ef6c942bc95b11939da9b2c921856",
+    "福建文旅平台/验收记录/M6_TC04_真实微信并发_20261026T135708+0800-5b017682.json": "ff48f38b6236b1c404089affe7a9e7d0dbe1742e89d0f05b402e557f3889aa48",
+    "福建文旅平台/验收记录/M6_TC16_TC31_业务复核_20261023T144722+0800-5d8323ee.json": "35d769b103270921d1a66fbc52daeec8e1d588c30d6474023a31aa2092ffa368",
+    "福建文旅平台/验收记录/M6_TC16_TC31_网络与隔离_20261028T191129+0800-978965c8.json": "d0e3ae6212e306c478a15d86d96232207d493450845896287c1e8704acf5aff3",
+    "福建文旅平台/验收记录/M6_TC31_M4A能力探测_20261028T191129+0800-978965c8.json": "f5f6777fd7f0bf081d4e3aa2c1cf0198da3e587771604bc663bb80b7cb00cbfb",
+    "福建文旅平台/验收记录/M6_TC31_SDK更新执行_20261028T191129+0800-978965c8.json": "708774aa80111ed1c7cb6e9725bfb538a090c4bfbe088ff59747eb78b6677f66",
+    "福建文旅平台/验收记录/M6_TC31_SDK更新负例核对_20261028T191129+0800-978965c8.json": "ff5f1817f4d0c6c9fee584a24bbc4a03ed8112715ffa5af21d6a5702c0dc0c05",
+    "福建文旅平台/验收记录/M6_TC31_SDK更新负例核对_20261028T191129+0800-978965c8_finalized.json": "5f37640c7a8a0b25c6655d42cd0423a753752f9596f53a1d0d707d43466a8697",
+    "福建文旅平台/验收记录/M6_外部条件_腾讯单次探测_20261028.json": "edd99ea61eab10cf561a03c296826b00f9f0605f909b7484d11bcaaa4b2f4514",
+    "福建文旅平台/验收记录/脚本快照/TC31_SDK更新归档修正前_20261028/tc31_sdk_update_finalize.py": "ff690775929370e95bc81c4b3aaf396b1864dd04dec663df9691212643280ce1",
+    "福建文旅平台/验收记录/脚本快照/交付手册_20261028修订前/27_用户与后台操作手册.md": "7e0fc75252e60f774d9ac7fba5e99e0b1265de898a3ecfb5ea9631388b766fb8",
+    "福建文旅平台/验收记录/脚本快照/交付手册_20261028修订前/28_系统测试报告.md": "7d61f7254c7d0386ba608528e632dfd5cf04b015b30b42525e91a17e260e570c",
+    "福建文旅平台/验收记录/脚本快照/交付手册_20261028修订前/29_演示流程与可重置数据说明.md": "22084451a9334c942766a1b55d3b99b5edc27fb67c6b081743b190e677f996f4",
+    "福建文旅平台/验收记录/脚本快照/外部条件与SDK更新执行_20261028/external-probe-20261028.py": "8139e842058089c898a08f44a1878921a0c4d5de270990b1468e76a5b615dc77",
+    "福建文旅平台/验收记录/脚本快照/外部条件与SDK更新执行_20261028/tc31-sdk-20261028.cjs": "444e29c937a57ff48fc9567d472b9ebcc964d648e90e6767795902fae5b814cf"
+  }
+}

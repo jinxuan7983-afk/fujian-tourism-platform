@@ -1,0 +1,174 @@
+{
+  "at": "2026-10-20T03:36:08.657858+00:00",
+  "scope": "real HTTP on local packaged service; synthetic identity; demo spots and TTS narration",
+  "checks": [
+    {
+      "name": "POST /admin/auth/login",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "aa34b79a-05d9-4504-aa2b-98fe3a5d5f94"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "24327a84-dd51-412b-8516-84b7fdea4ef5"
+      }
+    },
+    {
+      "name": "默认视野返回福建范围内已发布景点",
+      "passed": true
+    },
+    {
+      "name": "默认视野包含真实景点（三坊七巷）",
+      "passed": true
+    },
+    {
+      "name": "标注字段为编号/名称/坐标/分类",
+      "passed": true
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "091bb203-58fc-4b27-8683-c5861e280ad3"
+      }
+    },
+    {
+      "name": "城市筛选只返回该城市景点",
+      "passed": true
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "993d6cca-5201-4222-bae4-9b2ea332f7e2"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "10790493-1402-4b8e-966e-1f3d8f3e3dfc"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "0cffdbd8-1174-4513-adb8-b70435d11e31"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "c3d5f81c-1164-4f39-a425-041807e7b9f6"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "343c186d-54a4-478d-8aaf-524df83b78df"
+      }
+    },
+    {
+      "name": "边界内只返回范围内景点",
+      "passed": true
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "4a884ff7-33c8-4cbf-927b-4147e4f30f76"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "fd3f2946-e21e-4913-8449-bfe582381306"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "d718a809-cd3b-4cd7-bbcf-1a48270425da"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "d2c9a917-75c3-4af2-8ee7-ba7de6f57c4f"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "40d5f691-2372-413e-a173-ef5f7e42e2e4"
+      }
+    },
+    {
+      "name": "合法起终点要么返回路线要么明确上游不可用，不回显密钥",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "路线距离为米、耗时为秒且折线已解压",
+      "passed": true,
+      "detail": {
+        "distanceMeters": 1478,
+        "durationSeconds": 1182,
+        "points": 50
+      }
+    },
+    {
+      "name": "路线字段与设计一致，不含第三方密钥或原始报文",
+      "passed": false,
+      "detail": [
+        "distanceMeters",
+        "durationSeconds",
+        "mode",
+        "points",
+        "provider",
+        "steps",
+        "target"
+      ]
+    }
+  ],
+  "failure": "路线字段与设计一致，不含第三方密钥或原始报文"
+}

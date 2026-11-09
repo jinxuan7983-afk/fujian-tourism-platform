@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/spot/detail",
+    "pages/map/index",
+    "pages/me/index",
+    "pages/content/list",
+    "pages/content/detail",
+    "pages/auth/index",
+    "pages/booking/index",
+    "pages/orders/index",
+    "pages/orders/detail",
+    "pages/hotel/list",
+    "pages/hotel/detail",
+    "pages/hotel/booking",
+    "pages/community/list",
+    "pages/community/detail",
+    "pages/community/edit",
+    "pages/community/mine",
+    "pages/community/comments",
+    "pages/community/favorites"
+  ],
+  "tabBar": {
+    "color": "#819585",
+    "selectedColor": "#24583d",
+    "backgroundColor": "#f7f8f2",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "探索福建"
+      },
+      {
+        "pagePath": "pages/map/index",
+        "text": "导览"
+      },
+      {
+        "pagePath": "pages/community/list",
+        "text": "社区"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "仅在你选择当前位置时读取定位，用于计算景点路线"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "window": {
+    "navigationBarTitleText": "山海闽行",
+    "navigationBarBackgroundColor": "#f7f8f2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8f2",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

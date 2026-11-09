@@ -1,0 +1,13 @@
+{
+  "runId": "20261026T153241+0800-64b405b4",
+  "scope": "read-only main environment protection and observed native child exit; no provider requests",
+  "mainUnchanged": true,
+  "mainCounts": {
+    "tables": 27,
+    "configs": 4,
+    "media": 106
+  },
+  "nativeExitCode": 1,
+  "nativeComplete": false,
+  "nativeReportSha256": "fd8cd91bad89bcee74d81ba466be939435bdd74e8dd8673159b55bdc7e1e53d6"
+}

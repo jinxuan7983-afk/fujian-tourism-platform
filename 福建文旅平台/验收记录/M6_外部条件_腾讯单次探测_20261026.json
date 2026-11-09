@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-26T08:20:01.567296+08:00",
+  "runId": "20261026T082001+0800-25ec02",
+  "scope": "one real Tencent walking direction availability request; fixed public Fuzhou points, not device location",
+  "requestCount": 1,
+  "keyConfigured": true,
+  "complete": true,
+  "httpStatus": 200,
+  "upstreamStatus": 121,
+  "routeCount": 0,
+  "primaryUsable": false,
+  "upstreamMessage": "此key每日调用量已达到上限",
+  "finishedAt": "2026-10-26T08:20:01.827327+08:00"
+}

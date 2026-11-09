@@ -1,0 +1,21 @@
+{
+  "runId": "20261107T171615+0800-8c284bbc",
+  "at": "2026-11-07T09:17:23.011Z",
+  "driverSha256": "422258e8ffe0f5eb25e39b858da88e6992714b51dbf9ca1dc657186759b35874",
+  "scope": "Windows native: >600s cached playback/seek; cold naturally-expired descriptor recovery; explicit one-list-503 manual retry; not uncached same-stream Range expiry or phone QA",
+  "complete": false,
+  "strictRangeScenarioPassed": false,
+  "checks": [
+    {
+      "name": "隔离长音频三条配置完整",
+      "passed": true
+    }
+  ],
+  "samples": [],
+  "screenshots": [],
+  "failure": {
+    "type": "Error",
+    "message": "Uncaught Cannot read properties of undefined (reading 'globalData')"
+  },
+  "finishedAt": "2026-11-07T09:17:28.815Z"
+}

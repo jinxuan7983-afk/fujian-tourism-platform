@@ -1,0 +1,4 @@
+*.json -text whitespace=cr-at-eol
+.gitattributes -text whitespace=cr-at-eol
+*.md -text whitespace=cr-at-eol
+*.png -text

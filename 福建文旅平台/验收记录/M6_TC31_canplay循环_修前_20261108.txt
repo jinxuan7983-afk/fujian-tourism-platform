@@ -1,0 +1,107 @@
+✔ 切换讲解后，旧恢复success不能改写或停止当前讲解 (7.5262ms)
+✔ 切换讲解后，旧恢复removed不能改写或停止当前讲解 (1.1997ms)
+✔ 切换讲解后，旧恢复not-found不能改写或停止当前讲解 (1.3155ms)
+✔ 切换讲解后，旧恢复failure不能改写或停止当前讲解 (1.0425ms)
+✔ 旧恢复结束不能清除新讲解正在恢复的状态 (1.2713ms)
+✔ 销毁的旧播放实例所有迟到事件均不能影响当前播放或发起恢复 (2.1507ms)
+✔ 切回相同讲解也不能复用已销毁实例的恢复响应 (1.6105ms)
+✔ 离开组件后迟到恢复不能重建实例或改写数据 (0.9613ms)
+✔ 当前实例仍可恢复一次，等待真实播放事件并保留进度 (1.1556ms)
+✔ 当前讲解removed时释放实例并结束恢复等待 (1.1079ms)
+✔ 当前讲解not-found时释放实例并结束恢复等待 (1.1513ms)
+✔ 长音频取新链接失败后，手动重试重新查询链接并保留615秒进度 (1.3638ms)
+✔ 自动恢复后的第二次错误仍可手动重新取链，不再重放失效地址 (1.6476ms)
+✔ 重新取链等待期间的重复点击和错误不会重播旧地址或重复请求 (1.8535ms)
+✔ 取链期间及新地址就绪前的零进度事件不能覆盖长音频恢复位置 (1.3179ms)
+✔ 取链等待期间继续拖动，以用户最后选择的位置恢复 (0.9084ms)
+✔ canplay不是异步seek完成，随后零进度和错误不能丢失615秒手动恢复目标 (0.8605ms)
+✔ 迟到canplay或零位置seeked不消费恢复目标，真实到达附近后才接受播放进度 (1.055ms)
+✔ 失败等待手动重试期间拖动只改目标，不能继续seek失效地址 (0.9743ms)
+✔ 异步seek完成通知延迟超过两秒时仍接受真实向前进度，不永久锁在恢复目标 (1.2106ms)
+✔ 延迟完成窗口拒绝旧远端位置，用户新seek以新发出时间和目标为准 (0.9925ms)
+✔ 接近末尾向后拖动时，旧结束事件不能清空目标或让取链后从零恢复 (0.8461ms)
+✔ 正常播至结尾或主动拖到结尾仍会停止并归零 (4.1457ms)
+✖ 普通拖动只发一次seek，后续canplay不能重发跳转 (1.672ms)
+✖ 换源后的恢复seek只执行一次，seek产生的canplay不会形成反馈循环 (1.4101ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 23
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.5476
+
+✖ failing tests:
+
+test at tests\mini-audio-race.test.cjs:343:1
+✖ 普通拖动只发一次seek，后续canplay不能重发跳转 (1.672ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600,
+  +   600
+    ]
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:348:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      600, 600, 600, 600,
+      600, 600, 600, 600,
+      600, 600, 600, 600,
+      600
+    ],
+    expected: [ 600 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:354:1
+✖ 换源后的恢复seek只执行一次，seek产生的canplay不会形成反馈循环 (1.4101ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615,
+  +   615
+    ]
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:360:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      615, 615, 615, 615,
+      615, 615, 615, 615,
+      615, 615, 615, 615
+    ],
+    expected: [ 615 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,213 @@
+{
+  "at": "2026-11-01T09:03:12.385364+08:00",
+  "parentCommit": "42316fb5e300ddbafbce5dde64226004d7c0fea3",
+  "scope": "Native mini-program map UX, local backend and Windows simulator; not physical GPS or full phone acceptance",
+  "clientTests": {
+    "passed": 61,
+    "failed": 0,
+    "scope": "map/audio targeted regressions plus map UX; includes subtests"
+  },
+  "tencentFinal": {
+    "file": "M6_腾讯主路径小程序_20261101T005815428Z-0e62a0_resume01.json",
+    "checks": 38,
+    "actualExitCode": 0,
+    "routeButtonTaps": 2,
+    "routes": [
+      {
+        "mode": "WALKING",
+        "provider": "TENCENT",
+        "distanceMeters": 1747,
+        "durationSeconds": 1560,
+        "pointCount": 141,
+        "stepCount": 9,
+        "heading": "步行路线路线已更新",
+        "metrics": "1.7 公里约 26 分钟"
+      },
+      {
+        "mode": "DRIVING",
+        "provider": "TENCENT",
+        "distanceMeters": 2464,
+        "durationSeconds": 600,
+        "pointCount": 50,
+        "stepCount": 6,
+        "heading": "驾车路线路线已更新",
+        "metrics": "2.5 公里约 10 分钟"
+      }
+    ]
+  },
+  "controlledFinal": {
+    "file": "M6_地图竞态_原生受控_2026-11-01T005911591Z-c79d9f7f.json",
+    "checks": 24,
+    "actualExitCode": 0,
+    "externalRouteProviderRequests": 0,
+    "databaseCalls": 0
+  },
+  "independentReview": {
+    "model": "gpt-6-astra",
+    "reviewer": "/root/map_final_review",
+    "mode": "read-only",
+    "fixedFindings": [
+      "search results over six unreachable",
+      "planning old origin while GPS pending",
+      "destination callout clipped at top edge"
+    ],
+    "remainingP1P2": 0,
+    "finalScreenshotsReviewed": [
+      "M6_腾讯路线_WALKING_地图_20261101T005815428Z-0e62a0.png",
+      "M6_腾讯路线_WALKING_结果_20261101T005815428Z-0e62a0.png",
+      "M6_腾讯路线_DRIVING_地图_20261101T005815428Z-0e62a0.png",
+      "M6_腾讯路线_DRIVING_结果_20261101T005815428Z-0e62a0.png"
+    ]
+  },
+  "mainProtection": {
+    "tables": 27,
+    "configs": 4,
+    "physicalMedia": 106,
+    "beforeEqualsAfter": true,
+    "matchesPreviousDelivery": true,
+    "stateFingerprint": "23d62eaf41b2be1b229d45ea093c74b86420471f8baf9065fcc5824763babc6b",
+    "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "unrelatedChangesPreserved": true
+  },
+  "mainServiceHttp": {
+    "api": 200,
+    "admin": 200
+  },
+  "testPortsReleased": {
+    "7581": true,
+    "7739": true,
+    "7840": true,
+    "7956": true,
+    "7957": true,
+    "8094": true,
+    "8183": true,
+    "8184": true
+  },
+  "allOwnedTestWindowsClosed": true,
+  "boundaries": {
+    "directScenarios": 38,
+    "partialScenarios": 6,
+    "completedTasks": 36,
+    "M6Complete": false,
+    "pending": [
+      "physical GPS",
+      "complete Android/iOS",
+      "natural audio expiration",
+      "first-use human",
+      "thesis deferred"
+    ]
+  },
+  "historicalReports": [
+    {
+      "file": "M6_腾讯主路径小程序_20261101T005310905Z-de0cf4.json",
+      "complete": false,
+      "checks": 3,
+      "failure": {
+        "name": "Error",
+        "message": "timeout waiting for automator response"
+      }
+    },
+    {
+      "file": "M6_腾讯主路径小程序_20261101T005414500Z-3b6305.json",
+      "complete": false,
+      "checks": 8,
+      "failure": {
+        "name": "Error",
+        "message": "actual public dataset has a category with more than six searchable matches"
+      }
+    },
+    {
+      "file": "M6_腾讯主路径小程序_20261101T005548825Z-d9f2b9.json",
+      "complete": false,
+      "checks": 1,
+      "failure": {
+        "name": "Error",
+        "message": "timeout waiting for automator response"
+      }
+    },
+    {
+      "file": "M6_腾讯主路径小程序_20261101T005548825Z-d9f2b9_resume01.json",
+      "complete": true,
+      "checks": 38,
+      "failure": null
+    },
+    {
+      "file": "M6_腾讯主路径小程序_20261101T005815428Z-0e62a0.json",
+      "complete": false,
+      "checks": 1,
+      "failure": {
+        "name": "Error",
+        "message": "timeout waiting for automator response"
+      }
+    },
+    {
+      "file": "M6_腾讯主路径小程序_20261101T005815428Z-0e62a0_resume01.json",
+      "complete": true,
+      "checks": 38,
+      "failure": null
+    },
+    {
+      "file": "M6_地图竞态_原生受控_2026-11-01T005646427Z-ea26f3da.json",
+      "complete": true,
+      "checks": 24,
+      "failure": null
+    },
+    {
+      "file": "M6_地图竞态_原生受控_2026-11-01T005911591Z-c79d9f7f.json",
+      "complete": true,
+      "checks": 24,
+      "failure": null
+    }
+  ],
+  "sourceAndArtifactSha256": {
+    "开发文档/.gitattributes": "654151d0b1c043bb4b66d89f15737b840bf1550c1b9b94a481ec45e8de9a4f80",
+    "开发文档/00_文档导航与设计基线.md": "fff9e322be139560a4bb094413711fb539ff771ff8dbc601a25c99441e5c6568",
+    "开发文档/08_开发任务与验收清单.md": "5cdc63d296b4a4ecd81cac6ebfbfd69a05a7250db0dabf79116b52b086856e79",
+    "开发文档/27_用户与后台操作手册.md": "15d0e63ea867ddc59275ddc00d9825e8edf4d2ed2c4fff117277a65557ad1401",
+    "开发文档/53_导览地图与路线交互优化验收.md": "f26a0d98449eccfc25155c7701764fb2d15b94afc057964fa9a993c52e1a67b4",
+    "福建文旅平台/README.md": "66a603dc568959a651ee0925ab6ede22ec630501fa86166211d7fdaa47217a44",
+    "福建文旅平台/miniprogram/pages/map/.gitattributes": "b6c4616366c75458a381c0624886311901d6acbba18ef48485b091fd96b4fd21",
+    "福建文旅平台/miniprogram/pages/map/index.js": "6d26646dac1212706e704026b327cb287ff5aee28781d3dcd372f95df691e5ec",
+    "福建文旅平台/miniprogram/pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338",
+    "福建文旅平台/miniprogram/pages/map/index.wxss": "b5e0d604a4bf5c2b88cfdf497d7815618f418614fa91c8fcc99f842d6adbe5d3",
+    "福建文旅平台/miniprogram/utils/.gitattributes": "5e1d07388c96ed44bb534b242c505db00a32c3387fabec50d3290ad48ecfa8f5",
+    "福建文旅平台/miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "福建文旅平台/tests/.gitattributes": "98184a531e1711eed6c09b5c0b5c703dd246c35c56f10cd6f268196544dd6e32",
+    "福建文旅平台/tests/map_route_race.cjs": "4f3f93d60165054b2617442dc190261f8691c1eed08d5f9552dffe1fe9e472c9",
+    "福建文旅平台/tests/mini-map-audio.test.cjs": "e471f4d181e9cf46aefed4c45c377a377ed05daad5c93407a559f3853045ecb0",
+    "福建文旅平台/tests/mini-map-ux.test.cjs": "90cb39762c134496035ebc16ea781215774025cff43faa1eea79c590e5c4d410",
+    "福建文旅平台/tests/tencent_route_ui.cjs": "5a527700ca8b4212e51d072d7f7c01f2fd98fb8503350de3fc9d3fe182f9daee",
+    "福建文旅平台/验收记录/.gitattributes": "7fead3dd04770681ebf02316b3cfe538989d36ca5a7fbc446455f32b87613a25",
+    "福建文旅平台/验收记录/M6_地图竞态_分类搜索展开八项_2026-11-01T005646427Z-ea26f3da.png": "4eb31ef95cb7faa5c872b671b93caa25951766fefe3569764d1589d61f4e7393",
+    "福建文旅平台/验收记录/M6_地图竞态_分类搜索展开八项_2026-11-01T005911591Z-c79d9f7f.png": "c9f7346f5bf12cf5d645ab1fb1cb79d57e860d235c5146243d8dd6444fa564af",
+    "福建文旅平台/验收记录/M6_地图竞态_分类搜索收起六项_2026-11-01T005646427Z-ea26f3da.png": "d47ae1e9c574f7d63f822141289ea6f706eab4a2c12a318ea8639de05ed57c5f",
+    "福建文旅平台/验收记录/M6_地图竞态_分类搜索收起六项_2026-11-01T005911591Z-c79d9f7f.png": "b2b3bbf287a38ff93bb7fc3551da16d371842f78741317b34b92530ca9a4af73",
+    "福建文旅平台/验收记录/M6_地图竞态_列表与路线错误编号分离_2026-11-01T005646427Z-ea26f3da.png": "25f717e48598e038f7a390db3972f405d828e7b651aca1b70916af59db21b24e",
+    "福建文旅平台/验收记录/M6_地图竞态_列表与路线错误编号分离_2026-11-01T005911591Z-c79d9f7f.png": "d66f9f37e1e88ce2983f3ffd81bcee23a8724d488d43e9f92539b6b229fd785f",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_2026-11-01T005646427Z-ea26f3da.json": "3373b2dcd6dc32435b67e1e1f7b98f77a316d152f2c7b2de3fe7179c8f494de1",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_2026-11-01T005911591Z-c79d9f7f.json": "934bd908b6460055d9949128e1cbc18c815f96e8f31731409814fefd1cd230ce",
+    "福建文旅平台/验收记录/M6_地图竞态_更换目标后旧响应丢弃_2026-11-01T005646427Z-ea26f3da.png": "0df6a594f8d0ade86c8888ae2522cfc79d8d3964f1571fe8eb6ec54ebd1d8545",
+    "福建文旅平台/验收记录/M6_地图竞态_更换目标后旧响应丢弃_2026-11-01T005911591Z-c79d9f7f.png": "5454d079d814db417ebda1debb1f82c1ae14b56e6c2fb91f2c7a35fa00270869",
+    "福建文旅平台/验收记录/M6_地图竞态_最新路线保留_2026-11-01T005646427Z-ea26f3da.png": "392c7188986031144beddbc53f78b0210dded43106c124a3732879746ffb61da",
+    "福建文旅平台/验收记录/M6_地图竞态_最新路线保留_2026-11-01T005911591Z-c79d9f7f.png": "219d33d19e37a2b38f3c3e0d6c140b42ca88519179d65488f70a8edd727d7775",
+    "福建文旅平台/验收记录/M6_导览地图优化_客户端_20261101.txt": "1fe5ef180a2400175328a66638cb50041be18351ec67e726247d60f79d20d794",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261101T005310905Z-de0cf4.json": "63422b6ac3b56f0401b1b1d3d8cb37eed03af68a4784546d6e21c7e5456b04a4",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261101T005414500Z-3b6305.json": "a688ae5fc976a422a15e53617c50d57d47c930facc7c2eac78151febbb5026b4",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261101T005548825Z-d9f2b9.json": "4d4b50b6d93f8f19453834fedc04357f17e669241b1a4d6d54f6ddf225af7717",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261101T005548825Z-d9f2b9_resume01.json": "e639760eabaf62d2da1e348cca529e29107c93eb0ebcbbeda9e5258c0fe7060b",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261101T005815428Z-0e62a0.json": "4d7d6b3987222092c599a56aff22d3140eef978d036aafeadb9b672cbf2bf690",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261101T005815428Z-0e62a0_resume01.json": "4b2236a0671ad50b34bff6ac3d024b110a8476ebdb3606aa121c7d89c0640bc4",
+    "福建文旅平台/验收记录/M6_腾讯路线_DRIVING_地图_20261101T005548825Z-d9f2b9.png": "e9d212c7e4066a2c44e0384983924e2322785fbc302ec9729063d445eee61e2d",
+    "福建文旅平台/验收记录/M6_腾讯路线_DRIVING_地图_20261101T005815428Z-0e62a0.png": "15d3513f5d7c79e6ef7f3739962a8530c51fb39a3e70bec999922e406431611f",
+    "福建文旅平台/验收记录/M6_腾讯路线_DRIVING_结果_20261101T005548825Z-d9f2b9.png": "1e9217850d0b761671b72dc5711855a362d0d9fb7e8eec9769f2c3fded3364d6",
+    "福建文旅平台/验收记录/M6_腾讯路线_DRIVING_结果_20261101T005815428Z-0e62a0.png": "d1ff600f3496cda81686b52d05a9a81a44073a05205d68064d1bd8995556a6ef",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_地图_20261101T005548825Z-d9f2b9.png": "5762fa863399a28c80bd90235c387dd1dcef0a19fe291ad113f3bfd51a880f01",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_地图_20261101T005815428Z-0e62a0.png": "0c5bd200007cd172a72b03f32a177c0d015f9fbff4a26aac9cd83bd4d8ceaf84",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_结果_20261101T005548825Z-d9f2b9.png": "e50aaf4512a6805eb61d4d9ee873344cb45a31e3a66abe5fad40e9e5879f2e65",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_结果_20261101T005815428Z-0e62a0.png": "54d72a2cb2d3c834397047229afcbc823ebcda326af590d975645cd948c668cb",
+    "福建文旅平台/验收记录/脚本快照/导览地图优化_20261101/index_留白调整前.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "福建文旅平台/验收记录/脚本快照/导览地图优化_20261101/tencent_route_ui_次轮.cjs": "c06c2637cc864aa5e2e38d573837c2af1494310e7e3c90f95a9029abd375a470",
+    "福建文旅平台/验收记录/脚本快照/导览地图优化_20261101/tencent_route_ui_首轮.cjs": "fce156d9ab1c8b3e9259fafbd6a13d51a9e8f9b1f518a6a22029904b5d3b608b"
+  },
+  "noPush": true
+}

@@ -1,0 +1,16 @@
+# Preserve byte-level hashes recorded by backup/recovery verification.
+backup_bundle.py -text whitespace=cr-at-eol
+New-BackupProfile.ps1 -text whitespace=cr-at-eol
+requirements-backup.txt -text whitespace=cr-at-eol
+demo_environment.py -text whitespace=cr-at-eol
+.gitattributes -text whitespace=cr-at-eol
+Run-Demo.ps1 -text whitespace=cr-at-eol
+Project-Common.ps1 -text whitespace=cr-at-eol
+Database-Location.ps1 -text whitespace=cr-at-eol
+Database-Identity.ps1 -text whitespace=cr-at-eol
+Start-Database.ps1 -text whitespace=cr-at-eol
+Stop-Database.ps1 -text whitespace=cr-at-eol
+Start-Project.ps1 -text whitespace=cr-at-eol
+demo_catalog.py -text whitespace=cr-at-eol
+Android-Debug.ps1 -text whitespace=cr-at-eol
+Open-Miniprogram.ps1 -text whitespace=cr-at-eol

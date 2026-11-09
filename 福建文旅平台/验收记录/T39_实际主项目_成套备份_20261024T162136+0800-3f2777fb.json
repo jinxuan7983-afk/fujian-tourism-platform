@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-24T16:21:36.001310+08:00",
+  "runId": "20261024T162136+0800-3f2777fb",
+  "checks": [
+    {
+      "name": "实际主三个服务运行且恢复端口空闲",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源主项目已恢复三个监听",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表结构数据四配置106媒体全树保持",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "原运行JAR及本轮执行源码依赖未改动",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "complete": false,
+  "sourceSha256": "428ae087b8f84f845511102d69d4e5f0847dfded3270afdace6ba8d241b64fc7",
+  "scope": "actual stopped main project; new isolated restore; no source business writes",
+  "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+  "dependencies": {
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "scripts/Database-Identity.ps1": "c2c94b5dbc6c61e6b61b230c12cbd5d8f70a2f9143765d0055ceee1ebddf59d8",
+    "scripts/Load-MapConfig.ps1": "9f068d5e8cfa1edc3db5cc677e5325ceaee0a4f6f33a0ea688596f1b8ecbf925",
+    "scripts/Load-OrderConfig.ps1": "b22e49c7bddd2ffd6fa3f2d7c3deff6ae86ef5c7d754d90d62de8e1a0fa948c3",
+    "scripts/Load-WechatConfig.ps1": "5888dff8d7283a4dde7e177fa67f7fff6d4e5e4082d00e7e695e511cd421b28f",
+    "scripts/New-BackupProfile.ps1": "21e9a496d4fcdcc94fb3c48f8127ca961463d3b80d1c5d7d6cd11c721167fb15",
+    "scripts/Open-M5-Verification.ps1": "5e804c20d2bca3294cfdfeffcf09b31dc875314ee601c4c35838b43c207936cf",
+    "scripts/Open-Miniprogram.ps1": "d1a6077cdb116c9700e17a03888d6003cb05fe5bb833e47d45f5d87cb60714ea",
+    "scripts/Open-T37-Verification.ps1": "f876173911f39bccbf13d9fed76f8c9a11ae3adb484db584ac35c88bb7bd0e3f",
+    "scripts/Project-Common.ps1": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+    "scripts/Run-Demo.ps1": "3b072cc635ee8a7cae7c99238c9d5c0e39fad8c8158cb23f2a3d62bcfdc3b13a",
+    "scripts/Start-Backend.ps1": "ba43711c5b03a7dc3c47a673cdb4419205d1afb32a1ee5262e1e59e4b7eda3c4",
+    "scripts/Start-Database.ps1": "a1551f7dd13163be66a09a94d3ef1298d6402c8055b94588737503e5ee2258ce",
+    "scripts/Start-Database.tmp.ps1": "9a1e57db0521e518c3d2457447b3a7263385ba03c91394fd35bdcf446964b0c4",
+    "scripts/Start-Project.ps1": "8c1cc1f98ff2ef9dd9462e8d8de2ebb71b37005f29e9d099143d682798083b2c",
+    "scripts/Stop-Database.ps1": "f729bde15fc15c737ac80de913fd08d95fb332141d11a987632aa2acda46dc9b",
+    "scripts/Stop-Project.ps1": "926b60806f266d0ecbbad995e573fcffe428b28b66565520f9afeff2c4f8e118",
+    "scripts/Test-Database.ps1": "94b5da215f96ca229392127863e973ddd501b76fd4ec1c963e720b89163c4553",
+    "scripts/Test-M2.ps1": "7c8c0a7d75988869f328fd4151c9616ff2af3967ae7ad7fe4945694950202aec",
+    "scripts/Test-M3.ps1": "2fefade73c7f696167e84c265c58f93afe9806357940297b575d7505622c22e3",
+    "scripts/Test-M4.ps1": "479a05cb45f99133e9666c3da17c1cee481c2ed7276a6025d40ad579c8a6a0ea"
+  },
+  "sourceCounts": {
+    "activity": 2,
+    "admin_user": 1,
+    "app_user": 0,
+    "article": 2,
+    "auth_session": 6,
+    "booking_order": 0,
+    "file_asset": 14,
+    "flyway_schema_history": 10,
+    "hotel": 3,
+    "note_comment": 0,
+    "note_image": 0,
+    "note_like": 0,
+    "operation_log": 63,
+    "order_event": 0,
+    "order_inventory": 0,
+    "resource_tag": 4,
+    "room_inventory": 540,
+    "room_type": 6,
+    "scenic_audio": 3,
+    "scenic_category": 3,
+    "scenic_favorite": 0,
+    "scenic_spot": 11,
+    "scenic_tag": 16,
+    "ticket_inventory": 0,
+    "ticket_product": 0,
+    "travel_note": 0,
+    "user_behavior": 0
+  },
+  "controlLogs": [
+    {
+      "name": "Stop-Project.ps1-052c8f.log",
+      "sha256": "ede3a0fc8560919b7c2a21db7337aa5cadb10e7ad822404479f7a8df85e26727",
+      "exitCode": 0
+    },
+    {
+      "name": "Start-Database.ps1-9d0dbb.log",
+      "sha256": "f25a262d1dd954ebc5d080c7d7d3022160e5185d0456111c6a861deca6ca17c0",
+      "exitCode": 0
+    },
+    {
+      "name": "Start-Project.ps1-d4acf9.log",
+      "sha256": "99d713edc1ac53334e46692d15a338b97506921d46a76f6b888a62a1d58b164c",
+      "exitCode": 0
+    }
+  ],
+  "failure": {
+    "type": "AttributeError",
+    "code": "OPERATION_FAILED"
+  },
+  "finishedAt": "2026-10-24T16:22:07.539419+08:00"
+}

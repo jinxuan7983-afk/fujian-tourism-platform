@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-23T14:21:54.261947+08:00",
+  "scope": "actual cmd/BAT/PowerShell launchers in Chinese directory; isolated demo only",
+  "sourceSha256": "f44115ead5af4b81eaf29cc0accd9523b10110b3d95a87451998a2979e13a72e",
+  "checks": [
+    {
+      "name": "从其他中文工作目录调用启动BAT成功",
+      "passed": true
+    },
+    {
+      "name": "重复启动BAT返回1并保留原服务",
+      "passed": true
+    },
+    {
+      "name": "停止BAT返回0且启动窗口正常结束",
+      "passed": true
+    },
+    {
+      "name": "重置BAT另建轮次并保留旧目录",
+      "passed": true
+    },
+    {
+      "name": "重置轮停止返回0且无cleanupErrors",
+      "passed": true
+    },
+    {
+      "name": "两轮演示所有监听均释放",
+      "passed": true
+    },
+    {
+      "name": "主27表/四配置/完整媒体摘要不变",
+      "passed": true
+    }
+  ],
+  "files": {
+    "启动独立演示.bat": "52039f2c92a13369768ad237ee7cf5f0dfe03c748ed247193f62dc828bb971d5",
+    "停止独立演示.bat": "38afe8dcda3ceb8b13b72becf679bbdeb03c188c4c6c6d0b40621787ccf51724",
+    "重置独立演示.bat": "cbacec381a63e0cfb9668cf4723d3377e73da99a10cd69dcab36af37b62a2407",
+    "scripts/Run-Demo.ps1": "3b072cc635ee8a7cae7c99238c9d5c0e39fad8c8158cb23f2a3d62bcfdc3b13a",
+    "scripts/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c"
+  },
+  "runIds": [
+    "20261023T142158+0800-f554d85d",
+    "20261023T142218+0800-568fb735"
+  ],
+  "complete": true
+}

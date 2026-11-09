@@ -1,0 +1,12 @@
+<view wx:if="{{loading}}" class="state-box">正在打开这段福建故事…</view>
+<view wx:elif="{{error}}" class="state-box"><view>{{error}}</view><button bindtap="retry">重新加载</button><button bindtap="backList">返回列表</button><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+<view wx:elif="{{item}}" class="content-detail">
+  <view class="detail-cover"><image wx:if="{{!coverFailed}}" src="{{item.coverUrl}}" mode="aspectFill" binderror="coverError"/><text wx:else>山海闽行 · 福建故事</text></view>
+  <view class="detail-paper"><text class="eyebrow">A JOURNEY THROUGH FUJIAN</text><view class="detail-title">{{item.title}}</view>
+    <view class="detail-meta" wx:if="{{type === 'articles'}}">{{item.category === 'NEWS' ? '文旅资讯' : '旅行攻略'}} · {{item.published}} · 浏览 {{item.viewCount}} 次</view>
+    <view class="activity-info" wx:else><text class="pill">{{phases[item.phase]}}</text><view>地点：{{item.city}} · {{item.location}}</view><view>开始：{{item.start}}</view><view>结束：{{item.end}}</view><view class="activity-notice">出行前请核对活动实际安排，已结束活动仅供回顾。</view></view>
+    <view wx:if="{{item.summary}}" class="detail-summary">{{item.summary}}</view><rich-text class="rich-content" nodes="{{item.content}}" selectable space="nbsp"/>
+    <button wx:if="{{type === 'activities' && item.scenicId}}" class="related-spot" bindtap="openSpot">查看关联景点 →</button>
+    <view class="detail-bottom">{{type === 'articles' ? '让每次阅读，成为出发的灵感。' : '时间与地点以活动主办方最新信息为准。'}}</view><button class="content-share" open-type="share">分享这份{{type === 'articles' ? '发现' : '邀约'}} ↗</button><view class="page-footer">一程山海，万般福建</view>
+  </view>
+</view>

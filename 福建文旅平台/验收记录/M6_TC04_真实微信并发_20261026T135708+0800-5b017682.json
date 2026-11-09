@@ -1,0 +1,420 @@
+{
+  "at": "2026-10-26T13:57:08.494736+08:00",
+  "runId": "20261026T135708+0800-5b017682",
+  "scope": "actual WeChat codes and production gateway; new isolated MySQL/18091; no main business writes",
+  "complete": true,
+  "mockedWechat": false,
+  "checks": [
+    {
+      "name": "真实服务端微信配置已准备",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "tc04实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 6740,
+        "launcherPid": 13100,
+        "dbPort": 6585,
+        "backendPort": 18091
+      }
+    },
+    {
+      "name": "真实JAR迁移V1至V10",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实首次登录前隔离库无用户和USER会话",
+      "passed": true,
+      "evidence": {
+        "users": "0\t0\t0",
+        "sessions": "0\t0\t0"
+      }
+    },
+    {
+      "name": "凭证来源项目AppID与后端一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "官方CLI打开本轮独立项目",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离SQL阶段 concurrent",
+      "passed": true,
+      "evidence": {
+        "users": "1\t1\t3",
+        "sessions": "2\t1\t2"
+      }
+    },
+    {
+      "name": "会话摘要映射及七天期限 concurrent",
+      "passed": true,
+      "evidence": {
+        "tokenHashSetMatched": true,
+        "validSevenDaySessions": 2
+      }
+    },
+    {
+      "name": "隔离SQL阶段 again",
+      "passed": true,
+      "evidence": {
+        "users": "1\t1\t4",
+        "sessions": "3\t1\t3"
+      }
+    },
+    {
+      "name": "会话摘要映射及七天期限 again",
+      "passed": true,
+      "evidence": {
+        "tokenHashSetMatched": true,
+        "validSevenDaySessions": 3
+      }
+    },
+    {
+      "name": "隔离SQL阶段 replay",
+      "passed": true,
+      "evidence": {
+        "users": "1\t1\t4",
+        "sessions": "3\t1\t3"
+      }
+    },
+    {
+      "name": "会话摘要映射及七天期限 replay",
+      "passed": true,
+      "evidence": {
+        "tokenHashSetMatched": true,
+        "validSevenDaySessions": 3
+      }
+    },
+    {
+      "name": "两真实code并发与再次登录客户端通过",
+      "passed": true,
+      "evidence": {
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "三阶段SQL均已实际读回",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "所有真实用户会话均已撤销",
+      "passed": true,
+      "evidence": {
+        "users": "1\t1\t4",
+        "sessions": "3\t1\t0"
+      }
+    },
+    {
+      "name": "后端真实并发请求区间及独立线程已对应",
+      "passed": true,
+      "evidence": {
+        "overlapMs": 588,
+        "requests": [
+          {
+            "beginEpochMs": 1792994252216,
+            "endEpochMs": 1792994252851,
+            "thread": "http-nio-127.0.0.1-18091-exec-2",
+            "status": 200,
+            "requestId": "f784d512-719a-4b11-91c9-5fd3db43cd7c",
+            "path": "/api/v1/auth/wechat"
+          },
+          {
+            "beginEpochMs": 1792994252216,
+            "endEpochMs": 1792994252804,
+            "thread": "http-nio-127.0.0.1-18091-exec-3",
+            "status": 200,
+            "requestId": "bad1cda8-bc72-49f2-b708-e82446d48a38",
+            "path": "/api/v1/auth/wechat"
+          }
+        ]
+      }
+    },
+    {
+      "name": "本轮隔离进程正常停止",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离端口释放 18091",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离端口释放 6585",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体保持",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "JAR和全部执行源码保持",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "sourceFiles": {
+    "tests/tc04_real_runtime.py": "dac3bbabcdc2d4fbd4430a71c7a9323e3c852666229702197aa810ce0eaeca32",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b"
+  },
+  "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+  "automationPort": 6584,
+  "initialUserVersion": 1,
+  "client": {
+    "at": "2026-10-26T05:57:23.708Z",
+    "runId": "20261026T135708+0800-5b017682",
+    "complete": true,
+    "mockedWechat": false,
+    "sourceSha256": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "checks": [
+      {
+        "name": "本轮编译运行标记匹配",
+        "passed": true
+      },
+      {
+        "name": "实际微信AppID匹配后端配置",
+        "passed": true
+      },
+      {
+        "name": "真实wx.login返回凭证 1",
+        "passed": true
+      },
+      {
+        "name": "真实wx.login返回凭证 2",
+        "passed": true
+      },
+      {
+        "name": "两个真实凭证彼此不同",
+        "passed": true
+      },
+      {
+        "name": "两条真实首次认证均成功",
+        "passed": true,
+        "evidence": [
+          {
+            "status": 200,
+            "code": "OK",
+            "requestId": "f784d512-719a-4b11-91c9-5fd3db43cd7c",
+            "headerRequestId": "f784d512-719a-4b11-91c9-5fd3db43cd7c",
+            "subjectType": "USER",
+            "userId": "1",
+            "timing": {
+              "startMonotonicMs": 8764.1977,
+              "startedAtEpochMs": 1792994252212,
+              "localPort": 3573,
+              "connectedMonotonicMs": 8767.7314,
+              "sentMonotonicMs": 8767.9229,
+              "responseMonotonicMs": 9403.5902,
+              "endMonotonicMs": 9403.7202
+            }
+          },
+          {
+            "status": 200,
+            "code": "OK",
+            "requestId": "bad1cda8-bc72-49f2-b708-e82446d48a38",
+            "headerRequestId": "bad1cda8-bc72-49f2-b708-e82446d48a38",
+            "subjectType": "USER",
+            "userId": "1",
+            "timing": {
+              "startMonotonicMs": 8766.6948,
+              "startedAtEpochMs": 1792994252215,
+              "localPort": 3574,
+              "connectedMonotonicMs": 8767.988,
+              "sentMonotonicMs": 8768.0733,
+              "responseMonotonicMs": 9356.0606,
+              "endMonotonicMs": 9356.826
+            }
+          }
+        ]
+      },
+      {
+        "name": "两次首次资料只含允许字段及字符串Token",
+        "passed": true
+      },
+      {
+        "name": "真实首次登录返回同一用户及两个会话",
+        "passed": true
+      },
+      {
+        "name": "独立连接及真实客户端请求重叠",
+        "passed": true
+      },
+      {
+        "name": "真实wx.login返回凭证 3",
+        "passed": true
+      },
+      {
+        "name": "再次真实登录仍是同一用户",
+        "passed": true
+      },
+      {
+        "name": "真实用户会话为七天且资料没有微信标识",
+        "passed": true
+      },
+      {
+        "name": "真实会话可读本人资料且无额外微信字段",
+        "passed": true
+      },
+      {
+        "name": "真实会话可读本人资料且无额外微信字段",
+        "passed": true
+      },
+      {
+        "name": "真实会话可读本人资料且无额外微信字段",
+        "passed": true
+      },
+      {
+        "name": "已用凭证重放被应用拒绝",
+        "passed": true
+      }
+    ],
+    "concurrent": [
+      {
+        "status": 200,
+        "code": "OK",
+        "requestId": "f784d512-719a-4b11-91c9-5fd3db43cd7c",
+        "headerRequestId": "f784d512-719a-4b11-91c9-5fd3db43cd7c",
+        "subjectType": "USER",
+        "userId": "1",
+        "timing": {
+          "startMonotonicMs": 8764.1977,
+          "startedAtEpochMs": 1792994252212,
+          "localPort": 3573,
+          "connectedMonotonicMs": 8767.7314,
+          "sentMonotonicMs": 8767.9229,
+          "responseMonotonicMs": 9403.5902,
+          "endMonotonicMs": 9403.7202
+        }
+      },
+      {
+        "status": 200,
+        "code": "OK",
+        "requestId": "bad1cda8-bc72-49f2-b708-e82446d48a38",
+        "headerRequestId": "bad1cda8-bc72-49f2-b708-e82446d48a38",
+        "subjectType": "USER",
+        "userId": "1",
+        "timing": {
+          "startMonotonicMs": 8766.6948,
+          "startedAtEpochMs": 1792994252215,
+          "localPort": 3574,
+          "connectedMonotonicMs": 8767.988,
+          "sentMonotonicMs": 8768.0733,
+          "responseMonotonicMs": 9356.0606,
+          "endMonotonicMs": 9356.826
+        }
+      }
+    ],
+    "logout": [
+      {
+        "logoutStatus": 200,
+        "oldTokenStatus": 401,
+        "oldTokenCode": "UNAUTHENTICATED"
+      },
+      {
+        "logoutStatus": 200,
+        "oldTokenStatus": 401,
+        "oldTokenCode": "UNAUTHENTICATED"
+      },
+      {
+        "logoutStatus": 200,
+        "oldTokenStatus": 401,
+        "oldTokenCode": "UNAUTHENTICATED"
+      }
+    ],
+    "automationConnectionAttempts": 2,
+    "SDKVersion": "3.17.4",
+    "barrierReleasedEpochMs": 1792994252211,
+    "again": {
+      "status": 200,
+      "code": "OK",
+      "requestId": "3ef240c1-9e0e-45f6-a146-b1ba40f37fe5",
+      "headerRequestId": "3ef240c1-9e0e-45f6-a146-b1ba40f37fe5",
+      "subjectType": "USER",
+      "userId": "1",
+      "timing": {
+        "startMonotonicMs": 10474.3915,
+        "startedAtEpochMs": 1792994253922,
+        "localPort": 3587,
+        "connectedMonotonicMs": 10475.3257,
+        "sentMonotonicMs": 10475.4234,
+        "responseMonotonicMs": 10730.0523,
+        "endMonotonicMs": 10730.3497
+      }
+    },
+    "replay": {
+      "status": 401,
+      "code": "UNAUTHENTICATED",
+      "requestId": "14ac7366-8873-4a36-b79d-5b7a280738a2",
+      "headerRequestId": "14ac7366-8873-4a36-b79d-5b7a280738a2",
+      "timing": {
+        "startMonotonicMs": 11064.4879,
+        "startedAtEpochMs": 1792994254512,
+        "localPort": 3595,
+        "connectedMonotonicMs": 11065.5296,
+        "sentMonotonicMs": 11065.6278,
+        "responseMonotonicMs": 11265.832,
+        "endMonotonicMs": 11266.3619
+      }
+    },
+    "finishedAt": "2026-10-26T05:57:34.959Z"
+  },
+  "accessRequests": [
+    {
+      "beginEpochMs": 1792994252216,
+      "endEpochMs": 1792994252804,
+      "thread": "http-nio-127.0.0.1-18091-exec-3",
+      "status": 200,
+      "requestId": "bad1cda8-bc72-49f2-b708-e82446d48a38",
+      "path": "/api/v1/auth/wechat"
+    },
+    {
+      "beginEpochMs": 1792994252216,
+      "endEpochMs": 1792994252851,
+      "thread": "http-nio-127.0.0.1-18091-exec-2",
+      "status": 200,
+      "requestId": "f784d512-719a-4b11-91c9-5fd3db43cd7c",
+      "path": "/api/v1/auth/wechat"
+    },
+    {
+      "beginEpochMs": 1792994253924,
+      "endEpochMs": 1792994254178,
+      "thread": "http-nio-127.0.0.1-18091-exec-4",
+      "status": 200,
+      "requestId": "3ef240c1-9e0e-45f6-a146-b1ba40f37fe5",
+      "path": "/api/v1/auth/wechat"
+    },
+    {
+      "beginEpochMs": 1792994254514,
+      "endEpochMs": 1792994254714,
+      "thread": "http-nio-127.0.0.1-18091-exec-8",
+      "status": 401,
+      "requestId": "14ac7366-8873-4a36-b79d-5b7a280738a2",
+      "path": "/api/v1/auth/wechat"
+    }
+  ],
+  "finishedAt": "2026-10-26T13:57:45.862163+08:00"
+}

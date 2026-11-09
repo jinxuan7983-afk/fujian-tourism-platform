@@ -1,0 +1,1726 @@
+{
+  "runId": "20261024T081428+0800-9d43fb25",
+  "scope": "sanitized actual Surefire XML results; raw logs/properties private",
+  "suites": [
+    {
+      "name": "cn.fujian.tourism.AdminUserTest",
+      "counts": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "967b173358d51df00be051b5f612fc40f12b8a10f93c4c106bf9f79ac95ce4d5",
+      "cases": [
+        {
+          "name": "disableRevokesEveryUserSessionPreservesHistoryAndRecordsAudit",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.599",
+          "status": "PASS"
+        },
+        {
+          "name": "listAndDetailArePaginatedFilteredAndDoNotExposeIdentitySecrets",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.203",
+          "status": "PASS"
+        },
+        {
+          "name": "endpointsRejectMissingWrongRoleAndExpiredAuthentication",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.132",
+          "status": "PASS"
+        },
+        {
+          "name": "enableRequiresNewLoginAndNeverResurrectsRevokedSessions",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "adminCanPreviewAvatarAfterDisableWithoutDeletingUserFiles",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.196",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidFiltersIdsAndWritesCannotMutateUser",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.196",
+          "status": "PASS"
+        },
+        {
+          "name": "disableSerializesConcurrentLoginAndProfileWrite",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.129",
+          "status": "PASS"
+        },
+        {
+          "name": "staleVersionAndSameStateDoNotCreateDuplicateAudits",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.132",
+          "status": "PASS"
+        },
+        {
+          "name": "nicknameWildcardCharactersAreLiteralAndPaginationIsStable",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.133",
+          "status": "PASS"
+        },
+        {
+          "name": "auditFailureRollsBackStatusVersionAndAllSessions",
+          "className": "cn.fujian.tourism.AdminUserTest",
+          "seconds": "0.135",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.auth.WechatClientTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "7afca0b37a8847febe525795f8bbe6dcbe92c636f03c8103b6a558eb7083ced5",
+      "cases": [
+        {
+          "name": "invalidAndReusedCodesReturnSanitized401",
+          "className": "cn.fujian.tourism.auth.WechatClientTest",
+          "seconds": "0.034",
+          "status": "PASS"
+        },
+        {
+          "name": "sendsOnlyServerCredentialsToFixedWechatEndpoint",
+          "className": "cn.fujian.tourism.auth.WechatClientTest",
+          "seconds": "0.005",
+          "status": "PASS"
+        },
+        {
+          "name": "timeoutAndTransportErrorsNeverExposeRequestUri",
+          "className": "cn.fujian.tourism.auth.WechatClientTest",
+          "seconds": "0.001",
+          "status": "PASS"
+        },
+        {
+          "name": "throttlingIsRetryable",
+          "className": "cn.fujian.tourism.auth.WechatClientTest",
+          "seconds": "0.001",
+          "status": "PASS"
+        },
+        {
+          "name": "badJsonMissingOpenidHttpFailureAndWechatErrorsAreUnavailable",
+          "className": "cn.fujian.tourism.auth.WechatClientTest",
+          "seconds": "0.004",
+          "status": "PASS"
+        },
+        {
+          "name": "missingCredentialsDoNotMakeNetworkCall",
+          "className": "cn.fujian.tourism.auth.WechatClientTest",
+          "seconds": "0.001",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.BehaviorTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "c97015c536760619c6310b055059f1d739d39572017de0298e22e4ced29b1794",
+      "cases": [
+        {
+          "name": "loggedUserIgnoresVisitorAndDisabledOrForgedIdentityCannotRecord",
+          "className": "cn.fujian.tourism.BehaviorTest",
+          "seconds": "0.116",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentReplayOfOneEventKeepsOneReceipt",
+          "className": "cn.fujian.tourism.BehaviorTest",
+          "seconds": "0.128",
+          "status": "PASS"
+        },
+        {
+          "name": "sameEventAndSameMinuteAreIdempotentAndNullReceiptNeverUpgrades",
+          "className": "cn.fujian.tourism.BehaviorTest",
+          "seconds": "0.097",
+          "status": "PASS"
+        },
+        {
+          "name": "hiddenTargetInvalidUuidAndUnknownFieldsAreRejectedThroughHttp",
+          "className": "cn.fujian.tourism.BehaviorTest",
+          "seconds": "0.097",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentUniqueEventsInOneMinuteCountExactlyOnce",
+          "className": "cn.fujian.tourism.BehaviorTest",
+          "seconds": "0.094",
+          "status": "PASS"
+        },
+        {
+          "name": "sameEventCannotChangeTargetOrSubject",
+          "className": "cn.fujian.tourism.BehaviorTest",
+          "seconds": "0.085",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.ContentTest",
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "72ff1d604346f0f68822874928e6aca111d774e45dda0ac11492f8eab75a3187",
+      "cases": [
+        {
+          "name": "listsOnlyPublishPublicContentAndSupportAdminFilters",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.373",
+          "status": "PASS"
+        },
+        {
+          "name": "publishedActivityCanLinkToPublishedScenicDetail",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.251",
+          "status": "PASS"
+        },
+        {
+          "name": "articleCrudPublicationAndPermanentMediaWork",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.19",
+          "status": "PASS"
+        },
+        {
+          "name": "activityRejectsInvalidDatesAssociationAndUnexpectedFields",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "staleVersionAndAuditFailurePreserveContentAndAssets",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.18",
+          "status": "PASS"
+        },
+        {
+          "name": "activityCrudAndExactPhaseBoundariesUseBusinessTime",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.172",
+          "status": "PASS"
+        },
+        {
+          "name": "contentReferencesProtectTemporaryFilesFromCleanupEvenWhenHidden",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.15",
+          "status": "PASS"
+        },
+        {
+          "name": "bodyImageOwnershipPurposeAndExternalSourcesCannotBeBound",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.146",
+          "status": "PASS"
+        },
+        {
+          "name": "sharedImageContextsAreIndependentAndUnboundOldLinksStopWorking",
+          "className": "cn.fujian.tourism.ContentTest",
+          "seconds": "0.169",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.DatabaseTransactionTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "a184b91e07af674840b6b3045cd9dc081abe7b25915e0a67397559145e728aa1",
+      "cases": [
+        {
+          "name": "jdbcWriteActuallyRollsBack",
+          "className": "cn.fujian.tourism.DatabaseTransactionTest",
+          "seconds": "0.007",
+          "status": "PASS"
+        },
+        {
+          "name": "annotationBasedCatalogWriteAlsoRollsBackOnAuditFailure",
+          "className": "cn.fujian.tourism.DatabaseTransactionTest",
+          "seconds": "0.008",
+          "status": "PASS"
+        },
+        {
+          "name": "auditFailureRollsBackPasswordAndSessionRevocationTogether",
+          "className": "cn.fujian.tourism.DatabaseTransactionTest",
+          "seconds": "0.289",
+          "status": "PASS"
+        },
+        {
+          "name": "jdbcAndMapperShareTheTransactionDataSource",
+          "className": "cn.fujian.tourism.DatabaseTransactionTest",
+          "seconds": "0.005",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M1ContractTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "da94f6a8f6c3789304bf884af369c058154de098223294e28fb74962636ce271",
+      "cases": [
+        {
+          "name": "taxonomyPagingPastFiftyAndLiteralSearchWork",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "versionConflictUserHistoryAndReadOnlyAuditHaveExactContract",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.135",
+          "status": "PASS"
+        },
+        {
+          "name": "roleBoundariesAndQueryTokenCannotBypassAuthentication",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.125",
+          "status": "PASS"
+        },
+        {
+          "name": "m1SchemaEnforcesStatusesDatesOwnersAndReferences",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.12",
+          "status": "PASS"
+        },
+        {
+          "name": "responseEnvelopeAndManualValidationAlwaysIncludeRecoverableDetails",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.174",
+          "status": "PASS"
+        },
+        {
+          "name": "authenticationRunsBeforePrivateBodyValidation",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.121",
+          "status": "PASS"
+        },
+        {
+          "name": "allFortyThreeM1EndpointsAreRegisteredToBusinessControllers",
+          "className": "cn.fujian.tourism.M1ContractTest",
+          "seconds": "0.116",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M2BookingTest",
+      "counts": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "449fa047af3e39cb877fd20ade6617c324eff8da5afbdbe1547295cad47b0b26",
+      "cases": [
+        {
+          "name": "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.193",
+          "status": "PASS"
+        },
+        {
+          "name": "allTicketAndOrderHttpRoutesHaveNormalBusinessFlows",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.342",
+          "status": "PASS"
+        },
+        {
+          "name": "createWritesOneSnapshotEncryptedPhoneLineAndEvent",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.15",
+          "status": "PASS"
+        },
+        {
+          "name": "allSixteenM2RoutesAreRegisteredAndAuthenticateBeforeMalformedBodies",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.184",
+          "status": "PASS"
+        },
+        {
+          "name": "failedPaymentAndAdminAuditRollBackEveryState",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "priceAndUnavailableDateHaveNoPartialOrderOrConsumedKey",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.147",
+          "status": "PASS"
+        },
+        {
+          "name": "phoneCipherUsesRandomNoncesAndBindsOrderAndOwner",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.136",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentSameKeyAndDifferentDatesHaveOneWinner",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.151",
+          "status": "PASS"
+        },
+        {
+          "name": "calendarBatchConflictsAndStockFloorRollbackEverything",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "payAndCancelReplaysChangeCountersAndEventsOnlyOnce",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.165",
+          "status": "PASS"
+        },
+        {
+          "name": "ticketHttpValidationAndAlreadyOrderedParentCannotChange",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "expiredCancelAlsoCommitsReleaseBefore409",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.142",
+          "status": "PASS"
+        },
+        {
+          "name": "transientFailureRetriesAtMostTwiceInFreshTransactions",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.256",
+          "status": "PASS"
+        },
+        {
+          "name": "failedJournalRollsBackOrderInventoryAndRequestKey",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.148",
+          "status": "PASS"
+        },
+        {
+          "name": "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "5.779",
+          "status": "PASS"
+        },
+        {
+          "name": "ticketOrderWindowQuantitiesAndMidnightExpiryHaveExactBoundaries",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "transactionUsesReadCommittedAndRollsBackRealJdbc",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.127",
+          "status": "PASS"
+        },
+        {
+          "name": "oneHundredUsersContendForTenTicketsAtOneBarrier",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.614",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.211",
+          "status": "PASS"
+        },
+        {
+          "name": "calendarsHaveUnconfiguredDatesAndEnforceWindowAndDuplicateDates",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.129",
+          "status": "PASS"
+        },
+        {
+          "name": "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.169",
+          "status": "PASS"
+        },
+        {
+          "name": "ordersCannotBeEditedArbitrarilyAndUserHistorySurvivesDisable",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "hiddenProductsBlockNewOrdersButSnapshotsStillProcess",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.14",
+          "status": "PASS"
+        },
+        {
+          "name": "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.135",
+          "status": "PASS"
+        },
+        {
+          "name": "sweepRecoversFailedOrderAndDoesNotStopOtherOrders",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.146",
+          "status": "PASS"
+        },
+        {
+          "name": "httpContractsIdentityFieldWhitelistAndMaskedLists",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "disableAndCreateSerializeOnSharedUserLock",
+          "className": "cn.fujian.tourism.M2BookingTest",
+          "seconds": "0.128",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M3HotelTest",
+      "counts": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "2cc9b7271c6f2649b7d151e2387602a3d7b4093cb3aecab7887ea1604be0327e",
+      "cases": [
+        {
+          "name": "concurrentOverlappingThreeNightBookingsNeverPartiallyOversell",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.262",
+          "status": "PASS"
+        },
+        {
+          "name": "wrongImagePurposeAndOwnerCannotBindHotelOrRoom",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.139",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentSameKeyDifferentStayHasOneWinner",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.146",
+          "status": "PASS"
+        },
+        {
+          "name": "allThirteenHotelHttpRoutesExecuteWithAuthenticationFirst",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.214",
+          "status": "PASS"
+        },
+        {
+          "name": "hotelIdempotencyIncludesEveryDateAndReplaysTerminalSnapshot",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.146",
+          "status": "PASS"
+        },
+        {
+          "name": "calendarBatchVersionConflictAndMixedHoldSoldFloorAreAtomic",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "publicVisibilityScenicFilterAndVersionedHotelEditing",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.143",
+          "status": "PASS"
+        },
+        {
+          "name": "eventFailureRollsBackAllNightsAndAllowsSameKeyRetry",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.144",
+          "status": "PASS"
+        },
+        {
+          "name": "hiddenAndDisabledProductsBlockNewButKeepSnapshotsProcessable",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "multiNightExpiryCommitsBeforeErrorAndIsReentrant",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.145",
+          "status": "PASS"
+        },
+        {
+          "name": "missingAndClosedNightsAreUnbookableWithoutFakePrice",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.139",
+          "status": "PASS"
+        },
+        {
+          "name": "changedNightReturnsCompleteNewPriceWithoutConsumingRequest",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "disabledUserCannotCreateAfterSharedLockSerializes",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.139",
+          "status": "PASS"
+        },
+        {
+          "name": "hotelOrderHttpHasHotelDatesStrictFieldsAndCrossUserIsolation",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.167",
+          "status": "PASS"
+        },
+        {
+          "name": "tc25AvailabilityAndCreateIdentifyMiddleNightWithoutPartialHolds",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.149",
+          "status": "PASS"
+        },
+        {
+          "name": "tc27ConfirmedCancellationBeforeAtAndAfterDeadline",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.174",
+          "status": "PASS"
+        },
+        {
+          "name": "hotelAndRoomMediaHonorVisibilityAndRetainPrivateReferences",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "tc26NightsQuantityAndLastNightWindowHaveExactBoundaries",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.149",
+          "status": "PASS"
+        },
+        {
+          "name": "fourteenNightsFiveRoomsCreateFourteenAtomicLines",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.163",
+          "status": "PASS"
+        },
+        {
+          "name": "laterStockAndAdminAuditFailuresRollbackEarlierNights",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "tc24ThreeDifferentNightsTwoRoomsLeaveCheckoutUntouched",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.143",
+          "status": "PASS"
+        },
+        {
+          "name": "roomPointLockUsesCompositeUniqueIndex",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.134",
+          "status": "PASS"
+        },
+        {
+          "name": "completeOnlyAtCheckoutNoonKeepsAllSoldAndAuditsOnce",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "tc27CreateDeadlineAndHoldClipAtCheckInFourteen",
+          "className": "cn.fujian.tourism.M3HotelTest",
+          "seconds": "0.15",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M4MediaMapTest",
+      "counts": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "77e4e2980c65d880a8f49675ed9c3c2f12775844f97e6b8e83642a7bf70af871",
+      "cases": [
+        {
+          "name": "audioOwnershipAndVisibilityFollowSpotAndStatus",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.145",
+          "status": "PASS"
+        },
+        {
+          "name": "routeFallsBackToOsrmWhenTencentQuotaExhausted",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.38",
+          "status": "PASS"
+        },
+        {
+          "name": "replacingAudioDisablesOldAssetOnlyWhenUnreferenced",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.13",
+          "status": "PASS"
+        },
+        {
+          "name": "routeRejectsBadInputBeforeCallingUpstream",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.122",
+          "status": "PASS"
+        },
+        {
+          "name": "officialPolylineRejectsOddNonNumericAndOutOfBoundsCoordinates",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "1.191",
+          "status": "PASS"
+        },
+        {
+          "name": "mediaLinkSupportsRangeAndExpiresWithSignedMessage",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.133",
+          "status": "PASS"
+        },
+        {
+          "name": "routeMapsUpstreamFailuresWithoutLeakingKey",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "2.066",
+          "status": "PASS"
+        },
+        {
+          "name": "mapStopsAtTwoHundredMarkers",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.294",
+          "status": "PASS"
+        },
+        {
+          "name": "audioMetaReadsRealDurationAndRejectsDisguisedFiles",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.131",
+          "status": "PASS"
+        },
+        {
+          "name": "mapBoundsAreAllOrNothingAndOnlyPublishedSpots",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.118",
+          "status": "PASS"
+        },
+        {
+          "name": "routeParsesTencentContractAndConvertsUnits",
+          "className": "cn.fujian.tourism.M4MediaMapTest",
+          "seconds": "0.534",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M5AnalyticsTest",
+      "counts": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "edf726b359da2983a1c9d12502d940576a1bb327e8f210f349dbe2b04993bb21",
+      "cases": [
+        {
+          "name": "userDailyIgnoresAnonymousAndNullReceiptAndFillsEmptyDays",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.069",
+          "status": "PASS"
+        },
+        {
+          "name": "datesTypesAndPaginationAreValidated",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.061",
+          "status": "PASS"
+        },
+        {
+          "name": "logsFilterPageAndHideSensitiveSummaryFields",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.062",
+          "status": "PASS"
+        },
+        {
+          "name": "multiTagWeightsAreSharedAndDisabledTagsDoNotContribute",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.064",
+          "status": "PASS"
+        },
+        {
+          "name": "adminRoutesRejectAnonymousAndUserAndOptionalIdentityIsValidated",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.086",
+          "status": "PASS"
+        },
+        {
+          "name": "amountsUseConfirmationDateAndKeepCancelledConfirmationHistory",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.064",
+          "status": "PASS"
+        },
+        {
+          "name": "anonymousHeatDoesNotCreatePersonalPreferenceAndHiddenSourceStillContributes",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.061",
+          "status": "PASS"
+        },
+        {
+          "name": "viewingFavoriteAndCancellationChangeExplainableScores",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.062",
+          "status": "PASS"
+        },
+        {
+          "name": "thirtyDayHalfOpenWindowAndDailyCapExcludeNullReceipts",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.063",
+          "status": "PASS"
+        },
+        {
+          "name": "coldStartAndZeroHeatHaveStableDiscoveryAndPublishedOnly",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.06",
+          "status": "PASS"
+        },
+        {
+          "name": "noteViewsReuseEventReceiptAndMinuteDedupe",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.062",
+          "status": "PASS"
+        },
+        {
+          "name": "heatIsRecomputableWithWindowAndOnlyPublicCandidates",
+          "className": "cn.fujian.tourism.M5AnalyticsTest",
+          "seconds": "0.059",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M5CommunityTest",
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "4b926c71503a99090f6141a76abbfc2359deca51728a24ccf7a688530725e640",
+      "cases": [
+        {
+          "name": "reviewVersionConflictDoesNotPublishNewerDraft",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.093",
+          "status": "PASS"
+        },
+        {
+          "name": "likeUsesExplicitTargetStateAndHiddenNoteOnlyAllowsCleanup",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.084",
+          "status": "PASS"
+        },
+        {
+          "name": "imagesMustBelongToAuthorAndOnlyAuthorCanOperate",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.087",
+          "status": "PASS"
+        },
+        {
+          "name": "commentsArePendingUntilApprovedAndFollowParentVisibility",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.088",
+          "status": "PASS"
+        },
+        {
+          "name": "adminQueueFiltersAndDetailExposeVersionAndSubmittedAt",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.079",
+          "status": "PASS"
+        },
+        {
+          "name": "hiddenNoteIsNotPublicCannotBeEditedAndDeleteIsTerminal",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.083",
+          "status": "PASS"
+        },
+        {
+          "name": "httpContractRejectsMissingVersionUnknownFieldsAndAdminToken",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.151",
+          "status": "PASS"
+        },
+        {
+          "name": "draftAllowsEmptyButSubmitEnforcesTitleAndContent",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.08",
+          "status": "PASS"
+        },
+        {
+          "name": "favoritesAreIdempotentAndKeepHiddenSpotVisibleAsUnavailable",
+          "className": "cn.fujian.tourism.M5CommunityTest",
+          "seconds": "0.076",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.M6ContractMatrixTest",
+      "counts": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "b7566a9e34d042da787bff32ac704c06b97d044bad0946f0f057ed007caa9946",
+      "cases": [
+        {
+          "name": "completeMatrix(Endpoint)[1]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.169",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[2]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[3]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[4]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.151",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[5]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[6]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[7]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[8]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[9]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[10]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[11]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[12]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[13]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[14]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[15]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[16]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[17]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[18]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.167",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[19]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[20]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.172",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[21]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[22]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[23]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[24]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[25]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[26]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[27]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[28]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[29]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[30]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[31]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[32]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[33]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[34]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[35]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[36]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[37]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[38]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[39]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[40]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[41]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[42]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.169",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[43]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[44]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[45]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.206",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[46]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.152",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[47]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.15",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[48]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.366",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[49]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[50]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[51]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[52]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[53]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[54]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[55]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.165",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[56]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.183",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[57]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.168",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[58]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[59]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[60]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[61]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[62]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[63]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.153",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[64]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[65]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[66]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[67]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.166",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[68]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[69]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[70]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.168",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[71]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[72]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[73]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.17",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[74]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.165",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[75]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[76]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[77]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[78]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[79]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[80]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[81]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[82]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[83]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[84]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[85]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[86]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[87]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.166",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[88]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.164",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[89]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[90]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.162",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[91]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.154",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[92]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[93]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[94]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[95]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.16",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[96]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.156",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[97]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.163",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[98]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[99]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.155",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[100]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.161",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[101]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.163",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[102]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.159",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[103]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.157",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[104]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[105]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        },
+        {
+          "name": "completeMatrix(Endpoint)[106]",
+          "className": "cn.fujian.tourism.M6ContractMatrixTest",
+          "seconds": "0.158",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.MediaCleanupTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "1f7f79c310497bb1a4b2c36841813e17184d9e259b6e9894d38e486fb5f032a7",
+      "cases": [
+        {
+          "name": "unsupportedPurposeAndUnsafePathAreSkipped",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.08",
+          "status": "PASS"
+        },
+        {
+          "name": "oldUnusedTempIsPurgedIdempotently",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.07",
+          "status": "PASS"
+        },
+        {
+          "name": "bindingHoldsAssetLockUntilReferenceCommits",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.284",
+          "status": "PASS"
+        },
+        {
+          "name": "youngTempAndOldActiveAreProtected",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.062",
+          "status": "PASS"
+        },
+        {
+          "name": "unfinishedDeletionCanResumeAfterRestart",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.066",
+          "status": "PASS"
+        },
+        {
+          "name": "cleanupCommitCannotBeUndoneByOuterRollback",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.07",
+          "status": "PASS"
+        },
+        {
+          "name": "draftAndHiddenReferencesProtectCoverAndGallery",
+          "className": "cn.fujian.tourism.MediaCleanupTest",
+          "seconds": "0.074",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.MediaScheduleTest",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "d985784b6f6f073c2c8bb14f4dc9d324380ca32b45331f6cd34127d6f1792449",
+      "cases": [
+        {
+          "name": "realScheduledWorkerPurgesOldFixtureWithoutCallingSweepDirectly",
+          "className": "cn.fujian.tourism.MediaScheduleTest",
+          "seconds": "0.601",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.UserMediaCleanupTest",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "fad73685d3fe7ce576dec5bda8d78c0966aad77e39cc7e5ca1b7764323c95c3f",
+      "cases": [
+        {
+          "name": "expiredDeletedUserFileCanResumePurge",
+          "className": "cn.fujian.tourism.UserMediaCleanupTest",
+          "seconds": "0.015",
+          "status": "PASS"
+        },
+        {
+          "name": "oldUnusedAvatarAndNoteImagesArePurgedButYoungFilesRemain",
+          "className": "cn.fujian.tourism.UserMediaCleanupTest",
+          "seconds": "0.024",
+          "status": "PASS"
+        },
+        {
+          "name": "currentAvatarReferenceProtectsFileEvenIfTemporarilyMarkedTemp",
+          "className": "cn.fujian.tourism.UserMediaCleanupTest",
+          "seconds": "0.014",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "cn.fujian.tourism.WechatUserTest",
+      "counts": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rawXmlSha256": "37fd697cbbbc03820b4bbfe03364cf9dc7a508f5e2062a8f23a9c4073bdeab75",
+      "cases": [
+        {
+          "name": "userUploadAccessAndSignedScopeCannotCrossOwnersOrRoles",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.137",
+          "status": "PASS"
+        },
+        {
+          "name": "openidCaseRemainsDistinct",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.007",
+          "status": "PASS"
+        },
+        {
+          "name": "disabledExpiredAndForgedSessionsAreRejected",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.011",
+          "status": "PASS"
+        },
+        {
+          "name": "logoutRevokesOnlyCurrentSessionAndReplaySucceeds",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.01",
+          "status": "PASS"
+        },
+        {
+          "name": "upstreamFailureCreatesNeitherUserNorSession",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.005",
+          "status": "PASS"
+        },
+        {
+          "name": "avatarMustBeOwnedAndPurposeCorrectAndFailureIsAtomic",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.023",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentFirstLoginCreatesExactlyOneUser",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.01",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidInputsNeverCallWechatOrChangeProfile",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.018",
+          "status": "PASS"
+        },
+        {
+          "name": "avatarUploadAndProfileBindingWorkThroughHttpRoutes",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.016",
+          "status": "PASS"
+        },
+        {
+          "name": "loginReturnsSevenDayOpaqueSessionAndOnlyPublicProfile",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.008",
+          "status": "PASS"
+        },
+        {
+          "name": "roleBoundaryAndOptionalAuthenticationAreEnforced",
+          "className": "cn.fujian.tourism.WechatUserTest",
+          "seconds": "0.122",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 253,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "javaVersions": [
+    "17.0.20.1"
+  ],
+  "reportCount": 16
+}

@@ -1,0 +1,299 @@
+{
+  "runId": "20261108T212931+0800-f274d2ad",
+  "uiAttempt": "after_capture",
+  "at": "2026-11-08T21:47:39.260836+08:00",
+  "complete": false,
+  "strictRangeScenarioPassed": false,
+  "checks": [
+    {
+      "name": "原始截图失败与延续及运行退出码分别保留",
+      "passed": true,
+      "evidence": {
+        "originalUiExitCode": 1,
+        "continuedUiExitCode": 0,
+        "runtimeExitCode": 0
+      }
+    },
+    {
+      "name": "延续业务检查完成但截图与严格Range仍未宣称通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "三份报告运行号一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生驱动执行源码匹配",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "截图超时失败原件及完整前缀保留，同一A实例延续来源匹配",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "运行源码及生产组件执行期间保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生副本使用相同生产组件 index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生副本使用相同生产组件 index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生副本使用相同生产组件 index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生副本使用相同生产组件 index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "复用用户已信任目录的执行来源明确",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "复用前源副本及实际执行目录全部文件逐字一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实1200秒单次编码faststart并完整解码",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原始合成素材及实际编码器摘要保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "同一景点三个独立真实媒体资产",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初始列表为真实实时响应并含三条安全描述符元数据",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初始签名实际保持600秒而非缩短TTL",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初次媒体请求与初始描述符逐字摘要一致 A",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初次媒体请求与初始描述符逐字摘要一致 B",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初次媒体请求与初始描述符逐字摘要一致 C",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "同一A原生context真实自然播放超过600秒",
+      "passed": true,
+      "evidence": {
+        "wallElapsedSeconds": 610.785,
+        "monotonicElapsedSeconds": 610.7851374,
+        "samples": 76,
+        "nativeSeconds": 612.8986666666667
+      }
+    },
+    {
+      "name": "A明确为完整下载缓存路径",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "A自然过期后拖动至19分钟且真实推进",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "未请求过的原始签名自然过期并取得真实401 B",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实新签名恢复成功且完整传输 B",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "同一播放实例观察原生error/onPlay及恢复后推进 B",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "未请求过的原始签名自然过期并取得真实401 C",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实新签名恢复成功且完整传输 C",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "同一播放实例观察原生error/onPlay及恢复后推进 C",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "一次列表503故障明确标为注入且不虚构上游响应",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "除一次注入外所有列表均实时成功且没有旧描述符回放",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "离页停止原生播放并释放组件引用",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮截图缺失明确记录，不冒称六图齐备或视觉验收通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常收尾网络原件与私有记录相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立业务服务均正常停止",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听释放 7144",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听释放 18097",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听释放 18098",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立MySQL日志包含正常关闭",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体全树保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主稳定运行包未替换",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务实际HTTP200 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务实际HTTP200 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "scope": "read-only artifact/SQL-state audit of Windows cached long playback and cold natural-expiry retry; not same-stream uncached Range or phone QA; functional/provenance audit only; original capture timeout and missing visual evidence retained",
+  "sourceSha256": "6a0e040863bfab1a67019fd4b3453e37a1300cc66fbab359b7c972cb0d5995bd",
+  "evidenceSha256": {
+    "M6_TC31_长音频自然等待与重试_20261108T212931+0800-f274d2ad_after_capture.json": "c0b8f35fcb384fdc59418e40316ddd22ff97e1ae8b5b41c2469f6d0661fba40d",
+    "M6_TC16_TC31_网络与隔离_20261108T212931+0800-f274d2ad.json": "8d83462bb43686dfb02a88255ad8dc82795cd59efee31d7184fe0698207ec936",
+    "M6_TC31_长音频自然等待与重试_20261108T212931+0800-f274d2ad_final.json": "afd9e76643ce72947e22d71be7d41cd95929c612fe9cfb671da023100be4bd76",
+    "gui-execution-manifest.json": "f057109eca18a03c5642d056c60d99fe093c0560b61464900c5fdc7ccc66bc03"
+  },
+  "terminalObservations": {
+    "runtimeExitCode": 0,
+    "uiExitCode": 0,
+    "originalUiExitCode": 1,
+    "cleanupExitCode": null,
+    "source": "Observed exec94868 exit1 chunkc8bffb; same-live-A continuation exec65402 exit0 chunk1ce412; ending exec72889 exit0 chunkda30ea; runtime exec45217 normal STOP exit0 chunk3c3f93"
+  },
+  "recorderRecovery": {
+    "originalFile": "M6_TC31_长音频自然等待与重试_20261108T212931+0800-f274d2ad_final.json",
+    "resumedAt": "2026-11-08T13:44:37.741Z",
+    "note": "Same live component continued; original recorder failure remains failed"
+  },
+  "missingVisualEvidence": [
+    "长音频自然超过十分钟",
+    "长音频拖动后真实进度",
+    "自然过期自动恢复",
+    "过期后取链失败提示",
+    "手动重试重新取链成功",
+    "长音频离页首页"
+  ],
+  "coldNaturalExpiry": {
+    "B": {
+      "expiredRequestId": "85d121f890a2411bba94ce87b6e3adbb",
+      "secondsAfterExpiry": 231.83357071876526,
+      "freshRequests": 1,
+      "nativeRecoverySamples": 6
+    },
+    "C": {
+      "expiredRequestId": "e447d1114c1041e38127e0268ce3fec0",
+      "secondsAfterExpiry": 241.06428694725037,
+      "freshRequests": 1,
+      "nativeRecoverySamples": 6
+    }
+  },
+  "SDKVersion": "3.17.5",
+  "nativeSamples": 136,
+  "limits": [
+    "Windows desktop full-transfer cached long playback only",
+    "Cold B/C natural expiry uses original descriptors but separate playback instances",
+    "One U14 HTTP503 is explicitly injected to test manual retry",
+    "No same-stream uncached Range-expiry or Android/iOS acceptance",
+    "Screenshot file/hash verification does not replace visual QA",
+    "Six screenshots missing after actual capture timeout; functional audit exit 0 does not close visual evidence or TC31"
+  ],
+  "auditCompleted": true,
+  "functionalAuditPassed": true,
+  "visualEvidenceComplete": false,
+  "overallObjectiveAchieved": false
+}

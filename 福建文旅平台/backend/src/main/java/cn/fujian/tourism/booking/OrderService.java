@@ -1,0 +1,169 @@
+package cn.fujian.tourism.booking;
+
+import cn.fujian.tourism.auth.AuthService;
+import cn.fujian.tourism.catalog.CatalogService;
+import cn.fujian.tourism.common.*;
+import cn.fujian.tourism.media.MediaService;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.validation.constraints.*;
+import java.nio.charset.StandardCharsets;
+import java.time.*;
+import java.util.*;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import static cn.fujian.tourism.booking.TicketService.*;
+
+@Service
+public class OrderService {
+    private final JdbcTemplate db;private final BookingTransactions tx;private final TicketService tickets;private final CatalogService catalog;
+    private final ObjectMapper json;private final BusinessClock clock;private final PhoneCipher phones;private final Audit audit;private final MediaService media;private final boolean demo;
+    private final HotelService hotels;private final OrderJournal journal;private final int holdMinutes,maxQuantity;
+    public OrderService(JdbcTemplate db,BookingTransactions tx,TicketService tickets,CatalogService catalog,ObjectMapper json,BusinessClock clock,PhoneCipher phones,Audit audit,MediaService media,OrderJournal journal,HotelService hotels,@Value("${app.demo-payment-enabled:false}") boolean demo,@Value("${app.booking-hold-minutes:15}") int holdMinutes,@Value("${app.booking-max-quantity:5}") int maxQuantity){this.db=db;this.tx=tx;this.tickets=tickets;this.catalog=catalog;this.json=json;this.clock=clock;this.phones=phones;this.audit=audit;this.media=media;this.demo=demo;this.journal=journal;this.hotels=hotels;this.holdMinutes=holdMinutes;this.maxQuantity=maxQuantity;if(holdMinutes<1||holdMinutes>60||maxQuantity<1||maxQuantity>5)throw new IllegalArgumentException("预订配置超出支持范围");}
+    public record OrderCreate(
+        @NotBlank @Pattern(regexp="(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}") String clientRequestId,
+        @NotBlank @Pattern(regexp="TICKET|HOTEL") String orderType,
+        String ticketProductId,LocalDate useDate,String roomTypeId,LocalDate checkIn,LocalDate checkOut,
+        @NotNull @Min(1) @Max(5) Integer quantity,@NotBlank @Size(max=32) String contactName,
+        @NotBlank @Pattern(regexp="1[3-9][0-9]{9}") String contactPhone,@NotNull @Min(0) @Max(7000000000L) Long expectedAmountCents){}
+    public record CancelWrite(@Size(max=255) String reason){}
+    public record CompleteWrite(@NotBlank @Size(max=255) String reason){}
+    public record Created(String orderNo,boolean created){}
+    private static Problem conflict(String message){return new Problem(409,"STATE_CONFLICT",message);}
+    private static Problem expired(){return new Problem(409,"ORDER_EXPIRED","订单已过支付截止，库存占用已释放");}
+    private String encode(Object value){try{return json.writeValueAsString(value);}catch(Exception e){throw new IllegalStateException(e);}}
+    private Map<String,Object> snapshot(Map<String,Object> row){try{return json.readValue(row.get("product_snapshot").toString(),new TypeReference<LinkedHashMap<String,Object>>(){});}catch(Exception e){throw new IllegalStateException(e);}}
+    private static LocalDateTime time(Object value){return value instanceof LocalDateTime t?t:((java.sql.Timestamp)value).toLocalDateTime();}
+    private String hash(OrderCreate in){
+        var fields="HOTEL".equals(in.orderType())?Arrays.asList(in.orderType(),Long.toString(CatalogService.id(in.roomTypeId())),in.checkIn().toString(),in.checkOut().toString(),in.quantity(),in.contactName().trim(),in.contactPhone(),in.expectedAmountCents()):Arrays.asList(in.orderType(),Long.toString(CatalogService.id(in.ticketProductId())),in.useDate().toString(),in.quantity(),in.contactName().trim(),in.contactPhone(),in.expectedAmountCents());
+        return AuthService.sha(encode(fields).getBytes(StandardCharsets.UTF_8));
+    }
+    private static LocalDateTime completeAt(Map<String,Object> row){return "HOTEL".equals(row.get("order_type"))?day(row.get("check_out")).atTime(12,0):day(row.get("use_date")).atStartOfDay();}
+    private void enabledUser(Map<String,Object> identity){
+        long user=AuthService.id(identity);var account=one(db.queryForList("SELECT status FROM app_user WHERE id=? FOR SHARE",user));
+        if(!"ENABLED".equals(account.get("status")))throw new Problem(403,"ACCOUNT_DISABLED","账号已停用");
+        if(db.queryForObject("SELECT COUNT(*) FROM auth_session WHERE id=? AND user_id=? AND subject_type='USER' AND revoked_at IS NULL AND expires_at>?",Integer.class,identity.get("session_id"),user,Api.now())==0)throw new Problem(401,"UNAUTHENTICATED","请重新登录");
+    }
+    private Created replay(long user,String request,String hash){var rows=db.queryForList("SELECT order_no,request_hash FROM booking_order WHERE user_id=? AND client_request_id=?",user,request);if(rows.isEmpty())return null;if(!hash.equals(rows.get(0).get("request_hash")))throw new Problem(409,"IDEMPOTENCY_CONFLICT","同一请求号的预订内容不一致");return new Created(rows.get(0).get("order_no").toString(),false);}
+    public Created create(OrderCreate in,Map<String,Object> identity){
+        if("HOTEL".equals(in.orderType()))return createHotel(in,identity);
+        if(!"TICKET".equals(in.orderType()))throw Problem.invalid("订单类型不正确");
+        if(in.ticketProductId()==null||in.useDate()==null||in.roomTypeId()!=null||in.checkIn()!=null||in.checkOut()!=null)throw Problem.invalid("门票预订字段组合不正确");
+        if(in.contactName().trim().isEmpty()||in.contactName().chars().anyMatch(Character::isISOControl))throw Problem.invalid("请填写有效联系人姓名");
+        if(in.quantity()>maxQuantity)throw Problem.invalid("购买数量超过当前单次上限");
+        long user=AuthService.id(identity),productId=CatalogService.id(in.ticketProductId());String key=in.clientRequestId().toLowerCase(Locale.ROOT),hash=hash(in);
+        try {return tx.run(()->{
+            enabledUser(identity);var prior=replay(user,key,hash);if(prior!=null)return prior;
+            var observed=tickets.product(productId);long scenicId=number(observed,"scenic_id");var scenic=tickets.parent(scenicId,true);var product=tickets.lockProduct(productId,scenicId);
+            if(!"PUBLISHED".equals(scenic.get("status"))||!"ENABLED".equals(product.get("status")))throw Problem.missing();
+            var stockRows=db.queryForList("SELECT * FROM ticket_inventory WHERE ticket_product_id=? AND use_date=? FOR UPDATE",productId,in.useDate());
+            // 取得库存锁后重读幂等键，先处理已成功提交的同号请求，再判断库存。
+            prior=replay(user,key,hash);if(prior!=null)return prior;
+            var now=clock.now();tickets.window(in.useDate());var deadline=in.useDate().atStartOfDay();if(!now.isBefore(deadline))throw new Problem(409,"DEADLINE_PASSED","已超过该日期的门票预订截止");
+            if(stockRows.isEmpty())throw insufficient(in.useDate());var stock=stockRows.get(0);
+            if(!"OPEN".equals(stock.get("sale_status"))||number(stock,"total_count")-number(stock,"held_count")-number(stock,"sold_count")<in.quantity())throw insufficient(in.useDate());
+            long amount=Math.multiplyExact(number(stock,"price_cents"),in.quantity());
+            if(amount!=in.expectedAmountCents())throw new Problem(409,"PRICE_CHANGED","价格已变化，请重新查看并确认",Map.of("currentAmountCents",amount,"priceLines",List.of(Map.of("date",in.useDate().toString(),"unitPriceCents",stock.get("price_cents"),"quantity",in.quantity(),"subtotalCents",amount))));
+            String orderNo="T"+UUID.randomUUID().toString().replace("-","");
+            var snapshot=Map.of("resourceName",scenic.get("name"),"productName",product.get("name"),"address",scenic.get("address"),"coverAssetId",scenic.get("cover_asset_id").toString(),"unitLabel","份","cancelPolicyText","演示预订：使用日00:00前可取消，取消不涉及真实退款。","scenicId",Long.toString(scenicId));
+            var expiry=now.plusMinutes(holdMinutes).isBefore(deadline)?now.plusMinutes(holdMinutes):deadline;byte[] cipher=phones.encrypt(in.contactPhone(),orderNo,user);var stamp=now.withNano(0);
+            long orderId=catalog.insert("INSERT INTO booking_order(order_no,user_id,client_request_id,request_hash,order_type,ticket_product_id,use_date,quantity,amount_cents,product_snapshot,contact_name,contact_phone_cipher,phone_key_version,contact_phone_last4,expires_at,cancel_deadline,created_at,updated_at) VALUES (?,?,?,?,'TICKET',?,?,?,?,?,?,?,'v1',?,?,?,?,?)",Arrays.asList(orderNo,user,key,hash,productId,in.useDate(),in.quantity(),amount,encode(snapshot),in.contactName().trim(),cipher,in.contactPhone().substring(7),expiry.withNano(0),deadline,stamp,stamp));
+            db.update("UPDATE ticket_inventory SET held_count=held_count+?,updated_at=?,version=version+1 WHERE id=?",in.quantity(),stamp,stock.get("id"));
+            db.update("INSERT INTO order_inventory(order_id,ticket_inventory_id,inventory_date,quantity,unit_price_cents,created_at,updated_at) VALUES (?,?,?,?,?,?,?)",orderId,stock.get("id"),in.useDate(),in.quantity(),stock.get("price_cents"),stamp,stamp);
+            event(orderId,null,"PENDING_PAYMENT","CREATE","USER",user,null,stamp);return new Created(orderNo,true);
+        });}catch(DuplicateKeyException race){var prior=replay(user,key,hash);if(prior!=null)return prior;throw race;}
+    }
+    private Created createHotel(OrderCreate in,Map<String,Object> identity){
+        if(in.roomTypeId()==null||in.checkIn()==null||in.checkOut()==null||in.ticketProductId()!=null||in.useDate()!=null)throw Problem.invalid("酒店预订字段组合不正确");
+        if(in.contactName().trim().isEmpty()||in.contactName().chars().anyMatch(Character::isISOControl))throw Problem.invalid("请填写有效联系人姓名");
+        if(in.quantity()>maxQuantity)throw Problem.invalid("预订间数超过当前上限");
+        long user=AuthService.id(identity),roomId=CatalogService.id(in.roomTypeId());String key=in.clientRequestId().toLowerCase(Locale.ROOT),hash=hash(in);
+        try{return tx.run(()->{
+            enabledUser(identity);var prior=replay(user,key,hash);if(prior!=null)return prior;
+            var observed=hotels.room(roomId);long hotelId=number(observed,"hotel_id");var hotel=hotels.hotel(hotelId,true);var room=hotels.lockRoom(roomId,hotelId);
+            if(!"PUBLISHED".equals(hotel.get("status"))||!"ENABLED".equals(room.get("status")))throw Problem.missing();
+            hotels.stay(in.checkIn(),in.checkOut(),in.quantity());var stocks=new ArrayList<Map<String,Object>>();var missing=new ArrayList<String>();
+            // 对每个住宿日执行唯一键点查，严格按日期升序取得全部房量锁；离店日不参与。
+            for(var d=in.checkIn();d.isBefore(in.checkOut());d=d.plusDays(1)){
+                var rows=db.queryForList("SELECT * FROM room_inventory WHERE room_type_id=? AND stay_date=? FOR UPDATE",roomId,d);
+                if(rows.isEmpty()){missing.add(d.toString());continue;}var stock=rows.get(0);stocks.add(stock);
+                if(!"OPEN".equals(stock.get("sale_status"))||number(stock,"total_count")-number(stock,"held_count")-number(stock,"sold_count")<in.quantity())missing.add(d.toString());
+            }
+            prior=replay(user,key,hash);if(prior!=null)return prior;
+            var now=clock.now();hotels.stay(in.checkIn(),in.checkOut(),in.quantity());var deadline=in.checkIn().atTime(14,0);if(!now.isBefore(deadline))throw new Problem(409,"DEADLINE_PASSED","已超过入住日14:00预订截止");
+            if(!missing.isEmpty())throw new Problem(409,"STOCK_INSUFFICIENT","部分住宿日期可售房间不足",Map.of("unavailableDates",missing));
+            long amount=0;var priceLines=new ArrayList<Map<String,Object>>();for(var stock:stocks){long subtotal=Math.multiplyExact(number(stock,"price_cents"),in.quantity());amount=Math.addExact(amount,subtotal);priceLines.add(Map.of("date",stock.get("stay_date").toString(),"unitPriceCents",stock.get("price_cents"),"quantity",in.quantity(),"subtotalCents",subtotal));}
+            if(amount!=in.expectedAmountCents())throw new Problem(409,"PRICE_CHANGED","住宿价格已变化，请重新查看并确认",Map.of("currentAmountCents",amount,"priceLines",priceLines));
+            String orderNo="H"+UUID.randomUUID().toString().replace("-","");Object cover=room.get("cover_asset_id")==null?hotel.get("cover_asset_id"):room.get("cover_asset_id");
+            var snap=new LinkedHashMap<String,Object>();snap.put("resourceName",hotel.get("name"));snap.put("productName",room.get("name"));snap.put("address",hotel.get("address"));snap.put("coverAssetId",cover.toString());snap.put("hotelId",Long.toString(hotelId));snap.put("roomTypeId",Long.toString(roomId));snap.put("coverScope",room.get("cover_asset_id")==null?"PUBLIC_HOTEL":"PUBLIC_ROOM");snap.put("unitLabel","间");snap.put("bedDescription",room.get("bed_description"));snap.put("maxGuests",room.get("max_guests"));snap.put("facilities",room.get("facilities"));snap.put("cancelPolicyText","演示住宿：入住日14:00前可取消，不涉及真实退款或入住凭证。");
+            var expiry=now.plusMinutes(holdMinutes).isBefore(deadline)?now.plusMinutes(holdMinutes):deadline;var stamp=now.withNano(0);var cipher=phones.encrypt(in.contactPhone(),orderNo,user);
+            long id=catalog.insert("INSERT INTO booking_order(order_no,user_id,client_request_id,request_hash,order_type,room_type_id,check_in,check_out,quantity,amount_cents,product_snapshot,contact_name,contact_phone_cipher,phone_key_version,contact_phone_last4,expires_at,cancel_deadline,created_at,updated_at) VALUES (?,?,?,?,'HOTEL',?,?,?,?,?,?,?,?,'v1',?,?,?,?,?)",Arrays.asList(orderNo,user,key,hash,roomId,in.checkIn(),in.checkOut(),in.quantity(),amount,encode(snap),in.contactName().trim(),cipher,in.contactPhone().substring(7),expiry.withNano(0),deadline,stamp,stamp));
+            for(var stock:stocks){db.update("UPDATE room_inventory SET held_count=held_count+?,updated_at=?,version=version+1 WHERE id=?",in.quantity(),stamp,stock.get("id"));db.update("INSERT INTO order_inventory(order_id,room_inventory_id,inventory_date,quantity,unit_price_cents,created_at,updated_at) VALUES (?,?,?,?,?,?,?)",id,stock.get("id"),stock.get("stay_date"),in.quantity(),stock.get("price_cents"),stamp,stamp);}
+            event(id,null,"PENDING_PAYMENT","CREATE","USER",user,null,stamp);return new Created(orderNo,true);
+        });}catch(DuplicateKeyException race){var prior=replay(user,key,hash);if(prior!=null)return prior;throw race;}
+    }
+    private Problem insufficient(LocalDate date){return new Problem(409,"STOCK_INSUFFICIENT","所选日期可售门票不足",Map.of("unavailableDates",List.of(date.toString())));}
+    private Map<String,Object> order(String number,Long user,boolean lock){if(number==null||!number.matches("[A-Za-z0-9-]{1,40}"))throw Problem.invalid("订单编号不正确");return one(db.queryForList("SELECT * FROM booking_order WHERE order_no=?"+(user==null?"":" AND user_id=?")+(lock?" FOR UPDATE":""),user==null?new Object[]{number}:new Object[]{number,user}));}
+    public Map<String,Object> detail(String number,Long user){return tx.run(()->view(order(number,user,true),true,user==null));}
+    private Map<String,Object> actions(Map<String,Object> row,boolean admin){var now=clock.now();String state=row.get("status").toString();boolean pending=state.equals("PENDING_PAYMENT")&&now.isBefore(time(row.get("expires_at")));var actions=new LinkedHashMap<String,Object>();actions.put("demoPay",!admin&&demo&&pending);actions.put("cancel",pending||state.equals("CONFIRMED")&&now.isBefore(time(row.get("cancel_deadline"))));if(admin)actions.put("complete",state.equals("CONFIRMED")&&!now.isBefore(completeAt(row)));return actions;}
+    private Map<String,Object> view(Map<String,Object> row,boolean detail,boolean admin){
+        var out=new LinkedHashMap<String,Object>();var snap=snapshot(row);long id=number(row,"id");
+        out.put("orderNo",row.get("order_no"));out.put("orderType",row.get("order_type"));out.put("resourceName",snap.get("resourceName"));out.put("productName",snap.get("productName"));out.put("coverUrl",null);
+        // 快照仍可读；下架或已更换的封面以客户端通用占位展示，不扩展公开媒体权限。
+        Object scenic=snap.get("scenicId"),asset=snap.get("coverAssetId");if(scenic!=null&&asset!=null&&db.queryForObject("SELECT COUNT(*) FROM scenic_spot WHERE id=? AND status='PUBLISHED' AND cover_asset_id=?",Integer.class,scenic,asset)>0)out.put("coverUrl",media.link(CatalogService.id(asset.toString()),"PUBLIC",0,CatalogService.id(scenic.toString())));
+        if("HOTEL".equals(row.get("order_type"))&&asset!=null){Object hotel=snap.get("hotelId"),room=snap.get("roomTypeId");String scope=Objects.toString(snap.get("coverScope"),"PUBLIC_HOTEL");boolean visible=hotel!=null&&db.queryForObject("SELECT COUNT(*) FROM hotel WHERE id=? AND status='PUBLISHED'",Integer.class,hotel)>0;
+            if(visible&&scope.equals("PUBLIC_ROOM"))visible=room!=null&&db.queryForObject("SELECT COUNT(*) FROM room_type WHERE id=? AND hotel_id=? AND status='ENABLED' AND cover_asset_id=?",Integer.class,room,hotel,asset)>0;
+            else if(visible)visible=db.queryForObject("SELECT COUNT(*) FROM hotel WHERE id=? AND (cover_asset_id=? OR JSON_CONTAINS(gallery_asset_ids,JSON_QUOTE(?)))",Integer.class,hotel,asset,asset.toString())>0;
+            if(visible)out.put("coverUrl",media.link(CatalogService.id(asset.toString()),scope,0,CatalogService.id((scope.equals("PUBLIC_ROOM")?room:hotel).toString())));
+        }
+        out.put("quantity",row.get("quantity"));out.put("amountCents",row.get("amount_cents"));out.put("status",row.get("status"));out.put("paymentMode",row.get("payment_mode"));if("HOTEL".equals(row.get("order_type"))){out.put("checkIn",row.get("check_in").toString());out.put("checkOut",row.get("check_out").toString());out.put("nightCount",java.time.temporal.ChronoUnit.DAYS.between(day(row.get("check_in")),day(row.get("check_out"))));}else out.put("useDate",row.get("use_date").toString());out.put("contactPhoneMasked","*******"+row.get("contact_phone_last4"));out.put("allowedActions",actions(row,admin));out.put("createdAt",Api.date(row.get("created_at")));out.put("expiresAt",Api.date(row.get("expires_at")));
+        if(admin)out.put("userId",row.get("user_id").toString());
+        if(detail){out.put("productSnapshot",snap);out.put("contactName",row.get("contact_name"));out.put("contactPhone",phones.decrypt((byte[])row.get("contact_phone_cipher"),row.get("phone_key_version").toString(),row.get("order_no").toString(),number(row,"user_id")));out.put("cancelReason",row.get("cancel_reason"));for(String field:List.of("cancel_deadline","confirmed_at","cancelled_at","completed_at","expired_at"))out.put(switch(field){case "cancel_deadline"->"cancelDeadline";case "confirmed_at"->"confirmedAt";case "cancelled_at"->"cancelledAt";case "completed_at"->"completedAt";default->"expiredAt";},Api.date(row.get(field)));
+            out.put("inventoryLines",db.queryForList("SELECT * FROM order_inventory WHERE order_id=? ORDER BY inventory_date",id).stream().map(line->Map.of("date",line.get("inventory_date").toString(),"quantity",line.get("quantity"),"unitPriceCents",line.get("unit_price_cents"),"subtotalCents",number(line,"quantity")*number(line,"unit_price_cents"),"state",line.get("state"))).toList());
+            if(admin)out.put("events",db.queryForList("SELECT * FROM order_event WHERE order_id=? ORDER BY created_at,id",id).stream().map(e->{var v=new LinkedHashMap<String,Object>();v.put("action",e.get("action"));v.put("fromStatus",e.get("from_status"));v.put("toStatus",e.get("to_status"));v.put("actorType",e.get("actor_type"));v.put("actorId",e.get("actor_id")==null?null:e.get("actor_id").toString());v.put("reason",e.get("reason"));v.put("createdAt",Api.date(e.get("created_at")));return v;}).toList());
+        }return out;
+    }
+    public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,LocalDate start,LocalDate end){
+        if(page<1||page>100000||size<1||size>50||!type.isEmpty()&&!Set.of("TICKET","HOTEL").contains(type)||!status.isEmpty()&&!Set.of("PENDING_PAYMENT","CONFIRMED","CANCELLED","COMPLETED","EXPIRED").contains(status)||orderNo.length()>40)throw Problem.invalid("订单查询条件不正确");
+        if(start!=null&&end!=null&&end.isBefore(start))throw Problem.invalid("结束日期须不早于开始日期");String where=" WHERE 1=1";var args=new ArrayList<Object>();
+        if(user!=null){where+=" AND user_id=?";args.add(user);}else if(!userId.isEmpty()){where+=" AND user_id=?";args.add(CatalogService.id(userId));}
+        if(!type.isEmpty()){where+=" AND order_type=?";args.add(type);}if(!status.isEmpty()){where+=" AND status=?";args.add(status);}if(!orderNo.isEmpty()){where+=" AND order_no=?";args.add(orderNo);}if(start!=null){where+=" AND created_at>=?";args.add(start.atStartOfDay());}if(end!=null){where+=" AND created_at<?";args.add(end.plusDays(1).atStartOfDay());}
+        long total=db.queryForObject("SELECT COUNT(*) FROM booking_order"+where,Long.class,args.toArray());args.add(size);args.add((page-1)*size);return Map.of("items",db.queryForList("SELECT * FROM booking_order"+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",args.toArray()).stream().map(row->view(row,false,user==null)).toList(),"total",total,"page",page,"size",size);
+    }
+    public Map<String,Object> act(String number,Long user,Long admin,String action,String suppliedReason){
+        String reason=suppliedReason==null?null:suppliedReason.trim();if(reason!=null&&(reason.length()>255||reason.chars().anyMatch(Character::isISOControl)))throw Problem.invalid("操作原因不正确");if(admin!=null&&(reason==null||reason.isEmpty()))throw Problem.invalid("请填写操作原因");if(action.equals("CANCEL")&&(reason==null||reason.isEmpty()))reason="用户取消";final String finalReason=reason;
+        Object result=tx.run(()->{
+            var row=order(number,user,true);String state=row.get("status").toString();var now=clock.now();long id=number(row,"id");
+            if(action.equals("DEMO_PAY")&&(!demo||!"DEMO".equals(row.get("payment_mode"))))throw conflict("当前环境未开放模拟支付");
+            if(action.equals("DEMO_PAY")&&(state.equals("CONFIRMED")||state.equals("COMPLETED"))||action.equals("CANCEL")&&state.equals("CANCELLED")||action.equals("COMPLETE")&&state.equals("COMPLETED"))return view(row,true,admin!=null);
+            if(state.equals("EXPIRED"))return expired();
+            if(state.equals("PENDING_PAYMENT")&&!now.isBefore(time(row.get("expires_at")))){expireLocked(row,now);return expired();}
+            String target;
+            switch(action){
+                case "DEMO_PAY"->{if(!state.equals("PENDING_PAYMENT"))throw conflict("当前订单不可模拟支付");target="CONFIRMED";moveStock(row,"SOLD",now);}
+                case "CANCEL"->{if(!Set.of("PENDING_PAYMENT","CONFIRMED").contains(state))throw conflict("当前订单不可取消");if(state.equals("CONFIRMED")&&!now.isBefore(time(row.get("cancel_deadline"))))throw new Problem(409,"DEADLINE_PASSED","已超过订单取消截止");target="CANCELLED";moveStock(row,"RELEASED",now);}
+                case "COMPLETE"->{if(admin==null||!state.equals("CONFIRMED"))throw conflict("当前订单不可完成");if(now.isBefore(completeAt(row)))throw new Problem(409,"DEADLINE_PASSED","尚未到达订单可完成时点");target="COMPLETED";}
+                default->throw Problem.invalid("订单动作不正确");
+            }
+            String field=target.equals("CONFIRMED")?"confirmed_at":target.equals("CANCELLED")?"cancelled_at":"completed_at";
+            db.update("UPDATE booking_order SET status=?,"+field+"=?,cancel_reason=CASE WHEN ?='CANCELLED' THEN ? ELSE cancel_reason END,updated_at=?,version=version+1 WHERE id=?",target,now.withNano(0),target,finalReason,now.withNano(0),id);
+            event(id,state,target,action,admin==null?"USER":"ADMIN",admin==null?user:admin,finalReason,now.withNano(0));if(admin!=null)audit.write(admin,"ORDER_"+action,"ORDER",number,Map.of("status",state),Map.of("status",target),finalReason);return view(order(number,user,false),true,admin!=null);
+        });
+        // Problem作为事务返回值：到期释放已经提交后，再产生409响应。
+        if(result instanceof Problem problem)throw problem;
+        @SuppressWarnings("unchecked") var map=(Map<String,Object>)result;return map;
+    }
+    private void moveStock(Map<String,Object> row,String target,LocalDateTime now){
+        String expected=row.get("status").equals("PENDING_PAYMENT")?"HELD":"SOLD";String stockTable="HOTEL".equals(row.get("order_type"))?"room_inventory":"ticket_inventory",stockKey="HOTEL".equals(row.get("order_type"))?"room_inventory_id":"ticket_inventory_id";
+        var lines=db.queryForList("SELECT * FROM order_inventory WHERE order_id=? ORDER BY inventory_date FOR UPDATE",row.get("id"));if(lines.isEmpty())throw new IllegalStateException("订单库存明细缺失");
+        for(var line:lines){if(!expected.equals(line.get("state")))throw new IllegalStateException("订单与库存明细不一致");var stock=one(db.queryForList("SELECT * FROM "+stockTable+" WHERE id=? FOR UPDATE",line.get(stockKey)));long qty=number(line,"quantity");if(number(stock,expected.equals("HELD")?"held_count":"sold_count")<qty)throw new IllegalStateException("库存计数不一致");
+            String delta=expected.equals("HELD")?target.equals("SOLD")?"held_count=held_count-?,sold_count=sold_count+?":"held_count=held_count-?":"sold_count=sold_count-?";var args=new ArrayList<Object>();args.add(qty);if(target.equals("SOLD"))args.add(qty);args.add(now.withNano(0));args.add(stock.get("id"));db.update("UPDATE "+stockTable+" SET "+delta+",updated_at=?,version=version+1 WHERE id=?",args.toArray());db.update("UPDATE order_inventory SET state=?,updated_at=?,version=version+1 WHERE id=?",target,now.withNano(0),line.get("id"));
+        }
+    }
+    private void expireLocked(Map<String,Object> row,LocalDateTime now){moveStock(row,"RELEASED",now);db.update("UPDATE booking_order SET status='EXPIRED',expired_at=?,updated_at=?,version=version+1 WHERE id=?",now.withNano(0),now.withNano(0),row.get("id"));event(number(row,"id"),"PENDING_PAYMENT","EXPIRED","EXPIRE","SYSTEM",null,"支付截止已到",now.withNano(0));}
+    public boolean expireOne(String number){return tx.run(()->{var row=order(number,null,true);var now=clock.now();if(!row.get("status").equals("PENDING_PAYMENT")||now.isBefore(time(row.get("expires_at"))))return false;expireLocked(row,now);return true;});}
+    private void event(long id,String before,String after,String action,String actor,Long subject,String reason,LocalDateTime now){journal.write(id,before,after,action,actor,subject,reason,now);}
+}

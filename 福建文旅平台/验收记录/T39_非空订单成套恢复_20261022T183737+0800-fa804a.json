@@ -1,0 +1,267 @@
+{
+  "at": "2026-10-22T18:37:37.465021+08:00",
+  "scope": "two isolated MySQL instances; no business writes to3306/3307/8081",
+  "checks": [
+    {
+      "name": "source实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 3676,
+        "launcherPid": 14540,
+        "dbPort": 9113,
+        "backendPort": 18091
+      }
+    },
+    {
+      "name": "restore实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 7768,
+        "launcherPid": 1684,
+        "dbPort": 9114,
+        "backendPort": 18093
+      }
+    },
+    {
+      "name": "六笔门票/多晚住宿订单通过正常API形成三种状态，四媒体与双用户已准备",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 Tedec6ee15c9d49b3af67fb0ff498cb74",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 T9fb8f531d41442ddabae637a133375af",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 T2f2f9db1eaa74670b5c2f33cf622f6d5",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 H168e58cbff964b3497c0b66d4708bd1e",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 Hd2d32ff70d8f4bff8d52345b636758db",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 Hcd4c4604c6d3434798f17d534f6ce285",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库ticket_inventory库存计数与明细汇总一致且不超卖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库room_inventory库存计数与明细汇总一致且不超卖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 Tedec6ee15c9d49b3af67fb0ff498cb74",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 T9fb8f531d41442ddabae637a133375af",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 T2f2f9db1eaa74670b5c2f33cf622f6d5",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 H168e58cbff964b3497c0b66d4708bd1e",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 Hd2d32ff70d8f4bff8d52345b636758db",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 Hcd4c4604c6d3434798f17d534f6ce285",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库状态分布及用户/订单/明细数量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源应用运行时拒绝备份",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "APPLICATION_RUNNING"
+      }
+    },
+    {
+      "name": "停止写入后同批备份27表、四配置、四媒体与六联系人",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "缺订单key不能通过校验",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "FILESET_MISMATCH"
+      }
+    },
+    {
+      "name": "缺媒体不能通过校验",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "FILESET_MISMATCH"
+      }
+    },
+    {
+      "name": "SQL损坏不能通过校验",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "FILESET_MISMATCH"
+      }
+    },
+    {
+      "name": "有效长度错误key即使更新文件摘要也被AEAD探针拒绝",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "CONTACT_DECRYPT_FAILED"
+      }
+    },
+    {
+      "name": "恢复拒绝正式3307且不连接或创建目录",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "PROTECTED_PORT"
+      }
+    },
+    {
+      "name": "恢复目录拒绝源媒体树内写入",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "PATH_OVERLAP"
+      }
+    },
+    {
+      "name": "有效文件摘要但SQL导入失败留下阶段与失败状态",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "IMPORT_FAILED"
+      }
+    },
+    {
+      "name": "成功/失败路径正式主库27表、四配置与媒体摘要不变",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "mediaFiles": 106
+      }
+    }
+  ],
+  "failures": [
+    {
+      "name": "源应用运行时拒绝备份",
+      "expected": true,
+      "reasonCode": "APPLICATION_RUNNING",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "缺订单key不能通过校验",
+      "expected": true,
+      "reasonCode": "FILESET_MISMATCH",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "缺媒体不能通过校验",
+      "expected": true,
+      "reasonCode": "FILESET_MISMATCH",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "SQL损坏不能通过校验",
+      "expected": true,
+      "reasonCode": "FILESET_MISMATCH",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "有效长度错误key即使更新文件摘要也被AEAD探针拒绝",
+      "expected": true,
+      "reasonCode": "CONTACT_DECRYPT_FAILED",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "恢复拒绝正式3307且不连接或创建目录",
+      "expected": true,
+      "reasonCode": "PROTECTED_PORT",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "恢复目录拒绝源媒体树内写入",
+      "expected": true,
+      "reasonCode": "PATH_OVERLAP",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "有效文件摘要但SQL导入失败留下阶段与失败状态",
+      "expected": true,
+      "reasonCode": "IMPORT_FAILED",
+      "stage": "IMPORT"
+    }
+  ],
+  "scriptSha256": "f4756024e5834318be7b630449ca6990e205bc6394e36ee1b7742a921eb57ede",
+  "toolSha256": "0e5cf479f0fd3916f25da58825ff7cd6684c8cb91d30c8bafb03c975d79d65c1",
+  "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+  "sourceBusiness": {
+    "users": 2,
+    "orders": 6,
+    "inventoryLines": 12,
+    "events": 10,
+    "states": {
+      "PENDING_PAYMENT": 2,
+      "CONFIRMED": 2,
+      "CANCELLED": 2
+    },
+    "totalAmountCents": 37500,
+    "confirmedAmountCents": 7500
+  },
+  "backup": {
+    "privatePath": ".local\\backup\\t39-20261022T183737+0800-fa804a",
+    "manifestSha256": "f088e71b69aeddaa18f424a371a35e1b995ba97cae0b5500a0adf5d928851219",
+    "complete": true,
+    "tables": 27,
+    "contacts": 6,
+    "mediaFiles": 4
+  },
+  "complete": false,
+  "failure": {
+    "reasonCode": "DATABASE_MISMATCH",
+    "stage": "FINGERPRINT",
+    "message": "恢复失败，原环境不变，目标保留诊断现场"
+  },
+  "ownedProcessesStopped": true,
+  "cleanup": [
+    {
+      "instance": "restore",
+      "stopped": true
+    },
+    {
+      "instance": "source",
+      "stopped": true
+    }
+  ]
+}

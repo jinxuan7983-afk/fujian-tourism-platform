@@ -1,0 +1,1370 @@
+{
+  "runId": "20261023T235918+0800-45003ba6",
+  "at": "2026-10-23T16:02:09.263Z",
+  "scope": "desktop SDK; synthetic identity; genuine native events after real transport reset; no phone/TTL claim",
+  "driverSha256": "8efbf6a154133a7e0c339fdcb5f7e336e8b6f0d49c663ea3e8bc953aaca16925",
+  "checks": [
+    {
+      "name": "连接的是本轮18099隔离副本",
+      "passed": true
+    },
+    {
+      "name": "实际组件成功取得合成长音轨",
+      "passed": true
+    },
+    {
+      "name": "仅增加被动原生事件观察器",
+      "passed": true
+    },
+    {
+      "name": "同一原生context确有两次真实错误",
+      "passed": true,
+      "evidence": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "首次错误只额外取链一次且二次错误后12秒无第三次",
+      "passed": true,
+      "evidence": {
+        "firstCount": 2,
+        "after12Seconds": 2
+      }
+    },
+    {
+      "name": "两次错误来自读完真实200后零HTTP字节断开",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "realAudioResponseReset",
+          "at": "2026-10-24T00:02:23.593943+08:00",
+          "monotonic": 1691.75,
+          "downstreamResponseBytes": 0,
+          "upstreamStatus": 200,
+          "upstreamBytes": 4201344,
+          "signedPathSha256": "a098cbc1413a7b05ac5858a6dc64cbf4acbb21545580da0868d47e3006a26f03",
+          "expiresAtEpoch": 1792771935,
+          "requestAtEpoch": 1792771338.5795913,
+          "phase": "two-native-errors"
+        },
+        {
+          "kind": "realAudioResponseReset",
+          "at": "2026-10-24T00:02:28.633935+08:00",
+          "monotonic": 1696.781,
+          "downstreamResponseBytes": 0,
+          "upstreamStatus": 200,
+          "upstreamBytes": 4201344,
+          "signedPathSha256": "a3820acfca43073f1ba7b25ef415bd3713f507eb1ecbb386244a5549eef97488",
+          "expiresAtEpoch": 1792771943,
+          "requestAtEpoch": 1792771343.630982,
+          "phase": "two-native-errors"
+        }
+      ]
+    },
+    {
+      "name": "二次错误后停止自动恢复并显示手动重试提示",
+      "passed": true
+    },
+    {
+      "name": "真实点击手动重试后相同原生context进度继续",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "native": {
+            "currentTime": 1.0613333333333372,
+            "duration": null,
+            "paused": false,
+            "buffered": 0
+          },
+          "componentAlive": true,
+          "componentContextNull": false,
+          "sameContext": true,
+          "recovered": true,
+          "events": [
+            {
+              "type": "error",
+              "at": 1792771343599,
+              "sameContext": true
+            },
+            {
+              "type": "error",
+              "at": 1792771348639,
+              "sameContext": true
+            },
+            {
+              "type": "play",
+              "at": 1792771365432,
+              "sameContext": true
+            },
+            {
+              "type": "time",
+              "at": 1792771365433,
+              "sameContext": true,
+              "currentTime": 0
+            },
+            {
+              "type": "time",
+              "at": 1792771365788,
+              "sameContext": true,
+              "currentTime": 0.35999999999999943
+            },
+            {
+              "type": "time",
+              "at": 1792771366133,
+              "sameContext": true,
+              "currentTime": 0.7013333333333378
+            },
+            {
+              "type": "time",
+              "at": 1792771366483,
+              "sameContext": true,
+              "currentTime": 1.0506666666666717
+            }
+          ],
+          "leftAt": null
+        },
+        "second": {
+          "native": {
+            "currentTime": 3.5706666666666678,
+            "duration": null,
+            "paused": false,
+            "buffered": 0
+          },
+          "componentAlive": true,
+          "componentContextNull": false,
+          "sameContext": true,
+          "recovered": true,
+          "events": [
+            {
+              "type": "error",
+              "at": 1792771343599,
+              "sameContext": true
+            },
+            {
+              "type": "error",
+              "at": 1792771348639,
+              "sameContext": true
+            },
+            {
+              "type": "play",
+              "at": 1792771365432,
+              "sameContext": true
+            },
+            {
+              "type": "time",
+              "at": 1792771365433,
+              "sameContext": true,
+              "currentTime": 0
+            },
+            {
+              "type": "time",
+              "at": 1792771365788,
+              "sameContext": true,
+              "currentTime": 0.35999999999999943
+            },
+            {
+              "type": "time",
+              "at": 1792771366133,
+              "sameContext": true,
+              "currentTime": 0.7013333333333378
+            },
+            {
+              "type": "time",
+              "at": 1792771366483,
+              "sameContext": true,
+              "currentTime": 1.0506666666666717
+            },
+            {
+              "type": "time",
+              "at": 1792771366833,
+              "sameContext": true,
+              "currentTime": 1.4106666666666712
+            },
+            {
+              "type": "time",
+              "at": 1792771367185,
+              "sameContext": true,
+              "currentTime": 1.7600000000000051
+            },
+            {
+              "type": "time",
+              "at": 1792771367533,
+              "sameContext": true,
+              "currentTime": 2.1013333333333293
+            },
+            {
+              "type": "time",
+              "at": 1792771367882,
+              "sameContext": true,
+              "currentTime": 2.450666666666663
+            },
+            {
+              "type": "time",
+              "at": 1792771368234,
+              "sameContext": true,
+              "currentTime": 2.8106666666666626
+            },
+            {
+              "type": "time",
+              "at": 1792771368583,
+              "sameContext": true,
+              "currentTime": 3.152000000000001
+            },
+            {
+              "type": "time",
+              "at": 1792771368933,
+              "sameContext": true,
+              "currentTime": 3.5120000000000005
+            }
+          ],
+          "leftAt": null
+        }
+      }
+    },
+    {
+      "name": "真实离页后原组件已detach且context置空",
+      "passed": true,
+      "evidence": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": false,
+        "componentContextNull": true,
+        "sameContext": false,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          },
+          {
+            "type": "time",
+            "at": 1792771366483,
+            "sameContext": true,
+            "currentTime": 1.0506666666666717
+          },
+          {
+            "type": "time",
+            "at": 1792771366833,
+            "sameContext": true,
+            "currentTime": 1.4106666666666712
+          },
+          {
+            "type": "time",
+            "at": 1792771367185,
+            "sameContext": true,
+            "currentTime": 1.7600000000000051
+          },
+          {
+            "type": "time",
+            "at": 1792771367533,
+            "sameContext": true,
+            "currentTime": 2.1013333333333293
+          },
+          {
+            "type": "time",
+            "at": 1792771367882,
+            "sameContext": true,
+            "currentTime": 2.450666666666663
+          },
+          {
+            "type": "time",
+            "at": 1792771368234,
+            "sameContext": true,
+            "currentTime": 2.8106666666666626
+          },
+          {
+            "type": "time",
+            "at": 1792771368583,
+            "sameContext": true,
+            "currentTime": 3.152000000000001
+          },
+          {
+            "type": "time",
+            "at": 1792771368933,
+            "sameContext": true,
+            "currentTime": 3.5120000000000005
+          },
+          {
+            "type": "time",
+            "at": 1792771369283,
+            "sameContext": true,
+            "currentTime": 3.850666666666669
+          },
+          {
+            "type": "time",
+            "at": 1792771369633,
+            "sameContext": true,
+            "currentTime": 4.200000000000003
+          },
+          {
+            "type": "time",
+            "at": 1792771369983,
+            "sameContext": true,
+            "currentTime": 4.552000000000007
+          },
+          {
+            "type": "time",
+            "at": 1792771370333,
+            "sameContext": true,
+            "currentTime": 4.901333333333341
+          },
+          {
+            "type": "time",
+            "at": 1792771370684,
+            "sameContext": true,
+            "currentTime": 5.250666666666675
+          },
+          {
+            "type": "time",
+            "at": 1792771371033,
+            "sameContext": true,
+            "currentTime": 5.599999999999994
+          },
+          {
+            "type": "time",
+            "at": 1792771371383,
+            "sameContext": true,
+            "currentTime": 5.951999999999998
+          },
+          {
+            "type": "time",
+            "at": 1792771371733,
+            "sameContext": true,
+            "currentTime": 6.301333333333332
+          },
+          {
+            "type": "time",
+            "at": 1792771372085,
+            "sameContext": true,
+            "currentTime": 6.6613333333333316
+          },
+          {
+            "type": "time",
+            "at": 1792771372434,
+            "sameContext": true,
+            "currentTime": 7.0106666666666655
+          },
+          {
+            "type": "time",
+            "at": 1792771372784,
+            "sameContext": true,
+            "currentTime": 7.359999999999999
+          },
+          {
+            "type": "time",
+            "at": 1792771373133,
+            "sameContext": true,
+            "currentTime": 7.7066666666666634
+          },
+          {
+            "type": "time",
+            "at": 1792771373485,
+            "sameContext": true,
+            "currentTime": 8.061333333333337
+          },
+          {
+            "type": "time",
+            "at": 1792771373834,
+            "sameContext": true,
+            "currentTime": 8.410666666666671
+          },
+          {
+            "type": "time",
+            "at": 1792771374184,
+            "sameContext": true,
+            "currentTime": 8.760000000000005
+          },
+          {
+            "type": "stop",
+            "at": 1792771374195,
+            "sameContext": true
+          }
+        ],
+        "leftAt": 1792771373428
+      }
+    },
+    {
+      "name": "离页原生播放器停止且进度不再推进",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "second": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        }
+      }
+    },
+    {
+      "name": "停用后实际组件空态且无可播放条目",
+      "passed": true,
+      "evidence": {
+        "empty": true,
+        "audioCount": 0,
+        "hint": "这处景点暂无语音讲解，先看图文介绍吧。"
+      }
+    },
+    {
+      "name": "正式会话键摘要保持",
+      "passed": true
+    },
+    {
+      "name": "同一隔离业务会话未因媒体故障清除",
+      "passed": true
+    },
+    {
+      "name": "原合成业务会话HTTP仍有效",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:28.672Z",
+      "detail": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:40.692Z",
+      "detail": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:45.416Z",
+      "detail": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:45.622Z",
+      "detail": {
+        "native": {
+          "currentTime": 0.19200000000000728,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:45.839Z",
+      "detail": {
+        "native": {
+          "currentTime": 0.4106666666666712,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:46.057Z",
+      "detail": {
+        "native": {
+          "currentTime": 0.632000000000005,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:46.271Z",
+      "detail": {
+        "native": {
+          "currentTime": 0.8400000000000034,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:46.488Z",
+      "detail": {
+        "native": {
+          "currentTime": 1.0613333333333372,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          },
+          {
+            "type": "time",
+            "at": 1792771366483,
+            "sameContext": true,
+            "currentTime": 1.0506666666666717
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:46.491Z",
+      "detail": {
+        "native": {
+          "currentTime": 1.0613333333333372,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          },
+          {
+            "type": "time",
+            "at": 1792771366483,
+            "sameContext": true,
+            "currentTime": 1.0506666666666717
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:49.004Z",
+      "detail": {
+        "native": {
+          "currentTime": 3.5706666666666678,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "componentAlive": true,
+        "componentContextNull": false,
+        "sameContext": true,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          },
+          {
+            "type": "time",
+            "at": 1792771366483,
+            "sameContext": true,
+            "currentTime": 1.0506666666666717
+          },
+          {
+            "type": "time",
+            "at": 1792771366833,
+            "sameContext": true,
+            "currentTime": 1.4106666666666712
+          },
+          {
+            "type": "time",
+            "at": 1792771367185,
+            "sameContext": true,
+            "currentTime": 1.7600000000000051
+          },
+          {
+            "type": "time",
+            "at": 1792771367533,
+            "sameContext": true,
+            "currentTime": 2.1013333333333293
+          },
+          {
+            "type": "time",
+            "at": 1792771367882,
+            "sameContext": true,
+            "currentTime": 2.450666666666663
+          },
+          {
+            "type": "time",
+            "at": 1792771368234,
+            "sameContext": true,
+            "currentTime": 2.8106666666666626
+          },
+          {
+            "type": "time",
+            "at": 1792771368583,
+            "sameContext": true,
+            "currentTime": 3.152000000000001
+          },
+          {
+            "type": "time",
+            "at": 1792771368933,
+            "sameContext": true,
+            "currentTime": 3.5120000000000005
+          }
+        ],
+        "leftAt": null
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:54.304Z",
+      "detail": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": false,
+        "componentContextNull": true,
+        "sameContext": false,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          },
+          {
+            "type": "time",
+            "at": 1792771366483,
+            "sameContext": true,
+            "currentTime": 1.0506666666666717
+          },
+          {
+            "type": "time",
+            "at": 1792771366833,
+            "sameContext": true,
+            "currentTime": 1.4106666666666712
+          },
+          {
+            "type": "time",
+            "at": 1792771367185,
+            "sameContext": true,
+            "currentTime": 1.7600000000000051
+          },
+          {
+            "type": "time",
+            "at": 1792771367533,
+            "sameContext": true,
+            "currentTime": 2.1013333333333293
+          },
+          {
+            "type": "time",
+            "at": 1792771367882,
+            "sameContext": true,
+            "currentTime": 2.450666666666663
+          },
+          {
+            "type": "time",
+            "at": 1792771368234,
+            "sameContext": true,
+            "currentTime": 2.8106666666666626
+          },
+          {
+            "type": "time",
+            "at": 1792771368583,
+            "sameContext": true,
+            "currentTime": 3.152000000000001
+          },
+          {
+            "type": "time",
+            "at": 1792771368933,
+            "sameContext": true,
+            "currentTime": 3.5120000000000005
+          },
+          {
+            "type": "time",
+            "at": 1792771369283,
+            "sameContext": true,
+            "currentTime": 3.850666666666669
+          },
+          {
+            "type": "time",
+            "at": 1792771369633,
+            "sameContext": true,
+            "currentTime": 4.200000000000003
+          },
+          {
+            "type": "time",
+            "at": 1792771369983,
+            "sameContext": true,
+            "currentTime": 4.552000000000007
+          },
+          {
+            "type": "time",
+            "at": 1792771370333,
+            "sameContext": true,
+            "currentTime": 4.901333333333341
+          },
+          {
+            "type": "time",
+            "at": 1792771370684,
+            "sameContext": true,
+            "currentTime": 5.250666666666675
+          },
+          {
+            "type": "time",
+            "at": 1792771371033,
+            "sameContext": true,
+            "currentTime": 5.599999999999994
+          },
+          {
+            "type": "time",
+            "at": 1792771371383,
+            "sameContext": true,
+            "currentTime": 5.951999999999998
+          },
+          {
+            "type": "time",
+            "at": 1792771371733,
+            "sameContext": true,
+            "currentTime": 6.301333333333332
+          },
+          {
+            "type": "time",
+            "at": 1792771372085,
+            "sameContext": true,
+            "currentTime": 6.6613333333333316
+          },
+          {
+            "type": "time",
+            "at": 1792771372434,
+            "sameContext": true,
+            "currentTime": 7.0106666666666655
+          },
+          {
+            "type": "time",
+            "at": 1792771372784,
+            "sameContext": true,
+            "currentTime": 7.359999999999999
+          },
+          {
+            "type": "time",
+            "at": 1792771373133,
+            "sameContext": true,
+            "currentTime": 7.7066666666666634
+          },
+          {
+            "type": "time",
+            "at": 1792771373485,
+            "sameContext": true,
+            "currentTime": 8.061333333333337
+          },
+          {
+            "type": "time",
+            "at": 1792771373834,
+            "sameContext": true,
+            "currentTime": 8.410666666666671
+          },
+          {
+            "type": "time",
+            "at": 1792771374184,
+            "sameContext": true,
+            "currentTime": 8.760000000000005
+          },
+          {
+            "type": "stop",
+            "at": 1792771374195,
+            "sameContext": true
+          }
+        ],
+        "leftAt": 1792771373428
+      }
+    },
+    {
+      "name": "nativeSnapshot",
+      "at": "2026-10-23T16:02:56.811Z",
+      "detail": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "componentAlive": false,
+        "componentContextNull": true,
+        "sameContext": false,
+        "recovered": true,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          },
+          {
+            "type": "play",
+            "at": 1792771365432,
+            "sameContext": true
+          },
+          {
+            "type": "time",
+            "at": 1792771365433,
+            "sameContext": true,
+            "currentTime": 0
+          },
+          {
+            "type": "time",
+            "at": 1792771365788,
+            "sameContext": true,
+            "currentTime": 0.35999999999999943
+          },
+          {
+            "type": "time",
+            "at": 1792771366133,
+            "sameContext": true,
+            "currentTime": 0.7013333333333378
+          },
+          {
+            "type": "time",
+            "at": 1792771366483,
+            "sameContext": true,
+            "currentTime": 1.0506666666666717
+          },
+          {
+            "type": "time",
+            "at": 1792771366833,
+            "sameContext": true,
+            "currentTime": 1.4106666666666712
+          },
+          {
+            "type": "time",
+            "at": 1792771367185,
+            "sameContext": true,
+            "currentTime": 1.7600000000000051
+          },
+          {
+            "type": "time",
+            "at": 1792771367533,
+            "sameContext": true,
+            "currentTime": 2.1013333333333293
+          },
+          {
+            "type": "time",
+            "at": 1792771367882,
+            "sameContext": true,
+            "currentTime": 2.450666666666663
+          },
+          {
+            "type": "time",
+            "at": 1792771368234,
+            "sameContext": true,
+            "currentTime": 2.8106666666666626
+          },
+          {
+            "type": "time",
+            "at": 1792771368583,
+            "sameContext": true,
+            "currentTime": 3.152000000000001
+          },
+          {
+            "type": "time",
+            "at": 1792771368933,
+            "sameContext": true,
+            "currentTime": 3.5120000000000005
+          },
+          {
+            "type": "time",
+            "at": 1792771369283,
+            "sameContext": true,
+            "currentTime": 3.850666666666669
+          },
+          {
+            "type": "time",
+            "at": 1792771369633,
+            "sameContext": true,
+            "currentTime": 4.200000000000003
+          },
+          {
+            "type": "time",
+            "at": 1792771369983,
+            "sameContext": true,
+            "currentTime": 4.552000000000007
+          },
+          {
+            "type": "time",
+            "at": 1792771370333,
+            "sameContext": true,
+            "currentTime": 4.901333333333341
+          },
+          {
+            "type": "time",
+            "at": 1792771370684,
+            "sameContext": true,
+            "currentTime": 5.250666666666675
+          },
+          {
+            "type": "time",
+            "at": 1792771371033,
+            "sameContext": true,
+            "currentTime": 5.599999999999994
+          },
+          {
+            "type": "time",
+            "at": 1792771371383,
+            "sameContext": true,
+            "currentTime": 5.951999999999998
+          },
+          {
+            "type": "time",
+            "at": 1792771371733,
+            "sameContext": true,
+            "currentTime": 6.301333333333332
+          },
+          {
+            "type": "time",
+            "at": 1792771372085,
+            "sameContext": true,
+            "currentTime": 6.6613333333333316
+          },
+          {
+            "type": "time",
+            "at": 1792771372434,
+            "sameContext": true,
+            "currentTime": 7.0106666666666655
+          },
+          {
+            "type": "time",
+            "at": 1792771372784,
+            "sameContext": true,
+            "currentTime": 7.359999999999999
+          },
+          {
+            "type": "time",
+            "at": 1792771373133,
+            "sameContext": true,
+            "currentTime": 7.7066666666666634
+          },
+          {
+            "type": "time",
+            "at": 1792771373485,
+            "sameContext": true,
+            "currentTime": 8.061333333333337
+          },
+          {
+            "type": "time",
+            "at": 1792771373834,
+            "sameContext": true,
+            "currentTime": 8.410666666666671
+          },
+          {
+            "type": "time",
+            "at": 1792771374184,
+            "sameContext": true,
+            "currentTime": 8.760000000000005
+          },
+          {
+            "type": "stop",
+            "at": 1792771374195,
+            "sameContext": true
+          }
+        ],
+        "leftAt": 1792771373428
+      }
+    }
+  ],
+  "screenshots": [
+    "M6_TC31_第二次原生错误停止重试_20261023T235918+0800-45003ba6.png",
+    "M6_TC31_手动重试真实进度_20261023T235918+0800-45003ba6.png",
+    "M6_TC31_离页后首页_20261023T235918+0800-45003ba6.png",
+    "M6_TC31_停用后真实空态_20261023T235918+0800-45003ba6.png"
+  ],
+  "SDKVersion": "3.17.4",
+  "initialEventCount": 8,
+  "initialListCount": 2,
+  "finishedAt": "2026-10-23T16:03:16.443Z"
+}

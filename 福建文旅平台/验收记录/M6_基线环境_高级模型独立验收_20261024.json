@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-24T08:28:04+08:00",
+  "scope": "Java 17 / MySQL 8.4 isolated compatibility and launcher unreadable StartTime increment; independent read-only acceptance",
+  "outcome": "PASS_WITH_LIMITATIONS",
+  "deliveryBlockingFindings": [],
+  "conclusion": "本轮Java17/MySQL8.4独立本机版本兼容与启动器无法读取StartTime时拒绝归属的增量通过独立验收；没有发现本轮交付阻断。全部原始失败保留，各证据层不相加，不关闭M6整体及目标部署、性能、真机等门槛。",
+  "reviewer": {
+    "agent": "/root/baseline_runtime_acceptance",
+    "requestedDispatch": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "source": "父代理派发说明"
+    },
+    "actualRuntimeModel": "not exposed to reviewer; cannot independently verify hidden serving model",
+    "executionMode": "只读审查与内存逻辑检查，仅新增本JSON；未commit、未启停服务、未改配置、未运行会写入数据库的兼容驱动/Maven回归",
+    "repositoryHead": "b600142496d794485f3ed8f77af3294f5639bcd2",
+    "reviewedStagedFileCount": 26,
+    "independentFileExcludedFromPreexistingManifest": true
+  },
+  "independentlyExecuted": {
+    "processIdentityLogic": {
+      "total": 13,
+      "powershell": "7.6.5",
+      "parseErrors": 0,
+      "checks": [
+        {
+          "expected": false,
+          "name": "missing record",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "expected": false,
+          "name": "exited PID",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "expected": false,
+          "name": "null start time",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "expected": false,
+          "name": "reused PID",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "expected": true,
+          "name": "ISO equality",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "expected": true,
+          "name": "DateTime equality",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "expected": false,
+          "name": "property getter failure",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "expected": false,
+          "name": "Get-Process throws",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "expected": false,
+          "name": "invalid PID cast",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "name": "unknown process never stopped",
+          "passed": true
+        },
+        {
+          "name": "unknown listener refused",
+          "passed": true
+        },
+        {
+          "name": "different listener refused",
+          "passed": true
+        },
+        {
+          "name": "matching listener accepted",
+          "passed": true
+        }
+      ],
+      "stopCalls": 0,
+      "scope": "AST extracted functions and cmdlet substitutes, no file writes or actual service lifecycle",
+      "sourceSha256": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+      "passed": 13
+    },
+    "mainStateAndEndpoints": {
+      "at": "2026-10-24T08:23:34.920043+08:00",
+      "mainStateEqual": true,
+      "tables": 27,
+      "configs": 4,
+      "media": 106,
+      "canonicalCurrentSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+      "canonicalBeforeSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+      "beforeFileSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+      "ports": {
+        "3307": true,
+        "5173": true,
+        "8081": true,
+        "8946": false,
+        "10775": false,
+        "11069": false,
+        "15179": false,
+        "18095": false
+      },
+      "http": {
+        "5173": {
+          "status": 200,
+          "path": "/"
+        },
+        "8081": {
+          "status": 200,
+          "path": "/actuator/health",
+          "health": "UP"
+        }
+      },
+      "mode": "read-only SELECT/SHOW fingerprint and HTTP GET; no lifecycle or writes"
+    },
+    "currentRegisteredProcesses": [
+      {
+        "name": "admin",
+        "pid": 23396,
+        "port": 5173,
+        "savedTime": "2026-10-24T00:11:57.9441244Z",
+        "actualTime": "2026-10-24T00:11:57.9441244Z",
+        "same": true,
+        "path": "D:\\Program Files\\nodejs\\node.exe"
+      },
+      {
+        "name": "backend",
+        "pid": 9824,
+        "port": 8081,
+        "savedTime": "2026-10-24T00:11:51.8216223Z",
+        "actualTime": "2026-10-24T00:11:51.8216223Z",
+        "same": true,
+        "path": "D:\\Program Files\\Java\\jdk-21.0.12\\bin\\java.exe"
+      }
+    ],
+    "sourceAndBuildArtifacts": {
+      "sourceFileCount": 78,
+      "sourceManifestCoversAllBackendSrcAndPom": true,
+      "currentSourceEqualsRecordedManifest": true,
+      "sourceCloneEqualsCurrentSource": true,
+      "completeFixturesTreeEqualsClone": true,
+      "design05EqualsCloneAndMatrixDigest": true,
+      "originalJarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+      "builtJarSha256": "0e0ae783d8e77511368d6ed4dc80e8af27501e8b59d425cbdcacfca215f26111",
+      "builtJarEqualsRecordedSha256": true,
+      "currentDriverEqualsSuccessfulReportSourceSha256": true,
+      "pythonAstFiles": 3,
+      "pythonAstErrors": 0,
+      "gitCachedDiffCheckExitCode": 0
+    },
+    "junitRecalculation": {
+      "source": "本轮私有compatibility目录中16份真实Surefire XML；并与workspace/target中的原XML逐字节比较",
+      "reportCount": 16,
+      "totals": {
+        "tests": 253,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actualTestcaseCount": 253,
+      "javaVersions": [
+        "17.0.20.1"
+      ],
+      "everySuiteJavaHomeEqualsPortableJava17": true,
+      "everySuiteDatabaseTestsProperty": "true",
+      "publicSuiteCaseRecordsExactlyEqualXmlExtraction": true,
+      "rawXmlCopiesByteEqual": true,
+      "rawXml": [
+        {
+          "file": "TEST-cn.fujian.tourism.AdminUserTest.xml",
+          "sha256": "967b173358d51df00be051b5f612fc40f12b8a10f93c4c106bf9f79ac95ce4d5",
+          "tests": 10,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.auth.WechatClientTest.xml",
+          "sha256": "7afca0b37a8847febe525795f8bbe6dcbe92c636f03c8103b6a558eb7083ced5",
+          "tests": 6,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.BehaviorTest.xml",
+          "sha256": "c97015c536760619c6310b055059f1d739d39572017de0298e22e4ced29b1794",
+          "tests": 6,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.ContentTest.xml",
+          "sha256": "72ff1d604346f0f68822874928e6aca111d774e45dda0ac11492f8eab75a3187",
+          "tests": 9,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.DatabaseTransactionTest.xml",
+          "sha256": "a184b91e07af674840b6b3045cd9dc081abe7b25915e0a67397559145e728aa1",
+          "tests": 4,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M1ContractTest.xml",
+          "sha256": "da94f6a8f6c3789304bf884af369c058154de098223294e28fb74962636ce271",
+          "tests": 7,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M2BookingTest.xml",
+          "sha256": "449fa047af3e39cb877fd20ade6617c324eff8da5afbdbe1547295cad47b0b26",
+          "tests": 27,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M3HotelTest.xml",
+          "sha256": "2cc9b7271c6f2649b7d151e2387602a3d7b4093cb3aecab7887ea1604be0327e",
+          "tests": 24,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M4MediaMapTest.xml",
+          "sha256": "77e4e2980c65d880a8f49675ed9c3c2f12775844f97e6b8e83642a7bf70af871",
+          "tests": 11,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M5AnalyticsTest.xml",
+          "sha256": "edf726b359da2983a1c9d12502d940576a1bb327e8f210f349dbe2b04993bb21",
+          "tests": 12,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M5CommunityTest.xml",
+          "sha256": "4b926c71503a99090f6141a76abbfc2359deca51728a24ccf7a688530725e640",
+          "tests": 9,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.M6ContractMatrixTest.xml",
+          "sha256": "b7566a9e34d042da787bff32ac704c06b97d044bad0946f0f057ed007caa9946",
+          "tests": 106,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.MediaCleanupTest.xml",
+          "sha256": "1f7f79c310497bb1a4b2c36841813e17184d9e259b6e9894d38e486fb5f032a7",
+          "tests": 7,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.MediaScheduleTest.xml",
+          "sha256": "d985784b6f6f073c2c8bb14f4dc9d324380ca32b45331f6cd34127d6f1792449",
+          "tests": 1,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.UserMediaCleanupTest.xml",
+          "sha256": "fad73685d3fe7ce576dec5bda8d78c0966aad77e39cc7e5ca1b7764323c95c3f",
+          "tests": 3,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        },
+        {
+          "file": "TEST-cn.fujian.tourism.WechatUserTest.xml",
+          "sha256": "37fd697cbbbc03820b4bbfe03364cf9dc7a508f5e2062a8f23a9c4073bdeab75",
+          "tests": 11,
+          "javaVersion": "17.0.20.1",
+          "javaHomeExpected": true,
+          "databaseTests": "true"
+        }
+      ],
+      "didRerunMavenOrTests": false
+    },
+    "matrixRecalculation": {
+      "endpointCount": 106,
+      "uniqueMethodPathCount": 106,
+      "requestCount": 1012,
+      "checksByResult": {
+        "PASS": 1092,
+        "N/A": 95
+      },
+      "allRequestActualHttpEqualsExpected": true,
+      "everyEndpointCoversAllSixAxes": true,
+      "axes": [
+        "registration",
+        "authentication",
+        "role",
+        "ownership",
+        "validation",
+        "normal"
+      ],
+      "allNotApplicableChecksHaveReasons": true,
+      "complete": true,
+      "failedChecks": 0,
+      "matrixSha256": "cd804c303be75ce10cd0d2b133bf469843413ed1aad2ae3cc76d90f06a6fb8ee",
+      "matrixShaMatchesDriverReport": true,
+      "designSha256": "8a823524b63cfab68486b7deac6af9518d695870b8bcd95a3f99b78ef5037462",
+      "m1RegistrationItems": 43,
+      "m2MatrixItems": 16,
+      "limitation": "106为253项JUnit的组成部分；1012为该MockMvc矩阵的请求条目数；1092个PASS检查含无HTTP检查，不是独立场景数。M1/M2同属完整回归，不额外累计。"
+    },
+    "packageIntegrity": {
+      "packages": [
+        {
+          "name": "mysql-8.4.13-winx64.zip",
+          "sha256": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+          "shaMatches": true,
+          "bytesMatch": true,
+          "officialChecksumMatches": true
+        },
+        {
+          "name": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+          "sha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+          "shaMatches": true,
+          "bytesMatch": true,
+          "officialChecksumMatches": true
+        }
+      ],
+      "toolchainShaMatches": {
+        "java.exe": true,
+        "jcmd.exe": true,
+        "mysqld.exe": true,
+        "mysql.exe": true,
+        "mysqladmin.exe": true
+      },
+      "mysqlOriginalCount": 1,
+      "mysqlCopiedBinSame": true
+    },
+    "executableAuthenticode": [
+      {
+        "file": "java.exe",
+        "status": "Valid",
+        "signer": "CN=Eclipse Foundation, O=Eclipse Foundation, L=Bruxelles, C=BE",
+        "sha256": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406"
+      },
+      {
+        "file": "mysqld.exe",
+        "status": "Valid",
+        "signer": "CN=\"Oracle America, Inc.\", O=\"Oracle America, Inc.\", L=Redwood City, S=California, C=US",
+        "sha256": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6"
+      }
+    ],
+    "packageProvenanceBoundary": "本次独立重算已有ZIP的SHA256/MD5与长度，并重新读取Authenticode签名；官方期望校验值取自已冻结安装包核验及取用记录，未重新联网下载校验文件。安装包SHA256与本地实际二进制摘要、签名一致；没有主张其为所有平台最新版本。",
+    "historicBaselineEquality": [
+      {
+        "path": ".local/compatibility-20261024T081209+0800-65c7a57c/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/compatibility-20261024T081301+0800-ad56fe53/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/resilience-20261023T143922+0800-19c74321/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/resilience-20261023T144722+0800-5d8323ee/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/resilience-20261023T235918+0800-45003ba6/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/t40-20261022T191811-983ce6/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/t40-20261022T192112-aec1ee/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      },
+      {
+        "path": ".local/t40-ui-20261023T140517-b85132/main-before-private.json",
+        "equal": true,
+        "sha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+      }
+    ],
+    "snapshotAndReportBinding": {
+      "oldProjectCommonByteIdenticalToHead": true,
+      "oldProjectCommonSha256": "e6a7bd68cfaa38b5b515339922223099eefa57027646df0eff83c8c70f65c191",
+      "currentProjectCommonSha256": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+      "logicTestSha256": "60b7ebc32b6ebc6125d9eb77de7cf159121475efbe4c1e74e31be3505b9cd988",
+      "beforeAndAfterRegressionSourceAndTestHashesMatch": true,
+      "restoreReportAllSourceHashesMatch": true,
+      "failedPreflightAndChinesePathSourceMatchesSnapshot": true,
+      "failedHttpSourceMatchesSnapshot": true,
+      "successfulSourceMatchesCurrentDriver": true,
+      "sourceSnapshotsPythonAstParse": true,
+      "all26WorkingTreeBytesEqualIndex": true
+    }
+  },
+  "historicalEvidenceReviewed": {
+    "distinction": "以下是对此前真实执行的原日志、源码、报告和摘要的复核；独立验收没有重新启动已停机的隔离数据库、重新发出业务HTTP或重跑完整后端测试。",
+    "processFix": {
+      "change": "Get-Process、StartTime读取、时间转换异常及空StartTime均返回false；相同PID与同一UTC启动时间仍可确认。",
+      "boundary": "Assert-ProjectPort仍要求已验证记录及相同监听PID，未知监听者拒绝；Stop-ProjectProcess仍先Test-ProjectProcess再停止。内存替身核验未知进程未调用Stop-Process。结论限于本次异常修复及已有保护逻辑，不是对操作系统全部并发时序的形式证明。",
+      "originalRegression": {
+        "passed": 5,
+        "total": 7
+      },
+      "correctedRegression": {
+        "passed": 7,
+        "total": 7
+      },
+      "originalRegressionNotReexecuted": true,
+      "actualFirstFailure": {
+        "file": ".local/logs/start-project-20261024-081015-21524.log",
+        "sha256": "cdd7d3f912a4105372a2c7e70e080f30dce1b8607e05b36a17dc63dc1cd134cd",
+        "observed": "到后台阶段后记录null-valued expression并失败"
+      },
+      "actualRecovery": {
+        "file": ".local/logs/start-project-20261024-081143-19752.log",
+        "sha256": "17c72ac8897ab37ddd61dff2e7fcf01803c8cf8d63b7ed2dfa339f41a9086d9e",
+        "observed": "四阶段完成并记录启动成功"
+      },
+      "actualRepeatLaunches": [
+        {
+          "log": "start-project-20261024-081554-23216.log",
+          "sha256": "f80ad0d9ff8a6405789a2559bb9889f8b9fa832dde59f32763fb6ac0658ca7e8",
+          "success": true,
+          "lines": [
+            "[1/4] 检查本地依赖……",
+            "[2/4] 启动独立项目数据库……",
+            "[3/4] 启动后端并等待数据库连接就绪……",
+            "复用已运行的本项目后端。",
+            "[4/4] 启动管理后台……",
+            "复用已运行的本项目管理后台。",
+            "启动成功：http://127.0.0.1:5173/"
+          ]
+        },
+        {
+          "log": "start-project-20261024-081629-1876.log",
+          "sha256": "2651fb0ae62ae28faf26b3d83c5098fa480f838fa6f8409bafc8d8c361c2a267",
+          "success": true,
+          "lines": [
+            "[1/4] 检查本地依赖……",
+            "[2/4] 启动独立项目数据库……",
+            "[3/4] 启动后端并等待数据库连接就绪……",
+            "复用已运行的本项目后端。",
+            "[4/4] 启动管理后台……",
+            "复用已运行的本项目管理后台。",
+            "启动成功：http://127.0.0.1:5173/"
+          ]
+        }
+      ],
+      "actualRepeatScope": "两份重复启动日志均明确复用后端及后台；本次只读查询确认当前登记PID/StartTime一致且启动时间早于重复启动。未另行执行Start-Project。"
+    },
+    "successfulRun": {
+      "runId": "20261024T081428+0800-9d43fb25",
+      "reportComplete": true,
+      "reportFailure": null,
+      "checksPassed": 20,
+      "checksTotal": 20,
+      "processExitCode": 0,
+      "exitCodeSource": "父代理执行记录session24316；独立审查未重新运行该进程",
+      "mysqlVersion": "8.4.13",
+      "dbPort": 8946,
+      "backendPort": 18095,
+      "adminPort": 15179,
+      "migrations": 10,
+      "tables": 27,
+      "originalJarJvm": {
+        "pid": 6664,
+        "version": "17.0.20.1",
+        "evidence": "公开report中的jcmd VM.version读回及原backend日志"
+      },
+      "rebuiltJarJvm": {
+        "pid": 11500,
+        "version": "17.0.20.1",
+        "evidence": "公开report中的jcmd VM.version读回及backend-built-java17日志"
+      },
+      "businessAssertions": [
+        "真实HTTP首次创建两份2400分门票201/PENDING_PAYMENT",
+        "同请求号同载荷200并返回原订单",
+        "同请求号换载荷409/IDEMPOTENCY_CONFLICT",
+        "DEMO模拟支付后CONFIRMED且SOLD两份",
+        "Java17新构建JAR复用原库/会话/key后正确解密原确认订单",
+        "取消后SOLD+HELD为0且CREATE事件仍只有一条"
+      ],
+      "sqlAndBusinessProofBoundary": "这些历史断言由已绑定SHA的驱动执行并写入成功报告；本次已静态检查断言和环境隔离，但没有在关闭的独立库重新执行SQL/HTTP。",
+      "backendLogEvidence": [
+        {
+          "log": "backend.log",
+          "sha256": "3c726b43729f70d08ab946961dd5bca189eb58a1251abcd622cdecc48fa12251",
+          "java17Mention": true,
+          "mysql84Mention": false,
+          "tenMigrations": true,
+          "started": true,
+          "mysqlShutdown": false
+        },
+        {
+          "log": "backend-built-java17.log",
+          "sha256": "99167949ec661a6165acc947df259e08eb0d1b69450b15e5492e06bbbe53d3cc",
+          "java17Mention": true,
+          "mysql84Mention": false,
+          "tenMigrations": true,
+          "started": true,
+          "mysqlShutdown": false
+        }
+      ],
+      "mysqlErrorLogEvidence": [
+        {
+          "file": "Leon.err",
+          "sha256": "482747745a94f09b64fca674adff763013b74fdedbf66f62d8226838f0a128cb",
+          "mysql84": true,
+          "port8946": true,
+          "ready": true,
+          "shutdown": true
+        }
+      ],
+      "buildLog": {
+        "file": "%TEMP%/FujianTourismDev/demo-20261024T081428+0800-9d43fb25/java17-full-build.log",
+        "sha256": "2224bcfbfee626af86b00c3fc6e894792cc4388e1d5d883da926d9c4cdda065c",
+        "buildSuccess": true,
+        "summary": "Tests run: 253, Failures: 0, Errors: 0, Skipped: 0",
+        "totalTime": "01:28 min"
+      },
+      "emptyLauncherLogsAreNotVersionProof": true,
+      "normalShutdownSupportedByStatusAndMysqlErrorLog": true
+    },
+    "failedRuns": [
+      {
+        "runId": "20261024T080935+0800-1616f157",
+        "outcome": "PREFLIGHT_ABORTED",
+        "stage": "main_state before INSTANCE.start",
+        "sourceSha256": "6cfcc8c7e0641f9701ea092947b8c3739341d3d90935a29717cf43fadbdda0fb",
+        "testServicesStarted": false,
+        "testDatabaseWrites": false,
+        "basis": "失败时点人工整理的公开原记录、同SHA源码执行顺序、父代理说明；本次没有重演该故障"
+      },
+      {
+        "runId": "20261024T081209+0800-65c7a57c",
+        "outcome": "FAILED",
+        "failure": "演示MySQL提前退出",
+        "passedChecks": 6,
+        "businessChecksPassed": 0,
+        "basis": "六项仅为停机/主环境保护；公开错误日志与私有mysql.log逐字节一致，日志显示8.4.13子进程使用C:\\data并退出；与当时中文路径源码快照一致"
+      },
+      {
+        "runId": "20261024T081301+0800-ad56fe53",
+        "outcome": "FAILED",
+        "failure": "AttributeError",
+        "passedChecks": 9,
+        "businessChecksPassed": 0,
+        "basis": "三项版本/迁移/JVM检查加六项收尾，源码def http遮蔽http模块导致首次业务HTTP前失败；最终源码改名raw_http"
+      }
+    ],
+    "runStatuses": [
+      {
+        "runId": "20261024T081209+0800-65c7a57c",
+        "status": "stopped",
+        "cleanupErrors": [],
+        "statusSha256": "80fb30d8edfc8264f9b0d8d3333080696c42ccb80d4d7720f39038d3f10c6d65",
+        "baseSourceMatches": true,
+        "jarMatches": true,
+        "checkCount": 6,
+        "allChecksPass": true,
+        "complete": false,
+        "failure": "演示MySQL提前退出",
+        "chinesePublicLogExact": true
+      },
+      {
+        "runId": "20261024T081301+0800-ad56fe53",
+        "status": "stopped",
+        "cleanupErrors": [],
+        "statusSha256": "a3222d6ef232562db376a97d692e8f9f4d4d6c5a7856ef86757e9a38ece9c9a0",
+        "baseSourceMatches": true,
+        "jarMatches": true,
+        "checkCount": 9,
+        "allChecksPass": true,
+        "complete": false,
+        "failure": "AttributeError",
+        "chinesePublicLogExact": null
+      },
+      {
+        "runId": "20261024T081428+0800-9d43fb25",
+        "status": "stopped",
+        "cleanupErrors": [],
+        "statusSha256": "e625b65f58b4793fab6d3ad6da7864a300e89f03be1c2b44810b4d9387bc0c98",
+        "baseSourceMatches": true,
+        "jarMatches": true,
+        "checkCount": 20,
+        "allChecksPass": true,
+        "complete": true,
+        "failure": null,
+        "chinesePublicLogExact": null
+      }
+    ],
+    "listenerValidationReview": "最终Environment.launch先等待TCP监听，再返回原Demo.start执行原有identify_mysql。该帮助器仍核对单一回环监听、父子PID、两个mysqld可执行文件路径和datadir命令行标记；未绕开SQL前的归属验证。关闭时也重新验证；未请求系统3306。",
+    "retainedPrivateEvidence": "原XML、Maven与后端日志、失败目录、数据目录和私有凭证仍在本地原路径；本报告未输出secret/token/key/password值或临时签名下载URL。"
+  },
+  "documentsReview": {
+    "reviewed": [
+      "开发文档/00_文档导航与设计基线.md V0.26",
+      "开发文档/08_开发任务与验收清单.md V0.23",
+      "开发文档/32_Java17与MySQL8.4兼容及启动器修复验收.md V1.0"
+    ],
+    "accurateForAcceptedScope": true,
+    "originalReportsAndDocsLeftUnmodified": true,
+    "historicalM1Note": "08第156行仍是M1历史记录并明确说目标环境验证；当前版本兼容结论以08第2.2/17节及32为准，目标部署仍待验。",
+    "historical26And28RemainFrozen": true,
+    "coverageClassification": {
+      "direct": 37,
+      "partial": 7,
+      "unchanged": true
+    },
+    "m6Complete": false
+  },
+  "nonBlockingObservations": [
+    {
+      "id": "OBS-1",
+      "file": "福建文旅平台/tests/target_runtime_compatibility.py",
+      "detail": "complete在try尾、finally收尾检查之前设置。将来若收尾check失败，报告可能保留complete=true但包含false检查且进程exit1；本轮20项全部true、failure=null且正常退出，不影响本轮结论。",
+      "interpretation": "消费此工具结果时须联合检查complete、failure、全部checks及进程退出码。父代理已知悉并选择保持本轮已冻结来源。"
+    },
+    {
+      "id": "OBS-2",
+      "file": "福建文旅平台/验收记录/M6_启动归属_实际恢复_20261024.json",
+      "detail": "startupLogNames只列首次失败和首次成功日志；另两份真实复用日志已由本次独立发现并补记SHA。本轮没有修改原报告。"
+    }
+  ],
+  "auditDiagnostics": [
+    {
+      "kind": "reviewer_probe_error",
+      "stage": "只读主环境指纹后、HTTP GET前",
+      "error": "AttributeError: local dict http shadowed imported http module",
+      "impact": "第一次探针退出1，仅执行只读查询/端口探测；改名http_results后完整重跑通过，无服务或数据库修改。"
+    },
+    {
+      "kind": "reviewer_result_capture",
+      "detail": "一次工具输出包含Git换行提示、一次输出预算截断，导致JavaScript JSON收集失败；提高输出预算重新只读收集成功，未把收集失败当测试失败或成功。"
+    },
+    {
+      "kind": "reviewer_file_lookup",
+      "detail": "首次猜测的tests/demo_mysql_identity.py不存在；随后从demo_environment.py实际定义读取identify_mysql，最终结论依据真实源码。"
+    }
+  ],
+  "limitations": [
+    "独立验收未启动或重启主服务/隔离服务，未重跑会写库的完整253项测试；历史业务过程与版本读回属于证据审查。",
+    "13项内存替身逻辑检查不是服务生命周期验收，不与原7项回归、20项兼容驱动或253项JUnit相加。",
+    "MockMvc矩阵使用真实控制器/业务服务与独立MySQL；WechatGateway、部分时钟及地图上游使用现有测试替身。",
+    "原生产JAR仍在主JDK21/MySQL26.7环境运行；本轮没有切换正式主环境。",
+    "宿主共享Windows与回环HTTP不代表4核8GB、LAN、HTTPS、域名或完整性能资源窗口验收。",
+    "真机Android/iOS、TC31一次自然过期中断续播、腾讯配额恢复后真实路径、首次使用者和论文核对仍待验。",
+    "37直接/7部分分类不变，M6及T38/T39目标部署门槛未整体关闭。"
+  ],
+  "workspaceProtection": {
+    "soleCreatedFile": "福建文旅平台/验收记录/M6_基线环境_高级模型独立验收_20261024.json",
+    "noOtherFilesWritten": true,
+    "noGitIndexMutationByReviewer": true,
+    "noCommitByReviewer": true,
+    "userUnstagedStatePreserved": [
+      " M 开题材料/.workbuddy/memory/2026-10-20.md",
+      " D 开题材料/福建文旅平台10分钟答辩/福建文旅平台开题答辩10分钟.pptx",
+      "?? 开题材料/福建文旅平台10分钟答辩/福建文旅平台开题答辩.pptx"
+    ],
+    "publicDataScan": "暂存公共JSON未出现resolvedUrl、临时签名下载URL或私钥块；源码内resolvedUrl仅为清洗读取/剔除键的标识，不是URL值。"
+  },
+  "stagedSha256Manifest": [
+    {
+      "path": "开发文档/.gitattributes",
+      "sha256": "305d7df01f77df15197ab4bf484d5e6abc882cc5b8098613129c13d92992a630",
+      "bytes": 682,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "开发文档/00_文档导航与设计基线.md",
+      "sha256": "2e8cfa35c15053364ab379992d4d728282af7e8a0f6a3f3de2df54c60526f2ac",
+      "bytes": 20424,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "开发文档/08_开发任务与验收清单.md",
+      "sha256": "c506cc245a821d062a73388769208fabf2527ca0c6eaccda8d58b867219fe5db",
+      "bytes": 52949,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "开发文档/32_Java17与MySQL8.4兼容及启动器修复验收.md",
+      "sha256": "4efab43abe5b83a0e0df364bb37b709cfd50db78c44327a360fe9494f43aad7f",
+      "bytes": 7693,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/scripts/.gitattributes",
+      "sha256": "813c10d8bf7e7c4f79b0ce8ee341e4cdfe7c3c9803d6356436a073594ad81e2c",
+      "bytes": 348,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/scripts/Project-Common.ps1",
+      "sha256": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+      "bytes": 3846,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/.gitattributes",
+      "sha256": "f9b4da64302d4d360d5b23e2af52a5a3594e100f3365aaad31614c04895c0b31",
+      "bytes": 1109,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/project_process_identity.test.ps1",
+      "sha256": "60b7ebc32b6ebc6125d9eb77de7cf159121475efbe4c1e74e31be3505b9cd988",
+      "bytes": 2520,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/target_runtime_compatibility.py",
+      "sha256": "afabbf4cbb763b8c4b087377a049e0a47810720eb21e2a080b660bbbce32bbe2",
+      "bytes": 13363,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/.gitattributes",
+      "sha256": "81842295abe36e4d27b5e833314df311ffdc870a2d17b33e66cf0dfa2e3110fd",
+      "bytes": 505,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_启动归属_修复前_20261024.json",
+      "sha256": "7e19a966043e6ac6e3bee090b18b19a7bffd2f09d39112bb5d9318da8b823112",
+      "bytes": 1434,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_启动归属_修复后_20261024.json",
+      "sha256": "9eee947f598c130f01101480989163d1b5d7817e19b99a9d1d3144baece09ec0",
+      "bytes": 1402,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_启动归属_实际恢复_20261024.json",
+      "sha256": "a10d16a18e35cff9bf965ecea887c1efac15f787082e236f0bf30483bac2a2a2",
+      "bytes": 957,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_106接口矩阵_20261024T081428+0800-9d43fb25.json",
+      "sha256": "cd804c303be75ce10cd0d2b133bf469843413ed1aad2ae3cc76d90f06a6fb8ee",
+      "bytes": 396327,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_JUnit_20261024T081428+0800-9d43fb25.json",
+      "sha256": "9a3127daf7e97907bb2d3a7955f835c86a693331143adf2febcb0bcffce07e17",
+      "bytes": 56168,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_M1注册_20261024T081428+0800-9d43fb25.json",
+      "sha256": "f74aee46b2f6f8a07fdf2975ddc14bf5ed56834787db977c21668a279a098c95",
+      "bytes": 7350,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_M2矩阵_20261024T081428+0800-9d43fb25.json",
+      "sha256": "578ba244249f9eeb6de53d180ac9316621380ae1fbba9bf2972dda0f510e115a",
+      "bytes": 3043,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_中文路径失败日志_20261024.txt",
+      "sha256": "8d05a45f2557f4d7e42bb16cf2ea2c48817f09c66898f7090ae111866f47fa17",
+      "bytes": 1195,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_前置失败_20261024T080935+0800-1616f157.json",
+      "sha256": "fb2f58d5046a59748307723a65654cd7af014fa193072dd2e13daa10df210cc9",
+      "bytes": 499,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境_安装包核验_20261024.json",
+      "sha256": "1b383f0bdaf14586e2885bb4eabfd79770f7b45e362996adb9903374e23a407f",
+      "bytes": 2006,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境兼容_20261024T081209+0800-65c7a57c.json",
+      "sha256": "b2cfe8f0833dc418240a72258d2f0b62ff086c47c917112fa42eb49ba3735edf",
+      "bytes": 2660,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境兼容_20261024T081301+0800-ad56fe53.json",
+      "sha256": "16a64a776f2eed7255f5bdef867bee0e5255aac95911444c0f377d7e0b08e889",
+      "bytes": 3145,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_基线环境兼容_20261024T081428+0800-9d43fb25.json",
+      "sha256": "1ae48ff3c3ef4391f3ba849ccc9ef45f9b91b5a94f1d2e772f4d51c47bcaea4c",
+      "bytes": 16215,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/脚本快照/Project_Common_修复前_20261024.ps1",
+      "sha256": "e6a7bd68cfaa38b5b515339922223099eefa57027646df0eff83c8c70f65c191",
+      "bytes": 3632,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/脚本快照/基线兼容_HTTP命名诊断驱动_20261024.py",
+      "sha256": "de468e9d3e0f88aa17d61f4b19ecad6929456696568fab3735001c8cd21c2df4",
+      "bytes": 12867,
+      "workingTreeEqualsIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/脚本快照/基线兼容_中文安装路径驱动_20261024.py",
+      "sha256": "6cfcc8c7e0641f9701ea092947b8c3739341d3d90935a29717cf43fadbdda0fb",
+      "bytes": 12687,
+      "workingTreeEqualsIndex": true
+    }
+  ]
+}

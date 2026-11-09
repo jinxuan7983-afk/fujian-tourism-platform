@@ -1,0 +1,17 @@
+{
+  "runId": "20261108T011329+0800-dc5a2ff5",
+  "at": "2026-11-08T21:29:15.960979+08:00",
+  "runtimeExitCode": null,
+  "runtimeHandleObservation": "exec18294 Unknown process id; runtime listeners absent",
+  "normalShutdownProven": false,
+  "uiExitCode": 1,
+  "uiBusinessChecksPassed": 23,
+  "sourceArtifactSha256": "34cc7b1c73b0ea7a87b5aa9c08b1f72d9568da1b9fec0427298beb22bd247713",
+  "listeners": {
+    "18095": false,
+    "15179": false,
+    "18097": false,
+    "18098": false,
+    "19449": false
+  }
+}

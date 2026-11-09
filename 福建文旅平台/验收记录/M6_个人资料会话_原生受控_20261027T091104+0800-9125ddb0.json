@@ -1,0 +1,104 @@
+{
+  "runId": "20261027T091104+0800-9125ddb0",
+  "at": "2026-10-27T01:11:17.114Z",
+  "complete": false,
+  "scope": "Official SDK rendered production profile, API and session; fictional fixture identities, real delayed HTTP; no wx.login, real backend identity or database acceptance",
+  "checks": [
+    {
+      "name": "官方CLI成功打开本轮副本",
+      "passed": true
+    },
+    {
+      "name": "生产资料页原字节执行",
+      "passed": true
+    },
+    {
+      "name": "A资料HTTP仍等待时可实际点击退出",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "6bb6224b-78ed-4626-829a-18e35dd131c0",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/fixture/login/a",
+      "fixtureIdentity": null,
+      "at": "2026-10-27T01:11:43.428Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T01:11:43.428Z",
+      "finishedAt": "2026-10-27T01:11:43.429Z"
+    },
+    {
+      "id": "f644677c-74d8-4ac6-826d-225ab1ae6786",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "a",
+      "at": "2026-10-27T01:11:44.187Z"
+    }
+  ],
+  "samples": [
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T01:11:44.193Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": null,
+      "nickname": "",
+      "loggedIn": true,
+      "busy": false,
+      "loading": true,
+      "error": "",
+      "logoutVersion": 0,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "6bb6224b-78ed-4626-829a-18e35dd131c0",
+          "settled": "resolved"
+        }
+      ]
+    }
+  ],
+  "screenshots": [],
+  "sourceFiles": {
+    "tests/profile_session_race.cjs": "3e170ee51195e1749d616959bbf9a31be2de4d7193b9bf4764b7eb6f404465b9",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/app.wxss": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "miniprogram/pages/me/index.wxml": "e0e534bdd7dc29dbbc32ee1419dba1c267f4bfcabe1828a4ce89dfcff24251ba",
+    "miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1"
+  },
+  "httpPort": 5010,
+  "automationPort": 5011,
+  "privateCopyFiles": {
+    "app.js": "b740077d008259e0f19dff8e6722efff627f45c3cf0f2b7e7239034995ff4d99",
+    "app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "project.config.json": "6160ac9d2fb6d537bf98d8f3813ef6c6ae9e784c0d517d03be79762a5502d762",
+    "utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "utils/session.js": "2d6e5d925bece092da660ec36e506aa11c5329a56862914a57ea7f922ee9b056",
+    "pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "pages/me/index.wxml": "e0e534bdd7dc29dbbc32ee1419dba1c267f4bfcabe1828a4ce89dfcff24251ba",
+    "pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.4",
+  "failure": {
+    "name": "Error",
+    "message": "timeout waiting for automator response"
+  },
+  "ownedWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-27T01:11:55.222Z"
+}

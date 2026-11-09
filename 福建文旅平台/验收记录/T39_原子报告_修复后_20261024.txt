@@ -1,0 +1,8 @@
+test_persistent_reader_failure_preserves_original (__main__.AtomicReportTests.test_persistent_reader_failure_preserves_original) ... ok
+test_reader_released_during_write (__main__.AtomicReportTests.test_reader_released_during_write) ... ok
+test_regular_replace (__main__.AtomicReportTests.test_regular_replace) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.228s
+
+OK

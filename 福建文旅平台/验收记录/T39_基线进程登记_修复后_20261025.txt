@@ -1,0 +1,6 @@
+test_real_child_is_registered_before_listener_observation (__main__.BaselineOwnershipTest.test_real_child_is_registered_before_listener_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+OK

@@ -1,0 +1,135 @@
+{
+  "reviewDate": "2026-11-08",
+  "scope": "同一 seek 导致 canplay 回调重复发起 seek 的 P2 修后复核。",
+  "codeReviewPassed": true,
+  "scenarioPassed": false,
+  "strictRangeScenarioPassed": false,
+  "productionSha256": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+  "finding": {
+    "priority": "P2",
+    "title": "canplay 在非零进度重复 seek",
+    "status": "closed_in_source_and_mock",
+    "preFixSha256": "35822bc0c75d48a56790e5a98d965fe0776688fe2cf320d34e7695ebf3f87eb4",
+    "change": "普通 slider 直接发起一次 seek。取新地址后，仅在 _awaitingFreshCanplay 仍为 true 时进入恢复分支，且先清除此标志，再向 context 发出 seek。后续 canplay 不会重复发起跳转。"
+  },
+  "tests": {
+    "independentVm": {
+      "feedbackModel": "每次 seek 排入一个 canplay，最多派发 12 个。两个版本执行相同的队列代码，分别核对普通拖动和换源恢复。",
+      "targetSeconds": 600,
+      "before": {
+        "ordinary": {
+          "seeks": 13,
+          "delivered": 12,
+          "queued": 1
+        },
+        "freshSource": {
+          "seeks": 13,
+          "delivered": 12,
+          "queued": 1
+        }
+      },
+      "after": {
+        "ordinary": {
+          "seeks": 1,
+          "delivered": 1,
+          "queued": 0
+        },
+        "freshSource": {
+          "seeks": 1,
+          "delivered": 1,
+          "queued": 0
+        }
+      },
+      "exitCode": 0
+    },
+    "independentRegression": {
+      "command": "node --test tests/mini-audio-race.test.cjs tests/mini-map-audio.test.cjs",
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "archivedRed": {
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "scope": "失败的两项分别是普通拖动与换源重复 canplay。"
+    },
+    "fullSuite": {
+      "total": 386,
+      "passed": 386,
+      "failed": 0,
+      "source": "独立读取最终回归日志，其中有完整 JSON 原子更新和 Windows FileShare.Read 占用后成功写入的检查；全量命令退出码 0 由主线程转告。"
+    }
+  },
+  "observerReview": {
+    "drivers": [
+      "tests/tc31_long_ui.cjs",
+      "tests/tc31_end_ui.cjs"
+    ],
+    "scope": "两份驱动均在登记各事件时先计数，再限存前 256 个明细。长音频驱动对 A 拖动，末尾驱动对三次拖动总计断言 seeked≤32。两份驱动均在清理块内的 finally 尝试 disconnect，断连异常记入报告。"
+  },
+  "nativeBeforeFix": {
+    "runId": "20261108T004154+0800-1c54b145",
+    "sourceSha256": "35822bc0c75d48a56790e5a98d965fe0776688fe2cf320d34e7695ebf3f87eb4",
+    "endSupplement": {
+      "complete": false,
+      "checksPassed": 6,
+      "totalChecks": 6,
+      "finalizationFailure": "Error",
+      "sameContextSamples": 54,
+      "recordedSamples": 54,
+      "sliderChanges": 3,
+      "seekedCount": 4048,
+      "endedCount": 1,
+      "errorCount": 0,
+      "uniqueSeekedMilliseconds": 277,
+      "maxSeekedPerMillisecond": 65,
+      "seekedElapsedMilliseconds": 12544,
+      "method": "验证后续样本事件列表以前一列表为前缀，仅统计最后一个快照。旧观察器未直接计 canplay，原生日志未建立收尾错误和事件风暴的因果关系。",
+      "nativeSecondsAfterBackwardSeek": [
+        600.352,
+        604.061
+      ],
+      "verifiedScreenshots": "两张原图 SHA 与报告一致，目视 A 播放中 10:04/20:00、实际结束后 0:00/20:00。"
+    },
+    "core": {
+      "original": {
+        "suffix": "_final",
+        "complete": false,
+        "checksPassed": 14,
+        "screenshots": 2,
+        "failure": "写入报告文件时 open 返回 UNKNOWN。"
+      },
+      "continued": {
+        "suffix": "_continued",
+        "complete": true,
+        "checksPassed": 25,
+        "screenshots": 6,
+        "strictRangeScenarioPassed": false
+      },
+      "source": "分别读取两份报告。主线程转告 continued 客户端进程 10770 退出码 0 及旧隔离运行 57745 退出码 0，本复核者未持有对应终端。"
+    }
+  },
+  "remaining": "此文件仅闭合当前源码和 mock 的 canplay P2。修后字节须在新的原生运行检查正常进度及 seeked 计数，不能沿用修前字节的原生通过项。同流未缓存 Range 自然过期 401 未获证明。",
+  "sha256": {
+    "miniprogram/components/audio-panel/index.js": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+    "tests/mini-audio-race.test.cjs": "ee547cfb5841f4ee95d61c5eb9f20678bd3ac018af3420c193dcebea4083fc35",
+    "tests/mini-map-audio.test.cjs": "ec53aa98ee72b16d8ee793d23549dd4123f1b276901a30aecbb71ef7458a7e7d",
+    "tests/tc31_long_ui.cjs": "f87c9cd7e2732701ce22a9ee6e24cce8053b009d0834d448bb714294aa43520c",
+    "tests/tc31_end_ui.cjs": "3ecb4c9551d12ae661c3257a97ad8c3f1d3a19c5ea63bbb9383824a107fd9ce8",
+    "tests/evidence-file.cjs": "02cfe77e2f219c6d5af4fc02a9daba381a63fe4009c119df20479b825af78929",
+    "tests/evidence-file.test.cjs": "07324efb5f7d549b8f2c2fd6595b5e2759509a1a59d5f3782a2b6516eb9c50e7",
+    "验收记录/脚本快照/TC31_canplay循环_修前_20261108.js": "35822bc0c75d48a56790e5a98d965fe0776688fe2cf320d34e7695ebf3f87eb4",
+    "验收记录/M6_TC31_canplay循环_修前_20261108.txt": "69c3c1c5bf002ba6df8913bf0fb1bfcb39824e02d95e34347f4b2f40c6dd977e",
+    "验收记录/M6_TC31_canplay循环_最终全量_20261108.txt": "b6e6fad45612e7ba1f798c0ed2d2b8152d1c8129f62fbcf212f423392d28c915",
+    "验收记录/M6_TC16_TC31_网络与隔离_20261108T004154+0800-1c54b145.json": "a4e9916c26a534b72c6c4590bf03b5b56084af3b9dbd7336c4ec023ba6d0ca97",
+    "验收记录/M6_TC31_末尾拖动原生_20261108T004154+0800-1c54b145.json": "46fef074d370de80a22bbfb4a999936faf5333f861197d0a56b6899c96d1dd3d",
+    "验收记录/M6_TC31_长音频自然等待与重试_20261108T004154+0800-1c54b145_continued.json": "47635ffcd6a65e4efcf0537957bbd171ef9608c4a12cf9e1c544c2fc0174cba5",
+    "验收记录/M6_TC31_长音频自然等待与重试_20261108T004154+0800-1c54b145_final.json": "d2acb2a5d6f98b5933558af1c0bc6678af0138bc7d4cd931a02f5cbfe0aab879",
+    "验收记录/M6_TC31_末尾向后拖动继续播放_20261108T004154+0800-1c54b145_end.png": "ac94bcfdc570878aac0b3248b4e84f318e00132023fb88eb0556a30e894fe37b",
+    "验收记录/M6_TC31_实际播放结束归零_20261108T004154+0800-1c54b145_end.png": "8c66079efd51ce19342a0a60838e07c79e2239a8bee57c1646511dfef0aebeff",
+    "验收记录/M6_TC31_长音频阶段_高级模型独立复核_20261108.json": "1bf242b4afff4635f4b456d33ea777c5365a52359a346d21167f4c5e2c1dd8d5",
+    "验收记录/M6_TC31_长音频阶段_高级模型独立复核_修后_20261108.json": "9131ac4e1f71b03cd2df227521586e63e7c1c4f13b698bb14b67c8c52a4c83dd"
+  }
+}

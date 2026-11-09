@@ -1,0 +1,91 @@
+{
+  "runId": "20261026T205716+0800-e0240c6b",
+  "at": "2026-10-26T12:57:20.149Z",
+  "complete": false,
+  "scope": "Native audio switching during held recovery HTTP; fictional tracks, genuine partial TCP close; not natural expiry, backend asset security or phone acceptance",
+  "checks": [
+    {
+      "name": "官方CLI成功打开本轮独立副本",
+      "passed": true
+    },
+    {
+      "name": "执行组件与生产源码原字节一致",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "5e4dc2d6-5288-4448-9756-4d2bc3c5c358",
+      "phase": "",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:57:33.763Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T12:57:33.763Z",
+      "kind": "initial",
+      "finishedAt": "2026-10-26T12:57:33.764Z"
+    },
+    {
+      "id": "db7d9f80-24f2-4c65-a4a4-25c4f56e6a0b",
+      "phase": "success",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:57:34.942Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T12:57:34.942Z",
+      "kind": "initial",
+      "finishedAt": "2026-10-26T12:57:34.943Z"
+    },
+    {
+      "id": "4ae6b014-bdbb-4db3-bd0f-73240d8b45c8",
+      "phase": "success",
+      "path": "/audio/a-original.mp3",
+      "at": "2026-10-26T12:57:38.678Z",
+      "authorizationPresent": false
+    }
+  ],
+  "samples": [],
+  "screenshots": [],
+  "sourceFiles": {
+    "tests/audio_switch_race.cjs": "0dd8db6ede1afd576f7233f53d82f1cbc032fc27cb3deaacfa29587e9862cb11",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b"
+  },
+  "fixtureMedia": {
+    "bytes": 150048,
+    "sha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "source": "Existing self-authored synthetic demonstration track; reused for both fictional labels"
+  },
+  "httpPort": 10119,
+  "automationPort": 10120,
+  "privateCopyFiles": {
+    "app.js": "31f6d8cb913d047697c785f40a9c703db664866d21d9dd8fb80d1eaecb541483",
+    "app.json": "1840ba13cb526f13af299c410a6a220a13c4a69e8f9b117ccaa3cb80a67d5a4c",
+    "project.config.json": "457b14e7147032b3c8435799b12b0c193dca2ebb21ae24ebd3174da67e182c37",
+    "utils/api.js": "bb58c931c5e07606120477c4949d64a6ee2465660219fd6763993d66be4837f9",
+    "utils/session.js": "a34018310070cc68d333946c291cb2874f8a7f26ed897ab45ca71baa61ea8df6",
+    "components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "pages/audio-race/index.js": "7c252012f2eb1cfc086696d9a6836dcebc1f520a5dcacb0d6be5929a3cae7643",
+    "pages/audio-race/index.json": "d078ab3dc8b6b3ffddc7c0178a91c718589931aac6e03f78eab2ce97a71383e7",
+    "pages/audio-race/index.wxml": "57e43f247684c0b70558f8bfcf235009a105684c5582a4f89a88a0ddcfdea572"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.4",
+  "failure": {
+    "name": "Error",
+    "message": "Uncaught Cannot read properties of undefined (reading 'onError')"
+  },
+  "ownedWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-26T12:57:39.386Z"
+}

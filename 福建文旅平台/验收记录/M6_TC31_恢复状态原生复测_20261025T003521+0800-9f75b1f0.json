@@ -1,0 +1,5052 @@
+{
+  "runId": "20261025T003521+0800-9f75b1f0",
+  "at": "2026-10-24T16:36:59.473Z",
+  "scope": "native recovery notice after genuine TCP reset; not natural expiry, phone or real WeChat login",
+  "sourceSha256": "1e4db780205937827b81ed0cb65487e75d4749630da05da2a741fd6f0f9928d3",
+  "checks": [
+    {
+      "name": "本轮18098隔离副本",
+      "passed": true
+    },
+    {
+      "name": "只增被动真实事件观察器",
+      "passed": true
+    },
+    {
+      "name": "正式小程序原会话键保持",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "at": 1792859831272,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "",
+      "recovering": false,
+      "events": []
+    },
+    {
+      "at": 1792859831442,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "",
+      "recovering": false,
+      "events": []
+    },
+    {
+      "at": 1792859831610,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "",
+      "recovering": false,
+      "events": []
+    },
+    {
+      "at": 1792859831770,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859831936,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859832091,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859832247,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859832404,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859832561,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859832716,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859832874,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859833045,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859833217,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859833388,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859833543,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859833700,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859833859,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834029,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834200,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834357,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834512,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834683,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834838,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859834996,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859835166,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859835336,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859835505,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859835663,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859835836,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859836006,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859836165,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859836336,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859836506,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859836663,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859836835,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837006,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837161,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837318,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837474,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837645,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837818,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859837988,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859838156,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859838312,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859838469,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859838636,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859838794,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859838966,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859839136,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859839306,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859839475,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859839635,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859839806,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859839961,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859840119,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859840273,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859840444,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859840598,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859840756,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859840928,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859841094,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859841267,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859841436,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859841605,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859841762,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859841921,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859842090,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859842247,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859842403,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859842571,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859842729,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859842885,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843044,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843202,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843360,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843515,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843672,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843831,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859843989,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859844146,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859844305,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859844460,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859844617,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859844773,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859844929,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859845085,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859845241,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859845399,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859845569,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859845727,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859845895,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846053,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846211,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846369,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846527,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846684,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846841,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859846998,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859847157,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859847315,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859847472,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859847628,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859847787,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859847943,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859848098,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859848252,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859848409,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859848563,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859848719,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859848873,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859849028,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859849190,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859849359,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859849516,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859849672,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859849831,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850000,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850157,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850330,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850499,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850657,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850818,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859850990,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859851161,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859851333,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859851501,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859851662,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859851829,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852004,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852160,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852328,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852489,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852656,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852812,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859852971,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859853127,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859853285,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792859853452,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.021333333333359406,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859853617,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.05066666666664332,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859853786,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.05066666666664332,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859853943,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.05066666666664332,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859854101,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.12000000000000455,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859854258,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.2800000000000864,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859854416,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.43200000000001637,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859854572,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.5919999999999845,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859854730,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.7520000000000664,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859854887,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0.9120000000000346,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855044,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 1.061333333333323,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855200,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 1.2213333333334049,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855357,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 1.381333333333373,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855513,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 1.5306666666666615,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855671,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 1.6906666666667434,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855827,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 1.8506666666667115,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859855983,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859856140,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2.160000000000082,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859856300,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2.32000000000005,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859856457,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2.480000000000018,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859856628,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2.650666666666666,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859856799,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2.821333333333314,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859856967,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 2.9920000000000755,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859857125,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 3.141333333333364,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859857280,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 3.301333333333332,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859857437,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 3.461333333333414,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859857596,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 3.6106666666667024,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859857764,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 3.7813333333333503,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859857919,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 3.9413333333333185,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859858077,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 4.1013333333334,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859858247,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 4.272000000000048,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859858405,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 4.421333333333337,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859858560,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 4.5813333333334185,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859858716,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 4.741333333333387,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859858888,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 4.912000000000035,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859859044,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 5.061333333333323,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859859200,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 5.221333333333405,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859859357,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 5.381333333333373,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859859516,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 5.5306666666666615,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859859674,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 5.690666666666743,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859859833,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 5.8506666666667115,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860002,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 6.021333333333359,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860159,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 6.181333333333328,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860330,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 6.351999999999975,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860499,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 6.519999999999982,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860668,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 6.690666666666743,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860827,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 6.8506666666667115,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859860997,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.021333333333359,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859861167,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.192000000000007,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859861325,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.341333333333409,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859861480,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.501333333333378,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859861636,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.650666666666666,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859861793,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.810666666666748,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859861949,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 7.970666666666716,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859862105,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 8.120000000000005,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859862262,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 8.280000000000086,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859862434,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 8.450666666666734,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859862603,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 8.621333333333382,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859862759,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 8.78133333333335,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859862914,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 8.930666666666752,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859863070,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 9.09066666666672,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859863224,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 9.240000000000009,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859863382,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 9.399999999999977,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859863539,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 9.56000000000006,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859863698,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 9.720000000000027,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859863866,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 9.879999999999995,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864022,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.040000000000077,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864179,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.200000000000045,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864335,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.351999999999975,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864491,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.512000000000057,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864661,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.680000000000064,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864820,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.840000000000032,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859864976,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 10.992000000000075,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859865133,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 11.152000000000044,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859865287,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 11.312000000000012,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859865447,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 11.461333333333414,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859865602,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 11.621333333333382,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859865759,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 11.78133333333335,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859865917,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 11.941333333333318,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859866087,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 12.11200000000008,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859866243,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 12.261333333333369,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859866402,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 12.421333333333337,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859866572,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 12.591999999999985,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859866729,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 12.752000000000066,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859866885,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 12.901333333333355,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859867056,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 13.072000000000003,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859867225,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 13.240000000000009,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859867380,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 13.399999999999977,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859867537,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 13.56000000000006,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859867694,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 13.711999999999989,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859867864,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 13.879999999999995,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859868035,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 14.050666666666643,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859868206,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 14.221333333333405,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859868376,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 14.399999999999977,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859868534,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 14.552000000000021,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859868691,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 14.711999999999989,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859868860,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 14.879999999999995,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869017,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 15.040000000000077,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869174,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 15.192000000000007,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869343,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 15.360000000000014,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869498,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 15.519999999999982,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869653,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 15.672000000000025,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869810,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 15.831999999999994,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859869982,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859870151,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16.170666666666648,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859870306,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16.32000000000005,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859870463,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16.480000000000018,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859870619,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16.639999999999986,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859870775,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16.79200000000003,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859870933,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 16.951999999999998,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859871091,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 17.11200000000008,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    },
+    {
+      "at": 1792859871264,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 17.280000000000086,
+      "paused": false,
+      "playing": true,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792859831617,
+          "notice": "正在重新获取音频…"
+        },
+        {
+          "type": "play",
+          "at": 1792859853430,
+          "notice": "已恢复播放"
+        }
+      ]
+    }
+  ],
+  "complete": false,
+  "failure": {
+    "type": "Error",
+    "message": "原生状态等待超时"
+  },
+  "finishedAt": "2026-10-24T16:37:55.644Z"
+}

@@ -1,0 +1,102 @@
+scope: simulated native asynchronous event ordering, not native playback
+sourceSha256: 8951a619b326442f34d4bd285231d3ae55cdd8c2510d04074312caa8d100b731
+testSha256: abc58bbdd69d8a34177cc48d062d3824217ca9b14b3ec5f2b48d316f936dc44d
+actualExitCode: 1
+
+✔ 切换讲解后，旧恢复success不能改写或停止当前讲解 (5.0588ms)
+✔ 切换讲解后，旧恢复removed不能改写或停止当前讲解 (1.277ms)
+✔ 切换讲解后，旧恢复not-found不能改写或停止当前讲解 (1.1785ms)
+✔ 切换讲解后，旧恢复failure不能改写或停止当前讲解 (1.0291ms)
+✔ 旧恢复结束不能清除新讲解正在恢复的状态 (1.0547ms)
+✔ 销毁的旧播放实例所有迟到事件均不能影响当前播放或发起恢复 (1.1497ms)
+✔ 切回相同讲解也不能复用已销毁实例的恢复响应 (0.8993ms)
+✔ 离开组件后迟到恢复不能重建实例或改写数据 (0.9628ms)
+✔ 当前实例仍可恢复一次，等待真实播放事件并保留进度 (1.0736ms)
+✔ 当前讲解removed时释放实例并结束恢复等待 (0.9676ms)
+✔ 当前讲解not-found时释放实例并结束恢复等待 (0.773ms)
+✔ 长音频取新链接失败后，手动重试重新查询链接并保留615秒进度 (0.9387ms)
+✔ 自动恢复后的第二次错误仍可手动重新取链，不再重放失效地址 (1.3556ms)
+✔ 重新取链等待期间的重复点击和错误不会重播旧地址或重复请求 (0.8216ms)
+✔ 取链期间及新地址就绪前的零进度事件不能覆盖长音频恢复位置 (0.8496ms)
+✖ 取链等待期间继续拖动，以用户最后选择的位置恢复 (1.4138ms)
+✖ canplay不是异步seek完成，随后零进度和错误不能丢失615秒手动恢复目标 (1.6674ms)
+✖ 迟到canplay或零位置seeked不消费恢复目标，真实到达附近后才接受播放进度 (1.1108ms)
+✖ 失败等待手动重试期间拖动只改目标，不能继续seek失效地址 (1.1312ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 15
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.0797
+
+✖ failing tests:
+
+test at tests\mini-audio-race.test.cjs:194:1
+✖ 取链等待期间继续拖动，以用户最后选择的位置恢复 (1.4138ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:200:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:209:1
+✖ canplay不是异步seek完成，随后零进度和错误不能丢失615秒手动恢复目标 (1.6674ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 615
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:218:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 615,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:226:1
+✖ 迟到canplay或零位置seeked不消费恢复目标，真实到达附近后才接受播放进度 (1.1108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 615
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:238:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 615,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:247:1
+✖ 失败等待手动重试期间拖动只改目标，不能继续seek失效地址 (1.1312ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:253:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

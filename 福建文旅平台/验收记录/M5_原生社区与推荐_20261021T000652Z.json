@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-21T00:06:52.365Z",
+  "method": "official SDK rendered pages, isolated copied project and actual HTTP backend",
+  "identityMode": "synthetic user in independent MySQL instance, no WeChat login claim",
+  "checks": [
+    {
+      "name": "首页推荐真实加载、可解释理由与唯一景点编号",
+      "pass": true
+    },
+    {
+      "name": "推荐卡片进入正确景点并显示本人收藏",
+      "pass": true
+    },
+    {
+      "name": "社区tab编译并真实读取已审核游记",
+      "pass": true
+    },
+    {
+      "name": "原生表单保存草稿返回真实编号和版本",
+      "pass": true
+    },
+    {
+      "name": "原生提交后我的游记显示待审核",
+      "pass": true
+    },
+    {
+      "name": "后台审核后社区列表真实出现原生提交的游记",
+      "pass": true
+    },
+    {
+      "name": "游记详情标题与正文真实渲染",
+      "pass": true
+    },
+    {
+      "name": "原生点赞返回服务端目标态与计数",
+      "pass": true
+    },
+    {
+      "name": "原生评论发送后不直接出现在公开区",
+      "pass": true
+    },
+    {
+      "name": "我的评论页面显示本人待审评论",
+      "pass": true
+    },
+    {
+      "name": "我的收藏页编译且读取本人真实关系",
+      "pass": true
+    }
+  ],
+  "phase": "home screenshot",
+  "SDKVersion": "3.17.3",
+  "noteId": "2",
+  "complete": true,
+  "sessionRestored": true
+}

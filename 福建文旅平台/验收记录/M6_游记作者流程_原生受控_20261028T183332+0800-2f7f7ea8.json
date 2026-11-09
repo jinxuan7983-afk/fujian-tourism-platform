@@ -1,0 +1,654 @@
+{
+  "runId": "20261028T183332+0800-2f7f7ea8",
+  "at": "2026-10-28T10:33:37.521Z",
+  "scope": "Official SDK production author editor; fictional HTTP fixture author, not real WeChat identity, production backend or physical phone",
+  "complete": false,
+  "checks": [
+    {
+      "name": "官方CLI打开本轮隔离副本",
+      "passed": true
+    },
+    {
+      "name": "编辑与本人列表及登录返回模块原字节执行",
+      "passed": true
+    },
+    {
+      "name": "原生可编辑下架稿并实际显示原因",
+      "passed": true
+    },
+    {
+      "name": "save-new-input同号HTTP已真实结算",
+      "passed": true,
+      "evidence": {
+        "path": "/me/notes/9",
+        "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "保存回执保留后来输入与未保存标记",
+      "passed": true
+    },
+    {
+      "name": "submit-save-new-input同号HTTP已真实结算",
+      "passed": true,
+      "evidence": {
+        "path": "/me/notes/9",
+        "requestId": "89c71b6a-f1d2-4254-b6f1-4e185e3c59b7",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "提交前自动保存遇新修改停止提交链",
+      "passed": false
+    }
+  ],
+  "requests": [
+    {
+      "id": "de884804-a92c-45f6-976b-aeb4b07619c7",
+      "phase": "startup",
+      "method": "GET",
+      "path": "/api/v1/fixture/login",
+      "fixtureIdentity": null,
+      "at": "2026-10-28T10:33:54.292Z",
+      "status": 200,
+      "releasedAt": "2026-10-28T10:33:54.292Z",
+      "finishedAt": "2026-10-28T10:33:54.294Z"
+    },
+    {
+      "id": "0322f00c-b955-431e-8181-b59905fcdc69",
+      "phase": "startup",
+      "method": "GET",
+      "path": "/api/v1/spots",
+      "fixtureIdentity": "fixture-author",
+      "at": "2026-10-28T10:33:56.270Z",
+      "status": 200,
+      "releasedAt": "2026-10-28T10:33:56.270Z",
+      "finishedAt": "2026-10-28T10:33:56.272Z"
+    },
+    {
+      "id": "0056307a-8147-445b-8aaf-7522180d83a7",
+      "phase": "startup",
+      "method": "GET",
+      "path": "/api/v1/me/notes/9",
+      "fixtureIdentity": "fixture-author",
+      "at": "2026-10-28T10:33:56.284Z",
+      "status": 200,
+      "releasedAt": "2026-10-28T10:33:56.285Z",
+      "finishedAt": "2026-10-28T10:33:56.285Z"
+    },
+    {
+      "id": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+      "phase": "save-new-input",
+      "method": "PUT",
+      "path": "/api/v1/me/notes/9",
+      "fixtureIdentity": "fixture-author",
+      "at": "2026-10-28T10:33:57.899Z",
+      "submittedTitle": "本轮发送标题",
+      "submittedVersion": 1,
+      "headersFlushedAt": "2026-10-28T10:33:57.899Z",
+      "status": 200,
+      "releasedAt": "2026-10-28T10:33:58.255Z",
+      "finishedAt": "2026-10-28T10:33:58.256Z"
+    },
+    {
+      "id": "89c71b6a-f1d2-4254-b6f1-4e185e3c59b7",
+      "phase": "submit-save-new-input",
+      "method": "PUT",
+      "path": "/api/v1/me/notes/9",
+      "fixtureIdentity": "fixture-author",
+      "at": "2026-10-28T10:33:59.898Z",
+      "submittedTitle": "保存等待时新标题",
+      "submittedVersion": 2,
+      "headersFlushedAt": "2026-10-28T10:33:59.898Z",
+      "status": 200,
+      "releasedAt": "2026-10-28T10:34:00.027Z",
+      "finishedAt": "2026-10-28T10:34:00.030Z"
+    },
+    {
+      "id": "80b21a15-cacd-45e2-8dcb-5e4c3e9b5829",
+      "phase": "submit-save-new-input",
+      "method": "POST",
+      "path": "/api/v1/me/notes/9/submit",
+      "fixtureIdentity": "fixture-author",
+      "at": "2026-10-28T10:34:00.042Z",
+      "submittedVersion": 3,
+      "status": 200,
+      "releasedAt": "2026-10-28T10:34:00.042Z",
+      "finishedAt": "2026-10-28T10:34:00.043Z"
+    }
+  ],
+  "samples": [
+    {
+      "phase": "startup",
+      "at": "2026-10-28T10:33:56.312Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "原生受控下架稿",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 1,
+      "status": "HIDDEN",
+      "dirty": false,
+      "loading": false,
+      "saving": false,
+      "submitting": false,
+      "confirming": false,
+      "settling": false,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "游记已下架：请修改后重新提交审核。保存为草稿后可重新提交审核。",
+      "leaveGuardReady": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "save-new-input",
+      "at": "2026-10-28T10:33:57.878Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "本轮发送标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 1,
+      "status": "HIDDEN",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": false,
+      "confirming": false,
+      "settling": false,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "游记已下架：请修改后重新提交审核。保存为草稿后可重新提交审核。",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "save-new-input",
+      "at": "2026-10-28T10:33:58.067Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "本轮发送标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 1,
+      "status": "HIDDEN",
+      "dirty": true,
+      "loading": false,
+      "saving": true,
+      "submitting": false,
+      "confirming": false,
+      "settling": true,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "游记已下架：请修改后重新提交审核。保存为草稿后可重新提交审核。",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "save-new-input",
+      "at": "2026-10-28T10:33:58.263Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "保存等待时新标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 1,
+      "status": "HIDDEN",
+      "dirty": true,
+      "loading": false,
+      "saving": true,
+      "submitting": false,
+      "confirming": false,
+      "settling": true,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "游记已下架：请修改后重新提交审核。保存为草稿后可重新提交审核。",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "save-new-input",
+      "at": "2026-10-28T10:33:58.381Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "保存等待时新标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 2,
+      "status": "DRAFT",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": false,
+      "confirming": false,
+      "settling": false,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "发送时的草稿已保存，后续修改尚未保存，请核对后再次保存",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "save-new-input",
+      "at": "2026-10-28T10:33:58.386Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "保存等待时新标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 2,
+      "status": "DRAFT",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": false,
+      "confirming": false,
+      "settling": false,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "发送时的草稿已保存，后续修改尚未保存，请核对后再次保存",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "submit-save-new-input",
+      "at": "2026-10-28T10:33:59.880Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "保存等待时新标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 2,
+      "status": "DRAFT",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": false,
+      "confirming": false,
+      "settling": false,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "发送时的草稿已保存，后续修改尚未保存，请核对后再次保存",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "submit-save-new-input",
+      "at": "2026-10-28T10:33:59.995Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "保存等待时新标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 2,
+      "status": "DRAFT",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": true,
+      "confirming": false,
+      "settling": true,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "发送时的草稿已保存，后续修改尚未保存，请核对后再次保存",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "submit-save-new-input",
+      "at": "2026-10-28T10:34:00.040Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "保存等待时新标题",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 3,
+      "status": "DRAFT",
+      "dirty": false,
+      "loading": false,
+      "saving": false,
+      "submitting": true,
+      "confirming": false,
+      "settling": true,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "89c71b6a-f1d2-4254-b6f1-4e185e3c59b7",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "submit-save-new-input",
+      "at": "2026-10-28T10:34:00.236Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "自动保存期间继续输入",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 3,
+      "status": "DRAFT",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": true,
+      "confirming": false,
+      "settling": true,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "89c71b6a-f1d2-4254-b6f1-4e185e3c59b7",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "submit-save-new-input",
+      "at": "2026-10-28T10:34:00.442Z",
+      "route": "pages/community/edit",
+      "id": "9",
+      "title": "自动保存期间继续输入",
+      "content": "这是一篇自撰虚构游记，用于验证作者修改、保存、重新提交的界面行为。",
+      "version": 4,
+      "status": "PENDING",
+      "dirty": true,
+      "loading": false,
+      "saving": false,
+      "submitting": false,
+      "confirming": false,
+      "settling": false,
+      "needsLogin": false,
+      "unavailable": false,
+      "error": "",
+      "notice": "发送时的版本已提交审核，后来修改仍在此页，请保存后重新提交",
+      "leaveGuardReady": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "de884804-a92c-45f6-976b-aeb4b07619c7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/spots?page=1&size=50&sort=NAME",
+          "requestId": "0322f00c-b955-431e-8181-b59905fcdc69",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "0056307a-8147-445b-8aaf-7522180d83a7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "8ff3178e-fb88-4336-a062-2d1ccaddd3f0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9",
+          "requestId": "89c71b6a-f1d2-4254-b6f1-4e185e3c59b7",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me/notes/9/submit",
+          "requestId": "80b21a15-cacd-45e2-8dcb-5e4c3e9b5829",
+          "settled": "resolved"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_游记作者流程_下架原因与编辑_20261028T183332+0800-2f7f7ea8.png",
+      "sha256": "a9e55a2f884146484f28e96d2979f5cc053c9f02849f195030c3db1024da49d7"
+    },
+    {
+      "file": "M6_游记作者流程_保存保留新稿_20261028T183332+0800-2f7f7ea8.png",
+      "sha256": "aa3631c266dd643eba5769ce09511c397ebd9631807c2946d092a8595a8378a1"
+    }
+  ],
+  "sourceFiles": {
+    "tests/note_author_native.cjs": "ac5431b63cdf3c1406b384456423f5d1663b894ddd4d9c2761aa999841470cd9",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/pages/community/edit.js": "0fbe8d679537aa5daff6982441c1cfbf082810c0df284505521ed43dd6a30736",
+    "miniprogram/pages/community/edit.wxml": "b5aaf755e107a6bd987d9d3fa219e749a4441119f316f271f70069dc0d797f9d",
+    "miniprogram/pages/community/edit.json": "9906342e6a96f8fb140456dfa97d150c618be3085c0c7ac4e5405d34901bedd8",
+    "miniprogram/pages/community/edit.wxss": "38f2402f9fa81a1205f3a5880bdad276a6b528c2c81c6874b01f1089a8d8760f",
+    "miniprogram/pages/community/mine.js": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3",
+    "miniprogram/pages/community/mine.wxml": "6a4e4ea83fbdde866f94b2be4e1c729f390f350344a749cf8c0a5827a0101e19",
+    "miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "miniprogram/utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9"
+  },
+  "httpPort": 2074,
+  "automationPort": 2075,
+  "projectName": "note-author-20261028T183332+0800-2f7f7ea8",
+  "privateCopyFiles": {
+    "app.js": "f2aca0c4606f3722870c40f7208bf2203b8227544b723eba2065f0d355073b0e",
+    "app.json": "6256ff898a4dd110a1af1582d2231e90e82cd3add2fe7d13fe1362d37808cbfd",
+    "project.config.json": "02a598933a20a38b5c13e26539ee72b842283fdbe5398ea057a484249219a0d4",
+    "utils/api.js": "535ec4014534edcd86fae5ec6f45842af19fdc3abeca0273de57fb7c3841983f",
+    "utils/session.js": "db08abdd77de3fb6a5c1cced2c125040f808158563a91eb5e28f2aeb81920078",
+    "pages/community/edit.js": "0fbe8d679537aa5daff6982441c1cfbf082810c0df284505521ed43dd6a30736",
+    "pages/community/edit.wxml": "b5aaf755e107a6bd987d9d3fa219e749a4441119f316f271f70069dc0d797f9d",
+    "pages/community/edit.json": "9906342e6a96f8fb140456dfa97d150c618be3085c0c7ac4e5405d34901bedd8",
+    "pages/community/edit.wxss": "38f2402f9fa81a1205f3a5880bdad276a6b528c2c81c6874b01f1089a8d8760f",
+    "pages/community/mine.js": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3",
+    "pages/community/mine.wxml": "6a4e4ea83fbdde866f94b2be4e1c729f390f350344a749cf8c0a5827a0101e19",
+    "utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9",
+    "pages/note-fixture/index.js": "8c914f8049f0347d29f5982cfdc82b1c9119e3448d93911bb3fb94817ebe539c",
+    "pages/note-fixture/index.wxml": "3888eed4d2ba17a8beb41f4cdfa4ead5e4ecb17a67a8f50932007318474414f3",
+    "pages/note-fixture/index.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.5",
+  "failure": {
+    "name": "Error",
+    "message": "提交前自动保存遇新修改停止提交链"
+  },
+  "ownedWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-28T10:34:01.462Z"
+}

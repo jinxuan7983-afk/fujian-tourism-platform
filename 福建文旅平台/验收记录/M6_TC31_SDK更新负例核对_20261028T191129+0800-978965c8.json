@@ -1,0 +1,29 @@
+{
+  "runId": "20261028T191129+0800-978965c8",
+  "at": "2026-10-28T19:21:44.626582+08:00",
+  "complete": false,
+  "scenarioPassed": false,
+  "capabilityPassed": false,
+  "scope": "read-only audit of SDK3.17.5 prerequisite failure; not natural600s expiry or phone acceptance",
+  "checks": [
+    {
+      "name": "执行记录完成与业务前置失败分别保留",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "sourceSha256": "ff690775929370e95bc81c4b3aaf396b1864dd04dec663df9691212643280ce1",
+  "evidenceSha256": {
+    "M6_TC31_M4A能力探测_20261028T191129+0800-978965c8.json": "f5f6777fd7f0bf081d4e3aa2c1cf0198da3e587771604bc663bb80b7cb00cbfb",
+    "M6_TC16_TC31_网络与隔离_20261028T191129+0800-978965c8.json": "d0e3ae6212e306c478a15d86d96232207d493450845896287c1e8704acf5aff3",
+    "M6_TC31_SDK更新执行_20261028T191129+0800-978965c8.json": "708774aa80111ed1c7cb6e9725bfb538a090c4bfbe088ff59747eb78b6677f66"
+  },
+  "terminalObservations": {
+    "runnerExitCode": 0,
+    "runnerSource": "Parent observed functions.write_stdin session28214 chunkabd60b",
+    "bootstrapExitCode": 0,
+    "bootstrapSource": "Parent observed functions.write_stdin session97877 chunk69c842",
+    "probeExitCode": 1,
+    "probeSource": "SDK wrapper captured Node child exit event"
+  }
+}

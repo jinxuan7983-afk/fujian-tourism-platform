@@ -1,0 +1,33 @@
+<view class="community-page">
+  <text class="eyebrow">WRITE A TRAVEL NOTE</text>
+  <view class="community-title">{{id ? '编辑游记' : '写一篇游记'}}</view>
+  <view class="community-sub">草稿可随时保存；提交后由管理员审核，通过才会公开。</view>
+  <view wx:if="{{unavailable}}" class="booking-error"><text>{{error}}</text><button class="booking-secondary" bindtap="back">返回我的游记</button></view>
+  <view wx:elif="{{needsLogin}}" id="editor-login" class="booking-error"><text>{{error || '请登录后继续编辑'}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-primary" bindtap="login">微信登录，继续编辑</button></view>
+  <view wx:elif="{{loading}}" class="state-box">正在读取游记…</view>
+  <view wx:elif="{{loadFailed}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retryLoad">重新读取</button></view>
+  <block wx:else>
+    <view wx:if="{{notice}}" id="editor-notice" class="editor-tip">{{notice}}</view>
+    <view wx:if="{{settling}}" class="editor-tip">正在确认上次操作结果，请稍候再保存或提交。</view>
+    <view wx:if="{{published}}" class="editor-tip">这是已发布的游记。保存后会自动转为草稿并取消公开，需要重新提交审核。</view>
+    <view class="editor-field"><view class="editor-label"><text>标题</text><text>{{title.length}} / 60</text></view><input class="editor-input" value="{{title}}" maxlength="60" disabled="{{confirming || deleting}}" placeholder="给这段旅程起一个标题（提交时必填）" bindinput="titleInput"/></view>
+    <view class="editor-field"><view class="editor-label"><text>正文</text><text>{{content.length}} / 10000</text></view><textarea class="editor-textarea" value="{{content}}" maxlength="10000" disabled="{{confirming || deleting}}" auto-height placeholder="记录真实行程、见闻与建议。提交审核时正文至少20个字。" bindinput="contentInput"/></view>
+    <view class="editor-field"><view class="editor-label"><text>关联景点（选填）</text></view><picker range="{{spotNames}}" value="{{scenicIndex}}" disabled="{{confirming || deleting}}" bindchange="scenicChange"><view class="editor-scenic"><text>{{spotNames[scenicIndex]}}</text><text>⌄</text></view></picker></view>
+    <view class="editor-field"><view class="editor-label"><text>旅途照片（最多9张）</text><text>{{images.length}} / 9</text></view>
+      <view class="editor-images">
+        <view wx:for="{{images}}" wx:key="id" class="editor-image"><image src="{{item.url}}" mode="aspectFill" data-url="{{item.url}}" bindtap="previewImage"/><text class="remove" data-index="{{index}}" bindtap="removeImage">×</text></view>
+        <view wx:if="{{images.length < 9}}" class="editor-add" bindtap="chooseImages"><text>＋</text><text>{{selecting ? '选择中…' : uploading ? '上传中…' : '添加图片'}}</text></view>
+      </view>
+      <view class="comment-tip">图片会随草稿保存；删除图片只解除引用，不会立即删除服务器文件。</view>
+    </view>
+    <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+    <button wx:if="{{reloadAvailable}}" class="booking-secondary" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}" bindtap="reloadNote">重新读取最新版本（放弃未保存修改）</button>
+    <view class="editor-actions">
+      <button id="save-note" class="booking-secondary" loading="{{saving}}" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}" bindtap="save">保存草稿</button>
+      <button id="submit-note" class="booking-primary" loading="{{submitting}}" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}" bindtap="submit">提交审核</button>
+      <button wx:if="{{id}}" class="booking-secondary" style="background:#f7e9e5;color:#9c5142" loading="{{deleting}}" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}" bindtap="remove">删除这篇游记</button>
+      <button class="booking-secondary" bindtap="back">返回我的游记</button>
+    </view>
+    <view class="page-footer">山海有约 · 闽地相逢</view>
+  </block>
+</view>

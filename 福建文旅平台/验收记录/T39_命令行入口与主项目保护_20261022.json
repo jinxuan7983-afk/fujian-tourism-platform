@@ -1,0 +1,78 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "name": "CLI纯校验成功且备份树未写入",
+      "passed": true,
+      "exitCode": 0,
+      "result": {
+        "verified": true,
+        "tables": 27,
+        "contacts": 6
+      }
+    },
+    {
+      "name": "无参数只显示用法，不默认创建或恢复",
+      "passed": true,
+      "exitCode": 2
+    },
+    {
+      "name": "缺完成标记以安全原因码拒绝且目录不变",
+      "passed": true,
+      "exitCode": 1,
+      "result": {
+        "success": false,
+        "stage": "PREFLIGHT",
+        "reasonCode": "REQUIRED_FILE_MISSING",
+        "message": "操作失败，未输出SQL、密钥或联系人；已创建的失败目标保留，不覆盖原环境。"
+      }
+    },
+    {
+      "name": "CLI恢复保护3307且未创建目标",
+      "passed": true,
+      "exitCode": 1,
+      "result": {
+        "success": false,
+        "stage": "PREFLIGHT",
+        "reasonCode": "PROTECTED_PORT",
+        "message": "操作失败，未输出SQL、密钥或联系人；已创建的失败目标保留，不覆盖原环境。"
+      }
+    },
+    {
+      "name": "实际生成的私有连接绑定当前主项目，秘密未输出",
+      "passed": true,
+      "profileFile": "profile-20261022-185647-830-1a5e8d59.json"
+    },
+    {
+      "name": "CLI前后主库全27表/四配置/全媒体树不变",
+      "passed": true,
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    {
+      "name": "连接生成器拒绝root junction且未向外部目标写秘密",
+      "passed": true,
+      "exitCode": 1
+    },
+    {
+      "name": "连接生成器拒绝child junction且未向外部目标写秘密",
+      "passed": true,
+      "exitCode": 1
+    },
+    {
+      "name": "正式fujian_app只读mysqldump权限预检",
+      "passed": true,
+      "scope": "Permission/readability only while app remains running; not a complete consistent backup and no COMPLETE marker",
+      "dumpBytes": 122432,
+      "dumpSha256": "58896f7c83732d58a53e4817744aaaa69fe22c4e73ab759c4f87ad9a079aff77"
+    }
+  ],
+  "sourceHashes": {
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/New-BackupProfile.ps1": "21e9a496d4fcdcc94fb3c48f8127ca961463d3b80d1c5d7d6cd11c721167fb15",
+    "tests/test_backup_bundle.py": "2c1befa6039266b9b0a6ff5040a050dabbbac5e3103811fdff33aca1960f970b"
+  },
+  "boundaryTestsLogSha256": "cc3144aee26869cff1fe28a587a9196505468c21cbf659d194808eeeb295b581",
+  "updatedAt": "2026-10-22T18:56:53.110196+08:00"
+}

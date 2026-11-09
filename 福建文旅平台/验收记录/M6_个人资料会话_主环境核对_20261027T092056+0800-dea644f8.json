@@ -1,0 +1,16 @@
+{
+  "runId": "20261027T092056+0800-dea644f8",
+  "scope": "read-only main fingerprint and actually observed native child exit",
+  "mainUnchanged": true,
+  "mainCounts": {
+    "tables": 27,
+    "configs": 4,
+    "media": 106
+  },
+  "nativeExitCode": 1,
+  "nativeComplete": false,
+  "nativeTimedOut": false,
+  "launchError": null,
+  "timeoutOwnedProjectCloseExit": null,
+  "nativeReportSha256": "a56bb14c042b22f57b298eed3e20806685e27331579419d07f0f4aa264db714c"
+}

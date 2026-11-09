@@ -1,0 +1,1 @@
+{"desc":"首阶段仅开放景点浏览入口","rules":[{"action":"allow","page":"pages/index/index"},{"action":"allow","page":"pages/spot/detail"}]}

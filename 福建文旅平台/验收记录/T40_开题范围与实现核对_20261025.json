@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T13:59:28.811420+08:00",
+  "sourceHead": "6c724a9b8683d98591089d0120d886f0258aa86f",
+  "scope": "Read-only proposal/module-description/source alignment; no new functional, phone, manuscript or target-deployment acceptance",
+  "originalDocuments": [
+    {
+      "path": "开题材料/2301130103-王熠城-开题报告.docx",
+      "sha256": "727d0dfdc1c801e07ef758c8a46f2b9c1a627ec7b7c5fc56aa417d508a31db0d",
+      "documentXmlSha256": "642730d30952237be243956e1496f834fc1b34f836fbd0a866b7059210be88f0",
+      "xmlParagraphCount": 129,
+      "tableCount": 3,
+      "trackedInsertions": 0,
+      "trackedDeletions": 0,
+      "selectedParagraphs": [
+        {
+          "xmlParagraph": 32,
+          "text": "本课题旨在设计并实现一款基于微信小程序的福建文旅平台，具体目的如下：首先，整合福建省内分散的文旅资源，构建统一的文旅信息服务平台，使用户能够随时随地查询景点介绍、开放时间、门票价格、特色美食等详细信息；其次，借助GIS地图与语音讲解技术，为游客提供景区地图浏览、游览路线规划和景点讲解等智慧导览服务；再次，实现门票与酒店的在线预约预订、游记分享与用户互动功能，并结合用户行为提供个性化推荐，提升游客的出行体验；最后，为平台运营方提供景点管理、订单管理、用户管理、内容管理和数据统计分析等管理端功能，保障平台内容的规范与安全。"
+        },
+        {
+          "xmlParagraph": 42,
+          "text": "本课题设计并实现的福建文旅平台采用“微信小程序+Spring Boot+MySQL”的技术架构。前端基于微信官方MINA框架，使用JavaScript、WXML、WXSS等技术构建用户界面；后端采用Spring Boot框架，结合MyBatis Flex持久层框架实现业务逻辑处理与数据交互；数据存储选用MySQL数据库。系统分为用户端和管理端两部分，主要研究内容如下："
+        },
+        {
+          "xmlParagraph": 43,
+          "text": "（1）用户端功能的研究与实现。包括：文旅资讯浏览，展示福建文旅新闻、节庆活动等信息；景点信息查询，支持分类筛选与模糊搜索，展示景点介绍、开放时间、门票价格、特色美食等；基于GIS的景区地图浏览与游览路线规划；景点语音讲解；门票及酒店的在线预约预订；游记分享与用户互动社区；基于用户浏览与收藏行为的个性化推荐。"
+        },
+        {
+          "xmlParagraph": 44,
+          "text": "（2）管理端功能的研究与实现。包括：景点管理，对景点信息进行增删改查与上下架维护；订单管理，对门票与酒店订单进行处理与跟踪；用户管理，维护平台注册用户的信息与权限；内容管理，涵盖资讯发布、游记审核与活动管理；数据统计分析，对用户规模、订单数据、景点热度等进行可视化统计，辅助运营决策。"
+        },
+        {
+          "xmlParagraph": 45,
+          "text": "（3）系统测试与优化研究。对系统进行功能测试、接口测试与性能测试，确保平台在高并发场景下稳定运行，并开展界面与用户体验测试，保证平台的易用性与友好性。系统的功能模块划分如图1所示。"
+        },
+        {
+          "xmlParagraph": 53,
+          "text": "本课题遵循软件工程规范，采用“需求分析—系统设计—编码实现—系统测试—论文撰写”的技术路线开展研究。"
+        },
+        {
+          "xmlParagraph": 56,
+          "text": "（3）编码实现阶段：前端使用微信开发者工具，基于MINA框架实现各页面与交互逻辑，接入腾讯位置服务实现GIS地图浏览与路线规划；后端使用IntelliJ IDEA，基于Spring Boot框架实现各业务模块的RESTful接口，利用MyBatis Flex完成数据持久化；使用Apipost进行接口调试。"
+        },
+        {
+          "xmlParagraph": 57,
+          "text": "（4）系统测试阶段：采用黑盒测试方法对各功能模块进行功能测试，利用Apipost开展接口测试，并进行并发性能测试与用户体验测试，根据测试结果对系统进行优化调整。"
+        },
+        {
+          "xmlParagraph": 58,
+          "text": "（5）论文撰写阶段：整理需求、设计与测试文档，按照学校毕业论文规范撰写论文，并在指导教师指导下修改完善。"
+        },
+        {
+          "xmlParagraph": 71,
+          "text": "2026年12月~2027年3月"
+        },
+        {
+          "xmlParagraph": 72,
+          "text": "完成系统测试与优化，撰写并修改毕业论文"
+        }
+      ]
+    },
+    {
+      "path": "开题材料/2301130103-王熠城-题目审核表.docx",
+      "sha256": "a5b9cb20ac98a2f935a53ff6cf481939839211ae1272c5dc8c316a9ff81000b4",
+      "documentXmlSha256": "4bf666401cbe18c997c1637b7b426f0d2d614e1fb1c89e13b6444f3d4aa9e3a4",
+      "xmlParagraphCount": 95,
+      "tableCount": 1,
+      "trackedInsertions": 0,
+      "trackedDeletions": 0,
+      "selectedParagraphs": [
+        {
+          "xmlParagraph": 60,
+          "text": "（1）本系统采用“微信小程序 + Spring Boot + MySQL”的技术架构。前端利用微信官方MINA框架构建用户界面，使用JavaScript、HTML、CSS等技术栈；后端采用Spring Boot框架结合Mybatis Flex持久层，实现数据处理与交互；数据存储选用MySQL数据库。"
+        },
+        {
+          "xmlParagraph": 61,
+          "text": "（2）系统分为用户端和管理端。用户端涵盖文旅资讯浏览、景点信息查询（分类筛选与模糊搜索）、基于GIS的景区地图浏览与路线规划、景点语音讲解、门票及酒店预约预订、游记分享与用户互动、个性化推荐等功能模块；管理端包括景点管理、订单管理、用户管理、内容管理（资讯发布、游记审核、活动管理）、数据统计分析等功能。"
+        },
+        {
+          "xmlParagraph": 62,
+          "text": "（3）对系统进行性能测试和优化，确保高并发下稳定运行，并进行界面与用户体验测试，保证平台的易用性和友好性。"
+        },
+        {
+          "xmlParagraph": 65,
+          "text": "本系统旨在为游客提供一个便捷、高效的福建文旅信息服务平台。通过微信小程序的便捷性，用户能够随时随地查询福建各类文旅景点的详细信息，包括景点介绍、开放时间、门票价格、特色美食等。"
+        },
+        {
+          "xmlParagraph": 66,
+          "text": "在导览服务方面，系统将实现基于GIS的景区地图浏览功能，为用户提供游览路线规划和景点语音讲解服务。用户可通过系统实现在线预约门票和预订住宿。此外，系统还将构建游记分享与互动社区模块，用户可以分享旅行经验和心得，与其他用户进行交流互动。管理端将实现景点信息管理、订单管理、用户管理和内容审核等功能，保障平台内容的规范与安全。"
+        }
+      ]
+    },
+    {
+      "path": "开题材料/功能模块说明.docx",
+      "sha256": "24db8e6933abbe7a38d15bbe0f35510300cc94cbba77fc009c7197f909aa12b5",
+      "documentXmlSha256": "381b46cae4375408cf6bffd67ec4cfee7ea74509089c89994cfe8522d4b2ff13",
+      "xmlParagraphCount": 140,
+      "tableCount": 4,
+      "trackedInsertions": 0,
+      "trackedDeletions": 0,
+      "selectedParagraphs": [
+        {
+          "xmlParagraph": 46,
+          "text": "订单处理、核销与退款"
+        },
+        {
+          "xmlParagraph": 68,
+          "text": "首页信息流展示文旅新闻与节庆活动，按资讯、节庆、攻略分类；详情页支持图文阅读、收藏与分享。"
+        },
+        {
+          "xmlParagraph": 69,
+          "text": "内容由管理端发布并经审核后上架，前端只读取已发布状态的数据。"
+        },
+        {
+          "xmlParagraph": 72,
+          "text": "支持按地市与资源类型（世界遗产、非遗、红色、自然人文）筛选，支持关键字模糊搜索；详情页展示简介、开放时间、门票价格、特色美食、交通与图片。"
+        },
+        {
+          "xmlParagraph": 73,
+          "text": "模糊搜索基于 MySQL 的 LIKE 配合索引；详情字段按主表与扩展表拆分，避免单表过宽。"
+        },
+        {
+          "xmlParagraph": 76,
+          "text": "地图打点展示景区及周边兴趣点，支持定位、景点标注、步行与驾车路线规划，并给出距离与预计时间。"
+        },
+        {
+          "xmlParagraph": 77,
+          "text": "接入腾讯位置服务微信小程序 SDK；按“先地图标注、后路线规划”分步实现。"
+        },
+        {
+          "xmlParagraph": 80,
+          "text": "每个讲解点绑定一段音频，扫码或点击播放，支持进度条、倍速与后台播放。"
+        },
+        {
+          "xmlParagraph": 81,
+          "text": "音频按景点编号归档，播放进度本地缓存，避免重复加载。"
+        },
+        {
+          "xmlParagraph": 84,
+          "text": "门票按日期、场次、票种选择数量下单；酒店按日期与房型查询并预订；订单状态涵盖待支付、待使用、已完成、已取消与退款。"
+        },
+        {
+          "xmlParagraph": 85,
+          "text": "库存按“日期 + 票种”存储，下单采用事务与条件更新扣减库存，并以订单号做幂等。"
+        },
+        {
+          "xmlParagraph": 88,
+          "text": "发布图文游记并关联景点，支持点赞、评论、收藏与话题标签；个人中心可管理已发布内容。"
+        },
+        {
+          "xmlParagraph": 92,
+          "text": "依据浏览、收藏与下单行为，结合景点标签与热度生成推荐列表，展示于首页与详情页。"
+        },
+        {
+          "xmlParagraph": 93,
+          "text": "冷启动阶段采用内容标签与热度榜，数据积累后再引入协同过滤。"
+        },
+        {
+          "xmlParagraph": 103,
+          "text": "景点信息的增删改查、上下架维护、富文本与图片管理、坐标与讲解音频绑定、分类与标签维护。"
+        },
+        {
+          "xmlParagraph": 107,
+          "text": "门票与酒店订单的查询、筛选、详情查看、核销、退款审核与数据导出。"
+        },
+        {
+          "xmlParagraph": 108,
+          "text": "订单状态与库存联动，退款需回滚对应库存。"
+        },
+        {
+          "xmlParagraph": 111,
+          "text": "用户列表查询、账号状态维护（正常、禁用）、角色权限划分（超级管理员、运营人员）与登录记录。"
+        },
+        {
+          "xmlParagraph": 115,
+          "text": "资讯发布与下架、游记审核（通过、驳回并填写理由）、节庆活动与专题管理。"
+        },
+        {
+          "xmlParagraph": 119,
+          "text": "统计用户规模、订单量与金额、景点热度（浏览量、收藏量、下单量）与时段趋势。"
+        },
+        {
+          "xmlParagraph": 120,
+          "text": "以 ECharts 呈现图表，辅助运营决策。"
+        },
+        {
+          "xmlParagraph": 124,
+          "text": "审核闸门。资讯与游记必须先经管理端审核，通过后才改变其在用户端的可见状态；景点同样以“上架／下架”控制曝光。内容治理因此成为系统内生的一环，而非事后补救。"
+        },
+        {
+          "xmlParagraph": 125,
+          "text": "业务闭环。用户从资讯或推荐进入景点详情，在详情页可同时发起地图导览、语音讲解与门票预订；行程结束后发布游记，又回流为新的推荐素材，形成“浏览—导览—交易—分享—再推荐”的闭环。"
+        },
+        {
+          "xmlParagraph": 126,
+          "text": "技术支撑。全站统一的 JWT 鉴权、统一响应结构与全局异常处理保证接口一致性；订单与库存等关键业务以数据库事务保证一致性，并以幂等设计抵御重复提交。"
+        },
+        {
+          "xmlParagraph": 132,
+          "text": "常规查询接口响应时间控制在 500 毫秒以内，系统具备一定的并发承载能力。"
+        }
+      ]
+    }
+  ],
+  "moduleCount": 12,
+  "moduleMappingMarkdownRows": [
+    "| 1 文旅资讯浏览 | 资讯与活动列表/详情、图文展示、分享和浏览事件；公开读取已发布内容 | [ContentService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentService.java)、[内容详情页](../福建文旅平台/miniprogram/pages/content/detail.js) | [16 M1](16_M1收尾验收记录.md)；资讯活动没有独立收藏关系，活动没有报名订单 |",
+    "| 2 景点信息查询 | 按城市、分类、关键词查询；详情展示介绍、开放说明、美食字段、图片、地图/讲解/门票入口 | [CatalogService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java)、[景点详情页](../福建文旅平台/miniprogram/pages/spot/detail.js) | [16 M1](16_M1收尾验收记录.md)、[17 M2](17_M2实现与验收跟进记录.md)；美食不是独立餐饮交易模块 |",
+    "| 3 GIS地图与路线 | 小程序原生map标注、可选定位或手选起点、到景点的步行/驾车路线及距离/耗时；后端适配腾讯和OSRM | [MapService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapService.java)、[地图页](../福建文旅平台/miniprogram/pages/map/index.js) | [19 M4](19_M4地图与音频实现与验收记录.md)、[23 T37](23_T37跨端回归与真机验收记录.md)；OSRM真实路线已测，腾讯主路径及手机定位仍待验 |",
+    "| 4 景点语音讲解 | 管理员维护音频/文字稿；页面内单实例播放、暂停、拖动、换链恢复及离页释放 | [AudioService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java)、[audio-panel](../福建文旅平台/miniprogram/components/audio-panel/index.js) | [19 M4](19_M4地图与音频实现与验收记录.md)、[30](30_TC16丢响应与TC31自然到期补充验收.md)、[31](31_TC31原生二次错误与离页释放补充验收.md)、[35](35_TC31限速诊断与播放恢复提示修复.md)；TC31仍部分覆盖 |",
+    "| 5 在线预约预订 | 门票按票种/日期、酒店按房型/入住离店日期和数量报价下单；真实订单与库存事务，支付为DEMO | [OrderService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java)、[HotelService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelService.java) | [17 M2](17_M2实现与验收跟进记录.md)、[18 M3](18_M3实现与验收跟进记录.md)；没有真实收款、独立退款单或场次模型 |",
+    "| 6 游记与互动 | 图文草稿、关联景点、保存提交、审核、本人内容管理、点赞及先审后发评论 | [NoteService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/NoteService.java)、[社区接口](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/CommunityController.java) | [20 M5](20_M5社区推荐与统计实现与验收记录.md)；收藏对象为景点，不是游记；没有独立话题标签模型 |",
+    "| 7 个性化推荐 | 近30天景点浏览与当前景点收藏形成标签偏好，结合景点热度；提供理由及冷启动结果 | [RecommendationService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java)、[BehaviorService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java) | [20 M5](20_M5社区推荐与统计实现与验收记录.md)；不使用订单、游记正文或协同过滤训练，未评价真实用户推荐收益 |",
+    "| 8 景点及基础资源管理 | 景点、分类/标签、封面相册、坐标、音频、票种及日期库存维护，按状态控制公开读取 | [CatalogController](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java)、[AudioController](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java) | [16 M1](16_M1收尾验收记录.md)、[17 M2](17_M2实现与验收跟进记录.md)、[19 M4](19_M4地图与音频实现与验收记录.md)；景点介绍为纯文本加独立图片，非富文本；维护/上下架不等于硬删除 |",
+    "| 9 订单管理 | 查询筛选、详情/快照/事件、按规则取消、管理员完成及库存联动 | [BookingController](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingController.java)、[OrderService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java) | [17 M2](17_M2实现与验收跟进记录.md)、[18 M3](18_M3实现与验收跟进记录.md)；人工完成不是扫码核销，没有退款审批或订单文件导出 |",
+    "| 10 用户管理 | 查询用户、最近登录时间、关联业务数量、启禁用及撤销会话；管理员登录改密 | [AdminUserService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java)、[AuthService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java) | [13](13_后台用户管理与会话撤销验收记录.md)、[16 M1](16_M1收尾验收记录.md)、[20 M5](20_M5社区推荐与统计实现与验收记录.md)；一个后台管理员角色，没有超管/运营权限配置或完整登录历史页 |",
+    "| 11 内容管理 | 管理员维护并发布资讯/活动；审核、驳回或下架游记/评论，记录版本和理由 | [ContentService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentService.java)、[NoteService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/NoteService.java) | [16 M1](16_M1收尾验收记录.md)、[20 M5](20_M5社区推荐与统计实现与验收记录.md)；资讯活动没有运营提交/另人复审的双角色流程 |",
+    "| 12 数据统计分析 | 用户规模及逐日统计、订单量、曾确认与当前有效演示金额、景点浏览/收藏热度、操作日志 | [StatsService](../福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsService.java)、[StatsPanel](../福建文旅平台/admin/src/StatsPanel.vue)、[DailyStats](../福建文旅平台/admin/src/DailyStats.vue) | [20 M5](20_M5社区推荐与统计实现与验收记录.md)；界面为指标卡片、表格及热度列表，未引入ECharts；热度没有订单量权重 |"
+  ],
+  "correctionCount": 13,
+  "correctionMarkdownRows": [
+    "| A01 段126 | 全站JWT鉴权 | 256位随机Token会话，服务端保存SHA256摘要，逐请求检查主体、有效期与撤销；管理员密码为BCrypt |",
+    "| A02 段46、84、107、108 | 退款状态、退款审核、核销与导出 | DEMO支付、符合截止条件的取消及库存归还、管理员人工完成；没有真实退款单/回调或扫码核销、文件导出 |",
+    "| A03 段50、111 | 超级管理员、运营人员角色 | 访客、普通用户和管理员三类访问身份；后台先设置一个管理员角色，没有后台多角色权限配置 |",
+    "| A04 段80、81 | 扫码、倍速、后台播放、本地进度缓存 | 点击播放、页面内拖动和本次挂载进度；离页停止并释放，未实现后台播放、倍速或持久续播 |",
+    "| A05 段92、93、125 | 下单行为参与推荐、引入协同过滤、游记回流推荐、详情页推荐 | 推荐读取景点浏览与景点收藏形成标签偏好及热度；未读取订单或游记文本，没有协同过滤模型；目前仅在首页展示推荐 |",
+    "| A06 段68、88 | 资讯与游记收藏、社区话题标签 | 资讯可分享，游记可点赞/评论/分享；当前收藏对象为景点，未建设独立社区话题模型 |",
+    "| A07 段119、120 | ECharts图表、下单量景点热度 | 实际界面采用卡片/表格/列表；热度为浏览与收藏的对数加权，不含下单权重 |",
+    "| A08 段73、103 | LIKE索引加速、主扩展表拆分详情、景点富文本 | 名称/简介使用参数化包含匹配，不据此声称普通B树能加速任意`%关键词%`；介绍/开放/美食在scenic_spot主表，分类/标签/媒体另关联；景点介绍是纯文本，不是RichEditor富文本 |",
+    "| A09 段77 | 腾讯位置服务前端SDK路线规划 | 前端使用微信原生map组件与平台API；后端Java HttpClient适配腾讯WebService，配置服务端Key，并提供明确标识的OSRM备用源 |",
+    "| A10 段84、85 | 按场次选票、用订单号做创建幂等 | 门票按日期/票种；创建幂等键是同一用户clientRequestId加请求内容摘要，订单号是创建结果 |",
+    "| A11 段69、124 | 资讯必须另经后台审核后上架 | 资讯活动由管理员维护/发布；游记与评论先审后发，按实际状态与版本控制公开可见性 |",
+    "| A12 段132 | 常规接口均在500毫秒内 | 以01 NFR01规定的负载、数据量及每类P95≤1秒为验收目标，实际本机结果及环境限制按33记录，不把单次或本机结果当普遍SLA |",
+    "| A13 开题报告段56、57 | 写作时把计划采用Apipost表述成所有接口均已通过Apipost验收 | 现存106接口矩阵和专项回归以Python/Node驱动、JUnit、微信官方SDK及浏览器证据为准；未核实到Apipost运行归档，不把计划工具冒充已执行证据 |"
+  ],
+  "workingTreeFileHashes": {
+    "开发文档/00_文档导航与设计基线.md": {
+      "bytes": 22882,
+      "sha256": "dafdc9d9ce370eeed4a7d28ab18aa3dc75992dab4e9a06a87fcf00ea20d05daa"
+    },
+    "开发文档/01_软件需求规格说明书.md": {
+      "bytes": 20627,
+      "sha256": "b2854f63b026accb3ff6d7cc736b84e6fdd150af3b41b7cc347e36879f866391"
+    },
+    "开发文档/06_核心业务详细设计说明书.md": {
+      "bytes": 22028,
+      "sha256": "b6e3142368dd5495112f52c79a295f4df6f4a698b6e5e84d3aa198f9a1b10f94"
+    },
+    "开发文档/08_开发任务与验收清单.md": {
+      "bytes": 60193,
+      "sha256": "f47d35da7c240f7ba34870270b0e33c2a2f6a2c059559586ec987ee79dd7e67b"
+    },
+    "开发文档/13_后台用户管理与会话撤销验收记录.md": {
+      "bytes": 8613,
+      "sha256": "542813123a4864676f2b49b930dd2ce0ed5576b286472b2d7d4487a29308f3c1"
+    },
+    "开发文档/16_M1收尾验收记录.md": {
+      "bytes": 12869,
+      "sha256": "77001167d2675793581124f3eaf5ad9f0cc8accd5fdeae45cb1e9077004d7988"
+    },
+    "开发文档/17_M2实现与验收跟进记录.md": {
+      "bytes": 19353,
+      "sha256": "2d70020624e8e677e46ae11cd151de0a41d667e87e1838651f48ff474baf679a"
+    },
+    "开发文档/18_M3实现与验收跟进记录.md": {
+      "bytes": 11476,
+      "sha256": "de24d586672316e5fc13e0d4bb8bce2ce6f1b8b625504c806b1f5301cde6f1e4"
+    },
+    "开发文档/19_M4地图与音频实现与验收记录.md": {
+      "bytes": 17426,
+      "sha256": "3f7bcd7232cb746636340ce68a1acbba600626ce3eb942b7aa1961c2b0d1cecd"
+    },
+    "开发文档/20_M5社区推荐与统计实现与验收记录.md": {
+      "bytes": 11045,
+      "sha256": "f7ba3741cc7c2fbc92b64c61493a7d7e899da67a64dd8f924e8bfe95383152d4"
+    },
+    "开发文档/23_T37跨端回归与真机验收记录.md": {
+      "bytes": 14721,
+      "sha256": "cd2c294281cd192287650856e048c7b6db04e2724b5a78c7e40b3f96767b968d"
+    },
+    "开发文档/30_TC16丢响应与TC31自然到期补充验收.md": {
+      "bytes": 8673,
+      "sha256": "8155723ef2997fb0505583b744fcf097023ff808f70c30b7d33df51e14fad1e6"
+    },
+    "开发文档/31_TC31原生二次错误与离页释放补充验收.md": {
+      "bytes": 6355,
+      "sha256": "71b5976d6a8d42158dbff90cc430f6ddb07847c0cfa76c68011a8d1c80973d3a"
+    },
+    "开发文档/35_TC31限速诊断与播放恢复提示修复.md": {
+      "bytes": 9432,
+      "sha256": "f06846ec9d0d62f1ffa842f07f5767a92ecde84071b89700f6afcc242f82eafd"
+    },
+    "开发文档/36_开题范围与实现逐项核对.md": {
+      "bytes": 15659,
+      "sha256": "33ea5f8409306229ceca22adac912e2b4fa8fdfa2b2d1f748881e8930774cab8"
+    },
+    "开题材料/2301130103-王熠城-开题报告.docx": {
+      "bytes": 124866,
+      "sha256": "727d0dfdc1c801e07ef758c8a46f2b9c1a627ec7b7c5fc56aa417d508a31db0d"
+    },
+    "开题材料/2301130103-王熠城-题目审核表.docx": {
+      "bytes": 20391,
+      "sha256": "a5b9cb20ac98a2f935a53ff6cf481939839211ae1272c5dc8c316a9ff81000b4"
+    },
+    "开题材料/功能模块说明.docx": {
+      "bytes": 14298,
+      "sha256": "24db8e6933abbe7a38d15bbe0f35510300cc94cbba77fc009c7197f909aa12b5"
+    },
+    "福建文旅平台/admin/package.json": {
+      "bytes": 391,
+      "sha256": "2eecbd2a666842943e20e4babe1bc55d0f3ef0f8e3e4323342eef716fcb555a1"
+    },
+    "福建文旅平台/admin/src/App.vue": {
+      "bytes": 27212,
+      "sha256": "3e2feef94d580746b028339213dc328e701161594b544f9911cbcfc1559d642d"
+    },
+    "福建文旅平台/admin/src/DailyStats.vue": {
+      "bytes": 1820,
+      "sha256": "0befeebd321bc3cc85674433e78902d8f79e106ac0ab51e036d659fc55aa1cdc"
+    },
+    "福建文旅平台/admin/src/HotSpots.vue": {
+      "bytes": 1794,
+      "sha256": "c7190cd905e6cc54302e70fd5995ac62c0e5800741dfc9c43cd2dd5a682bc04d"
+    },
+    "福建文旅平台/admin/src/OrdersPanel.vue": {
+      "bytes": 5763,
+      "sha256": "f6e9ee0c46e3059752b52e416e570171ff41983c168aaf6ccddbb95e8fdd85a9"
+    },
+    "福建文旅平台/admin/src/StatsPanel.vue": {
+      "bytes": 5313,
+      "sha256": "91610275e01b09941f52decde8cc8cd9e7d2b9ca4cff59ed1e88b5bdd0a2d639"
+    },
+    "福建文旅平台/admin/src/UsersPanel.vue": {
+      "bytes": 11981,
+      "sha256": "f7a085d76ca0fec71983d4077e97a51b62a7233ae2ade9e577249be420d23c2c"
+    },
+    "福建文旅平台/backend/pom.xml": {
+      "bytes": 2349,
+      "sha256": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": {
+      "bytes": 10990,
+      "sha256": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": {
+      "bytes": 4437,
+      "sha256": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingController.java": {
+      "bytes": 4944,
+      "sha256": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelService.java": {
+      "bytes": 17331,
+      "sha256": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java": {
+      "bytes": 27402,
+      "sha256": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/TicketService.java": {
+      "bytes": 10268,
+      "sha256": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java": {
+      "bytes": 1501,
+      "sha256": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java": {
+      "bytes": 8275,
+      "sha256": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java": {
+      "bytes": 3775,
+      "sha256": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java": {
+      "bytes": 15240,
+      "sha256": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/Spot.java": {
+      "bytes": 527,
+      "sha256": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": {
+      "bytes": 133,
+      "sha256": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Audit.java": {
+      "bytes": 971,
+      "sha256": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/CommunityController.java": {
+      "bytes": 6175,
+      "sha256": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/NoteService.java": {
+      "bytes": 34940,
+      "sha256": "71a5967c6401741da32c7907e62f8c75a73210d447e5964f5ea2461f9d58e4e4"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentService.java": {
+      "bytes": 12305,
+      "sha256": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": {
+      "bytes": 597,
+      "sha256": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapService.java": {
+      "bytes": 17995,
+      "sha256": "67a4fccd0dcdb3cccf8179d41d1346978391f13f73f4c58d8734502f40958e2a"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": {
+      "bytes": 5659,
+      "sha256": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsService.java": {
+      "bytes": 9917,
+      "sha256": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280"
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": {
+      "bytes": 5362,
+      "sha256": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c"
+    },
+    "福建文旅平台/miniprogram/app.json": {
+      "bytes": 1578,
+      "sha256": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a"
+    },
+    "福建文旅平台/miniprogram/components/audio-panel/index.js": {
+      "bytes": 6416,
+      "sha256": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49"
+    },
+    "福建文旅平台/miniprogram/pages/content/detail.js": {
+      "bytes": 2136,
+      "sha256": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c"
+    },
+    "福建文旅平台/miniprogram/pages/index/index.js": {
+      "bytes": 3896,
+      "sha256": "3e1d09013b3a36a3c805cb669f13cef5996941551da4e4848aa9770424a1d558"
+    },
+    "福建文旅平台/miniprogram/pages/map/index.js": {
+      "bytes": 9288,
+      "sha256": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f"
+    },
+    "福建文旅平台/miniprogram/pages/spot/detail.js": {
+      "bytes": 3570,
+      "sha256": "18fdbf5f37abc8f48e29cb7f3791dcab7074d280771d7fd015fa12a60aa222e2"
+    },
+    "福建文旅平台/miniprogram/pages/spot/detail.wxml": {
+      "bytes": 3780,
+      "sha256": "1dcef8b2c840c130b5d5855f734f27dc4deb704958e40b53c33a811dcae1dccd"
+    }
+  },
+  "hashScope": "Working-tree bytes observed now; unchanged source may have Git-normalized line endings. This is a reading inventory, not a runtime attestation.",
+  "manuscript": {
+    "status": "USER_CONFIRMED_NOT_STARTED",
+    "userConfirmation": {
+      "text": "尚未开始写论文正文",
+      "source": "human reply in this thread to manuscript-location question",
+      "date": "2026-10-25"
+    },
+    "searchMethod": "rg --files; ordinary ignored/private paths excluded; filename inventory and reviewed student materials",
+    "candidateFiles": [
+      "题目审核表范例.docx",
+      "开题报告参考.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文正本\\学号-姓名-论文（计信学院2027届毕业论文范本）.doc",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\9.学号-姓名-评阅教师成绩评审表.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\8.学号-姓名-指导教师成绩评审表.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\6.学号-姓名-指导教师指导记录表.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\5.学号-姓名-中期检查表.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\4.学号-姓名-开题报告.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\3.学号-姓名-题目审核表（由指导老师填写，一题一表）.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\2.学号-姓名-副本目录.doc",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\11.学号-姓名-成绩表.docx",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\10.学号-姓名-答辩记录表.doc",
+      "2027届毕业论文材料模板\\学号-姓名-论文副本\\1.学号-姓名-副本封面.docx",
+      "output\\fujian-wenlv-srs\\stage3\\福建文旅平台需求规格说明书.docx",
+      "2401343061-洪欣馨-题目审核表.docx",
+      "2401343061-洪欣馨-开题报告.docx",
+      "3.题目审核表.docx",
+      "output\\fujian-wenlv-db-design\\stage3\\福建文旅平台数据库设计说明书.docx",
+      "开题材料\\2301130103-王熠城-开题报告.docx",
+      "开题材料\\2301130103-王熠城-题目审核表.docx",
+      "开题材料\\功能模块说明.docx",
+      "output\\fujian-wenlv-api-design\\stage3\\福建文旅平台接口设计说明书.docx",
+      "output\\fujian-wenlv-design-doc\\stage3\\福建文旅平台软件设计说明书（整合版）.docx"
+    ],
+    "limits": [
+      "Does not prove absence outside workspace or under excluded directories",
+      "School template names were inventoried, not treated as student manuscript or proof of blank contents",
+      "Other student materials and literature surveys are not this project implementation evidence"
+    ]
+  },
+  "mainProtection": {
+    "equalToEarlierStrongBaseline": true,
+    "tables": 27,
+    "businessTables": 26,
+    "migrationHistoryTable": "flyway_schema_history",
+    "configs": 4,
+    "physicalMedia": 106,
+    "stateCanonicalSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "productionJarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3"
+  },
+  "tencentReadOnlyProbe": {
+    "runId": "20261025T084519+0800-db5fd5",
+    "http": 200,
+    "upstreamStatus": 121,
+    "routeCount": 0,
+    "elapsedMs": 328.0,
+    "scope": "One genuine direct walking request; no route; not Tencent acceptance",
+    "originalPrivateResponseSha256": "983b7b3a3700c9fa2068b816a506c69b5639d7b29868edc679ae18685751eaf7"
+  },
+  "acceptance": {
+    "documentAlignmentPrepared": true,
+    "newFunctionalTestRuns": 0,
+    "newTcClosures": 0,
+    "directClassified": 37,
+    "partialClassified": 7,
+    "tc31": "PARTIAL",
+    "paperFullReviewComplete": false,
+    "firstUserReviewComplete": false,
+    "t40Complete": false,
+    "m6Complete": false
+  }
+}

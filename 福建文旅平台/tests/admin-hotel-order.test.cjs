@@ -1,0 +1,4 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+test('后台酒店订单显示入住离店和间数，详情没有门票专用字段',async()=>{const f=await import('../admin/src/booking.js');const row={orderType:'HOTEL',resourceName:'演示酒店',productName:'双床房',checkIn:'2026-10-21',checkOut:'2026-10-24',nightCount:3,quantity:2,amountCents:12000};assert.match(f.orderDates(row),/2026-10-21 入住.*2026-10-24 离店.*3晚/);assert.equal(f.orderQuantity(row),'2间');const info=f.orderInformation(row);assert.equal(info.住宿晚数,3);assert.equal(info.每晚间数,2);assert.equal('票种' in info,false);assert.equal('使用日期' in info,false);})
+test('后台门票日期及份数保持原显示语义',async()=>{const f=await import('../admin/src/booking.js');const row={orderType:'TICKET',useDate:'2026-10-21',quantity:2};assert.equal(f.orderDates(row),'2026-10-21');assert.equal(f.orderQuantity(row),'2份');assert.equal(f.orderInformation(row).份数,2);})

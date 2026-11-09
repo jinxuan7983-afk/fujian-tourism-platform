@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-29T22:55:41.742659+08:00",
+  "scope": "single direct Tencent DRIVING diagnostic after console allocation changed; not application/GPS/phone acceptance",
+  "requestCount": 1,
+  "mode": "DRIVING",
+  "publicFrom": "26.080600,119.296500",
+  "publicTo": "26.090800,119.291000",
+  "keyDigestMatchesConsole": true,
+  "complete": true,
+  "httpStatus": 200,
+  "upstreamStatus": 121,
+  "upstreamMessage": "此key每日调用量已达到上限",
+  "routeCount": 0,
+  "finishedAt": "2026-10-29T22:55:41.932274+08:00"
+}

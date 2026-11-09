@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T00:43:23.383Z",
+  "reviewer": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "role": "independent delegated reviewer",
+    "modelLabelSource": "parent orchestration assignment"
+  },
+  "verdict": "PASS_SCOPED_RECOVERY_NOTICE_FIX",
+  "blockingFindings": [],
+  "sourceHead": "ca9cb12ba3ec6eb78fea76489026dab6f33176e5",
+  "reviewedRunId": "20261025T083445+0800-fe19dbe9",
+  "scope": "受控真实TCP故障后的恢复提示修复验收；保留自然到期与真机待验边界。",
+  "methods": {
+    "skill": "wechat-minware",
+    "codeReview": "只读源文件和差异审查；原生驱动只追加被动onError/onPlay观察器，代理断流直接执行socket关闭；未发现派发假原生事件或写入假进度。",
+    "nativeReview": "独立复算150个SDK样本并与封存网络事件和源码SHA交叉核对。",
+    "databaseReview": "调用既有main_state进行SHOW/SELECT指纹及文件SHA读取，不进行业务写入。",
+    "onlyFileWritten": "验收记录/M6_TC31_恢复提示_高级模型独立验收_20261025.json",
+    "audioHttpRequests": 0,
+    "productionEdits": 0,
+    "indexMutations": 0,
+    "serviceMutations": 0
+  },
+  "unitExecution": {
+    "command": "node tests/mini-map-audio.test.cjs",
+    "independentlyExecuted": true,
+    "finalLfBytes": true,
+    "sourceSha256": "63c2cc1f9760b0a1d98dff2461e1f24304cd1e2f2b1fe2da9dcde080e576e32a",
+    "exitCode": 0,
+    "tests": 19,
+    "passed": 19,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 27.4035,
+    "stdout": "✔ 定位声明符合微信权限键约定，手动选点不强制获取位置 (1.4418ms)\n✔ 地图工具统一距离与时长单位，边界不出现负数或猜测 (0.314ms)\n✔ 地图页按城市加载标注，超出上限时提示缩小范围 (2.4287ms)\n✔ 拒绝定位后仍可在地图手选起点，未选起点不发起路线请求 (1.3904ms)\n✔ 选择目标后规划路线显示距离耗时并绘制折线，失败时保留起终点 (1.7427ms)\n✔ 从景点详情进入导览时自动选中目标景点 (0.9965ms)\n✔ 首次进入地图等待列表后再选中景点，加载失败重试仍保留目标 (1.6784ms)\n✔ 城市筛选不包含详情目标时重新取全省列表，过期响应不能覆盖新目标 (0.8827ms)\n✔ 讲解面板只保留一个播放实例，切换讲解会停止上一段 (1.4935ms)\n✔ 播放时间更新进度，拖动与结束回到起点 (1.2034ms)\n✔ 重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功 (0.9424ms)\n✔ 链接过期时重新取链并恢复进度，一次播放只自动恢复一次 (0.9596ms)\n✔ 讲解下架后停止恢复并清空当前讲解，退出页面释放实例 (1.3688ms)\n✔ 切换文字稿只展开当前条目，重复点击收起 (0.7634ms)\n✔ 地图页可把目标点交给微信内置地图，未选目标时只提示 (0.8329ms)\n✔ 景点与酒店详情都把坐标交给微信内置地图，不依赖路线服务 (1.4037ms)\n✔ 模拟器定位落在省外时不采用该点，提示手动选点 (0.7296ms)\n✔ 起点与目标相距过远时先拦截，不发起路线请求 (0.9349ms)\n✔ 备用路线源返回时提示 OpenStreetMap，正常路线不提示 (1.4964ms)\nℹ tests 19\nℹ suites 0\nℹ pass 19\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 27.4035\n",
+    "earlierIndependentRun": {
+      "passed": 19,
+      "failed": 0,
+      "exitCode": 0,
+      "sourceSha256": "22e67cbbadfe423fac1db609bf2b7ea91dd8a17f23c86257ae79a71136276ef8",
+      "note": "初次独立运行后父代理仅统一单测LF，独立报告写入前的旧SHA断言拒绝，未生成旧版报告；随后对最终LF字节重新独立执行。"
+    },
+    "limitation": "单测显式触发模拟play回调，只证明事件门控；原生播放由新轮SDK样本另证。"
+  },
+  "codeConclusion": {
+    "passed": true,
+    "locations": [
+      "miniprogram/components/audio-panel/index.js:57",
+      "miniprogram/components/audio-panel/index.js:95",
+      "tests/mini-map-audio.test.cjs:235"
+    ],
+    "reason": "取到新URL和canplay均保留等待文案；onPlay才把等待文案改为成功。局部修改符合目标，未发现阻断问题。",
+    "driverGuard": "verified在API地址和本轮唯一marker均通过之后才设为true。"
+  },
+  "nativeRecomputation": {
+    "samples": 150,
+    "sameAliveContextSamples": 150,
+    "waitingSamples": 138,
+    "successSamples": 9,
+    "prematureSuccessBeforePlay": 0,
+    "errorAt": 1792888573250,
+    "playAt": 1792888595319,
+    "cutToErrorMs": 11,
+    "streamFinishedToPlayMs": 1000,
+    "firstSuccessfulSamplePosition": 0.029333333333333655,
+    "verifiedInterval": {
+      "from": 1.1386666666666692,
+      "to": 4.658666666666669,
+      "delta": 3.5199999999999996,
+      "wallTimeMs": 3521
+    },
+    "lastPosition": 4.658666666666669,
+    "mediaRequests": 2,
+    "liveAudioLists": 2,
+    "realTransportCuts": 1,
+    "cutBytes": 16384,
+    "secondStreamBytes": 4201344,
+    "allMediaRequestsPreExpiry200": true,
+    "rangeRequests": 0,
+    "signatureExpiryOrStaleReplayObserved": false
+  },
+  "sourceAndRuntimeVerification": {
+    "compiledMarkerAndAppHashIndependentlyMatched": true,
+    "cloneComponentByteEquality": {
+      "js": true,
+      "json": true,
+      "wxml": true,
+      "wxss": true
+    },
+    "runtimeStateIndependentlyRead": "stopped",
+    "cleanupErrors": [],
+    "privateAndArchivedNetworkBytesMatch": true,
+    "networkFinishedAt": "2026-10-25T08:37:18.648430+08:00",
+    "terminalExitEvidence": {
+      "ui": 0,
+      "runtime": 0,
+      "finalizer": 0,
+      "source": "父代理明确实际读回UI18423、runtime19228及finalizer31700的退出码；本独立代理未持有这些终端句柄。独立读取stopped状态和封存网络记录佐证收尾，不把状态文件代替退出码。"
+    }
+  },
+  "mainProtection": {
+    "operation": "read-only SHOW/SELECT fingerprints and file SHA256",
+    "currentEqualsNewRunBefore": true,
+    "currentEqualsInterruptedRunBefore": true,
+    "tables": 27,
+    "configs": 4,
+    "media": 106,
+    "canonicalStateSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "canonicalTablesSha256": "f99131ee27925c86a829feaa7b804481b4ce95f3af9e9506fe7a04a94a8f6000",
+    "canonicalConfigsSha256": "a2e0e26e0b6d06b740e2a20683ecf6c02232a7bec96246ee95637ef73b2420b8",
+    "canonicalMediaSha256": "4996947a1f1d5484e36a8351ff29c130926a2ecd4966e3505b9d5dfa00a151ec"
+  },
+  "preservedAttempts": [
+    {
+      "runId": "20261025T001920+0800-1aa58053",
+      "classification": "PRE_EXPIRY_PRELOAD_FAILURE",
+      "scenarioPassed": false,
+      "evidenceAuditComplete": true,
+      "nativeProgressSamples": 7,
+      "allPositionsZero": true,
+      "secondsAfterFirstMedia": 59.979631423950195,
+      "secondsBeforeSignatureExpiry": 535.5360000133514,
+      "limits": [
+        "未达到600秒播放或拖动阶段。",
+        "约60秒失败不能推断普遍SDK超时或完整下载后播放实现。"
+      ]
+    },
+    {
+      "runId": "20261025T003521+0800-9f75b1f0",
+      "classification": "INCOMPLETE_NATIVE_ATTEMPTS",
+      "initialAttempt": {
+        "complete": false,
+        "runningProjectIdentityProven": false,
+        "interpretation": "旧编译项目仅为怀疑，未宣称根因查明。"
+      },
+      "secondAttempt": {
+        "complete": false,
+        "waitingPhaseVerified": true,
+        "playObserved": false,
+        "failure": "SDK connection closed"
+      },
+      "runtime": {
+        "exitCode": null,
+        "normalCleanupVerified": false,
+        "preservedStatus": "ready"
+      },
+      "limits": [
+        "不得把旧轮与新轮拼成一次成功恢复。",
+        "后续没有进程或监听不证明旧轮正常停机。"
+      ]
+    }
+  ],
+  "documentation": {
+    "files": [
+      "../开发文档/35_TC31限速诊断与播放恢复提示修复.md",
+      "../开发文档/00_文档导航与设计基线.md",
+      "../开发文档/08_开发任务与验收清单.md"
+    ],
+    "versions": {
+      "document35": "V1.0",
+      "navigation00": "V0.29",
+      "taskList08": "V0.26"
+    },
+    "review": "三轮结果、单测与原生的区别、异常停机边界及剩余验收条件表述准确；检查层数不相加为新业务场景。",
+    "document35Links": 20
+  },
+  "checks": [
+    {
+      "name": "生产组件字节与独立代码审查及单测时一致",
+      "passed": true
+    },
+    {
+      "name": "最终LF单测字节与独立重新执行时一致",
+      "passed": true
+    },
+    {
+      "name": "新原生报告完整且9项通过",
+      "passed": true
+    },
+    {
+      "name": "原生执行驱动SHA匹配",
+      "passed": true
+    },
+    {
+      "name": "交付执行驱动SHA匹配",
+      "passed": true
+    },
+    {
+      "name": "网络runtime执行源码SHA匹配",
+      "passed": true
+    },
+    {
+      "name": "交付报告5个证据SHA全匹配",
+      "passed": true
+    },
+    {
+      "name": "自然失败审计3个证据SHA全匹配",
+      "passed": true
+    },
+    {
+      "name": "交付报告4个生产组件SHA全匹配",
+      "passed": true
+    },
+    {
+      "name": "正常收尾网络与原字节归档内容一致",
+      "passed": true
+    },
+    {
+      "name": "编译marker来源及run匹配",
+      "passed": true
+    },
+    {
+      "name": "隔离播放组件四文件与生产字节一致",
+      "passed": true
+    },
+    {
+      "name": "当前正常轮状态stopped且清理无错误",
+      "passed": true
+    },
+    {
+      "name": "私有网络当前原字节与归档精确匹配",
+      "passed": true
+    },
+    {
+      "name": "150样本均同一存活context",
+      "passed": true
+    },
+    {
+      "name": "138等待样本全部零进度暂停且无play",
+      "passed": true
+    },
+    {
+      "name": "9成功样本均已有原生play且实际播放",
+      "passed": true
+    },
+    {
+      "name": "play之前无成功文案或实际进度",
+      "passed": true
+    },
+    {
+      "name": "样本时间单调且仅1个error和1个play",
+      "passed": true
+    },
+    {
+      "name": "报告观察区间的原生进度持续增长",
+      "passed": true
+    },
+    {
+      "name": "一次16384字节部分断流对应首个媒体请求",
+      "passed": true
+    },
+    {
+      "name": "两次列表均实时且两媒体均到期前200并换新签名",
+      "passed": true
+    },
+    {
+      "name": "error后新请求及新流完成与play先后关系吻合",
+      "passed": true
+    },
+    {
+      "name": "无401到期或旧描述符回放",
+      "passed": true
+    },
+    {
+      "name": "26项交付通过且自然到期明确未通过",
+      "passed": true
+    },
+    {
+      "name": "旧轮未完成及未知退出码和非正常收尾如实保留",
+      "passed": true
+    },
+    {
+      "name": "旧轮初次及连接中止执行快照SHA匹配",
+      "passed": true
+    },
+    {
+      "name": "限速前置失败维持负例而非自然场景通过",
+      "passed": true
+    },
+    {
+      "name": "独立只读复算27表4配置106媒体等于新旧两轮前置",
+      "passed": true
+    },
+    {
+      "name": "文档版本及20节增量正确",
+      "passed": true
+    },
+    {
+      "name": "文档明确区分自然失败旧轮中断和局部修复通过",
+      "passed": true
+    },
+    {
+      "name": "文档包含最终LF字节复测说明和对应日志",
+      "passed": true
+    },
+    {
+      "name": "文档35证据链接均可解析或指向本报告",
+      "passed": true
+    }
+  ],
+  "evidenceHashes": {
+    "验收记录/M6_TC31_恢复状态原生复测_20261025T083445+0800-fe19dbe9_03.json": "df2a55d6c69624143b95ea92120b3e4ca9cba8014269ecd01dae6228c5d19b38",
+    "验收记录/M6_TC31_恢复提示交付核对_20261025T083445+0800-fe19dbe9.json": "d490f191c67d3ab1b723eb9ff0c38c8d8981f0835363d5dad8c571665a86e2f6",
+    "验收记录/M6_TC16_TC31_网络与隔离_20261025T083445+0800-fe19dbe9.json": "3b4b5d84354fb0760690ec15aee5d08135fb46db43d43bd9081681747c0b9f94",
+    "验收记录/M6_TC31_恢复提示网络原字节_20261025T083445+0800-fe19dbe9.json": "970384efdddc332717a0a7912495d9c81b5568c332d942dd1c3f5802dd852c96",
+    "验收记录/M6_TC31_限速前置失败核对_20261025T001920+0800-1aa58053.json": "2b084ecb039f4c36187f7bb27b18c18fe6321dfbd3125d298580071392424ba2",
+    "验收记录/M6_TC31_恢复状态原生复测_20261025T003521+0800-9f75b1f0.json": "d79e6b5f55ba48afb5751cb5cf4c376fa8bdadf014a4b82e171e11ec39f388a2",
+    "验收记录/M6_TC31_恢复状态原生复测_20261025T003521+0800-9f75b1f0_02.json": "0dd531115fdb39125ef438cabfd7b0dae47615064640fd58d4b1671e92c97b70",
+    "验收记录/M6_TC31_恢复前轮中止网络原字节_20261025T003521+0800-9f75b1f0.json": "8616797b07ae1b350f86f899eecbafa816613f97ce3ef44b1bd0213c377a39de",
+    "验收记录/M6_TC16_TC31_网络与隔离_20261025T001920+0800-1aa58053.json": "d9e980a5b74218d5d2a8461e60465d399e65eed73cd22690ad19e7b672cba6df",
+    "验收记录/M6_TC31_限速自然到期_20261025T001920+0800-1aa58053.json": "5c6ff229fce2f6076aef4353a6835ef9338b156e8eb495ca3af6421c621df4e6",
+    "验收记录/M6_TC31_限速网络原字节_20261025T001920+0800-1aa58053.json": "9935cfb85439d036fc542f06324cfd6a06547c65a7242bf22a2560ebb27c2852",
+    "验收记录/M6_TC31_恢复状态_修复前_20261025.txt": "c8e2637bee3f3fc56ec360042ca648e1fa66ffbe67a5acb3e57d491565b7894b",
+    "验收记录/M6_TC31_恢复状态_修复后_20261025.txt": "bdbd8a50805e7dbe3110320fd925ffe4144abd96cd5ef4631b442152af3efa18",
+    "验收记录/M6_TC31_恢复状态_提交字节复测_20261025.txt": "13c85d7666eb9f843cad552d5262e94a26621bbdca39fefa96217a9dd9b846ca"
+  },
+  "sourceHashes": {
+    "miniprogram/components/audio-panel/index.js": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "tests/mini-map-audio.test.cjs": "63c2cc1f9760b0a1d98dff2461e1f24304cd1e2f2b1fe2da9dcde080e576e32a",
+    "tests/tc31_notice_ui.cjs": "541648b5e9abe00ecad158918d33ec04b1ce0b16e3a16cbd80efa4c8b1a5c106",
+    "tests/tc31_notice_finalize.py": "dd8d461b751dba2b241d488f112c42f42f939f6d53d996e783ebb9d4c19b8f30",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "tests/tc31_natural_ui.cjs": "fb23b7b4db70a514f38c8acf913bdb893943307bbfedad9fa0324de7bf44fc0a",
+    "tests/tc31_natural_finalize.py": "619c46153280e577e12461e288c588750ad498cd015d571f357aeaa95ed806ab",
+    "验收记录/脚本快照/TC31_播放组件_修复前_20261025.js": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+    "验收记录/脚本快照/TC31_恢复状态驱动_初次复测_20261025.cjs": "1e4db780205937827b81ed0cb65487e75d4749630da05da2a741fd6f0f9928d3",
+    "验收记录/脚本快照/TC31_恢复状态驱动_连接中止_20261025.cjs": "115e5173522edb4dd3bccd94c65b35a3516d12779b5cee3559c157afb4a13d50"
+  },
+  "documentHashes": {
+    "../开发文档/35_TC31限速诊断与播放恢复提示修复.md": "f06846ec9d0d62f1ffa842f07f5767a92ecde84071b89700f6afcc242f82eafd",
+    "../开发文档/00_文档导航与设计基线.md": "fe3e87495dd7673b1894bf1e422c3cff77da7739fef281db3731de60fb2091fc",
+    "../开发文档/08_开发任务与验收清单.md": "be531dfd197a1a6df1056f2583e89858b01483ade7e451491db5229b1f1f1703"
+  },
+  "limits": [
+    "TC31仍PARTIAL；同一挂载组件自然签名到期、中断/拖动及恢复的完整场景未关闭。",
+    "本原生轮从0进度加载阶段发生传输错误，不单独证明恢复到非零历史播放位置。",
+    "桌面微信开发者工具不等同Android/iOS、真实微信身份或目标部署验收。",
+    "Android目前无法连接，iOS无设备；腾讯主路径、目标4核8GB/局域网/HTTPS、首次使用者及论文核对仍待完成。",
+    "37条直接/7条部分不变，T28/T37至T40的剩余条件及M6未整体完成。",
+    "本独立代理未执行Git暂存、索引字节验收或提交。"
+  ]
+}

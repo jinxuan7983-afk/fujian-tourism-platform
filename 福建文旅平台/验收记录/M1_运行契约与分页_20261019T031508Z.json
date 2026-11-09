@@ -1,0 +1,71 @@
+{
+  "time": "2026-10-19T03:15:08.850Z",
+  "scope": "已部署M1通用契约与真实分页字典，非浏览器视觉验收",
+  "checks": [
+    {
+      "name": "实际HTTP参数错误有字段详情和追踪编号",
+      "pass": true
+    },
+    {
+      "name": "未登录时先拒绝身份，再解析后台非法请求体",
+      "pass": true
+    },
+    {
+      "name": "categories实际分页总数一致且两页无重复",
+      "pass": true
+    },
+    {
+      "name": "categories表单加载器遍历完整分页且保留历史停用项",
+      "pass": true
+    },
+    {
+      "name": "categories状态筛选仅返回停用项",
+      "pass": true
+    },
+    {
+      "name": "tags实际分页总数一致且两页无重复",
+      "pass": true
+    },
+    {
+      "name": "tags表单加载器遍历完整分页且保留历史停用项",
+      "pass": true
+    },
+    {
+      "name": "tags状态筛选仅返回停用项",
+      "pass": true
+    },
+    {
+      "name": "分类冲突返回VERSION_CONFLICT和最新版本",
+      "pass": true
+    },
+    {
+      "name": "冲突未覆盖新名称或状态",
+      "pass": true
+    },
+    {
+      "name": "管理员不能作为小程序用户读取资料",
+      "pass": true
+    },
+    {
+      "name": "分类标签页码上限按契约拒绝",
+      "pass": true
+    }
+  ],
+  "dictionaries": [
+    {
+      "type": "categories",
+      "total": 14,
+      "requests": 1,
+      "retainedDisabled": true
+    },
+    {
+      "type": "tags",
+      "total": 12,
+      "requests": 1,
+      "retainedDisabled": true
+    }
+  ],
+  "fixtureId": "520",
+  "passed": 12,
+  "total": 12
+}

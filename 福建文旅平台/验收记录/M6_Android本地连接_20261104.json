@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-04T21:32:43.895981+08:00",
+  "scope": "Android local connection setup; phone not connected",
+  "userConfirmed": "mobile data scan, no Wi-Fi connection",
+  "deviceCount": 0,
+  "actualBat": {
+    "exitCode": 1,
+    "expectedNoDeviceFailure": true,
+    "falseSuccessMessageAbsent": true
+  },
+  "unit": {
+    "file": "M6_Android本地连接_边界回归_20261104.json",
+    "passed": 28,
+    "failed": 0,
+    "actualExitCode": 0,
+    "scope": "ADB boundary substitutes only; no real devices, mappings, servers or business requests"
+  },
+  "localHttp": {
+    "health": 200,
+    "spots": 200,
+    "publishedSpots": 11
+  },
+  "mainProtection": {
+    "beforeEqualsAfter": true,
+    "tables": 27,
+    "configs": 4,
+    "physicalMedia": 106,
+    "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d"
+  },
+  "independentReview": {
+    "model": "gpt-6.1-terra",
+    "fixed": [
+      "mixed authorized and unauthorized/offline devices require explicit selection",
+      "do not claim physical USB from ADB mapping"
+    ],
+    "remainingP1P2": 0
+  },
+  "physicalEndToEndPassed": false,
+  "requiredNextStep": "Connect Android by USB, authorize USB debugging, run startup BAT and enter real-device debug",
+  "productionApiAndBindUnchanged": true,
+  "publicGatewayCreated": false,
+  "noPush": true,
+  "sourceAndEvidenceSha256": {
+    ".gitattributes": "9b78c39bd986ef325ed9bc42d5bae2e14575e0a93cd7348d3a78655d37c8491f",
+    "scripts/.gitattributes": "20dcae6a8095893c480837705cd2e2182e864f68c88f6c5a6ea3d33793a890b1",
+    "scripts/Android-Debug.ps1": "aa0718b3dc702d4584bdc6f6e1646c3b6d27f328f4cc8e0f71138f5d60e417ca",
+    "scripts/Open-Miniprogram.ps1": "f80bd7235de8cd6a528edbbafd55bc10dcfa6b4ffc7f5c102652eb993421b130",
+    "启动真机调试.bat": "ffade7b74293a5434898ab755ce0b7c35b6b52c7246411d0f958b5ecdd9c280c",
+    "tests/.gitattributes": "003efef6ff0b6a56248326314577f5c7539acbcb0c7ebaed4b24756807ba3a2a",
+    "tests/android-debug.test.ps1": "99e2de239e73dfed43543d4cd84157af2cb8ac39817d7aaf8a9b47d07e5a5dfb",
+    "验收记录/.gitattributes": "22e7a3dfbe078a84250b5337fc311b2c5ad021e3dc3eae96d04fffb732604d37",
+    "README.md": "82b3a4ad993fbe7b81df16f5c8cd2af17888710ca97e6ad49bee466234f06fcf",
+    "验收记录/M6_Android本地连接_BAT无设备_20261104.txt": "22f5ba7dc1fbee9fbb93c0f0c1169f6983c53eadf55e2eff0bead7cbd1ca3a1b",
+    "验收记录/M6_Android本地连接_边界回归_20261104.json": "1ab47210ddf2e9796872baed2d9060e91bb76ea830a32ac669c28f99168058ef"
+  },
+  "batLogNewlines": "normalized LF"
+}

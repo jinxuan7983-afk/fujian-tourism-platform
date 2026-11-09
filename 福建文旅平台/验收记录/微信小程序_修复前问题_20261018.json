@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-18",
+  "timezone": "Asia/Shanghai",
+  "issues": [
+    { "source": "用户提供的开发工具错误", "status": "retested", "error": "BACKEND_INIT_ENV_FAILED: listen EACCES 0.0.0.0:9420", "finding": "Windows excluded TCP ports include 9340-9439", "fix": "automation port 19420" },
+    { "source": "用户提供的编译错误截图", "status": "retested", "file": "pages/index/index.wxml", "line": 6, "error": "Bad attr wx:elif: unexpected semicolon", "finding": "HTML-escaped logical AND inside WXML expression", "fix": "Use native logical AND in all three affected expressions" },
+    { "source": "本地启动脚本首次运行", "status": "retested", "file": "启动小程序.bat", "error": "CMD failed to recognize LF-only UTF-8 batch lines", "fix": "UTF-8 without BOM, CRLF" }
+  ],
+  "sensitiveDataOmitted": true
+}

@@ -1,0 +1,63 @@
+{
+  "executedAt": "2026-10-18T15:55:08.938003+08:00",
+  "scope": "真实数据库锁定与404回归；使用独立lock_smoke账号，未锁定主账号",
+  "checks": [
+    {
+      "name": "专用账号错误密码第1次",
+      "pass": true,
+      "status": 401,
+      "requestId": "b6d48431-0e67-4fe6-a37e-6e09cfb43292"
+    },
+    {
+      "name": "专用账号错误密码第2次",
+      "pass": true,
+      "status": 401,
+      "requestId": "d63471cb-a457-4ac2-99ef-7faa1680dbcd"
+    },
+    {
+      "name": "专用账号错误密码第3次",
+      "pass": true,
+      "status": 401,
+      "requestId": "ec113524-3946-40e4-b25a-1410358f7bb7"
+    },
+    {
+      "name": "专用账号错误密码第4次",
+      "pass": true,
+      "status": 401,
+      "requestId": "8e21e9d5-b79b-46bb-b6cb-4e35564779d5"
+    },
+    {
+      "name": "专用账号错误密码第5次",
+      "pass": true,
+      "status": 429,
+      "requestId": "04291f41-6654-45a3-84ab-f18076bc3132"
+    },
+    {
+      "name": "锁定期内正确密码仍被拒绝",
+      "pass": true,
+      "status": 429,
+      "requestId": "f6f8a866-4790-441f-9278-5d668241fa37"
+    },
+    {
+      "name": "已过锁定期正确密码恢复登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "cf711c9a-1359-476d-8c7d-1d21105eb158"
+    },
+    {
+      "name": "专用测试账号退出",
+      "pass": true,
+      "status": 200,
+      "requestId": "1bb5bc87-4fd1-4d83-b8cd-6315f267bd32"
+    },
+    {
+      "name": "不存在接口返回统一404",
+      "pass": true,
+      "status": 404,
+      "requestId": "3f20e4dd-a87e-4184-a63c-f99f82cc4633"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "completed": true
+}

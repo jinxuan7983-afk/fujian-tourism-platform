@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-26T08:13:19.723028+08:00",
+  "runId": "20261025T212936+0800-754c128d",
+  "gitHead": "1af66363c02e53930b6bdd7f6556bd6619f6859b",
+  "complete": true,
+  "diagnosticEvidenceVerified": true,
+  "scenarioPassed": false,
+  "capabilityPassed": false,
+  "tc31Status": "PARTIAL",
+  "m6Complete": false,
+  "verdict": "负例证据核对通过，TC31自然到期场景未通过；未进入自然到期步骤，不认定业务恢复本身失败。",
+  "scope": "独立只读核对M4A前置负例、工具源码、保留原件、最终文档及当前主环境；仅新建本报告。",
+  "reviewer": {
+    "agentTask": "/root/m4a_negative_acceptance",
+    "configuredModel": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "forkTurns": "none",
+    "configurationSource": "父编排器本轮collaboration.spawn_agent实际调用参数，经父代理消息提供；本代理未独立读取平台模型元数据，也未从文风推断。",
+    "authorizationSource": "父代理转交用户“验收使用高级模型”的授权"
+  },
+  "executionBoundary": {
+    "nativeCaseReexecuted": false,
+    "loadTestReexecuted": false,
+    "productionSourceChanged": false,
+    "historicalEvidenceChanged": false,
+    "gitCommitCreated": false,
+    "independentReadOnlyMediaDecode": true,
+    "independentCurrentMainStateRead": true,
+    "soleCreatedArtifact": "福建文旅平台/验收记录/M6_TC31_M4A负例_高级模型独立验收_20261026.json"
+  },
+  "terminalObservations": {
+    "source": "以下原生、runner、初次finalizer、新recheck及启动器结果均由父代理转告；本代理未持有这些原执行进程。",
+    "nativeProbe": {
+      "sessionId": 80992,
+      "chunkId": "cd7368",
+      "observedAt": "2026-10-25T21:33:27+08:00",
+      "exitCode": 1
+    },
+    "runner": {
+      "sessionId": 71542,
+      "chunkId": "ecfa01",
+      "observedAt": "2026-10-25T21:34:22+08:00",
+      "exitCode": 0
+    },
+    "initialFinalizer": {
+      "sessionId": 2451,
+      "exitCode": null,
+      "reason": "后续句柄失效，实际终端码未取回；完成JSON不等于亲见exit0"
+    },
+    "recheckFinalizer": {
+      "sessionId": 37617,
+      "chunkId": "8d7ad2",
+      "observedAt": "2026-10-26T08:05:32+08:00",
+      "exitCode": 0,
+      "checks": 33
+    },
+    "mainLauncher": {
+      "sessionId": 18277,
+      "chunkId": "d86d3e",
+      "exitCode": 0
+    }
+  },
+  "startupDiagnostic": {
+    "observation": "原runner session71542初始chunk09dea8出现subprocess reader-thread UnicodeDecodeError",
+    "source": "父代理转录工具输出，未归档原始stderr字节",
+    "causeEstablished": false,
+    "zeroDiagnosticClaimPermitted": false
+  },
+  "auditDevelopmentDiagnostics": [
+    {
+      "observation": "本代理首次报告生成脚本在创建文件前因MediaService.java的HEAD LF与工作区CRLF直接字节比较失败",
+      "toolChunk": "d3554b",
+      "commandExitCode": 1,
+      "fileCreated": false,
+      "followupChunk": "c17780",
+      "followupExitCode": 0,
+      "resolution": "该Java文件仅换行差异且git diff为空，改用规范化换行比较并同时保存双方原始SHA；其余九项运行源仍严格按原字节核验。"
+    }
+  ],
+  "independentMediaDecode": {
+    "source": "本代理exec_command chunk e92ebe，Python捕获FFmpeg实际退出码0，外层命令exit_code0",
+    "command": "ffmpeg -hide_banner -nostdin -v info -i <retained-m4a> -f null -",
+    "exitCode": 0,
+    "durationSeconds": 1200,
+    "codec": "AAC LC",
+    "sampleRateHz": 24000,
+    "channels": 1,
+    "outputPcmAudioKiB": 56250,
+    "writesMediaFile": false
+  },
+  "checks": [
+    {
+      "name": "原提交基线保持",
+      "passed": true,
+      "evidence": "1af66363c02e53930b6bdd7f6556bd6619f6859b"
+    },
+    {
+      "name": "原生失败与运行编号保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原探测源码及SDK匹配",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "九项执行源原字节哈希保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "八项冻结源及组件原字节匹配HEAD",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产600秒TTL源码未变",
+      "passed": true,
+      "evidence": {
+        "comparison": "CRLF/LF normalized for this pre-existing Java file only",
+        "headSha256": "b6f9e2d3bcbe10362c87edeedbc1c8574444036b675466f7d0208829961b00b5",
+        "workingSha256": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681"
+      }
+    },
+    {
+      "name": "四份实际组件副本逐字节匹配",
+      "passed": true,
+      "evidence": {
+        "index.js": true,
+        "index.json": true,
+        "index.wxml": true,
+        "index.wxss": true
+      }
+    },
+    {
+      "name": "唯一运行标记和隔离API绑定",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮会话与正式会话实际已执行检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "公开私有网络深比较一致",
+      "passed": true,
+      "evidence": {
+        "exactBytesEqual": false,
+        "difference": "JSON formatting only"
+      }
+    },
+    {
+      "name": "旧核对精确绑定初次执行快照",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "新核对绑定现finalizer与标签",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两份核对各33项通过且不改场景失败",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两份核对绑定同一原始证据",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "媒体实际字节和摘要匹配原编码产物",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立解析MP4索引在前且盒子覆盖全文件",
+      "passed": true,
+      "evidence": [
+        {
+          "type": "ftyp",
+          "offset": 0,
+          "size": 28
+        },
+        {
+          "type": "moov",
+          "offset": 28,
+          "size": 113471
+        },
+        {
+          "type": "free",
+          "offset": 113499,
+          "size": 8
+        },
+        {
+          "type": "mdat",
+          "offset": 113507,
+          "size": 15262739
+        }
+      ]
+    },
+    {
+      "name": "原编码解码结果及原素材工具绑定",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "三独立资产景点1200秒及限速公式一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全部原始样本独立复数及时间递增",
+      "passed": true,
+      "evidence": {
+        "total": 211,
+        "FAST": 18,
+        "SHAPED": 193,
+        "NATURAL": 0
+      }
+    },
+    {
+      "name": "全速原生进度同一context且没有恢复",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "currentTime": 2.1999999999999997,
+          "duration": 1200,
+          "paused": false,
+          "buffered": 1200
+        },
+        "second": {
+          "currentTime": 5.709333333333333,
+          "duration": 1200,
+          "paused": false,
+          "buffered": 1200
+        }
+      }
+    },
+    {
+      "name": "193慢速样本均零进度零缓冲暂停",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "三媒体请求全为到期前200且无Range",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "逐requestId头信息阶段字节结束记录一一关联",
+      "passed": true,
+      "evidence": [
+        {
+          "requestId": "7a5d709506264dd2b398ecc1bbcd512f",
+          "case": "FAST",
+          "phase": "FAST",
+          "progressSamples": 0,
+          "valid": true
+        },
+        {
+          "requestId": "b7e4ce883ffa4a33ba0524f2d296c309",
+          "case": "SHAPED",
+          "phase": "SHAPED",
+          "progressSamples": 28,
+          "valid": true
+        },
+        {
+          "requestId": "529b6f6b6c2745658a777efcaf69e75c",
+          "case": "SHAPED",
+          "phase": "SHAPED",
+          "progressSamples": 14,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "name": "唯一真实原生错误时序精确复算",
+      "passed": true,
+      "evidence": {
+        "requestToErrorSeconds": 60.00457000732422,
+        "secondsBeforeExpiry": 535.9500000476837,
+        "nativeError": {
+          "type": "error",
+          "at": 1792935195050
+        },
+        "errCodeArchived": false
+      }
+    },
+    {
+      "name": "原生错误后只重新取一次实时列表和新签名",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "换链等待提示未提前宣布播放成功",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "没有进入seek或NATURAL且无401",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际socket字节区分完整及两条提前结束",
+      "passed": true,
+      "evidence": {
+        "slowBytesTotal": 1392640,
+        "notClientCacheMap": true
+      }
+    },
+    {
+      "name": "原慢速关闭事件对应同一请求和累计字节",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "共享预算及可中断等待源码审查",
+      "passed": true,
+      "evidence": {
+        "scope": "source review and current trace; not independent parallel-Range testing"
+      }
+    },
+    {
+      "name": "新增工具与原快照语法通过",
+      "passed": true,
+      "evidence": {
+        "pythonAstFiles": 3,
+        "nodeCheckExitCode": 0
+      }
+    },
+    {
+      "name": "正常stopped清理及生产JAR保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL日志正常关闭",
+      "passed": true,
+      "evidence": [
+        {
+          "name": "Leon.err",
+          "sha256": "7fb6153eb90acfcac26258d0b1e31f28bfcdce29187436c8d77e159795c2bb50",
+          "shutdownLines": [
+            "2026-10-25T13:33:49.130352Z 0 [System] [MY-010910] [Server] D:\\Program Files\\MySQL\\MySQL Server 26.7\\bin\\mysqld.exe: Shutdown complete (mysqld 26.7.0)  MySQL Community Server - GPL."
+          ],
+          "errorLines": 0
+        }
+      ]
+    },
+    {
+      "name": "五个本轮端口已释放",
+      "passed": true,
+      "evidence": {
+        "14039": true,
+        "18095": true,
+        "15179": true,
+        "18097": true,
+        "18098": true
+      }
+    },
+    {
+      "name": "当前主服务健康",
+      "passed": true,
+      "evidence": {
+        "8081": 200,
+        "5173": 200
+      }
+    },
+    {
+      "name": "独立只读主27表四配置106媒体保持",
+      "passed": true,
+      "evidence": {
+        "counts": {
+          "tables": 27,
+          "configs": 4,
+          "media": 106
+        },
+        "canonicalStateSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691"
+      }
+    },
+    {
+      "name": "最终四文档版本及本轮增量一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "文档保留TC31部分覆盖和M6未完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "文档如实标注终端转告启动诊断缓存边界",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "四文档本地链接全部有效含即将创建本报告",
+      "passed": true,
+      "evidence": {
+        "localLinksChecked": 118,
+        "selfReportWillExistAtCompletion": true
+      }
+    },
+    {
+      "name": "交付文件Git过滤保留原字节",
+      "passed": true,
+      "evidence": [
+        {
+          "path": "开发文档/39_TC31真实M4A流式前置诊断.md",
+          "rawBlob": "d981ad14ceb975f3d7b65742d454a078fe69dc9e",
+          "filteredBlob": "d981ad14ceb975f3d7b65742d454a078fe69dc9e",
+          "equal": true
+        },
+        {
+          "path": "开发文档/00_文档导航与设计基线.md",
+          "rawBlob": "c33580d02a50b3907b1c15b1350b2a0696e6459d",
+          "filteredBlob": "c33580d02a50b3907b1c15b1350b2a0696e6459d",
+          "equal": true
+        },
+        {
+          "path": "开发文档/08_开发任务与验收清单.md",
+          "rawBlob": "20dbf360efdbb26a4f96f348d0145c6a0e24a43f",
+          "filteredBlob": "20dbf360efdbb26a4f96f348d0145c6a0e24a43f",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/README.md",
+          "rawBlob": "d9af288fa318cdbeb8afc9a03aa432f1d9197070",
+          "filteredBlob": "d9af288fa318cdbeb8afc9a03aa432f1d9197070",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/tests/tc31_stream_runtime.py",
+          "rawBlob": "36c0373158e4885e8d12c721c206a0dad89e6fd9",
+          "filteredBlob": "36c0373158e4885e8d12c721c206a0dad89e6fd9",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/tests/tc31_stream_probe.cjs",
+          "rawBlob": "67aa98f7a232e83751f88a9e96ca7e03706e9f75",
+          "filteredBlob": "67aa98f7a232e83751f88a9e96ca7e03706e9f75",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/tests/tc31_stream_finalize.py",
+          "rawBlob": "2d56421d97f85ef69dc20b95dd302e4273898c40",
+          "filteredBlob": "2d56421d97f85ef69dc20b95dd302e4273898c40",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/验收记录/M6_TC31_M4A能力探测_20261025T212936+0800-754c128d.json",
+          "rawBlob": "8a2f7151f0788b61c55c9294fc933d9df3d76d09",
+          "filteredBlob": "8a2f7151f0788b61c55c9294fc933d9df3d76d09",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/验收记录/M6_TC16_TC31_网络与隔离_20261025T212936+0800-754c128d.json",
+          "rawBlob": "ecb3e4136f2c996b0b4cd010f50e1e923a1dc5ea",
+          "filteredBlob": "ecb3e4136f2c996b0b4cd010f50e1e923a1dc5ea",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/验收记录/M6_TC31_M4A前置失败核对_20261025T212936+0800-754c128d.json",
+          "rawBlob": "0a8680bcf531b37d319db7aebbad4924edccb7f2",
+          "filteredBlob": "0a8680bcf531b37d319db7aebbad4924edccb7f2",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/验收记录/M6_TC31_M4A前置失败核对_20261025T212936+0800-754c128d_recheck-20261026.json",
+          "rawBlob": "0f87f9535527e9407723b567fea1676ed1531eee",
+          "filteredBlob": "0f87f9535527e9407723b567fea1676ed1531eee",
+          "equal": true
+        },
+        {
+          "path": "福建文旅平台/验收记录/脚本快照/TC31_M4A失败核对_初次执行_20261025.py",
+          "rawBlob": "4b3c9611980b1109bae0cbb90905e6deedab3950",
+          "filteredBlob": "4b3c9611980b1109bae0cbb90905e6deedab3950",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "name": "落盘前全部绑定输入字节保持",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "checkCount": 42,
+  "independentMetrics": {
+    "samples": {
+      "total": 211,
+      "FAST": 18,
+      "SHAPED": 193,
+      "NATURAL": 0
+    },
+    "requestToErrorSeconds": 60.00457000732422,
+    "secondsBeforeExpiry": 535.9500000476837,
+    "firstRequestRemainingTtlSeconds": 595.9545700550079,
+    "errorToRecoveryListSeconds": 0.002278566360473633,
+    "errorToReplacementMediaSeconds": 0.028132200241088867,
+    "replacementExpiryGainSeconds": 64,
+    "slowTransportBytesTotal": 1392640,
+    "transportEnds": [
+      {
+        "case": "FAST",
+        "requestId": "7a5d709506264dd2b398ecc1bbcd512f",
+        "bytesSent": 15376246,
+        "completeBodyHandedToSocket": true,
+        "stopRequested": false
+      },
+      {
+        "case": "SHAPED",
+        "requestId": "b7e4ce883ffa4a33ba0524f2d296c309",
+        "bytesSent": 925696,
+        "completeBodyHandedToSocket": false,
+        "stopRequested": false
+      },
+      {
+        "case": "SHAPED",
+        "requestId": "529b6f6b6c2745658a777efcaf69e75c",
+        "bytesSent": 466944,
+        "completeBodyHandedToSocket": false,
+        "stopRequested": true
+      }
+    ],
+    "eventCounts": {
+      "streamMediaPrepared": 1,
+      "ready": 1,
+      "streamListRequest": 3,
+      "streamListResponse": 3,
+      "streamAudioRequest": 3,
+      "streamResponseEnded": 3,
+      "streamBytesSent": 42,
+      "streamClientOrUpstreamClosed": 1
+    }
+  },
+  "inputBindings": {
+    "开发文档/39_TC31真实M4A流式前置诊断.md": {
+      "sha256": "3af167ba47ee81b3cc997ff7eaf8bc86a0d2afeab66f4ed8224d6061471d5793",
+      "bytes": 8508
+    },
+    "开发文档/00_文档导航与设计基线.md": {
+      "sha256": "73c0351dd0cef7aacfb9ff6a21dd26ae0a9ef7dafd87c5c46b4029a460cd80db",
+      "bytes": 25313
+    },
+    "开发文档/08_开发任务与验收清单.md": {
+      "sha256": "03c2adfdacfa5924db38ffca761ba84bb8fbc5487250b974f05ab34c4dce5fee",
+      "bytes": 66042
+    },
+    "福建文旅平台/README.md": {
+      "sha256": "7c8059a6e8659f86d009ac29a27b5b876d6091643f1f3cd09a8e736c036d1d8f",
+      "bytes": 39773
+    },
+    "开发文档/.gitattributes": {
+      "sha256": "e82d0ebb9a12ef47aeda22e61231a558fe52a0a4af62094b01a5e06abd3a4011",
+      "bytes": 1326
+    },
+    "福建文旅平台/tests/.gitattributes": {
+      "sha256": "19624313b3d254aa992cf2320c2ce447fa2ff7f7f4fd15ba8d068785bb6b46ad",
+      "bytes": 1910
+    },
+    "福建文旅平台/tests/tc31_stream_runtime.py": {
+      "sha256": "7a0509ffaff52840c7904ba98d9281a390bfcf7caac4e6754e7ca00a2a7c33be",
+      "bytes": 11019
+    },
+    "福建文旅平台/tests/tc31_stream_probe.cjs": {
+      "sha256": "bffc797057ed7128f9bc1aff55cc331a2067b5474fc99bb0da0bd83deaa4642e",
+      "bytes": 9081
+    },
+    "福建文旅平台/tests/tc31_stream_finalize.py": {
+      "sha256": "06b45eff94a8ecf4cb17d5335092ffb5e672096bc0a31709b534297e5add169c",
+      "bytes": 10809
+    },
+    "福建文旅平台/验收记录/M6_TC31_M4A能力探测_20261025T212936+0800-754c128d.json": {
+      "sha256": "c4bf51e130465cea1892368e124cdef8f1bc676a91543780b8b49651a4e2371a",
+      "bytes": 75841
+    },
+    "福建文旅平台/验收记录/M6_TC16_TC31_网络与隔离_20261025T212936+0800-754c128d.json": {
+      "sha256": "ef1abdf8028696d8d42c0e97bf416845aa073b063e2a812c9c70b620f927f60b",
+      "bytes": 25709
+    },
+    "福建文旅平台/验收记录/M6_TC31_M4A前置失败核对_20261025T212936+0800-754c128d.json": {
+      "sha256": "56e2b90a8b6867b674477b1f97d2fe1f98c9e1ccd444006b15adcdf3f16dc744",
+      "bytes": 6546
+    },
+    "福建文旅平台/验收记录/M6_TC31_M4A前置失败核对_20261025T212936+0800-754c128d_recheck-20261026.json": {
+      "sha256": "8817f90292d3ee8f9c5592a36938facd86e47fb1d1e8cc9d5e4e7c5c793221a2",
+      "bytes": 6678
+    },
+    "福建文旅平台/验收记录/脚本快照/TC31_M4A失败核对_初次执行_20261025.py": {
+      "sha256": "e503e3f7f56f5c344e7911b57b192cfe2b63236b546dd221085b25268d56c19d",
+      "bytes": 10498
+    },
+    "福建文旅平台/tests/resilience_runtime.py": {
+      "sha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+      "bytes": 17153
+    },
+    "福建文旅平台/scripts/demo_environment.py": {
+      "sha256": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+      "bytes": 29701
+    },
+    "福建文旅平台/scripts/backup_bundle.py": {
+      "sha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "bytes": 20584
+    },
+    "福建文旅平台/tests/t39_restore.py": {
+      "sha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+      "bytes": 30886
+    },
+    "福建文旅平台/miniprogram/components/audio-panel/index.js": {
+      "sha256": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49",
+      "bytes": 6416
+    },
+    "福建文旅平台/miniprogram/components/audio-panel/index.json": {
+      "sha256": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+      "bytes": 49
+    },
+    "福建文旅平台/miniprogram/components/audio-panel/index.wxml": {
+      "sha256": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+      "bytes": 1641
+    },
+    "福建文旅平台/miniprogram/components/audio-panel/index.wxss": {
+      "sha256": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+      "bytes": 1417
+    },
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaService.java": {
+      "sha256": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681",
+      "bytes": 20359
+    },
+    "福建文旅平台/tests/node_modules/miniprogram-automator/package.json": {
+      "sha256": "b2390061d55f815d456b6135740f1333965394f2035753f88a3ba6d16808ff0c",
+      "bytes": 1508
+    }
+  },
+  "privateEvidenceBindings": {
+    "mainBeforeSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+    "statusSha256": "54f23a9678b38398381223788c8c53f2a05a5a81df8e0c8390aaec1a586b63b1",
+    "networkSha256": "308ec7bf45b4af01e519a872b56a2ef8ee13f04231ff329b0455a645b33b59d8",
+    "mediaSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+    "encodeLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decodeLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gitDeliveryBoundary": {
+    "filterBytesChecked": true,
+    "indexContentsAudited": false,
+    "reason": "本代理仅核对工作区摘要及Git过滤后字节，未审计暂存索引；暂存和最终提交由父代理另行验证。"
+  },
+  "externalReferenceChecked": {
+    "title": "FFmpeg Formats Documentation",
+    "url": "https://www.ffmpeg.org/ffmpeg-formats.html",
+    "supports": "faststart将moov索引移至文件起始位置；不保证微信客户端边下载边播放。"
+  },
+  "blockingFindings": [],
+  "limitations": [
+    "约60秒仅为本主机/SDK/素材/带宽组合的一次现象，不能泛化为固定超时政策。",
+    "代理计数是成功交给socket的字节，不代表浏览器缓存地图；两条慢速响应均未完整，后一条因STOP结束。",
+    "共享预算已源码审查；本轮没有Range请求，未独立实测并行Range。",
+    "SHAPED仅一个原生错误，未归档明确errCode，不能推断错误编号。",
+    "原生case未重跑；原生退出码和启动UTF8诊断依赖父执行者转告，来源限制保留。",
+    "本探测及负例finalizer不能证明同一组件自然600秒到期、未缓存目标seek、旧Range401、原生error、新链续播全链通过。",
+    "37直接/7部分保持，TC04/28/29/30/31/42/44及M6待验；T38/T39用户本机范围完成的结论保持。",
+    "Android/iOS、腾讯主路线、真实外部身份并发、首次使用者与论文正文仍待验。"
+  ]
+}

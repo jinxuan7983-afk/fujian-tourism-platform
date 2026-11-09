@@ -1,0 +1,27 @@
+{
+  "time": "2026-10-18T13:35:15.538692+00:00",
+  "scope": "本次浏览器虚拟夹具收尾核对",
+  "passed": true,
+  "rows": [
+    {
+      "fixtureId": "111",
+      "status": "DISABLED",
+      "activeSessions": 0,
+      "preservedSessions": 1,
+      "audits": 3
+    },
+    {
+      "fixtureId": "112",
+      "status": "DISABLED",
+      "activeSessions": 0,
+      "preservedSessions": 0,
+      "audits": 0
+    }
+  ],
+  "migrationV4": "1",
+  "artifactsSha256": {
+    "backend/target/tourism-0.1.0.jar": "19985b7d65d80460d0fca0a509b612de414ad549a4b0f733708bb210767acdee",
+    "admin/src/UsersPanel.vue": "4974c906b1e2810505cbf2446dcb22874b54624d3ed2dbf0a99189bce9205be7",
+    "backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": "8e24e62f252e09dee908b74b7daca3a8164bb948eb079470af9c3449e9459e1d"
+  }
+}

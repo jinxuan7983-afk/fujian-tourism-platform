@@ -1,0 +1,46 @@
+{
+  "time": "2026-10-19T05:02:22.461Z",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "wxApiMocked": false,
+  "httpMocked": false,
+  "checks": [
+    {
+      "name": "景点详情真实加载两种演示票种",
+      "pass": true
+    },
+    {
+      "name": "预订页编译及90天真实日历",
+      "pass": true
+    },
+    {
+      "name": "游客提交先进入登录页且保留预订返回目标",
+      "pass": true
+    },
+    {
+      "name": "取消登录保留联系人表单",
+      "pass": true
+    }
+  ],
+  "orders": [],
+  "rendering": [],
+  "SDKVersion": "3.16.3",
+  "timeoutObserved": {
+    "page": "pages/booking/index",
+    "loading": false,
+    "submitting": false,
+    "error": "",
+    "priceNotice": "",
+    "uncertain": false,
+    "selected": {
+      "date": "2026-10-21",
+      "priceCents": 1400,
+      "availableCount": 59,
+      "saleStatus": "OPEN",
+      "bookable": true,
+      "priceText": "¥14.00"
+    },
+    "quantity": 2,
+    "amountText": "¥28.00"
+  },
+  "failure": "页面未就绪：pages/booking/index"
+}

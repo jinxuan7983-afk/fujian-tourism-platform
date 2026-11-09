@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T14:20:10.859449+08:00",
+  "reviewer": {
+    "task": "/root/t40_scope_review",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "configurationSource": "Parent-agent dispatch configuration; not model self-identification"
+  },
+  "sourceHead": "4f53d00f3df6df16565e7899e0eba7fb0ae4bff8",
+  "verdict": "PASS_WITH_RETAINED_LIMITATIONS",
+  "blockingFindings": [],
+  "scope": "Independent review of same-host Java17/MySQL8.4 synthetic nonempty recovery evidence, read-only backup verification, source binding, shutdown logs, documentary limits and one real-child ownership regression; no independent full HTTP recovery replay",
+  "resolvedFindings": [
+    {
+      "type": "test-driver failure-path ownership",
+      "finding": "Child could be absent from self.mysql when listener observation raised before launch returned",
+      "resolution": "Register self.mysql immediately after child creation and before observation; old execution source retained and full recovery rerun on new instances",
+      "proofScope": "One real Python child with injected socket observation error, not a full MySQL startup failure drill"
+    },
+    {
+      "type": "documentary precision",
+      "finding": "Main-service continuous availability was not monitored",
+      "resolution": "37 and 08 now describe driver non-interference and start/end health checks without continuous monitoring claim"
+    }
+  ],
+  "reviewedArtifactHashes": {
+    "开发文档/00_文档导航与设计基线.md": {
+      "bytes": 23490,
+      "sha256": "661f64141fcfbd09e6a2ffbc43af56f368c9a8ddf0d1824fdb5c8ff1a90e4268"
+    },
+    "开发文档/08_开发任务与验收清单.md": {
+      "bytes": 61878,
+      "sha256": "9b7c53a9b653e222ff03c621cea45629869ce1c591d26f1c5762c953ee7048c2"
+    },
+    "开发文档/37_T39基线版本非空备份恢复补充验收.md": {
+      "bytes": 8267,
+      "sha256": "01aaf1e8047437beb714a90fad7138a6376315a390b64068f1d511cf544aec9d"
+    },
+    "福建文旅平台/tests/t39_baseline_restore.py": {
+      "bytes": 9069,
+      "sha256": "f6211f12a45e3114c338dab2d25e4a53c33f1a42df8fc6141a6a88c5460d4919"
+    },
+    "福建文旅平台/验收记录/脚本快照/T39_基线恢复_进程登记修复前_20261025.py": {
+      "bytes": 9038,
+      "sha256": "35092b5d290dacdbef54234089abab951a12fe8e2ea4b3a7add6e98d4e3bacb7"
+    },
+    "福建文旅平台/tests/t39_baseline_finalize.py": {
+      "bytes": 6843,
+      "sha256": "f224422f21be69f785bc2c830068078d8b79268bbf7d5c816f6dfae6ef4fb03b"
+    },
+    "福建文旅平台/tests/test_t39_baseline_ownership.py": {
+      "bytes": 1798,
+      "sha256": "d0407c4521d7776e8800a53797497bbb1312550d788cebdbe9cbbfff661bd229"
+    },
+    "福建文旅平台/tests/t39_restore.py": {
+      "bytes": 30886,
+      "sha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f"
+    },
+    "福建文旅平台/scripts/backup_bundle.py": {
+      "bytes": 20584,
+      "sha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8"
+    },
+    "福建文旅平台/scripts/demo_environment.py": {
+      "bytes": 29701,
+      "sha256": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3"
+    },
+    "福建文旅平台/tests/t38_mysql_metrics.py": {
+      "bytes": 9188,
+      "sha256": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c"
+    },
+    "福建文旅平台/backend/target/tourism-0.1.0.jar": {
+      "bytes": 33973689,
+      "sha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3"
+    },
+    "福建文旅平台/验收记录/T39_基线进程登记_修复前_20261025.txt": {
+      "bytes": 925,
+      "sha256": "de7fa210efaaa9cae6813527f4d7de519c1a0839801c87c233f41c21396cf033"
+    },
+    "福建文旅平台/验收记录/T39_基线进程登记_修复后_20261025.txt": {
+      "bytes": 259,
+      "sha256": "7ea8a9e3f04399b06fc9c326f835655712a53ee98bf727d4eca2fa6705e3d327"
+    },
+    "福建文旅平台/验收记录/T39_基线版本非空成套恢复_20261025T140729+0800-abcf7734.json": {
+      "bytes": 38534,
+      "sha256": "dda22b17c0ecb694ce22001746d2b8fa363c285c5effb94a74a97b97297e11dd"
+    },
+    "福建文旅平台/验收记录/T39_基线版本非空成套恢复_20261025T141006+0800-a68bd3b5.json": {
+      "bytes": 38552,
+      "sha256": "c67559216647e421cb5409f7092a010e694602a7e0e319f01dcf57d6393fe4fe"
+    },
+    "福建文旅平台/验收记录/T39_基线版本恢复交付核对_20261025T141006+0800-a68bd3b5.json": {
+      "bytes": 8989,
+      "sha256": "aaaa84bdb62576ad41335432677d95465b14410b6c768f16ba6dd13d0ce680c4"
+    },
+    "福建文旅平台/验收记录/M6_基线环境兼容_20261024T081428+0800-9d43fb25.json": {
+      "bytes": 16215,
+      "sha256": "1ae48ff3c3ef4391f3ba849ccc9ef45f9b91b5a94f1d2e772f4d51c47bcaea4c"
+    }
+  },
+  "runtimeRuns": [
+    {
+      "runId": "20261025T140729+0800-abcf7734",
+      "reportSha256": "dda22b17c0ecb694ce22001746d2b8fa363c285c5effb94a74a97b97297e11dd",
+      "reportedChecks": 90,
+      "passedChecks": 90,
+      "expectedNegativeCases": 9,
+      "negativeReasonCodeCounts": {
+        "APPLICATION_RUNNING": 1,
+        "FILESET_MISMATCH": 3,
+        "CONTACT_DECRYPT_FAILED": 1,
+        "PROTECTED_PORT": 1,
+        "PATH_OVERLAP": 1,
+        "IMPORT_FAILED": 1,
+        "SCHEMA_EXISTS": 1
+      },
+      "executedDriverPath": "验收记录/脚本快照/T39_基线恢复_进程登记修复前_20261025.py",
+      "executedDriverSha256": "35092b5d290dacdbef54234089abab951a12fe8e2ea4b3a7add6e98d4e3bacb7",
+      "otherExecutionDependenciesMatch": true,
+      "mysqlVersions": {
+        "source": "8.4.13",
+        "restored": "8.4.13"
+      },
+      "jvmReadbacks": [
+        {
+          "instance": "source",
+          "pid": 7864,
+          "wrongKeyNegative": false,
+          "jcmdExit": 0,
+          "versionLines": [
+            "7864:",
+            "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+            "JDK 17.0.20.1"
+          ]
+        },
+        {
+          "instance": "restore",
+          "pid": 12248,
+          "wrongKeyNegative": true,
+          "jcmdExit": 0,
+          "versionLines": [
+            "12248:",
+            "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+            "JDK 17.0.20.1"
+          ]
+        },
+        {
+          "instance": "restore",
+          "pid": 7844,
+          "wrongKeyNegative": false,
+          "jcmdExit": 0,
+          "versionLines": [
+            "7844:",
+            "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+            "JDK 17.0.20.1"
+          ]
+        }
+      ],
+      "independentRecalculation": {
+        "sourceAndRestoredEqual": true,
+        "users": 2,
+        "orders": 6,
+        "ticketOrders": 3,
+        "hotelOrders": 3,
+        "inventoryLines": 12,
+        "events": 10,
+        "states": {
+          "PENDING_PAYMENT": 2,
+          "CONFIRMED": 2,
+          "CANCELLED": 2
+        },
+        "totalAmountCents": 37500,
+        "confirmedAmountCents": 7500,
+        "recordedLineChecksConsistent": true
+      },
+      "readOnlyBackupVerify": {
+        "passed": true,
+        "tables": 27,
+        "contactsInManifest": 6,
+        "mediaFiles": 4,
+        "scope": "Complete marker, manifest/file-set hashes, media references and AEAD key probe; not independent replay of six HTTP decryptions"
+      },
+      "cleanupReported": [
+        {
+          "instance": "restore",
+          "stopped": true,
+          "dbPort": 6030,
+          "apiPort": 18093
+        },
+        {
+          "instance": "source",
+          "stopped": true,
+          "dbPort": 6029,
+          "apiPort": 18091
+        }
+      ],
+      "targetDeploymentAccepted": false,
+      "limitations": [
+        "Synthetic six orders and four media, not a restore of the actual Java21/MySQL26.7 main project",
+        "Source and target are two MySQL8.4.13 instances on one Windows host, not cross-version downgrade or another machine",
+        "Loopback HTTP, not target LAN/domain/HTTPS deployment",
+        "Synthetic identity and DEMO payment, not real WeChat login/payment or Android/iOS acceptance",
+        "No new TC closure; 37 direct/7 partial, T39 and M6 remain incomplete"
+      ]
+    },
+    {
+      "runId": "20261025T141006+0800-a68bd3b5",
+      "reportSha256": "c67559216647e421cb5409f7092a010e694602a7e0e319f01dcf57d6393fe4fe",
+      "reportedChecks": 90,
+      "passedChecks": 90,
+      "expectedNegativeCases": 9,
+      "negativeReasonCodeCounts": {
+        "APPLICATION_RUNNING": 1,
+        "FILESET_MISMATCH": 3,
+        "CONTACT_DECRYPT_FAILED": 1,
+        "PROTECTED_PORT": 1,
+        "PATH_OVERLAP": 1,
+        "IMPORT_FAILED": 1,
+        "SCHEMA_EXISTS": 1
+      },
+      "executedDriverPath": "tests/t39_baseline_restore.py",
+      "executedDriverSha256": "f6211f12a45e3114c338dab2d25e4a53c33f1a42df8fc6141a6a88c5460d4919",
+      "otherExecutionDependenciesMatch": true,
+      "mysqlVersions": {
+        "source": "8.4.13",
+        "restored": "8.4.13"
+      },
+      "jvmReadbacks": [
+        {
+          "instance": "source",
+          "pid": 23936,
+          "wrongKeyNegative": false,
+          "jcmdExit": 0,
+          "versionLines": [
+            "23936:",
+            "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+            "JDK 17.0.20.1"
+          ]
+        },
+        {
+          "instance": "restore",
+          "pid": 23404,
+          "wrongKeyNegative": true,
+          "jcmdExit": 0,
+          "versionLines": [
+            "23404:",
+            "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+            "JDK 17.0.20.1"
+          ]
+        },
+        {
+          "instance": "restore",
+          "pid": 24452,
+          "wrongKeyNegative": false,
+          "jcmdExit": 0,
+          "versionLines": [
+            "24452:",
+            "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+            "JDK 17.0.20.1"
+          ]
+        }
+      ],
+      "independentRecalculation": {
+        "sourceAndRestoredEqual": true,
+        "users": 2,
+        "orders": 6,
+        "ticketOrders": 3,
+        "hotelOrders": 3,
+        "inventoryLines": 12,
+        "events": 10,
+        "states": {
+          "PENDING_PAYMENT": 2,
+          "CONFIRMED": 2,
+          "CANCELLED": 2
+        },
+        "totalAmountCents": 37500,
+        "confirmedAmountCents": 7500,
+        "recordedLineChecksConsistent": true
+      },
+      "readOnlyBackupVerify": {
+        "passed": true,
+        "tables": 27,
+        "contactsInManifest": 6,
+        "mediaFiles": 4,
+        "scope": "Complete marker, manifest/file-set hashes, media references and AEAD key probe; not independent replay of six HTTP decryptions"
+      },
+      "cleanupReported": [
+        {
+          "instance": "restore",
+          "stopped": true,
+          "dbPort": 12982,
+          "apiPort": 18093
+        },
+        {
+          "instance": "source",
+          "stopped": true,
+          "dbPort": 12981,
+          "apiPort": 18091
+        }
+      ],
+      "targetDeploymentAccepted": false,
+      "limitations": [
+        "Synthetic six orders and four media, not a restore of the actual Java21/MySQL26.7 main project",
+        "Source and target are two MySQL8.4.13 instances on one Windows host, not cross-version downgrade or another machine",
+        "Loopback HTTP, not target LAN/domain/HTTPS deployment",
+        "Synthetic identity and DEMO payment, not real WeChat login/payment or Android/iOS acceptance",
+        "No new TC closure; 37 direct/7 partial, T39 and M6 remain incomplete"
+      ]
+    }
+  ],
+  "deliveryAudit": {
+    "path": "验收记录/T39_基线版本恢复交付核对_20261025T141006+0800-a68bd3b5.json",
+    "sha256": "aaaa84bdb62576ad41335432677d95465b14410b6c768f16ba6dd13d0ce680c4",
+    "checkerSha256": "f224422f21be69f785bc2c830068078d8b79268bbf7d5c816f6dfae6ef4fb03b",
+    "complete": true,
+    "checks": 47,
+    "passedChecks": 47,
+    "allReferencedEvidenceAndSourceHashesMatch": true,
+    "releasedPortsRecorded": [
+      6029,
+      6030,
+      12981,
+      12982,
+      18091,
+      18093
+    ],
+    "mainHealthRecorded": {
+      "8081": 200,
+      "5173": 200
+    },
+    "independentlyReexecutedChecker": false
+  },
+  "processExitEvidence": {
+    "runnerFirst": {
+      "sessionId": 16703,
+      "exitCode": 0
+    },
+    "runnerFinal": {
+      "sessionId": 9619,
+      "exitCode": 0
+    },
+    "deliveryChecker": {
+      "sessionId": 9142,
+      "exitCode": 0
+    },
+    "source": "Parent agent directly observed terminal completion and conveyed it; reviewer did not own or re-poll these original process handles",
+    "ownershipRegressionParentReported": {
+      "before": 1,
+      "after": 0
+    }
+  },
+  "independentActions": {
+    "sourceAndDocumentReview": true,
+    "businessRecalculationFromRetainedReports": true,
+    "privateBackupReadOnlyVerifyCount": 2,
+    "mysqlShutdownLogsRead": 4,
+    "privateMainFingerprintPairsCompared": 2,
+    "ownershipRegression": {
+      "command": "bundled python.exe -B tests/test_t39_baseline_ownership.py",
+      "executedByReviewer": true,
+      "testCount": 1,
+      "passedCount": 1,
+      "exitCode": 0,
+      "unittestElapsedSeconds": 0.01,
+      "toolOutputChunkId": "a44c3a",
+      "realChildTerminatedAndWaitedInFinally": true,
+      "scope": "Real Python child with injected observation failure; no MySQL or business request"
+    },
+    "fullHttpRecoveryReplayPerformed": false,
+    "liveDatabaseQueriesPerformed": false,
+    "healthOrBusinessHttpRequestsPerformed": false,
+    "mapOrAudioRequestsPerformed": false
+  },
+  "retainedPrivateArtifactHashes": [
+    {
+      "runId": "20261025T140729+0800-abcf7734",
+      "mainBeforeSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+      "mainAfterSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+      "backupManifestSha256": "d879504def529e15b58d5f20e1675cac64783cd63b9714b0ce5f4aefc63ab0fd",
+      "backupCompleteMarkerSha256": "d036bf869467e57a328bce1e41d71bce366322391ad3776b7a3943324321ff46",
+      "backupSqlSha256": "4e235d2f9bd59e2c3eb8b0e4f26203d042f5b5459420dc8c5fc7c538595b7ecb"
+    },
+    {
+      "runId": "20261025T141006+0800-a68bd3b5",
+      "mainBeforeSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+      "mainAfterSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+      "backupManifestSha256": "a223a69850d110ffc60d03845eccd955cfb23a90d4f875cb1c73b726f1b9eacc",
+      "backupCompleteMarkerSha256": "ad7da42f73eadbbaa6b91f9d7ab0177253d5045738de6c1f00eca4a9837a84ff",
+      "backupSqlSha256": "7356f6b3907ef356a317ec5d328eb69f95f8cac52c39ff30fad403079123ae1b"
+    }
+  ],
+  "independentlyReadShutdownLogs": [
+    {
+      "runId": "20261025T140729+0800-abcf7734",
+      "instance": "restore",
+      "logSha256": "ce5bc5256fac9401f86b0c7c3684a50aec70b8df5db2849ecf19e45ce8db241b",
+      "receivedShutdown": true,
+      "shutdownCompleteVersion": "8.4.13"
+    },
+    {
+      "runId": "20261025T140729+0800-abcf7734",
+      "instance": "source",
+      "logSha256": "a81eb5512384964a1af67016d558bd78d798558d63c2d0175239f1bd65b7b62c",
+      "receivedShutdown": true,
+      "shutdownCompleteVersion": "8.4.13"
+    },
+    {
+      "runId": "20261025T141006+0800-a68bd3b5",
+      "instance": "restore",
+      "logSha256": "2cbf7c94bc9bd0976a896a63c0e667621326b1995615b0c84354f7c100f7cdb7",
+      "receivedShutdown": true,
+      "shutdownCompleteVersion": "8.4.13"
+    },
+    {
+      "runId": "20261025T141006+0800-a68bd3b5",
+      "instance": "source",
+      "logSha256": "5170d958b298983102164dda3f6424a4931f9aee646a2416abec13b6cacfc145",
+      "receivedShutdown": true,
+      "shutdownCompleteVersion": "8.4.13"
+    }
+  ],
+  "toolchainEvidence": {
+    "fiveExecutionBinaryHashesIndependentlyMatchedPriorCompatibilityReport": true,
+    "mysqldumpVersionReadback": "8.4.13",
+    "mysqldumpVersionSource": "Original runner report; not independently executed by reviewer",
+    "toolHashes": {
+      "java.exe": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+      "jcmd.exe": "c5ac8cc9a4962bca4fc05f9ff05c024a1d353196e955336e4f397300dc06e72e",
+      "mysqld.exe": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+      "mysqladmin.exe": "44bda80b8adacb890c99e9f3c9a876ca33b6eda2e02f896cd747a95ad1bb15ae",
+      "mysql.exe": "4617a66bf7509891d3a7be522d78a141b1d4dc16936c5077ddf119f7dd264b88",
+      "mysqldump.exe": "f2bddb327a28a2059639918eb0f591a61224b4af33bf701e4c4bd2c697292eef"
+    }
+  },
+  "mainProtection": {
+    "retainedBeforeAfterAndAcrossRunsEqual": true,
+    "tables": 27,
+    "businessTables": 26,
+    "migrationHistoryTables": 1,
+    "configs": 4,
+    "physicalMedia": 106,
+    "stateCanonicalSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "productionJarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "productionAndHistoricalSourceDiffAgainstHead": [],
+    "liveStateAndHealthSource": "Parent delivery checker; reviewer separately compared retained snapshots and source/log hashes",
+    "continuousAvailabilityMonitored": false
+  },
+  "documentReview": {
+    "files": [
+      "开发文档/00_文档导航与设计基线.md",
+      "开发文档/08_开发任务与验收清单.md",
+      "开发文档/37_T39基线版本非空备份恢复补充验收.md"
+    ],
+    "versions": [
+      "V0.31",
+      "V0.28",
+      "V1.0"
+    ],
+    "scopeCountsAndReferencesConsistent": true,
+    "existing37LinksValid": true,
+    "selfReferenceResolvedByThisFile": true
+  },
+  "acceptanceBoundaries": {
+    "acceptedSubscope": "Same-host Java17.0.20.1/MySQL8.4.13 two-instance six-order database/media/key bundle restoration",
+    "actualMainMysql26_7DowngradeTo8_4Accepted": false,
+    "anotherMachineAccepted": false,
+    "lanDomainHttpsTargetDeploymentAccepted": false,
+    "realWechatOrPaymentAccepted": false,
+    "androidIosAccepted": false,
+    "tc31": "PARTIAL",
+    "directClassified": 37,
+    "partialClassified": 7,
+    "newTcClosures": 0,
+    "t39Complete": false,
+    "t40Complete": false,
+    "m6Complete": false,
+    "countsAdditive": false,
+    "countingNote": "Two 90-check executions, 47 delivery checks and ownership regression overlap and are not additional independent TC counts or a passing rate"
+  },
+  "reviewDiagnostics": [
+    "An initial prewrite assertion expected a shorter exact wording for the no-continuous-monitoring caveat. The document already contained the correct complete wording; reread confirmed it. No report file was created by that aborted prewrite check."
+  ],
+  "privacyAndPreservation": {
+    "onlyPersistentFileWrittenInFinalReview": "验收记录/T39_基线版本恢复_高级模型独立验收_20261025.json",
+    "writeMode": "Exclusive create; UTF-8; refuse overwrite",
+    "privateKeysSqlAndContactPlaintextEmitted": false,
+    "productionOrHistoricalSourceEdited": false,
+    "databaseMutated": false,
+    "servicesControlled": false,
+    "gitMutatingCommandsExecuted": false,
+    "wordPptAndUserMemoryChanged": false
+  }
+}

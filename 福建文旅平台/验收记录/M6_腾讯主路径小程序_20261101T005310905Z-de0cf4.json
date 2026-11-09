@@ -1,0 +1,55 @@
+{
+  "at": "2026-11-01T00:53:10.906Z",
+  "runId": "20261101T005310905Z-de0cf4",
+  "scope": "Windows WeChat simulator, actual local backend + Tencent routes, fixed public Fuzhou map tap; not physical GPS or Android/iOS; screenshot visual review recorded separately",
+  "complete": false,
+  "visualReviewRequired": true,
+  "driverSha256": "fce156d9ab1c8b3e9259fafbd6a13d51a9e8f9b1f518a6a22029904b5d3b608b",
+  "sourceSha256": {
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "miniprogram/pages/map/index.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "miniprogram/pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338",
+    "miniprogram/pages/map/index.wxss": "b5e0d604a4bf5c2b88cfdf497d7815618f418614fa91c8fcc99f842d6adbe5d3"
+  },
+  "checks": [
+    {
+      "name": "official CLI opened private test project",
+      "passed": true
+    },
+    {
+      "name": "production map source and WXML unchanged in test copy",
+      "passed": true
+    },
+    {
+      "name": "actual backend and separate anonymous storage",
+      "passed": true
+    }
+  ],
+  "routes": [],
+  "screenshots": [],
+  "loginCalls": 0,
+  "gpsCalls": 0,
+  "routeButtonTaps": 0,
+  "privateCopySha256": {
+    "app.js": "3f403f81c9b8fc99ff85dd7a77e2b1886e6c97a3532e3cc940ed7832aa1d9e81",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "utils/session.js": "a6b4530985f2d7de4d674dcd0652395dbd8ba6e85a9aeabfbdfbecc0c3397d45",
+    "project.config.json": "0dd9bb2953531f0c410f28f8c63ce884b1f6c73bc6fc9d36858466e8802a9952",
+    "pages/map/index.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338"
+  },
+  "automationPort": 7581,
+  "SDKVersion": "3.17.5",
+  "failure": {
+    "name": "Error",
+    "message": "timeout waiting for automator response"
+  },
+  "ownedTestWindowClosed": true,
+  "productionSourcesUnchanged": true,
+  "finishedAt": "2026-11-01T00:53:52.344Z"
+}

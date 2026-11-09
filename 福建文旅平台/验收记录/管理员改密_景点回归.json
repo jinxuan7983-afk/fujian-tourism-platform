@@ -1,0 +1,247 @@
+{
+  "executedAt": "2026-10-18T15:00:03.252745+08:00",
+  "base": "http://127.0.0.1:8081",
+  "checks": [
+    {
+      "name": "未登录访问后台被拒绝",
+      "pass": true,
+      "status": 401,
+      "requestId": "34e254ed-b0e6-4a4f-8cbe-cdcc6c9f7ec3"
+    },
+    {
+      "name": "分页边界校验",
+      "pass": true,
+      "status": 400,
+      "requestId": "78d63166-2e47-43fa-ad47-653e89c0fbb2"
+    },
+    {
+      "name": "匿名分类列表可读",
+      "pass": true,
+      "status": 200,
+      "requestId": "2ec0579f-ac6f-47ec-b3fa-7bc0f6de52bb"
+    },
+    {
+      "name": "分类编号为字符串",
+      "pass": true
+    },
+    {
+      "name": "不存在账号登录失败",
+      "pass": true,
+      "status": 401,
+      "requestId": "fe0ace96-cb08-4976-beb9-811ca8854ddd"
+    },
+    {
+      "name": "真实管理员登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "1abf12c4-0836-4e50-b2b4-fa33cba84d7c"
+    },
+    {
+      "name": "会话主体与256位随机Token",
+      "pass": true
+    },
+    {
+      "name": "管理员资料不公开密码哈希",
+      "pass": true,
+      "status": 200,
+      "requestId": "ec2a03b1-351a-4983-bde6-d5666b052dae"
+    },
+    {
+      "name": "未知敏感字段拒绝映射",
+      "pass": true,
+      "status": 400,
+      "requestId": "462cead0-75de-4a37-bd3a-9302832e5323"
+    },
+    {
+      "name": "新增标签并返回201",
+      "pass": true,
+      "status": 201,
+      "requestId": "84e1a58e-044f-49c7-829f-443332cbb6bc"
+    },
+    {
+      "name": "新增分类并返回201",
+      "pass": true,
+      "status": 201,
+      "requestId": "74cac713-8349-4e46-a25f-da6d85870fa9"
+    },
+    {
+      "name": "必填表单校验",
+      "pass": true,
+      "status": 400,
+      "requestId": "fbdf4347-fa3d-46fe-b268-c3cf7b02322d"
+    },
+    {
+      "name": "伪装图片拒绝上传",
+      "pass": true,
+      "status": 415,
+      "requestId": "cb5cd01a-253b-4bed-8879-33536659991a"
+    },
+    {
+      "name": "真实PNG上传",
+      "pass": true,
+      "status": 201,
+      "requestId": "0e91bc53-6bd8-4d5f-95ea-bd7ac25f501c"
+    },
+    {
+      "name": "图片元数据来自服务端",
+      "pass": true
+    },
+    {
+      "name": "私有图片无权申请访问链接",
+      "pass": true,
+      "status": 404,
+      "requestId": "3c309cec-f54a-4f32-a8e8-3e7ea28a22be"
+    },
+    {
+      "name": "上传者签名预览可读",
+      "pass": true,
+      "status": 200,
+      "requestId": ""
+    },
+    {
+      "name": "图片内容完整",
+      "pass": true
+    },
+    {
+      "name": "创建景点草稿",
+      "pass": true,
+      "status": 201,
+      "requestId": "a4b8dccf-1b15-49dc-b60b-9f5b30464e46"
+    },
+    {
+      "name": "新建状态为DRAFT且编号为字符串",
+      "pass": true
+    },
+    {
+      "name": "草稿不向匿名详情公开",
+      "pass": true,
+      "status": 404,
+      "requestId": "1cac4e2f-992f-43e2-81b8-6efb2713f3b2"
+    },
+    {
+      "name": "后台可查草稿详情（MyBatis Flex）",
+      "pass": true,
+      "status": 200,
+      "requestId": "a4ce3585-34f5-41d1-ac4e-89c706bba1ea"
+    },
+    {
+      "name": "按version更新景点",
+      "pass": true,
+      "status": 200,
+      "requestId": "d321ce89-6275-44dd-ac6f-434f06e1a5b2"
+    },
+    {
+      "name": "旧version返回冲突",
+      "pass": true,
+      "status": 409,
+      "requestId": "e0ccc881-b632-444e-9e14-fc177ea33429"
+    },
+    {
+      "name": "景点创建拒绝越权状态字段",
+      "pass": true,
+      "status": 400,
+      "requestId": "dc7e7e1a-1cb0-461d-88d3-c406f21410a1"
+    },
+    {
+      "name": "发布景点",
+      "pass": true,
+      "status": 200,
+      "requestId": "669885f3-0f4e-4d1c-8427-7470f8358b78"
+    },
+    {
+      "name": "已发布景点公开详情",
+      "pass": true,
+      "status": 200,
+      "requestId": "cd24e25b-9b08-4753-905f-894326c28379"
+    },
+    {
+      "name": "公开详情不含内部存储路径",
+      "pass": true
+    },
+    {
+      "name": "关键词城市分类组合筛选",
+      "pass": true,
+      "status": 200,
+      "requestId": "68a6618c-9621-4096-9a54-9b46ca677091"
+    },
+    {
+      "name": "筛选返回目标且总数一致",
+      "pass": true
+    },
+    {
+      "name": "已发布引用媒体可访问",
+      "pass": true,
+      "status": 200,
+      "requestId": ""
+    },
+    {
+      "name": "媒体签名篡改被拒绝",
+      "pass": true,
+      "status": 403,
+      "requestId": "01cad53f-49e8-4b7d-a78e-2ef2cad9d084"
+    },
+    {
+      "name": "非法分类编号校验",
+      "pass": true,
+      "status": 400,
+      "requestId": "c88e8723-b6ca-42a5-88d3-67d378ff6127"
+    },
+    {
+      "name": "下架原因必填",
+      "pass": true,
+      "status": 400,
+      "requestId": "7fede6d5-2e62-4779-8503-f26162254388"
+    },
+    {
+      "name": "按原因下架景点",
+      "pass": true,
+      "status": 200,
+      "requestId": "58cfef04-0646-43d4-a420-7495d9a92ecb"
+    },
+    {
+      "name": "下架后旧详情地址不可公开",
+      "pass": true,
+      "status": 404,
+      "requestId": "082a8199-f27c-464f-a695-59ce3f0878a3"
+    },
+    {
+      "name": "下架后旧媒体签名不可公开",
+      "pass": true,
+      "status": 404,
+      "requestId": "87f92aa7-b89a-42bf-bde5-60c1c23c7604"
+    },
+    {
+      "name": "下架不影响管理员私有预览",
+      "pass": true,
+      "status": 200,
+      "requestId": ""
+    },
+    {
+      "name": "检查示例数据",
+      "pass": true,
+      "status": 200,
+      "requestId": "2019b16e-68f5-4a48-abcc-76131bd0a2ed"
+    },
+    {
+      "name": "退出当前会话",
+      "pass": true,
+      "status": 200,
+      "requestId": "3a8d7d83-2798-434d-82ec-b6f3a6fea2a5"
+    },
+    {
+      "name": "退出重放幂等",
+      "pass": true,
+      "status": 200,
+      "requestId": "4f635ac1-e7b6-4efa-baa8-5373cdb63673"
+    },
+    {
+      "name": "退出后旧Token失效",
+      "pass": true,
+      "status": 401,
+      "requestId": "d284b4b5-0823-4395-b4f9-e258a05e893e"
+    }
+  ],
+  "passed": 42,
+  "failed": 0,
+  "scope": "首阶段HTTP集成测试；不是44个验收场景的完整执行结果"
+}

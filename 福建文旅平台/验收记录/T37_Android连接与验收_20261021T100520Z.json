@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-21T10:07:42.714Z",
+  "scope": "Android physical device, isolated backend18087",
+  "status": "CONNECTED",
+  "checks": [
+    {
+      "name": "Android真实设备可访问隔离后端首页",
+      "passed": false
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-10-21T10:09:35.302Z",
+      "name": "调试器现有设置",
+      "detail": "真机调试窗口显示小米设备连接正常，已勾选使用工具端的Storage；本轮不修改该设置，会话备份针对当前调试上下文。"
+    }
+  ],
+  "screenshots": [],
+  "sourceHashes": {
+    "app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "pages/map/index.js": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f"
+  },
+  "gatewayHasNoRequests": true,
+  "device": {
+    "platform": "android",
+    "brand": "Redmi",
+    "model": "24122RKC7C",
+    "system": "Android 16",
+    "version": "8.0.79",
+    "SDKVersion": "3.17.4"
+  },
+  "originalSessionBackedUp": true
+}

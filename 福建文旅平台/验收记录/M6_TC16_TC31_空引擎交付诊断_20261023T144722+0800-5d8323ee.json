@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-23T23:40:53.700692+08:00",
+  "runId": "20261023T144722+0800-5d8323ee",
+  "sourceSha256": "c826d303c51681d043d985c94024567655b12b278abbf9f88189f394a1d270ba",
+  "runtimeOutcome": "interrupted after completed observations; runner handle missing and ports absent; NOT normal shutdown",
+  "checks": [
+    {
+      "name": "落盘网络记录原字节归档",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮没有伪造正常停机结论",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "订单真实提交后丢响应并同字节同号重放",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "旧原签名自然过期后真实Range401",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "受控旧描述符仅回放一次",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "旧描述符真实401后新签名成功",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "停用后有效期内新媒体Range404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "停用后最后公开列表为空",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "limits": [
+    "No Android/iOS test",
+    "No real WeChat identity in this run",
+    "Cached stream did not naturally interrupt; recovery used stale descriptor replay",
+    "Second native error suppression not verified",
+    "Original IDE session hash and post-unmount context not re-read before environment interruption",
+    "Synthetic test order not cancelled after interruption; independent data retained"
+  ],
+  "runtimeRecordedChecks": []
+}

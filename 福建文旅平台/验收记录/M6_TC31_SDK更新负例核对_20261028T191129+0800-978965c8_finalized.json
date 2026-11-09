@@ -1,0 +1,195 @@
+{
+  "runId": "20261028T191129+0800-978965c8",
+  "at": "2026-10-28T19:22:19.941927+08:00",
+  "complete": true,
+  "scenarioPassed": false,
+  "capabilityPassed": false,
+  "scope": "read-only audit of SDK3.17.5 prerequisite failure; not natural600s expiry or phone acceptance",
+  "checks": [
+    {
+      "name": "执行记录完成与业务前置失败分别保留",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际更新SDK及唯一运行号核验",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "能力驱动和环境源码未变",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产组件原字节 index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产组件原字节 index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产组件原字节 index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产组件原字节 index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实1200秒M4A编码和完整解码通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原始素材与FFmpeg一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "索引在媒体体前",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "三份资产隔离且不共用缓存URL",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全速播放进度与真实onPlay存在",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实错误发生于签名未到期时",
+      "passed": true,
+      "evidence": {
+        "requestToErrorSeconds": 60.001378536224365,
+        "secondsBeforeExpiry": 536.0759999752045
+      }
+    },
+    {
+      "name": "发生错误前慢速样本尚未起播",
+      "passed": true,
+      "evidence": {
+        "samples": 176
+      }
+    },
+    {
+      "name": "所有实际媒体请求未过期且无Range",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "未执行拖动或自然到期轮次",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "完整下载和提前结束字节分别记录",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式与隔离会话原检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "SDK仅关闭本轮已核实窗口",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立环境正常停止",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生产运行包保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL日志正常关闭",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 9908",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 18097",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 18098",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式服务200 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式服务200 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "sourceSha256": "43561e7f438cb11beece6ce009408c732003562eae77a5299c4fc9611ae6edd5",
+  "evidenceSha256": {
+    "M6_TC31_M4A能力探测_20261028T191129+0800-978965c8.json": "f5f6777fd7f0bf081d4e3aa2c1cf0198da3e587771604bc663bb80b7cb00cbfb",
+    "M6_TC16_TC31_网络与隔离_20261028T191129+0800-978965c8.json": "d0e3ae6212e306c478a15d86d96232207d493450845896287c1e8704acf5aff3",
+    "M6_TC31_SDK更新执行_20261028T191129+0800-978965c8.json": "708774aa80111ed1c7cb6e9725bfb538a090c4bfbe088ff59747eb78b6677f66"
+  },
+  "terminalObservations": {
+    "runnerExitCode": 0,
+    "runnerSource": "Parent observed functions.write_stdin session28214 chunkabd60b",
+    "bootstrapExitCode": 0,
+    "bootstrapSource": "Parent observed functions.write_stdin session97877 chunk69c842",
+    "probeExitCode": 1,
+    "probeSource": "SDK wrapper captured Node child exit event"
+  },
+  "auditLabel": "finalized",
+  "diagnosticEvidenceVerified": true,
+  "timing": {
+    "requestToErrorSeconds": 60.001378536224365,
+    "secondsBeforeExpiry": 536.0759999752045
+  },
+  "nativeSamples": {
+    "total": 194,
+    "shaped": 177
+  },
+  "limits": [
+    "No natural expiry/Range acceptance; TC31 stays partial",
+    "One Windows host and SDK, no universal timeout claim",
+    "Recovery may replace native context; old observer samples do not prove the replacement context state",
+    "Transport bytes are socket handoff, not a browser cache map"
+  ]
+}

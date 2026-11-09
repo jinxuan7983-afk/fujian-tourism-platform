@@ -1,0 +1,200 @@
+{
+  "at": "2026-10-21T15:34:40.264946+08:00",
+  "scope": "main local instance, real resources only",
+  "checks": [
+    {
+      "name": "数据库实际端口和目录与当前运行配置一致",
+      "passed": true
+    },
+    {
+      "name": "停止项目.bat返回成功",
+      "passed": true
+    },
+    {
+      "name": "停止脚本正常释放本项目全部端口",
+      "passed": true
+    },
+    {
+      "name": "启动项目.bat返回成功",
+      "passed": true
+    },
+    {
+      "name": "冷启动后真实资源与库存等13张表摘要不变",
+      "passed": true
+    },
+    {
+      "name": "启动项目.bat返回成功",
+      "passed": true
+    },
+    {
+      "name": "再次启动复用既有后端和后台进程",
+      "passed": true
+    },
+    {
+      "name": "重启保留运行配置与全部私有密钥",
+      "passed": true
+    },
+    {
+      "name": "完整迁移历史V1至V10成功",
+      "passed": true
+    },
+    {
+      "name": "公开景点只有11个真实资源",
+      "passed": true
+    },
+    {
+      "name": "3家酒店和4篇资讯活动可公开查询",
+      "passed": true
+    },
+    {
+      "name": "社区公开列表无测试内容",
+      "passed": true
+    },
+    {
+      "name": "主库冷启动推荐有11条且理由准确",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 1",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 2",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 3",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 4",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 5",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 6",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 7",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 8",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 9",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 10",
+      "passed": true
+    },
+    {
+      "name": "景点详情和标题可读 11",
+      "passed": true
+    },
+    {
+      "name": "三坊七巷与鼓浪屿公开音频共3条",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 1",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 2",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 3",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 4",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 5",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 6",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 7",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 8",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 9",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 10",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 11",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 12",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 13",
+      "passed": true
+    },
+    {
+      "name": "主媒体文件摘要正确 14",
+      "passed": true
+    },
+    {
+      "name": "主库没有合成身份、订单、游记、评论、收藏与浏览夹具",
+      "passed": true
+    },
+    {
+      "name": "主库管理员统计可用，演示金额为0",
+      "passed": true
+    },
+    {
+      "name": "主库两组逐日统计可用",
+      "passed": true
+    },
+    {
+      "name": "主库操作日志分页可用",
+      "passed": true
+    },
+    {
+      "name": "真实数据种子对已有主库拒绝重跑且13表无变化",
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "restarted": true,
+  "resourceHashes": {
+    "admin_user": "9295922cd9752b108a118ecd973968c8d1c2080d84c4009d74ff0cdf34c50dc5",
+    "scenic_category": "4f15b8f8f5280a153553d6a01cc2dfa48dcbeef9c69cb9909fa85357cbd714e2",
+    "resource_tag": "9c781b99dc7e4153ff33da84ec752d0a3ad079bdb7f67b8365ebe511e07b9e32",
+    "scenic_spot": "d53cd357ff5dae1ea4ebe80156ee36fe4ee7baae1a261f9c46e3dfb59478904f",
+    "scenic_tag": "06f56328bb06873ea39d955c0b6256d4917a22edbe67959dc5fb7338f4f0bfd6",
+    "scenic_audio": "3309c3162a193c8d8b919df8b615d8d80fc6c71899ebd493cd813c85cd0b2083",
+    "hotel": "6c55ab9750fea17546dc465278bf0939c1985f2344a80d534ff42ed6639f4eb1",
+    "room_type": "62ec6df559c7584fba68bf19889d8c72dc08153699207e752f306c2095a795ff",
+    "room_inventory": "f8e8c52f0beb66c36b4cbf906a09f51f18a80353545db5424cdd309cdb647d40",
+    "article": "affe447f1b4960882be9213f8aeb60e251b45cd1cbf08723cd95eee5a2265fe1",
+    "activity": "80a27d94c2bfd9ae74376e4dd10c82be2dc17154c4cf8b6a3bd42eaab5065e5b",
+    "file_asset": "4663bea890c8f55e1a957df43cd3f420a61d1f593bb252cb476275d1f9384606",
+    "flyway_schema_history": "e514ffe49d897d9b68230e581eb1222e0519669e673f66b4203493a187dd0654"
+  },
+  "dataDirectory": "C:\\Users\\15987\\AppData\\Local\\FujianTourismDev\\87f45bd7d60b\\mysql-data-baseline-20261021-152940"
+}

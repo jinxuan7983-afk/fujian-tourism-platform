@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-29T09:35:31.203Z",
+  "demoRunId": "20261029T172708+0800-5ebde4b2",
+  "headless": true,
+  "operator": "Codex",
+  "firstHuman": false,
+  "scope": "Rendered Edge desktop workflow on isolated demo data; NOT novice-human or phone acceptance",
+  "sourceSha256": "baa9c2e8c46f7128b9dcb2a368034b2e1a1c4e0b1a15e02a5cfcf2ca2f8ef1b1",
+  "checks": [
+    {
+      "name": "后台正常账号表单登录并显示22条景点含2非公开样本",
+      "passed": true
+    },
+    {
+      "name": "酒店实际页面显示5家酒店和来源对应名称",
+      "passed": true
+    },
+    {
+      "name": "实际审核按钮发布待审稿并显示已发布",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_02_完整景点.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_02_五家酒店.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_02_审核通过.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_02_失败现场.png"
+  ],
+  "pageErrors": [],
+  "complete": false,
+  "browserVersion": "156.0.4314.50",
+  "failure": {
+    "stage": "review",
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '游记审核', exact: true }).getByRole('button', { name: 'Close this dialog', exact: true })\u001b[22m\n"
+  },
+  "finishedAt": "2026-10-29T09:36:03.802Z"
+}

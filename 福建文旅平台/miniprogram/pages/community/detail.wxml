@@ -1,0 +1,19 @@
+<view wx:if="{{loading}}" class="state-box">正在打开这段旅程…</view>
+<view wx:elif="{{!note}}" class="state-box"><view>{{unavailable ? '这篇游记暂未公开' : error}}</view><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button bindtap="retry">重新加载</button><button bindtap="backList">返回社区</button></view>
+<view wx:else class="community-page">
+  <text class="eyebrow">TRAVEL NOTE · FUJIAN</text>
+  <view class="detail-head"><view class="detail-title">{{note.title}}</view><view class="detail-author"><image wx:if="{{note.authorAvatarUrl}}" class="note-avatar" src="{{note.authorAvatarUrl}}" mode="aspectFill"/><text>{{note.authorNickname}}</text><text>·</text><text>{{note.publishedText}}</text></view></view>
+  <view class="detail-content" user-select>{{note.content}}</view>
+  <view wx:if="{{note.imageUrls.length}}" class="detail-images"><image wx:for="{{note.imageUrls}}" wx:key="*this" src="{{item}}" mode="widthFix" data-url="{{item}}" bindtap="preview"/></view>
+  <view wx:if="{{note.scenicId}}" class="detail-scenic" bindtap="openScenic"><text>关联景点 · 查看详情</text><text>›</text></view>
+  <view class="like-bar"><button class="{{note.liked ? 'liked' : ''}}" loading="{{liking}}" bindtap="toggleLike">{{note.liked ? '★ 已点赞' : '☆ 点赞'}} · {{note.likeCount}}</button></view>
+  <view id="refresh-error" wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><text bindtap="refresh">重新加载</text></view>
+  <view wx:if="{{commentError}}" class="booking-error"><text>{{commentError}}</text></view>
+  <view class="comment-head"><text>公开评论</text><text>{{commentTotal}} 条</text></view>
+  <view wx:for="{{comments}}" wx:key="id" class="comment-item"><view class="comment-top"><image wx:if="{{item.avatarUrl}}" class="note-avatar" src="{{item.avatarUrl}}" mode="aspectFill"/><text>{{item.nickname}}</text><text>·</text><text>{{item.createdText}}</text></view><view class="comment-body">{{item.content}}</view></view>
+  <view wx:if="{{!comments.length && !commentsLoading}}" class="empty-community">还没有公开评论</view>
+  <view wx:if="{{hasMore}}" class="state-box" bindtap="moreComments">查看更多评论</view>
+  <view class="comment-form"><textarea value="{{commentText}}" maxlength="500" auto-height placeholder="写下你的见闻与建议…" bindinput="commentInput"/><button loading="{{sending}}" bindtap="submitComment">发送</button></view>
+  <view class="comment-tip">评论需经管理员审核，通过后才会公开；可在“我的评论”查看审核状态。</view>
+  <view class="page-footer">山海有约 · 闽地相逢</view>
+</view>

@@ -1,0 +1,511 @@
+{
+  "at": "2026-10-26T14:09:30.126355+08:00",
+  "runId": "20261026T135708+0800-5b017682",
+  "complete": true,
+  "decision": "ACCEPT_TC04_LOCAL_DESKTOP_DIRECT_EVIDENCE",
+  "scope": "Independent read-only review of completed real run and preserved failures; only this JSON was created",
+  "reviewerConfiguration": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "forkTurns": "none",
+    "source": "Parent-provided actual collaboration.spawn_agent invocation parameters",
+    "backendModelMetadataQueried": false,
+    "claimBoundary": "Configuration provenance is the parent spawn record, not reviewer introspection of service-side model metadata"
+  },
+  "checks": [
+    {
+      "name": "正式运行器与客户端报告完整且内嵌副本一致",
+      "passed": true,
+      "evidence": {
+        "runtimeChecks": 21,
+        "clientChecks": 16,
+        "notAddedAsScenarioCount": true
+      }
+    },
+    {
+      "name": "私有真实凭证账本恰为三枚互异值",
+      "passed": true,
+      "evidence": {
+        "count": 3,
+        "distinctCount": 3,
+        "valuesWithheld": true
+      }
+    },
+    {
+      "name": "私有会话账本恰为三个互异值且摘要无重复",
+      "passed": true,
+      "evidence": {
+        "count": 3,
+        "distinctCount": 3,
+        "distinctSha256Count": 3,
+        "valuesAndIndividualDigestsWithheld": true
+      }
+    },
+    {
+      "name": "原始访问日志与公开认证记录逐条一致",
+      "passed": true,
+      "evidence": {
+        "totalAccessLines": 14,
+        "authenticationRequests": 4,
+        "statusCounts": {
+          "200": 3,
+          "401": 1
+        }
+      }
+    },
+    {
+      "name": "客户端两独立连接与服务端两线程请求重叠可复算",
+      "passed": true,
+      "evidence": {
+        "serverOverlapMs": 588,
+        "serverRequestDurationsMs": [
+          635,
+          588
+        ],
+        "distinctServerThreads": 2,
+        "directSqlLockContentionObserved": false
+      }
+    },
+    {
+      "name": "首次及再次认证身份一致并拒绝旧凭证",
+      "passed": true,
+      "evidence": {
+        "concurrentSuccesses": 2,
+        "againSuccesses": 1,
+        "replayStatus": 401,
+        "sameUser": true
+      }
+    },
+    {
+      "name": "留存SQL阶段与握手一致 concurrent",
+      "passed": true,
+      "evidence": {
+        "observed": {
+          "users": "1\t1\t3",
+          "sessions": "2\t1\t2"
+        },
+        "recordedTokenHashSetMatched": true,
+        "recordedSevenDaySessionCount": 2,
+        "ackConfirmed": true
+      }
+    },
+    {
+      "name": "留存SQL阶段与握手一致 again",
+      "passed": true,
+      "evidence": {
+        "observed": {
+          "users": "1\t1\t4",
+          "sessions": "3\t1\t3"
+        },
+        "recordedTokenHashSetMatched": true,
+        "recordedSevenDaySessionCount": 3,
+        "ackConfirmed": true
+      }
+    },
+    {
+      "name": "留存SQL阶段与握手一致 replay",
+      "passed": true,
+      "evidence": {
+        "observed": {
+          "users": "1\t1\t4",
+          "sessions": "3\t1\t3"
+        },
+        "recordedTokenHashSetMatched": true,
+        "recordedSevenDaySessionCount": 3,
+        "ackConfirmed": true
+      }
+    },
+    {
+      "name": "全部三会话退出与拒绝访问具备日志及SQL结果",
+      "passed": true,
+      "evidence": {
+        "logoutSuccesses": 3,
+        "postLogoutUnauthorized": 3,
+        "recordedUnrevokedSessions": 0
+      }
+    },
+    {
+      "name": "全部运行依赖与生产JAR摘要仍对应正式报告",
+      "passed": true,
+      "evidence": {
+        "sourceFiles": 13,
+        "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3"
+      }
+    },
+    {
+      "name": "实际JAR含官方微信交换地址且启动器无替身路径",
+      "passed": true,
+      "evidence": {
+        "wechatClientClassSha256": "834e5a949937127360275343dd478b8e4eb6adc7f0a3bb9d9044ec6376c50f80",
+        "packagedTestProfiles": [],
+        "launchPathReviewed": true,
+        "liveOutboundNetworkRecapturePerformed": false
+      }
+    },
+    {
+      "name": "原失败轮及执行快照未被成功轮替代 20261026T083152+0800-75851f43",
+      "passed": true,
+      "evidence": {
+        "clientCheckCount": 0,
+        "credentialLedgerAbsent": true,
+        "sessionLedgerAbsent": true,
+        "authenticationRequests": 0,
+        "mainStateEqual": true,
+        "snapshotFilesBound": 2
+      }
+    },
+    {
+      "name": "原失败轮及执行快照未被成功轮替代 20261026T135304+0800-a1ed18d7",
+      "passed": true,
+      "evidence": {
+        "clientCheckCount": 0,
+        "credentialLedgerAbsent": true,
+        "sessionLedgerAbsent": true,
+        "authenticationRequests": 0,
+        "mainStateEqual": true,
+        "snapshotFilesBound": 2
+      }
+    },
+    {
+      "name": "原失败轮及执行快照未被成功轮替代 20261026T135520+0800-ece79f4d",
+      "passed": true,
+      "evidence": {
+        "clientCheckCount": 0,
+        "credentialLedgerAbsent": true,
+        "sessionLedgerAbsent": true,
+        "authenticationRequests": 0,
+        "mainStateEqual": true,
+        "snapshotFilesBound": 2
+      }
+    },
+    {
+      "name": "主环境开轮后收尾及当前只读指纹一致",
+      "passed": true,
+      "evidence": {
+        "counts": {
+          "tables": 27,
+          "configs": 4,
+          "media": 106
+        },
+        "canonicalStateSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+        "readOnlyMethod": "t39_restore.main_state: SELECT/SHOW, file hashes and media tree"
+      }
+    },
+    {
+      "name": "主监听保留且独立业务及两个已关闭工具端口释放",
+      "passed": true,
+      "evidence": {
+        "portListening": {
+          "3307": true,
+          "8081": true,
+          "5173": true,
+          "18091": false,
+          "6585": false,
+          "6584": false,
+          "19446": false
+        },
+        "probe": "loopback TCP connect only; no business HTTP calls",
+        "ideCloseProvenance": "parent observed SDK run-marker-checked close, exec4c1610 exit0; reviewer independently checked released ports"
+      }
+    },
+    {
+      "name": "隔离MySQL物理错误日志确认正常停止",
+      "passed": true,
+      "evidence": {
+        "logFileName": "Leon.err",
+        "sha256": "b711e11117b05199a6f928958880e4cd9c0f8a78cd48dd911a8ecc9797388aee",
+        "backendStopClaim": "owned process termination; not claimed as graceful JVM shutdown"
+      }
+    },
+    {
+      "name": "清理工具回归的输出退出码及源码绑定一致",
+      "passed": true,
+      "evidence": {
+        "nodeTests": 2,
+        "pythonTests": 2,
+        "childExitCodes": [
+          0,
+          0
+        ],
+        "reviewerReranTests": false,
+        "scope": "harness cleanup only; not additional real WeChat business scenarios",
+        "captureProvenance": "parent reported capturer exec8ab07f exit0"
+      }
+    },
+    {
+      "name": "腾讯安全摘要对应私有原件且仍不可用",
+      "passed": true,
+      "evidence": {
+        "requestCount": 1,
+        "httpStatus": 200,
+        "upstreamStatus": 121,
+        "routeCount": 0,
+        "primaryUsable": false,
+        "newRequestsMadeByReviewer": 0
+      }
+    },
+    {
+      "name": "最新覆盖分类保持桌面本机边界且不关闭剩余场景",
+      "passed": true,
+      "evidence": {
+        "classification": "TC04 direct evidence within local Windows developer-tool scope",
+        "currentDirect": 38,
+        "currentPartial": 6,
+        "remainingPartial": [
+          "TC28",
+          "TC29",
+          "TC30",
+          "TC31",
+          "TC42",
+          "TC44"
+        ],
+        "m6Complete": false,
+        "historicalReport28RetainsOriginalClassification": true,
+        "notACompletePassRate": true
+      }
+    },
+    {
+      "name": "五份文档相对链接解析有效",
+      "passed": true,
+      "evidence": {
+        "missingOtherLinks": [],
+        "selfReportLinkResolvedByThisExclusiveCreation": true,
+        "webLinksNotRequested": true
+      }
+    },
+    {
+      "name": "现有公开候选未包含本轮凭证会话和实际服务密钥字面量",
+      "passed": true,
+      "evidence": {
+        "scannedFiles": 32,
+        "actualSecretLiteralMatches": 0,
+        "scope": "current public evidence/docs/source files; not Git index audit"
+      }
+    }
+  ],
+  "checksCount": 23,
+  "formalRun": {
+    "reportPath": "验收记录/M6_TC04_真实微信并发_20261026T135708+0800-5b017682.json",
+    "reportSha256": "ff48f38b6236b1c404089affe7a9e7d0dbe1742e89d0f05b402e557f3889aa48",
+    "runnerCheckCount": 21,
+    "clientCheckCount": 16,
+    "clientReportSha256": "6e039ebeb99862926e85242f910f9a8266fafaac80e29dc0652e821c389baf71",
+    "clientExitCode": 0,
+    "rootTerminal": {
+      "sessionId": "27324",
+      "chunkId": "9311c6",
+      "exitCode": 0,
+      "source": "parent-observed functions tool result",
+      "independentlyObservedByReviewer": false
+    },
+    "productionJarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "sourceFiles": {
+      "tests/tc04_real_runtime.py": "dac3bbabcdc2d4fbd4430a71c7a9323e3c852666229702197aa810ce0eaeca32",
+      "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+      "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+      "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+      "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+      "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+      "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+      "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+      "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+      "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+      "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+      "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b"
+    },
+    "rawAccessFiles": [
+      {
+        "relativePath": ".local/tc04-real-20261026T135708+0800-5b017682/access/access_log.2026-10-26.log",
+        "sha256": "ce880cda50db482b643e203156f1408ee71e67eaa680e5d6220639a2e5ca9784",
+        "lineCount": 14
+      }
+    ],
+    "phaseFiles": {
+      "concurrent": {
+        "phaseFileSha256": "44b7b20b011706d2fbdbbf692cab2fa40c376c2b9e5666c0961affe8f1f82734",
+        "ackFileSha256": "e3b36bf52c63154d2e9c6a09386fc4a2393223bbc302c24017c5cde7c04b4e8e"
+      },
+      "again": {
+        "phaseFileSha256": "26edb37533bac09986652c8890570b539f74d96a7a2b73b4b2ca98e4ddd001f5",
+        "ackFileSha256": "e3b36bf52c63154d2e9c6a09386fc4a2393223bbc302c24017c5cde7c04b4e8e"
+      },
+      "replay": {
+        "phaseFileSha256": "9be2855a2ed44b8c601b570e82fd9f86060166dbbc59b473a9660f897a0792f5",
+        "ackFileSha256": "e3b36bf52c63154d2e9c6a09386fc4a2393223bbc302c24017c5cde7c04b4e8e"
+      }
+    },
+    "recordedSqlStates": {
+      "before": {
+        "users": "0\t0\t0",
+        "sessions": "0\t0\t0"
+      },
+      "concurrent": {
+        "users": "1\t1\t3",
+        "sessions": "2\t1\t2"
+      },
+      "again": {
+        "users": "1\t1\t4",
+        "sessions": "3\t1\t3"
+      },
+      "replay": {
+        "users": "1\t1\t4",
+        "sessions": "3\t1\t3"
+      },
+      "afterLogout": {
+        "users": "1\t1\t4",
+        "sessions": "3\t1\t0"
+      }
+    },
+    "sqlEvidenceBoundary": "Database was already shut down. Stage rows, token-hash set equality and seven-day TTL were read by the real runner and retained in the bound report. Reviewer checked runner SQL/hash logic, private ledger cardinality/distinctness, phase acknowledgements, and retained outcomes; reviewer did not restart or re-query the isolated database and does not claim a second independent SQL-to-token membership read.",
+    "concurrencyBoundary": "Two independent HTTP sockets, two Tomcat threads, 588 ms request overlap and one resulting identity are directly supported. Concurrent SQL row-lock contention was not directly instrumented or observed."
+  },
+  "preservedFailures": [
+    {
+      "runId": "20261026T083152+0800-75851f43",
+      "reason": "connection-not-ready",
+      "reportSha256": "bf3ccd7a6981a563d8e4ce9748f6655f50ce3c318e29df3d5e63475ab32e64bc",
+      "snapshotFiles": {
+        "验收记录/脚本快照/TC04_工具未就绪_20261026T083152/tc04_real_runtime.py": "7c83759b7837a3214f446f58bc1544e4ccae38e6be3de8070784dd1a2dcf130e",
+        "验收记录/脚本快照/TC04_工具未就绪_20261026T083152/tc04_real_login.cjs": "fb4a581f6a0590de2f61609ae61ada3c48e1deab14798b8248103df686dfa13a"
+      },
+      "clientExitCode": 1,
+      "rootExitProvenance": {
+        "exitCode": null,
+        "sessionId": "90651",
+        "chunkId": null,
+        "source": "terminal handle lost; no root exit code claimed",
+        "independentlyObservedByReviewer": false
+      },
+      "accessFiles": [
+        {
+          "relativePath": ".local/tc04-real-20261026T083152+0800-75851f43/access/access_log.2026-10-26.log",
+          "sha256": "091bb9711aee4565a1997687fc347d4b5d23ad09cc75475930f86f6a94889f97",
+          "lineCount": 1
+        }
+      ]
+    },
+    {
+      "runId": "20261026T135304+0800-a1ed18d7",
+      "reason": "app-not-ready",
+      "reportSha256": "ab093c2146c31f0c1e4ffe9199673f184b0d3eca49de70bbe9d192f01282fd87",
+      "snapshotFiles": {
+        "验收记录/脚本快照/TC04_App未就绪_20261026T135304/tc04_real_runtime.py": "6b2fc29d828ee88a56e9aa3d5646ba7ec70092af8a30b36bb894e4f055bb102a",
+        "验收记录/脚本快照/TC04_App未就绪_20261026T135304/tc04_real_login.cjs": "e191b2c3e51f55f43a770dc07a4268608989be1c01a6d67f54b4d7c0c6519e34"
+      },
+      "clientExitCode": 1,
+      "rootExitProvenance": {
+        "exitCode": 1,
+        "sessionId": "87738",
+        "chunkId": "3b2651",
+        "source": "parent-observed tool result",
+        "independentlyObservedByReviewer": false
+      },
+      "accessFiles": [
+        {
+          "relativePath": ".local/tc04-real-20261026T135304+0800-a1ed18d7/access/access_log.2026-10-26.log",
+          "sha256": "8e6065fd1bea960476607038d6c023eb66d9e1d2416dc3494577c75502e1bfb9",
+          "lineCount": 1
+        }
+      ]
+    },
+    {
+      "runId": "20261026T135520+0800-ece79f4d",
+      "reason": "wrong-run-endpoint",
+      "reportSha256": "6ed27ce98ce64b056df10c7dedf92fb1ea66c28b12ed007938c153cf69762136",
+      "snapshotFiles": {
+        "验收记录/脚本快照/TC04_异轮端口_20261026T135520/tc04_real_runtime.py": "6b2fc29d828ee88a56e9aa3d5646ba7ec70092af8a30b36bb894e4f055bb102a",
+        "验收记录/脚本快照/TC04_异轮端口_20261026T135520/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1"
+      },
+      "clientExitCode": 1,
+      "rootExitProvenance": {
+        "exitCode": 1,
+        "sessionId": "68823",
+        "chunkId": "4ba4bb",
+        "source": "parent-observed tool result",
+        "independentlyObservedByReviewer": false
+      },
+      "accessFiles": [
+        {
+          "relativePath": ".local/tc04-real-20261026T135520+0800-ece79f4d/access/access_log.2026-10-26.log",
+          "sha256": "44235ff30160465f3e43eb7e0683d38da8c0d6322aabdfc5fa6b26b1cc4470ac",
+          "lineCount": 1
+        }
+      ]
+    }
+  ],
+  "mainEnvironment": {
+    "currentStateCanonicalSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "beforeAfterAndCurrentEqual": true,
+    "counts": {
+      "tables": 27,
+      "configs": 4,
+      "media": 106
+    },
+    "portListening": {
+      "3307": true,
+      "8081": true,
+      "5173": true,
+      "18091": false,
+      "6585": false,
+      "6584": false,
+      "19446": false
+    }
+  },
+  "classification": {
+    "direct": 38,
+    "partial": 6,
+    "remainingPartial": [
+      "TC28",
+      "TC29",
+      "TC30",
+      "TC31",
+      "TC42",
+      "TC44"
+    ],
+    "m6Complete": false,
+    "clientSuppliedOpenidBoundary": "The current DTO accepts code only and gateway derives identity; the real run did not add an openid injection negative case. That negative case remains supported by existing controlled WechatUserTest.invalidInputsNeverCallWechatOrChangeProfile and historical acceptance, not counted as newly executed here."
+  },
+  "limitations": [
+    "No external requests, wx.login, business tests, historical test reruns, database restart, existing-file edits or Git writes were performed by this reviewer.",
+    "No Git index/content-binding audit or commit is claimed; parent will perform it after this report.",
+    "Root terminal exit codes and model-selection parameters are attributed to parent-observed provenance; raw stored client exit/result and file evidence were independently inspected.",
+    "SDK connection/App readiness deadlines are checked between calls; individual SDK calls have no internal hard timeout and the runner supplies its separate overall wait limit.",
+    "One real identity, two concurrent first-login requests and one later login do not cover multiple WeChat accounts, Android/iOS business behavior or authentication load testing.",
+    "Current live main environment check established fingerprints and listening ports, not a new full UI/health regression."
+  ],
+  "reviewedFilesSha256": {
+    "福建文旅平台/验收记录/M6_TC04_工具清理回归_20261026.json": "ad4ef2beda3a4d042173b8e1b598a177df5ef3243365d6876aaa2188d5087574",
+    "福建文旅平台/验收记录/M6_TC04_真实微信并发_20261026T083152+0800-75851f43.json": "bf3ccd7a6981a563d8e4ce9748f6655f50ce3c318e29df3d5e63475ab32e64bc",
+    "福建文旅平台/验收记录/M6_TC04_真实微信并发_20261026T135304+0800-a1ed18d7.json": "ab093c2146c31f0c1e4ffe9199673f184b0d3eca49de70bbe9d192f01282fd87",
+    "福建文旅平台/验收记录/M6_TC04_真实微信并发_20261026T135520+0800-ece79f4d.json": "6ed27ce98ce64b056df10c7dedf92fb1ea66c28b12ed007938c153cf69762136",
+    "福建文旅平台/验收记录/M6_TC04_真实微信并发_20261026T135708+0800-5b017682.json": "ff48f38b6236b1c404089affe7a9e7d0dbe1742e89d0f05b402e557f3889aa48",
+    "福建文旅平台/验收记录/M6_外部条件_腾讯单次探测_20261026.json": "f8eef6f20ac22d2324c9eefcf5c700de39e00f270db52503c70f85ede864d30a",
+    "福建文旅平台/README.md": "e60990679e1c7bc02a5f68458ad64de8b739a93a4a3927bd50818e22cc7901ba",
+    "福建文旅平台/tests/tc04_real_runtime.py": "dac3bbabcdc2d4fbd4430a71c7a9323e3c852666229702197aa810ce0eaeca32",
+    "福建文旅平台/tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "福建文旅平台/tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "福建文旅平台/tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "福建文旅平台/scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "福建文旅平台/scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+    "福建文旅平台/tests/tc04-cleanup.test.cjs": "15431230aa24e912814ccae3d628061488cea79725b807dd563303144522f6a3",
+    "福建文旅平台/tests/test_tc04_cleanup.py": "d483b24fe2bfefe088c481858f3bcd2e0636f328084c92fb65084232da5b9058",
+    "福建文旅平台/验收记录/脚本快照/TC04_App未就绪_20261026T135304/tc04_real_login.cjs": "e191b2c3e51f55f43a770dc07a4268608989be1c01a6d67f54b4d7c0c6519e34",
+    "福建文旅平台/验收记录/脚本快照/TC04_App未就绪_20261026T135304/tc04_real_runtime.py": "6b2fc29d828ee88a56e9aa3d5646ba7ec70092af8a30b36bb894e4f055bb102a",
+    "福建文旅平台/验收记录/脚本快照/TC04_工具未就绪_20261026T083152/tc04_real_login.cjs": "fb4a581f6a0590de2f61609ae61ada3c48e1deab14798b8248103df686dfa13a",
+    "福建文旅平台/验收记录/脚本快照/TC04_工具未就绪_20261026T083152/tc04_real_runtime.py": "7c83759b7837a3214f446f58bc1544e4ccae38e6be3de8070784dd1a2dcf130e",
+    "福建文旅平台/验收记录/脚本快照/TC04_异轮端口_20261026T135520/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "福建文旅平台/验收记录/脚本快照/TC04_异轮端口_20261026T135520/tc04_real_runtime.py": "6b2fc29d828ee88a56e9aa3d5646ba7ec70092af8a30b36bb894e4f055bb102a",
+    "开发文档/00_文档导航与设计基线.md": "cd8e205dec2977bf69c1be802355eb56c8fcc187411803e016f9cacff647c8af",
+    "开发文档/08_开发任务与验收清单.md": "62061ef607c7fd9c874a096ddc49b8e05afa31ae0c9e96f00cdae67d76a9eee0",
+    "开发文档/28_系统测试报告.md": "7d61f7254c7d0386ba608528e632dfd5cf04b015b30b42525e91a17e260e570c",
+    "开发文档/40_TC04真实微信并发身份补充验收.md": "49eac3599c1d58e14ee327aede9739d90838123cf64e47766456b69d1fc2d976"
+  }
+}

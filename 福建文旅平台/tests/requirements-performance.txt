@@ -1,0 +1,2 @@
+# T38 fixture encryption, matching the locally verified runtime.
+cryptography==50.0.2

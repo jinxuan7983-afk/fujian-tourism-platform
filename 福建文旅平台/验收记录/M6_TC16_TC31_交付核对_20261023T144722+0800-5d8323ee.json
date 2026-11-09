@@ -1,0 +1,269 @@
+{
+  "at": "2026-10-23T23:41:12.629145+08:00",
+  "runId": "20261023T144722+0800-5d8323ee",
+  "sourceSha256": "64f352fd6d6251112c39c7e28a9e5107fa9ebd46cf38930f80aabc1fdc7c1be4",
+  "runtimeOutcome": "interrupted after completed observations; runner handle missing and ports absent; NOT normal shutdown",
+  "checks": [
+    {
+      "name": "落盘网络记录原字节归档",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮没有伪造正常停机结论",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "订单真实提交后丢响应并同字节同号重放",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "旧原签名自然过期后真实Range401",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "受控旧描述符仅回放一次",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "旧描述符真实401后新签名成功",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "停用后有效期内新媒体Range404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "停用后最后公开列表为空",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生实际连续时钟跨600秒",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复后无再次拖动的原生时钟660到670",
+      "passed": true,
+      "evidence": [
+        {
+          "name": "nativeAudioContext",
+          "at": "2026-10-23T07:00:26.359Z",
+          "detail": {
+            "currentTime": 660.4293333333334,
+            "duration": 700.224,
+            "buffered": 700.224,
+            "paused": false
+          }
+        },
+        {
+          "name": "nativeAudioContext",
+          "at": "2026-10-23T07:00:35.992Z",
+          "detail": {
+            "currentTime": 670.0586666666667,
+            "duration": 700.224,
+            "buffered": 700.224,
+            "paused": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "晚采样诊断原失败保留并有结束样本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "六订单检查三媒体检查三停用会话检查均通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "中断后恢复主项目全部27表四配置106媒体仍保持",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "独立测试监听已释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立测试监听已释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立测试监听已释放 18097",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立测试监听已释放 18098",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立测试监听已释放 5825",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务恢复HTTP就绪 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务恢复HTTP就绪 5173",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 components/audio-panel/index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 components/audio-panel/index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 components/audio-panel/index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 components/audio-panel/index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 components/audio-panel/index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 components/audio-panel/index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 components/audio-panel/index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 components/audio-panel/index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 pages/booking/index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 pages/booking/index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 pages/booking/index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 pages/booking/index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 pages/booking/index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 pages/booking/index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC16副本生产源码一致 pages/booking/index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "TC31副本生产源码一致 pages/booking/index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际执行runtime有对应字节快照",
+      "passed": true,
+      "evidence": {
+        "sha256": "4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779",
+        "snapshot": "验收记录/脚本快照/TC16_TC31_第二轮实际执行_20261023T144722.py"
+      }
+    },
+    {
+      "name": "客户端执行工具字节一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "各HTTP复核执行版本有对应字节",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "limits": [
+    "No Android/iOS test",
+    "No real WeChat identity in this run",
+    "Cached stream did not naturally interrupt; recovery used stale descriptor replay",
+    "Second native error suppression not verified",
+    "Original IDE session hash and post-unmount context not re-read before environment interruption",
+    "Synthetic test order not cancelled after interruption; independent data retained"
+  ],
+  "runtimeRecordedChecks": [],
+  "clientCheckCounts": {
+    "passed": 8,
+    "diagnosticFailures": 1,
+    "finished": false
+  },
+  "businessCheckCounts": {
+    "uniqueChecks": 12,
+    "recordedChecks": 15,
+    "duplicatePreambleChecks": 3
+  },
+  "mainSnapshotSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+  "sources": {
+    "miniprogram/components/audio-panel/index.js": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "miniprogram/pages/booking/index.js": "35a7034f9dbc332fbe69f5e2fb9e728640259c4aefd3e5f688938387465d17d3",
+    "miniprogram/pages/booking/index.json": "5cf06e2d1f28eea4046a9268b9bf5c24b9022dab8eef83c212a9b09e82c6ba68",
+    "miniprogram/pages/booking/index.wxml": "ea606256b07165f279a6dbfa879142f8b99441ca69e59bd1a40336c912817c7f",
+    "miniprogram/pages/booking/index.wxss": "18845e805b5a8b964cc92eb36a053072ab87e42ae619b11a32386b0650a1c3be",
+    "scripts/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "backend/target/tourism-0.1.0.jar": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "tests/fixtures/media/demo-guide.mp3": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "tests/resilience_finalize.py": "64f352fd6d6251112c39c7e28a9e5107fa9ebd46cf38930f80aabc1fdc7c1be4",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "tests/resilience_verify.py": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5",
+    "tests/test_resilience_proxy.py": "11a49d2a6cf30e5ce41dd6ada1859ead25da68d0892a931627444179210bb644"
+  }
+}

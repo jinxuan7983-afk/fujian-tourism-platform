@@ -1,0 +1,346 @@
+{
+  "at": "2026-10-20T01:51:54.223071+00:00",
+  "scope": "real HTTP on local packaged service; synthetic identity; demo spots and TTS narration",
+  "checks": [
+    {
+      "name": "POST /admin/auth/login",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "5a474b1a-c5b1-4fd0-8c6f-58a98e91ea8b"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "40bac8eb-6f0e-4f2f-b953-b803406d46af"
+      }
+    },
+    {
+      "name": "默认视野返回福建范围内已发布景点",
+      "passed": true
+    },
+    {
+      "name": "默认视野包含M4演示景点",
+      "passed": true
+    },
+    {
+      "name": "标注字段为编号/名称/坐标/分类",
+      "passed": true
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "74261138-8dbe-47ce-b496-4c46f5ed6852"
+      }
+    },
+    {
+      "name": "城市筛选只返回该城市景点",
+      "passed": true
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "15498261-0760-429d-b5bd-d8a60df733d2"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "4f21d1f0-67af-4217-a83a-de6bdf256b05"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "876613b8-78a9-44d0-b4bd-f990c14cad87"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "ec678797-853e-4d4c-baa6-6c1d2e68d21d"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "e27b9a1f-45c2-418e-9c9e-71a53e6c4242"
+      }
+    },
+    {
+      "name": "边界内只返回范围内景点",
+      "passed": true
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "39fea1c0-8111-44b7-adeb-1a887c3b696b"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "f076b3c6-0e2e-43a5-aa8c-e2a73450d3c1"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "34207c17-3a01-4fe0-85eb-1cee86448dfe"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "b0c6d2d4-6782-4354-9251-1973178d4de0"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "5f6fb127-4364-4f50-92dd-bf11607a6ec7"
+      }
+    },
+    {
+      "name": "合法起终点要么返回路线要么明确上游不可用，不回显密钥",
+      "passed": true,
+      "detail": {
+        "status": 503,
+        "code": "UPSTREAM_UNAVAILABLE"
+      }
+    },
+    {
+      "name": "上游不可用时不返回折线，也不泄露密钥",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "0d46d985-3a8c-406d-af8f-b633f915e484"
+      }
+    },
+    {
+      "name": "已发布景点返回启用讲解且按排序输出",
+      "passed": true
+    },
+    {
+      "name": "讲解包含标题、文字稿、时长与受控地址",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/5/audios",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "7ab8c3b3-c8bb-4c08-b391-148f1239ec14"
+      }
+    },
+    {
+      "name": "GET /spots/999999999/audios",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "b776bb91-835a-4ae5-83a9-ed39d59869eb"
+      }
+    },
+    {
+      "name": "音频完整读取为audio/mpeg",
+      "passed": true
+    },
+    {
+      "name": "音频Range返回206与正确区间",
+      "passed": true,
+      "detail": {
+        "status": 206,
+        "range": "bytes 100-1099/150048"
+      }
+    },
+    {
+      "name": "越界Range返回416",
+      "passed": true
+    },
+    {
+      "name": "签名有效但已过期返回MEDIA_LINK_EXPIRED",
+      "passed": true
+    },
+    {
+      "name": "篡改签名返回403",
+      "passed": true
+    },
+    {
+      "name": "未登录不可读取管理端讲解",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "3b87b50d-c566-4bcd-8637-8268a79cd683"
+      }
+    },
+    {
+      "name": "管理端分页返回total与items",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "d658b74a-9ed0-47fe-b494-26dbce6f0767"
+      }
+    },
+    {
+      "name": "POST /admin/spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "29b57bb4-b5de-4219-818d-4c2c63d6561a"
+      }
+    },
+    {
+      "name": "POST /admin/spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "6e18638c-773e-4fa2-b58a-88589df159cc"
+      }
+    },
+    {
+      "name": "POST /admin/spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "code": "OK",
+        "requestId": "e4a36c99-9037-4682-a379-48d8cb9836ca"
+      }
+    },
+    {
+      "name": "上传音频后自动读取时长，客户端不能覆盖",
+      "passed": true,
+      "detail": {
+        "durationSeconds": 22
+      }
+    },
+    {
+      "name": "PUT /admin/audios/14",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "848d442a-ef4c-4fcb-93c1-ef6102749d3c"
+      }
+    },
+    {
+      "name": "停用讲解后管理端状态正确",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "0d9ef8eb-66e7-4b7b-9556-8e6b024e16e0"
+      }
+    },
+    {
+      "name": "停用讲解不出现在公开列表",
+      "passed": true
+    },
+    {
+      "name": "PUT /admin/audios/14",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "VERSION_CONFLICT",
+        "requestId": "a7d679ee-633b-4894-acb2-ee5965750153"
+      }
+    },
+    {
+      "name": "PUT /admin/audios/14",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "f0482f6c-baa4-4c89-b120-fd752e68a0c5"
+      }
+    },
+    {
+      "name": "使用最新版本恢复启用",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/493/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "9391ca5a-5911-42e3-be65-ffefd49585aa"
+      }
+    },
+    {
+      "name": "恢复启用后重新公开",
+      "passed": true
+    }
+  ],
+  "result": {
+    "spots": {
+      "sanfang": "493",
+      "xihu": "494",
+      "gulangyu": "495",
+      "xmu": "496"
+    },
+    "route_verified": false,
+    "temp_audio": "14"
+  },
+  "complete": true
+}

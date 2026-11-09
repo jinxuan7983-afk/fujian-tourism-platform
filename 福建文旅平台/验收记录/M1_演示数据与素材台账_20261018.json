@@ -1,0 +1,138 @@
+{
+  "time": "2026-10-18T14:12:13.049426+00:00",
+  "scope": "M1本机可复用虚拟演示数据台账",
+  "spots": [
+    {
+      "id": "2",
+      "name": "联调示例·山海1号",
+      "city": "福州",
+      "status": "PUBLISHED",
+      "categoryId": "1",
+      "coverAssetId": "1"
+    },
+    {
+      "id": "3",
+      "name": "联调示例·山海2号",
+      "city": "厦门",
+      "status": "PUBLISHED",
+      "categoryId": "2",
+      "coverAssetId": "1"
+    },
+    {
+      "id": "4",
+      "name": "联调示例·山海3号",
+      "city": "泉州",
+      "status": "PUBLISHED",
+      "categoryId": "3",
+      "coverAssetId": "1"
+    },
+    {
+      "id": "5",
+      "name": "联调示例·山海4号",
+      "city": "漳州",
+      "status": "DRAFT",
+      "categoryId": "1",
+      "coverAssetId": "1"
+    },
+    {
+      "id": "6",
+      "name": "联调示例·山海5号",
+      "city": "南平",
+      "status": "DRAFT",
+      "categoryId": "2",
+      "coverAssetId": "1"
+    },
+    {
+      "id": "7",
+      "name": "联调示例·山海6号",
+      "city": "宁德",
+      "status": "HIDDEN",
+      "categoryId": "3",
+      "coverAssetId": "1"
+    }
+  ],
+  "articles": [
+    {
+      "id": "44",
+      "title": "联调示例·福建文旅阅读"
+    },
+    {
+      "id": "45",
+      "title": "联调示例·山海旅行手记"
+    }
+  ],
+  "activities": [
+    {
+      "id": "12",
+      "title": "联调示例·山海阅读日（虚拟活动）"
+    },
+    {
+      "id": "13",
+      "title": "联调示例·城市漫步回顾（虚拟活动）"
+    }
+  ],
+  "roles": {
+    "time": "2026-10-18T14:10:21.091115+00:00",
+    "admins": [
+      {
+        "username": "m1_fixture_admin_a",
+        "id": "290"
+      },
+      {
+        "username": "m1_fixture_admin_b",
+        "id": "291"
+      }
+    ],
+    "users": [
+      {
+        "id": "241",
+        "nickname": "M1虚拟游客a",
+        "identity": "数据库演示夹具，不是真实微信账号"
+      },
+      {
+        "id": "242",
+        "nickname": "M1虚拟游客b",
+        "identity": "数据库演示夹具，不是真实微信账号"
+      }
+    ],
+    "scope": "仅本机M1演示；不包含密码、Token或真实openid"
+  },
+  "assets": [
+    {
+      "id": "1",
+      "purpose": "RESOURCE_IMAGE",
+      "sha256": "681bf6c844d20db583fd552033361f3b38bc35378cd93045f8d87044330ec98e",
+      "mimeType": "image/png",
+      "width": "1000",
+      "height": "600",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "317",
+      "purpose": "RESOURCE_IMAGE",
+      "sha256": "681bf6c844d20db583fd552033361f3b38bc35378cd93045f8d87044330ec98e",
+      "mimeType": "image/png",
+      "width": "1000",
+      "height": "600",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "318",
+      "purpose": "RESOURCE_IMAGE",
+      "sha256": "681bf6c844d20db583fd552033361f3b38bc35378cd93045f8d87044330ec98e",
+      "mimeType": "image/png",
+      "width": "1000",
+      "height": "600",
+      "status": "ACTIVE"
+    }
+  ],
+  "source": {
+    "title": "原创山形占位图与虚拟功能说明",
+    "sourceFile": "tests/catalog_smoke.py:png",
+    "author": "本项目程序生成",
+    "sourceUrl": null,
+    "license": "项目内自制功能演示占位素材；非景点实拍，不用于真实出行",
+    "collectedAt": "2026-10-18"
+  },
+  "tableCount": "12"
+}

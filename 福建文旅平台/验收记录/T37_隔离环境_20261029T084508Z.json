@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-29T16:45:08.774468+08:00",
+  "scope": "isolated E2E, no business writes to main3307/8081",
+  "checks": [
+    {
+      "name": "MySQL使用全新目录和独立端口",
+      "passed": true,
+      "evidence": {
+        "port": 5246
+      }
+    },
+    {
+      "name": "新实例初始化成功",
+      "passed": true
+    },
+    {
+      "name": "真实JAR完成V1至V10迁移",
+      "passed": true
+    },
+    {
+      "name": "跨端资源通过正常管理与媒体接口准备",
+      "passed": true
+    }
+  ],
+  "ready": true,
+  "runtime": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\t37-20261029T084508Z-353730cb",
+  "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+  "complete": true,
+  "ownedProcessesStopped": true
+}

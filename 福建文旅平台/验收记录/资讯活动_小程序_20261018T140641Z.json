@@ -1,0 +1,29 @@
+{
+  "time": "2026-10-18T14:06:41.044Z",
+  "scope": "T14原生微信开发工具页面，无微信或HTTP测试替身",
+  "checks": [
+    {
+      "name": "首页显示资讯与活动两个入口",
+      "pass": true
+    },
+    {
+      "name": "资讯列表路由编译并读取已发布内容",
+      "pass": true
+    },
+    {
+      "name": "资讯详情编译并显示标题与正文",
+      "pass": true
+    },
+    {
+      "name": "正文永久图片生成模拟器可达的完整地址",
+      "pass": true
+    },
+    {
+      "name": "详情分享按钮尺寸正常",
+      "pass": true
+    }
+  ],
+  "failure": "timeout waiting for automator response",
+  "passed": 5,
+  "total": 5
+}

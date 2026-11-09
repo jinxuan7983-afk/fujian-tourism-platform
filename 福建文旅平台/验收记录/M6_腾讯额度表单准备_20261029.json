@@ -1,0 +1,60 @@
+{
+  "recordedAt": "2026-10-29T22:25:10.964715+08:00",
+  "scope": "prepared browser form drafts; not saved settings or a route acceptance",
+  "consoleUrl": "https://lbs.qq.com/dev/console/quota/account",
+  "keyName": "地图服务",
+  "selectedApplication": "山海闽行",
+  "selectedKeyMatchesLocalDigest": true,
+  "keyValueIncluded": false,
+  "beforeAllocation": {
+    "walking": {
+      "perDay": 0,
+      "perSecond": 0,
+      "accountTotalPerDay": 6000,
+      "accountTotalPerSecond": 5
+    },
+    "driving": {
+      "perDay": 0,
+      "perSecond": 0,
+      "accountTotalPerDay": 6000,
+      "accountTotalPerSecond": 5
+    }
+  },
+  "preparedDrafts": {
+    "walking": {
+      "perDay": 1000,
+      "perSecond": 1,
+      "displayedRemainingPerDay": 5000,
+      "displayedRemainingPerSecond": 4,
+      "submitted": false
+    },
+    "driving": {
+      "perDay": 1000,
+      "perSecond": 1,
+      "displayedRemainingPerDay": 5000,
+      "displayedRemainingPerSecond": 4,
+      "submitted": false
+    }
+  },
+  "confirmation": "requested and pending at record time",
+  "screenshotsSha256": {
+    "M6_腾讯额度_步行待提交_20261029.png": "da5c1c1c352a283b8d999aba3fc1134dd0d5fbe07e12b7e1ec7b23d3ebc702de",
+    "M6_腾讯额度_驾车待提交_20261029.png": "efd1a3d089d6312ee882fc5f128ee708691b700c2de6b8ecb0aa7f63b7572670"
+  },
+  "screenshotMethod": "browser screenshot clip of API path, draft input values and buttons; excludes Key row; no edited pixels",
+  "priorConsoleRecordPreserved": true,
+  "routeApiRequestsThisPreparation": 0,
+  "geocoderRequestsThisPreparation": 0,
+  "t27Complete": false,
+  "m6Complete": false,
+  "verification": {
+    "configsMatchPriorDelivery": true,
+    "jarMatchPriorDelivery": true,
+    "mediaCount": 106,
+    "allMediaMatchPriorDelivery": true,
+    "unrelatedChangesPreserved": true,
+    "databaseFingerprintRefreshed": false,
+    "reason": "main database listener absent at previous closeout; no business writes in this preparation"
+  },
+  "browserRecovery": "read actual tab after timeout before next input; native Windows control was ended in previous turn; this turn used documented browser page APIs"
+}

@@ -1,0 +1,290 @@
+{
+  "at": "2026-10-19T13:55:35.424814+00:00",
+  "scope": "M2 T16-T22 / TC14-TC23; current local Windows environment",
+  "backend": {
+    "backend": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "cn.fujian.tourism.AdminUserTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.auth.WechatClientTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.BehaviorTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.ContentTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.DatabaseTransactionTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.M1ContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.M2BookingTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.MediaCleanupTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.MediaScheduleTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.UserMediaCleanupTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.WechatUserTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "m2Methods": [
+      "allSixteenM2RoutesAreRegisteredAndAuthenticateBeforeMalformedBodies",
+      "allTicketAndOrderHttpRoutesHaveNormalBusinessFlows",
+      "calendarBatchConflictsAndStockFloorRollbackEverything",
+      "calendarsHaveUnconfiguredDatesAndEnforceWindowAndDuplicateDates",
+      "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+      "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome",
+      "concurrentSameKeyAndDifferentDatesHaveOneWinner",
+      "createWritesOneSnapshotEncryptedPhoneLineAndEvent",
+      "disableAndCreateSerializeOnSharedUserLock",
+      "expiredCancelAlsoCommitsReleaseBefore409",
+      "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+      "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders",
+      "failedJournalRollsBackOrderInventoryAndRequestKey",
+      "failedPaymentAndAdminAuditRollBackEveryState",
+      "hiddenProductsBlockNewOrdersButSnapshotsStillProcess",
+      "httpContractsIdentityFieldWhitelistAndMaskedLists",
+      "oneHundredUsersContendForTenTicketsAtOneBarrier",
+      "ordersCannotBeEditedArbitrarilyAndUserHistorySurvivesDisable",
+      "payAndCancelReplaysChangeCountersAndEventsOnlyOnce",
+      "phoneCipherUsesRandomNoncesAndBindsOrderAndOwner",
+      "priceAndUnavailableDateHaveNoPartialOrderOrConsumedKey",
+      "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+      "sweepRecoversFailedOrderAndDoesNotStopOtherOrders",
+      "ticketHttpValidationAndAlreadyOrderedParentCannotChange",
+      "ticketOrderWindowQuantitiesAndMidnightExpiryHaveExactBoundaries",
+      "transactionUsesReadCommittedAndRollsBackRealJdbc",
+      "transientFailureRetriesAtMostTwiceInFreshTransactions"
+    ]
+  },
+  "client": {
+    "tests": 50,
+    "passed": 50,
+    "failed": 0,
+    "skipped": 0,
+    "method": "VM unit tests with explicit network/modal doubles"
+  },
+  "commands": [
+    {
+      "command": "scripts/Test-M2.ps1 -All",
+      "path": ".local/logs/m2-full-backend-recheck-20261019.txt",
+      "sha256": "dbf290125f3bacc5dae93c92f387574ec005833c1c3f776c867b28f9f76fd5cb",
+      "bytes": 77679
+    },
+    {
+      "command": "npm --prefix tests test",
+      "path": ".local/logs/m2-client-closeout-20261019.txt",
+      "sha256": "0613d328f001d440072608efc6557ff5d9b9ea26a1f1f2580d8261e1da27f36d",
+      "bytes": 4589
+    },
+    {
+      "command": "npm --prefix admin run build",
+      "path": ".local/logs/m2-admin-delivery-build-20261019.txt",
+      "sha256": "c2084ee702b052bf33634ac87f139a153cdf369093b72a963f6c2bb6cfaf5975",
+      "bytes": 758
+    }
+  ],
+  "evidence": {
+    "nativeCurrent": "M2_当前原生闭环复测_20261019.json",
+    "adminCurrent": "M2_后台当前数据复核_20261019.json",
+    "layout": "M2_后台布局与查询_20261019.json",
+    "schedulerCurrent": "M2_定时过期与进程重启_20261019T134537Z.json",
+    "runtimeCurrent": "M2_运行版本与数据库审计_20261019T134932Z.json",
+    "contract": "M2_16接口注册与角色矩阵_20261019.json"
+  },
+  "tcTestMethods": {
+    "TC14": [
+      "calendarBatchConflictsAndStockFloorRollbackEverything"
+    ],
+    "TC15": [
+      "createWritesOneSnapshotEncryptedPhoneLineAndEvent"
+    ],
+    "TC16": [
+      "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+      "concurrentSameKeyAndDifferentDatesHaveOneWinner"
+    ],
+    "TC17": [
+      "priceAndUnavailableDateHaveNoPartialOrderOrConsumedKey"
+    ],
+    "TC18": [
+      "oneHundredUsersContendForTenTicketsAtOneBarrier"
+    ],
+    "TC19": [
+      "payAndCancelReplaysChangeCountersAndEventsOnlyOnce"
+    ],
+    "TC20": [
+      "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome"
+    ],
+    "TC21": [
+      "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+      "ticketOrderWindowQuantitiesAndMidnightExpiryHaveExactBoundaries",
+      "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders"
+    ],
+    "TC22": [
+      "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+      "ordersCannotBeEditedArbitrarilyAndUserHistorySurvivesDisable"
+    ],
+    "TC23": [
+      "disableAndCreateSerializeOnSharedUserLock",
+      "hiddenProductsBlockNewOrdersButSnapshotsStillProcess",
+      "failedJournalRollsBackOrderInventoryAndRequestKey",
+      "failedPaymentAndAdminAuditRollBackEveryState",
+      "sweepRecoversFailedOrderAndDoesNotStopOtherOrders"
+    ]
+  },
+  "taskRequirements": {
+    "T16": "票种与日期库存，UC12；A19至A23、U17至U18 | T12、T15 | 票种维护与库存日历可用；总量、价格、售卖状态及版本校验正确；批量写入全成或全败 | 已完成 |",
+    "T17": "门票下单，UC06；U20门票分支 | T09、T16；D03、D08已落实 | 服务端计算价格，校验截止与归属；幂等、共享父资源锁和库存排他锁按设计提交完整订单 | 已完成 |",
+    "T18": "模拟支付与取消，UC07；U23至U24、A36 | T17 | 状态与库存同事务变化；响应丢失可重试，明确标DEMO，超时先提交过期再返回对应错误 | 已完成 |",
+    "T19": "过期扫描与故障恢复 | T17、T18 | 分批处理到期订单、失败可恢复；重复扫描只释放一次库存，有限重试不形成无限循环 | 已完成 |",
+    "T20": "小程序预订与订单页，U21至U24；P12至P14 | T17至T19 | 下单、查询、模拟支付、取消贯通；超时复用请求号，价格变化重新确认，按钮来自allowedActions | 已完成 |",
+    "T21": "后台订单查询与完成，UC13；A34至A37 | T18、T20 | W12显示快照、事件、脱敏列表及授权详情；达到时点才可完成，原因和审计齐全 | 已完成 |",
+    "T22": "订单并发与事务专项验证 | T16至T21 | TC14至TC23通过，数据库订单、事件、库存明细和计数核对一致；记录失败与复测证据 | 已完成 |"
+  },
+  "taskEvidence": {
+    "T16": [
+      "calendarBatchConflictsAndStockFloorRollbackEverything",
+      "ticketHttpValidationAndAlreadyOrderedParentCannotChange",
+      "M2_后台布局与查询_20261019.json"
+    ],
+    "T17": [
+      "createWritesOneSnapshotEncryptedPhoneLineAndEvent",
+      "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+      "oneHundredUsersContendForTenTicketsAtOneBarrier",
+      "M2_当前原生闭环复测_20261019.json"
+    ],
+    "T18": [
+      "payAndCancelReplaysChangeCountersAndEventsOnlyOnce",
+      "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome",
+      "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+      "M2_当前原生闭环复测_20261019.json"
+    ],
+    "T19": [
+      "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders",
+      "sweepRecoversFailedOrderAndDoesNotStopOtherOrders",
+      "M2_定时过期与进程重启_20261019T134537Z.json"
+    ],
+    "T20": [
+      "M2_当前原生闭环复测_20261019.json",
+      "50 client logic tests with explicit request/modal doubles",
+      "M2_16接口注册与角色矩阵_20261019.json"
+    ],
+    "T21": [
+      "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+      "allTicketAndOrderHttpRoutesHaveNormalBusinessFlows",
+      "M2_后台当前数据复核_20261019.json",
+      "M2_后台布局与查询_20261019.json"
+    ],
+    "T22": [
+      "TC14",
+      "TC15",
+      "TC16",
+      "TC17",
+      "TC18",
+      "TC19",
+      "TC20",
+      "TC21",
+      "TC22",
+      "TC23",
+      "M2_运行版本与数据库审计_20261019T134932Z.json",
+      "M2_定时过期与进程重启_20261019T134537Z.json"
+    ]
+  },
+  "inventoryInvariants": {
+    "stockCountsEqualHeldAndSoldLines": 0,
+    "amountEqualsLineSum": 0,
+    "statusMatchesInventoryState": 0,
+    "currentStatusHasSingleEvent": 0,
+    "exactlyOneTicketLinePerOrder": 0,
+    "noNegativeOrOversoldStock": 0
+  },
+  "historicalFailuresRetained": [
+    "M2_运行版本与数据库审计_20261019T133422Z.json",
+    "M2_收尾复核待验项_20261019.json",
+    "official SDK modal diagnostics and original failed test logs"
+  ],
+  "cleanup": {
+    "syntheticMiniIdentityCleared": true,
+    "originalSessionWasInvalid": true,
+    "temporarySessionBackupRemoved": true,
+    "isolatedRecovery": {
+      "childProcessesStopped": true,
+      "isolatedSchemaRemoved": true,
+      "temporaryDbUserRemoved": true
+    },
+    "temporaryBrowserTabClosedAndViewportReset": true
+  },
+  "localDeployment": {
+    "backend": "127.0.0.1:8081",
+    "admin": "127.0.0.1:5173",
+    "database": "127.0.0.1:3307",
+    "media": ".local/media",
+    "wechatIdentityExchange": "official API, not a local mock"
+  },
+  "limitations": [
+    "Windows模拟器及本机MySQL26.7/JDK21验证；真机、目标环境及部署属于M6",
+    "官方SDK系统确认框点击未取得回调；失败保留，最终使用Computer Use直接输入验证",
+    "演示支付，无真实供应商票务、扣款、退款或核销；酒店为M3"
+  ],
+  "pass": true
+}

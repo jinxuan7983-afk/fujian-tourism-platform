@@ -1,0 +1,76 @@
+{
+  "at": "2026-10-21T15:15:37.109457+08:00",
+  "scope": "offline recovery copy only; original directory and 3306/3307 remain untouched",
+  "checks": [
+    {
+      "name": "来源严格限制在本项目独立MySQL目录",
+      "passed": true
+    },
+    {
+      "name": "原3307离线且恢复端口独立可用",
+      "passed": true
+    },
+    {
+      "name": "恢复副本为新目录",
+      "passed": true
+    },
+    {
+      "name": "副本逐文件SHA256与原目录一致",
+      "passed": true,
+      "evidence": {
+        "files": 215
+      }
+    },
+    {
+      "name": "存在普通重做日志且格式一致",
+      "passed": true
+    },
+    {
+      "name": "只在副本隔离不同日志头的旧文件，未删除",
+      "passed": true,
+      "evidence": {
+        "retainedNewest": "#ib_redo23",
+        "quarantined": [
+          "#ib_redo10",
+          "#ib_redo11",
+          "#ib_redo12",
+          "#ib_redo24_tmp",
+          "#ib_redo25_tmp",
+          "#ib_redo26_tmp",
+          "#ib_redo27_tmp",
+          "#ib_redo28_tmp",
+          "#ib_redo29_tmp",
+          "#ib_redo30_tmp",
+          "#ib_redo31_tmp",
+          "#ib_redo32_tmp",
+          "#ib_redo33_tmp",
+          "#ib_redo34_tmp",
+          "#ib_redo35_tmp",
+          "#ib_redo36_tmp",
+          "#ib_redo37_tmp",
+          "#ib_redo6",
+          "#ib_redo7",
+          "#ib_redo8",
+          "#ib_redo9"
+        ],
+        "observedHeaderGroup": "cdc838b4"
+      }
+    },
+    {
+      "name": "正常启动恢复副本且SQL只读，无force_recovery",
+      "passed": true
+    },
+    {
+      "name": "业务库表可枚举",
+      "passed": false
+    },
+    {
+      "name": "原目录逐文件SHA256保持不变",
+      "passed": true
+    }
+  ],
+  "candidate": "C:\\Users\\15987\\AppData\\Local\\FujianTourismDev\\87f45bd7d60b\\mysql-data-recovered-20261021-151537",
+  "privateBackup": "C:\\毕业设计\\福建文旅平台\\.local\\backup\\recovery-20261021-151537",
+  "ownedProcessStopped": true,
+  "failure": "业务库表可枚举"
+}

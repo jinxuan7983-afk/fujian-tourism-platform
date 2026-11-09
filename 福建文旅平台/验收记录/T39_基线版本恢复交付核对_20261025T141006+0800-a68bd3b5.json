@@ -1,0 +1,297 @@
+{
+  "at": "2026-10-25T14:13:05.702183+08:00",
+  "sourceSha256": "f224422f21be69f785bc2c830068078d8b79268bbf7d5c816f6dfae6ef4fb03b",
+  "scope": "same-host Java17/MySQL8.4 synthetic nonempty recovery; not actual-main downgrade or target deployment",
+  "observedRunnerExitCodes": {
+    "20261025T140729+0800-abcf7734": 0,
+    "20261025T141006+0800-a68bd3b5": 0
+  },
+  "exitCodeSource": "primary exec/write_stdin terminal observations",
+  "checks": [
+    {
+      "name": "20261025T140729+0800-abcf7734报告完整且所有检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734执行驱动与精确版本绑定",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734依赖或JAR保持 tests/t39_baseline_restore.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734依赖或JAR保持 tests/t39_restore.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734依赖或JAR保持 scripts/backup_bundle.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734依赖或JAR保持 scripts/demo_environment.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734依赖或JAR保持 tests/t38_mysql_metrics.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734依赖或JAR保持 backend/target/tourism-0.1.0.jar",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734两套真实MySQL版本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734三次真实JVM版本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734六单逐单数据与恢复相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734九个明确预期负例",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734私有备份再次只读验证",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734正式指纹前后相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734独立服务收尾 restore",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734真实MySQL日志正常停止 restore",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734独立服务收尾 source",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T140729+0800-abcf7734真实MySQL日志正常停止 source",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5报告完整且所有检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5执行驱动与精确版本绑定",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5依赖或JAR保持 tests/t39_baseline_restore.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5依赖或JAR保持 tests/t39_restore.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5依赖或JAR保持 scripts/backup_bundle.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5依赖或JAR保持 scripts/demo_environment.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5依赖或JAR保持 tests/t38_mysql_metrics.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5依赖或JAR保持 backend/target/tourism-0.1.0.jar",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5两套真实MySQL版本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5三次真实JVM版本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5六单逐单数据与恢复相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5九个明确预期负例",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5私有备份再次只读验证",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5正式指纹前后相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5独立服务收尾 restore",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5真实MySQL日志正常停止 restore",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5独立服务收尾 source",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "20261025T141006+0800-a68bd3b5真实MySQL日志正常停止 source",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两轮及当前正式27表四配置106媒体相同",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "physicalMedia": 106
+      }
+    },
+    {
+      "name": "独立端口释放 6029",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 6030",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 12981",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 12982",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 18091",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 18093",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式HTTP仍运行 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式HTTP仍运行 5173",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实子进程登记回归原件 修复前",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实子进程登记回归原件 修复后",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "evidenceSha256": {
+    "T39_基线版本非空成套恢复_20261025T140729+0800-abcf7734.json": "dda22b17c0ecb694ce22001746d2b8fa363c285c5effb94a74a97b97297e11dd",
+    "T39_基线版本非空成套恢复_20261025T141006+0800-a68bd3b5.json": "c67559216647e421cb5409f7092a010e694602a7e0e319f01dcf57d6393fe4fe",
+    "T39_基线进程登记_修复前_20261025.txt": "de7fa210efaaa9cae6813527f4d7de519c1a0839801c87c233f41c21396cf033",
+    "T39_基线进程登记_修复后_20261025.txt": "7ea8a9e3f04399b06fc9c326f835655712a53ee98bf727d4eca2fa6705e3d327"
+  },
+  "complete": true,
+  "targetDeploymentAccepted": false,
+  "shutdownLogHashes": [
+    {
+      "runId": "20261025T140729+0800-abcf7734",
+      "instance": "restore",
+      "logSha256": "ce5bc5256fac9401f86b0c7c3684a50aec70b8df5db2849ecf19e45ce8db241b"
+    },
+    {
+      "runId": "20261025T140729+0800-abcf7734",
+      "instance": "source",
+      "logSha256": "a81eb5512384964a1af67016d558bd78d798558d63c2d0175239f1bd65b7b62c"
+    },
+    {
+      "runId": "20261025T141006+0800-a68bd3b5",
+      "instance": "restore",
+      "logSha256": "2cbf7c94bc9bd0976a896a63c0e667621326b1995615b0c84354f7c100f7cdb7"
+    },
+    {
+      "runId": "20261025T141006+0800-a68bd3b5",
+      "instance": "source",
+      "logSha256": "5170d958b298983102164dda3f6424a4931f9aee646a2416abec13b6cacfc145"
+    }
+  ],
+  "mainStateCanonicalSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+  "sourceHashes": {
+    "tests/t39_baseline_restore.py": "f6211f12a45e3114c338dab2d25e4a53c33f1a42df8fc6141a6a88c5460d4919",
+    "tests/test_t39_baseline_ownership.py": "d0407c4521d7776e8800a53797497bbb1312550d788cebdbe9cbbfff661bd229",
+    "验收记录/脚本快照/T39_基线恢复_进程登记修复前_20261025.py": "35092b5d290dacdbef54234089abab951a12fe8e2ea4b3a7add6e98d4e3bacb7"
+  },
+  "observedOwnershipTestExits": {
+    "before": 1,
+    "after": 0
+  },
+  "limits": [
+    "Two equivalent runs do not count as 180 independent scenarios",
+    "Ownership test injects listener-observation failure around a real Python child, not a full MySQL startup failure drill",
+    "No actual-main MySQL26.7 downgrade, another-machine, LAN/HTTPS, phone or real payment acceptance",
+    "37 direct/7 partial and T39/M6 incomplete unchanged"
+  ]
+}

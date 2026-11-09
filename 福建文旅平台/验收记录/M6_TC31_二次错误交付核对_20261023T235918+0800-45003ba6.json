@@ -1,0 +1,257 @@
+{
+  "at": "2026-10-24T00:05:55.877911+08:00",
+  "runId": "20261023T235918+0800-45003ba6",
+  "sourceSha256": "476576972535e46259b030943a15b0f926d382af66130d2545527af04a63ccc8",
+  "checks": [
+    {
+      "name": "真实独立数据库归属与受保护端口排除",
+      "passed": true,
+      "evidence": {
+        "dbPort": 7301
+      }
+    },
+    {
+      "name": "实际讲解持久态为DISABLED",
+      "passed": true,
+      "evidence": "DISABLED"
+    },
+    {
+      "name": "本轮未创建订单",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式客户端14项通过且有结束时间",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初次观察器竞态失败原件保留",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式轮两个真实200零HTTP响应字节故障",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "realAudioResponseReset",
+          "at": "2026-10-24T00:02:23.593943+08:00",
+          "monotonic": 1691.75,
+          "downstreamResponseBytes": 0,
+          "upstreamStatus": 200,
+          "upstreamBytes": 4201344,
+          "signedPathSha256": "a098cbc1413a7b05ac5858a6dc64cbf4acbb21545580da0868d47e3006a26f03",
+          "expiresAtEpoch": 1792771935,
+          "requestAtEpoch": 1792771338.5795913,
+          "phase": "two-native-errors"
+        },
+        {
+          "kind": "realAudioResponseReset",
+          "at": "2026-10-24T00:02:28.633935+08:00",
+          "monotonic": 1696.781,
+          "downstreamResponseBytes": 0,
+          "upstreamStatus": 200,
+          "upstreamBytes": 4201344,
+          "signedPathSha256": "a3820acfca43073f1ba7b25ef415bd3713f507eb1ecbb386244a5549eef97488",
+          "expiresAtEpoch": 1792771943,
+          "requestAtEpoch": 1792771343.630982,
+          "phase": "two-native-errors"
+        }
+      ]
+    },
+    {
+      "name": "正式轮初次及恢复各取链一次其后仅停用空列表",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "audioListResponse",
+          "at": "2026-10-24T00:02:15.141477+08:00",
+          "monotonic": 1683.296,
+          "upstreamStatus": 200,
+          "mode": "live",
+          "listCount": 1
+        },
+        {
+          "kind": "audioListResponse",
+          "at": "2026-10-24T00:02:23.607941+08:00",
+          "monotonic": 1691.75,
+          "upstreamStatus": 200,
+          "mode": "live",
+          "listCount": 1
+        },
+        {
+          "kind": "audioListResponse",
+          "at": "2026-10-24T00:03:02.344737+08:00",
+          "monotonic": 1730.5,
+          "upstreamStatus": 200,
+          "mode": "live",
+          "listCount": 0
+        }
+      ]
+    },
+    {
+      "name": "同一context两原生错误且已恢复标记保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "离页真实stop事件暂停和0进度保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "私有副本生产音频组件字节一致 js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "私有副本生产音频组件字节一致 json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "私有副本生产音频组件字节一致 wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "私有副本生产音频组件字节一致 wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生驱动及诊断执行版本有对应字节",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两阶段交付工具字节一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常停机完成且主环境保护检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "网络归档与私有原字节相同",
+      "passed": false,
+      "evidence": null
+    },
+    {
+      "name": "live及首次finish执行版本有对应快照",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常停机完成且主环境保护检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常停机网络归档与私有JSON内容完全一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "另存网络原字节摘要相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "演示实例正常停止且无清理错误",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听已释放 7301",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听已释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听已释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听已释放 18099",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮监听已释放 18100",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体与开轮前完全一致",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "主服务HTTP正常 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务HTTP正常 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "limits": [
+    "Desktop synthetic identity only; no Android/iOS",
+    "Transport faults, not signature expiration in this round",
+    "Original natural cached stream and controlled old-descriptor recovery remain separate",
+    "Native duration/buffered unavailable during this round; not used to assert long-duration playback",
+    "Initial SDK observer race remains a diagnostic failure"
+  ],
+  "sources": {
+    "tests/tc31_lifecycle_runtime.py": "9f504af98516e9ab7a583f5abd6aa7afdb321aece1aec6505257a4dfd73abc18",
+    "tests/tc31_lifecycle_ui.cjs": "8efbf6a154133a7e0c339fdcb5f7e336e8b6f0d49c663ea3e8bc953aaca16925",
+    "tests/tc31_lifecycle_finalize.py": "6c75065e063769914d123a908203647ca2ddb7158088848ff48f6451fa61b6a7",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "scripts/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/t40_demo.py": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+    "tests/fixtures/media/demo-guide.mp3": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "backend/target/tourism-0.1.0.jar": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "验收记录/脚本快照/TC31_初次观察驱动_20261024.cjs": "9c9c3a7bc538553aa14f0b0f4a22095b353ef4f1c5dee9445f81736c2d874853",
+    "miniprogram/components/audio-panel/index.js": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "验收记录/脚本快照/TC31_首次交付驱动_20261024.py": "476576972535e46259b030943a15b0f926d382af66130d2545527af04a63ccc8"
+  },
+  "phaseSources": [
+    {
+      "phase": "finish",
+      "sha256": "6c75065e063769914d123a908203647ca2ddb7158088848ff48f6451fa61b6a7"
+    }
+  ],
+  "mainSnapshotSha256": "b6d936366858bbd24a364a9ce4d8ae793bd7cf2d12e41f2e289d01f9df933f3b",
+  "artifacts": {
+    "M6_TC16_TC31_网络与隔离_20261023T235918+0800-45003ba6.json": "7f43cb224682de93c834a619c9ebafe94e4e9861d988ef653892cd4f07678ba8",
+    "M6_TC31_交付格式诊断_20261023T235918+0800-45003ba6.json": "8b1f138eb4eee08812ad6adc86f1611165dc04b54c4b50411b8e5e92d5a29621",
+    "M6_TC31_停用后真实空态_20261023T235918+0800-45003ba6.png": "a909e09bf72ae13bebdb97ebb68d44be6afccb68e0d468f926ffd4c6dae8488e",
+    "M6_TC31_原生二次错误与释放_20261023T235918+0800-45003ba6.json": "17b6f10d664b0e09bcb288715695be246eec5a1e25255d9787b67be15e4cc99d",
+    "M6_TC31_原生二次错误与释放_20261023T235918+0800-45003ba6_02.json": "986b6b33cceeca85bdd03a89f679e60dceacf3b81d1c4f45d11285f76e5fb8f2",
+    "M6_TC31_手动重试真实进度_20261023T235918+0800-45003ba6.png": "2a697d996ee239d90f17c9d9bc10510845b42480ea0531ea2001b43bea6df40a",
+    "M6_TC31_离页后首页_20261023T235918+0800-45003ba6.png": "f4f5cad237213a5f75c5758737658966b8df0452dbf989d7a9720732fa84aab4",
+    "M6_TC31_第二次原生错误停止重试_20261023T235918+0800-45003ba6.png": "c0afa547feb38fbdef4a209ee5f864d2d20edc5eb197146002b4949fc00ce685",
+    "M6_TC31_网络原字节_20261023T235918+0800-45003ba6.json": "bd567fdcc99a95a2530496c1ac279a1d4d5ab276f0123e4c03cb75a6fad14f19"
+  },
+  "finishedAt": "2026-10-24T00:07:29.907959+08:00"
+}

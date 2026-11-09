@@ -1,0 +1,208 @@
+{
+  "at": "2026-10-21T09:09:22.537Z",
+  "method": "official SDK rendered pages and Windows native modal clicks, actual isolated HTTP/MySQL",
+  "identityMode": "synthetic USER sessions in isolated database except explicitly recorded real wx.login attempt",
+  "checks": [
+    {
+      "name": "首页编译、推荐与公开资源读取",
+      "passed": true,
+      "evidence": {
+        "items": 1,
+        "recommendations": 1
+      }
+    },
+    {
+      "name": "首页景点卡进入正确详情",
+      "passed": true
+    },
+    {
+      "name": "游客预订取消登录后返回原表单并保留输入",
+      "passed": true
+    },
+    {
+      "name": "普通登录按钮取得真实微信code并完成独立后端会话",
+      "passed": true,
+      "evidence": {
+        "mockLogin": false,
+        "backendPort": 18087
+      }
+    },
+    {
+      "name": "真实登录后个人页退出清除会话",
+      "passed": true
+    },
+    {
+      "name": "取消系统确认框不跳转或创建订单",
+      "passed": true
+    },
+    {
+      "name": "门票真实确认下单返回待支付订单",
+      "passed": true
+    },
+    {
+      "name": "模拟支付后订单已确认、库存转为已售",
+      "passed": true
+    },
+    {
+      "name": "取消已确认门票后库存明细全部释放",
+      "passed": true
+    },
+    {
+      "name": "住宿两晚逐日价格合计正确",
+      "passed": true
+    },
+    {
+      "name": "住宿下单占用两个日期库存",
+      "passed": true
+    },
+    {
+      "name": "游记草稿保存后获得服务端版本",
+      "passed": true
+    },
+    {
+      "name": "游记提交审核后本人看到待审状态",
+      "passed": true
+    },
+    {
+      "name": "后台审核通过后小程序社区出现同一游记",
+      "passed": true
+    },
+    {
+      "name": "原生游记点赞服务端计数一致",
+      "passed": true
+    },
+    {
+      "name": "新评论待审时不出现在公开列表",
+      "passed": true
+    },
+    {
+      "name": "本人评论列表能看见待审核评论",
+      "passed": true
+    },
+    {
+      "name": "后台取消住宿后小程序同步取消与两晚释放",
+      "passed": true
+    },
+    {
+      "name": "景点收藏成功",
+      "passed": true
+    },
+    {
+      "name": "收藏列表呈现本人收藏景点",
+      "passed": true
+    },
+    {
+      "name": "真实MP3播放时进度超过零",
+      "passed": true,
+      "evidence": {
+        "observedAtSeconds": 5,
+        "durationSeconds": 25,
+        "proof": "T37_讲解播放进度_20261021T090304Z.png"
+      }
+    },
+    {
+      "name": "景点详情进入地图并自动选中目标",
+      "passed": false,
+      "resolution": {
+        "status": "fixed and retested",
+        "retest": "地图首次进入丢失目标：修复后原生复测通过"
+      }
+    },
+    {
+      "name": "地图首次进入丢失目标：修复后原生复测通过",
+      "passed": true
+    },
+    {
+      "name": "真实路线服务返回距离耗时和折线",
+      "passed": true,
+      "evidence": {
+        "provider": "OSRM",
+        "coordinateMode": "manual map event, no GPS claim"
+      }
+    },
+    {
+      "name": "未发布资源直接进入时显示不可浏览",
+      "passed": true
+    },
+    {
+      "name": "后台评论审核后原生详情公开同一评论",
+      "passed": true
+    },
+    {
+      "name": "资讯详情正确渲染隔离指南",
+      "passed": true
+    },
+    {
+      "name": "活动详情渲染当前活动与正文",
+      "passed": true
+    },
+    {
+      "name": "后端断开时首页给出错误与重试入口",
+      "passed": true
+    },
+    {
+      "name": "后端恢复后点击重试恢复景点列表",
+      "passed": true
+    },
+    {
+      "name": "切换到独立游客B后订单不泄露给其他用户",
+      "passed": true
+    },
+    {
+      "name": "游客A重新进入仍只见本人两张已取消订单",
+      "passed": true
+    },
+    {
+      "name": "服务端会话过期后清理本地身份且不展示旧订单",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "name": "测试断言修正",
+      "detail": "支付后的既定业务状态为订单CONFIRMED、库存SOLD；初始驱动误写状态名，修正后复核。"
+    },
+    {
+      "name": "音频实际播放",
+      "detail": "Windows原生点击播放后，模拟器显示暂停图标及0:05/0:25进度；按截图核验，不以选中音频编号代替播放成功。SDK3.17.4下组件标签无法直接查询，采用原生UI证据。"
+    },
+    {
+      "name": "修复首次地图目标丢失",
+      "detail": "原生首次进入地图时target=null，原因是onShow先于资源异步加载。已延后消费目标并丢弃过期城市查询响应。"
+    },
+    {
+      "name": "Android真机范围",
+      "detail": "用户确认仅Android可用；iOS待补。完成桌面回归后将通过官方真机调试二维码连接，不将模拟器算作Android。"
+    },
+    {
+      "name": "桌面阶段结束",
+      "detail": "门票与住宿、跨端审核与评论、地图、真实音频、断网恢复和会话过期已测试；不代表Android/iOS真机通过。"
+    },
+    {
+      "name": "真机包构建发现定位说明长度超限",
+      "detail": "微信上传校验返回80058：permission.scope.userLocation.desc为31字，超过30字。已精简说明并增加长度断言。尚未扫码连接，不记Android通过。"
+    },
+    {
+      "name": "桌面结论",
+      "detail": "32项成功检查，首次地图目标丢失失败原件保留并关联复测。定位配置键与23字说明已通过官方Android调试包上传校验。"
+    },
+    {
+      "name": "Android连接当前限制",
+      "detail": "官方调试二维码已生成；尚未收到手机连接。Windows弹出ios_webkit_debug_proxy.exe防火墙请求，已请用户取消后扫码。未自动批准系统权限，也未修改防火墙。"
+    }
+  ],
+  "screenshots": [
+    "T37_门票取消_20261021T090304Z.png",
+    "T37_住宿待支付_20261021T090304Z.png",
+    "T37_讲解播放进度_20261021T090304Z.png",
+    "T37_地图路线_20261021T090304Z.png",
+    "T37_游记与已审评论_20261021T090304Z.png",
+    "T37_断网提示_20261021T090304Z.png",
+    "T37_恢复后首页_20261021T090304Z.png",
+    "T37_会话过期_20261021T090304Z.png"
+  ],
+  "SDKVersion": "3.17.4",
+  "ticketOrderNo": "Tb5cebec5273f49a7987c02e21a7899f0",
+  "hotelOrderNo": "H1e9f381899304b49a8ae269d2334a58f",
+  "noteId": "1"
+}

@@ -1,0 +1,156 @@
+{
+  "at": "2026-10-20T00:39:14.090909+00:00",
+  "checks": [
+    {
+      "name": "完整后端115项含M3数据库24项，无失败或跳过",
+      "passed": true,
+      "detail": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "TC24至TC27及关键事务/接口用例实际执行",
+      "passed": true,
+      "detail": {
+        "TC24": "tc24ThreeDifferentNightsTwoRoomsLeaveCheckoutUntouched",
+        "TC25": "tc25AvailabilityAndCreateIdentifyMiddleNightWithoutPartialHolds",
+        "TC26": "tc26NightsQuantityAndLastNightWindowHaveExactBoundaries",
+        "TC27": "tc27ConfirmedCancellationBeforeAtAndAfterDeadline",
+        "multiNightConcurrency": "concurrentOverlappingThreeNightBookingsNeverPartiallyOversell",
+        "auditRollback": "laterStockAndAdminAuditFailuresRollbackEarlierNights",
+        "fourteenNightOrder": "fourteenNightsFiveRoomsCreateFourteenAtomicLines",
+        "thirteenHttpRoutes": "allThirteenHotelHttpRoutesExecuteWithAuthenticationFirst"
+      }
+    },
+    {
+      "name": "客户端64项通过，无失败跳过",
+      "passed": true
+    },
+    {
+      "name": "客户端逻辑报告晚于相关源文件",
+      "passed": true
+    },
+    {
+      "name": "最终后台生产构建通过且晚于所有后台源码",
+      "passed": true
+    },
+    {
+      "name": "M3_真实HTTP验收_20261019T143719Z.json",
+      "passed": true,
+      "detail": {
+        "checks": 95
+      }
+    },
+    {
+      "name": "M3_多晚定时过期与进程重启_20261019T144211Z.json",
+      "passed": true,
+      "detail": {
+        "checks": 10
+      }
+    },
+    {
+      "name": "真实恢复专项自有进程、库、账号均已清理",
+      "passed": true
+    },
+    {
+      "name": "M3_小程序桌面操作.json",
+      "passed": true,
+      "detail": {
+        "checks": 5
+      }
+    },
+    {
+      "name": "M3_小程序列表与恢复_20261020T003502Z.json",
+      "passed": true,
+      "detail": {
+        "checks": 8
+      }
+    },
+    {
+      "name": "原生列表补测恢复原会话",
+      "passed": true
+    },
+    {
+      "name": "M3_运行包与全库库存审计_20261020T002327Z.json",
+      "passed": true,
+      "detail": {
+        "checks": 22
+      }
+    },
+    {
+      "name": "恢复专项与当前运行审计对应同一JAR",
+      "passed": true
+    },
+    {
+      "name": "酒店及订单四档宽度无横向溢出，酒店按钮零重叠",
+      "passed": true
+    },
+    {
+      "name": "关键实际页面截图存在且非空",
+      "passed": true
+    },
+    {
+      "name": "清单T23至T26均以证据关闭",
+      "passed": true
+    },
+    {
+      "name": "M4保持原定未完成范围",
+      "passed": true
+    },
+    {
+      "name": "当前导航、任务、M3记录和README本地链接可解析",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "迁移前有效备份仍保留",
+      "passed": true
+    },
+    {
+      "name": "交付清单排除私有配置与依赖目录",
+      "passed": true
+    }
+  ],
+  "tasks": [
+    "T23",
+    "T24",
+    "T25",
+    "T26"
+  ],
+  "scenarios": [
+    "TC24",
+    "TC25",
+    "TC26",
+    "TC27"
+  ],
+  "scope": "localhost / Windows WeChat simulator / MySQL 26.7 / JDK 21 target 17",
+  "backendTests": 115,
+  "m3DatabaseTests": 24,
+  "clientTests": 64,
+  "realHttpChecks": 95,
+  "recoveryChecks": 10,
+  "desktopSteps": 5,
+  "miniListChecks": 8,
+  "runtimeAuditChecks": 22,
+  "jarSha256": "7836b727997a06a1528ff25fa7bca6c64e818bee451bd95e92e79b2284af4653",
+  "manifest": "M3_交付文件校验清单_20261020.json",
+  "manifestSha256": "071584a60eaac2f4ffcd0d6e9bb7c7b433f93bec5a61dbebe7308233168a4844",
+  "selectedEvidence": [
+    "M3_真实HTTP验收_20261019T143719Z.json",
+    "M3_多晚定时过期与进程重启_20261019T144211Z.json",
+    "M3_小程序桌面操作.json",
+    "M3_小程序列表与恢复_20261020T003502Z.json",
+    "M3_运行包与全库库存审计_20261020T002327Z.json",
+    "M3_后台响应式复核.json"
+  ],
+  "limitations": [
+    "Android/iOS真机及目标JDK17/MySQL8.4随M6",
+    "本轮订单使用明确合成身份，真实微信登录沿用M1证据",
+    "不含真实支付、供应商房量与入住核验",
+    "未完成M4至M6"
+  ],
+  "complete": true
+}

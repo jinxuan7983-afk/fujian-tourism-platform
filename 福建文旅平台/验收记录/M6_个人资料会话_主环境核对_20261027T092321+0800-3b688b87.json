@@ -1,0 +1,17 @@
+{
+  "runId": "20261027T092321+0800-3b688b87",
+  "scope": "Recovered after missing exec handle and confirmed absent driver processes; no child exit code was observed",
+  "mainUnchanged": true,
+  "mainCounts": {
+    "tables": 27,
+    "configs": 4,
+    "media": 106
+  },
+  "nativeExitCode": null,
+  "nativeComplete": false,
+  "nativeTimedOut": null,
+  "launchError": null,
+  "outerObservationInterrupted": true,
+  "recoveryOwnedProjectCloseExit": 0,
+  "nativeReportSha256": "737402884edc1e9a0ebd7a5b61aea33b3b41653155d6b434b6e7c6e2ed78e48d"
+}

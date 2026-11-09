@@ -1,0 +1,28 @@
+{
+  "method": "SDK只准备专用身份并只读观察页面数据；滚动和筛选使用Computer Use",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "firstPage": {
+    "path": "pages/orders/index",
+    "page": 1,
+    "count": 10,
+    "hasMore": true,
+    "unique": true
+  },
+  "secondPage": {
+    "path": "pages/orders/index",
+    "page": 2,
+    "count": 14,
+    "hasMore": false,
+    "unique": true
+  },
+  "filtered": {
+    "path": "pages/orders/index",
+    "page": 1,
+    "status": "CANCELLED",
+    "count": 10,
+    "allCancelled": true,
+    "listMasked": true
+  },
+  "complete": true,
+  "originalSessionRestored": true
+}

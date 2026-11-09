@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-21T07:36:13.815Z",
+  "scope": "127.0.0.1:5173 -> main backend8081/MySQL3307; browser UI reads, no fixture writes",
+  "checks": [
+    {
+      "name": "原admin口令登录成功",
+      "passed": true
+    },
+    {
+      "name": "11个景点已发布且无联调示例",
+      "passed": true
+    },
+    {
+      "name": "3家真实酒店显示正常",
+      "passed": true
+    },
+    {
+      "name": "统计零用户零订单及DEMO金额",
+      "passed": true
+    },
+    {
+      "name": "重启后原会话仍可进入审核，待处理0条",
+      "passed": true
+    },
+    {
+      "name": "日志共63条且第二页可切换",
+      "passed": true
+    },
+    {
+      "name": "浏览器控制台无错误",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "M6_主库景点界面_20261021.png",
+    "M6_主库统计界面_20261021.png",
+    "M6_主库日志第二页_20261021.png"
+  ],
+  "complete": true
+}

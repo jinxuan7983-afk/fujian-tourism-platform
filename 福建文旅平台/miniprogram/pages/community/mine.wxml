@@ -1,0 +1,28 @@
+<view class="community-page">
+  <text class="eyebrow">MY TRAVEL NOTES</text>
+  <view class="community-title">我的游记</view>
+  <view wx:if="{{!loggedIn}}" class="demo-banner">登录后可以发布游记、查看审核状态并管理草稿。<button class="booking-primary" bindtap="login">微信登录</button></view>
+  <block wx:else>
+    <view class="community-links"><text bindtap="write">写游记 +</text></view>
+    <view class="filter-tabs"><button wx:for="{{filters}}" wx:key="key" class="{{status === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="filter">{{item.label}}</button></view>
+    <view wx:for="{{items}}" wx:key="id" class="note-card">
+      <view class="note-body">
+        <view class="note-title">{{item.title || '（无标题草稿）'}}</view>
+        <view class="note-excerpt">{{item.excerptText || '草稿还没有正文内容'}}</view>
+        <view class="note-meta"><text class="pill-status {{item.status}}">{{item.statusText}}</text><text>更新于 {{item.updatedText}}</text><text class="spacer"></text><text>v{{item.version}}</text></view>
+        <view wx:if="{{item.reviewReason}}" class="editor-tip">处理原因：{{item.reviewReason}}</view>
+        <view class="note-actions">
+          <button data-id="{{item.id}}" bindtap="edit">{{item.status === 'HIDDEN' ? '修改后重提' : '编辑'}}</button>
+          <button wx:if="{{item.status === 'DRAFT' || item.status === 'REJECTED'}}" class="primary" data-id="{{item.id}}" data-version="{{item.version}}" loading="{{busyId === item.id}}" disabled="{{!!busyId}}" bindtap="submit">提交审核</button>
+          <button wx:if="{{item.status === 'PUBLISHED'}}" data-id="{{item.id}}" bindtap="view">查看公开内容</button>
+          <button class="danger" data-id="{{item.id}}" data-version="{{item.version}}" loading="{{busyId === item.id}}" disabled="{{!!busyId}}" bindtap="remove">删除</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新加载</button></view>
+    <view wx:if="{{loading}}" class="state-box">正在加载我的游记…</view>
+    <view wx:elif="{{!items.length && !error}}" class="empty-community"><view>这个状态下还没有游记</view><view>写一段旅程，审核通过后会出现在社区。</view></view>
+    <view wx:elif="{{hasMore}}" class="state-box" bindtap="onReachBottom">继续加载</view>
+  </block>
+  <view class="page-footer">山海有约 · 闽地相逢</view>
+</view>

@@ -1,0 +1,367 @@
+{
+  "at": "2026-10-20T06:19:46.240307+00:00",
+  "scope": "real HTTP on local packaged service; synthetic identity; demo spots and TTS narration",
+  "checks": [
+    {
+      "name": "POST /admin/auth/login",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "8cb0775b-63b5-48f2-b594-e908851be319"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "d6fce94c-69b8-48fc-87fc-76ba04615f7c"
+      }
+    },
+    {
+      "name": "默认视野返回福建范围内已发布景点",
+      "passed": true
+    },
+    {
+      "name": "默认视野包含真实景点（三坊七巷）",
+      "passed": true
+    },
+    {
+      "name": "标注字段为编号/名称/坐标/分类",
+      "passed": true
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "ce61d5a5-7b42-4bd0-a904-b15981d72430"
+      }
+    },
+    {
+      "name": "城市筛选只返回该城市景点",
+      "passed": true
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "650c34ea-79f0-462b-ba89-4cc0a2983bf9"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "ba9bc526-2075-4048-a6f3-82be11684453"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "7d099405-1cd9-4309-80db-ccbf287b77de"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "f4141922-134f-438f-bfd4-5419788c4e38"
+      }
+    },
+    {
+      "name": "GET /map/spots",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "3f16bdbb-1c2f-487e-9b15-e0a98f7cf05b"
+      }
+    },
+    {
+      "name": "边界内只返回范围内景点",
+      "passed": true
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "8ea577f3-face-4b40-94e7-f08c0102d7f2"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "1711f8b1-e975-42c8-a411-bfaa1d43c52f"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "ef16d85d-3535-4a26-8e00-887a556a657a"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "d61382be-d6be-42fe-9680-099d23ecdc3b"
+      }
+    },
+    {
+      "name": "GET /routes",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "21f0a580-d399-4c6b-b5df-b3c4cc237b8c"
+      }
+    },
+    {
+      "name": "合法起终点要么返回路线要么明确上游不可用，不回显密钥",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "路线距离为米、耗时为秒且折线已解压",
+      "passed": true,
+      "detail": {
+        "distanceMeters": 1478,
+        "durationSeconds": 1182,
+        "points": 50
+      }
+    },
+    {
+      "name": "路线字段与设计一致（含路线来源），不含第三方密钥或原始报文",
+      "passed": true,
+      "detail": [
+        "distanceMeters",
+        "durationSeconds",
+        "mode",
+        "points",
+        "provider",
+        "steps",
+        "target"
+      ]
+    },
+    {
+      "name": "GET /spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "e1c556c9-2abc-424d-94e3-3fe8841fa61d"
+      }
+    },
+    {
+      "name": "已发布景点返回启用讲解且按排序输出",
+      "passed": true,
+      "detail": [
+        "三坊七巷·坊巷格局",
+        "三坊七巷·南后街"
+      ]
+    },
+    {
+      "name": "讲解包含标题、文字稿、时长与受控地址",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/999999999/audios",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "c135737d-19be-4d56-b6ce-216cc1506909"
+      }
+    },
+    {
+      "name": "音频完整读取为audio/mpeg",
+      "passed": true
+    },
+    {
+      "name": "音频Range返回206与正确区间",
+      "passed": true,
+      "detail": {
+        "status": 206,
+        "range": "bytes 100-1099/150048"
+      }
+    },
+    {
+      "name": "越界Range返回416",
+      "passed": true
+    },
+    {
+      "name": "签名有效但已过期返回MEDIA_LINK_EXPIRED",
+      "passed": true
+    },
+    {
+      "name": "篡改签名返回403",
+      "passed": true
+    },
+    {
+      "name": "未登录不可读取管理端讲解",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "95f5365a-3c75-48c6-9eb4-a04803d4f768"
+      }
+    },
+    {
+      "name": "管理端分页返回total与items",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "0571ecd0-d4dd-4823-9801-bbc6384ae523"
+      }
+    },
+    {
+      "name": "POST /admin/spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "9146bf9f-ec72-48ed-a34d-250b020dbdf0"
+      }
+    },
+    {
+      "name": "POST /admin/spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "a454aadd-56e9-47fe-bbd2-87e06aa07e55"
+      }
+    },
+    {
+      "name": "POST /admin/spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "code": "OK",
+        "requestId": "cabcb1f4-da7d-4d56-b827-58e5e1760097"
+      }
+    },
+    {
+      "name": "上传音频后自动读取时长，客户端不能覆盖",
+      "passed": true,
+      "detail": {
+        "durationSeconds": 22
+      }
+    },
+    {
+      "name": "PUT /admin/audios/4",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "cde79505-a0c9-484a-9f1d-7b0bcf259150"
+      }
+    },
+    {
+      "name": "停用讲解后管理端状态正确",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "1ec8c952-2ba1-457c-8dd1-8be9334c6790"
+      }
+    },
+    {
+      "name": "停用讲解不出现在公开列表",
+      "passed": true
+    },
+    {
+      "name": "PUT /admin/audios/4",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "VERSION_CONFLICT",
+        "requestId": "de6e16e7-8501-4fe2-8c83-631f749f6c25"
+      }
+    },
+    {
+      "name": "PUT /admin/audios/4",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "db8c6bb1-2bf5-4220-b4b5-0cbb6774e875"
+      }
+    },
+    {
+      "name": "使用最新版本恢复启用",
+      "passed": true
+    },
+    {
+      "name": "GET /spots/1/audios",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "df70a3cc-113f-456e-8e06-d793d4d9dea1"
+      }
+    },
+    {
+      "name": "恢复启用后重新公开",
+      "passed": true
+    }
+  ],
+  "result": {
+    "spots": {
+      "sanfang": "1",
+      "xihu": "2",
+      "gulangyu": "3",
+      "xmu": "4",
+      "qingyuan": "5",
+      "tianluokeng": "6",
+      "meizhou": "7",
+      "dajinhu": "8",
+      "wuyishan": "9",
+      "hongkeng": "10",
+      "taimushan": "11"
+    },
+    "route_verified": true,
+    "route_provider": "OSRM",
+    "temp_audio": "4"
+  },
+  "complete": true
+}

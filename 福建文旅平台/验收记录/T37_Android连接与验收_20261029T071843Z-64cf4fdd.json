@@ -1,0 +1,97 @@
+{
+  "at": "2026-10-29T07:20:16.216Z",
+  "runId": "20261029T071843Z-64cf4fdd",
+  "scope": "Android physical device, isolated backend18087; current debug-context storage",
+  "status": "PARTIAL_DEVICE_DISCONNECTED",
+  "checks": [
+    {
+      "name": "真实Android首页经USB转发取得隔离景点",
+      "passed": true,
+      "evidence": {
+        "SDKVersion": "3.17.5",
+        "source": "real phone HTTP, no mocked request"
+      }
+    },
+    {
+      "name": "修复后真实Android首页图片成功",
+      "passed": true
+    },
+    {
+      "name": "真实Android景点详情和票种显示",
+      "passed": true
+    },
+    {
+      "name": "真实Android微信code交换成功并返回预订表单",
+      "passed": true,
+      "evidence": {
+        "identity": "real wx.login, no synthetic session",
+        "formPreserved": true
+      }
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-10-29T07:21:47.993Z",
+      "name": "USB连接前置就绪",
+      "detail": "已授权Android ADB；原有reverse列表为空，本轮以no-rebind新建tcp:18087到电脑回环18087；尚未记为真机业务通过"
+    },
+    {
+      "at": "2026-10-29T07:28:29.412Z",
+      "name": "初次真机缺陷",
+      "detail": "首页image组件返回“不再支持HTTP协议，请升级到HTTPS”；同一签名图片真实wx.getImageInfo成功。此前额外包裹imageError仅收集原回调详情，没有替换结果，重新加载时移除。"
+    },
+    {
+      "name": "取消断言撤回",
+      "detail": "ADB物理点击实际被手机INJECT_EVENTS权限拒绝；仅submitting=false不足以证明弹窗已取消，撤回该断言，取消场景仍待验。",
+      "invalidated": {
+        "name": "真机原生取消预订保留表单",
+        "passed": true,
+        "evidence": {
+          "nativeAction": "ADB physical touch on observed Android modal, no callback mock"
+        }
+      }
+    },
+    {
+      "name": "改测其他部分时连接已断开",
+      "detail": "SDK连接已关闭，ADB未枚举到原手机；真实登录会话未确认退出或恢复，不覆盖未知手机状态。订单确认、地图、音频本轮未记为通过。官方native.cancelModal返回空对象，但物理截图确认弹窗仍在，不能视为取消成功。"
+    },
+    {
+      "name": "隔离服务清理",
+      "detail": "隔离库订单数为0；本轮真实微信用户的1条活跃服务端会话已撤销。手机离线，未确认本机存储恢复或USB映射移除，不把电脑收尾当作手机退出。"
+    }
+  ],
+  "screenshots": [
+    "T37_Android_首页图片失败_20261029T071843Z-64cf4fdd.png",
+    "T37_Android_修复后首页_20261029T071843Z-64cf4fdd.png"
+  ],
+  "sourceHashes": {
+    "app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d"
+  },
+  "preparedAppSha256": "ff748d1e051b41e0b19f5baaf082f40ec223ad21ce3f3a11185cedea9ab920e3",
+  "driverSha256": "30fbb3ebe3c1bf991419f6138b7ae0e3d09964d7563229f29f79710c0dc69c07",
+  "gatewayHasNoRequests": true,
+  "device": {
+    "platform": "android",
+    "brand": "Redmi",
+    "model": "24122RKC7C",
+    "system": "Android 16",
+    "version": "8.0.79",
+    "SDKVersion": "3.17.5"
+  },
+  "apiBase": "http://127.0.0.1:18087/api/v1",
+  "originalDebugSessionBackedUp": true,
+  "enteredGuest": true,
+  "cleanupStatus": "PENDING_NEW_SESSION",
+  "deployedFixedSourceSha256": {
+    "utils/api.js": "eb73177adcbee602530afbf4e90455c54e3e5ed5bfc1530768940f31be3a2abe",
+    "utils/local-images.js": "f76680abf8877c9de4df7db1509c1e7ada41f7dae9833934dfb7157c33707ad6"
+  },
+  "executionFinished": true,
+  "fullPhoneAcceptance": false,
+  "serverSessionRevoked": true,
+  "phoneStorageRestoration": "PENDING_DEVICE_UNAVAILABLE",
+  "usbForwardRemoval": "UNVERIFIED_DEVICE_DISCONNECTED"
+}

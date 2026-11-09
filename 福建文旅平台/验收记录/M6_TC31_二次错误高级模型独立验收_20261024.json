@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "title": "M6 TC31 二次原生错误与离页释放高级模型独立验收",
+  "reviewedAt": "2026-10-24T00:15:32.293957+08:00",
+  "runId": "20261023T235918+0800-45003ba6",
+  "head": "b1f814e64c9d522a4c06ba76a02dfaabb08cad7f",
+  "reviewer": {
+    "agentTask": "/root/tc31_lifecycle_acceptance",
+    "dispatchModel": "gpt-6-astra",
+    "dispatchReasoningEffort": "xhigh",
+    "dispatchMetadataSource": "本次上级派发记录所示；不把模型自称当运行时证明",
+    "actualRuntimeModel": "hidden/unobservable",
+    "independence": "独立只读审查；未参与本轮开发与原始测试执行"
+  },
+  "authorization": {
+    "onlyWritableFile": "福建文旅平台/验收记录/M6_TC31_二次错误高级模型独立验收_20261024.json",
+    "noCommitByReviewer": true,
+    "noServiceLifecycleChanges": true,
+    "noConfigBusinessOrDatabaseWrites": true,
+    "noAgentInstructionsFound": true,
+    "appliedSkill": "C:/Users/15987/.codex/skills/wechat-minware/SKILL.md"
+  },
+  "verdict": {
+    "incrementAcceptance": "ACCEPTED_WITH_EXPLICIT_SCOPE_LIMITS",
+    "blockingFindingCount": 0,
+    "TC31": "PARTIAL",
+    "T28": "PENDING_ACCEPTANCE",
+    "M6": "NOT_COMPLETE",
+    "evidenceClassification": {
+      "direct": 37,
+      "partial": 7
+    },
+    "summary": "本轮桌面增量证据自洽，可按现有边界提交。两次原生错误抑制、手动重试、离页读回、停用空态和会话保持有支持；不得据此关闭TC31或M6。"
+  },
+  "independentChecks": [
+    {
+      "id": "I01",
+      "name": "暂存范围为20份本轮工具、证据和文档，工作区与index一致",
+      "passed": true,
+      "basis": "本次独立读取git index并计算SHA256；未暂存用户PPT和memory变更",
+      "detail": null
+    },
+    {
+      "id": "I02",
+      "name": "生产源码未进入本轮暂存范围",
+      "passed": true,
+      "basis": "git diff --cached",
+      "detail": null
+    },
+    {
+      "id": "I03",
+      "name": "16项执行来源哈希与当前文件/历史快照匹配",
+      "passed": true,
+      "basis": "本次独立SHA256复算",
+      "detail": null
+    },
+    {
+      "id": "I04",
+      "name": "正式UI、首轮UI、live/首次finish、修正finish来源分别对应真实字节",
+      "passed": true,
+      "basis": "源文件及快照差异审阅；未用新版回填旧执行来源",
+      "detail": null
+    },
+    {
+      "id": "I05",
+      "name": "9项关联制品哈希匹配",
+      "passed": true,
+      "basis": "本次独立SHA256复算",
+      "detail": null
+    },
+    {
+      "id": "I06",
+      "name": "私有网络原字节一致，正常停机归档JSON内容相等",
+      "passed": true,
+      "basis": "本次独立二进制比较与完整JSON深比较",
+      "detail": {
+        "privateBytes": 6206,
+        "publicRawBytes": 6206,
+        "normalArchiveBytes": 6390
+      }
+    },
+    {
+      "id": "I07",
+      "name": "四个生产音频组件文件与隔离副本逐字节相同",
+      "passed": true,
+      "basis": "本次独立字节及SHA比较",
+      "detail": [
+        {
+          "extension": "js",
+          "sha256": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+          "cloneSha256": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+          "equal": true
+        },
+        {
+          "extension": "json",
+          "sha256": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+          "cloneSha256": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+          "equal": true
+        },
+        {
+          "extension": "wxml",
+          "sha256": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+          "cloneSha256": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+          "equal": true
+        },
+        {
+          "extension": "wxss",
+          "sha256": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+          "cloneSha256": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "name": "故障由真实上游200音频读完后零HTTP字节传输中断触发",
+      "passed": true,
+      "basis": "存档网络事件、runtime及复用reset_connection源码交叉核对",
+      "detail": {
+        "resetEvents": [
+          {
+            "kind": "realAudioResponseReset",
+            "at": "2026-10-24T00:02:23.593943+08:00",
+            "monotonic": 1691.75,
+            "downstreamResponseBytes": 0,
+            "upstreamStatus": 200,
+            "upstreamBytes": 4201344,
+            "signedPathSha256": "a098cbc1413a7b05ac5858a6dc64cbf4acbb21545580da0868d47e3006a26f03",
+            "expiresAtEpoch": 1792771935,
+            "requestAtEpoch": 1792771338.5795913,
+            "phase": "two-native-errors"
+          },
+          {
+            "kind": "realAudioResponseReset",
+            "at": "2026-10-24T00:02:28.633935+08:00",
+            "monotonic": 1696.781,
+            "downstreamResponseBytes": 0,
+            "upstreamStatus": 200,
+            "upstreamBytes": 4201344,
+            "signedPathSha256": "a3820acfca43073f1ba7b25ef415bd3713f507eb1ecbb386244a5549eef97488",
+            "expiresAtEpoch": 1792771943,
+            "requestAtEpoch": 1792771343.630982,
+            "phase": "two-native-errors"
+          }
+        ],
+        "holdDurationsSeconds": [
+          5.014352,
+          5.002954
+        ]
+      }
+    },
+    {
+      "id": "I09",
+      "name": "同一context两次真实error与网络reset时间一致",
+      "passed": true,
+      "basis": "原始UI nativeSnapshot和网络事件时间线；非本次重放",
+      "detail": {
+        "nativeErrors": [
+          {
+            "type": "error",
+            "at": 1792771343599,
+            "sameContext": true
+          },
+          {
+            "type": "error",
+            "at": 1792771348639,
+            "sameContext": true
+          }
+        ],
+        "resetToErrorMilliseconds": [
+          5.056885,
+          5.064941
+        ]
+      }
+    },
+    {
+      "id": "I10",
+      "name": "初次与恢复各取链一次，二次错误后额外12秒没有第三次自动取链",
+      "passed": true,
+      "basis": "原始正式轮事件切片与两次原生快照；第三个列表是后续停用空态",
+      "detail": {
+        "initialEventCount": 8,
+        "initialListCount": 2,
+        "quietObservationSeconds": 12.02,
+        "listEvents": [
+          {
+            "kind": "audioListResponse",
+            "at": "2026-10-24T00:02:15.141477+08:00",
+            "monotonic": 1683.296,
+            "upstreamStatus": 200,
+            "mode": "live",
+            "listCount": 1
+          },
+          {
+            "kind": "audioListResponse",
+            "at": "2026-10-24T00:02:23.607941+08:00",
+            "monotonic": 1691.75,
+            "upstreamStatus": 200,
+            "mode": "live",
+            "listCount": 1
+          },
+          {
+            "kind": "audioListResponse",
+            "at": "2026-10-24T00:03:02.344737+08:00",
+            "monotonic": 1730.5,
+            "upstreamStatus": 200,
+            "mode": "live",
+            "listCount": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "I11",
+      "name": "手动真实点击后相同context进度继续",
+      "passed": true,
+      "basis": "绑定源码的tap调用、原生play/time事件、进度样本与目视截图",
+      "detail": {
+        "firstNative": {
+          "currentTime": 1.0613333333333372,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        },
+        "secondNative": {
+          "currentTime": 3.5706666666666678,
+          "duration": null,
+          "paused": false,
+          "buffered": 0
+        }
+      }
+    },
+    {
+      "id": "I12",
+      "name": "离页后组件detach、持有context置空，原生stop与停止读回相符",
+      "passed": true,
+      "basis": "页面按钮tap路径、原始事件和两次只读快照；仅证明观察到的停止与组件引用释放",
+      "detail": {
+        "samples": [
+          {
+            "at": "2026-10-23T16:02:54.304Z",
+            "componentAlive": false,
+            "componentContextNull": true,
+            "native": {
+              "currentTime": 0,
+              "duration": null,
+              "paused": true,
+              "buffered": 0
+            }
+          },
+          {
+            "at": "2026-10-23T16:02:56.811Z",
+            "componentAlive": false,
+            "componentContextNull": true,
+            "native": {
+              "currentTime": 0,
+              "duration": null,
+              "paused": true,
+              "buffered": 0
+            }
+          }
+        ],
+        "stopEvents": [
+          {
+            "type": "stop",
+            "at": 1792771374195,
+            "sameContext": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "I13",
+      "name": "正常管理PUT停用后的真实空态与SQL存档一致",
+      "passed": true,
+      "basis": "绑定UI源码中的管理员API操作、页面断言、截图、live阶段SQL记录；独立库已停止，本次未重新执行SQL",
+      "detail": {
+        "emptyState": {
+          "empty": true,
+          "audioCount": 0,
+          "hint": "这处景点暂无语音讲解，先看图文介绍吧。"
+        },
+        "isolatedDatabasePort": 7301,
+        "recordedOrderCount": 0,
+        "recordedAudioStatus": "DISABLED"
+      }
+    },
+    {
+      "id": "I14",
+      "name": "正式会话及隔离会话保持、同一合成业务Token的/me有效",
+      "passed": true,
+      "basis": "绑定UI源码的SHA比较和/me身份断言；本次未重新连接SDK或访问已停止的18095",
+      "detail": {
+        "publicEvidenceStoresBooleanAssertions": true,
+        "beforeAfterDigestValuesNotArchived": true
+      }
+    },
+    {
+      "id": "I15",
+      "name": "正式14/14与两类诊断失败原样保留",
+      "passed": true,
+      "basis": "逐项复核JSON；首次观察器未挂上和格式字节断言失败不得包装为全绿",
+      "detail": {
+        "officialUi": {
+          "passed": 14,
+          "total": 14
+        },
+        "initialObserverDiagnostic": {
+          "passed": 5,
+          "failed": 1,
+          "total": 6
+        },
+        "firstFinalizeDiagnostic": {
+          "passed": 16,
+          "failed": 1,
+          "total": 17
+        },
+        "delivery": {
+          "passed": 29,
+          "failed": 1,
+          "total": 30
+        }
+      }
+    },
+    {
+      "id": "I16",
+      "name": "正常停止归档完成且清理错误为空",
+      "passed": true,
+      "basis": "本次读取status与私有/公共网络归档；runner session7648 exit0来自主代理执行记录，本次不独立重放exit状态",
+      "detail": {
+        "stoppedAt": "2026-10-24T00:06:12.178915+08:00",
+        "networkFinishedAt": "2026-10-24T00:06:15.465685+08:00"
+      }
+    },
+    {
+      "id": "I17",
+      "name": "主环境只读全量指纹复算保持",
+      "passed": true,
+      "basis": "本次于2026-10-24T00:12:41.311631+08:00用python -B调用已审阅的t39_restore.main_state；SQL仅SELECT/SHOW，输出仅摘要",
+      "detail": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106,
+        "fullObjectEqualToBefore": true,
+        "sha256UsingJsonDumpsSortKeysDefault": "b6d936366858bbd24a364a9ce4d8ae793bd7cf2d12e41f2e289d01f9df933f3b",
+        "matchesDeliverySha256": true
+      }
+    },
+    {
+      "id": "I18",
+      "name": "独立监听已释放且主服务仍正常",
+      "passed": true,
+      "basis": "本次实际socket.connect_ex和只读HTTP GET",
+      "detail": {
+        "closedPorts": [
+          7301,
+          18095,
+          15179,
+          18099,
+          18100
+        ],
+        "httpStatus": {
+          "8081/actuator/health": 200,
+          "5173/": 200
+        },
+        "port3306Untouched": true
+      }
+    },
+    {
+      "id": "I19",
+      "name": "语法与暂存差异格式检查通过",
+      "passed": true,
+      "basis": "本次Python AST解析3文件、node --check正式及首轮CJS、git diff --cached --check；未执行带写入的runner/UI/finalize",
+      "detail": {
+        "pythonFiles": [
+          "tests/tc31_lifecycle_runtime.py",
+          "tests/tc31_lifecycle_finalize.py",
+          "验收记录/脚本快照/TC31_首次交付驱动_20261024.py"
+        ],
+        "nodeFiles": [
+          "tests/tc31_lifecycle_ui.cjs",
+          "验收记录/脚本快照/TC31_初次观察驱动_20261024.cjs"
+        ]
+      }
+    },
+    {
+      "id": "I20",
+      "name": "已知私有凭证值未进入20份暂存文件",
+      "passed": true,
+      "basis": "本次内存读取runtime和独立credentials，对4个唯一token/password值逐字节扫描暂存内容；未输出值",
+      "detail": {
+        "uniquePrivateValuesChecked": 4,
+        "stagedFilesScanned": 20,
+        "leakingFileCount": 0,
+        "limitation": "只覆盖本轮已知凭证值，不是通用秘密检测保证"
+      }
+    },
+    {
+      "id": "I21",
+      "name": "历史28/30报告冻结，当前文档边界准确",
+      "passed": true,
+      "basis": "本次读取00 V0.25、08 V0.22、31 V1.0暂存diff；T28待验收、37直接7部分、TC31 PARTIAL和M6未完成均保留",
+      "detail": [
+        {
+          "path": "开发文档/28_系统测试报告.md",
+          "headSha256": "7d61f7254c7d0386ba608528e632dfd5cf04b015b30b42525e91a17e260e570c",
+          "worktreeSha256": "7d61f7254c7d0386ba608528e632dfd5cf04b015b30b42525e91a17e260e570c",
+          "matchesHead": true,
+          "notStaged": true
+        },
+        {
+          "path": "开发文档/30_TC16丢响应与TC31自然到期补充验收.md",
+          "headSha256": "8155723ef2997fb0505583b744fcf097023ff808f70c30b7d33df51e14fad1e6",
+          "worktreeSha256": "8155723ef2997fb0505583b744fcf097023ff808f70c30b7d33df51e14fad1e6",
+          "matchesHead": true,
+          "notStaged": true
+        }
+      ]
+    }
+  ],
+  "independentCheckSummary": {
+    "passed": 21,
+    "total": 21,
+    "unit": "审查核对项，不是业务测试场景数，不与原有14/14及29/30相加"
+  },
+  "visualReview": [
+    {
+      "file": "M6_TC31_第二次原生错误停止重试_20261023T235918+0800-45003ba6.png",
+      "sha256": "c0afa547feb38fbdef4a209ee5f864d2d20edc5eb197146002b4949fc00ce685",
+      "visuallyInspected": true,
+      "observation": "播放图标、00:00、音频加载失败请稍后手动重试提示可见。"
+    },
+    {
+      "file": "M6_TC31_手动重试真实进度_20261023T235918+0800-45003ba6.png",
+      "sha256": "2a697d996ee239d90f17c9d9bc10510845b42480ea0531ea2001b43bea6df40a",
+      "visuallyInspected": true,
+      "observation": "暂停图标、00:04显示，与原生约3.571秒按整秒显示相符。"
+    },
+    {
+      "file": "M6_TC31_离页后首页_20261023T235918+0800-45003ba6.png",
+      "sha256": "f4f5cad237213a5f75c5758737658966b8df0452dbf989d7a9720732fa84aab4",
+      "visuallyInspected": true,
+      "observation": "独立演示首页与底部导航显示，音频承载页已离开。"
+    },
+    {
+      "file": "M6_TC31_停用后真实空态_20261023T235918+0800-45003ba6.png",
+      "sha256": "a909e09bf72ae13bebdb97ebb68d44be6afccb68e0d468f926ffd4c6dae8488e",
+      "visuallyInspected": true,
+      "observation": "这处景点暂无语音讲解提示可见，无播放条目。"
+    }
+  ],
+  "executionProvenance": {
+    "reviewerExecuted": [
+      "git只读diff/status/show与index哈希核对",
+      "Python AST解析，不写pyc",
+      "Node --check两个驱动",
+      "git diff --cached --check",
+      "独立只读main_state全库/四配置/媒体指纹复算",
+      "五个测试端口只读连接探测",
+      "主8081健康及5173首页GET",
+      "公共与私有网络JSON/二进制比较",
+      "已知私有凭证值内存扫描"
+    ],
+    "reviewerDidNotExecute": [
+      "未重跑700秒长测或网络故障",
+      "未重连微信SDK重放UI",
+      "未重启7301或其他隔离服务",
+      "未重做SQL停用或业务订单写入",
+      "未重新执行原finalize以覆盖原始报告"
+    ],
+    "archivedSqlAndHttpEvidence": "live执行时的来源绑定报告及相应只读SQL源码；独立库已停，本次不重新采集SQL",
+    "runnerExitEvidence": "exit0由主代理原执行记录提供；本次独立确认stopped、cleanupErrors空、finishedAt与监听关闭"
+  },
+  "sourceVerification": [
+    {
+      "path": "tests/tc31_lifecycle_runtime.py",
+      "recordedSha256": "9f504af98516e9ab7a583f5abd6aa7afdb321aece1aec6505257a4dfd73abc18",
+      "actualSha256": "9f504af98516e9ab7a583f5abd6aa7afdb321aece1aec6505257a4dfd73abc18",
+      "matches": true
+    },
+    {
+      "path": "tests/tc31_lifecycle_ui.cjs",
+      "recordedSha256": "8efbf6a154133a7e0c339fdcb5f7e336e8b6f0d49c663ea3e8bc953aaca16925",
+      "actualSha256": "8efbf6a154133a7e0c339fdcb5f7e336e8b6f0d49c663ea3e8bc953aaca16925",
+      "matches": true
+    },
+    {
+      "path": "tests/tc31_lifecycle_finalize.py",
+      "recordedSha256": "6c75065e063769914d123a908203647ca2ddb7158088848ff48f6451fa61b6a7",
+      "actualSha256": "6c75065e063769914d123a908203647ca2ddb7158088848ff48f6451fa61b6a7",
+      "matches": true
+    },
+    {
+      "path": "tests/resilience_runtime.py",
+      "recordedSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+      "actualSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+      "matches": true
+    },
+    {
+      "path": "scripts/demo_environment.py",
+      "recordedSha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+      "actualSha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+      "matches": true
+    },
+    {
+      "path": "scripts/backup_bundle.py",
+      "recordedSha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "actualSha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "matches": true
+    },
+    {
+      "path": "tests/t39_restore.py",
+      "recordedSha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+      "actualSha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+      "matches": true
+    },
+    {
+      "path": "tests/t40_demo.py",
+      "recordedSha256": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+      "actualSha256": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/media/demo-guide.mp3",
+      "recordedSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "actualSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "matches": true
+    },
+    {
+      "path": "backend/target/tourism-0.1.0.jar",
+      "recordedSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+      "actualSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+      "matches": true
+    },
+    {
+      "path": "验收记录/脚本快照/TC31_初次观察驱动_20261024.cjs",
+      "recordedSha256": "9c9c3a7bc538553aa14f0b0f4a22095b353ef4f1c5dee9445f81736c2d874853",
+      "actualSha256": "9c9c3a7bc538553aa14f0b0f4a22095b353ef4f1c5dee9445f81736c2d874853",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/components/audio-panel/index.js",
+      "recordedSha256": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+      "actualSha256": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/components/audio-panel/index.json",
+      "recordedSha256": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+      "actualSha256": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/components/audio-panel/index.wxml",
+      "recordedSha256": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+      "actualSha256": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/components/audio-panel/index.wxss",
+      "recordedSha256": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+      "actualSha256": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+      "matches": true
+    },
+    {
+      "path": "验收记录/脚本快照/TC31_首次交付驱动_20261024.py",
+      "recordedSha256": "476576972535e46259b030943a15b0f926d382af66130d2545527af04a63ccc8",
+      "actualSha256": "476576972535e46259b030943a15b0f926d382af66130d2545527af04a63ccc8",
+      "matches": true
+    }
+  ],
+  "artifactVerification": [
+    {
+      "file": "M6_TC16_TC31_网络与隔离_20261023T235918+0800-45003ba6.json",
+      "recordedSha256": "7f43cb224682de93c834a619c9ebafe94e4e9861d988ef653892cd4f07678ba8",
+      "actualSha256": "7f43cb224682de93c834a619c9ebafe94e4e9861d988ef653892cd4f07678ba8",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_交付格式诊断_20261023T235918+0800-45003ba6.json",
+      "recordedSha256": "8b1f138eb4eee08812ad6adc86f1611165dc04b54c4b50411b8e5e92d5a29621",
+      "actualSha256": "8b1f138eb4eee08812ad6adc86f1611165dc04b54c4b50411b8e5e92d5a29621",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_停用后真实空态_20261023T235918+0800-45003ba6.png",
+      "recordedSha256": "a909e09bf72ae13bebdb97ebb68d44be6afccb68e0d468f926ffd4c6dae8488e",
+      "actualSha256": "a909e09bf72ae13bebdb97ebb68d44be6afccb68e0d468f926ffd4c6dae8488e",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_原生二次错误与释放_20261023T235918+0800-45003ba6.json",
+      "recordedSha256": "17b6f10d664b0e09bcb288715695be246eec5a1e25255d9787b67be15e4cc99d",
+      "actualSha256": "17b6f10d664b0e09bcb288715695be246eec5a1e25255d9787b67be15e4cc99d",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_原生二次错误与释放_20261023T235918+0800-45003ba6_02.json",
+      "recordedSha256": "986b6b33cceeca85bdd03a89f679e60dceacf3b81d1c4f45d11285f76e5fb8f2",
+      "actualSha256": "986b6b33cceeca85bdd03a89f679e60dceacf3b81d1c4f45d11285f76e5fb8f2",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_手动重试真实进度_20261023T235918+0800-45003ba6.png",
+      "recordedSha256": "2a697d996ee239d90f17c9d9bc10510845b42480ea0531ea2001b43bea6df40a",
+      "actualSha256": "2a697d996ee239d90f17c9d9bc10510845b42480ea0531ea2001b43bea6df40a",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_离页后首页_20261023T235918+0800-45003ba6.png",
+      "recordedSha256": "f4f5cad237213a5f75c5758737658966b8df0452dbf989d7a9720732fa84aab4",
+      "actualSha256": "f4f5cad237213a5f75c5758737658966b8df0452dbf989d7a9720732fa84aab4",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_第二次原生错误停止重试_20261023T235918+0800-45003ba6.png",
+      "recordedSha256": "c0afa547feb38fbdef4a209ee5f864d2d20edc5eb197146002b4949fc00ce685",
+      "actualSha256": "c0afa547feb38fbdef4a209ee5f864d2d20edc5eb197146002b4949fc00ce685",
+      "matches": true
+    },
+    {
+      "file": "M6_TC31_网络原字节_20261023T235918+0800-45003ba6.json",
+      "recordedSha256": "bd567fdcc99a95a2530496c1ac279a1d4d5ab276f0123e4c03cb75a6fad14f19",
+      "actualSha256": "bd567fdcc99a95a2530496c1ac279a1d4d5ab276f0123e4c03cb75a6fad14f19",
+      "matches": true
+    }
+  ],
+  "stagedFilesSha256": [
+    {
+      "path": "开发文档/.gitattributes",
+      "indexBytes": 601,
+      "indexSha256": "49e6275a4efe8472af611304093601f0eb817f6f94ef080d8e56cf7f05c9f780",
+      "worktreeSha256": "49e6275a4efe8472af611304093601f0eb817f6f94ef080d8e56cf7f05c9f780",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "开发文档/00_文档导航与设计基线.md",
+      "indexBytes": 20166,
+      "indexSha256": "0070f07f8a1258312190a15a1fa68a125c450c9f07e148fac49ae6fdc6930fde",
+      "worktreeSha256": "0070f07f8a1258312190a15a1fa68a125c450c9f07e148fac49ae6fdc6930fde",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "开发文档/08_开发任务与验收清单.md",
+      "indexBytes": 51154,
+      "indexSha256": "c0cebb8c1282f79c1e904d5db76f110ad60e4c0799170220d454aef32b48c953",
+      "worktreeSha256": "c0cebb8c1282f79c1e904d5db76f110ad60e4c0799170220d454aef32b48c953",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "开发文档/31_TC31原生二次错误与离页释放补充验收.md",
+      "indexBytes": 6355,
+      "indexSha256": "71b5976d6a8d42158dbff90cc430f6ddb07847c0cfa76c68011a8d1c80973d3a",
+      "worktreeSha256": "71b5976d6a8d42158dbff90cc430f6ddb07847c0cfa76c68011a8d1c80973d3a",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/.gitattributes",
+      "indexBytes": 989,
+      "indexSha256": "a4272824aab0c525515aca021b8abd570444b95c5df869d07d4d662f71350485",
+      "worktreeSha256": "a4272824aab0c525515aca021b8abd570444b95c5df869d07d4d662f71350485",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/tc31_lifecycle_finalize.py",
+      "indexBytes": 7718,
+      "indexSha256": "6c75065e063769914d123a908203647ca2ddb7158088848ff48f6451fa61b6a7",
+      "worktreeSha256": "6c75065e063769914d123a908203647ca2ddb7158088848ff48f6451fa61b6a7",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/tc31_lifecycle_runtime.py",
+      "indexBytes": 3653,
+      "indexSha256": "9f504af98516e9ab7a583f5abd6aa7afdb321aece1aec6505257a4dfd73abc18",
+      "worktreeSha256": "9f504af98516e9ab7a583f5abd6aa7afdb321aece1aec6505257a4dfd73abc18",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/tests/tc31_lifecycle_ui.cjs",
+      "indexBytes": 10633,
+      "indexSha256": "8efbf6a154133a7e0c339fdcb5f7e336e8b6f0d49c663ea3e8bc953aaca16925",
+      "worktreeSha256": "8efbf6a154133a7e0c339fdcb5f7e336e8b6f0d49c663ea3e8bc953aaca16925",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC16_TC31_网络与隔离_20261023T235918+0800-45003ba6.json",
+      "indexBytes": 6390,
+      "indexSha256": "7f43cb224682de93c834a619c9ebafe94e4e9861d988ef653892cd4f07678ba8",
+      "worktreeSha256": "7f43cb224682de93c834a619c9ebafe94e4e9861d988ef653892cd4f07678ba8",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_二次错误交付核对_20261023T235918+0800-45003ba6.json",
+      "indexBytes": 9224,
+      "indexSha256": "725a92a496db921268abbae11160729af97cc647542dc5f9bdb8f6422cfa6d16",
+      "worktreeSha256": "725a92a496db921268abbae11160729af97cc647542dc5f9bdb8f6422cfa6d16",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_交付格式诊断_20261023T235918+0800-45003ba6.json",
+      "indexBytes": 5993,
+      "indexSha256": "8b1f138eb4eee08812ad6adc86f1611165dc04b54c4b50411b8e5e92d5a29621",
+      "worktreeSha256": "8b1f138eb4eee08812ad6adc86f1611165dc04b54c4b50411b8e5e92d5a29621",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_停用后真实空态_20261023T235918+0800-45003ba6.png",
+      "indexBytes": 45876,
+      "indexSha256": "a909e09bf72ae13bebdb97ebb68d44be6afccb68e0d468f926ffd4c6dae8488e",
+      "worktreeSha256": "a909e09bf72ae13bebdb97ebb68d44be6afccb68e0d468f926ffd4c6dae8488e",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_原生二次错误与释放_20261023T235918+0800-45003ba6.json",
+      "indexBytes": 947,
+      "indexSha256": "17b6f10d664b0e09bcb288715695be246eec5a1e25255d9787b67be15e4cc99d",
+      "worktreeSha256": "17b6f10d664b0e09bcb288715695be246eec5a1e25255d9787b67be15e4cc99d",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_原生二次错误与释放_20261023T235918+0800-45003ba6_02.json",
+      "indexBytes": 35843,
+      "indexSha256": "986b6b33cceeca85bdd03a89f679e60dceacf3b81d1c4f45d11285f76e5fb8f2",
+      "worktreeSha256": "986b6b33cceeca85bdd03a89f679e60dceacf3b81d1c4f45d11285f76e5fb8f2",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_手动重试真实进度_20261023T235918+0800-45003ba6.png",
+      "indexBytes": 52418,
+      "indexSha256": "2a697d996ee239d90f17c9d9bc10510845b42480ea0531ea2001b43bea6df40a",
+      "worktreeSha256": "2a697d996ee239d90f17c9d9bc10510845b42480ea0531ea2001b43bea6df40a",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_离页后首页_20261023T235918+0800-45003ba6.png",
+      "indexBytes": 98352,
+      "indexSha256": "f4f5cad237213a5f75c5758737658966b8df0452dbf989d7a9720732fa84aab4",
+      "worktreeSha256": "f4f5cad237213a5f75c5758737658966b8df0452dbf989d7a9720732fa84aab4",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_第二次原生错误停止重试_20261023T235918+0800-45003ba6.png",
+      "indexBytes": 57638,
+      "indexSha256": "c0afa547feb38fbdef4a209ee5f864d2d20edc5eb197146002b4949fc00ce685",
+      "worktreeSha256": "c0afa547feb38fbdef4a209ee5f864d2d20edc5eb197146002b4949fc00ce685",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/M6_TC31_网络原字节_20261023T235918+0800-45003ba6.json",
+      "indexBytes": 6206,
+      "indexSha256": "bd567fdcc99a95a2530496c1ac279a1d4d5ab276f0123e4c03cb75a6fad14f19",
+      "worktreeSha256": "bd567fdcc99a95a2530496c1ac279a1d4d5ab276f0123e4c03cb75a6fad14f19",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/脚本快照/TC31_初次观察驱动_20261024.cjs",
+      "indexBytes": 10202,
+      "indexSha256": "9c9c3a7bc538553aa14f0b0f4a22095b353ef4f1c5dee9445f81736c2d874853",
+      "worktreeSha256": "9c9c3a7bc538553aa14f0b0f4a22095b353ef4f1c5dee9445f81736c2d874853",
+      "worktreeMatchesIndex": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/脚本快照/TC31_首次交付驱动_20261024.py",
+      "indexBytes": 7066,
+      "indexSha256": "476576972535e46259b030943a15b0f926d382af66130d2545527af04a63ccc8",
+      "worktreeSha256": "476576972535e46259b030943a15b0f926d382af66130d2545527af04a63ccc8",
+      "worktreeMatchesIndex": true
+    }
+  ],
+  "limitations": [
+    "本轮故障时两条签名仍有效，分别剩余约591.406和594.366秒；是传输错误而非自然签名过期。",
+    "上一30记录的缓存流自然到期与另一阶段旧描述符回放仍是两个阶段，不能合并声称一次自然流中断续播。",
+    "本轮duration为null、buffered为0，仅支持短时原生进度继续，不重新声称700秒播放。",
+    "离页证据证明真实stop、paused与currentTime不推进及组件持有引用清空；不证明微信内部资源注册表或内存GC。",
+    "session保持来自有源码绑定的当时SHA相等布尔断言，公共报告未保存前后摘要值，本次未重取SDK storage。",
+    "Android/iOS真机、腾讯配额恢复路径、目标部署/性能、首次使用者和论文版本核对仍待验。",
+    "四张截图承载页的导航标题沿用“TC31·自然过期验收”；页面正文及当前文档明确本轮为真实网络故障。标题不作为自然过期证据。"
+  ],
+  "nonblockingObservations": [
+    {
+      "type": "diagnostic-preservation",
+      "detail": "首轮SDK观察器竞态与首次交付JSON排版误比较均保留失败原件及执行快照；修正后没有伪造全绿。"
+    },
+    {
+      "type": "historical-report-freeze",
+      "detail": "28/30原文与HEAD字节相等，本轮增量只写31及导航/清单。"
+    }
+  ]
+}

@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T21:17:15.838556+08:00",
+  "complete": true,
+  "verdict": "PASS_CURRENT_HOST_LOCAL_SCOPE",
+  "reviewer": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelSource": "This subagent spawn configuration as supplied by the parent orchestrator; not inferred from response style",
+    "agentTask": "/root/local_delivery_acceptance"
+  },
+  "scope": {
+    "userInstruction": "项目准备本地部署不用云端部署",
+    "accepted": "T38 unchanged full workload on current Windows host, isolated Java21.0.12/MySQL26.7.0, fixed JVM/DB settings; T39 local deployment/recovery supported by documents21/25/34/37",
+    "productionLoadTest": false,
+    "secondLoadTest": false,
+    "newBusinessTestCases": false,
+    "t38LocalAccepted": true,
+    "t39LocalScopeAccepted": true,
+    "m6Complete": false,
+    "futureFourCore8GBLanPublicHttpsAccepted": false,
+    "directTcCount": 37,
+    "partialTcCount": 7,
+    "partialTc": [
+      "TC04",
+      "TC28",
+      "TC29",
+      "TC30",
+      "TC31",
+      "TC42",
+      "TC44"
+    ]
+  },
+  "methods": [
+    "Read local wrapper, workload/orchestration/identity sampling dependencies, finalizer and final scope documents.",
+    "Parse every gzip row; independently recompute count/status/valid flags, P50/P95/P99 integer nearest-rank indexes, maximum, errors, mixture and throughput.",
+    "Regenerate all50 seeded endpoint/group sequences; each complete measured sequence uniquely matches after119 generated premeasurement requests. No archived warmup response bodies are claimed.",
+    "Recompute146 resource timestamps, wall/monotonic drift,600-second bracket, interval/time-weighted CPU and sampled memory peaks.",
+    "Audit concurrency response/SQL aggregates and every HELD detail; source confirms100 distinct fixture sessions and barrier. Do not restart isolated DB.",
+    "Independently invoke existing read-only semantic-DDL/hex-row main fingerprint; compare current27 tables/4 configs/106 media with both saved snapshots.",
+    "Read shutdown logs, probe released ports, request main health, hash sources/toolchains/JAR/reports/gzip, verify document links and numeric tables."
+  ],
+  "executionObservation": {
+    "independentAuditInterpreter": "D:/Program Files/Python/Python314/python.exe -B -X utf8 -",
+    "independentAuditExitCode": 0,
+    "independentAuditToolChunk": "420974",
+    "documentAuditExitCode": 0,
+    "documentAuditToolChunk": "1b486b",
+    "hardwareObservationToolChunk": "e6e5c7",
+    "runnerExitEvidence": {
+      "runnerExitCode": 0,
+      "source": "Parent agent relay: functions.write_stdin session82660 chunk df5401, 2026-10-25T21:09:32+08:00",
+      "directlyObservedByIndependentReviewer": false,
+      "finalizerExitCode": 0,
+      "finalizerExitSource": "Parent agent relay; complete=true/28 checks independently inspected"
+    },
+    "independentAuditSourceSha256": "550452bef5548e37172a1f6ec94e186f8904f0bd45eabb00b97cf948ca042695"
+  },
+  "workloadAudit": {
+    "at": "2026-10-25T21:12:36.710587+08:00",
+    "runId": "20261025T205644+0800-0c4c5a",
+    "method": "Independent inline Python audit; no load rerun",
+    "checks": [
+      {
+        "name": "Completed report and separate finalizer are both successful",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Current-host scope preserves untested future target",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Original fixture and load configuration",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Raw gzip belongs to this run",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Every archived request has valid shape and timing",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "All fifty VUs present and HTTP validity flags pass",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Sequential VU requests include one-second think time",
+        "passed": true,
+        "evidence": {
+          "minimumObservedThinkMs": 1000.0263000000186,
+          "maximumObservedThinkMs": 1008.00070000001,
+          "toleranceMs": 1
+        }
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 0",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 1",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 2",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 3",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 4",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 5",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 6",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 7",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 8",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 9",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 10",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 11",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 12",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 13",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 14",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 15",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 16",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 17",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 18",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 19",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 20",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 21",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 22",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 23",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 24",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 25",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 26",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 27",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 28",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 29",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 30",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 31",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 32",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 33",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 34",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 35",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 36",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 37",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 38",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 39",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 40",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 41",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 42",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 43",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 44",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 45",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 46",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 47",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 48",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Deterministic complete path/group sequence VU 49",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent count/nearest-rank percentiles/errors spots_list",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent count/nearest-rank percentiles/errors spot_detail",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent count/nearest-rank percentiles/errors articles_list",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent count/nearest-rank percentiles/errors article_detail",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent throughput and measured start range",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Barrier clock and resource record counts",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent whole measurement resource coverage",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Actual server and held-handle identities are internally consistent",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent CPU and memory mysql",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent CPU and memory backend",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Ticket 100-user barrier, exact 10/90 and committed totals",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Ten distinct orders have one valid HELD detail each",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Hotel rejection and all three nights rolled back",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "All eight captured execution sources match current bytes",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Entrypoint/orchestration/performance/helper digest bindings",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "All five toolchains and production JAR match",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Separate finalize source and evidence hashes match",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Actual running JVM version output and SQL version",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Fixed resource settings are consistent with audited launch source",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independently read current main DB/config/media equals before and after",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent port is closed 4561",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Independent port is closed 18089",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Main HTTP health 8081",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Main HTTP health 5173",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Actual MySQL log confirms 26.7.0 shutdown",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "Prior interrupted report remains unpassed",
+        "passed": true,
+        "evidence": null
+      }
+    ],
+    "hashes": {
+      "T38_实际本机全窗口_20261025T205644+0800-0c4c5a.json": "33b52c6c5380c2c1cade146c336d77b756329080f2278cd944187b974150e714",
+      "T38_实际本机交付核对_20261025T205644+0800-0c4c5a.json": "784b494d8e3facb8785d2621159ddd72581298d78c5f3ddf75d2cb565a292e2a",
+      "T38_请求样本_20261025T205644+0800-0c4c5a.jsonl.gz": "1a34fb104b0f3c900dba099d0f4c0d09b9de2e78e4a3d4139aaefe3d1efa2dd9"
+    },
+    "vuSummary": {
+      "countsMin": 592,
+      "countsMax": 593,
+      "firstStartRange": [
+        0.393501,
+        0.731972
+      ],
+      "lastStartRange": [
+        599.085566,
+        599.953075
+      ],
+      "warmupRequestCountsInferredByUniqueSeededSequence": {
+        "0": 119,
+        "1": 119,
+        "2": 119,
+        "3": 119,
+        "4": 119,
+        "5": 119,
+        "6": 119,
+        "7": 119,
+        "8": 119,
+        "9": 119,
+        "10": 119,
+        "11": 119,
+        "12": 119,
+        "13": 119,
+        "14": 119,
+        "15": 119,
+        "16": 119,
+        "17": 119,
+        "18": 119,
+        "19": 119,
+        "20": 119,
+        "21": 119,
+        "22": 119,
+        "23": 119,
+        "24": 119,
+        "25": 119,
+        "26": 119,
+        "27": 119,
+        "28": 119,
+        "29": 119,
+        "30": 119,
+        "31": 119,
+        "32": 119,
+        "33": 119,
+        "34": 119,
+        "35": 119,
+        "36": 119,
+        "37": 119,
+        "38": 119,
+        "39": 119,
+        "40": 119,
+        "41": 119,
+        "42": 119,
+        "43": 119,
+        "44": 119,
+        "45": 119,
+        "46": 119,
+        "47": 119,
+        "48": 119,
+        "49": 119
+      },
+      "minThinkMs": 1000.0263000000186,
+      "maxThinkMs": 1008.00070000001
+    },
+    "queries": {
+      "spots_list": {
+        "count": 11859,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 25.803,
+        "p95Ms": 38.5741,
+        "p99Ms": 43.3382,
+        "maxMs": 62.8637,
+        "codes": {
+          "200:OK": 11859
+        },
+        "observedWeight": 0.3999932541824069
+      },
+      "spot_detail": {
+        "count": 8895,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 1.1684,
+        "p95Ms": 2.6282,
+        "p99Ms": 5.8173,
+        "maxMs": 28.3858,
+        "codes": {
+          "200:OK": 8895
+        },
+        "observedWeight": 0.3000202374527793
+      },
+      "articles_list": {
+        "count": 5929,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 4.5959,
+        "p95Ms": 7.4338,
+        "p99Ms": 11.4685,
+        "maxMs": 31.8274,
+        "codes": {
+          "200:OK": 5929
+        },
+        "observedWeight": 0.19997976254722072
+      },
+      "article_detail": {
+        "count": 2965,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 0.8633,
+        "p95Ms": 1.9549,
+        "p99Ms": 4.4661,
+        "maxMs": 25.2709,
+        "codes": {
+          "200:OK": 2965
+        },
+        "observedWeight": 0.1000067458175931
+      }
+    },
+    "requestCount": 29648,
+    "throughputRps": 49.413333333333334,
+    "resources": {
+      "coverage": {
+        "firstMeasurementOffsetSeconds": -119.998994,
+        "lastMeasurementOffsetSeconds": 601.162654,
+        "maximumSampleGapSeconds": 5.015900500000498,
+        "wallVsMonotonicMaximumDriftSeconds": 0.0006285000000616492,
+        "fullMeasurementBracketed": true,
+        "sampleCount": 146
+      },
+      "measurementStartsAt": "2026-10-25T20:59:18.480042+08:00",
+      "measurementEndsAt": "2026-10-25T21:09:18.480042+08:00",
+      "identity": {
+        "mysqlServerPid": 9628,
+        "mysqlLauncherPid": 11940,
+        "backendPid": 480,
+        "source": "verified loopback listener, executable path, isolated data directory and owned launcher ancestry"
+      },
+      "heldProcesses": {
+        "mysql": {
+          "pid": 9628,
+          "creationFiletime": 134374066108431818,
+          "method": "one held Windows handle for the whole window; never reopen by reused PID"
+        },
+        "backend": {
+          "pid": 480,
+          "creationFiletime": 134374066140977963,
+          "method": "one held Windows handle for the whole window; never reopen by reused PID"
+        }
+      },
+      "summaryScope": "All 146 periodic samples include warmup; not continuous peak monitoring",
+      "summary": {
+        "mysql": {
+          "peakWorkingSetMiB": 735.336,
+          "peakPrivateMiB": 1239.453,
+          "peakCpuOneCorePercent": 71.64715488275023,
+          "meanCpuOneCorePercent": 47.49067916813288
+        },
+        "backend": {
+          "peakWorkingSetMiB": 441.68,
+          "peakPrivateMiB": 521.945,
+          "peakCpuOneCorePercent": 85.3535671211894,
+          "meanCpuOneCorePercent": 8.889742078874455
+        }
+      }
+    },
+    "concurrency": {
+      "users": 100,
+      "success": 10,
+      "stockRejected": 90,
+      "distinctOrderNumbers": 10,
+      "correctHeldLines": 10,
+      "hotelHttpStatus": 409,
+      "hotelCode": "STOCK_INSUFFICIENT",
+      "hotelRemainingOrders": 0,
+      "hotelZeroHeldSoldNights": 3,
+      "limit": "Recorded response and SQL aggregates plus source audit; isolated DB was shut down and not restarted"
+    },
+    "executionSources": {
+      "tests/t38_baseline_runtime.py": "aae9891ddeb4f331609f7c8c14d86ab52b1ad15eca9693b2a86333587f755558",
+      "tests/t38_performance.py": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+      "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+      "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+      "tests/m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb",
+      "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+      "tests/t38_local_runtime.py": "68a0dfe9db8610f5a6001386160ec3b60fb4db874ea5aa3d1580d45dbdf5cc90"
+    },
+    "toolchainSha256": {
+      "java.exe": "7080c9db9c568eea2f52f656aafa7ab61c8e2c6bcdfacadab393645c71aab8be",
+      "jcmd.exe": "3c143e468d30f5af4008bb36537850845a9bb438edc6357857e89025d4e039b0",
+      "mysqld.exe": "139d9b7527320cc7e74c8a74cff81b95299b599a233b4a9f72c4151216d07808",
+      "mysql.exe": "8fe9776dc528cebea7f8493446cadd1476fdb9a57367568028c598f4d2e5c635",
+      "mysqladmin.exe": "c6a1e71921d275ac448a267b327db0ff546e198d5f807fa3305f8080adb50864"
+    },
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "mainProtection": {
+      "tables": 27,
+      "configs": 4,
+      "physicalMedia": 106,
+      "beforeEqualsAfterEqualsCurrent": true,
+      "method": "Read-only existing semantic DDL/hex-row fingerprint algorithm invoked independently; config/media SHA256 compared",
+      "beforeFileSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+      "afterFileSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+    },
+    "independentPorts": {
+      "4561": {
+        "closed": true
+      },
+      "18089": {
+        "closed": true
+      }
+    },
+    "mainHealth": {
+      "8081": {
+        "httpStatus": 200,
+        "actuatorStatus": "UP"
+      },
+      "5173": {
+        "httpStatus": 200,
+        "actuatorStatus": null
+      }
+    },
+    "mysqlShutdown": [
+      {
+        "file": "Leon.err",
+        "sha256": "213ab6dbb1214502e64ab4b7d530a35d267f16c89e7159c21a1cc81edb4f5996",
+        "shutdownLines": [
+          "2026-10-25T13:09:24.662902Z 0 [System] [MY-010910] [Server] D:\\Program Files\\MySQL\\MySQL Server 26.7\\bin\\mysqld.exe: Shutdown complete (mysqld 26.7.0)  MySQL Community Server - GPL."
+        ]
+      }
+    ],
+    "interruptedRun": {
+      "runId": "20261025T143351+0800-9e1dd0",
+      "reportSha256": "40493b2f491cf670232dab538ed2d4d7ce741cf1537b1d0b98537ed176108538",
+      "complete": false,
+      "elapsedSeconds": 691,
+      "partialMeasuredCounter": 28198,
+      "fullQueriesOrResourcesArchived": false,
+      "cause": "Not determined from available evidence; do not infer successful cleanup or exit status"
+    },
+    "terminalEvidence": {
+      "runnerExitCode": 0,
+      "source": "Parent agent relay: functions.write_stdin session82660 chunk df5401, 2026-10-25T21:09:32+08:00",
+      "directlyObservedByIndependentReviewer": false,
+      "finalizerExitCode": 0,
+      "finalizerExitSource": "Parent agent relay; complete=true/28 checks independently inspected"
+    },
+    "passed": true
+  },
+  "hardwareObserved": {
+    "cpuName": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "physicalCores": 10,
+    "logicalProcessors": 16,
+    "physicalMemoryGiB": 15.64,
+    "osCaption": "Microsoft Windows 11 家庭版 中文版",
+    "osVersion": "10.0.26200",
+    "lastBootUpTime": "2026-10-25T17:51:58.5000000+08:00"
+  },
+  "documents": {
+    "fileHashes": {
+      "开发文档/00_文档导航与设计基线.md": "8a052c9cf8445873405ecc502e688a1983b31033edd84512b2a1301ea2546ac5",
+      "开发文档/01_软件需求规格说明书.md": "e83a54553386a9b4e14c1de48ba0c6f32678574911144749e02b14ce7fd454d8",
+      "开发文档/03_系统总体设计说明书.md": "1dd9c965100de65606aa288ce3c209a2da11beaffb836bbcd3f2d8ea29b8d9e2",
+      "开发文档/08_开发任务与验收清单.md": "70230267841790be8df5cb63e3973253c88d18c1e5fc792c0bc60f86f5a93597",
+      "开发文档/26_本机部署与运行说明.md": "226dda45f7f78f3ea626bc831eeaa051deb40112778e078dfa5a5f975f53b4c0",
+      "开发文档/38_本机交付范围与实际版本性能验收.md": "7c4541b6835c4039b24f57cfbc019cdee9470e024e4926cef595aaeee24ea4fa",
+      "福建文旅平台/README.md": "e470ebc77b2cc243abd833d8e7785884f2a0f38590a08b6510fe5923cebfaf82"
+    },
+    "links": {
+      "开发文档/00_文档导航与设计基线.md": {
+        "localLinkCount": 41,
+        "allExistExceptPendingSelf": true
+      },
+      "开发文档/01_软件需求规格说明书.md": {
+        "localLinkCount": 2,
+        "allExistExceptPendingSelf": true
+      },
+      "开发文档/03_系统总体设计说明书.md": {
+        "localLinkCount": 1,
+        "allExistExceptPendingSelf": true
+      },
+      "开发文档/08_开发任务与验收清单.md": {
+        "localLinkCount": 28,
+        "allExistExceptPendingSelf": true
+      },
+      "开发文档/26_本机部署与运行说明.md": {
+        "localLinkCount": 8,
+        "allExistExceptPendingSelf": true
+      },
+      "开发文档/38_本机交付范围与实际版本性能验收.md": {
+        "localLinkCount": 7,
+        "allExistExceptPendingSelf": true
+      },
+      "福建文旅平台/README.md": {
+        "localLinkCount": 37,
+        "allExistExceptPendingSelf": true
+      }
+    },
+    "missing": [],
+    "expectedSelfLink": "C:\\毕业设计\\福建文旅平台\\验收记录\\T38_实际本机_高级模型独立验收_20261025.json",
+    "semanticResult": "Passed: published numeric table matches raw-data recomputation; current local scope and all seven partial TC boundaries are explicit; stale environment/backup/destructive-reset wording corrected."
+  },
+  "supportingHistoricalDocumentHashes": {
+    "开发文档/21_M6本地主库重建与启动验收记录.md": "05dbb327b105958048a1c0cdb32427fe942b62862bda15353dad46bf64fb1ec9",
+    "开发文档/25_T39非空订单成套备份与恢复验收记录.md": "1cf8bb96680f01ae3f42c30bc45fcb1bb1a6f2c8909a2c7eed5a592598c0962d",
+    "开发文档/32_Java17与MySQL8.4兼容及启动器修复验收.md": "4efab43abe5b83a0e0df364bb37b709cfd50db78c44327a360fe9494f43aad7f",
+    "开发文档/33_T38基线版本全窗口性能补充验收.md": "c956051fe1bbab8e3eec974e874dfd6c76f3e7fafe2e6442c1fabc6bef0de9d2",
+    "开发文档/34_T39实际主项目成套备份与恢复验收.md": "14ece7c2cc6fbd1c4b5e7f79f0b20e0e8e627e17f30d92ceeac35dae4d1e2015",
+    "开发文档/37_T39基线版本非空备份恢复补充验收.md": "01aaf1e8047437beb714a90fad7138a6376315a390b64068f1d511cf544aec9d"
+  },
+  "finalizerSourceSha256": "4ac9145c8284fbc8515e470b4119ebecebe129a272152b522890b319a55c7d0d",
+  "preReviewFindingsResolved": [
+    "Exit0 no longer hardcoded; caller-supplied observation explicitly distinguished from independent exit capture.",
+    "Finalizer binds gzip to run and validates clock/drift, concurrency/details,27/4/106 and toolchain/JAR hashes.",
+    "Prior incomplete run preserved; no claim of successful cleanup, exit0 or established interruption cause.",
+    "README/manual reflect17/8.4 compatibility and actual-main backup; old reset_database command explicitly marked destructive history."
+  ],
+  "limitations": [
+    "White-box evidence audit and read-only current-state checks; no second pressure test or functional replay.",
+    "All29648 rows have200/OK and valid=true. Full HTTP bodies were not archived; semantic content rests on flags and reviewed list/page/filter/detail-ID assertions.",
+    "Fixture counts,100000-order decryption, query-period checksum, distinct concurrency sessions and HTTP/SQL correspondence are execution evidence checked against source; stopped isolated DB was not queried anew.",
+    "Actual process identity and held handles rely on execution records plus reviewed listener/path/ancestry and Windows handle code; reviewer did not hold the already-exited processes during load.",
+    "CPU100% equals one logical CPU. Resource summaries include warmup and periodic samples, not continuous maxima. MySQL512MiB limits buffer pool, not process memory.",
+    "Shared16-logical-CPU host, JVM ActiveProcessorCount4/heap1GiB, loopback and isolated instance do not establish original4core8GB/LAN/publicHTTPS or exact formal8081/3307 load performance.",
+    "100000 baseline orders are synthetic CANCELLED; no production admin-order performance claim.",
+    "Runner exit0 is parent relay of functions.write_stdin session82660 chunk df5401 at2026-10-25T21:09:32+08:00, not reviewer direct terminal observation. Finalizer exit0 is relayed; its complete28-check artifact was read independently.",
+    "Phones, real external identity concurrency, Tencent main route, audio natural expiry, first-user usability and manuscript remain pending. TC42 phone portion remains; M6 not complete.",
+    "Primary25, finalizer28 and granular audit83 checks overlap and are not added into scenario counts or acceptance percentages."
+  ],
+  "outputPolicy": "Created with exclusive mode x; no original report/source/document/private configuration/PPT/memory modifications and no Git commit."
+}

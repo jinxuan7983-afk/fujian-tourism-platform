@@ -1,0 +1,71 @@
+{
+  "recordedAt": "2026-10-29T21:58:42.318902+08:00",
+  "scope": "read-only console observation; not a saved quota change or successful route acceptance",
+  "observationDate": "2026-10-29",
+  "consoleUrl": "https://lbs.qq.com/dev/console/quota/account",
+  "accountType": "personal developer",
+  "accountQuota": [
+    {
+      "api": "walking",
+      "allocatedPerDay": 0,
+      "totalPerDay": 6000,
+      "allocatedPerSecond": 0,
+      "totalPerSecond": 5
+    },
+    {
+      "api": "driving",
+      "allocatedPerDay": 0,
+      "totalPerDay": 6000,
+      "allocatedPerSecond": 0,
+      "totalPerSecond": 5
+    }
+  ],
+  "walkingKeyDetail": {
+    "name": "地图服务",
+    "allocatedPerDay": 0,
+    "allocatedPerSecond": 0,
+    "localKeyDigestMatched": true
+  },
+  "drivingKeyDetailObserved": false,
+  "evidenceType": "visible accessibility tree and DOM read through selected Edge browser",
+  "screenshotSaved": false,
+  "limitation": "browser control detached/timed out before editable form and screenshot",
+  "quotaSubmitted": false,
+  "proposedButNotEntered": {
+    "walking": {
+      "perDay": 1000,
+      "perSecond": 1
+    },
+    "driving": {
+      "perDay": 1000,
+      "perSecond": 1
+    }
+  },
+  "additionalRouteApiRequestsThisDiagnosis": 0,
+  "additionalGeocoderRequestsThisDiagnosis": 0,
+  "primaryRouteVerified": false,
+  "priorAvailabilityEvidence": "M6_外部条件_腾讯单次探测_20261029.json",
+  "officialStatusSource": "https://lbs.qq.com/service/webService/webServiceGuide/status",
+  "mainBusinessWrites": false,
+  "mainDatabaseFingerprintRefreshed": false,
+  "mainDatabaseFingerprintError": "read-only query failed; no local database listener at closeout",
+  "listenersAtCloseout": {
+    "3307": false,
+    "8081": false,
+    "5173": false
+  },
+  "fileComparisonWithPriorDelivery": {
+    "allFourConfigsMatch": true,
+    "mediaCount": 106,
+    "allMediaMatch": true,
+    "jarMatch": true,
+    "unrelatedFilesPreserved": true
+  },
+  "t27Complete": false,
+  "m6Complete": false,
+  "scenarioCountsUnchanged": {
+    "direct": 38,
+    "partial": 6
+  },
+  "taskCompletedCountUnchanged": 36
+}

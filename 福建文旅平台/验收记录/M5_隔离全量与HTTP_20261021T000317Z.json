@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-21T00:03:17.858373+00:00",
+  "scope": "fresh independent MySQL instance, no connection to 3306/3307; synthetic identities only",
+  "checks": [
+    {
+      "name": "独立MySQL端口不使用3306与3307",
+      "passed": true,
+      "evidence": {
+        "port": 13001
+      }
+    },
+    {
+      "name": "全新隔离数据目录初始化",
+      "passed": false
+    }
+  ],
+  "failure": "全新隔离数据目录初始化",
+  "cleanup": {
+    "ownedProcessesStopped": true,
+    "dataPreserved": true
+  }
+}

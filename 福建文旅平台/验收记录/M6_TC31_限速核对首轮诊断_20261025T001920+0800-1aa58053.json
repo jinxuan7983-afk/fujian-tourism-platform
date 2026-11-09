@@ -1,0 +1,111 @@
+{
+  "runId": "20261025T001920+0800-1aa58053",
+  "at": "2026-10-25T00:28:50.514216+08:00",
+  "checks": [
+    {
+      "name": "客户端明确未完成并记录前置原生错误",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "错误发生于原签名到期之前",
+      "passed": true,
+      "evidence": {
+        "firstMediaAtEpoch": 1792858874.4843686,
+        "errorAtEpoch": 1792858934.464,
+        "secondsAfterFirstMedia": 59.979631423950195,
+        "secondsBeforeSignatureExpiry": 535.5360000133514
+      }
+    },
+    {
+      "name": "全部已观察原生进度为0且从未到拖动阶段",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两次媒体请求均真实200且不是签名过期失败",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "audioRequest",
+          "at": "2026-10-25T00:21:14.484368+08:00",
+          "monotonic": 58860.046,
+          "method": "GET",
+          "upstreamStatus": 200,
+          "range": null,
+          "expiresAtEpoch": 1792859470,
+          "requestAtEpoch": 1792858874.4843686,
+          "signedPathSha256": "04adfc72f2178d72b7a70404aeb8657e35a08c519e1a463c1a8677a213f035af",
+          "bodyBytes": 4201344,
+          "authenticated": false
+        },
+        {
+          "kind": "audioRequest",
+          "at": "2026-10-25T00:22:14.499381+08:00",
+          "monotonic": 58920.062,
+          "method": "GET",
+          "upstreamStatus": 200,
+          "range": null,
+          "expiresAtEpoch": 1792859534,
+          "requestAtEpoch": 1792858934.4993815,
+          "signedPathSha256": "513b6a4d81f1406e43fb9fcdb436947bd92991c02d91f42c08f0045131334ba3",
+          "bodyBytes": 4201344,
+          "authenticated": false
+        }
+      ]
+    },
+    {
+      "name": "仅原生错误触发一次额外实时取链，无旧描述符回放",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际限速发送字节且没有显式强断流",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "audioStreamProgress",
+          "at": "2026-10-25T00:21:44.877859+08:00",
+          "monotonic": 58890.437,
+          "bytesSent": 192512,
+          "elapsedSeconds": 30.390999999995984,
+          "rateLimitBytesPerSecond": 6200,
+          "requestSignedPathSha256": "04adfc72f2178d72b7a70404aeb8657e35a08c519e1a463c1a8677a213f035af"
+        },
+        {
+          "kind": "audioStreamProgress",
+          "at": "2026-10-25T00:22:44.914988+08:00",
+          "monotonic": 58950.468,
+          "bytesSent": 192512,
+          "elapsedSeconds": 30.406000000002678,
+          "rateLimitBytesPerSecond": 6200,
+          "requestSignedPathSha256": "513b6a4d81f1406e43fb9fcdb436947bd92991c02d91f42c08f0045131334ba3"
+        }
+      ]
+    },
+    {
+      "name": "网络记录原字节归档且具有正常收尾",
+      "passed": false,
+      "evidence": null
+    }
+  ],
+  "scenarioPassed": false,
+  "evidenceAuditComplete": false,
+  "sourceSha256": "3eeb24aa962ef66e0b1a6d7eb0e9f4e8ba29d6fcefa054bc220ecf239d7c87c4",
+  "scope": "evidence audit of a genuine pre-expiry native preload failure, not TC31 success or device acceptance",
+  "observedProcessExits": {
+    "runtime": 0,
+    "ui": 1,
+    "source": "primary exec/write_stdin observations"
+  },
+  "originalEvidenceSha256": {
+    "M6_TC16_TC31_网络与隔离_20261025T001920+0800-1aa58053.json": "d9e980a5b74218d5d2a8461e60465d399e65eed73cd22690ad19e7b672cba6df",
+    "M6_TC31_限速自然到期_20261025T001920+0800-1aa58053.json": "5c6ff229fce2f6076aef4353a6835ef9338b156e8eb495ca3af6421c621df4e6"
+  },
+  "nativeFailureTiming": {
+    "firstMediaAtEpoch": 1792858874.4843686,
+    "errorAtEpoch": 1792858934.464,
+    "secondsAfterFirstMedia": 59.979631423950195,
+    "secondsBeforeSignatureExpiry": 535.5360000133514
+  }
+}

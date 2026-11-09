@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-23T23:40:31.026627+08:00",
+  "runId": "20261023T144722+0800-5d8323ee",
+  "sourceSha256": "0e467761176bdbce11f99e6980eec69771dd68ec0f4d9f1276660518a60368b9",
+  "runtimeOutcome": "interrupted after completed observations; runner handle missing and ports absent; NOT normal shutdown",
+  "checks": [
+    {
+      "name": "落盘网络记录原字节归档",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "limits": [
+    "No Android/iOS test",
+    "No real WeChat identity in this run",
+    "Cached stream did not naturally interrupt; recovery used stale descriptor replay",
+    "Second native error suppression not verified",
+    "Original IDE session hash and post-unmount context not re-read before environment interruption",
+    "Synthetic test order not cancelled after interruption; independent data retained"
+  ]
+}

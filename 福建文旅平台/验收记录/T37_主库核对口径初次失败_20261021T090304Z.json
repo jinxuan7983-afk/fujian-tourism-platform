@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-21T17:33:22.022492+08:00",
+  "scope": "client regression and read-only main protection",
+  "checks": [
+    {
+      "name": "主库13张资源表与T37前基线摘要完全一致",
+      "passed": false,
+      "evidence": null
+    }
+  ],
+  "failure": "主库13张资源表与T37前基线摘要完全一致"
+}

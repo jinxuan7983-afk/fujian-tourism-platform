@@ -1,0 +1,278 @@
+{
+  "runId": "20261025T083445+0800-fe19dbe9",
+  "at": "2026-10-25T08:37:31.639659+08:00",
+  "sourceSha256": "dd8d461b751dba2b241d488f112c42f42f939f6d53d996e783ebb9d4c19b8f30",
+  "scope": "native feedback after one genuine TCP reset; not natural expiry or phone acceptance",
+  "observedProcessExits": {
+    "runtime": 0,
+    "ui": 0,
+    "source": "primary exec/write_stdin terminal observations"
+  },
+  "checks": [
+    {
+      "name": "原生客户端完整收尾且每项检查通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "执行驱动与当前字节相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "运行项目及两套会话均有实际读回",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "等待阶段没有播放事件或进度",
+      "passed": true,
+      "evidence": {
+        "at": 1792888573380,
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "currentTime": 0,
+        "paused": true,
+        "playing": false,
+        "notice": "正在恢复播放…",
+        "recovering": false,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792888573250,
+            "notice": "正在重新获取音频…"
+          }
+        ]
+      }
+    },
+    {
+      "name": "同一原生context真实播放后才成功且进度继续",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "at": 1792888596456,
+          "sameContext": true,
+          "alive": true,
+          "contextNull": false,
+          "currentTime": 1.1386666666666692,
+          "paused": false,
+          "playing": true,
+          "notice": "已恢复播放",
+          "recovering": false,
+          "events": [
+            {
+              "type": "error",
+              "at": 1792888573250,
+              "notice": "正在重新获取音频…"
+            },
+            {
+              "type": "play",
+              "at": 1792888595319,
+              "notice": "已恢复播放"
+            }
+          ]
+        },
+        "second": {
+          "at": 1792888599977,
+          "sameContext": true,
+          "alive": true,
+          "contextNull": false,
+          "currentTime": 4.658666666666669,
+          "paused": false,
+          "playing": true,
+          "notice": "已恢复播放",
+          "recovering": false,
+          "events": [
+            {
+              "type": "error",
+              "at": 1792888573250,
+              "notice": "正在重新获取音频…"
+            },
+            {
+              "type": "play",
+              "at": 1792888595319,
+              "notice": "已恢复播放"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "原生报告中没有播放事件前的成功样本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "确有一次部分字节真实断流且两条媒体均为到期前200",
+      "passed": true,
+      "evidence": {
+        "cuts": [
+          {
+            "kind": "explicitAudioTransportCut",
+            "at": "2026-10-25T08:36:13.239480+08:00",
+            "monotonic": 878.39,
+            "bytesSent": 16384,
+            "requestSignedPathSha256": "4fa6ef3b0df78a7e579a996ec4253735e9701e3dae3127561ca6648b9dec6fd3"
+          }
+        ],
+        "requests": [
+          {
+            "kind": "audioRequest",
+            "at": "2026-10-25T08:36:10.557823+08:00",
+            "monotonic": 875.703,
+            "method": "GET",
+            "upstreamStatus": 200,
+            "range": null,
+            "expiresAtEpoch": 1792889166,
+            "requestAtEpoch": 1792888570.5578234,
+            "signedPathSha256": "4fa6ef3b0df78a7e579a996ec4253735e9701e3dae3127561ca6648b9dec6fd3",
+            "bodyBytes": 4201344,
+            "authenticated": false
+          },
+          {
+            "kind": "audioRequest",
+            "at": "2026-10-25T08:36:13.309605+08:00",
+            "monotonic": 878.453,
+            "method": "GET",
+            "upstreamStatus": 200,
+            "range": null,
+            "expiresAtEpoch": 1792889173,
+            "requestAtEpoch": 1792888573.3096051,
+            "signedPathSha256": "2e40cb4bda9ca6d6d8fc1dc496f5cf82a35431df0bebc8dd325b772c4ff6db19",
+            "bodyBytes": 4201344,
+            "authenticated": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "仅一次额外实时取链且无旧描述符或到期响应",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "完整网络记录内容及原字节归档一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离编译marker来源字节保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际隔离副本与生产播放组件字节一致 js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际隔离副本与生产播放组件字节一致 json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际隔离副本与生产播放组件字节一致 wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际隔离副本与生产播放组件字节一致 wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮独立服务正常收尾",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产JAR保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两轮前后主27表四配置106媒体相同",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "中止轮失败原件与脚本快照匹配",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口当前已释放 13933",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口当前已释放 14112",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口当前已释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口当前已释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口当前已释放 18097",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口当前已释放 18098",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主HTTP运行 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主HTTP运行 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "nativeNoticeVerified": true,
+  "naturalExpiryVerified": false,
+  "evidenceSha256": {
+    "验收记录\\M6_TC31_恢复状态原生复测_20261025T083445+0800-fe19dbe9_03.json": "df2a55d6c69624143b95ea92120b3e4ca9cba8014269ecd01dae6228c5d19b38",
+    "验收记录\\M6_TC16_TC31_网络与隔离_20261025T083445+0800-fe19dbe9.json": "3b4b5d84354fb0760690ec15aee5d08135fb46db43d43bd9081681747c0b9f94",
+    "验收记录\\M6_TC31_恢复提示网络原字节_20261025T083445+0800-fe19dbe9.json": "970384efdddc332717a0a7912495d9c81b5568c332d942dd1c3f5802dd852c96",
+    "验收记录\\M6_TC31_恢复状态原生复测_20261025T003521+0800-9f75b1f0_02.json": "0dd531115fdb39125ef438cabfd7b0dae47615064640fd58d4b1671e92c97b70",
+    "验收记录\\M6_TC31_恢复前轮中止网络原字节_20261025T003521+0800-9f75b1f0.json": "8616797b07ae1b350f86f899eecbafa816613f97ce3ef44b1bd0213c377a39de"
+  },
+  "interruptedRun": {
+    "runId": "20261025T003521+0800-9f75b1f0",
+    "uiComplete": false,
+    "runtimeExitCode": null,
+    "normalCleanupVerified": false,
+    "preservedStatus": "ready",
+    "observation": "At 08:33 primary found old exec handle unknown, no matching old process or listener; no normal stop claim"
+  },
+  "sources": {
+    "miniprogram/components/audio-panel/index.js": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b"
+  },
+  "limits": [
+    "Controlled TCP reset and native notice feedback only; no natural expiry acceptance",
+    "Previous 003521 runtime interrupted: no normal cleanup or terminal exit claim",
+    "No Android/iOS, real identity or target deployment acceptance",
+    "TC31 PARTIAL, 37 direct/7 partial classification and M6 incomplete unchanged"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-21T16:40:05.961291+08:00",
+  "scope": "deployed main JAR read-only business checks; no synthetic business data",
+  "checks": [
+    {
+      "name": "发布前后主库13张表摘要一致",
+      "passed": true
+    },
+    {
+      "name": "运行配置及三份独立密钥文件保持不变",
+      "passed": true
+    },
+    {
+      "name": "服务就绪 http://127.0.0.1:8081/actuator/health",
+      "passed": true
+    },
+    {
+      "name": "服务就绪 http://127.0.0.1:5173/",
+      "passed": true
+    },
+    {
+      "name": "GET /spots?size=50 200",
+      "passed": true
+    },
+    {
+      "name": "GET /hotels 200",
+      "passed": true
+    },
+    {
+      "name": "11个景点及3家酒店保留",
+      "passed": true
+    },
+    {
+      "name": "GET /notes 200",
+      "passed": true
+    },
+    {
+      "name": "社区没有写入隔离测试内容",
+      "passed": true
+    },
+    {
+      "name": "PUT /notes/9223372036854775807/like 401",
+      "passed": true
+    },
+    {
+      "name": "POST /notes/9223372036854775807/comments 401",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/auth/login 200",
+      "passed": true
+    },
+    {
+      "name": "PUT /notes/9223372036854775807/like 403",
+      "passed": true
+    },
+    {
+      "name": "POST /notes/9223372036854775807/comments 403",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/stats/overview?startDate=2026-10-21&endDate=2026-10-21 200",
+      "passed": true
+    },
+    {
+      "name": "正式统计保持零演示订单金额",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/auth/logout 200",
+      "passed": true
+    },
+    {
+      "name": "无合成用户订单游记评论",
+      "passed": true
+    }
+  ],
+  "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+  "complete": true
+}

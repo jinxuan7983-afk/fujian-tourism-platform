@@ -1,0 +1,117 @@
+{
+  "at": "2026-10-26T08:31:52.619811+08:00",
+  "runId": "20261026T083152+0800-75851f43",
+  "scope": "actual WeChat codes and production gateway; new isolated MySQL/18091; no main business writes",
+  "complete": false,
+  "mockedWechat": false,
+  "checks": [
+    {
+      "name": "真实服务端微信配置已准备",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "tc04实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 24356,
+        "launcherPid": 10120,
+        "dbPort": 5877,
+        "backendPort": 18091
+      }
+    },
+    {
+      "name": "真实JAR迁移V1至V10",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实首次登录前隔离库无用户和USER会话",
+      "passed": true,
+      "evidence": {
+        "users": "0\t0\t0",
+        "sessions": "0\t0\t0"
+      }
+    },
+    {
+      "name": "凭证来源项目AppID与后端一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "官方CLI打开本轮独立项目",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两真实code并发与再次登录客户端通过",
+      "passed": false,
+      "evidence": {
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "本轮隔离进程正常停止",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离端口释放 18091",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离端口释放 5877",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体保持",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "JAR和全部执行源码保持",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "sourceFiles": {
+    "tests/tc04_real_runtime.py": "7c83759b7837a3214f446f58bc1544e4ccae38e6be3de8070784dd1a2dcf130e",
+    "tests/tc04_real_login.cjs": "fb4a581f6a0590de2f61609ae61ada3c48e1deab14798b8248103df686dfa13a",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b"
+  },
+  "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+  "initialUserVersion": 1,
+  "client": {
+    "at": "2026-10-26T00:32:10.216Z",
+    "runId": "20261026T083152+0800-75851f43",
+    "complete": false,
+    "mockedWechat": false,
+    "sourceSha256": "fb4a581f6a0590de2f61609ae61ada3c48e1deab14798b8248103df686dfa13a",
+    "checks": [],
+    "concurrent": [],
+    "logout": [],
+    "failure": {
+      "type": "Error",
+      "code": "REAL_LOGIN_NOT_COMPLETED"
+    },
+    "finishedAt": "2026-10-26T00:32:10.226Z"
+  },
+  "failureType": "BundleError",
+  "finishedAt": "2026-10-26T08:32:20.459788+08:00"
+}

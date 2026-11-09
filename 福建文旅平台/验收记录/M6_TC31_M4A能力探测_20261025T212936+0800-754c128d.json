@@ -1,0 +1,3702 @@
+{
+  "runId": "20261025T212936+0800-754c128d",
+  "at": "2026-10-25T13:31:48.219Z",
+  "sourceSha256": "bffc797057ed7128f9bc1aff55cc331a2067b5474fc99bb0da0bd83deaa4642e",
+  "scope": "native full-speed and shaped faststart M4A prerequisite probe; not natural expiry or phone acceptance",
+  "checks": [
+    {
+      "name": "本轮隔离API及编译编号匹配",
+      "passed": true
+    },
+    {
+      "name": "专属隔离会话来自本轮",
+      "passed": true
+    },
+    {
+      "name": "真实M4A条目与后端1200秒一致 FAST",
+      "passed": true
+    },
+    {
+      "name": "添加被动原生观察器 FAST",
+      "passed": true
+    },
+    {
+      "name": "全速原生持续播放且无恢复",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "currentTime": 2.1999999999999997,
+          "duration": 1200,
+          "paused": false,
+          "buffered": 1200
+        },
+        "second": {
+          "currentTime": 5.709333333333333,
+          "duration": 1200,
+          "paused": false,
+          "buffered": 1200
+        }
+      }
+    },
+    {
+      "name": "真实M4A条目与后端1200秒一致 SHAPED",
+      "passed": true
+    },
+    {
+      "name": "添加被动原生观察器 SHAPED",
+      "passed": true
+    },
+    {
+      "name": "收尾正式会话键保持",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "at": 1792935118065,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935118372,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935118677,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935118983,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935119290,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935119595,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935119905,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935120209,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935120515,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935120903,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0.03999999999999959,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935121216,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0.34933333333333305,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935121527,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0.6586666666666665,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935121833,
+      "case": "FAST",
+      "native": {
+        "currentTime": 0.9706666666666663,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 1,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935122142,
+      "case": "FAST",
+      "native": {
+        "currentTime": 1.2799999999999998,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 1,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935122455,
+      "case": "FAST",
+      "native": {
+        "currentTime": 1.5893333333333333,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 1,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935122761,
+      "case": "FAST",
+      "native": {
+        "currentTime": 1.8986666666666667,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 2,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935123067,
+      "case": "FAST",
+      "native": {
+        "currentTime": 2.1999999999999997,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 2,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935126573,
+      "case": "FAST",
+      "native": {
+        "currentTime": 5.709333333333333,
+        "duration": 1200,
+        "paused": false,
+        "buffered": 1200
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 6,
+      "recovered": false,
+      "notice": "",
+      "playing": true,
+      "events": [
+        {
+          "type": "play",
+          "at": 1792935120869
+        }
+      ]
+    },
+    {
+      "at": 1792935135346,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935135651,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935135964,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935136277,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935136585,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935136895,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935137206,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935137510,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935137817,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935138130,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935138441,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935138749,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935139056,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935139367,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935139678,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935139983,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935140291,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935140612,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935140918,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935141231,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935141544,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935141852,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935142162,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935142475,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935142786,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935143097,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935143412,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935143716,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935144025,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935144346,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935144659,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935144976,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935145290,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935145611,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935145922,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935146228,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935146533,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935146838,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935147144,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935147449,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935147764,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935148077,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935148384,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935148689,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935148995,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935149306,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935149613,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935149928,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935150234,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935150541,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935150852,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935151161,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935151472,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935151784,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935152097,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935152410,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935152718,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935153024,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935153333,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935153644,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935153951,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935154265,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935154581,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935154889,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935155196,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935155506,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935155810,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935156116,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935156422,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935156733,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935157044,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935157348,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935157663,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935157973,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935158287,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935158595,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935158910,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935159219,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935159532,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935159844,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935160158,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935160472,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935160783,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935161094,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935161408,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935161720,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935162031,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935162342,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935162659,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935162967,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935163277,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935163589,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935163900,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935164213,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935164524,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935164835,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935165146,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935165456,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935165766,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935166078,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935166392,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935166701,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935167014,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935167323,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935167635,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935167948,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935168260,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935168568,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935168884,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935169195,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935169501,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935169814,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935170131,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935170443,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935170753,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935171063,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935171383,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935171694,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935172001,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935172311,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935172630,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935172936,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935173248,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935173557,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935173871,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935174185,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935174495,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935174805,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935175117,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935175432,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935175743,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935176053,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935176366,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935176675,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935176990,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935177301,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935177612,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935177928,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935178239,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935178549,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935178862,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935179175,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935179487,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935179796,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935180110,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935180421,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935180731,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935181042,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935181357,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935181669,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935181982,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935182289,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935182600,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935182913,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935183228,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935183535,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935183848,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935184163,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935184473,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935184783,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935185100,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935185406,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935185720,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935186031,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935186344,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935186656,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935186966,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935187278,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935187597,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935187910,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935188226,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935188532,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935188844,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935189152,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935189465,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935189775,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935190093,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935190403,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935190714,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935191025,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935191339,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935191650,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935191966,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935192272,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935192588,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935192900,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935193210,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935193519,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935193834,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935194149,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935194464,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935194772,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": false,
+      "notice": "",
+      "playing": false,
+      "events": []
+    },
+    {
+      "at": 1792935195084,
+      "case": "SHAPED",
+      "native": {
+        "currentTime": 0,
+        "duration": null,
+        "paused": true,
+        "buffered": 0
+      },
+      "sameContext": true,
+      "alive": true,
+      "position": 0,
+      "recovered": true,
+      "notice": "正在恢复播放…",
+      "playing": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792935195050
+        }
+      ]
+    }
+  ],
+  "complete": false,
+  "capabilityPassed": false,
+  "SDKVersion": "3.17.4",
+  "shapedInitialEventCount": 6,
+  "failure": {
+    "type": "Error",
+    "message": "自然到期前原生加载错误，流式前置不成立"
+  },
+  "finishedAt": "2026-10-25T13:33:19.345Z"
+}

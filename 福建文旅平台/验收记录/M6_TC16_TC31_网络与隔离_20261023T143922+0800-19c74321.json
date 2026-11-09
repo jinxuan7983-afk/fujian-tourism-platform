@@ -1,0 +1,127 @@
+{
+  "runId": "20261023T143922+0800-19c74321",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "031a438aa6571dd04812f8ac8a4183a731664d9372190a5a469bfa372b7e27a6",
+  "events": [
+    {
+      "kind": "longAudioPrepared",
+      "at": "2026-10-23T14:39:38.769218+08:00",
+      "monotonic": 3034.89,
+      "assetId": "3",
+      "spotId": "3",
+      "audioId": "2",
+      "durationSeconds": 700,
+      "fileBytes": 4201344,
+      "sourceAudioSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "longAudioSha256": "ebe59036ee3b355c9f4cf12d85606581c66340cdbf065847acb29093df2149b6",
+      "repeatCount": 28
+    },
+    {
+      "kind": "ready",
+      "at": "2026-10-23T14:39:38.977912+08:00",
+      "monotonic": 3035.109,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261023T143922+0800-19c74321\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261023T143922+0800-19c74321"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261023T143922+0800-19c74321\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261023T143922+0800-19c74321"
+        }
+      },
+      "longAudio": {
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 700
+      },
+      "dbPort": 13278
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T14:41:25.058127+08:00",
+      "monotonic": 3141.187,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792738281,
+      "requestAtEpoch": 1792737685.0581274,
+      "signedPathSha256": "5e71481f15a4193aecc47e3f5ab4b2c9083a2b732ba7459d983809fc5cfbb661",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "audioStreamProgress",
+      "at": "2026-10-23T14:41:55.284510+08:00",
+      "monotonic": 3171.406,
+      "bytesSent": 188416,
+      "elapsedSeconds": 30.21900000000005,
+      "rateLimitBytesPerSecond": 6100,
+      "requestSignedPathSha256": "5e71481f15a4193aecc47e3f5ab4b2c9083a2b732ba7459d983809fc5cfbb661"
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T14:42:25.060763+08:00",
+      "monotonic": 3201.187,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792738345,
+      "requestAtEpoch": 1792737745.0607634,
+      "signedPathSha256": "8b3d5a8b680595bddfc2664ae9d9d8fdeb3e2dfec4156811e3f128e3ff9b23a6",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "audioStreamProgress",
+      "at": "2026-10-23T14:42:25.500289+08:00",
+      "monotonic": 3201.625,
+      "bytesSent": 372736,
+      "elapsedSeconds": 60.4380000000001,
+      "rateLimitBytesPerSecond": 6100,
+      "requestSignedPathSha256": "5e71481f15a4193aecc47e3f5ab4b2c9083a2b732ba7459d983809fc5cfbb661"
+    },
+    {
+      "kind": "transportClosed",
+      "at": "2026-10-23T14:42:26.187460+08:00",
+      "monotonic": 3202.312,
+      "method": "GET",
+      "path": "/api/v1/media/3"
+    },
+    {
+      "kind": "audioStreamProgress",
+      "at": "2026-10-23T14:42:55.283707+08:00",
+      "monotonic": 3231.406,
+      "bytesSent": 188416,
+      "elapsedSeconds": 30.21900000000005,
+      "rateLimitBytesPerSecond": 6100,
+      "requestSignedPathSha256": "8b3d5a8b680595bddfc2664ae9d9d8fdeb3e2dfec4156811e3f128e3ff9b23a6"
+    },
+    {
+      "kind": "audioStreamProgress",
+      "at": "2026-10-23T14:43:25.494356+08:00",
+      "monotonic": 3261.625,
+      "bytesSent": 372736,
+      "elapsedSeconds": 60.4380000000001,
+      "rateLimitBytesPerSecond": 6100,
+      "requestSignedPathSha256": "8b3d5a8b680595bddfc2664ae9d9d8fdeb3e2dfec4156811e3f128e3ff9b23a6"
+    },
+    {
+      "kind": "transportClosed",
+      "at": "2026-10-23T14:43:26.164248+08:00",
+      "monotonic": 3262.296,
+      "method": "GET",
+      "path": "/api/v1/media/3"
+    }
+  ],
+  "checks": [
+    {
+      "name": "主27表/四配置/媒体全树摘要不变",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-10-23T14:46:07.828029+08:00"
+}

@@ -1,0 +1,101 @@
+{
+  "at" : "2026-10-20T15:00:16.471054400+08:00",
+  "scope" : "16条映射、14条私有入口未认证与错误角色、2条公开读取及无效会话；不替代全部业务场景",
+  "items" : [ {
+    "registered" : true,
+    "id" : "U17",
+    "method" : "GET",
+    "samplePath" : "/api/v1/spots/278/tickets",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "U18",
+    "method" : "GET",
+    "samplePath" : "/api/v1/tickets/5/calendar",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A19",
+    "method" : "GET",
+    "samplePath" : "/api/v1/admin/tickets",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A20",
+    "method" : "POST",
+    "samplePath" : "/api/v1/admin/tickets",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A21",
+    "method" : "PUT",
+    "samplePath" : "/api/v1/admin/tickets/5",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A22",
+    "method" : "GET",
+    "samplePath" : "/api/v1/admin/tickets/5/calendar",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A23",
+    "method" : "PUT",
+    "samplePath" : "/api/v1/admin/tickets/5/calendar",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "U20",
+    "method" : "POST",
+    "samplePath" : "/api/v1/orders",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "U21",
+    "method" : "GET",
+    "samplePath" : "/api/v1/me/orders",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "U22",
+    "method" : "GET",
+    "samplePath" : "/api/v1/me/orders/T00000000000000000000000000000000",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "U23",
+    "method" : "POST",
+    "samplePath" : "/api/v1/me/orders/T00000000000000000000000000000000/demo-pay",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "U24",
+    "method" : "POST",
+    "samplePath" : "/api/v1/me/orders/T00000000000000000000000000000000/cancel",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A34",
+    "method" : "GET",
+    "samplePath" : "/api/v1/admin/orders",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A35",
+    "method" : "GET",
+    "samplePath" : "/api/v1/admin/orders/T00000000000000000000000000000000",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A36",
+    "method" : "POST",
+    "samplePath" : "/api/v1/admin/orders/T00000000000000000000000000000000/cancel",
+    "authenticationChecksPassed" : true
+  }, {
+    "registered" : true,
+    "id" : "A37",
+    "method" : "POST",
+    "samplePath" : "/api/v1/admin/orders/T00000000000000000000000000000000/complete",
+    "authenticationChecksPassed" : true
+  } ]
+}

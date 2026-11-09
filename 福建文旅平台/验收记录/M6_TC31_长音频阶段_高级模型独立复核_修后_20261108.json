@@ -1,0 +1,132 @@
+{
+  "reviewDate": "2026-11-08",
+  "scope": "TC31 生产组件在途 seek 收到迟到 ended 的 P2 修后复核；对照原阶段审计、故障快照、修前/首修/最终回归日志，并以独立 VM 重放。",
+  "scenarioPassed": false,
+  "strictRangeScenarioPassed": false,
+  "codeReview": {
+    "passed": true,
+    "openP1": 0,
+    "openP2": 0,
+    "productionSha256": "35822bc0c75d48a56790e5a98d965fe0776688fe2cf320d34e7695ebf3f87eb4",
+    "findings": [
+      {
+        "severity": "P2",
+        "issue": "向后拖动后旧播放段 ended 清空恢复目标",
+        "status": "closed_in_reviewed_code",
+        "file": "miniprogram/components/audio-panel/index.js:105",
+        "fix": "取链、等待手动重试或等待新地址 canplay 时忽略 ended；在途非终点 seek 还需实际接近结尾且能按目标与已过时间结算。结束时清零的路径保留。",
+        "verification": "原先 1199.98 → 向后拖到 600 → 迟到 ended → 取链 → canplay 的独立复现中，seek 调用从旧代码 [600,0] 变为 [600,600]，换源后展示仍是 600 秒。另验证取链未完成和新源 canplay 前各一次迟到 ended。"
+      },
+      {
+        "severity": "P2",
+        "issue": "不同 attempt 可覆盖同运行号的旧 PNG",
+        "status": "closed_in_source_prior_review",
+        "driverSha256": "572c79312b8c37e8c9890e76d47b54478727dd66e02f890e2fc3f3ad5e96e2ca",
+        "verification": "当前驱动摘要与原阶段审计已核定的修后摘要一致。"
+      }
+    ]
+  },
+  "testScope": {
+    "independentRegression": {
+      "command": "node --test tests/mini-audio-race.test.cjs tests/mini-map-audio.test.cjs",
+      "total": 55,
+      "pass": 55,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "independentVm": {
+      "exitCode": 0,
+      "scope": "直接载入修后组件；受控回调及本地模拟音轨，不使用 UI、服务或数据库。",
+      "cases": [
+        {
+          "name": "向后拖动并重新取链",
+          "expectedSeeks": [
+            600,
+            600
+          ],
+          "actualSeeks": [
+            600,
+            600
+          ],
+          "resolvedFreshSource": true,
+          "actualPosition": 600
+        },
+        {
+          "name": "正常播至结尾",
+          "playing": false,
+          "position": 0
+        },
+        {
+          "name": "主动拖到结尾",
+          "playing": false,
+          "position": 0
+        },
+        {
+          "name": "向后 seek 后 600 秒没有中间回调，到达真实末尾",
+          "playing": false,
+          "position": 0
+        }
+      ]
+    },
+    "historicalLogs": [
+      {
+        "stage": "修前",
+        "total": 23,
+        "pass": 22,
+        "fail": 1,
+        "failedTest": "接近末尾向后拖动时，旧结束事件不能清空目标或让取链后从零恢复"
+      },
+      {
+        "stage": "首修",
+        "total": 55,
+        "pass": 54,
+        "fail": 1,
+        "failedTest": "播放时间更新进度，拖动与结束回到起点",
+        "fixtureReview": "25 秒音轨在 20 秒收到 ended。修后夹具发出 20 秒 timeupdate 结算拖动，再发实际 25 秒 timeupdate 及 ended，继续断言播放状态和进度归零。对应的真实迟到 ended 仍有单独回归。 "
+      },
+      {
+        "stage": "最终全量客户端",
+        "total": 382,
+        "pass": 382,
+        "fail": 0,
+        "exitCode": 0,
+        "source": "计数独立读取既有日志；全量命令的退出码由主线程转告。"
+      }
+    ]
+  },
+  "nativeEvidence": {
+    "source": "原阶段审计及 20261107T171615+0800-8c284bbc/02 的原始报告、网络记录、两张 A 图；本次重算原件摘要。",
+    "productionSha256": "7bc13e1a3d14574bc1047b3a38bebc733193050ea667bc31326a746047374ed2",
+    "A": {
+      "passed": true,
+      "scope": "仅该旧字节版本下的 Windows 开发者工具 A；610.805 秒自然等待、完整缓存后拖至 1140 秒并持续推进；两张图为 10:13 / 20:00 与 19:06 / 20:00。"
+    },
+    "B": {
+      "passed": false,
+      "scope": "原生 221 条 B 样本的 sameContext 均为 false，来自旧 A，旧驱动超时。"
+    },
+    "C": {
+      "passed": false,
+      "scope": "未执行。"
+    },
+    "finalProductionNativeStatus": "本修后复核未对最终生产字节执行原生验收，后续原生运行需另立证据。",
+    "strictRangeStatus": "同一媒体流的未缓存 Range 自然过期 401 尚无证据。",
+    "deviceScope": "无 Android/iOS 真机验收。",
+    "priorTerminalEvidence": "原生退出情况引用原审计和主线程转告，本复核者不持有原 UI/runtime 终端。"
+  },
+  "sha256": {
+    "验收记录/M6_TC31_长音频阶段_高级模型独立复核_20261108.json": "1bf242b4afff4635f4b456d33ea777c5365a52359a346d21167f4c5e2c1dd8d5",
+    "验收记录/脚本快照/TC31_末尾事件_修前_20261108.js": "7bc13e1a3d14574bc1047b3a38bebc733193050ea667bc31326a746047374ed2",
+    "miniprogram/components/audio-panel/index.js": "35822bc0c75d48a56790e5a98d965fe0776688fe2cf320d34e7695ebf3f87eb4",
+    "tests/mini-audio-race.test.cjs": "4c3dea905a27d33bf3d6e1e74c96e4a261bbbda4db0e782571d983277ef516a1",
+    "tests/mini-map-audio.test.cjs": "ec53aa98ee72b16d8ee793d23549dd4123f1b276901a30aecbb71ef7458a7e7d",
+    "tests/tc31_long_ui.cjs": "572c79312b8c37e8c9890e76d47b54478727dd66e02f890e2fc3f3ad5e96e2ca",
+    "验收记录/M6_TC31_末尾事件_修后_20261108.txt": "d3891bb96178c7edba8a33f944ef9f0d0a47668ce1a85ac095d3744e928b5d80",
+    "验收记录/M6_TC31_末尾事件_修前_20261108.txt": "976e3b48ede1a75a46eaee318a550cbec83e61f7ed995c22de0ca3f195939ae3",
+    "验收记录/M6_TC31_末尾事件_最终全量_20261108.txt": "48ecf45f24328493765a65a8a3460601f2d849a9520e220c4be14534846a3fe5",
+    "验收记录/M6_TC16_TC31_网络与隔离_20261107T171615+0800-8c284bbc.json": "317c1ced0ae872293598ff424986658c0f2215aa3fce39c406aef745f951e9cb",
+    "验收记录/M6_TC31_长音频自然等待与重试_20261107T171615+0800-8c284bbc_02.json": "265467148adda62170966bf9437082ec3c99be26be4936dafe014e7aeb00734c",
+    "验收记录/M6_TC31_长音频拖动后真实进度_20261107T171615+0800-8c284bbc.png": "b64bdc900130697ae49acb641292d88d9ae4752fdcd8db75920e9782f8498fcd",
+    "验收记录/M6_TC31_长音频自然超过十分钟_20261107T171615+0800-8c284bbc.png": "6d2d792372e330baa223d5f8dc886aec45981ad5810073ff487016c4a2d34338"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-19T13:34:22.214950+00:00",
+  "method": "real HTTP / current project MySQL / packaged class comparison",
+  "checks": [
+    {
+      "name": "当前8081后端及数据库健康",
+      "pass": true
+    },
+    {
+      "name": "运行中U17公开读取两种票种与统一响应",
+      "pass": true
+    },
+    {
+      "name": "运行中U18返回90个日期及可订标记",
+      "pass": true
+    },
+    {
+      "name": "私有查询先认证、角色隔离及无效会话拒绝",
+      "pass": true
+    },
+    {
+      "name": "运行中本人订单两页完整且无重复",
+      "pass": true,
+      "details": {
+        "total": 14,
+        "pages": 2
+      }
+    },
+    {
+      "name": "本人订单状态与类型过滤且列表脱敏",
+      "pass": true
+    }
+  ],
+  "failure": "GET /admin/orders/: 404 NOT_FOUND"
+}

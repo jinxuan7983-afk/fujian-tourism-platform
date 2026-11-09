@@ -1,0 +1,124 @@
+{
+  "at": "2026-10-26T07:26:44.122Z",
+  "runId": "20261026T152640+0800-99215f52",
+  "variant": "original-map-reproduction",
+  "complete": false,
+  "scope": "SDK-rendered production map with fictional controlled HTTP responses; not provider, GPS or phone acceptance",
+  "sourceFiles": {
+    "tests/map_route_race.cjs": "5793d482240a1258c73f5c64f9c678aca407b00f4b6103232aaf467d1e2bdc5e",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "验收记录/脚本快照/地图竞态_修复前_20261026/index.js": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f",
+    "验收记录/脚本快照/地图竞态_修复前_20261026/index.wxml": "19f7d17be0ac28689d5674acb23d7038dd651f7a2dd8ca0d61046bdf25a68fef",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "miniprogram/utils/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "miniprogram/pages/map/index.wxss": "55abbe9c1a8670791e488cba208a4b781b090f537fdd3b6b5e1f4acfc21e77fd",
+    "miniprogram/assets/brand/marker.png": "5cbac4af26803e3d8fb0d8f8c43606c90d8c26d6ccbfbce3f05311b5cc300711"
+  },
+  "checks": [
+    {
+      "name": "官方CLI打开本轮副本",
+      "passed": true
+    },
+    {
+      "name": "编译运行标记及实际地图源码匹配",
+      "passed": true
+    },
+    {
+      "name": "更换目标后迟到成功不显示旧路线",
+      "passed": true,
+      "evidence": {
+        "targetId": "102",
+        "routePresent": false,
+        "polylineCount": 0,
+        "planning": false
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "41fd2203-3c77-4214-810b-b24ff68f32a8",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-10-26T07:26:56.287Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T07:26:56.287Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-10-26T07:26:56.289Z"
+    },
+    {
+      "id": "84923bf7-6137-4fc9-8cb7-a079dd9d46d5",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-10-26T07:26:57.398Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T07:26:57.398Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-10-26T07:26:57.399Z"
+    },
+    {
+      "id": "9c20d6c9-0986-496e-bd19-6cc77846f312",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-10-26T07:27:00.874Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T07:27:00.989Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-10-26T07:27:00.990Z"
+    },
+    {
+      "id": "593d9314-3960-4b60-bbf3-b17c48c64af4",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-10-26T07:27:02.571Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T07:27:02.571Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-10-26T07:27:02.572Z"
+    },
+    {
+      "id": "41250eac-ad6c-4d71-bc1d-914888c634c2",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-10-26T07:27:06.047Z",
+      "authorizationPresent": false
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_地图竞态_修复前错配_20261026T152640+0800-99215f52.png",
+      "sha256": "d6b0c51f41db8687e7447d05a8f16fc1419120a0b8e0b15eb303717a48aa460c"
+    }
+  ],
+  "externalRequests": 0,
+  "loginCalls": 0,
+  "databaseCalls": 0,
+  "mapInputMethod": "official SDK Element.trigger tap with fixed fictional coordinates; selection/buttons use Element.tap",
+  "httpPort": 14824,
+  "automationPort": 14825,
+  "privateCopyFiles": {
+    "app.js": "d7ed328cbf064cd2c99973776df6a17cc5a3f9653241a63e8987c79b4a664e32",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "project.config.json": "dc766833d0f4408e87d91b9ee1ad3ea5ecbf62a720c9c3cd126f23dcc601b3c2",
+    "utils/session.js": "783602204a532c4849eaee799e5c3c8e6330a3f7804fe54399e6bc71ac478e58",
+    "utils/api.js": "641351aaae7122091c3e51c9ae77cc163328896f599c6a3a20fbcb6c942a7c03",
+    "pages/map/index.js": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f",
+    "pages/map/index.wxml": "19f7d17be0ac28689d5674acb23d7038dd651f7a2dd8ca0d61046bdf25a68fef"
+  },
+  "SDKVersion": "3.17.4",
+  "failure": {
+    "name": "Error",
+    "message": "Controlled map observation timed out"
+  },
+  "ownedTestWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-26T07:27:19.201Z"
+}

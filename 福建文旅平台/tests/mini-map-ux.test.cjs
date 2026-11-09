@@ -1,0 +1,393 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
+const maps = require('../miniprogram/utils/map')
+
+const spots = [
+  { id: '101', name: '三坊七巷', latitude: 26.0806, longitude: 119.2965, categoryName: '历史人文' },
+  { id: '102', name: '福州西湖公园', latitude: 26.0908, longitude: 119.2910, categoryName: '自然风光' },
+  { id: '103', name: '鼓山', latitude: 26.062, longitude: 119.382, categoryName: '自然风光' },
+  { id: '104', name: '烟台山', latitude: 26.033, longitude: 119.309, categoryName: '历史人文' },
+  { id: '105', name: '上下杭', latitude: 26.047, longitude: 119.302, categoryName: '历史人文' },
+  { id: '106', name: '乌山', latitude: 26.072, longitude: 119.291, categoryName: '自然风光' },
+  { id: '107', name: '福建博物院', latitude: 26.100, longitude: 119.292, categoryName: '历史人文' },
+  { id: '108', name: '福州植物园', latitude: 26.142, longitude: 119.303, categoryName: '科普教育' }
+]
+const origin = { latitude: 26.079, longitude: 119.295 }
+const geometry = [
+  { latitude: 26.070, longitude: 119.310 },
+  { latitude: 26.150, longitude: 119.320 },
+  { latitude: 26.090, longitude: 119.410 },
+  { latitude: 26.010, longitude: 119.330 },
+  { latitude: 26.080, longitude: 119.220 },
+  { latitude: 26.090, longitude: 119.310 }
+]
+const route = (patch = {}) => ({
+  provider: 'CONTROLLED_TEST', mode: 'WALKING', distanceMeters: 1600, durationSeconds: 1200,
+  points: structuredClone(geometry),
+  steps: Array.from({ length: 5 }, (_, index) => ({ instruction: '第' + (index + 1) + '段步行', distanceMeters: 100 })),
+  ...patch
+})
+const flush = () => new Promise(resolve => setImmediate(resolve))
+const tap = point => ({ detail: { type: 'tap', ...point } })
+const modeEvent = mode => ({ currentTarget: { dataset: { mode } } })
+const plain = value => JSON.parse(JSON.stringify(value))
+
+function harness() {
+  let definition
+  let responder = async url => url.startsWith('/map/spots') ? { items: structuredClone(spots) } : route()
+  const requests = [], toasts = [], locationJobs = [], fitCalls = [], contexts = [], ticks = []
+  const app = { globalData: { mapTargetId: '' } }
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.js'), 'utf8'), {
+    require: name => name.endsWith('/map') ? maps : {
+      request: async url => { requests.push(url); return responder(url) }, media: value => value
+    },
+    Page: value => { definition = value }, getApp: () => app, console,
+    wx: {
+      showToast: value => toasts.push(value.title), getLocation: value => locationJobs.push(value),
+      nextTick: callback => ticks.push(callback),
+      createMapContext: (id, owner) => {
+        contexts.push({ id, owner })
+        return { includePoints: value => fitCalls.push(plain(value)) }
+      },
+      navigateTo() {}, openLocation() {}, setClipboardData() {}
+    }
+  })
+  const page = {
+    ...definition, data: structuredClone(definition.data),
+    setData(value, callback) { Object.assign(this.data, value); callback?.() }
+  }
+  return {
+    page, requests, toasts, locationJobs, fitCalls, contexts,
+    respond: value => { responder = value },
+    runTicks() { while (ticks.length) ticks.shift()() }
+  }
+}
+
+async function ready() {
+  const h = harness()
+  h.page.onLoad(); h.page.onShow(); h.page.onReady?.()
+  await flush(); h.runTicks()
+  h.fitCalls.length = 0
+  return h
+}
+function chooseEndpoints(page, target = '102') {
+  page.pickOrigin(tap(origin))
+  page.pickSpot({ currentTarget: { dataset: { id: target } } })
+}
+function pointKey(point) { return Number(point.latitude) + ',' + Number(point.longitude) }
+function bounds(points) {
+  return [
+    Math.min(...points.map(point => Number(point.latitude))), Math.max(...points.map(point => Number(point.latitude))),
+    Math.min(...points.map(point => Number(point.longitude))), Math.max(...points.map(point => Number(point.longitude)))
+  ]
+}
+
+// Evaluate the button bindings as WXML would so an available method alone does
+// not hide a missing entry point or an enabled button during an async action.
+function buttonView(page, handler) {
+  const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
+  const buttons = template.match(/<button\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/button>/g) || []
+  const button = buttons.find(value => value.includes('bindtap="' + handler + '"'))
+  assert.ok(button, '页面应提供 ' + handler + ' 按钮')
+  const opening = button.match(/^<button\b(?:[^>"']|"[^"]*"|'[^']*')*>/)[0]
+  const evaluate = expression => vm.runInNewContext(expression, plain(page.data))
+  const binding = name => {
+    const attribute = opening.match(new RegExp('\\b' + name + '="([^"]*)"'))
+    if (!attribute) return undefined
+    const expression = attribute[1].match(/^\{\{([\s\S]*)\}\}$/)
+    return expression ? evaluate(expression[1]) : attribute[1]
+  }
+  const condition = binding('wx:if')
+  const text = button.slice(opening.length, -'</button>'.length)
+    .replace(/\{\{([\s\S]*?)\}\}/g, (_, expression) => String(evaluate(expression)))
+    .replace(/<[^>]*>/g, '').trim()
+  return { visible: condition === undefined || Boolean(condition), disabled: Boolean(binding('disabled')), text }
+}
+
+test('首次地图选点后普通点击保留路线，重选起点需明确进入并支持取消', async () => {
+  const h = await ready()
+  assert.equal(h.page.data.pickingOrigin, false)
+  chooseEndpoints(h.page)
+  await h.page.plan(); h.runTicks()
+  const completed = h.page.data.route
+  h.page.pickOrigin(tap({ latitude: 26.12, longitude: 119.32 }))
+  assert.deepEqual(plain(h.page.data.origin), origin)
+  assert.equal(h.page.data.route, completed)
+  h.page.startPickOrigin()
+  assert.equal(h.page.data.pickingOrigin, true)
+  h.page.cancelPickOrigin()
+  assert.equal(h.page.data.pickingOrigin, false)
+  assert.deepEqual(plain(h.page.data.origin), origin)
+  h.page.startPickOrigin()
+  h.page.pickOrigin(tap({ latitude: 'invalid', longitude: 119.32 }))
+  assert.equal(h.page.data.pickingOrigin, true)
+  const next = { latitude: 26.12, longitude: 119.32 }
+  h.page.pickOrigin(tap(next))
+  assert.deepEqual(plain(h.page.data.origin), next)
+  assert.equal(h.page.data.pickingOrigin, false)
+  assert.equal(h.page.data.route, null)
+})
+
+test('明确选起点时点击景点标记采用其坐标，保留原目标和独立起点标记', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page, '101')
+  h.page.startPickOrigin()
+  h.page.pickMarker({ detail: { markerId: 102 } })
+  assert.equal(h.page.data.target.id, '101')
+  assert.deepEqual(plain(h.page.data.origin), { latitude: spots[1].latitude, longitude: spots[1].longitude })
+  assert.equal(h.page.data.pickingOrigin, false)
+  assert.equal(h.page.data.markers.filter(marker => Number(marker.id) === 0).length, 1)
+  h.page.pickMarker({ detail: { markerId: 0 } })
+  assert.equal(h.page.data.target.id, '101')
+})
+
+test('手动选点会取消旧定位，迟到的定位成功、失败和完成均无副作用', async () => {
+  const h = await ready()
+  h.page.useCurrent()
+  const old = h.locationJobs[0]
+  h.page.startPickOrigin(); h.page.pickOrigin(tap(origin))
+  const snapshot = plain(h.page.data), toastCount = h.toasts.length
+  old.success({ latitude: 26.15, longitude: 119.35 })
+  old.fail({ errMsg: 'auth deny' }); old.complete()
+  assert.deepEqual(plain(h.page.data), snapshot)
+  assert.equal(h.toasts.length, toastCount)
+})
+
+test('清除起点后可重新定位，旧complete不能清除新定位的等待状态', async () => {
+  const h = await ready()
+  h.page.useCurrent()
+  const old = h.locationJobs[0]
+  h.page.clearOrigin(); h.page.useCurrent()
+  assert.equal(h.locationJobs.length, 2)
+  old.success({ latitude: 26.15, longitude: 119.35 }); old.complete()
+  assert.equal(h.page.data.locating, true)
+  assert.equal(h.page.data.origin, null)
+  h.locationJobs[1].success(origin); h.locationJobs[1].complete()
+  assert.deepEqual(plain(h.page.data.origin), origin)
+  assert.equal(h.page.data.locating, false)
+})
+
+test('已有起终点时等待新定位也不能规划，定位完成后使用新起点恢复规划', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan()
+  const routeRequests = () => h.requests.filter(url => url.startsWith('/routes'))
+  const requestCount = routeRequests().length
+  h.page.useCurrent()
+  assert.equal(h.page.data.locating, true)
+  assert.equal(buttonView(h.page, 'plan').disabled, true)
+  assert.match(buttonView(h.page, 'plan').text, /正在定位/)
+  await h.page.plan()
+  assert.equal(routeRequests().length, requestCount)
+  const latest = { latitude: 26.085, longitude: 119.300 }
+  h.locationJobs[0].success(latest); h.locationJobs[0].complete()
+  assert.equal(buttonView(h.page, 'plan').disabled, false)
+  await h.page.plan()
+  assert.equal(routeRequests().length, requestCount + 1)
+  assert.match(routeRequests().at(-1), /fromLatitude=26\.085000&fromLongitude=119\.300000/)
+})
+
+test('隐藏或卸载页面后旧定位不更新数据，重新显示也不会接收旧回调', async t => {
+  for (const lifecycle of ['onHide', 'onUnload', 'hideAndShow']) await t.test(lifecycle, async () => {
+    const h = await ready()
+    h.page.useCurrent()
+    const job = h.locationJobs[0]
+    if (lifecycle === 'hideAndShow') { h.page.onHide(); h.page.onShow() }
+    else h.page[lifecycle]()
+    const snapshot = plain(h.page.data), toastCount = h.toasts.length
+    job.success(origin); job.fail({ errMsg: 'auth deny' }); job.complete()
+    assert.deepEqual(plain(h.page.data), snapshot)
+    assert.equal(h.toasts.length, toastCount)
+  })
+})
+
+test('规划成功的视野覆盖整条路线的四向极值和起终点，查看全程不重复请求', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan(); h.runTicks()
+  assert.equal(h.fitCalls.length, 1)
+  assert.ok(h.contexts.some(context => context.id === 'tour-map' && context.owner === h.page))
+  const expected = [...geometry, origin, spots[1]], fitted = h.fitCalls[0].points
+  assert.deepEqual(bounds(fitted), bounds(expected))
+  assert.ok(fitted.some(point => pointKey(point) === pointKey(origin)))
+  assert.ok(fitted.some(point => pointKey(point) === pointKey(spots[1])))
+  const requestCount = h.requests.length
+  h.page.fitRoute(); h.runTicks()
+  assert.equal(h.requests.length, requestCount)
+  assert.deepEqual(bounds(h.fitCalls.at(-1).points), bounds(expected))
+})
+
+test('路线没有几何时仍能把起终点完整纳入视野', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  h.respond(async () => route({ points: [] }))
+  await h.page.plan(); h.runTicks()
+  assert.equal(h.fitCalls.length, 1)
+  assert.deepEqual(bounds(h.fitCalls[0].points), bounds([origin, spots[1]]))
+})
+
+test('旧路线晚到的成功或失败不覆盖新路线，也不改变新路线视野', async t => {
+  for (const result of ['success', 'failure']) await t.test(result, async () => {
+    const h = await ready(), jobs = []
+    chooseEndpoints(h.page)
+    h.respond(() => new Promise((resolve, reject) => jobs.push({ resolve, reject })))
+    const old = h.page.plan()
+    h.page.changeMode(modeEvent('DRIVING'))
+    const latest = h.page.plan()
+    assert.equal(jobs.length, 2)
+    const latestGeometry = [{ latitude: 26.08, longitude: 119.29 }, { latitude: 26.10, longitude: 119.30 }]
+    jobs[1].resolve(route({ mode: 'DRIVING', points: latestGeometry })); await latest
+    h.runTicks()
+    const lastFit = plain(h.fitCalls), current = h.page.data.route
+    if (result === 'success') jobs[0].resolve(route())
+    else jobs[0].reject(Object.assign(new Error('旧请求失败'), { requestId: 'obsolete' }))
+    await old; h.runTicks()
+    assert.equal(h.page.data.route, current)
+    assert.equal(h.page.data.route.mode, 'DRIVING')
+    assert.equal(h.page.data.routeError, '')
+    assert.equal(h.page.data.requestId, '')
+    assert.equal(h.page.data.planning, false)
+    assert.deepEqual(plain(h.fitCalls), lastFit)
+  })
+})
+
+test('已排队的旧视野调整在改变路线或离开页面后失效', async t => {
+  for (const action of ['changeMode', 'backToSpot', 'onHide', 'onUnload', 'hideAndShow']) await t.test(action, async () => {
+    const h = await ready()
+    chooseEndpoints(h.page)
+    await h.page.plan()
+    if (action === 'changeMode') h.page.changeMode(modeEvent('DRIVING'))
+    else if (action === 'hideAndShow') { h.page.onHide(); h.page.onShow() }
+    else h.page[action]()
+    h.runTicks()
+    assert.equal(h.fitCalls.length, 0)
+  })
+})
+
+test('景点搜索覆盖折叠列表外的名称与分类，展开和清空均在本地完成', async () => {
+  const h = await ready(), requestCount = h.requests.length
+  assert.equal(h.page.data.visibleSpots.length, 6)
+  assert.equal(h.page.data.filteredSpots.length, spots.length)
+  h.page.changeKeyword({ detail: { value: '  植物  ' } })
+  assert.deepEqual(plain(h.page.data.filteredSpots).map(spot => spot.id), ['108'])
+  assert.deepEqual(plain(h.page.data.visibleSpots).map(spot => spot.id), ['108'])
+  h.page.changeKeyword({ detail: { value: '历史人文' } })
+  assert.deepEqual(plain(h.page.data.filteredSpots).map(spot => spot.id), ['101', '104', '105', '107'])
+  h.page.clearKeyword()
+  assert.equal(h.page.data.spotKeyword, '')
+  assert.equal(h.page.data.visibleSpots.length, 6)
+  h.page.toggleSpots()
+  assert.equal(h.page.data.showAllSpots, true)
+  assert.equal(h.page.data.visibleSpots.length, spots.length)
+  h.page.toggleSpots()
+  assert.equal(h.page.data.visibleSpots.length, 6)
+  assert.equal(h.requests.length, requestCount)
+})
+
+test('搜索超过六项时仍提供展开入口，计数与展示均采用匹配结果', async () => {
+  const h = await ready()
+  const items = spots.map((spot, index) => ({ ...spot, categoryName: index < 7 ? '风景体验' : '科普教育' }))
+  h.respond(async () => ({ items }))
+  await h.page.load(true)
+  const requestCount = h.requests.length
+  h.page.changeKeyword({ detail: { value: '风景体验' } })
+  assert.equal(h.page.data.filteredSpots.length, 7)
+  assert.equal(h.page.data.visibleSpots.length, 6)
+  const expand = buttonView(h.page, 'toggleSpots')
+  assert.equal(expand.visible, true)
+  assert.match(expand.text, /7\s*个景点/)
+  h.page.toggleSpots()
+  assert.deepEqual(plain(h.page.data.visibleSpots).map(spot => spot.id), items.slice(0, 7).map(spot => spot.id))
+  assert.equal(buttonView(h.page, 'toggleSpots').visible, true)
+  assert.match(buttonView(h.page, 'toggleSpots').text, /收起/)
+  h.page.toggleSpots()
+  assert.equal(h.page.data.visibleSpots.length, 6)
+  assert.equal(h.requests.length, requestCount)
+})
+
+test('路线步骤默认预览三条，展开收起不请求并在路线改变后恢复折叠', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan()
+  assert.equal(h.page.data.stepsExpanded, false)
+  assert.equal(h.page.data.visibleSteps.length, 3)
+  const requestCount = h.requests.length
+  h.page.toggleSteps()
+  assert.equal(h.page.data.stepsExpanded, true)
+  assert.equal(h.page.data.visibleSteps.length, 5)
+  h.page.toggleSteps()
+  assert.equal(h.page.data.stepsExpanded, false)
+  assert.equal(h.page.data.visibleSteps.length, 3)
+  h.page.toggleSteps(); h.page.changeMode(modeEvent('DRIVING'))
+  assert.equal(h.page.data.stepsExpanded, false)
+  assert.equal(h.page.data.visibleSteps.length, 0)
+  assert.equal(h.requests.length, requestCount)
+})
+
+test('切换城市立即撤销旧目标和景点列表，加载期间不能误规划旧目标', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  let release
+  h.respond(() => new Promise(resolve => { release = resolve }))
+  h.page.changeCity({ detail: { value: 2 } })
+  assert.equal(h.page.data.target, null)
+  assert.equal(h.page.data.spots.length, 0)
+  assert.equal(h.page.data.visibleSpots.length, 0)
+  assert.ok(h.page.data.markers.every(marker => Number(marker.id) === 0))
+  assert.equal(h.page.data.loading, true)
+  const routeRequests = h.requests.filter(url => url.startsWith('/routes')).length
+  await h.page.plan()
+  assert.equal(h.requests.filter(url => url.startsWith('/routes')).length, routeRequests)
+  release({ items: [] }); await flush()
+  assert.equal(h.page.data.target, null)
+  assert.equal(h.page.data.loading, false)
+})
+
+test('同城重新加载期间禁止规划，失败保留目标与已有路线供重试', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan()
+  const completed = h.page.data.route
+  let reject
+  h.respond(() => new Promise((resolve, fail) => { reject = fail }))
+  const loading = h.page.load(true), requestCount = h.requests.length
+  await h.page.plan()
+  assert.equal(h.requests.length, requestCount)
+  reject(new Error('列表暂时无法加载')); await loading
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(h.page.data.route, completed)
+  assert.match(h.page.data.error, /列表暂时无法加载/)
+})
+
+test('同城列表更新后校验目标，已移除或坐标变化的目标不能沿用旧路线', async t => {
+  for (const change of ['removed', 'moved']) await t.test(change, async () => {
+    const h = await ready()
+    chooseEndpoints(h.page)
+    await h.page.plan()
+    const items = structuredClone(spots)
+    if (change === 'removed') items.splice(1, 1)
+    else items[1].latitude += 0.02
+    h.respond(async () => ({ items }))
+    await h.page.load(true)
+    assert.equal(h.page.data.route, null)
+    assert.equal(h.page.data.polyline.length, 0)
+    if (change === 'removed') assert.equal(h.page.data.target, null)
+    else assert.equal(Number(h.page.data.target.latitude), items[1].latitude)
+  })
+})
+
+test('重复选择同一景点与回到景点仅调整视野，保留已完成路线和起点', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan(); h.runTicks()
+  const completed = h.page.data.route, requestCount = h.requests.length
+  h.page.focusSpot('102')
+  assert.equal(h.page.data.route, completed)
+  h.page.backToSpot()
+  assert.equal(h.page.data.route, completed)
+  assert.deepEqual(plain(h.page.data.origin), origin)
+  assert.equal(h.page.data.latitude, spots[1].latitude)
+  assert.equal(h.page.data.longitude, spots[1].longitude)
+  assert.equal(h.requests.length, requestCount)
+})

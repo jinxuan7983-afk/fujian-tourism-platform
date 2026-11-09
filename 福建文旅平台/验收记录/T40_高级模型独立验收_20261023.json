@@ -1,0 +1,847 @@
+{
+  "reviewModel": "GPT-6.1",
+  "reviewRole": "independent final reviewer following root agent execution; source/file/image/record inspection plus independent read-only formal database digest",
+  "reviewScope": "T40 local deployment documentation, user/admin manual, system test evidence grading, resettable isolated demonstration, lifecycle and launcher evidence",
+  "decision": {
+    "code": "ACCEPTED_LOCAL_T40_SUBITEMS_WITH_EXPLICIT_LIMITS",
+    "acceptedLocalSubitems": true,
+    "fullT40Closed": false,
+    "all44TestCasesPassed": false,
+    "m6Complete": false,
+    "tc44": "PARTIAL: local agent reproduction and manuals evidenced; first-time human use and paper/screenshot consistency review remain pending",
+    "blockingDefectsInReviewedLocalScope": [],
+    "rationale": "源文件与记录摘要对齐；独立静态审查、八张图片核验、报告数值交叉复算、正式主环境只读摘要及端口检查相互一致。接受已声明的本机文档/独立演示子项，不把工具观察提升为本人独立UI重放，也不整体关闭TC44/T40/M6。"
+  },
+  "directlyVerified": [
+    "读取最终 scripts/demo_environment.py、Run-Demo.ps1、三个BAT、t40_demo.py、t40_miniprogram.cjs、t40_ui_database.py、t40_launchers.py及依赖的只读摘要实现。",
+    "独立重算公开T40原件、脚本、生命周期字节快照、相关前端源和四份文档的SHA256；11项记录到源码/快照关联摘要严格匹配。",
+    "实际查看全部八张归档PNG，确认各自可见内容，并识别音频、地图和统计图的证明范围。",
+    "解析原始JSON、两份统计页面TXT和历史SDK路线快照，核20/7/8/6/7及旧18项各自计数，保留初次toast观察失败。",
+    "只读连接正式3307，执行已审查main_state中的identity、SHOW/SELECT和文件摘要，独立得到27表/4配置/106媒体与UI前基线严格相等；不输出凭证、联系人或原始数据。",
+    "逐字比较实际UI轮小程序app.js/session.js与主源码的预定替换结果，检查显式合成身份、20页与独立会话键、后台令牌键/提示/依赖连接。",
+    "读取三个实际UI/BAT轮停机状态；独立只读TCP检查正式服务可连及该三轮演示监听不可连。",
+    "检查26至29文档17个本地Markdown链接全部存在，解析44行TC矩阵为36直接/8部分。"
+  ],
+  "notExecutedByReviewer": [
+    "没有启动/停止/重置服务，没有写业务数据库，没有重跑生命周期、BAT、UI或隔离数据库测试。",
+    "没有重新操作Windows确认框、官方SDK小程序或后台浏览器；相应动作属于根代理的执行记录。",
+    "没有重新连接已停的演示数据库；T40业务SQL的八项结果是对根脚本与运行记录的复核和记录数值复算，不称本人重新查演示DB。",
+    "没有独立重放微信身份交换、OSRM/Tencent上游请求或音频播放，也没有Android/iOS真机验证。",
+    "没有改论文原稿、PPT、手册或业务源码；本轮唯一新增文件为本JSON。"
+  ],
+  "skillsApplied": [
+    {
+      "name": "mysql",
+      "path": "C:/Users/15987/.codex/skills/mysql/SKILL.md",
+      "scope": "此前已读；数据库只读指纹及隔离/生命周期审查"
+    },
+    {
+      "name": "vue-best-practices",
+      "path": "C:/Users/15987/.codex/skills/vue-best-practices/SKILL.md",
+      "scope": "本机Vue副本请求代理、会话状态边界和已发布内容证据审查；未实施Vue变更"
+    },
+    {
+      "name": "wechat-minware",
+      "path": "C:/Users/15987/.codex/skills/wechat-minware/SKILL.md",
+      "scope": "小程序路由、API与会话隔离、合成身份提示、SDK与真机边界"
+    }
+  ],
+  "independentFormalEnvironmentCheck": {
+    "at": "2026-10-23T14:24:07.262589+08:00",
+    "scope": "independent read-only main_state 3307; no business writes; no service actions",
+    "tableCount": 27,
+    "configCount": 4,
+    "mediaCount": 106,
+    "equal": true,
+    "beforeCanonicalSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "currentCanonicalSha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "baselineFileSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+    "differentTables": [],
+    "differentConfigs": [],
+    "differentMedia": []
+  },
+  "independentCloneAndEndpointCheck": {
+    "at": "2026-10-23T14:25:12.983049+08:00",
+    "runId": "20261023T135547+0800-5d1d7802",
+    "status": "stopped",
+    "cleanupErrors": [],
+    "runSourceMatches": true,
+    "runJarMatches": true,
+    "mini": {
+      "apiExactClone": true,
+      "sessionExactClone": true,
+      "formalKeyAbsent": true,
+      "runKeyPresent": true,
+      "projectName": "DEMO-isolated-20261023T135547+0800-5d1d7802",
+      "firstPage": "pages/demo/index",
+      "pageCount": 20,
+      "authIsExplicitSynthetic": true,
+      "formalAuthStillReal": true
+    },
+    "admin": {
+      "formalTokenKeyAbsent": true,
+      "runKeyPresent": true,
+      "guideCorrect": true,
+      "dependencyJunction": true
+    },
+    "publicFixture": {
+      "date": "2026-10-25",
+      "checkOut": "2026-10-27",
+      "identityCount": 2
+    },
+    "stoppedRunStatus": {
+      "20261023T135547+0800-5d1d7802": {
+        "status": "stopped",
+        "cleanupErrors": [],
+        "dbPort": 7585
+      },
+      "20261023T142158+0800-f554d85d": {
+        "status": "stopped",
+        "cleanupErrors": [],
+        "dbPort": 4501
+      },
+      "20261023T142218+0800-568fb735": {
+        "status": "stopped",
+        "cleanupErrors": [],
+        "dbPort": 4563
+      }
+    },
+    "readOnlyEndpointChecks": {
+      "3307": true,
+      "4501": false,
+      "4563": false,
+      "5173": true,
+      "7585": false,
+      "8081": true,
+      "15179": false,
+      "18095": false
+    }
+  },
+  "reportedEvidenceValidation": {
+    "checkCounts": [
+      {
+        "file": "T40_BAT入口复核_20261023T142154-84b9ef.json",
+        "sha256": "6a6a457650eb14d6b3f7aa62b50bd64fc5df83f1b27acc15859dcf3a787cfa5f",
+        "total": 7,
+        "passed": 7,
+        "failed": []
+      },
+      {
+        "file": "T40_后台演示初次提示观察_20261023T135547+0800-5d1d7802.json",
+        "sha256": "21df068aa06e873e5b59af30114991f965e9b5a62c044f6ce2af042034e977d2",
+        "total": 7,
+        "passed": 6,
+        "failed": [
+          "核对作者正文版本后通过并公开至v3"
+        ]
+      },
+      {
+        "file": "T40_后台演示复现_20261023T135547+0800-5d1d7802.json",
+        "sha256": "745cf07777fc727c434284a2f739b61ce1f1086662a88ef6de763d3f056fc6b6",
+        "total": 7,
+        "passed": 7,
+        "failed": []
+      },
+      {
+        "file": "T40_实际地图响应_20261023T135547+0800-5d1d7802.json",
+        "sha256": "688eb7da88b8e88d6306f17979cfe4af6be77b76d25196794c7681054cc1b02c",
+        "total": 0,
+        "passed": 0,
+        "failed": []
+      },
+      {
+        "file": "T40_小程序演示复现_20261023T135547+0800-5d1d7802.json",
+        "sha256": "177ffceddedf02a673a58a0bc5009e051ba5888fb97ec2941f2f7f464f3fe638",
+        "total": 20,
+        "passed": 20,
+        "failed": []
+      },
+      {
+        "file": "T40_独立演示生命周期_20261022T191811-983ce6.json",
+        "sha256": "9fd8f00164a600e1cd53f4c423343a0b321be213287414e76c22e155e3d5a393",
+        "total": 19,
+        "passed": 19,
+        "failed": []
+      },
+      {
+        "file": "T40_独立演示生命周期_20261022T192112-aec1ee.json",
+        "sha256": "a8ab9cf02fb329cfe2543f1307e09b4f2d607fd9ee53b71e477bb22fe8633ae0",
+        "total": 18,
+        "passed": 18,
+        "failed": []
+      },
+      {
+        "file": "T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json",
+        "sha256": "2b28dcd8942dc8e85d391118d9d8df53e6601686100878d0fb428ef437202729",
+        "total": 8,
+        "passed": 8,
+        "failed": []
+      },
+      {
+        "file": "T40_界面轮次与主环境保护_20261023T140517-b85132.json",
+        "sha256": "99f1bb99c9021e91141cee8b6106b602c890eabbfabb24837aefe0bf754aa3ff",
+        "total": 6,
+        "passed": 6,
+        "failed": []
+      }
+    ],
+    "hashMatches": [
+      {
+        "report": "T40_独立演示生命周期_20261022T192112-aec1ee.json",
+        "field": "sourceSha256",
+        "path": "验收记录/脚本快照/T40_生命周期_20261022/demo_environment.py",
+        "matched": true
+      },
+      {
+        "report": "T40_独立演示生命周期_20261022T192112-aec1ee.json",
+        "field": "testSha256",
+        "path": "验收记录/脚本快照/T40_生命周期_20261022/t40_demo.py",
+        "matched": true
+      },
+      {
+        "report": "T40_界面轮次与主环境保护_20261023T140517-b85132.json",
+        "field": "testSha256",
+        "path": "tests/t40_demo.py",
+        "matched": true
+      },
+      {
+        "report": "T40_小程序演示复现_20261023T135547+0800-5d1d7802.json",
+        "field": "driverSha256",
+        "path": "tests/t40_miniprogram.cjs",
+        "matched": true
+      },
+      {
+        "report": "T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json",
+        "field": "sourceSha256",
+        "path": "tests/t40_ui_database.py",
+        "matched": true
+      },
+      {
+        "report": "T40_BAT入口复核_20261023T142154-84b9ef.json",
+        "field": "sourceSha256",
+        "path": "tests/t40_launchers.py",
+        "matched": true
+      },
+      {
+        "report": "BAT",
+        "path": "启动独立演示.bat",
+        "matched": true
+      },
+      {
+        "report": "BAT",
+        "path": "停止独立演示.bat",
+        "matched": true
+      },
+      {
+        "report": "BAT",
+        "path": "重置独立演示.bat",
+        "matched": true
+      },
+      {
+        "report": "BAT",
+        "path": "scripts/Run-Demo.ps1",
+        "matched": true
+      },
+      {
+        "report": "BAT",
+        "path": "scripts/demo_environment.py",
+        "matched": true
+      }
+    ],
+    "routeSummary": {
+      "provider": "OSRM",
+      "mode": "WALKING",
+      "distanceMeters": 617,
+      "durationSeconds": 493,
+      "sumStepMeters": 617,
+      "pointCount": 26,
+      "stepCount": 4,
+      "routeText": {
+        "distanceText": "617 米",
+        "durationText": "8 分钟",
+        "mode": "WALKING"
+      },
+      "serializedAt": "2026-10-23T06:25:33.438Z",
+      "routeError": ""
+    }
+  },
+  "sourceIsolationReview": {
+    "formalDatabaseProtection": "演示runner不读取正式四配置；MySQL随机独立端口、datadir和tourism_demo库，显式拒绝3306/3307。SQL前校验127.0.0.1监听、实际mysqld路径、datadir及本轮Popen父链。",
+    "lifecycle": "runner先持有KILL_ON_JOB_CLOSE Job，再产生子进程；启动前发布starting登记并在启动等待/调用边界检查STOP；停止仅投递本轮文件并回收持有的子进程，不杀登记PID。",
+    "cleanup": "MySQL正常关闭前重新确认归属；未确认归属时不发mysqladmin而记cleanup-incomplete；正常reset等旧锁释放，异常遗留只在锁和登记端口皆空闲时标abandoned。",
+    "reset": "每轮全新runId、目录、MySQL、媒体、密钥与会话键；旧目录与数据保留，不调用历史reset_database.py，不执行TRUNCATE/DROP/DELETE清理旧轮。",
+    "clients": "小程序API18095、后台15179并代理18095；小程序和后台均使用每轮独立键。原微信认证路径保留；仅私有副本增加明确合成身份选择。",
+    "intentionalSharedDependency": "admin/node_modules只作为显式依赖junction复用；Vite cacheDir指向私有轮目录。它不是业务数据/媒体共享。",
+    "fixture": "两合成用户及会话通过独立库SQL明确准备；资源、票/房日历、文章、活动与待审游记经正常HTTP创建。初始化不预造订单；真实DEMO下单仍走业务API。",
+    "securityBoundary": "可信本机演示工具及私有副本，不宣称恶意本机进程抵抗、生产身份系统、生产部署或备份工具替代。"
+  },
+  "lifecycleVersionChain": {
+    "acceptedRun": "T40_独立演示生命周期_20261022T192112-aec1ee.json",
+    "demoSha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+    "lifecycleDriverSha256": "890c291f8d827d3226d3d91225b3df965c3234e1d383a437b90dcfe22f6a9ba6",
+    "lifecycleSnapshotDirectory": "验收记录/脚本快照/T40_生命周期_20261022",
+    "currentAttachFinishDriverSha256": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+    "historicalFirstRun": "19/19属于早先源码与结束记录；不与修正18项相加。旧ready跨日不证明活服务。",
+    "finalUIRunId": "20261023T135547+0800-5d1d7802",
+    "scope": "18项生命周期与新attach/finish、UI、SQL、BAT层分别记录，不能相加为独立业务场景数。"
+  },
+  "recordedBusinessRecomputation": {
+    "evidenceSource": "T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json and reviewed SQL source; not an independent query to stopped demo database",
+    "results": {
+      "orders": 2,
+      "cancelledOrders": 2,
+      "ticketCents": 1200,
+      "hotelCents": 4900,
+      "totalCents": 6100,
+      "hotelNights": 2,
+      "quantityPerOrder": 1,
+      "inventoryLines": 3,
+      "releasedLines": 3,
+      "residualHeldPlusSoldTicket": 0,
+      "residualHeldPlusSoldHotel": 0,
+      "events": 5,
+      "createEvents": 2,
+      "demoPayEvents": 1,
+      "userCancelEvents": 1,
+      "adminCancelEvents": 1,
+      "everConfirmedCents": 1200,
+      "currentEffectiveCents": 0,
+      "noteA": "PUBLISHED v3",
+      "noteB": "PENDING v2",
+      "noteReviewAudits": 1,
+      "adminOrderCancelAudits": 1
+    },
+    "independentArithmetic": [
+      "1200 + (2400 + 2500) = 6100分",
+      "门票1条 + 酒店2晚 = 3明细",
+      "2 CREATE + 1 DEMO_PAY + 1 USER CANCEL + 1 ADMIN CANCEL = 5事件"
+    ],
+    "limitation": "本轮SQL源查询主要是计数和聚合金额，不独立证明全部逐单日期/归属/明细外键不变量；相应核心后端边界有既有M2/M3/T39分层证据，本报告不扩张本轮覆盖。"
+  },
+  "retainedFailureAndObservationChain": [
+    {
+      "issue": "后台短暂toast观察false",
+      "status": "retained",
+      "original": "T40_后台演示初次提示观察_20261023T135547+0800-5d1d7802.json",
+      "resolution": "初次6/7保留；最终用已发布列表v3、小程序公开态及SQL发布状态复核7/7。两张相关PNG直接支持持久发布状态。"
+    },
+    {
+      "issue": "音频进度截图",
+      "status": "limited_evidence",
+      "resolution": "根工具记录0:16/0:25；归档PNG只显示0:00/0:25，独立视觉仅支持音频控件/时长与DEMO提示，不能独立证明16秒或完整播放。"
+    },
+    {
+      "issue": "地图结果截图",
+      "status": "limited_evidence",
+      "resolution": "PNG显示已手选起点、DEMO目标及地图线段，不显示617米/8分钟结果文字。后序序列化的历史SDK routeData记录为OSRM/WALKING 617m/493s；4步骤合617m，26点。可复核记录内部一致，非独立上游重放。"
+    },
+    {
+      "issue": "统计PNG相同",
+      "status": "limited_evidence",
+      "resolution": "确认后/取消后两PNG同SHA且仅上方筛选区，不能独立证明金额变化；分别保存的页面TXT显示12/12与12/0，和根SQL1200/0交叉一致。"
+    },
+    {
+      "issue": "SQL复核工具首次审计表名错误",
+      "status": "root_reported_corrected",
+      "resolution": "文档记录最初误表名，修为operation_log后8项；本次只审查最终源与结果，不称亲自复现原失败。"
+    },
+    {
+      "issue": "主预览提示误导/启动登记/清理及锁释放",
+      "status": "fixed",
+      "resolution": "前期审查发现的问题已在aa9570版本修复；静态复查、实际副本和生命周期18项链支持。"
+    },
+    {
+      "issue": "手册M1断链与解释器歧义",
+      "status": "fixed",
+      "resolution": "M1目标已改真实16_M1收尾验收记录.md；复现段明确与Run-Demo一致的Python3.12.14/cryptography50.0.2。"
+    }
+  ],
+  "rootToolObservationsOnly": [
+    "官方SDK3.17.4驱动页面和picker change事件、真实Windows确认框点击；20项结果来自根代理交互记录，不是本模型UI重放。",
+    "16秒音频进度来自根代理当时Windows画面观察；无能直接证明该进度的归档静态图。",
+    "OSRM路线来自根代理先前page.data()真实变量后序序列化，serializedAt不是采集/独立上游请求时刻。",
+    "后台登录、审核、取消、查询、原始页面TXT采集，以及独立后台生产构建通过（保留原大包提示）属于根工具执行结果。",
+    "BAT实际cmd调用7/7与根session32824 exit0来自冻结公开报告和父代理终态；本模型独立核摘要、状态和端口，未重跑BAT。"
+  ],
+  "remainingGates": [
+    "TC44首次使用者按手册独立完成流程，以及论文、截图、手册逐项一致核对；T40和M6仍未整体关闭。",
+    "TC04真实微信同一新身份并发首登仍主要替身证据；TC16提交后真实丢响应与客户端联合路径待验。",
+    "Android可达后的实际业务主流程、iOS；当前不重复要求不可连接手机操作。",
+    "腾讯地图真实成功及配额/故障恢复、手机GPS拒绝后手选与系统后台行为。",
+    "TC31超过10分钟音轨的自然签名到期拖动/恢复；历史400秒和本轮25秒都不满足。",
+    "独占目标4核8GB、LAN、HTTPS/域名及目标MySQL版本环境部署性能；本机回环不代替。",
+    "论文原稿与答辩PPT本轮未完成修订，不用测试报告或演示截图冒充论文交付。"
+  ],
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23T14:30:37.323631+08:00",
+  "finalEvidenceFile": "C:\\毕业设计\\福建文旅平台\\验收记录\\T40_高级模型独立验收_20261023.json",
+  "fileManifest": {
+    "验收记录/T40_BAT入口复核_20261023T142154-84b9ef.json": {
+      "sha256": "6a6a457650eb14d6b3f7aa62b50bd64fc5df83f1b27acc15859dcf3a787cfa5f",
+      "bytes": 1560
+    },
+    "验收记录/T40_取消后本人订单_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "c4ee8102b9997d5e7b942d15b81e9bfca6a696a2776a90875558ec710b6d8799",
+      "bytes": 64735
+    },
+    "验收记录/T40_取消后统计_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "27d36aae65d2506c99459efa498ff972549df5a5b83039b8d8045d1b0824adc4",
+      "bytes": 29901
+    },
+    "验收记录/T40_取消后统计页面文本_20261023T135547+0800-5d1d7802.txt": {
+      "sha256": "aad2d7534de22aca486c309f8da25ba591bf091fc10742193af7fcfe883246d7",
+      "bytes": 1245
+    },
+    "验收记录/T40_合成音频进度_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "d3b147f0b1ecb718cb6cfd972ce4485ee4957d2e000a8f88614c9feb5af394cf",
+      "bytes": 84879
+    },
+    "验收记录/T40_后台审核_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "c99044290bff69a08747df3e068508b4f652a9c252a01e268951473ab1449db4",
+      "bytes": 17891
+    },
+    "验收记录/T40_后台演示初次提示观察_20261023T135547+0800-5d1d7802.json": {
+      "sha256": "21df068aa06e873e5b59af30114991f965e9b5a62c044f6ce2af042034e977d2",
+      "bytes": 1314
+    },
+    "验收记录/T40_后台演示复现_20261023T135547+0800-5d1d7802.json": {
+      "sha256": "745cf07777fc727c434284a2f739b61ce1f1086662a88ef6de763d3f056fc6b6",
+      "bytes": 1685
+    },
+    "验收记录/T40_实际地图响应_20261023T135547+0800-5d1d7802.json": {
+      "sha256": "688eb7da88b8e88d6306f17979cfe4af6be77b76d25196794c7681054cc1b02c",
+      "bytes": 3205
+    },
+    "验收记录/T40_审核后社区_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "01a125b6e58f4779b0d9c0d919a45775626d7cb91625bc625c8f7ea8b09016c2",
+      "bytes": 68757
+    },
+    "验收记录/T40_小程序演示复现_20261023T135547+0800-5d1d7802.json": {
+      "sha256": "177ffceddedf02a673a58a0bc5009e051ba5888fb97ec2941f2f7f464f3fe638",
+      "bytes": 2945
+    },
+    "验收记录/T40_手选地图路线_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "675239a8d818d224685bd63f9b97f4339a66e6d0dec8fd6eaceceae954f141f7",
+      "bytes": 172386
+    },
+    "验收记录/T40_游记发布持久态_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "3ab4707a533e95f011056419d4d5ae31eb12a0f556de75376e0f3a2ed7611eda",
+      "bytes": 26453
+    },
+    "验收记录/T40_独立演示生命周期_20261022T191811-983ce6.json": {
+      "sha256": "9fd8f00164a600e1cd53f4c423343a0b321be213287414e76c22e155e3d5a393",
+      "bytes": 2977
+    },
+    "验收记录/T40_独立演示生命周期_20261022T192112-aec1ee.json": {
+      "sha256": "a8ab9cf02fb329cfe2543f1307e09b4f2d607fd9ee53b71e477bb22fe8633ae0",
+      "bytes": 2911
+    },
+    "验收记录/T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json": {
+      "sha256": "2b28dcd8942dc8e85d391118d9d8df53e6601686100878d0fb428ef437202729",
+      "bytes": 1655
+    },
+    "验收记录/T40_界面轮次与主环境保护_20261023T140517-b85132.json": {
+      "sha256": "99f1bb99c9021e91141cee8b6106b602c890eabbfabb24837aefe0bf754aa3ff",
+      "bytes": 1217
+    },
+    "验收记录/T40_确认后统计_20261023T135547+0800-5d1d7802.png": {
+      "sha256": "27d36aae65d2506c99459efa498ff972549df5a5b83039b8d8045d1b0824adc4",
+      "bytes": 29901
+    },
+    "验收记录/T40_确认后统计页面文本_20261023T135547+0800-5d1d7802.txt": {
+      "sha256": "132e005be01e2030f7b531dca710682fb6c9bf7c07bd7b5131dc038810fe18e4",
+      "bytes": 1247
+    },
+    "scripts/demo_environment.py": {
+      "sha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+      "bytes": 29209
+    },
+    "scripts/Run-Demo.ps1": {
+      "sha256": "3b072cc635ee8a7cae7c99238c9d5c0e39fad8c8158cb23f2a3d62bcfdc3b13a",
+      "bytes": 689
+    },
+    "tests/t40_demo.py": {
+      "sha256": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+      "bytes": 11940
+    },
+    "tests/t40_miniprogram.cjs": {
+      "sha256": "b6c0174cd740f197e8e080b50dd503c545aabe1b30a9bc37358cdb1221e06e2e",
+      "bytes": 2816
+    },
+    "tests/t40_ui_database.py": {
+      "sha256": "49fdc461ed53877dedf2164fb16bef59bba0fd19d1b2dd90e77e1cfd07c709fd",
+      "bytes": 2752
+    },
+    "tests/t40_launchers.py": {
+      "sha256": "f44115ead5af4b81eaf29cc0accd9523b10110b3d95a87451998a2979e13a72e",
+      "bytes": 3907
+    },
+    "tests/t39_restore.py": {
+      "sha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+      "bytes": 30886
+    },
+    "scripts/backup_bundle.py": {
+      "sha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "bytes": 20584
+    },
+    "tests/t38_mysql_metrics.py": {
+      "sha256": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+      "bytes": 9188
+    },
+    "启动独立演示.bat": {
+      "sha256": "52039f2c92a13369768ad237ee7cf5f0dfe03c748ed247193f62dc828bb971d5",
+      "bytes": 386
+    },
+    "停止独立演示.bat": {
+      "sha256": "38afe8dcda3ceb8b13b72becf679bbdeb03c188c4c6c6d0b40621787ccf51724",
+      "bytes": 382
+    },
+    "重置独立演示.bat": {
+      "sha256": "cbacec381a63e0cfb9668cf4723d3377e73da99a10cd69dcab36af37b62a2407",
+      "bytes": 386
+    },
+    "tests/fixtures/media/demo-guide.mp3": {
+      "sha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "bytes": 150048
+    },
+    "tests/fixtures/media/valid.png": {
+      "sha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5",
+      "bytes": 89
+    },
+    "backend/target/tourism-0.1.0.jar": {
+      "sha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+      "bytes": 33973689
+    },
+    "miniprogram/app.js": {
+      "sha256": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+      "bytes": 210
+    },
+    "miniprogram/app.json": {
+      "sha256": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+      "bytes": 1578
+    },
+    "miniprogram/utils/session.js": {
+      "sha256": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+      "bytes": 656
+    },
+    "miniprogram/pages/auth/index.js": {
+      "sha256": "3e91eff6682e29b400ea5434297a7951f86f900f355e402b2d13773857be18b6",
+      "bytes": 814
+    },
+    "admin/src/api.js": {
+      "sha256": "8be863341421bca567e6a2a5e6cdc5f475fbbd38a84f76b116c0e70d7d9b7800",
+      "bytes": 1119
+    },
+    "admin/src/App.vue": {
+      "sha256": "3e2feef94d580746b028339213dc328e701161594b544f9911cbcfc1559d642d",
+      "bytes": 27212
+    },
+    "admin/vite.config.js": {
+      "sha256": "4188b0d94e1c5bced85c9759827ef5a4a65c3b51fe09be8d1ff54c5985160f40",
+      "bytes": 258
+    },
+    ".gitattributes": {
+      "sha256": "a65398f22933fe4cbe8a2eb130d6ad5ea69ac4330e0b6eb879e1fa8fa7b66cd5",
+      "bytes": 117
+    },
+    "scripts/.gitattributes": {
+      "sha256": "02cbec2890151830190ce03c2f1bfb9403b39c11e8259bf3eaeb98a54dc6a475",
+      "bytes": 302
+    },
+    "tests/.gitattributes": {
+      "sha256": "c1e2fb9830b4a2bdd94ff30272401a3a6afe457f46b8f6a4bfe1348e94e5cfd7",
+      "bytes": 589
+    },
+    "验收记录/.gitattributes": {
+      "sha256": "b3225fa23233d38c5ee972be01146dcba399a62af6e0edb08e1bb02aeaecd278",
+      "bytes": 302
+    },
+    "验收记录/脚本快照/T40_生命周期_20261022/demo_environment.py": {
+      "sha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+      "bytes": 29209
+    },
+    "验收记录/脚本快照/T40_生命周期_20261022/t40_demo.py": {
+      "sha256": "890c291f8d827d3226d3d91225b3df965c3234e1d383a437b90dcfe22f6a9ba6",
+      "bytes": 10546
+    },
+    "C:\\毕业设计\\开发文档\\26_本机部署与运行说明.md": {
+      "sha256": "6359d94d67e31c170b66b667c4934df504f428b4229fca6e93c284550ceef525",
+      "bytes": 5124
+    },
+    "C:\\毕业设计\\开发文档\\27_用户与后台操作手册.md": {
+      "sha256": "7e0fc75252e60f774d9ac7fba5e99e0b1265de898a3ecfb5ea9631388b766fb8",
+      "bytes": 6873
+    },
+    "C:\\毕业设计\\开发文档\\28_系统测试报告.md": {
+      "sha256": "7d61f7254c7d0386ba608528e632dfd5cf04b015b30b42525e91a17e260e570c",
+      "bytes": 10602
+    },
+    "C:\\毕业设计\\开发文档\\29_演示流程与可重置数据说明.md": {
+      "sha256": "22084451a9334c942766a1b55d3b99b5edc27fb67c6b081743b190e677f996f4",
+      "bytes": 8511
+    },
+    "tests/t40_finalize.py": {
+      "sha256": "e262a2c7a6b391e1120f62890f9ceb97e0b7d31eb464874c59bbd4976f345457",
+      "bytes": 4913
+    }
+  },
+  "documentationReview": {
+    "files": "26至29最终冻结文本",
+    "tcMatrix": {
+      "TC01": "直接",
+      "TC02": "直接",
+      "TC03": "直接",
+      "TC04": "部分",
+      "TC05": "直接",
+      "TC06": "直接",
+      "TC07": "直接",
+      "TC08": "直接",
+      "TC09": "直接",
+      "TC10": "直接",
+      "TC11": "直接",
+      "TC12": "直接",
+      "TC13": "直接",
+      "TC14": "直接",
+      "TC15": "直接",
+      "TC16": "部分",
+      "TC17": "直接",
+      "TC18": "直接",
+      "TC19": "直接",
+      "TC20": "直接",
+      "TC21": "直接",
+      "TC22": "直接",
+      "TC23": "直接",
+      "TC24": "直接",
+      "TC25": "直接",
+      "TC26": "直接",
+      "TC27": "直接",
+      "TC28": "部分",
+      "TC29": "部分",
+      "TC30": "部分",
+      "TC31": "部分",
+      "TC32": "直接",
+      "TC33": "直接",
+      "TC34": "直接",
+      "TC35": "直接",
+      "TC36": "直接",
+      "TC37": "直接",
+      "TC38": "直接",
+      "TC39": "直接",
+      "TC40": "直接",
+      "TC41": "直接",
+      "TC42": "部分",
+      "TC43": "直接",
+      "TC44": "部分"
+    },
+    "classificationCounts": {
+      "direct": 36,
+      "partial": 8,
+      "pendingCases": 0,
+      "total": 44
+    },
+    "scope": "证据等级不是全场景通过率；TC44部分覆盖且首次使用者子项仍待验",
+    "localLinks": [
+      {
+        "document": "26_本机部署与运行说明.md",
+        "label": "21运行记录",
+        "target": "C:\\毕业设计\\开发文档\\21_M6本地主库重建与启动验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "26_本机部署与运行说明.md",
+        "label": "25备份恢复说明",
+        "target": "C:\\毕业设计\\开发文档\\25_T39非空订单成套备份与恢复验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "26_本机部署与运行说明.md",
+        "label": "29独立演示说明",
+        "target": "C:\\毕业设计\\开发文档\\29_演示流程与可重置数据说明.md",
+        "exists": true
+      },
+      {
+        "document": "27_用户与后台操作手册.md",
+        "label": "29说明",
+        "target": "C:\\毕业设计\\开发文档\\29_演示流程与可重置数据说明.md",
+        "exists": true
+      },
+      {
+        "document": "27_用户与后台操作手册.md",
+        "label": "26说明",
+        "target": "C:\\毕业设计\\开发文档\\26_本机部署与运行说明.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "26部署说明",
+        "target": "C:\\毕业设计\\开发文档\\26_本机部署与运行说明.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "16记录",
+        "target": "C:\\毕业设计\\开发文档\\16_M1收尾验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "17记录",
+        "target": "C:\\毕业设计\\开发文档\\17_M2实现与验收跟进记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "18记录",
+        "target": "C:\\毕业设计\\开发文档\\18_M3实现与验收跟进记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "19记录",
+        "target": "C:\\毕业设计\\开发文档\\19_M4地图与音频实现与验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "20记录",
+        "target": "C:\\毕业设计\\开发文档\\20_M5社区推荐与统计实现与验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "22记录",
+        "target": "C:\\毕业设计\\开发文档\\22_T36全接口契约与权限验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "23记录",
+        "target": "C:\\毕业设计\\开发文档\\23_T37跨端回归与真机验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "24记录",
+        "target": "C:\\毕业设计\\开发文档\\24_T38本机性能与并发正确性验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "25记录",
+        "target": "C:\\毕业设计\\开发文档\\25_T39非空订单成套备份与恢复验收记录.md",
+        "exists": true
+      },
+      {
+        "document": "28_系统测试报告.md",
+        "label": "29演示说明",
+        "target": "C:\\毕业设计\\开发文档\\29_演示流程与可重置数据说明.md",
+        "exists": true
+      },
+      {
+        "document": "29_演示流程与可重置数据说明.md",
+        "label": "27手册",
+        "target": "C:\\毕业设计\\开发文档\\27_用户与后台操作手册.md",
+        "exists": true
+      }
+    ]
+  },
+  "independentImageInspection": [
+    {
+      "file": "T40_取消后本人订单_20261023T135547+0800-5d1d7802.png",
+      "sha256": "c4ee8102b9997d5e7b942d15b81e9bfca6a696a2776a90875558ec710b6d8799",
+      "width": 353,
+      "height": 762,
+      "inspection": "independently viewed via view_image",
+      "visible": "本人列表有DEMO山海客栈49元/2晚和DEMO坊巷12元两张已取消订单；手机号仅末四位。"
+    },
+    {
+      "file": "T40_取消后统计_20261023T135547+0800-5d1d7802.png",
+      "sha256": "27d36aae65d2506c99459efa498ff972549df5a5b83039b8d8045d1b0824adc4",
+      "width": 65536,
+      "height": 4292542531,
+      "inspection": "independently viewed via view_image",
+      "visible": "与确认后PNG相同，仅筛选区；不能独立验证金额变更。"
+    },
+    {
+      "file": "T40_合成音频进度_20261023T135547+0800-5d1d7802.png",
+      "sha256": "d3b147f0b1ecb718cb6cfd972ce4485ee4957d2e000a8f88614c9feb5af394cf",
+      "width": 353,
+      "height": 762,
+      "inspection": "independently viewed via view_image",
+      "visible": "控件显示DEMO合成讲解、0:00/0:25及非真实票证提示；不证明16秒播放进度。"
+    },
+    {
+      "file": "T40_后台审核_20261023T135547+0800-5d1d7802.png",
+      "sha256": "c99044290bff69a08747df3e068508b4f652a9c252a01e268951473ab1449db4",
+      "width": 65536,
+      "height": 4292542531,
+      "inspection": "independently viewed via view_image",
+      "visible": "审核详情直接可见DEMO手册复现游记、演示游客A、v3、已发布和正文。"
+    },
+    {
+      "file": "T40_审核后社区_20261023T135547+0800-5d1d7802.png",
+      "sha256": "01a125b6e58f4779b0d9c0d919a45775626d7cb91625bc625c8f7ea8b09016c2",
+      "width": 353,
+      "height": 762,
+      "inspection": "independently viewed via view_image",
+      "visible": "公开社区显示DEMO手册复现游记、演示游客A及合成内容说明。"
+    },
+    {
+      "file": "T40_手选地图路线_20261023T135547+0800-5d1d7802.png",
+      "sha256": "675239a8d818d224685bd63f9b97f4339a66e6d0dec8fd6eaceceae954f141f7",
+      "width": 353,
+      "height": 762,
+      "inspection": "independently viewed via view_image",
+      "visible": "显示地图选点起点、GCJ02说明、DEMO目标和规划按钮；地图有线段但结果617米/8分钟与OSRM文字不在图内。"
+    },
+    {
+      "file": "T40_游记发布持久态_20261023T135547+0800-5d1d7802.png",
+      "sha256": "3ab4707a533e95f011056419d4d5ae31eb12a0f556de75376e0f3a2ed7611eda",
+      "width": 65536,
+      "height": 4292542531,
+      "inspection": "independently viewed via view_image",
+      "visible": "已发布筛选列表显示同标题、游客A及v3，不依赖瞬时toast。"
+    },
+    {
+      "file": "T40_确认后统计_20261023T135547+0800-5d1d7802.png",
+      "sha256": "27d36aae65d2506c99459efa498ff972549df5a5b83039b8d8045d1b0824adc4",
+      "width": 65536,
+      "height": 4292542531,
+      "inspection": "independently viewed via view_image",
+      "visible": "仅顶部菜单/日期筛选区；金额卡片未入画。与取消后统计PNG字节完全相同。"
+    }
+  ],
+  "statisticsTextReview": {
+    "confirmed": {
+      "createdOrders": 1,
+      "everConfirmedCents": 1200,
+      "currentEffectiveCents": 1200
+    },
+    "cancelled": {
+      "createdOrders": 2,
+      "everConfirmedCents": 1200,
+      "currentEffectiveCents": 0
+    },
+    "provenance": "root browser body text snapshots, independently read and compared; not reviewer browser replay",
+    "pngByteIdentical": true
+  },
+  "auditInterpreter": {
+    "path": "C:\\Users\\15987\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "python": "3.12.14",
+    "bytecodeWritesDisabled": true
+  },
+  "executedRootInterpreter": {
+    "path": "C:\\Users\\15987\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "python": "3.12.14",
+    "cryptography": "50.0.2",
+    "basis": "root verified environment and manual; actual launcher selects same interpreter",
+    "pathPythonIsDifferent": "3.14.6/cryptography50.0.1 is a prior extra unit environment, not this root demo execution interpreter"
+  },
+  "deliveryFinalizerReview": {
+    "path": "tests/t40_finalize.py",
+    "inspection": "independently read source only; not executed by reviewer",
+    "scope": "checks staged Git bytes, local document links/44 TC identifiers, frozen evidence counts and execution snapshots, known formal credential strings of length>=12, read-only main HTTP200; writes a separate delivery summary JSON",
+    "limitation": "not new business scenarios; not a general secret scanner; only known long values are checked. Final root execution and its staged-byte manifest occur after this audit and are not independently signed here.",
+    "acyclicEvidenceBoundary": "The later T40_交付核对_20261023.json may hash this audit. This audit excludes that later/mutable delivery summary to avoid a cyclic hash dependency."
+  }
+}

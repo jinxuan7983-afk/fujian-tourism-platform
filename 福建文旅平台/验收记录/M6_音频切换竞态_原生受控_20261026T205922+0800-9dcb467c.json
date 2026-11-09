@@ -1,0 +1,1273 @@
+{
+  "runId": "20261026T205922+0800-9dcb467c",
+  "at": "2026-10-26T12:59:25.972Z",
+  "complete": true,
+  "scope": "Native audio switching during held recovery HTTP; fictional tracks, genuine partial TCP close; not natural expiry, backend asset security or phone acceptance",
+  "checks": [
+    {
+      "name": "官方CLI成功打开本轮独立副本",
+      "passed": true
+    },
+    {
+      "name": "执行组件与生产源码原字节一致",
+      "passed": true
+    },
+    {
+      "name": "success：真实原生错误已发起且恢复HTTP仍等待",
+      "passed": true
+    },
+    {
+      "name": "success：切换后的B已真实播放而旧恢复尚未发送",
+      "passed": true,
+      "evidence": {
+        "currentTime": 1.16,
+        "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success"
+      }
+    },
+    {
+      "name": "success：迟到恢复HTTP实际结算",
+      "passed": true,
+      "evidence": {
+        "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "success：迟到恢复不改写或停止当前B",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "currentId": "b",
+          "recovering": false,
+          "playing": true,
+          "notice": "",
+          "sameOld": false,
+          "sameCurrent": true,
+          "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+          "currentTime": 1.16,
+          "paused": false,
+          "events": [
+            {
+              "type": "old-error",
+              "at": 1793019581363
+            }
+          ],
+          "responses": [
+            {
+              "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+              "settled": "resolved"
+            }
+          ]
+        },
+        "after": {
+          "currentId": "b",
+          "recovering": false,
+          "playing": true,
+          "notice": "",
+          "sameOld": false,
+          "sameCurrent": true,
+          "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+          "currentTime": 2.570666666666667,
+          "paused": false,
+          "events": [
+            {
+              "type": "old-error",
+              "at": 1793019581363
+            }
+          ],
+          "responses": [
+            {
+              "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+              "settled": "resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "not-found：真实原生错误已发起且恢复HTTP仍等待",
+      "passed": true
+    },
+    {
+      "name": "not-found：切换后的B已真实播放而旧恢复尚未发送",
+      "passed": true,
+      "evidence": {
+        "currentTime": 1.072000000000001,
+        "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found"
+      }
+    },
+    {
+      "name": "not-found：迟到恢复HTTP实际结算",
+      "passed": true,
+      "evidence": {
+        "requestId": "2a9bb1b9-60b9-46d3-b7f0-c301db11f9d6",
+        "settled": "rejected",
+        "code": "NOT_FOUND",
+        "statusCode": 404
+      }
+    },
+    {
+      "name": "not-found：迟到恢复不改写或停止当前B",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "currentId": "b",
+          "recovering": false,
+          "playing": true,
+          "notice": "",
+          "sameOld": false,
+          "sameCurrent": true,
+          "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+          "currentTime": 1.072000000000001,
+          "paused": false,
+          "events": [
+            {
+              "type": "old-error",
+              "at": 1793019590182
+            }
+          ],
+          "responses": [
+            {
+              "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+              "settled": "resolved"
+            }
+          ]
+        },
+        "after": {
+          "currentId": "b",
+          "recovering": false,
+          "playing": true,
+          "notice": "",
+          "sameOld": false,
+          "sameCurrent": true,
+          "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+          "currentTime": 2.650666666666668,
+          "paused": false,
+          "events": [
+            {
+              "type": "old-error",
+              "at": 1793019590182
+            }
+          ],
+          "responses": [
+            {
+              "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+              "settled": "resolved"
+            },
+            {
+              "requestId": "2a9bb1b9-60b9-46d3-b7f0-c301db11f9d6",
+              "settled": "rejected",
+              "code": "NOT_FOUND",
+              "statusCode": 404
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "全部业务请求为本轮匿名回环夹具",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+      "phase": "",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:59:36.111Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T12:59:36.111Z",
+      "kind": "initial",
+      "finishedAt": "2026-10-26T12:59:36.112Z"
+    },
+    {
+      "id": "32144969-9e48-4219-807a-031764a26bc1",
+      "phase": "success",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:59:37.395Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T12:59:37.395Z",
+      "kind": "initial",
+      "finishedAt": "2026-10-26T12:59:37.397Z"
+    },
+    {
+      "id": "9819ebb7-a76b-4211-91a1-1ae177d877b7",
+      "phase": "success",
+      "path": "/audio/a-original.mp3",
+      "at": "2026-10-26T12:59:41.069Z",
+      "authorizationPresent": false,
+      "fault": "partial-body-close",
+      "bytesHandedToSocket": 8192,
+      "releasedAt": "2026-10-26T12:59:41.084Z",
+      "closedAt": "2026-10-26T12:59:41.346Z"
+    },
+    {
+      "id": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+      "phase": "success",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:59:41.355Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T12:59:43.043Z",
+      "kind": "success",
+      "finishedAt": "2026-10-26T12:59:43.044Z"
+    },
+    {
+      "id": "db655be3-ebdf-4326-8c6e-73c0e038d6ef",
+      "phase": "success",
+      "path": "/audio/b-original.mp3",
+      "at": "2026-10-26T12:59:41.432Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "bytesHandedToSocket": 150048,
+      "finishedAt": "2026-10-26T12:59:41.433Z"
+    },
+    {
+      "id": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+      "phase": "not-found",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:59:46.306Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-10-26T12:59:46.306Z",
+      "kind": "initial",
+      "finishedAt": "2026-10-26T12:59:46.307Z"
+    },
+    {
+      "id": "4ffe8097-5263-431c-86b9-b722ffe9286e",
+      "phase": "not-found",
+      "path": "/audio/a-original.mp3",
+      "at": "2026-10-26T12:59:49.758Z",
+      "authorizationPresent": false,
+      "fault": "partial-body-close",
+      "bytesHandedToSocket": 8192,
+      "releasedAt": "2026-10-26T12:59:49.913Z",
+      "closedAt": "2026-10-26T12:59:50.163Z"
+    },
+    {
+      "id": "2a9bb1b9-60b9-46d3-b7f0-c301db11f9d6",
+      "phase": "not-found",
+      "path": "/api/v1/spots/fixture/audios",
+      "at": "2026-10-26T12:59:50.176Z",
+      "authorizationPresent": false,
+      "status": 404,
+      "releasedAt": "2026-10-26T12:59:51.389Z",
+      "kind": "not-found",
+      "finishedAt": "2026-10-26T12:59:51.390Z"
+    },
+    {
+      "id": "6ca43a32-5e53-4219-94d4-fe73e8544a0d",
+      "phase": "not-found",
+      "path": "/audio/b-original.mp3",
+      "at": "2026-10-26T12:59:50.290Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "bytesHandedToSocket": 150048,
+      "finishedAt": "2026-10-26T12:59:50.291Z"
+    }
+  ],
+  "samples": [
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:41.088Z",
+      "currentId": "a",
+      "recovering": false,
+      "playing": false,
+      "notice": "",
+      "sameOld": true,
+      "sameCurrent": false,
+      "src": "http://127.0.0.1:9442/audio/a-original.mp3?phase=success",
+      "currentTime": 0,
+      "paused": true,
+      "events": [],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:41.245Z",
+      "currentId": "a",
+      "recovering": false,
+      "playing": false,
+      "notice": "",
+      "sameOld": true,
+      "sameCurrent": false,
+      "src": "http://127.0.0.1:9442/audio/a-original.mp3?phase=success",
+      "currentTime": 0,
+      "paused": true,
+      "events": [],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:41.401Z",
+      "currentId": "a",
+      "recovering": true,
+      "playing": false,
+      "notice": "正在重新获取音频…",
+      "sameOld": true,
+      "sameCurrent": false,
+      "src": "http://127.0.0.1:9442/audio/a-original.mp3?phase=success",
+      "currentTime": 0,
+      "paused": true,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:41.592Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:41.750Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.010666666666666666,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:41.917Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.010666666666666666,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:42.084Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.2,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:42.240Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.36,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:42.401Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.52,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:42.556Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.68,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:42.711Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 0.832,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:42.878Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 1,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:43.042Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 1.16,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:43.049Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 1.1706666666666667,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "success",
+      "at": "2026-10-26T12:59:44.457Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=success",
+      "currentTime": 2.570666666666667,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019581363
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:49.917Z",
+      "currentId": "a",
+      "recovering": false,
+      "playing": false,
+      "notice": "",
+      "sameOld": true,
+      "sameCurrent": false,
+      "src": "http://127.0.0.1:9442/audio/a-original.mp3?phase=not-found",
+      "currentTime": 0,
+      "paused": true,
+      "events": [],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:50.087Z",
+      "currentId": "a",
+      "recovering": false,
+      "playing": false,
+      "notice": "",
+      "sameOld": true,
+      "sameCurrent": false,
+      "src": "http://127.0.0.1:9442/audio/a-original.mp3?phase=not-found",
+      "currentTime": 0,
+      "paused": true,
+      "events": [],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:50.244Z",
+      "currentId": "a",
+      "recovering": true,
+      "playing": false,
+      "notice": "正在重新获取音频…",
+      "sameOld": true,
+      "sameCurrent": false,
+      "src": "http://127.0.0.1:9442/audio/a-original.mp3?phase=not-found",
+      "currentTime": 0,
+      "paused": true,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:50.427Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 0.1120000000000001,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:50.585Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 0.261333333333333,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:50.742Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 0.4213333333333331,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:50.902Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 0.5813333333333333,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:51.061Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 0.7413333333333334,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:51.220Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 0.9013333333333335,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:51.388Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 1.072000000000001,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:51.394Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 1.072000000000001,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:51.557Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 1.232000000000001,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "2a9bb1b9-60b9-46d3-b7f0-c301db11f9d6",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        }
+      ]
+    },
+    {
+      "phase": "not-found",
+      "at": "2026-10-26T12:59:52.970Z",
+      "currentId": "b",
+      "recovering": false,
+      "playing": true,
+      "notice": "",
+      "sameOld": false,
+      "sameCurrent": true,
+      "src": "http://127.0.0.1:9442/audio/b-original.mp3?phase=not-found",
+      "currentTime": 2.650666666666668,
+      "paused": false,
+      "events": [
+        {
+          "type": "old-error",
+          "at": 1793019590182
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "32869b77-59c5-4f76-aba1-b1d6b0dfa57a",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "32144969-9e48-4219-807a-031764a26bc1",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "92711ed3-8da4-449a-9648-b5bb50444ef9",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "d91c6d65-0f9b-4256-9ebd-22e7bf0c641b",
+          "settled": "resolved"
+        },
+        {
+          "requestId": "2a9bb1b9-60b9-46d3-b7f0-c301db11f9d6",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_音频切换竞态_success_20261026T205922+0800-9dcb467c.png",
+      "sha256": "f015df4139100a98a91ec829dae33fdcc1f3560bb19729fab8036ea17d93f859"
+    },
+    {
+      "file": "M6_音频切换竞态_not-found_20261026T205922+0800-9dcb467c.png",
+      "sha256": "2bba9651be6ee6446473e1c8b946297a0375bb72a24c0a45af8d65d0b881354f"
+    }
+  ],
+  "sourceFiles": {
+    "tests/audio_switch_race.cjs": "b19dd56831eb10a34a1441221032e213b34d1308327ff2f6263330e2a07cfd55",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b"
+  },
+  "fixtureMedia": {
+    "bytes": 150048,
+    "sha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "source": "Existing self-authored synthetic demonstration track; reused for both fictional labels"
+  },
+  "httpPort": 9442,
+  "automationPort": 9443,
+  "privateCopyFiles": {
+    "app.js": "6d6c8f8d5e78d1004351fdbe4af36dc5e4afa5a3a13327b37aece87930b17093",
+    "app.json": "1840ba13cb526f13af299c410a6a220a13c4a69e8f9b117ccaa3cb80a67d5a4c",
+    "project.config.json": "462d897dd74555dd6d564516455250472d5a3f4b35efb1b31cb41620bdc41fba",
+    "utils/api.js": "bb58c931c5e07606120477c4949d64a6ee2465660219fd6763993d66be4837f9",
+    "utils/session.js": "6301a148af210a2595afcfdc3966ad8ca7e0683b2ff24be854184e6dfcbe5c23",
+    "components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "pages/audio-race/index.js": "7c252012f2eb1cfc086696d9a6836dcebc1f520a5dcacb0d6be5929a3cae7643",
+    "pages/audio-race/index.json": "d078ab3dc8b6b3ffddc7c0178a91c718589931aac6e03f78eab2ce97a71383e7",
+    "pages/audio-race/index.wxml": "57e43f247684c0b70558f8bfcf235009a105684c5582a4f89a88a0ddcfdea572"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.4",
+  "ownedWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-26T12:59:54.836Z"
+}

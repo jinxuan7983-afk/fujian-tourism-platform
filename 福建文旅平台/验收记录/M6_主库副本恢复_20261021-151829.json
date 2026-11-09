@@ -1,0 +1,149 @@
+{
+  "at": "2026-10-21T15:18:29.937958+08:00",
+  "scope": "offline recovery copy only; original directory and 3306/3307 remain untouched",
+  "checks": [
+    {
+      "name": "来源严格限制在本项目独立MySQL目录",
+      "passed": true
+    },
+    {
+      "name": "原3307离线且恢复端口独立可用",
+      "passed": true
+    },
+    {
+      "name": "恢复副本为新目录",
+      "passed": true
+    },
+    {
+      "name": "副本逐文件SHA256与原目录一致",
+      "passed": true,
+      "evidence": {
+        "files": 215
+      }
+    },
+    {
+      "name": "存在普通重做日志且格式一致",
+      "passed": true
+    },
+    {
+      "name": "只在副本隔离不同日志头的旧文件，未删除",
+      "passed": true,
+      "evidence": {
+        "retainedNewest": "#ib_redo23",
+        "quarantined": [
+          "#ib_redo10",
+          "#ib_redo11",
+          "#ib_redo12",
+          "#ib_redo24_tmp",
+          "#ib_redo25_tmp",
+          "#ib_redo26_tmp",
+          "#ib_redo27_tmp",
+          "#ib_redo28_tmp",
+          "#ib_redo29_tmp",
+          "#ib_redo30_tmp",
+          "#ib_redo31_tmp",
+          "#ib_redo32_tmp",
+          "#ib_redo33_tmp",
+          "#ib_redo34_tmp",
+          "#ib_redo35_tmp",
+          "#ib_redo36_tmp",
+          "#ib_redo37_tmp",
+          "#ib_redo6",
+          "#ib_redo7",
+          "#ib_redo8",
+          "#ib_redo9"
+        ],
+        "observedHeaderGroup": "cdc838b4"
+      }
+    },
+    {
+      "name": "正常启动恢复副本且SQL只读，无force_recovery",
+      "passed": true
+    },
+    {
+      "name": "业务库现存表可枚举",
+      "passed": true
+    },
+    {
+      "name": "所有现存表CHECK TABLE均为OK",
+      "passed": true,
+      "evidence": {
+        "tables": 18
+      }
+    },
+    {
+      "name": "只读副本成功逻辑导出并保留校验值",
+      "passed": true,
+      "evidence": {
+        "bytes": 672045,
+        "sha256": "c48df2c3ea5fa4b44f6f205e7f5b399593a4b409d31e9a7c99bfe254663fb25a"
+      }
+    },
+    {
+      "name": "符合当前交接基线且没有缺失业务表",
+      "passed": false
+    },
+    {
+      "name": "原目录逐文件SHA256保持不变",
+      "passed": true
+    }
+  ],
+  "candidate": "C:\\Users\\15987\\AppData\\Local\\FujianTourismDev\\87f45bd7d60b\\mysql-data-recovered-20261021-151829",
+  "privateBackup": "C:\\毕业设计\\福建文旅平台\\.local\\backup\\recovery-20261021-151829",
+  "observedSchemas": [
+    "fujian_tourism",
+    "information_schema",
+    "mysql",
+    "performance_schema",
+    "sys"
+  ],
+  "observedTables": [
+    "activity",
+    "admin_user",
+    "app_user",
+    "article",
+    "auth_session",
+    "booking_order",
+    "file_asset",
+    "flyway_schema_history",
+    "operation_log",
+    "order_event",
+    "order_inventory",
+    "resource_tag",
+    "scenic_category",
+    "scenic_spot",
+    "scenic_tag",
+    "ticket_inventory",
+    "ticket_product",
+    "user_behavior"
+  ],
+  "tableCounts": {
+    "activity": 37,
+    "admin_user": 425,
+    "app_user": 345,
+    "article": 130,
+    "auth_session": 851,
+    "booking_order": 18,
+    "file_asset": 546,
+    "flyway_schema_history": 6,
+    "operation_log": 589,
+    "order_event": 38,
+    "order_inventory": 18,
+    "resource_tag": 12,
+    "scenic_category": 22,
+    "scenic_spot": 75,
+    "scenic_tag": 34,
+    "ticket_inventory": 31,
+    "ticket_product": 2,
+    "user_behavior": 179
+  },
+  "publishedSpots": [
+    "2\t联调示例·山海1号",
+    "3\t联调示例·山海2号",
+    "4\t联调示例·山海3号",
+    "289\tM2演示·山海门票1019124959"
+  ],
+  "dumpSha256": "c48df2c3ea5fa4b44f6f205e7f5b399593a4b409d31e9a7c99bfe254663fb25a",
+  "ownedProcessStopped": true,
+  "failure": "符合当前交接基线且没有缺失业务表"
+}

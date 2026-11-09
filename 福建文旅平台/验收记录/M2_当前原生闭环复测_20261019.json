@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-19T13:33:07.955Z",
+  "method": "Computer Use native input; official SDK only navigation and read-only observations; real HTTP and database",
+  "identityMode": "synthetic database fixture, not wx.login",
+  "wxApiMocked": false,
+  "httpMocked": false,
+  "checks": [
+    {
+      "name": "当前原生预订页显示1200分单价、2份24元且保留虚构联系人",
+      "pass": true
+    },
+    {
+      "name": "原生系统预订确认展示日期2份24元与演示说明",
+      "pass": true
+    },
+    {
+      "name": "真实PRICE_CHANGED后金额24变26元，联系人保留，等待再次确认",
+      "pass": true
+    },
+    {
+      "name": "新系统确认框显示26元而非旧24元",
+      "pass": true
+    },
+    {
+      "name": "取消26元重确认后订单数量不变，表单保留",
+      "pass": true
+    },
+    {
+      "name": "确认后只建一单2600分，进入待支付详情并按服务端时间倒计时",
+      "pass": true
+    },
+    {
+      "name": "P13待支付列表按allowedActions展示模拟支付和取消，联系电话脱敏",
+      "pass": true
+    },
+    {
+      "name": "P13支付原生确认包含景点票种日期2份26元与不扣款说明，未跳转详情",
+      "pass": true
+    },
+    {
+      "name": "P13支付后真实查询为CONFIRMED，仅保留取消按钮，catchtap不进入详情",
+      "pass": true
+    },
+    {
+      "name": "P13取消原生确认包含订单快照26元与释放演示库存说明",
+      "pass": true
+    },
+    {
+      "name": "P13取消后真实查询CANCELLED，两个动作按钮均消失且列表仍脱敏",
+      "pass": true
+    },
+    {
+      "name": "当前实际订单2600分、CREATE/DEMO_PAY/CANCEL各一次、明细RELEASED",
+      "pass": true
+    },
+    {
+      "name": "票价恢复1200分后重新打开详情仍为2600分快照，终态无支付倒计时",
+      "pass": true
+    },
+    {
+      "name": "P13真实滚动触发第二页，10条合并15条且无重复、hasMore=false",
+      "pass": true
+    },
+    {
+      "name": "原生状态轮选器筛选CANCELLED后重置第一页，10条均已取消且电话脱敏",
+      "pass": true
+    },
+    {
+      "name": "原备份会话已401失效，清除测试身份并返回游客状态",
+      "pass": true
+    }
+  ],
+  "orderNo": "T3bf63b8f7bcb4cfcb8db9f068131640e",
+  "expectedAmountCents": 2600,
+  "quantity": 2,
+  "originalSessionRestored": false,
+  "originalSessionWasInvalid": true,
+  "syntheticIdentityCleared": true,
+  "complete": true
+}

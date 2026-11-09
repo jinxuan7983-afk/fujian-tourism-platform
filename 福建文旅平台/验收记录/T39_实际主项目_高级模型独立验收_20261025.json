@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-10-24 16:08:59 UTC",
+  "reviewDate": "2026-10-25",
+  "reviewer": "独立验收子代理 /root/main_bundle_final_acceptance",
+  "decision": "PASS_WITH_SCOPE_LIMITS",
+  "passed": true,
+  "blockingFindings": [],
+  "scope": "T39 实际本地主项目停写成套备份、同机新实例恢复，以及 Windows 原子报告替换修复；不关闭 T39/M6 的其他验收门槛。",
+  "baseCommit": "41e851e005e8081f0bfdb0091d4994fa6e3b7d83",
+  "runId": "20261024T235951+0800-29e60c06",
+  "method": {
+    "directlyPerformed": [
+      "阅读当前驱动、backup_bundle、t39_restore.Instance、main_state及Job保护源码",
+      "阅读结束后的父/worker原件及两失败轮原件、私有诊断和源前后快照",
+      "独立使用hashlib核对备份载荷全集、媒体树、四配置、控制日志及报告摘要",
+      "对当前3307仅执行SELECT/SHOW读取身份与27表指纹，并与源前后快照比较",
+      "独立运行真实Windows文件共享锁测试3项",
+      "读取进程/端口与实际MySQL错误日志，执行主后端健康和管理端首页GET",
+      "读取Git索引，独立重算21项内容摘要、相对链接及已知私有密钥字串命中情况"
+    ],
+    "notPerformed": [
+      "未重新运行成套备份恢复生命周期",
+      "未重启隔离MySQL、未启停主服务、未写任何数据库",
+      "未修改源码或Git索引，未提交或推送"
+    ],
+    "lifecycleExitEvidence": "父进程实际terminal exit0由主代理读回后通知；本审查直接读取父complete=true/7项通过及父记录worker exit0/16项通过，并核对其报告与私有证据摘要。独立锁测试exit0由本审查直接取得。",
+    "writeScope": "除获准的.local独占锁测试fixture外，只写本独立验收JSON。"
+  },
+  "checks": {
+    "finishedParentAndWorker": true,
+    "allRecordedChecksPassed": true,
+    "parentWorkerDigest": true,
+    "manifestCompletionDigest": true,
+    "manifestFormat": true,
+    "everyBackupFileAndExactFileSet": true,
+    "beforeAfterAndBackupTables": true,
+    "fourConfigFilesByteExact": true,
+    "allPhysicalMediaByteExact": true,
+    "allFourteenMediaReferences": true,
+    "restoreStatusEvidence": true,
+    "restoredConnectionUsesIndependentPaths": true,
+    "currentDriverJarAndDependencies": true,
+    "controlLogDigestsAndRecordedExitCodes": true,
+    "readOnlyBundleVerifier": true,
+    "currentMainReadOnlyFingerprintUnchanged": true,
+    "currentSourceIdentityMatchesManifest": true,
+    "sourceAndTargetDatadirsIndependent": true,
+    "emptyUserAndOrderScope": true,
+    "finalPortState": true,
+    "targetMySQLNormalShutdownInActualErrorLog": true,
+    "targetBackendStartupAndProcessExitVerified": true
+  },
+  "independentEvidence": {
+    "parentReportSha256": "6de556fc98a1e0680477a0e53d92222121765fe2f0bb000a98ca635f36580e67",
+    "workerReportSha256": "0b77cc841b6a00ed5a961ae9e7191b8a21f692e9781e3cc42124333b42e31eee",
+    "manifestSha256": "cb46c7798eddf0895d176e48c172487a4ec7eba85928147729248a15c382eb28",
+    "beforeSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+    "afterSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+    "tableFingerprintSha256": "b093e30e8ef566182008b00c77fd9b67b1d14013019480caecb6d09ceebf557f",
+    "tables": 27,
+    "backupPayloadFiles": 111,
+    "physicalMedia": 106,
+    "activeMediaReferences": 14,
+    "configFiles": 4,
+    "counts": {
+      "activity": 2,
+      "admin_user": 1,
+      "app_user": 0,
+      "article": 2,
+      "auth_session": 6,
+      "booking_order": 0,
+      "file_asset": 14,
+      "flyway_schema_history": 10,
+      "hotel": 3,
+      "note_comment": 0,
+      "note_image": 0,
+      "note_like": 0,
+      "operation_log": 63,
+      "order_event": 0,
+      "order_inventory": 0,
+      "resource_tag": 4,
+      "room_inventory": 540,
+      "room_type": 6,
+      "scenic_audio": 3,
+      "scenic_category": 3,
+      "scenic_favorite": 0,
+      "scenic_spot": 11,
+      "scenic_tag": 16,
+      "ticket_inventory": 0,
+      "ticket_product": 0,
+      "travel_note": 0,
+      "user_behavior": 0
+    },
+    "ports": {
+      "3307": true,
+      "5173": true,
+      "8081": true,
+      "9800": false,
+      "18101": false
+    },
+    "controlLogs": [
+      {
+        "name": "Stop-Project.ps1-8a3a23.log",
+        "sha256": "ede3a0fc8560919b7c2a21db7337aa5cadb10e7ad822404479f7a8df85e26727",
+        "bytes": 160,
+        "recordedExitCode": 0,
+        "digestMatches": true
+      },
+      {
+        "name": "Start-Database.ps1-2db133.log",
+        "sha256": "f25a262d1dd954ebc5d080c7d7d3022160e5185d0456111c6a861deca6ca17c0",
+        "bytes": 191,
+        "recordedExitCode": 0,
+        "digestMatches": true
+      },
+      {
+        "name": "Stop-Database.ps1-370919.log",
+        "sha256": "60d3ffe456cc6277d09157ed9368af3493ee22141a5dddaf6c6514b784795025",
+        "bytes": 64,
+        "recordedExitCode": 0,
+        "digestMatches": true
+      },
+      {
+        "name": "Start-Project.ps1-3077c0.log",
+        "sha256": "ea0d2cfa048c3461417b89135ee1fc19ec39702fd1a1dd0cdca30572ecba46f9",
+        "bytes": 587,
+        "recordedExitCode": 0,
+        "digestMatches": true
+      }
+    ],
+    "targetLogs": [
+      {
+        "name": "actual_restore-mysql.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "name": "actual_restore-backend-12f5de.log",
+        "sha256": "c5a9373ef20c687d44e8dcc740152ad01217d099762b584c26e27d5d407f63b9",
+        "bytes": 4359
+      }
+    ],
+    "restoreStatusSha256": "deded2b0d7233d1c53310e493373487ea02db21919a34d14886fbf62dde0f112",
+    "sourceSha256": "4836ce31eaef6b9c745d1d9ad0ef1e682a6babff8fbe128d18e21897afdc1f5b",
+    "atomicHelperSha256": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "atomicTestsSha256": "a8786fa776a3ad7297325b8f6601d62a8ef5b5b73a64cb5fe0030e138bf3ae0e",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3"
+  },
+  "actualMySqlLog": {
+    "relativeToTargetData": "Leon.err",
+    "sha256": "790f9ebe89ca2f68a53a959ab78436b72b7b0bd15fd495b186f127bb5bef1380",
+    "bytes": 2678,
+    "normalShutdownAtUtc": "2026-10-24T16:00:51.869851Z",
+    "shutdownCompleteAtUtc": "2026-10-24T16:00:53.092165Z",
+    "port": 9800
+  },
+  "finalProcesses": {
+    "priorMysqlPids": [],
+    "isolatedProcesses": [],
+    "listeners": [
+      {
+        "executable": "D:\\Program Files\\MySQL\\MySQL Server 26.7\\bin\\mysqld.exe",
+        "pid": 23032,
+        "port": 3307,
+        "processName": "mysqld.exe",
+        "address": "127.0.0.1"
+      },
+      {
+        "executable": "D:\\Program Files\\Java\\jdk-21.0.12\\bin\\java.exe",
+        "pid": 14028,
+        "port": 8081,
+        "processName": "java.exe",
+        "address": "127.0.0.1"
+      },
+      {
+        "executable": "D:\\Program Files\\nodejs\\node.exe",
+        "pid": 23608,
+        "port": 5173,
+        "processName": "node.exe",
+        "address": "127.0.0.1"
+      }
+    ],
+    "targetBackendPid": 11196,
+    "targetBackendPidAbsent": true
+  },
+  "mainHttpReadOnlyChecks": {
+    "5173": {
+      "status": 200,
+      "bodyBytes": 438
+    },
+    "8081": {
+      "status": 200,
+      "bodyBytes": 15,
+      "statusValue": "UP"
+    }
+  },
+  "atomicRepair": {
+    "reviewedSha256": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "assessment": "仅对Windows PermissionError且winerror为5/32/33重试同一个已完成临时文件；最多41次替换尝试、40次25ms退避；持续失败仍抛出并保留旧完整文件和临时文件。未放宽备份/恢复断言。",
+    "independentNativeTest": {
+      "command": "python -B -X utf8 tests/test_atomic_report.py",
+      "testSha256": "a8786fa776a3ad7297325b8f6601d62a8ef5b5b73a64cb5fe0030e138bf3ae0e",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3,
+      "durationSeconds": 1.224,
+      "cases": [
+        "常规原子替换",
+        "真实Windows拒绝delete-sharing的读句柄在写入中释放",
+        "持续拒绝替换时有界失败、原文件保持且临时文件保留"
+      ]
+    },
+    "preservedBeforeAfterLogs": {
+      "before": {
+        "sha256": "78a1c1ba2c5a920591136075070944d7e57554e9b209f95d77bdb81f4fb4a0fa",
+        "passed": 1,
+        "failures": 1,
+        "errors": 1
+      },
+      "after": {
+        "sha256": "31410286438a7dbc89e04d8914382d54e09c69117a59b1a5e7e553c18e8877ed",
+        "passed": 3,
+        "failures": 0,
+        "errors": 0
+      }
+    },
+    "sourceReviewFindings": []
+  },
+  "historicalFailures": [
+    {
+      "runId": "20261024T162136+0800-3f2777fb",
+      "acceptedAsSuccess": false,
+      "directOriginalEvidence": "父private诊断直接记录读取done.stdout时None引发AttributeError；父报告未进入备份完成项，worker仅目标监听身份就绪。源before/after完全一致，主服务恢复检查通过。",
+      "encodingEvidenceAttribution": "UTF-8无法解码byte0xb1的原stderr由主代理引用其exec14282工具输出告知，本审查未直接取得该旧终端输出；不将交接描述冒称独立现场读取。当前显式UTF8输出/严格解码及目录校验源码、真实路径编码核验JSON已独立读取。",
+      "parentDiagnosticSha256": "054a8937d7e954d42186e8c67c750c01e12dd4e166bc3be13ee826285570c4a0",
+      "sourceBeforeAfterSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+    },
+    {
+      "runId": "20261024T162421+0800-ed2daa68",
+      "acceptedAsSuccess": false,
+      "directOriginalEvidence": "备份和恢复指纹通过，前三类资源API/封面通过；worker private诊断明确在activities列表check的save→os.replace抛WinError5。被保留临时原件中该列表检查为true，故非活动业务断言失败。恢复实例关库及主服务恢复、源before/after一致检查通过。",
+      "workerDiagnosticSha256": "7abbbdece3b11044e0af41b377d3306076fd5786bafbbcf33f7b5de89e0e5cd4",
+      "preservedTemporaryOriginalSha256": "988e9d917394cd3f7805f5c3b6971829dc09977a41fbdea01592d964d13635e9",
+      "sourceBeforeAfterSha256": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915"
+    }
+  ],
+  "reviewerDiagnosticCorrection": {
+    "initialAuditExitCode": 1,
+    "reason": "本审查首次只读脚本错误地在MySQL空stdout中查关库标记，并把Java优雅关闭日志当作预期，因此两个附加日志断言为false；其余20项均为true。",
+    "resolution": "随后直接查目标data/Leon.err确认Normal shutdown及Shutdown complete；后端启动日志与原PID消失、18101关闭支持已终止。该脚本诊断已纠正，不计为产品或本轮恢复失败，不宣称JVM优雅退出。"
+  },
+  "documentReview": {
+    "documents": [
+      "开发文档/00_文档导航与设计基线.md V0.28",
+      "开发文档/08_开发任务与验收清单.md V0.25 §19",
+      "开发文档/34_T39实际主项目成套备份与恢复验收.md V1.0"
+    ],
+    "numbersAndScopeConsistent": true,
+    "notes": [
+      "27表、4配置、106物理媒体、14有效引用、111备份载荷数与独立复算一致。",
+      "11/3/2/2四类资源、18次封面响应的表述正确区分素材复用。",
+      "父7项、worker16项、原生锁3项分别记录，不合并为新的TC场景。",
+      "零用户/零订单、同机26.7/Java21、未做异机/域名/HTTPS/真机的边界保留。",
+      "两失败轮及原始快照有链接；未把诊断轮计为正式成功。"
+    ]
+  },
+  "stagedReview": {
+    "auditedAt": "2026-10-25T00:07:32.785675+08:00",
+    "baseCommit": "41e851e005e8081f0bfdb0091d4994fa6e3b7d83",
+    "stagedFileCount": 21,
+    "stagedManifestSha256": "d9945389fc5d294f92c7290b2e60d45821aa8d756a67b17b8199d046d10688a2",
+    "allStagedBytesMatch": true,
+    "files": [
+      {
+        "path": "开发文档/.gitattributes",
+        "sha256": "7f89ac0fdbe053834255336c79971d2519173309ff58cd3f7e5ec40a51d4eb24",
+        "bytes": 837,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "开发文档/00_文档导航与设计基线.md",
+        "sha256": "1417cdff9847b0d6f7239b96213c58894862e9d186565087e6b02171b76c91ee",
+        "bytes": 21757,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "开发文档/08_开发任务与验收清单.md",
+        "sha256": "238d3f010ed03c0e9d6b3283b239a64b71c2b318b8c10de74e5af126b8aad45a",
+        "bytes": 56736,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "开发文档/34_T39实际主项目成套备份与恢复验收.md",
+        "sha256": "14ece7c2cc6fbd1c4b5e7f79f0b20e0e8e627e17f30d92ceeac35dae4d1e2015",
+        "bytes": 8014,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/scripts/demo_environment.py",
+        "sha256": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+        "bytes": 29701,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/tests/.gitattributes",
+        "sha256": "db91d636bde9ccc0aaff0af9eab08f39fa5f80743d85ef0b7ee8558e1e1a9007",
+        "bytes": 1255,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/tests/t39_main_bundle.py",
+        "sha256": "4836ce31eaef6b9c745d1d9ad0ef1e682a6babff8fbe128d18e21897afdc1f5b",
+        "bytes": 14644,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/tests/test_atomic_report.py",
+        "sha256": "a8786fa776a3ad7297325b8f6601d62a8ef5b5b73a64cb5fe0030e138bf3ae0e",
+        "bytes": 3041,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_原子报告_修复前_20261024.txt",
+        "sha256": "78a1c1ba2c5a920591136075070944d7e57554e9b209f95d77bdb81f4fb4a0fa",
+        "bytes": 1872,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_原子报告_修复后_20261024.txt",
+        "sha256": "31410286438a7dbc89e04d8914382d54e09c69117a59b1a5e7e553c18e8877ed",
+        "bytes": 424,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_配置路径编码核验_20261024.json",
+        "sha256": "3ccd0554ef7f482e2481e48fab85710c1fa990c8e244152928a01c106ea540cb",
+        "bytes": 368,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_报告替换失败临时原件_20261024.json",
+        "sha256": "988e9d917394cd3f7805f5c3b6971829dc09977a41fbdea01592d964d13635e9",
+        "bytes": 3800,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_成套备份_20261024T162136+0800-3f2777fb.json",
+        "sha256": "177cfc34aaac1de5d011ae7062d493940ec7c0b21fd64a8ed71341a42f833d68",
+        "bytes": 4693,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_隔离恢复_20261024T162136+0800-3f2777fb.json",
+        "sha256": "5943e61b14040db38e24305596abe1b0cb823e34c37fad7c6e3e82c693f6992c",
+        "bytes": 553,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_成套备份_20261024T162421+0800-ed2daa68.json",
+        "sha256": "7775a845cd33eaae9293e39f95e26840dae3718c7077acfa999be7e7836c1a55",
+        "bytes": 5709,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_隔离恢复_20261024T162421+0800-ed2daa68.json",
+        "sha256": "83b683eebc9ef60f1c53d85589119de8a778b4ea0195250061d32721ba303394",
+        "bytes": 4052,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_成套备份_20261024T235951+0800-29e60c06.json",
+        "sha256": "6de556fc98a1e0680477a0e53d92222121765fe2f0bb000a98ca635f36580e67",
+        "bytes": 5839,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/T39_实际主项目_隔离恢复_20261024T235951+0800-29e60c06.json",
+        "sha256": "0b77cc841b6a00ed5a961ae9e7191b8a21f692e9781e3cc42124333b42e31eee",
+        "bytes": 4387,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/脚本快照/DemoEnvironment_原子替换修复前_20261024.py",
+        "sha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+        "bytes": 29209,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/脚本快照/T39_实际主项目_首轮驱动_20261024.py",
+        "sha256": "428ae087b8f84f845511102d69d4e5f0847dfded3270afdace6ba8d241b64fc7",
+        "bytes": 14336,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/脚本快照/T39_实际主项目_编码修正版驱动_20261024.py",
+        "sha256": "4836ce31eaef6b9c745d1d9ad0ef1e682a6babff8fbe128d18e21897afdc1f5b",
+        "bytes": 14644,
+        "matchesDeclaredManifest": true,
+        "workingTreeEqualsIndex": true
+      }
+    ],
+    "relativeLinksChecked": 76,
+    "missingLinks": [],
+    "plannedReportLinks": 1,
+    "secretValuesChecked": 7,
+    "secretHitCount": 0,
+    "noPrivateOrSqlFilesStaged": true,
+    "cachedDiffCheckExitCode": 0
+  },
+  "stagedReviewNote": "本报告落盘前已独立核对21项索引；本报告本身由主代理后续精确暂存。76个相对文件链接中仅本报告链接在写入前待生成，无其他缺失。",
+  "limitations": [
+    "本轮联系人/普通用户/订单均为0；空集合解密检查不构成非空联系人恢复验证，既有六订单验收仅作为历史记录，未在本轮重跑。",
+    "恢复API的11景点/3酒店/2资讯/2活动、18封面字节与原管理员认证成功来自已结束worker的原始报告及受审驱动；本审查不重新启动已关闭的恢复实例。",
+    "同机MySQL26.7/Java21与回环HTTP不替代基线MySQL8.4恢复、异机、域名、HTTPS或目标部署验收。",
+    "Windows后端Popen受控终止不等于JVM优雅停机；MySQL正常关库由实际错误日志直接证实。",
+    "T37设备、T38目标环境、TC31自然流、首次使用者及论文核对仍待验；T39和M6整体保持进行中，37直接/7部分分类不变。",
+    "私有SQL、原配置和连接密钥仅在本机；暂存扫描仅声称7个实际已知私有值零命中，不声称穷尽所有可能敏感数据。"
+  ],
+  "conclusion": "本轮授权范围通过，无阻断性发现；可以将本报告加入已核对的本轮提交。该结论不扩大整体项目完成度。"
+}

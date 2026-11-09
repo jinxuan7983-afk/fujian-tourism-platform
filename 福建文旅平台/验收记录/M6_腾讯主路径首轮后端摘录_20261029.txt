@@ -1,0 +1,3 @@
+2026-10-29T22:51:16.608+08:00  WARN 13972 --- [fujian-tourism] [0.1-8081-exec-4] cn.fujian.tourism.geo.MapService         : 路线上游拒绝 spotId=2 upstreamStatus=121 message=此key每日调用量已达到上限
+2026-10-29T22:51:16.609+08:00  WARN 13972 --- [fujian-tourism] [0.1-8081-exec-4] cn.fujian.tourism.geo.MapService         : 腾讯路线不可用，改用备用路线源 spotId=2 code=UPSTREAM_UNAVAILABLE
+2026-10-29T22:51:19.666+08:00  WARN 13972 --- [fujian-tourism] [0.1-8081-exec-4] cn.fujian.tourism.geo.MapService         : 备用路线上游超时 spotId=2 mode=WALKING

@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-10-23",
+  "reviewCompletedAtUtc": "2026-10-23T15:53:31.499Z",
+  "runId": "20261023T144722+0800-5d8323ee",
+  "reviewer": {
+    "role": "独立验收子代理",
+    "task": "/root/resilience_acceptance",
+    "dispatchedModel": "gpt-6-astra",
+    "dispatchedReasoningEffort": "xhigh",
+    "dispatchEvidence": "父代理确认实际spawn_agent参数model=gpt-6-astra、reasoning_effort=xhigh、fork_turns=none；调用成功且无回退信息。",
+    "actualRuntimeModelId": "not exposed",
+    "actualRuntimeReasoningEffort": "not exposed",
+    "note": "选型来自父代理实际调度记录，不声称独立读取隐藏运行时ID或effort。"
+  },
+  "verdict": {
+    "status": "ACCEPTED_WITH_EXPLICIT_LIMITATIONS",
+    "blockingFindings": [],
+    "conclusion": "当前增量可按已披露范围交付。TC16本机真实提交后丢响应、界面同号同字节重试及冲突/库存一致性联合证据成立；TC31补充超过600秒自然播放、真实旧签名拒绝及受控旧描述符自动换链续播证据，仍为部分覆盖。M6未整体完成。",
+    "tc16": "本机桌面联合证据缺口已补齐；合成身份、隔离真实后端与数据库。",
+    "tc31": "PARTIAL；自然缓存流和受控回放是两个阶段；第二次原生错误抑制、真机和收尾读回未完成。",
+    "noAllGreenBusinessClaim": true
+  },
+  "scope": {
+    "repository": "C:/毕业设计",
+    "project": "C:/毕业设计/福建文旅平台",
+    "method": "只读审查当前5份测试源码、8份执行快照、本轮全部报告/日志、00/08/30及相关.gitattributes；目视8图；独立复算SHA、请求链及原生时钟；主3307只读全库指纹和HTTP/端口检查。",
+    "independentExecutions": [
+      "4个Python文件AST解析",
+      "node --check resilience_ui.cjs",
+      "tests/t39_restore.main_state只读主3307全库/配置/媒体",
+      "8081健康和5173首页只读GET",
+      "5个隔离端口只读连接探测",
+      "git diff/check-attr及文件SHA"
+    ],
+    "notExecuted": [
+      "未重跑真实UI、长音频或业务写入",
+      "未重跑会新建目录的4项代理桩测试",
+      "未启停服务、改配置、写数据库或commit",
+      "未改业务源码、历史报告、开题PPT或memory"
+    ],
+    "onlyWrite": "福建文旅平台/验收记录/M6_TC16_TC31_高级模型独立验收_20261023.json"
+  },
+  "evidenceCounts": {
+    "note": "不同层次不相加；独立审查项不是新增业务场景或完整场景通过率。",
+    "originalClient": {
+      "passed": 8,
+      "diagnosticFailuresRetained": 1,
+      "finishedAtPresent": false
+    },
+    "business": {
+      "recorded": 15,
+      "unique": 12,
+      "duplicatePreamble": 3
+    },
+    "deliveryReport": {
+      "passed": 39,
+      "total": 39
+    },
+    "proxyRegression": {
+      "afterFixPassed": 4,
+      "total": 4,
+      "upstream": "本机HTTP桩",
+      "independentlyRerun": false
+    },
+    "independentEvidenceReview": {
+      "passed": 33,
+      "total": 33
+    }
+  },
+  "checks": [
+    {
+      "name": "所有报告来源摘要能匹配当前源码或留存执行快照",
+      "passed": true,
+      "evidence": [
+        {
+          "artifact": "M6_TC16_TC31_业务复核_20261023T144722+0800-5d8323ee.json",
+          "field": "sourceSha256",
+          "sha256": "85bf4b9d893261cfc58b80b22541c2aba7f0b353edadb5d9ee3f808aff590458",
+          "matchingFiles": [
+            "验收记录/脚本快照/TC16_TC31_订单复核执行驱动_20261023T145537.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_中断登记_20261023.json",
+          "field": "toolSha256",
+          "sha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+          "matchingFiles": [
+            "scripts/demo_environment.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_交付核对_20261023T144722+0800-5d8323ee.json",
+          "field": "sourceSha256",
+          "sha256": "64f352fd6d6251112c39c7e28a9e5107fa9ebd46cf38930f80aabc1fdc7c1be4",
+          "matchingFiles": [
+            "tests/resilience_finalize.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_冲突代理诊断_20261023T144722+0800-5d8323ee.json",
+          "field": "sourceSha256",
+          "sha256": "aec6c461bc19e2d6ea9c260bd041fe6da2149d3dcccd230903c0d5dd906867a4",
+          "matchingFiles": [
+            "验收记录/脚本快照/TC16_TC31_冲突代理诊断驱动_20261023T145424.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_客户端_20261023T143922+0800-19c74321.json",
+          "field": "driverSha256",
+          "sha256": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+          "matchingFiles": [
+            "tests/resilience_ui.cjs",
+            "验收记录/脚本快照/TC16_TC31_首轮客户端_20261023T143922.cjs"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_客户端_20261023T144722+0800-5d8323ee.json",
+          "field": "driverSha256",
+          "sha256": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+          "matchingFiles": [
+            "tests/resilience_ui.cjs",
+            "验收记录/脚本快照/TC16_TC31_首轮客户端_20261023T143922.cjs"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_空引擎交付诊断_20261023T144722+0800-5d8323ee.json",
+          "field": "sourceSha256",
+          "sha256": "c826d303c51681d043d985c94024567655b12b278abbf9f88189f394a1d270ba",
+          "matchingFiles": [
+            "验收记录/脚本快照/TC16_TC31_空引擎诊断驱动_20261023T2341.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_网络与隔离_20261023T143922+0800-19c74321.json",
+          "field": "sourceSha256",
+          "sha256": "031a438aa6571dd04812f8ac8a4183a731664d9372190a5a469bfa372b7e27a6",
+          "matchingFiles": [
+            "验收记录/脚本快照/TC16_TC31_首轮限速驱动_20261023T143922.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_网络与隔离_20261023T144722+0800-5d8323ee.json",
+          "field": "sourceSha256",
+          "sha256": "4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779",
+          "matchingFiles": [
+            "验收记录/脚本快照/TC16_TC31_第二轮实际执行_20261023T144722.py"
+          ]
+        },
+        {
+          "artifact": "M6_TC16_TC31_首次交付诊断_20261023T144722+0800-5d8323ee.json",
+          "field": "sourceSha256",
+          "sha256": "0e467761176bdbce11f99e6980eec69771dd68ec0f4d9f1276660518a60368b9",
+          "matchingFiles": [
+            "验收记录/脚本快照/TC16_TC31_首次交付驱动_20261023T2340.py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "当前runtime与实跑版本明确不同",
+      "passed": true,
+      "evidence": {
+        "executed": "4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779",
+        "current": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33"
+      }
+    },
+    {
+      "name": "业务复核各阶段来源摘要有快照",
+      "passed": true,
+      "evidence": [
+        {
+          "phase": "expired",
+          "sha256": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5"
+        },
+        {
+          "phase": "disable",
+          "sha256": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5"
+        }
+      ]
+    },
+    {
+      "name": "当前交付工具与39项报告一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "交付报告每个sources字段独立重新计算一致",
+      "passed": true,
+      "evidence": {
+        "sourceCount": 16
+      }
+    },
+    {
+      "name": "归档网络与私有落盘原字节一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原运行轮和客户端未伪造finishedAt或正常停机",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "201提交零响应字节及同号同原始字节重试200返回原单",
+      "passed": true,
+      "evidence": {
+        "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+        "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+        "orderNo": "T9a579531b9c34fd1b40589853f8f6ee8"
+      }
+    },
+    {
+      "name": "业务报告15记录为12唯一含3重复前置且均成功",
+      "passed": true,
+      "evidence": {
+        "recorded": 15,
+        "unique": 12,
+        "duplicatePreamble": 3
+      }
+    },
+    {
+      "name": "冲突409与SQL一单一CREATE两份HELD可交叉核对",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生客户端保留8成功1晚采样诊断失败",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "连续自然播放样本匹配壁钟并跨600秒",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "name": "nativeAudioContext",
+          "at": "2026-10-23T06:49:18.457Z",
+          "detail": {
+            "currentTime": 6.629333333333333,
+            "duration": 700.224,
+            "buffered": 700.224,
+            "paused": false
+          }
+        },
+        "last": {
+          "name": "nativeAudioContext",
+          "at": "2026-10-23T06:59:24.606Z",
+          "detail": {
+            "currentTime": 612.7813333333334,
+            "duration": 700.224,
+            "buffered": 700.224,
+            "paused": false
+          }
+        },
+        "maximumDeltaDifference": 0.009000000000000341
+      }
+    },
+    {
+      "name": "同一原URL过期后Range401且新签名206",
+      "passed": true,
+      "evidence": {
+        "signedPathSha256": "97fd322628709ce718e09543ac30701d74aceff8471029d7fa2127daecdc43db",
+        "secondsAfterExpiry": 15.07715654373169
+      }
+    },
+    {
+      "name": "受控回放保留原描述符exp/signature并只出现一次",
+      "passed": true,
+      "evidence": {
+        "envelopeServerTime": "2026-10-23T14:59:50.2067262+08:00",
+        "replayedAt": "2026-10-23T15:00:04.375084+08:00",
+        "scope": "old envelope from preparation; not the corrected runtime live envelope"
+      }
+    },
+    {
+      "name": "回放真实过期401后U14取新链并真实200",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复后实际引擎660到670与时间差一致",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "name": "nativeAudioContext",
+          "at": "2026-10-23T07:00:26.359Z",
+          "detail": {
+            "currentTime": 660.4293333333334,
+            "duration": 700.224,
+            "buffered": 700.224,
+            "paused": false
+          }
+        },
+        "last": {
+          "name": "nativeAudioContext",
+          "at": "2026-10-23T07:00:35.992Z",
+          "detail": {
+            "currentTime": 670.0586666666667,
+            "duration": 700.224,
+            "buffered": 700.224,
+            "paused": false
+          }
+        },
+        "progressSeconds": 9.629333333333307,
+        "elapsedSeconds": 9.633
+      }
+    },
+    {
+      "name": "晚采样失败与自然结束时点一致且保留原失败",
+      "passed": true,
+      "evidence": {
+        "expectedEnd": "2026-10-23T07:01:06.157333+00:00",
+        "sampledAt": "2026-10-23T07:01:06.678Z"
+      }
+    },
+    {
+      "name": "停用后有效新链404与空列表及HTTP业务会话保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "长音轨确为项目合成MP3重复28次",
+      "passed": true,
+      "evidence": {
+        "bytes": 4201344,
+        "serverSeconds": 700,
+        "nativeSeconds": 700.224
+      }
+    },
+    {
+      "name": "两独立副本的订单页与音频生产组件8文件完全相同",
+      "passed": true,
+      "evidence": {
+        "comparisons": 16
+      }
+    },
+    {
+      "name": "业务源码与既有运行脚本相对HEAD无变更",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "当前四Python脚本可解析且CJS语法检查成功",
+      "passed": true,
+      "evidence": {
+        "pythonCount": 4,
+        "cjsExit": 0
+      }
+    },
+    {
+      "name": "前后代理HTTP桩日志保留1成功2失败1错误到4成功",
+      "passed": true,
+      "evidence": {
+        "independentlyRerun": false,
+        "scope": "archived local HTTP stub logs and static test source; not business acceptance"
+      }
+    },
+    {
+      "name": "首轮限速失败与零进度原件保留",
+      "passed": true,
+      "evidence": {
+        "scope": "loading timeout remains failure; final session preservation check does not prove playback"
+      }
+    },
+    {
+      "name": "残留登记为abandoned不冒充正常停机",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立只读主3307全27表四配置106媒体与开轮及交付基线一致",
+      "passed": true,
+      "evidence": {
+        "dbPort": 3307,
+        "tables": 27,
+        "configs": 4,
+        "media": 106,
+        "sha256": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691"
+      }
+    },
+    {
+      "name": "全部独立测试端口当前均无监听",
+      "passed": true,
+      "evidence": {
+        "5825": false,
+        "15179": false,
+        "18095": false,
+        "18097": false,
+        "18098": false
+      }
+    },
+    {
+      "name": "主后端及后台HTTP只读检查200",
+      "passed": true,
+      "evidence": {
+        "5173": 200,
+        "8081": 200
+      }
+    },
+    {
+      "name": "测试源码文档与全部证据有字节保持属性",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "28历史矩阵不改写且仅TC16增量使37直接7部分",
+      "passed": true,
+      "evidence": {
+        "historical": {
+          "直接": 36,
+          "部分": 8
+        },
+        "incremental": {
+          "直接": 37,
+          "部分": 7
+        },
+        "notPassRate": true
+      }
+    },
+    {
+      "name": "逐张目视检查8张原始截图",
+      "passed": true,
+      "evidence": {
+        "filesReviewed": 8,
+        "findings": [
+          "TC16锁定图显示提交结果未确认、表单锁定、两份及24.00元；重试详情显示同一订单号、待支付、两份及24.00元。",
+          "TC31起始0:07、六分钟图6:58、超过十分钟10:13、受控恢复11:10及已恢复播放提示可见。",
+          "过期缓存拖动图10:59只证明组件显示值；同期原生样本679.669秒与组件659秒不完全同步，不用该图证明精确seek或自动换链。",
+          "首轮失败截图0:00且未开始播放，不计成功。"
+        ]
+      }
+    },
+    {
+      "name": "静态审查真实故障代理及修复边界",
+      "passed": true,
+      "evidence": [
+        "执行快照先收到201/OK并SQL核对再关闭下游TCP；该分支不发送HTTP头/正文，没有wx.request或原生错误回调替换。",
+        "当前代理仅保存成功列表，对409空data安全，旧data与实时envelope合并；新修复只有HTTP桩回归，未新跑十分钟业务。",
+        "旧envelope准备14:59:50.2067262，使用15:00:04.375084，约14.17秒偏移已披露。音频组件不使用serverNow；过期依据服务端epoch和真实401。",
+        "交付脚本区分重复前置、唯一检查、原诊断失败；不补造中断轮finishedAt。"
+      ]
+    },
+    {
+      "name": "00/08/30文档完成声明与证据范围一致",
+      "passed": true,
+      "evidence": [
+        "TC16仅关闭本机联合证据缺口；TC31仍部分。",
+        "自然已缓存旧流与新挂载组件旧描述符回放分开记。",
+        "客户端8成功1诊断失败、业务12唯一及3重复前置、代理4项HTTP桩分列，不相加。",
+        "M6及T37至T40未整体关闭，设备/目标环境/第二次原生错误和IDE收尾均待验。",
+        "28冻结，37直接/7部分是证据分类，不是场景通过率。"
+      ]
+    }
+  ],
+  "independentMainEnvironmentVerification": {
+    "at": "2026-10-23T23:49:41.875895+08:00",
+    "digest": "54e8329df808965bd90e59f694e8106fc65f8cfd52a99f2fb3bf09ea02a11691",
+    "counts": {
+      "tables": 27,
+      "configs": 4,
+      "media": 106
+    },
+    "equalsStart": true,
+    "equalsDelivery": true,
+    "readOnly": true,
+    "databasePort": 3307,
+    "mainHttp": {
+      "5173": 200,
+      "8081": 200
+    },
+    "testPortsListening": {
+      "5825": false,
+      "15179": false,
+      "18095": false,
+      "18097": false,
+      "18098": false
+    },
+    "meaning": "当前全27表数据/结构、四配置和106媒体树与开轮前及交付核对一致；时点复核不证明中断期间持续可用。",
+    "restoration": "主代理记录使用既有Start-Project.ps1恢复；本独立验收未启停服务。",
+    "interruptedRegistration": "原network无finishedAt且checks为空；既有demo后来登记abandoned，未冒充正常停机。"
+  },
+  "limitations": [
+    "本次是独立原始证据审查与主环境只读核对，未重放实际SDK会话或十分钟音频。原生操作和时钟以保留的报告、图片和源码交叉验证。",
+    "实跑runtime为4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779；当前修正版为f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33；不可互换。新版只有4项HTTP桩回归证据。",
+    "TC31自然阶段全文件缓存后继续播放，过期未主动切断缓存流。自动恢复发生在重新挂载组件、回放一次真实旧描述符并加cacheProbe避开IDE缓存的受控阶段。",
+    "实际回放保留原exp/signature但使用准备时整个envelope，有约14秒serverTime偏移；当前live envelope修正不能追溯到历史执行。",
+    "保留一条晚采样诊断失败。0秒样本晚于按700.224秒推算的自然结束；660.429→670.059原生样本支持此前恢复推进，不把失败改为成功。",
+    "首轮6100B/s限速触发约60秒完整下载超时，原报告/截图/快照保留；该轮不算播放成功。",
+    "15条业务记录包括3条重复前置，唯一检查12项；代理回归、交付核对和客户端断言不得相加为场景数。",
+    "隔离实例已中断；本次未再连隔离库。历史201/200/409、SQL订单和库存结论依据当时原始记录及源码/截图交叉核验。",
+    "没有正常runner结束记录；未完成合成订单取消、IDE会话摘要最终读回、卸载后原生引擎读回及停用空态截图。隔离数据保留，状态登记abandoned。",
+    "业务身份为合成，音频为自撰合成MP3重复；不代表真实微信身份、景区录音、Android/iOS、目标环境或首次使用者验收。"
+  ],
+  "unverifiedConditions": [
+    "同一原生context第二次真实错误抑制与最多恢复一次",
+    "Android可达后的业务流程、手机后台/退出行为及iOS",
+    "目标域名/HTTPS/LAN和规定资源性能及完整数据库资源采样",
+    "腾讯配额恢复后的真实路线成功/恢复",
+    "TC44首次使用者复现、论文与版本逐项核对",
+    "本轮未完成的IDE会话、卸载引擎、空态等收尾应另开可追溯复验轮"
+  ],
+  "sourceBindings": [
+    {
+      "artifact": "M6_TC16_TC31_业务复核_20261023T144722+0800-5d8323ee.json",
+      "field": "sourceSha256",
+      "sha256": "85bf4b9d893261cfc58b80b22541c2aba7f0b353edadb5d9ee3f808aff590458",
+      "matchingFiles": [
+        "验收记录/脚本快照/TC16_TC31_订单复核执行驱动_20261023T145537.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_中断登记_20261023.json",
+      "field": "toolSha256",
+      "sha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+      "matchingFiles": [
+        "scripts/demo_environment.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_交付核对_20261023T144722+0800-5d8323ee.json",
+      "field": "sourceSha256",
+      "sha256": "64f352fd6d6251112c39c7e28a9e5107fa9ebd46cf38930f80aabc1fdc7c1be4",
+      "matchingFiles": [
+        "tests/resilience_finalize.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_冲突代理诊断_20261023T144722+0800-5d8323ee.json",
+      "field": "sourceSha256",
+      "sha256": "aec6c461bc19e2d6ea9c260bd041fe6da2149d3dcccd230903c0d5dd906867a4",
+      "matchingFiles": [
+        "验收记录/脚本快照/TC16_TC31_冲突代理诊断驱动_20261023T145424.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_客户端_20261023T143922+0800-19c74321.json",
+      "field": "driverSha256",
+      "sha256": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+      "matchingFiles": [
+        "tests/resilience_ui.cjs",
+        "验收记录/脚本快照/TC16_TC31_首轮客户端_20261023T143922.cjs"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_客户端_20261023T144722+0800-5d8323ee.json",
+      "field": "driverSha256",
+      "sha256": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+      "matchingFiles": [
+        "tests/resilience_ui.cjs",
+        "验收记录/脚本快照/TC16_TC31_首轮客户端_20261023T143922.cjs"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_空引擎交付诊断_20261023T144722+0800-5d8323ee.json",
+      "field": "sourceSha256",
+      "sha256": "c826d303c51681d043d985c94024567655b12b278abbf9f88189f394a1d270ba",
+      "matchingFiles": [
+        "验收记录/脚本快照/TC16_TC31_空引擎诊断驱动_20261023T2341.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_网络与隔离_20261023T143922+0800-19c74321.json",
+      "field": "sourceSha256",
+      "sha256": "031a438aa6571dd04812f8ac8a4183a731664d9372190a5a469bfa372b7e27a6",
+      "matchingFiles": [
+        "验收记录/脚本快照/TC16_TC31_首轮限速驱动_20261023T143922.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_网络与隔离_20261023T144722+0800-5d8323ee.json",
+      "field": "sourceSha256",
+      "sha256": "4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779",
+      "matchingFiles": [
+        "验收记录/脚本快照/TC16_TC31_第二轮实际执行_20261023T144722.py"
+      ]
+    },
+    {
+      "artifact": "M6_TC16_TC31_首次交付诊断_20261023T144722+0800-5d8323ee.json",
+      "field": "sourceSha256",
+      "sha256": "0e467761176bdbce11f99e6980eec69771dd68ec0f4d9f1276660518a60368b9",
+      "matchingFiles": [
+        "验收记录/脚本快照/TC16_TC31_首次交付驱动_20261023T2340.py"
+      ]
+    }
+  ],
+  "independentSha256": {
+    "开发文档/.gitattributes": "9d24939b4ce92e806c3ba8e60783548c7eea0d113bc05e40e1dab7ac3a1298ca",
+    "开发文档/00_文档导航与设计基线.md": "bfc14210fa3acec4e38a82020c199c286e8f79dd3ff7eb3601b84e9ad34ffbdc",
+    "开发文档/08_开发任务与验收清单.md": "09223d2cda9974f85d4b667e0182b3ee9799adb4708caa59ff45ad5d3a5a1acc",
+    "开发文档/30_TC16丢响应与TC31自然到期补充验收.md": "8155723ef2997fb0505583b744fcf097023ff808f70c30b7d33df51e14fad1e6",
+    "福建文旅平台/tests/.gitattributes": "648ec2e042db7ca89c3a04d42c24ebf4d8b6be0f1ecb2b8383e6a5178b4f75e2",
+    "福建文旅平台/tests/resilience_finalize.py": "64f352fd6d6251112c39c7e28a9e5107fa9ebd46cf38930f80aabc1fdc7c1be4",
+    "福建文旅平台/tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "福建文旅平台/tests/resilience_ui.cjs": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+    "福建文旅平台/tests/resilience_verify.py": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5",
+    "福建文旅平台/tests/test_resilience_proxy.py": "11a49d2a6cf30e5ce41dd6ada1859ead25da68d0892a931627444179210bb644",
+    "福建文旅平台/验收记录/.gitattributes": "915e00dcd594ffa35df05656af793c61b450c956e738e55e86bed7799aab01fa",
+    "福建文旅平台/验收记录/M6_TC16_TC31_业务复核_20261023T144722+0800-5d8323ee.json": "35d769b103270921d1a66fbc52daeec8e1d588c30d6474023a31aa2092ffa368",
+    "福建文旅平台/验收记录/M6_TC16_TC31_中断登记_20261023.json": "849ce08b2c3b100ee581d3cdd4363018fbec0826385b239a1adec1f2f1852797",
+    "福建文旅平台/验收记录/M6_TC16_TC31_交付核对_20261023T144722+0800-5d8323ee.json": "4781a3195f3a298f0c705221607be6ed5d3108fbef3df4dd97d47605cdaf8073",
+    "福建文旅平台/验收记录/M6_TC16_TC31_代理修复前回归_20261023.txt": "80a2a50407acdf02d23b961c874609c3d968c869b2258f330207c2d16a2ef6c3",
+    "福建文旅平台/验收记录/M6_TC16_TC31_代理修复后回归_20261023.txt": "94043fd6dbf8526cc9557c9a93815c1b049d362c212ec2eae3ae56220bfdeb54",
+    "福建文旅平台/验收记录/M6_TC16_TC31_冲突代理诊断_20261023T144722+0800-5d8323ee.json": "d0a753823a9e55bc485975e3e5aae8fb8822de1168827d2b23df371a48b144bc",
+    "福建文旅平台/验收记录/M6_TC16_TC31_客户端_20261023T143922+0800-19c74321.json": "95f802b530a7175f225ceceaa094591c40de0cbf6ee43c9ccc35a16b34b3db58",
+    "福建文旅平台/验收记录/M6_TC16_TC31_客户端_20261023T144722+0800-5d8323ee.json": "0581d1ee529fc66fd58406a073d228c39c3452de96b20637b244ab8b78d4b92b",
+    "福建文旅平台/验收记录/M6_TC16_TC31_空引擎交付诊断_20261023T144722+0800-5d8323ee.json": "94c7e0fbeb5a3b313af20cfa2c13623d2a196707da70bb007768569d431e4d92",
+    "福建文旅平台/验收记录/M6_TC16_TC31_网络与隔离_20261023T143922+0800-19c74321.json": "b1905eb5daa2b50c8b2b860b4690b1690b807324b584f5c71636d9960b1f9282",
+    "福建文旅平台/验收记录/M6_TC16_TC31_网络与隔离_20261023T144722+0800-5d8323ee.json": "5a80ae3adc0067b8a6238fdb357bb930805ac6c1ae8d79ab907fbc86ac00f6e5",
+    "福建文旅平台/验收记录/M6_TC16_TC31_首次交付诊断_20261023T144722+0800-5d8323ee.json": "97bc8097594e03d722654d2c206d7ac90db90f7d1af48071ccf6e2d00b83e55a",
+    "福建文旅平台/验收记录/M6_TC16_同号重试返回原单_20261023T144722+0800-5d8323ee.png": "532499c87aeb7fd5129db1b6b3242e43b913a11fac0165bb51e86aed3c7bb399",
+    "福建文旅平台/验收记录/M6_TC16_真实丢响应锁定_20261023T144722+0800-5d8323ee.png": "a1a573bd492d73ce0165504b5d6b2fb11212b6a3856f3ab2aec5e9dd6c4ee4ee",
+    "福建文旅平台/验收记录/M6_TC31_六分钟真实进度_20261023T144722+0800-5d8323ee.png": "9325601d60e3399a2a1b61391318264efba837972eef30e0e8208127d756aa34",
+    "福建文旅平台/验收记录/M6_TC31_实际播放起始_20261023T143922+0800-19c74321.png": "4baead3590e9ee9ea855ffa82f84e0b87b5e9cbfdd74557eb2d213ab4ce48630",
+    "福建文旅平台/验收记录/M6_TC31_换新签名恢复真实进度_20261023T144722+0800-5d8323ee.png": "83e35b1c55f10ce1353cbdfa8129058b0af49ef0ceb7a442512f79daa9c5ff80",
+    "福建文旅平台/验收记录/M6_TC31_真实进度起始_20261023T144722+0800-5d8323ee.png": "6c0e80c4f0e79b17fd1bab56e26cfa5407468e4a0c4f16ee80c0897ca68edd06",
+    "福建文旅平台/验收记录/M6_TC31_自然播放超过十分钟_20261023T144722+0800-5d8323ee.png": "c5972deafdfde7dd5cf6a6ad7653f21d5493596562fda02e9163f5f9f471253a",
+    "福建文旅平台/验收记录/M6_TC31_过期后缓存拖动实际进度_20261023T144722+0800-5d8323ee.png": "74e1f9747c3652d4eab7c45db296d47daa56603359cb6bbef397cec195ebdcd7",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_冲突代理诊断驱动_20261023T145424.py": "aec6c461bc19e2d6ea9c260bd041fe6da2149d3dcccd230903c0d5dd906867a4",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_空引擎诊断驱动_20261023T2341.py": "c826d303c51681d043d985c94024567655b12b278abbf9f88189f394a1d270ba",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_第二轮实际执行_20261023T144722.py": "4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_订单复核执行驱动_20261023T145537.py": "85bf4b9d893261cfc58b80b22541c2aba7f0b353edadb5d9ee3f808aff590458",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_过期停用执行驱动_20261023T145914.py": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_首次交付驱动_20261023T2340.py": "0e467761176bdbce11f99e6980eec69771dd68ec0f4d9f1276660518a60368b9",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_首轮客户端_20261023T143922.cjs": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+    "福建文旅平台/验收记录/脚本快照/TC16_TC31_首轮限速驱动_20261023T143922.py": "031a438aa6571dd04812f8ac8a4183a731664d9372190a5a469bfa372b7e27a6"
+  },
+  "privacy": "仅输出状态、SHA、合成订单标识和统计；未输出配置内容、凭证、密钥、Token或签名URL。"
+}

@@ -1,0 +1,159 @@
+{
+  "at": "2026-10-25T14:33:51.093353+08:00",
+  "scope": "user-requested current-host local deployment; isolated Java21/MySQL26.7; no main-port load",
+  "checks": [
+    {
+      "name": "端口与正式3306/3307隔离",
+      "passed": true,
+      "evidence": {
+        "dbPort": 3324,
+        "httpPort": 18089
+      }
+    },
+    {
+      "name": "全新独立MySQL目录初始化",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL监听进程已验证且父进程属于本轮",
+      "passed": true,
+      "evidence": {
+        "serverPid": 25364,
+        "launcherPid": 22940
+      }
+    },
+    {
+      "name": "隔离库迁移V1至V10完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际本机版本JVM21和MySQL26.7读回",
+      "passed": true,
+      "evidence": {
+        "jvm": [
+          "10572:",
+          "Java HotSpot(TM) 64-Bit Server VM version 21.0.12+7-LTS-205",
+          "JDK 21.0.12"
+        ],
+        "mysql": "26.7.0"
+      }
+    },
+    {
+      "name": "十万订单均按自身订单号/用户号解密正确且nonce唯一",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 2",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 50000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 100000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "计量前具有1万景点/10万已取消订单/1000资讯/100身份",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "scriptSha256": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+  "dependencyHashes": {
+    "t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb"
+  },
+  "cryptographyVersion": "50.0.2",
+  "complete": false,
+  "failure": null,
+  "mode": "FULL_ACTUAL_LOCAL",
+  "orchestrationSha256": "aae9891ddeb4f331609f7c8c14d86ab52b1ad15eca9693b2a86333587f755558",
+  "sourceFiles": {
+    "tests/t38_baseline_runtime.py": "aae9891ddeb4f331609f7c8c14d86ab52b1ad15eca9693b2a86333587f755558",
+    "tests/t38_performance.py": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "tests/t38_local_runtime.py": "68a0dfe9db8610f5a6001386160ec3b60fb4db874ea5aa3d1580d45dbdf5cc90"
+  },
+  "toolchainSha256": {
+    "java.exe": "7080c9db9c568eea2f52f656aafa7ab61c8e2c6bcdfacadab393645c71aab8be",
+    "jcmd.exe": "3c143e468d30f5af4008bb36537850845a9bb438edc6357857e89025d4e039b0",
+    "mysqld.exe": "139d9b7527320cc7e74c8a74cff81b95299b599a233b4a9f72c4151216d07808",
+    "mysql.exe": "8fe9776dc528cebea7f8493446cadd1476fdb9a57367568028c598f4d2e5c635",
+    "mysqladmin.exe": "c6a1e71921d275ac448a267b327db0ff546e198d5f807fa3305f8080adb50864"
+  },
+  "entrypointSourceSha256": "68a0dfe9db8610f5a6001386160ec3b60fb4db874ea5aa3d1580d45dbdf5cc90",
+  "deploymentScope": {
+    "userInstruction": "项目准备本地部署不用云端部署",
+    "date": "2026-10-25",
+    "currentTarget": "current Windows computer, loopback HTTP, local services and media",
+    "cloudDeploymentRequested": false,
+    "publicDomainHttpsRequiredForLocalDelivery": false
+  },
+  "referenceFourCore8GBLanTargetAccepted": false,
+  "limitations": [
+    "Shared current host; JVM ActiveProcessorCount=4 and 1GiB maximum heap, MySQL512MiB buffer pool; OS scheduling is not limited to four CPUs",
+    "Synthetic isolated instance on the actual deployment computer, not a load test against formal8081/3307 or an exact copy of its JVM settings",
+    "Same-host loopback HTTP; LAN/domain/public HTTPS not exercised and are future publication conditions",
+    "100000 baseline orders are synthetic CANCELLED data; no claim about production admin-order query performance",
+    "Phones, real external identity concurrency, audio natural expiry, first-user usability and manuscript review remain separate"
+  ],
+  "localDeploymentCriteriaPassed": false,
+  "resourceProcessIdentity": {
+    "mysqlServerPid": 25364,
+    "mysqlLauncherPid": 22940,
+    "backendPid": 10572,
+    "source": "verified loopback listener, executable path, isolated data directory and owned launcher ancestry"
+  },
+  "environment": {
+    "hostLogicalCpus": 16,
+    "javaActiveProcessors": 4,
+    "jvmMaxHeapMiB": 1024,
+    "mysqlBufferPoolMiB": 512,
+    "transport": "same-host loopback HTTP; not LAN/4-core-8GB certification",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "mysqlVersion": "26.7.0"
+  },
+  "fixture": {
+    "spots": 10000,
+    "orders": 100000,
+    "articles": 1000,
+    "users": 100,
+    "orderDistribution": "100000 CANCELLED; SQL cloned history, independent per-order/user AES-GCM AAD+nonce, all decrypted and normal detail API sampled; matching released lines and CREATE/CANCEL events",
+    "seed": 20261022
+  },
+  "measurementClock": {
+    "warmupStartedAt": "2026-10-25T14:34:24.817699+08:00",
+    "measurementStartsAfterSeconds": 120,
+    "measurementDurationSeconds": 600,
+    "origin": "barrier action after all virtual users and controller arrive"
+  },
+  "heldResourceProcesses": {
+    "mysql": {
+      "pid": 25364,
+      "creationFiletime": 134373836385143777,
+      "method": "one held Windows handle for the whole window; never reopen by reused PID"
+    },
+    "backend": {
+      "pid": 10572,
+      "creationFiletime": 134373836409949178,
+      "method": "one held Windows handle for the whole window; never reopen by reused PID"
+    }
+  },
+  "progress": {
+    "phase": "measurement",
+    "elapsedSeconds": 691,
+    "measuredRequests": 28198
+  }
+}

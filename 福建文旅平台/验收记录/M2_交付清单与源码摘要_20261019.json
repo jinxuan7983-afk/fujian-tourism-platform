@@ -1,0 +1,1384 @@
+{
+  "at": "2026-10-19T13:55:36.248787+00:00",
+  "scope": "M2 T16-T22 / TC14-TC23; current local Windows environment",
+  "sourceFiles": [
+    {
+      "path": ".gitignore",
+      "sha256": "b2977b7e342580a60f2698a004dcbc2c94747777e7ffc151ccfd15e0d70d09ab",
+      "bytes": 153
+    },
+    {
+      "path": "admin/index.html",
+      "sha256": "1d99c1fbca2301645da7308452ce8cf4c54faa8fb46b49f25a14ec5705fa5bc5",
+      "bytes": 383
+    },
+    {
+      "path": "admin/package-lock.json",
+      "sha256": "6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc",
+      "bytes": 52742
+    },
+    {
+      "path": "admin/package.json",
+      "sha256": "2eecbd2a666842943e20e4babe1bc55d0f3ef0f8e3e4323342eef716fcb555a1",
+      "bytes": 391
+    },
+    {
+      "path": "admin/src/api.js",
+      "sha256": "8be863341421bca567e6a2a5e6cdc5f475fbbd38a84f76b116c0e70d7d9b7800",
+      "bytes": 1119
+    },
+    {
+      "path": "admin/src/App.vue",
+      "sha256": "eac3ef7cfc464a1e8cdfc2382e9498494dc8fbc11b98b28abb4ed7daf33c9470",
+      "bytes": 25370
+    },
+    {
+      "path": "admin/src/booking.js",
+      "sha256": "31cc3bde03855ae3106febeafa83ebccd2cd97b1d8ae29de0eb4f9f695fab31a",
+      "bytes": 623
+    },
+    {
+      "path": "admin/src/ContentPanel.vue",
+      "sha256": "ccc2e7d227c6c7424117fd6ce2c122374bea8941ccf19db13b0255248b1497a6",
+      "bytes": 15365
+    },
+    {
+      "path": "admin/src/dictionaries.js",
+      "sha256": "4f03364e22b28da90a05ba7a535d3104a9a11c8c8608acd92b121fb1167da0e1",
+      "bytes": 605
+    },
+    {
+      "path": "admin/src/main.js",
+      "sha256": "99a82ee9d72c2ee9e2cd3896d913f6bd28d7500b6cf4f4878f0c0b58502d2d96",
+      "bytes": 274
+    },
+    {
+      "path": "admin/src/OrderDetail.vue",
+      "sha256": "c48692be63100e37b910648a41a576532b5465a31078add157ebe58fdba46768",
+      "bytes": 5308
+    },
+    {
+      "path": "admin/src/OrdersPanel.vue",
+      "sha256": "e4eff7b092d7b6ec5bdf0126ec1951ca87193cd8378634dd6cb953a9554eec8d",
+      "bytes": 5621
+    },
+    {
+      "path": "admin/src/RichEditor.vue",
+      "sha256": "90a4ed7e12626435f7cf9f1e735373402e558a9384b4e3449f3b0ec8ac5f119b",
+      "bytes": 4395
+    },
+    {
+      "path": "admin/src/style.css",
+      "sha256": "577fb5c2425e03c61eda8578c3801f67811e9ad69dfae0d826935958425d74aa",
+      "bytes": 17667
+    },
+    {
+      "path": "admin/src/TaxonomyPanel.vue",
+      "sha256": "60edd254736649ea7b54b6df11915a04cce5e20db16d19e47246297c6d861dc6",
+      "bytes": 7648
+    },
+    {
+      "path": "admin/src/TicketCalendar.vue",
+      "sha256": "f0f88b43e04fcea278262ea2eacd5d01bec6616d0570dce8c46fa4534c5f178e",
+      "bytes": 6849
+    },
+    {
+      "path": "admin/src/TicketsPanel.vue",
+      "sha256": "02c1d69a7b3552cec4acd4bb78d0892c3fa40874cbf535fe1369435f2513d0b3",
+      "bytes": 7639
+    },
+    {
+      "path": "admin/src/useResponsiveList.js",
+      "sha256": "22107b4b019e30ee02a5c79dd9e78e446c2e10776e4b983fba8b5ccf8fa418c7",
+      "bytes": 865
+    },
+    {
+      "path": "admin/src/UsersPanel.vue",
+      "sha256": "e89db8b1360243e57f9a5340390a57efe12553b89dc3d4410cbb9ebd6985b2af",
+      "bytes": 11955
+    },
+    {
+      "path": "admin/vite.config.js",
+      "sha256": "e1cb7f82293aef4d83cf4f4c04a51eb2ce104bea06a0e64158ee5df5e0ac4b38",
+      "bytes": 217
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07",
+      "bytes": 2349
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java",
+      "sha256": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+      "bytes": 1262
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java",
+      "sha256": "8aab8e1c89ba336af0a415c41a9c9add4d2d56cea9b7c98726706a8c3cac819b",
+      "bytes": 10634
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java",
+      "sha256": "abb3536bf81f92d9da00341c392cafc83a31cc7c6830b43969b25ca4833d733c",
+      "bytes": 1549
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java",
+      "sha256": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+      "bytes": 3085
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java",
+      "sha256": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+      "bytes": 102
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java",
+      "sha256": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+      "bytes": 1220
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java",
+      "sha256": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+      "bytes": 3801
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java",
+      "sha256": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56",
+      "bytes": 571
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java",
+      "sha256": "7a48bfc709057003e811a09a91815531a6f9b48afd4a14b4c399793c4eee10d6",
+      "bytes": 4405
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/BookingController.java",
+      "sha256": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840",
+      "bytes": 4944
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/BookingTransactions.java",
+      "sha256": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72",
+      "bytes": 2067
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java",
+      "sha256": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1",
+      "bytes": 1897
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/OrderJournal.java",
+      "sha256": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6",
+      "bytes": 851
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/OrderService.java",
+      "sha256": "f4a389c2b3e0af0de46f889886f6749619a6a347f6385aee336116ea2cadaad0",
+      "bytes": 20111
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/PhoneCipher.java",
+      "sha256": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa",
+      "bytes": 2096
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/booking/TicketService.java",
+      "sha256": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45",
+      "bytes": 10268
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/Bootstrap.java",
+      "sha256": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca",
+      "bytes": 2247
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java",
+      "sha256": "ae6e5a8de5cbe6a79e9caea6e906e3542d19b023c0622a98bf2ae614cfdb729e",
+      "bytes": 3533
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java",
+      "sha256": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65",
+      "bytes": 15240
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/Spot.java",
+      "sha256": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e",
+      "bytes": 527
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java",
+      "sha256": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4",
+      "bytes": 133
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Api.java",
+      "sha256": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150",
+      "bytes": 986
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Audit.java",
+      "sha256": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8",
+      "bytes": 971
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java",
+      "sha256": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d",
+      "bytes": 209
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Errors.java",
+      "sha256": "fed98646eaf4797922bc98175ff52cdb8374067e26dec93e52942464d39d4565",
+      "bytes": 2642
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Problem.java",
+      "sha256": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a",
+      "bytes": 919
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java",
+      "sha256": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2",
+      "bytes": 748
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/content/ContentController.java",
+      "sha256": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884",
+      "bytes": 3183
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/content/ContentService.java",
+      "sha256": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555",
+      "bytes": 12305
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/content/RichText.java",
+      "sha256": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29",
+      "bytes": 1810
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java",
+      "sha256": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa",
+      "bytes": 597
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java",
+      "sha256": "0ff73b4ad944112fa2412ceb3532a5332da05763029a082d2b6b2c672d2e7847",
+      "bytes": 4792
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/media/MediaController.java",
+      "sha256": "18f99add1002a1c885d9b3bbde27fe5d44fb1b9308ecea7f915bb01c1dcd8f20",
+      "bytes": 1576
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/media/MediaService.java",
+      "sha256": "142f5995e015207373fd876360cf2253fe67fd82049c66531376f6d25681d80c",
+      "bytes": 11956
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/TourismApplication.java",
+      "sha256": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e",
+      "bytes": 485
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java",
+      "sha256": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6",
+      "bytes": 1178
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java",
+      "sha256": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c",
+      "bytes": 5362
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "d57b86e6c22fe6033a1bae84213ea4bb400b7f7db50d770d179f4823a87e04c6",
+      "bytes": 1327
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__catalog.sql",
+      "sha256": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80",
+      "bytes": 6364
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__media_cleanup.sql",
+      "sha256": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797",
+      "bytes": 145
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__wechat_identity.sql",
+      "sha256": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825",
+      "bytes": 267
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__admin_users.sql",
+      "sha256": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927",
+      "bytes": 198
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__content.sql",
+      "sha256": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055",
+      "bytes": 1832
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__ticket_booking.sql",
+      "sha256": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a",
+      "bytes": 5420
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/AdminUserTest.java",
+      "sha256": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3",
+      "bytes": 14984
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/auth/WechatClientTest.java",
+      "sha256": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41",
+      "bytes": 3527
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/BehaviorTest.java",
+      "sha256": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd",
+      "bytes": 8369
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/ContentTest.java",
+      "sha256": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d",
+      "bytes": 13407
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java",
+      "sha256": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968",
+      "bytes": 4454
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/M1ContractTest.java",
+      "sha256": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca",
+      "bytes": 12587
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/M2BookingTest.java",
+      "sha256": "e67586f76bf56f57e12c384d07e42fa9bc38c9df99b80028f926bd4e823b25c9",
+      "bytes": 35248
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/MediaCleanupTest.java",
+      "sha256": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f",
+      "bytes": 9079
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/MediaScheduleTest.java",
+      "sha256": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675",
+      "bytes": 2334
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java",
+      "sha256": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de",
+      "bytes": 3367
+    },
+    {
+      "path": "backend/src/test/java/cn/fujian/tourism/WechatUserTest.java",
+      "sha256": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f",
+      "bytes": 13546
+    },
+    {
+      "path": "config/wechat.example.json",
+      "sha256": "d38b9f42b1ea91e0928b02cb2dcf462d16148d8276076d74f2807b821a81cb59",
+      "bytes": 57
+    },
+    {
+      "path": "miniprogram/app.js",
+      "sha256": "7c6841fb1b4aca2d03bbc77ed16e56d7e1d57aaca9529df5012095c0dc756f66",
+      "bytes": 65
+    },
+    {
+      "path": "miniprogram/app.json",
+      "sha256": "c8209a76e883ba4db4124b993d917bfc07bf003f0681f151c8594aae13897dd9",
+      "bytes": 922
+    },
+    {
+      "path": "miniprogram/app.wxss",
+      "sha256": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b",
+      "bytes": 757
+    },
+    {
+      "path": "miniprogram/assets/brand/README.md",
+      "sha256": "fc2d4f8fbf358ffa731eefbb3c07c8d303c62975bd0d72e5a4597ccd35da9aeb",
+      "bytes": 2531
+    },
+    {
+      "path": "miniprogram/assets/brand/shanhai-minxing-icon.png",
+      "sha256": "c003dda58549779063f0fb8445f36555482e04bd4d02afc26f9f9478f24006bb",
+      "bytes": 1305177
+    },
+    {
+      "path": "miniprogram/pages/auth/index.js",
+      "sha256": "3e91eff6682e29b400ea5434297a7951f86f900f355e402b2d13773857be18b6",
+      "bytes": 814
+    },
+    {
+      "path": "miniprogram/pages/auth/index.json",
+      "sha256": "408dfc58855d353bdb98bfd09a5bbd9cb20b155af2260b0fd5474355fbef0aca",
+      "bytes": 72
+    },
+    {
+      "path": "miniprogram/pages/auth/index.wxml",
+      "sha256": "bf40b8d0686d2510f7375ada8c961166b10365a9453dfe918b38f156f5c0a429",
+      "bytes": 964
+    },
+    {
+      "path": "miniprogram/pages/auth/index.wxss",
+      "sha256": "861fa64e66c1306df81dc0b814a1f159b13d657467d719c2eba993867fe74d1c",
+      "bytes": 1117
+    },
+    {
+      "path": "miniprogram/pages/booking/index.js",
+      "sha256": "35a7034f9dbc332fbe69f5e2fb9e728640259c4aefd3e5f688938387465d17d3",
+      "bytes": 7151
+    },
+    {
+      "path": "miniprogram/pages/booking/index.json",
+      "sha256": "5cf06e2d1f28eea4046a9268b9bf5c24b9022dab8eef83c212a9b09e82c6ba68",
+      "bytes": 48
+    },
+    {
+      "path": "miniprogram/pages/booking/index.wxml",
+      "sha256": "ea606256b07165f279a6dbfa879142f8b99441ca69e59bd1a40336c912817c7f",
+      "bytes": 3217
+    },
+    {
+      "path": "miniprogram/pages/booking/index.wxss",
+      "sha256": "18845e805b5a8b964cc92eb36a053072ab87e42ae619b11a32386b0650a1c3be",
+      "bytes": 633
+    },
+    {
+      "path": "miniprogram/pages/content/detail.js",
+      "sha256": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c",
+      "bytes": 2136
+    },
+    {
+      "path": "miniprogram/pages/content/detail.wxml",
+      "sha256": "a7276f36b11406bd44a58873d423e95542fca4eb0504ef21d26219ec6b0f5d7c",
+      "bytes": 1872
+    },
+    {
+      "path": "miniprogram/pages/content/detail.wxss",
+      "sha256": "e748c581a0562db76f0d7d84542e12e7c58c90bdad8ad8ca43682e725cf4bed4",
+      "bytes": 1477
+    },
+    {
+      "path": "miniprogram/pages/content/list.js",
+      "sha256": "1b3dbac12e3a7e8b6aa7ab3833525c665a56909fe257a9dbfce06e7613720298",
+      "bytes": 3420
+    },
+    {
+      "path": "miniprogram/pages/content/list.wxml",
+      "sha256": "38ba0882a29e23e3267288d42e7a3d77b944fe3a8593a7c7fe215576e0d3b8d1",
+      "bytes": 3130
+    },
+    {
+      "path": "miniprogram/pages/content/list.wxss",
+      "sha256": "c7df0583eddb000c62e95860030e0db447442fd978c889c98e2bd6bfe45b8c9e",
+      "bytes": 1563
+    },
+    {
+      "path": "miniprogram/pages/index/index.js",
+      "sha256": "85ced5a278c6c216ce1044d62ac1a0b6e5a2f51708907726c41f9e3e801ce38e",
+      "bytes": 2890
+    },
+    {
+      "path": "miniprogram/pages/index/index.wxml",
+      "sha256": "c724d8eb8ff975b4b321d2ee37ad4649a92a6e92fab1320959995ddf190c5172",
+      "bytes": 3448
+    },
+    {
+      "path": "miniprogram/pages/index/index.wxss",
+      "sha256": "18856c8ea0ae7b8370355e06721ec87ed87af735ab864e2103525f01434247bd",
+      "bytes": 4066
+    },
+    {
+      "path": "miniprogram/pages/me/index.js",
+      "sha256": "7312e0591caa2ef08a363423728c13e52f615b9379bbba84e5cbea3b150f68bf",
+      "bytes": 3322
+    },
+    {
+      "path": "miniprogram/pages/me/index.json",
+      "sha256": "0565de90eb74f11779db76870378f3feb2a928bad694347e88d5bec24a704b5e",
+      "bytes": 55
+    },
+    {
+      "path": "miniprogram/pages/me/index.wxml",
+      "sha256": "eb90e0c770f2a5cdfd3f4115c1306960b4c4983ee2b85430fca26b810eb495c8",
+      "bytes": 2158
+    },
+    {
+      "path": "miniprogram/pages/me/index.wxss",
+      "sha256": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+      "bytes": 1413
+    },
+    {
+      "path": "miniprogram/pages/orders/detail.js",
+      "sha256": "911a9ad594834f5c8f5f71f20cdc79a3e3fb6378699b868a8672513d2f4d92f5",
+      "bytes": 4443
+    },
+    {
+      "path": "miniprogram/pages/orders/detail.json",
+      "sha256": "1a5923b6fd335988043e6a5262f5c506de00d28944c438b317c99b96d3d324ec",
+      "bytes": 48
+    },
+    {
+      "path": "miniprogram/pages/orders/detail.wxml",
+      "sha256": "6ac060f1663e4a43f5e4006272474df64aa016a91e2d2f46091c442a7b138f54",
+      "bytes": 3089
+    },
+    {
+      "path": "miniprogram/pages/orders/detail.wxss",
+      "sha256": "e13807d453bbca4cd5480cc5fd9083a5f1ae0027b50f1cab841a2f8a6f241c11",
+      "bytes": 615
+    },
+    {
+      "path": "miniprogram/pages/orders/index.js",
+      "sha256": "4c4ab09b794a045e08bb1c2e9aa0f01aece18c4f117588a2b82b523111033122",
+      "bytes": 3764
+    },
+    {
+      "path": "miniprogram/pages/orders/index.json",
+      "sha256": "34477b7f21b939fc1be42694d1662b1da6b1cbc8e4af8a946cd0d7f2b6a0974f",
+      "bytes": 48
+    },
+    {
+      "path": "miniprogram/pages/orders/index.wxml",
+      "sha256": "b171f81b90e30bd9db0e8841f08919923a6e523bdf66d7431d153b51b233ffea",
+      "bytes": 2159
+    },
+    {
+      "path": "miniprogram/pages/orders/index.wxss",
+      "sha256": "4c1001086de68d95669de2782427f6075216f47a94563d538d1e990be971c295",
+      "bytes": 1317
+    },
+    {
+      "path": "miniprogram/pages/spot/detail.js",
+      "sha256": "b4020192290b7997164c890b05f32f92b921964ea3e6d65f3240ddf8a35b1652",
+      "bytes": 2082
+    },
+    {
+      "path": "miniprogram/pages/spot/detail.wxml",
+      "sha256": "4ad69d8cd00d1441ea1a15ce57baedaa329786b6bff0709687413b543fe68487",
+      "bytes": 2961
+    },
+    {
+      "path": "miniprogram/pages/spot/detail.wxss",
+      "sha256": "ac8d1832e6fb028a4efe3a6959d476a33117e43649fab1cdcafc411a0333453b",
+      "bytes": 2543
+    },
+    {
+      "path": "miniprogram/project.config.json",
+      "sha256": "2079d6bb0ee86c34ebf1f2c4d377442289148347a098527c757a747d11aced5f",
+      "bytes": 400
+    },
+    {
+      "path": "miniprogram/sitemap.json",
+      "sha256": "03a48a86e81b99395a0f8c34f546d65592a3c1437f2f9be8a97c61988d3c4293",
+      "bytes": 150
+    },
+    {
+      "path": "miniprogram/styles/booking.wxss",
+      "sha256": "d0d319a8c6a338c920f2a0c9a821dab615630ef20b6ef23d9a2be50de56cf14b",
+      "bytes": 1514
+    },
+    {
+      "path": "miniprogram/utils/api.js",
+      "sha256": "908f2490f421207e4aa9872c08d172b65e629639d62d6fb310a17fa29e9137d8",
+      "bytes": 3166
+    },
+    {
+      "path": "miniprogram/utils/behavior.js",
+      "sha256": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+      "bytes": 1160
+    },
+    {
+      "path": "miniprogram/utils/booking.js",
+      "sha256": "4455fc1437b8a1927d9c85657e1e425a394e7feae1a3c45f21237147607e60b1",
+      "bytes": 1558
+    },
+    {
+      "path": "miniprogram/utils/login-flow.js",
+      "sha256": "3a35f3d3b511aa2f39a941ca8701c16ba33e8f79005b5b1e14d6aa240f306eeb",
+      "bytes": 3948
+    },
+    {
+      "path": "miniprogram/utils/rich-content.js",
+      "sha256": "78dd84fd4cdf3dcc02b6e7f572b534cbb151c5068e8708e3b68d22ca98db6bd6",
+      "bytes": 440
+    },
+    {
+      "path": "miniprogram/utils/session.js",
+      "sha256": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+      "bytes": 656
+    },
+    {
+      "path": "miniprogram/utils/wechat-login.js",
+      "sha256": "14f2aadfd4fcd0656040a4480fe2978bd93a67fae0421041978e212d1e8fdac4",
+      "bytes": 1543
+    },
+    {
+      "path": "README.md",
+      "sha256": "56bd1ed450f1ad8ef553f5a073a3a7b67b28840653a3eb285df4fd467e816fd4",
+      "bytes": 23225
+    },
+    {
+      "path": "scripts/Database-Identity.ps1",
+      "sha256": "c2c94b5dbc6c61e6b61b230c12cbd5d8f70a2f9143765d0055ceee1ebddf59d8",
+      "bytes": 2982
+    },
+    {
+      "path": "scripts/Load-OrderConfig.ps1",
+      "sha256": "b22e49c7bddd2ffd6fa3f2d7c3deff6ae86ef5c7d754d90d62de8e1a0fa948c3",
+      "bytes": 851
+    },
+    {
+      "path": "scripts/Load-WechatConfig.ps1",
+      "sha256": "5888dff8d7283a4dde7e177fa67f7fff6d4e5e4082d00e7e695e511cd421b28f",
+      "bytes": 752
+    },
+    {
+      "path": "scripts/Open-Miniprogram.ps1",
+      "sha256": "d1a6077cdb116c9700e17a03888d6003cb05fe5bb833e47d45f5d87cb60714ea",
+      "bytes": 2443
+    },
+    {
+      "path": "scripts/Project-Common.ps1",
+      "sha256": "e6a7bd68cfaa38b5b515339922223099eefa57027646df0eff83c8c70f65c191",
+      "bytes": 3632
+    },
+    {
+      "path": "scripts/Start-Backend.ps1",
+      "sha256": "ba43711c5b03a7dc3c47a673cdb4419205d1afb32a1ee5262e1e59e4b7eda3c4",
+      "bytes": 1158
+    },
+    {
+      "path": "scripts/Start-Database.ps1",
+      "sha256": "a1551f7dd13163be66a09a94d3ef1298d6402c8055b94588737503e5ee2258ce",
+      "bytes": 5719
+    },
+    {
+      "path": "scripts/Start-Project.ps1",
+      "sha256": "fb6eaa18450e906ed466b9f5ca4080c4343efccb5b75b6f9e25c061a59544e3b",
+      "bytes": 8378
+    },
+    {
+      "path": "scripts/Stop-Database.ps1",
+      "sha256": "f729bde15fc15c737ac80de913fd08d95fb332141d11a987632aa2acda46dc9b",
+      "bytes": 1247
+    },
+    {
+      "path": "scripts/Stop-Project.ps1",
+      "sha256": "926b60806f266d0ecbbad995e573fcffe428b28b66565520f9afeff2c4f8e118",
+      "bytes": 1104
+    },
+    {
+      "path": "scripts/Test-Database.ps1",
+      "sha256": "94b5da215f96ca229392127863e973ddd501b76fd4ec1c963e720b89163c4553",
+      "bytes": 1637
+    },
+    {
+      "path": "scripts/Test-M2.ps1",
+      "sha256": "7c8c0a7d75988869f328fd4151c9616ff2af3967ae7ad7fe4945694950202aec",
+      "bytes": 1046
+    },
+    {
+      "path": "tests/admin-dictionaries.test.cjs",
+      "sha256": "c31849239a3da261df593f3bc055422447e1e29e1d8eac14b4bd6dca8ca65735",
+      "bytes": 1320
+    },
+    {
+      "path": "tests/admin_user_smoke.py",
+      "sha256": "696b74af55726d373757ac062242bdb4c1b1a5d298442a6b885442c0ca52a0ef",
+      "bytes": 5426
+    },
+    {
+      "path": "tests/auth_lock_smoke.py",
+      "sha256": "d4dbbdf59f19e0fd8965de340a69155cd4b529c8f1e0954cf62215bfa26781a2",
+      "bytes": 3278
+    },
+    {
+      "path": "tests/catalog_smoke.py",
+      "sha256": "b56e16263c7540ef795c6c36cc66141bf23bda2a89f3f36ff0f73dfd028ea2f2",
+      "bytes": 11480
+    },
+    {
+      "path": "tests/content_miniprogram_smoke.cjs",
+      "sha256": "d6b752c69372d5855f95467d52b35d29f903e8ec894dbd3c95cb1e3b92185eca",
+      "bytes": 4585
+    },
+    {
+      "path": "tests/content_smoke.py",
+      "sha256": "c23d53fc77d41fc594ed959fd904bec968669c2d75c8c2eebdd46af204ddd98c",
+      "bytes": 7892
+    },
+    {
+      "path": "tests/fixtures/media/animated.webp",
+      "sha256": "a0a8c5e03361b20628b5d33c8cfd5f7448d0721f3e00888620e6fb572c15ff15",
+      "bytes": 212
+    },
+    {
+      "path": "tests/fixtures/media/README.md",
+      "sha256": "e6baa556827a535ebc98b00c0c11aee03b01cb4b087be5c3b9bd7a7273fd09bf",
+      "bytes": 240
+    },
+    {
+      "path": "tests/fixtures/media/valid.jpg",
+      "sha256": "779f7e653626702160fe680179b22f065172fad0c4b810be3d4011de1cab0464",
+      "bytes": 666
+    },
+    {
+      "path": "tests/fixtures/media/valid.png",
+      "sha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5",
+      "bytes": 89
+    },
+    {
+      "path": "tests/fixtures/media/valid.webp",
+      "sha256": "3abbaa1d6f684f4048280debffc43de4c9eaba6240d0fbf49d607cfd51c7fbcb",
+      "bytes": 58
+    },
+    {
+      "path": "tests/m1_contract_smoke.cjs",
+      "sha256": "2e91f54f015c65c85af8ae761060cdad0f7982bbc50c04a0b7dffca43a7f9306",
+      "bytes": 4679
+    },
+    {
+      "path": "tests/m1_evidence_audit.py",
+      "sha256": "f8256066af468625d7f6f09bb1ecacb75d1c1a0fa37b9803520b44ccaa0963ad",
+      "bytes": 2836
+    },
+    {
+      "path": "tests/m1_miniprogram_smoke.cjs",
+      "sha256": "55c121c6e664159a61313053eda10ec3983d4f3dccd09490d286ac92de7922ef",
+      "bytes": 11584
+    },
+    {
+      "path": "tests/m2_expiry_restart.py",
+      "sha256": "4620f851736e784d6b713730237c1eabc3f4be739961feb0f38ff4f035d1065b",
+      "bytes": 12567
+    },
+    {
+      "path": "tests/m2_finalize_evidence.py",
+      "sha256": "91c228db2476ec81ead8ba720e1f4e9c5e5d2b28fabab566a7f2cd981188c6fa",
+      "bytes": 10856
+    },
+    {
+      "path": "tests/m2_miniprogram_smoke.cjs",
+      "sha256": "a83c8421ce364d6e142d73fcbbf3c5b0a2a3a7369cf76db3726afbe57fccfb2a",
+      "bytes": 10371
+    },
+    {
+      "path": "tests/m2_runtime_audit.py",
+      "sha256": "db9c32d4385d9ad352877fdfe462e289777ae9faf0ba4e1f8a9ee2308b5a7535",
+      "bytes": 8337
+    },
+    {
+      "path": "tests/media_smoke.py",
+      "sha256": "afd7bac7b87d5581db84c94b3ca9f715b7f482e2adbb39938abae8351fdb16b8",
+      "bytes": 14343
+    },
+    {
+      "path": "tests/mini-booking.test.cjs",
+      "sha256": "0c379adeede8fcf3dd9d86591e565da75a7566024b08bfda7fe75d428e12a2be",
+      "bytes": 5863
+    },
+    {
+      "path": "tests/mini-login-flow.test.cjs",
+      "sha256": "d6c798cc5590ff5f9c51257474a8e2f5928919260380350055262a2f0218720a",
+      "bytes": 4831
+    },
+    {
+      "path": "tests/mini-order-detail.test.cjs",
+      "sha256": "f5b900929633a0d9cf043a2a880b6d0b905d6a5dc25cb7941f8f3e5d2d82b1ea",
+      "bytes": 4388
+    },
+    {
+      "path": "tests/mini-order-list.test.cjs",
+      "sha256": "8f178defd907c26a9864db5fad613a7ddbc54705723b6e4ac0e59f11a09bfd65",
+      "bytes": 6086
+    },
+    {
+      "path": "tests/mini-rich-content.test.cjs",
+      "sha256": "38d2f15765c715a817d0e3461801f6df6b712e99e2018011fec14ba5c2f1644d",
+      "bytes": 1079
+    },
+    {
+      "path": "tests/mini-session.test.cjs",
+      "sha256": "757328926ff7749d5a1c40ff15317426a4933771c487b8e40cda15dfc00169f0",
+      "bytes": 6700
+    },
+    {
+      "path": "tests/miniprogram_smoke.cjs",
+      "sha256": "6ccaae010c4b79345cc773b4e1addc22adf67bcd6b483041536ad56af2f8d347",
+      "bytes": 4465
+    },
+    {
+      "path": "tests/package-lock.json",
+      "sha256": "7cd0a775e0ade138338bf88c63ad1fce57da00962aeb8693900d3d5a917f839a",
+      "bytes": 35892
+    },
+    {
+      "path": "tests/package.json",
+      "sha256": "5d16da602192331721c5948d4315cfa45f2035a8a4ce9676945b7c678e2333cf",
+      "bytes": 432
+    },
+    {
+      "path": "tests/password_smoke.py",
+      "sha256": "22f0802b7f7887298b0a5570a0314d02d6a18f7d2e5f15b59c742a34dd37b11b",
+      "bytes": 10902
+    },
+    {
+      "path": "tests/prepare_m1_roles.py",
+      "sha256": "38e9c8996776916693cbc2a3faf4a24c851f4fbf5b3e2197eef9b0450053e906",
+      "bytes": 1698
+    },
+    {
+      "path": "tests/prepare_m2_admin_orders.py",
+      "sha256": "09443ef3ae23ad18be86b9ce86f43042f71e8f1c96682f0571aa66d66582f47f",
+      "bytes": 2648
+    },
+    {
+      "path": "tests/prepare_m2_demo.py",
+      "sha256": "d165c40eabf2eb4832f00b679c7e8fffc304ef2c530bd3336c1c619c2ed01776",
+      "bytes": 5049
+    },
+    {
+      "path": "tests/wechat_real_login.cjs",
+      "sha256": "2628b6a4dd4ca29b1433d979aae84b82c77fab1a6fba208e476d1e5e69e05db1",
+      "bytes": 4163
+    },
+    {
+      "path": "停止项目.bat",
+      "sha256": "5024941396b2fab29b216f2043627204d483f3d18f74b650910eab736c3628f9",
+      "bytes": 969
+    },
+    {
+      "path": "启动小程序.bat",
+      "sha256": "0745ab42a4c76f89d9e6f6d3db40950707ab1b12bf63082ce92fe342e91fa752",
+      "bytes": 1048
+    },
+    {
+      "path": "启动项目.bat",
+      "sha256": "469f33e4f21d1f959a59c04d17c53ac360f5a8517427d9dde43cad9cd0ee76ce",
+      "bytes": 1077
+    }
+  ],
+  "documents": [
+    {
+      "path": "福建文旅平台/README.md",
+      "sha256": "56bd1ed450f1ad8ef553f5a073a3a7b67b28840653a3eb285df4fd467e816fd4",
+      "bytes": 23225
+    },
+    {
+      "path": "开发文档/00_文档导航与设计基线.md",
+      "sha256": "9517ef5c7a8536fd3364dfea0020a05b62e7047ee2520f196efd4b2264626e3c",
+      "bytes": 13745
+    },
+    {
+      "path": "开发文档/01_软件需求规格说明书.md",
+      "sha256": "b2854f63b026accb3ff6d7cc736b84e6fdd150af3b41b7cc347e36879f866391",
+      "bytes": 20627
+    },
+    {
+      "path": "开发文档/02_页面原型与交互说明.md",
+      "sha256": "dbddd76030a1bb8bc9f9095ee40b6561ff0bf82a9de60ac9ec84b7086bf02f0e",
+      "bytes": 16158
+    },
+    {
+      "path": "开发文档/03_系统总体设计说明书.md",
+      "sha256": "8392a9bfe4cd76ce04c4d1c08442dba6dcc745db7f2d461bdd00e71173c1c340",
+      "bytes": 14442
+    },
+    {
+      "path": "开发文档/04_数据库设计说明书.md",
+      "sha256": "0881a5fc080cdffd6a89ba57effd9392c5b367cc4b75ddb52c2bddae0d32f058",
+      "bytes": 26764
+    },
+    {
+      "path": "开发文档/05_接口设计文档.md",
+      "sha256": "feef659b810d8a7f0ad760d115f2085e8d382a436a7b32f46279b14909b16981",
+      "bytes": 34393
+    },
+    {
+      "path": "开发文档/06_核心业务详细设计说明书.md",
+      "sha256": "b6e3142368dd5495112f52c79a295f4df6f4a698b6e5e84d3aa198f9a1b10f94",
+      "bytes": 22028
+    },
+    {
+      "path": "开发文档/07_文档评审与优化建议.md",
+      "sha256": "8229663ee495fb8bb015dd0251ebf1fc5dc6efb0177984e5579b3710f251cb02",
+      "bytes": 11276
+    },
+    {
+      "path": "开发文档/08_开发任务与验收清单.md",
+      "sha256": "94b56dd4cc46bb36c9b1beeca16d525d2a1f34a20c04c045ea299e10fbbcca9c",
+      "bytes": 37428
+    },
+    {
+      "path": "开发文档/09_首阶段开发与环境核验记录.md",
+      "sha256": "3366ecde7a3ebcaac31a4243922c81cb371c8a3d8133e2ca6218548d5125625c",
+      "bytes": 11555
+    },
+    {
+      "path": "开发文档/10_管理员认证完善与事务回归记录.md",
+      "sha256": "fc060ef182d5689a84f330830360eaab51b129c72c4451f7a3b4834c624f9a5a",
+      "bytes": 6974
+    },
+    {
+      "path": "开发文档/11_图片权限与临时文件验收记录.md",
+      "sha256": "7501369e0aa99dfe8bb0da83edca234868206cc959b13e989ed5d9d76e39e1ff",
+      "bytes": 7633
+    },
+    {
+      "path": "开发文档/12_微信登录与个人资料联调记录.md",
+      "sha256": "d25490d56ffb54e80a6f46b5ab005ffa61842e5dc8dd99be883238e520a022ad",
+      "bytes": 12282
+    },
+    {
+      "path": "开发文档/13_后台用户管理与会话撤销验收记录.md",
+      "sha256": "542813123a4864676f2b49b930dd2ce0ed5576b286472b2d7d4487a29308f3c1",
+      "bytes": 8613
+    },
+    {
+      "path": "开发文档/14_M1实现与验收跟进记录.md",
+      "sha256": "2362b7a1d6bf2848d2dc048827fe32ce430cfb9bb8822dc495dbc12d60b6bce3",
+      "bytes": 10189
+    },
+    {
+      "path": "开发文档/15_M1页面契约与演示数据台账.md",
+      "sha256": "f1be1ad18b487c509cbf8f877990b47804c1f96e5cc4db724ca32a130a755c77",
+      "bytes": 11219
+    },
+    {
+      "path": "开发文档/16_M1收尾验收记录.md",
+      "sha256": "77001167d2675793581124f3eaf5ad9f0cc8accd5fdeae45cb1e9077004d7988",
+      "bytes": 12869
+    },
+    {
+      "path": "开发文档/17_M2实现与验收跟进记录.md",
+      "sha256": "2d70020624e8e677e46ae11cd151de0a41d667e87e1838651f48ff474baf679a",
+      "bytes": 19353
+    }
+  ],
+  "buildFiles": [
+    {
+      "path": "backend/target/tourism-0.1.0.jar",
+      "sha256": "38aaa30ed0b09b02f8b1a49bc0cfe88c5136b4b15ae7e8fe0e7b32885c5dcf5d",
+      "bytes": 33867851
+    },
+    {
+      "path": "admin/dist/assets/index-Bo1eMU38.js",
+      "sha256": "ae1629457f0041fcebed5c08b2d7f259456a03a8c40da0e53071681b582eca0f",
+      "bytes": 1089582
+    },
+    {
+      "path": "admin/dist/assets/index-Cp_5wT1-.css",
+      "sha256": "07d4995b77b8ac1cb247f353a9dc23e651ff8576d03ce33aecb07f1334bd0945",
+      "bytes": 387707
+    },
+    {
+      "path": "admin/dist/index.html",
+      "sha256": "c9a366f705d6237ed83ec8e9d376d00f3cc185d96de66a1a4fc09693147a542a",
+      "bytes": 483
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "验收记录/M2_16接口注册与角色矩阵_20261019.json",
+      "sha256": "6702a00d055c58aac888eecb48717e472c500eebee0d47efc8a1c0d1c00e8654",
+      "bytes": 3049
+    },
+    {
+      "path": "验收记录/M2_P13列表待支付_20261019.png",
+      "sha256": "e295e36b9faad1570531d79335c9279494abb0f4dd387946ca786202c08cb24f",
+      "bytes": 129541
+    },
+    {
+      "path": "验收记录/M2_P13列表支付确认_20261019.png",
+      "sha256": "594614a992d2e290a7f0336e6dff39cd6ae150dde4556076a586935f0a2649d3",
+      "bytes": 119739
+    },
+    {
+      "path": "验收记录/M2_交付清单与源码摘要_20261019_收尾前存档.json",
+      "sha256": "56d19db89d187bf341fea178c65831b17510d6696699ad28ba0fcc87928555db",
+      "bytes": 37691
+    },
+    {
+      "path": "验收记录/M2_原生分页与筛选_20261019.json",
+      "sha256": "544d57b618df664f1f6a0d48c2ba0719c22434e677549fe154327f7f77fb4714",
+      "bytes": 647
+    },
+    {
+      "path": "验收记录/M2_原生订单筛选_20261019.png",
+      "sha256": "e7433ae0bfba3e7cca470def4ec3af65b9e5657a0181061f095cb63522963a02",
+      "bytes": 128959
+    },
+    {
+      "path": "验收记录/M2_后台布局与查询_20261019.json",
+      "sha256": "56352f5846b8ac758b3907005fc20387cd7cbb2f3caa322086ba1f1f60ec216e",
+      "bytes": 46970
+    },
+    {
+      "path": "验收记录/M2_后台当前已完成筛选_20261019.png",
+      "sha256": "3a683fe0be151aa121a01382b1ae2686f0a3700d57f113e03e1cc45e20475708",
+      "bytes": 46805
+    },
+    {
+      "path": "验收记录/M2_后台当前数据复核_20261019.json",
+      "sha256": "571c25b2bc1c6a10e37cd4de944d6db1bac67ccaee54e7dedd7c39a4d9aa72a5",
+      "bytes": 495
+    },
+    {
+      "path": "验收记录/M2_后台最终提示_20261019.png",
+      "sha256": "027f278f11df054094c955e3a4f302610b654d4abbc7a984c16a5b73f3214b2c",
+      "bytes": 152084
+    },
+    {
+      "path": "验收记录/M2_后台最终登录说明_20261019.png",
+      "sha256": "187b878b4ba3173eddeb51be4cf3676a9e608f9615b8a1d52a6e1553d2e9595a",
+      "bytes": 32845
+    },
+    {
+      "path": "验收记录/M2_后台订单完成_20261019.png",
+      "sha256": "a712b29354547b5219ae5a3419d892669c724dd799543367d57f82a021088333",
+      "bytes": 47450
+    },
+    {
+      "path": "验收记录/M2_后台订单最终_20261019.png",
+      "sha256": "c5b4b09a1d3ae80ca0414c16c55dec456d0b7811b97c5fe2ff1abc4c28857184",
+      "bytes": 69403
+    },
+    {
+      "path": "验收记录/M2_后台订单电话换行_修复前_20261019.png",
+      "sha256": "f04c489d3036334fd758469abe755c74edbef7e57ac93217a6ceed473122cc29",
+      "bytes": 69403
+    },
+    {
+      "path": "验收记录/M2_回归中的M1接口注册矩阵_20261019.json",
+      "sha256": "e7f3a0969589bbf11cac900711b34e87736f9f452ec7afb9d708f0fbd61b65dc",
+      "bytes": 7347
+    },
+    {
+      "path": "验收记录/M2_复测P13取消确认_20261019.png",
+      "sha256": "affd9ec930385406ed494734645e2d3215f98452e50f70b2d0c9e945dc0df742",
+      "bytes": 120434
+    },
+    {
+      "path": "验收记录/M2_复测P13已取消列表_20261019.png",
+      "sha256": "23438a578dfe2c0d6fdb6b51cade8731381a1428e53edbe2ea4470811052ea0a",
+      "bytes": 130124
+    },
+    {
+      "path": "验收记录/M2_复测P13已确认列表_20261019.png",
+      "sha256": "bf42cc28554fc7933c5afec153e0968f4b08ffee28d80c142d5db203a6d24c87",
+      "bytes": 128914
+    },
+    {
+      "path": "验收记录/M2_复测P13待支付列表_20261019.png",
+      "sha256": "c0173e1d34c8641c8add4d1cee3e96489ca5afcecb8c6fab7c8b20727c00f693",
+      "bytes": 129910
+    },
+    {
+      "path": "验收记录/M2_复测P13支付确认_20261019.png",
+      "sha256": "af61415dcdd6b4ef6c9dd8868277c97d9694a181b7456857dfed1f0e6dd84392",
+      "bytes": 119972
+    },
+    {
+      "path": "验收记录/M2_复测P13状态筛选_20261019.png",
+      "sha256": "6e9e8a2e6bf412fa5eeab5f7747023f37d9667d2567ac79bf4027a7183cc962b",
+      "bytes": 129051
+    },
+    {
+      "path": "验收记录/M2_复测P13第二页_20261019.png",
+      "sha256": "f7c0afe480da3616867eafe8f0b42199424c170b39452bb2ab89c28363bf5318",
+      "bytes": 128509
+    },
+    {
+      "path": "验收记录/M2_复测原生26元确认_20261019.png",
+      "sha256": "b38eb250dbb55dd95426de6bd0e864d248da9b3f4bd0ad550764ec9ca99cb6c5",
+      "bytes": 116546
+    },
+    {
+      "path": "验收记录/M2_复测原生待支付详情_20261019.png",
+      "sha256": "53b327f0c0c111c6077c6898df4244c62b54495f800b406c1d3570cf4e9607ad",
+      "bytes": 126771
+    },
+    {
+      "path": "验收记录/M2_复测原生改价提示_20261019.png",
+      "sha256": "c32b018ba6192e415b013814537056f46eea19b3e427258cf3611289850b541d",
+      "bytes": 124925
+    },
+    {
+      "path": "验收记录/M2_复测原生预订确认_20261019.png",
+      "sha256": "bb3165935170e2038e50def0ee0486670f1ae55b46aa82c66fd22298b0184537",
+      "bytes": 118631
+    },
+    {
+      "path": "验收记录/M2_复测订单终态详情_20261019.png",
+      "sha256": "3edfd5006316577046c7c7b03f366c3555da74a76fe13829d27336d594a4a230",
+      "bytes": 124895
+    },
+    {
+      "path": "验收记录/M2_定时过期与进程重启_20261019T083017Z.json",
+      "sha256": "fead51e038d2e87bdb09683a709011ef456d76ebf3f647c2ecba040e85fd9305",
+      "bytes": 1729
+    },
+    {
+      "path": "验收记录/M2_定时过期与进程重启_20261019T134537Z.json",
+      "sha256": "59f2bfa78fca805a1c6d6bef1cca5e9b4e9341f409f573ee7ef8fa397f2a6a65",
+      "bytes": 1813
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T045125Z.json",
+      "sha256": "b6ed615fad21e862b5111d181628d09bd1e846d48e0266b359a816aae05c88bd",
+      "bytes": 775
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T045308Z.json",
+      "sha256": "b310c2da93bf2bbf06e995bd9f905cccb79cdf52cce9958f00d5a9fb8eb1e9ed",
+      "bytes": 653
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T045410Z.json",
+      "sha256": "cc15d0b9ae486a228c8b1559d7a6be496ab1ef71407e333a833a46bbaa5efada",
+      "bytes": 653
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T050222Z.json",
+      "sha256": "b9b6a70f054396439f5bfd8d5c2b0c5ad2a0ac9e4e4d14733b4a0d25a62ed148",
+      "bytes": 1062
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T050429Z.json",
+      "sha256": "88f8033c1712caa0a131b0c557005538a806eea96a37fed0e39690e31c360b13",
+      "bytes": 1342
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T050551Z.json",
+      "sha256": "10401f8a64063a9cd767e9d53b3fcd74d64c2dbc79fdb14fa011c0afea6cf1da",
+      "bytes": 1547
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T081627Z.json",
+      "sha256": "f9dfd016d7559eb7b75a0f791d37f0ef93afdab1cabc664a3a17280486d2e080",
+      "bytes": 1547
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T081843Z.json",
+      "sha256": "e66b8fc719cc677d39fbea4a9fd1463b13f8e0a1ff21805b7acf135c5b3e54ad",
+      "bytes": 1342
+    },
+    {
+      "path": "验收记录/M2_小程序_20261019T084255Z.json",
+      "sha256": "2653696bf2657cac4624027e9ec6d3243199579e20d7c444826a1527f57dcf9b",
+      "bytes": 1342
+    },
+    {
+      "path": "验收记录/M2_库存日历_20261019.png",
+      "sha256": "692612927bca8b120cfcfe6655d0da3685fb3a65d080a2088f73ed72fd17e822",
+      "bytes": 58229
+    },
+    {
+      "path": "验收记录/M2_库存日历_手机宽度_20261019.png",
+      "sha256": "8aa6882963297e299300e37aff28bba1bdbfeaf9f746c7e4bbcbc1a93d5d36c2",
+      "bytes": 30012
+    },
+    {
+      "path": "验收记录/M2_当前原生闭环复测_20261019.json",
+      "sha256": "67f9d9475de5f3f425d17d099c91e35eebbe2e0c79f4ac1af4d3be68bcb2dd2d",
+      "bytes": 2517
+    },
+    {
+      "path": "验收记录/M2_收尾复核待验项_20261019.json",
+      "sha256": "c3be2c003311dcebe9917a9669782e83a8acee45e85da16d422364cf3ba4790e",
+      "bytes": 428
+    },
+    {
+      "path": "验收记录/M2_数据库恢复与一致性_20261019.json",
+      "sha256": "ca257d8f7145a85085a441b387f627ef31abbc8758c01ca51b2c3416a90894da",
+      "bytes": 876
+    },
+    {
+      "path": "验收记录/M2_最终文件核验初次失败_20261019.json",
+      "sha256": "f13c4f283ea0dbb3191faf5a80f8580049144aca5a4827aab3553b20273e00b2",
+      "bytes": 325
+    },
+    {
+      "path": "验收记录/M2_最终测试汇总_20261019.json",
+      "sha256": "93475855fc8666578080ae7516f830536548a59686bff84f4396fb20303e820c",
+      "bytes": 11159
+    },
+    {
+      "path": "验收记录/M2_最终测试汇总_20261019_收尾前存档.json",
+      "sha256": "5cb313f058ad038c17d75b552f3a62d1d30eb9c9076b134a492bff6877695aad",
+      "bytes": 5662
+    },
+    {
+      "path": "验收记录/M2_桌面价格重确认_20261019.png",
+      "sha256": "c82336173218a609f4718beb46625c258ec57b136a6e8609b974978a30c2ea51",
+      "bytes": 124685
+    },
+    {
+      "path": "验收记录/M2_桌面取消后_20261019.png",
+      "sha256": "a14b042578a1ca60a929ac02dce3f3ab855572a5e22128add11a55a1a16608d7",
+      "bytes": 122854
+    },
+    {
+      "path": "验收记录/M2_桌面小程序流程_20261019.json",
+      "sha256": "f818b6ebb39b2fd4ea07e4d6e3faee84d7a37209678597c963fc64394b825b9c",
+      "bytes": 2014
+    },
+    {
+      "path": "验收记录/M2_桌面待支付_20261019.png",
+      "sha256": "c2783d727325bb125a3551dd0d6320da63ac3a940dd85f547f54867abb29f4a9",
+      "bytes": 126400
+    },
+    {
+      "path": "验收记录/M2_桌面模拟支付后_20261019.png",
+      "sha256": "53226af1e852d58e8f090dfbe988ec2bee3d38adef223d98a5d25ab1bc5d7f38",
+      "bytes": 123240
+    },
+    {
+      "path": "验收记录/M2_桌面订单闭环_20261019.png",
+      "sha256": "2bfe0d8e4337767fc0ea665a4945ac02f3d4cc55b6dd590a7cf0ddaca2628b86",
+      "bytes": 124898
+    },
+    {
+      "path": "验收记录/M2_桌面预订确认_20261019.png",
+      "sha256": "8836357ab67b259b1ccc7c20dce79e15b4b2975275ca2a9cde241dd58cf3e710",
+      "bytes": 118521
+    },
+    {
+      "path": "验收记录/M2_订单列表_手机宽度_20261019.png",
+      "sha256": "8a5171dc4672b96a692192f5dcf2385c2078ec300c754cdd73887e8e635e9b3d",
+      "bytes": 30341
+    },
+    {
+      "path": "验收记录/M2_订单详情_手机宽度_20261019.png",
+      "sha256": "924d6244f279e29e3a6b3dfa7d3994fe82b5c2f9779696f6a92ced8b3897c048",
+      "bytes": 32148
+    },
+    {
+      "path": "验收记录/M2_运行版本与数据库审计_20261019T085614Z.json",
+      "sha256": "0910256e021592780becd6645201c06fc9e35c0b04cd3bc5565ddf6ae971a8fd",
+      "bytes": 2173
+    },
+    {
+      "path": "验收记录/M2_运行版本与数据库审计_20261019T091403Z.json",
+      "sha256": "9bb7e76137bbdfb88a07fc653b2671e2fa4ecd3e4dfd6196a040bae5494135e6",
+      "bytes": 2173
+    },
+    {
+      "path": "验收记录/M2_运行版本与数据库审计_20261019T133422Z.json",
+      "sha256": "cbef06ffec28876043e0acbd022e4b1ec53c9b56c562f5ccb157918d663eb000",
+      "bytes": 874
+    },
+    {
+      "path": "验收记录/M2_运行版本与数据库审计_20261019T134409Z.json",
+      "sha256": "ee9a93495e8d4016f29da746eb5f09aa19119937e3d66f7709ed096ec8d8662a",
+      "bytes": 2173
+    },
+    {
+      "path": "验收记录/M2_运行版本与数据库审计_20261019T134932Z.json",
+      "sha256": "5980671c54757927298ec1a2864675422b0aa2bb24c8509916e57e34d793169a",
+      "bytes": 2173
+    }
+  ],
+  "historicalFailures": "Original failures and older passing captures retained with their original time and scope; current acceptance uses the current reports named in the final summary.",
+  "excluded": [
+    ".git",
+    ".idea",
+    ".local",
+    "__pycache__",
+    "dist",
+    "node_modules",
+    "project.private.config.json",
+    "target",
+    "验收记录"
+  ],
+  "completionAudit": {
+    "tasks": [
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22"
+    ],
+    "scenarios": [
+      "TC14",
+      "TC15",
+      "TC16",
+      "TC17",
+      "TC18",
+      "TC19",
+      "TC20",
+      "TC21",
+      "TC22",
+      "TC23"
+    ],
+    "backend91": true,
+    "client50": true,
+    "nativeCurrent16": true,
+    "nativePagination15": true,
+    "schedulerCurrent11": true,
+    "runtimeCurrent14": true,
+    "adminChecks": true,
+    "taskEvidence": {
+      "T16": [
+        "calendarBatchConflictsAndStockFloorRollbackEverything",
+        "ticketHttpValidationAndAlreadyOrderedParentCannotChange",
+        "M2_后台布局与查询_20261019.json"
+      ],
+      "T17": [
+        "createWritesOneSnapshotEncryptedPhoneLineAndEvent",
+        "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+        "oneHundredUsersContendForTenTicketsAtOneBarrier",
+        "M2_当前原生闭环复测_20261019.json"
+      ],
+      "T18": [
+        "payAndCancelReplaysChangeCountersAndEventsOnlyOnce",
+        "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome",
+        "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+        "M2_当前原生闭环复测_20261019.json"
+      ],
+      "T19": [
+        "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders",
+        "sweepRecoversFailedOrderAndDoesNotStopOtherOrders",
+        "M2_定时过期与进程重启_20261019T134537Z.json"
+      ],
+      "T20": [
+        "M2_当前原生闭环复测_20261019.json",
+        "50 client logic tests with explicit request/modal doubles",
+        "M2_16接口注册与角色矩阵_20261019.json"
+      ],
+      "T21": [
+        "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+        "allTicketAndOrderHttpRoutesHaveNormalBusinessFlows",
+        "M2_后台当前数据复核_20261019.json",
+        "M2_后台布局与查询_20261019.json"
+      ],
+      "T22": [
+        "TC14",
+        "TC15",
+        "TC16",
+        "TC17",
+        "TC18",
+        "TC19",
+        "TC20",
+        "TC21",
+        "TC22",
+        "TC23",
+        "M2_运行版本与数据库审计_20261019T134932Z.json",
+        "M2_定时过期与进程重启_20261019T134537Z.json"
+      ]
+    },
+    "pass": true
+  }
+}

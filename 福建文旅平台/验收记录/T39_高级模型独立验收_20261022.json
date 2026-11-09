@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-10-22 11:00:05 UTC",
+  "reviewModel": "GPT-6.1",
+  "reviewStatus": "FINAL_ACCEPTANCE_WITH_EXPLICIT_LOCAL_SCOPE",
+  "decisions": {
+    "nfr06LocalTestDatabaseRecovery": "PASS",
+    "tc43LocalNonEmptyBundleRecovery": "PASS",
+    "t39DomainHttpsAndTargetDeployment": "NOT_ACCEPTED_NOT_EXECUTED",
+    "crossHostOrMySQL84Recovery": "NOT_CERTIFIED",
+    "losslessRecoveryOfEarlierFailedProductionDirectory": "NOT_CLAIMED",
+    "overallT39DeploymentTaskComplete": false
+  },
+  "reviewMethod": {
+    "databaseQueriedByFinalReviewer": false,
+    "backupOrRestoreDatabaseExerciseRerunByFinalReviewer": false,
+    "databaseEvidenceBasis": "独立审查源码、原始执行报告和备份manifest，复算已记录的订单金额/明细计数/事件链；数据库查询、27表源目标一致性、HTTP流程及主库保护的实测来自根代理运行脚本与证据，本模型未重新查询数据库",
+    "filesystemHashesIndependentlyRecalculated": true,
+    "unitTestsIndependentlyExecuted": true,
+    "cliDatabaseChecksRerunByFinalReviewer": false,
+    "cliEvidenceBasis": "源码静态审查与根代理真实CLI记录，未冒称本模型重新执行所有CLI用例",
+    "onlyPublicArtifactWrittenByFinalReviewer": "验收记录/T39_高级模型独立验收_20261022.json",
+    "testCountInterpretation": "70项为真实恢复驱动断言，6项为工具单元边界测试，9项为CLI/连接生成补充检查；层次及覆盖有重叠，不相加为独立场景数或TC覆盖率"
+  },
+  "executionEnvironment": {
+    "requiredAndExecutedPrimaryInterpreter": {
+      "executable": "C:\\Users\\15987\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "python": "3.12.14",
+      "cryptography": "50.0.2"
+    },
+    "primaryInterpreterUse": "根代理最终恢复驱动、工具边界与CLI执行；最终验收模型也用该解释器独立运行6项工具测试",
+    "additionalIndependentInterpreter": {
+      "executable": "D:\\Program Files\\Python\\Python314\\python.exe",
+      "python": "3.14.6",
+      "cryptography": "50.0.1"
+    },
+    "additionalInterpreterUse": "最终验收模型首次6项独立单元复测；只代表额外解释器下该6项通过，未执行该环境的数据库恢复认证",
+    "requirements": "scripts/requirements-backup.txt",
+    "pinnedCryptography": "50.0.2",
+    "requirementsSha256": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+    "interpreterDifferenceResolution": "PATH Python3.14.6/cryptography50.0.1与指定Python3.12.14/50.0.2不同；已分别实际读取，固定依赖与正式执行环境一致，没有把50.0.1冒写为正式恢复环境",
+    "reportedMySQLEnvironment": {
+      "source": {
+        "dbPort": 2874,
+        "mysqlDataRoot": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\t39-20261022T184937+0800-a75c26\\source-data",
+        "schema": "t39_source",
+        "mysqlVersion": "26.7.0"
+      },
+      "restored": {
+        "dbPort": 2875,
+        "mysqlDataRoot": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\t39-20261022T184937+0800-a75c26\\restore-data",
+        "schema": "t39_restore",
+        "mysqlVersion": "26.7.0"
+      },
+      "mysqldSha256": "139d9b7527320cc7e74c8a74cff81b95299b599a233b4a9f72c4151216d07808",
+      "mysqldumpSha256": "ceab412dcc8c0e29cd6cf6272adb2476f728892ca66d85df3f57ecef6953c3bd",
+      "mysqlClientSha256": "8fe9776dc528cebea7f8493446cadd1476fdb9a57367568028c598f4d2e5c635",
+      "transport": "loopback HTTP; separate MySQL processes/data directories on one Windows host"
+    },
+    "mysqlBinaryHashesIndependentlyVerified": {
+      "mysqldSha256": {
+        "sha256": "139d9b7527320cc7e74c8a74cff81b95299b599a233b4a9f72c4151216d07808",
+        "matchesRecordedEnvironment": true
+      },
+      "mysqldumpSha256": {
+        "sha256": "ceab412dcc8c0e29cd6cf6272adb2476f728892ca66d85df3f57ecef6953c3bd",
+        "matchesRecordedEnvironment": true
+      },
+      "mysqlClientSha256": {
+        "sha256": "8fe9776dc528cebea7f8493446cadd1476fdb9a57367568028c598f4d2e5c635",
+        "matchesRecordedEnvironment": true
+      }
+    }
+  },
+  "finalRealExercise": {
+    "report": "验收记录/T39_非空订单成套恢复_20261022T184937+0800-a75c26.json",
+    "reportSha256": "a2676e07abd0c194dbec68927bbcd8b2394fc07c5989f5061f08afd33088e7cf",
+    "recordedProcessExitCode": 0,
+    "complete": true,
+    "recordedAssertions": {
+      "total": 70,
+      "passed": 70,
+      "allPassed": true
+    },
+    "ownedProcessesStoppedRecorded": true,
+    "sourceAndRestoredBusinessExactMatchRecorded": true,
+    "acceptedScope": "NFR06/TC43 local non-empty bundle recovery only",
+    "targetDeploymentAccepted": false,
+    "sourceDriverSha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "toolSha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "identityHelperSha256": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "independentRecordedBusinessRecalculation": {
+      "orders": 6,
+      "typeDistribution": {
+        "TICKET": 3,
+        "HOTEL": 3
+      },
+      "stateDistribution": {
+        "PENDING_PAYMENT": 2,
+        "CONFIRMED": 2,
+        "CANCELLED": 2
+      },
+      "totalAmountCents": 37500,
+      "confirmedAmountCents": 7500,
+      "lineCount": 12,
+      "eventCount": 10,
+      "allPerOrderRecordedFieldsMatch": true,
+      "ordersRecalculated": [
+        {
+          "orderNo": "Td113fb82ece646f5b34abd865b8e42f1",
+          "orderType": "TICKET",
+          "status": "PENDING_PAYMENT",
+          "quantity": 2,
+          "expectedAmountCents": 2400,
+          "recordedAmountCents": 2400,
+          "amountMatches": true,
+          "lineCountMatches": true,
+          "dateBoundaryFlagsBothTrue": true,
+          "eventChainMatchesFixtureActor": true,
+          "eventCount": 1
+        },
+        {
+          "orderNo": "T367944bd19b346ed8453ed0718d61036",
+          "orderType": "TICKET",
+          "status": "CONFIRMED",
+          "quantity": 1,
+          "expectedAmountCents": 1200,
+          "recordedAmountCents": 1200,
+          "amountMatches": true,
+          "lineCountMatches": true,
+          "dateBoundaryFlagsBothTrue": true,
+          "eventChainMatchesFixtureActor": true,
+          "eventCount": 2
+        },
+        {
+          "orderNo": "T4bd1eab3ad5c4e46b8561441b3791418",
+          "orderType": "TICKET",
+          "status": "CANCELLED",
+          "quantity": 2,
+          "expectedAmountCents": 2400,
+          "recordedAmountCents": 2400,
+          "amountMatches": true,
+          "lineCountMatches": true,
+          "dateBoundaryFlagsBothTrue": true,
+          "eventChainMatchesFixtureActor": true,
+          "eventCount": 2
+        },
+        {
+          "orderNo": "H308bf35671a044058cab76c5b1a60700",
+          "orderType": "HOTEL",
+          "status": "PENDING_PAYMENT",
+          "quantity": 2,
+          "expectedAmountCents": 12600,
+          "recordedAmountCents": 12600,
+          "amountMatches": true,
+          "lineCountMatches": true,
+          "dateBoundaryFlagsBothTrue": true,
+          "eventChainMatchesFixtureActor": true,
+          "eventCount": 1
+        },
+        {
+          "orderNo": "Hca7b2b7eb571456982ecf8e60d010390",
+          "orderType": "HOTEL",
+          "status": "CONFIRMED",
+          "quantity": 1,
+          "expectedAmountCents": 6300,
+          "recordedAmountCents": 6300,
+          "amountMatches": true,
+          "lineCountMatches": true,
+          "dateBoundaryFlagsBothTrue": true,
+          "eventChainMatchesFixtureActor": true,
+          "eventCount": 2
+        },
+        {
+          "orderNo": "Ha431741e6c114e858d9ed6a7baba942b",
+          "orderType": "HOTEL",
+          "status": "CANCELLED",
+          "quantity": 2,
+          "expectedAmountCents": 12600,
+          "recordedAmountCents": 12600,
+          "amountMatches": true,
+          "lineCountMatches": true,
+          "dateBoundaryFlagsBothTrue": true,
+          "eventChainMatchesFixtureActor": true,
+          "eventCount": 2
+        }
+      ]
+    },
+    "orderEvidenceBoundary": "金额、数量、状态、边界flags和事件链从公开逐单记录复算；各库存主键/产品/日期/单价关系由已审查SQL断言和执行报告证明，未称本模型重新查出逐夜SQL行",
+    "fixture": {
+      "syntheticUsers": 2,
+      "orders": 6,
+      "ticketOrders": 3,
+      "hotelOrders": 3,
+      "statesEachType": [
+        "PENDING_PAYMENT",
+        "CONFIRMED",
+        "CANCELLED"
+      ],
+      "hotelNights": 3,
+      "hotelNightPriceCents": [
+        2000,
+        2100,
+        2200
+      ],
+      "ticketUnitPriceCents": 1200,
+      "quantitiesByState": {
+        "PENDING_PAYMENT": 2,
+        "CONFIRMED": 1,
+        "CANCELLED": 2
+      },
+      "contactVerification": "6单均由正常API创建；正常本人详情及管理员授权详情与各自原合成完整联系人一致，公开证据不发布联系人明文",
+      "identityCreation": "仅隔离源库内的用户与会话为明确SQL合成；资源、头像、游记、订单、模拟支付及取消走正常HTTP API"
+    },
+    "verifiedInvariantsFromSourceAndRun": [
+      "门票单一日期，酒店覆盖check_in至check_out前一日，日期连续且无缺夜",
+      "明细库存属于正确票种/房型，日期匹配库存日期与订单边界，数量和单价相符",
+      "每单金额等于全部明细数量乘单价之和；HELD/SOLD/RELEASED与订单状态对应",
+      "各库存held_count/sold_count等于关联明细汇总，且不超过total_count",
+      "逐单CREATE/DEMO_PAY/CANCEL链与状态相符，USER actor_id属于订单用户",
+      "恢复应用启动前完成27表规范行摘要、语义DDL和17字段列元数据摘要比对",
+      "恢复应用启动前源MySQL已关闭且端口不可连接；恢复验证期间源物理文件、媒体与四配置未变化",
+      "错误32字节key使一条真实授权详情返回500且不回显预期联系人；正确同批key恢复6单完整联系人",
+      "四个引用媒体文件通过实际HTTP取回与原PNG SHA一致；私有草稿/他人私图拒绝发链、伪造签名403",
+      "源和目标独立MySQL的监听PID、launcher及datadir先于初始化SQL写入确认"
+    ],
+    "negativeCasesRecorded": [
+      {
+        "name": "源应用运行时拒绝备份",
+        "expected": true,
+        "reasonCode": "APPLICATION_RUNNING",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "缺订单key不能通过校验",
+        "expected": true,
+        "reasonCode": "FILESET_MISMATCH",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "缺媒体不能通过校验",
+        "expected": true,
+        "reasonCode": "FILESET_MISMATCH",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "SQL损坏不能通过校验",
+        "expected": true,
+        "reasonCode": "FILESET_MISMATCH",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "有效长度错误key即使更新文件摘要也被AEAD探针拒绝",
+        "expected": true,
+        "reasonCode": "CONTACT_DECRYPT_FAILED",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "恢复拒绝正式3307且不连接或创建目录",
+        "expected": true,
+        "reasonCode": "PROTECTED_PORT",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "恢复目录拒绝源媒体树内写入",
+        "expected": true,
+        "reasonCode": "PATH_OVERLAP",
+        "stage": "PREFLIGHT"
+      },
+      {
+        "name": "有效文件摘要但SQL导入失败留下阶段与失败状态",
+        "expected": true,
+        "reasonCode": "IMPORT_FAILED",
+        "stage": "IMPORT"
+      },
+      {
+        "name": "已有非空目标schema拒绝覆盖",
+        "expected": true,
+        "reasonCode": "SCHEMA_EXISTS",
+        "stage": "PREFLIGHT"
+      }
+    ],
+    "tableVerification": {
+      "algorithm": "hex-columns-and-semantic-ddl/v2",
+      "tables": {
+        "activity": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "12ee532493cb4c13fd41f27248014361cee5834777faaf97393db1774b664e7a",
+          "columnMetadataSha256": "05870918194989c9162d0db84f8e375bb72efd04b678271a0799d7c454f40401"
+        },
+        "admin_user": {
+          "rowCount": 1,
+          "rowSha256": "3a024d0516b1baac76a5694f2a27d8fba5bfb2becac4df89962d48665792a75b",
+          "ddlSha256": "fa37f66e6381fcde878b4fb0508f2f3c99251e0eb15cf28dfaa3d75e076de985",
+          "columnMetadataSha256": "f66a7a1cd3f66a858d383f7646f6a5e47332128db2773e993faa5bd479612bd2"
+        },
+        "app_user": {
+          "rowCount": 2,
+          "rowSha256": "30990b73631cb33760453b5d70f3020babaeecefe5a6e9386c1c6b7fb82cb348",
+          "ddlSha256": "b238430d4658b6fe222cbd4dc3577e28cc839323edcd5ac5a24498cef20bdbe6",
+          "columnMetadataSha256": "ee63d4da3f423e1fe83f0707d06a07962766f13a6272ea2e55ccf1fa23385ff8"
+        },
+        "article": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "0b1c800e289c080131f2f7d6e8a05c2383b612ff94e3c89c9dbbfaf1304b9614",
+          "columnMetadataSha256": "5de24760e6fc7f4e086b96bd64aa22d0e2e2872402cb020412186277b6036917"
+        },
+        "auth_session": {
+          "rowCount": 3,
+          "rowSha256": "5b7fe253518a31004a7636b8ca13d090c648d4e9fb97bb1500add0433aaf7b58",
+          "ddlSha256": "d96a92f9d146a1249318bc0946b67a7fcd7ad939de4cb09b5d12a6ef3174ad3a",
+          "columnMetadataSha256": "f1a95c2d8893dd12bac5e628f27c20bf1cb590457080069f20cad654be86ffd7"
+        },
+        "booking_order": {
+          "rowCount": 6,
+          "rowSha256": "6272ab73414e9aaa591ed4fdf9d2b01adc4da35743a0a90b5e4ddd58713081ea",
+          "ddlSha256": "2a9d5dd84beacd662e3eebf5bccf848410060db8c0043f183cd8c2876a3ed160",
+          "columnMetadataSha256": "4c720fc0da0377b21126baff94df8cd9c3f870c69d91d3bef823472db29e779b"
+        },
+        "file_asset": {
+          "rowCount": 4,
+          "rowSha256": "86aabbf5494b21345c75d7b8353e256f485796bf169f60e9dc4669686fb7ee33",
+          "ddlSha256": "da171b21ff459aacf8067561ce678fdf2ae5adb63cc8e64794d36616bcc5a56a",
+          "columnMetadataSha256": "16f0de0bc51b871354880bb7ddf370f29cd14d174afe151ad971f4d1e40d65a4"
+        },
+        "flyway_schema_history": {
+          "rowCount": 10,
+          "rowSha256": "39a4df418e492a9430dd1c08b1a11259f6793d2dab90a1ebc1c31e04ddf19b21",
+          "ddlSha256": "4784305c5f15b10d6e664cd8f7af05299ac3cef0ec74e8b203c6570bf091130b",
+          "columnMetadataSha256": "7e91b2efd7b36f129ac39aefe4d9053a2b58952b25c1b5da0557a2391ed41151"
+        },
+        "hotel": {
+          "rowCount": 1,
+          "rowSha256": "b3062f0f3453c732e56ec5f2fcb58d373ef0ace9bf6c8fea6de169b45a98d965",
+          "ddlSha256": "daff9d7eef65cc1aa007d2ede132e4512e3a639023ecdb1305a9f6f98cf59b5c",
+          "columnMetadataSha256": "cdaf0f698cbb1efbe98bcecb70cb66f92dde0a21dd33cd4f8fc21809b64b5507"
+        },
+        "note_comment": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "247cf34797a2971dde1c1dfec2e144e2c0aa56f19dc8e2819f7b6a92d495ae10",
+          "columnMetadataSha256": "4b37c584f8fb6ce836ce6881679771198c830bd83d51318cdca76ef946892aab"
+        },
+        "note_image": {
+          "rowCount": 2,
+          "rowSha256": "38a51190637c555c16505d34acdd81f2dbac4a8a8da9c631deb049fcfc03adf8",
+          "ddlSha256": "835437e5bf22dd5937236db700c86f8feb3b56f6c29b592b5b5f5369e4907902",
+          "columnMetadataSha256": "93023dfac9bf2d1026e68b0ed7a9181cb2b0d0fd078cb39bbbe7d6b75dba4c59"
+        },
+        "note_like": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "257947b411bdb429eadabce27edcf4a79ed0bd61d820bba39fd9871c12a1ad96",
+          "columnMetadataSha256": "7fd7c843e52681e37b17bde2eb6bd170723c37a7e29b1b710f49c2748f73f902"
+        },
+        "operation_log": {
+          "rowCount": 9,
+          "rowSha256": "6dd6f3219817638b063f127a2f34c3375a93410e11b01acbd5348bf9d21dcd6f",
+          "ddlSha256": "aff84b1e19f90b789ddbc794cb4dab7d49328514cd48b232db934061bf0f212d",
+          "columnMetadataSha256": "67f0d5824dde99488444b13f101ba47712afd117671093512046a45123e4a19a"
+        },
+        "order_event": {
+          "rowCount": 10,
+          "rowSha256": "02522d906f83a188ab4e981ac0ef6d8511f0ae58759aee1a6bc7fb0ec9b31acb",
+          "ddlSha256": "7d6d852c1706ba90aa5ebb9315f786e68a64e47861810bdb3f553a355af3d0b6",
+          "columnMetadataSha256": "88cae582c741ec9b41823faae984c4a4469972f6df4905067b52910a316e86da"
+        },
+        "order_inventory": {
+          "rowCount": 12,
+          "rowSha256": "27c5bf38c384573be0c43bdcdb96858becd46f9bfd28731866c41f4d4ba49e07",
+          "ddlSha256": "f85c1f0e7adea052b309526719300611d216611864e8a481dbb15b7d3969e532",
+          "columnMetadataSha256": "af965ae25e04c7ec75fee1c52a76b3abd5bad9b3d5597ca1dfa6dfc13fa3ad89"
+        },
+        "resource_tag": {
+          "rowCount": 4,
+          "rowSha256": "ba6b064026110058c3d24c2325a70f0c8e25b9eccab03a66fdb261bed0d3f6ed",
+          "ddlSha256": "4a8640e02cc443a8fffd450ac67c49684291de0ba946d6bc9c151794071abb08",
+          "columnMetadataSha256": "ad98c181a738e4db2a0d85c84fb8e3d1827f5cbe3d0ff57b514b816e35e787c3"
+        },
+        "room_inventory": {
+          "rowCount": 3,
+          "rowSha256": "76ccfd70dbaa540a735d1d2137f83872734ad04892090868d7f91e5b4ac066d9",
+          "ddlSha256": "d72ce22151d3c49b27d358a55c659714aa00c7493b7c26fd26d906b9825fbd34",
+          "columnMetadataSha256": "6ede3a100d11b88dd55f7a2744870e0bef8219effad734bbde4082833953f978"
+        },
+        "room_type": {
+          "rowCount": 1,
+          "rowSha256": "9e116509c33cbc8b030671108465439bc7046e0acf6b4aa83a6e8a1c29434f21",
+          "ddlSha256": "8c6d802b39844ff864ab5139b72e656c2efe1d222873badd8e453f715d1405e9",
+          "columnMetadataSha256": "47eaa1fb4987de769e8d17dc3b45e95f53c2a551145dea313dcd6ca4575c97a5"
+        },
+        "scenic_audio": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "3dbf45df896c8b1938acd2b02631a8057a0cb5330ee951ab5a12876a6d491b46",
+          "columnMetadataSha256": "70763fedd67b883a50272ca35cce2dc19a6edcfe1a126830daee02b46c73697e"
+        },
+        "scenic_category": {
+          "rowCount": 3,
+          "rowSha256": "bb7af8fb52d1f85bb5f0bea999367783fb48367bc9d5567efb3b95459d4725e9",
+          "ddlSha256": "a6da20815c08bb3874e6caaaa4ff0487e6bb5296c8d1ae6577a524bf9a25718e",
+          "columnMetadataSha256": "4eacf016e4cfcb89f06950295dc030c3870448eec7b53c58a5ef857372806e38"
+        },
+        "scenic_favorite": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "1f677339a3efdd873d0b497344a939131ae8a805232b79808c97718ec37f9e02",
+          "columnMetadataSha256": "793b901209608344fa820d7c3a4c431c29195c64c59e1c754875bcce73d59557"
+        },
+        "scenic_spot": {
+          "rowCount": 1,
+          "rowSha256": "c73e177eae5c0401c78583ce8d7036a4bc6b23e76cfe76cf069043c2a2ede892",
+          "ddlSha256": "d75d3f5df19fdc18b3a15ca8899e34d48e2e45755d9288a5a5122fcb9dc906de",
+          "columnMetadataSha256": "c1fcd2d8f68585525ae0fb5ad4d4b06826af9a8bfc881df4e8973460c0c5db16"
+        },
+        "scenic_tag": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "cfd0df49955e222e884bc6bf3343e9aa6a659879766be4aa788ce6ce394d18c7",
+          "columnMetadataSha256": "fa980810d54d0f5c899f889664f868a245ba3e26ce5621d93e21fd1efff61e87"
+        },
+        "ticket_inventory": {
+          "rowCount": 1,
+          "rowSha256": "de806c887f2a2fe341f69ab54f1deddcd1b06ca6fde147b735d6cb162c3016ff",
+          "ddlSha256": "99ab7d71df5b12a5221c9ad37be9214513c1d9124d33ecea90d087ab069ce522",
+          "columnMetadataSha256": "a1930dcbe6cc81b981555005f0bd61c4c790631b2f80c8888ed99d419eb120d4"
+        },
+        "ticket_product": {
+          "rowCount": 1,
+          "rowSha256": "0c05db9dea16ed19196c4e546de75a98b00ece95a67c9745d6916128f44cac2a",
+          "ddlSha256": "741e611bda9abb5c44d2056f40c8b33322a2f74649f1adffc5b6deca447de6bf",
+          "columnMetadataSha256": "f5edd1ee8ede827824365ed332c49719747df3131d3356ef17068936db3b876a"
+        },
+        "travel_note": {
+          "rowCount": 2,
+          "rowSha256": "efb6e91dc7d4c4d595234724a0bd34c4d6a5fcaae69deb51843cc9a35daf7dac",
+          "ddlSha256": "72576fd919aa52cef4f5a7c07666c6637ed89314516bd87fde50f796b3824446",
+          "columnMetadataSha256": "fe00889c01a59af6ca7e4dfd84e6970c635a26c426658bf986a452980f94d487"
+        },
+        "user_behavior": {
+          "rowCount": 0,
+          "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ddlSha256": "00b1fcbe3b53ef57ff436946021015d87f33ae8d2e881300e0d9812ab20ba9b3",
+          "columnMetadataSha256": "d13ea7faac807a6a1c63bd25728c74b766bddb1b95e9d6f294367777f2be03ea"
+        }
+      },
+      "equivalentDdlPresentationDifferences": {
+        "flyway_schema_history": {
+          "sourceRawSha256": "4784305c5f15b10d6e664cd8f7af05299ac3cef0ec74e8b203c6570bf091130b",
+          "restoredRawSha256": "595ed46b294082aaabea457b09648ab0a2a1ca9d5a28ea65ab7d6f235bff9b1d"
+        }
+      }
+    },
+    "sourceClosedAndFrozenChecksRecorded": [
+      {
+        "name": "源应用及源MySQL完全关闭，恢复API不可能依赖源实例",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "恢复验收期间已关闭源库物理文件、源媒体与原四配置未变",
+        "passed": true,
+        "evidence": null
+      }
+    ],
+    "mainProtectionCheckRecorded": {
+      "name": "成功/失败路径正式主库27表、四配置与媒体摘要不变",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "mediaFiles": 106
+      }
+    },
+    "mainMediaCountInterpretation": "主项目保护遍历.local/media全树106个物理文件；本轮源/恢复夹具是4个媒体文件，不把106与历史14个已引用基线媒体混用"
+  },
+  "independentBundleFilesystemVerification": {
+    "manifestSha256": "40a0c3a0dbb6635c5fdedea699c95820e18dfc4436618ce25738d5fb665f0832",
+    "matchesReport": true,
+    "completeMarkerMatchesManifest": true,
+    "fingerprintAlgorithm": "hex-columns-and-semantic-ddl/v2",
+    "expectedFiles": 9,
+    "actualFiles": 9,
+    "fileHashesAndSizesExactMatch": true,
+    "files": {
+      "database.sql": {
+        "sizeBytes": 51727,
+        "sha256": "0f225f918883098664a5a52fbd26896ed1b8e355ab30456b8b7e09c65d83feac"
+      },
+      "config-original/map.json": {
+        "sizeBytes": 15,
+        "sha256": "26d3a06a2dbfed20c1fcb4a21499b4a34feea60f5e5cec4980e280024115f4a6"
+      },
+      "config-original/order-keys.json": {
+        "sizeBytes": 83,
+        "sha256": "1bc7f1b27d506076b62518a815d53bb9b9c016f67a10304d750a982e33850d40"
+      },
+      "config-original/runtime.json": {
+        "sizeBytes": 455,
+        "sha256": "dca84fec6f3690ef419ec7f95b02d4a7bf4afb36ae71767a7718143d8057a9c1"
+      },
+      "config-original/wechat.json": {
+        "sizeBytes": 36,
+        "sha256": "1fe392b2d93c7269b30af273e6a56acad546409a521b5f303d8908ed71fd446b"
+      },
+      "media/1eeda799-722d-4744-9b30-0ecbc5cf1c43.png": {
+        "sizeBytes": 89,
+        "sha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5"
+      },
+      "media/4fbbf93d-fdb1-488d-a025-e0908a288d03.png": {
+        "sizeBytes": 89,
+        "sha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5"
+      },
+      "media/7c11ff48-d826-431a-af77-650115705a87.png": {
+        "sizeBytes": 89,
+        "sha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5"
+      },
+      "media/eee6550b-46ce-4e17-bcb8-369e34b9912c.png": {
+        "sizeBytes": 89,
+        "sha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5"
+      }
+    },
+    "mediaReferenceCount": 4,
+    "mediaReferencesAllMatch": true,
+    "contactCount": 6,
+    "manifestTableCount": 27,
+    "tableMetadataExactlyMatchesPublicRecord": true
+  },
+  "structureComparison": {
+    "fingerprintAlgorithm": "hex-columns-and-semantic-ddl/v2",
+    "rowEncoding": "每列N表示NULL或V+HEX(CAST(value AS BINARY))，冒号分列、行排序，保留任意BLOB/中文/分隔符/换行/空字符串与NULL差异",
+    "columnMetadataFields": 17,
+    "ddlNormalization": "仅当列定义行在精确列名及真实COLUMN_TYPE后紧接该列actual CHARACTER SET与actual COLLATE时，省略冗余CHARACTER SET且保留COLLATE；不修改默认值、注释或生成表达式",
+    "acceptanceRule": "逐表rowCount/rowSha256/语义ddlSha256/columnMetadataSha256均须一致；原始DDL SHA保留诊断，不能用纯文本格式差异掩盖真实结构变化",
+    "diagnosticEvidence": "验收记录/T39_DDL差异诊断_20261022T183943+0800-0734b2.json",
+    "diagnosticSha256": "cfbd8526055b67b552c91e6bfba4a3ad1713cf25dae34731fc0cf33cbc9afc89",
+    "diagnosedMetadataExactMatchRecorded": {
+      "columnMetadataExactMatchRecorded": true,
+      "columnCount": 10,
+      "ownedDiagnosticProcessesStoppedRecorded": true,
+      "sourceRawDDLHash": "4784305c5f15b10d6e664cd8f7af05299ac3cef0ec74e8b203c6570bf091130b",
+      "restoredRawDDLHash": "595ed46b294082aaabea457b09648ab0a2a1ca9d5a28ea65ab7d6f235bff9b1d"
+    },
+    "rawDifferenceScope": "仅flyway_schema_history的5个varchar列展示是否显式写CHARACTER SET，10列实际元数据相同；两次原失败记录未改写",
+    "officialCharsetRuleReference": "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/charset-column.html"
+  },
+  "independentToolBoundaryTests": {
+    "primaryRun": {
+      "command": "C:/Users/15987/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe -B -X utf8 tests/test_backup_bundle.py",
+      "exitCode": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 0.384,
+      "output": "test_nested_junction_into_same_tree_is_rejected (__main__.JunctionTests.test_nested_junction_into_same_tree_is_rejected) ... ok\r\ntest_root_and_ancestor_junction_are_rejected (__main__.JunctionTests.test_root_and_ancestor_junction_are_rejected) ... ok\r\ntest_unverified_listener_never_receives_shutdown_command (__main__.OwnershipTests.test_unverified_listener_never_receives_shutdown_command) ... ok\r\ntest_actual_type_collation_and_default_changes_are_detected (__main__.StructureTests.test_actual_type_collation_and_default_changes_are_detected) ... ok\r\ntest_equivalent_explicit_charset_has_identical_semantic_fingerprint (__main__.StructureTests.test_equivalent_explicit_charset_has_identical_semantic_fingerprint) ... ok\r\ntest_same_words_in_comment_and_default_are_never_removed (__main__.StructureTests.test_same_words_in_comment_and_default_are_never_removed) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.384s\r\n\r\nOK\r\n"
+    },
+    "additionalPathRun": {
+      "command": "python -B -X utf8 tests/test_backup_bundle.py",
+      "exitCode": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 0.444,
+      "output": "test_nested_junction_into_same_tree_is_rejected (__main__.JunctionTests.test_nested_junction_into_same_tree_is_rejected) ... ok\r\ntest_root_and_ancestor_junction_are_rejected (__main__.JunctionTests.test_root_and_ancestor_junction_are_rejected) ... ok\r\ntest_unverified_listener_never_receives_shutdown_command (__main__.OwnershipTests.test_unverified_listener_never_receives_shutdown_command) ... ok\r\ntest_actual_type_collation_and_default_changes_are_detected (__main__.StructureTests.test_actual_type_collation_and_default_changes_are_detected) ... ok\r\ntest_equivalent_explicit_charset_has_identical_semantic_fingerprint (__main__.StructureTests.test_equivalent_explicit_charset_has_identical_semantic_fingerprint) ... ok\r\ntest_same_words_in_comment_and_default_are_never_removed (__main__.StructureTests.test_same_words_in_comment_and_default_are_never_removed) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.444s\r\n\r\nOK\r\n"
+    },
+    "categories": [
+      "DDL冗余字符集等价正例",
+      "真实类型/排序规则/NULL默认值变化拒绝",
+      "默认值和注释同名文本不误处理",
+      "Windows根/祖先junction拒绝",
+      "Windows树内junction拒绝",
+      "未验证监听归属绝不发送mysqladmin关闭命令"
+    ],
+    "evidenceLog": "验收记录/T39_工具边界回归_20261022.txt",
+    "evidenceLogSha256": "cc3144aee26869cff1fe28a587a9196505468c21cbf659d194808eeeb295b581"
+  },
+  "cliSupplement": {
+    "report": "验收记录/T39_命令行入口与主项目保护_20261022.json",
+    "sha256": "48a4e8d4e9efca90465179f27e73263556b501787a3b79611f053f95bee8cacd",
+    "complete": true,
+    "checks": [
+      {
+        "name": "CLI纯校验成功且备份树未写入",
+        "passed": true,
+        "exitCode": 0,
+        "result": {
+          "verified": true,
+          "tables": 27,
+          "contacts": 6
+        }
+      },
+      {
+        "name": "无参数只显示用法，不默认创建或恢复",
+        "passed": true,
+        "exitCode": 2
+      },
+      {
+        "name": "缺完成标记以安全原因码拒绝且目录不变",
+        "passed": true,
+        "exitCode": 1,
+        "result": {
+          "success": false,
+          "stage": "PREFLIGHT",
+          "reasonCode": "REQUIRED_FILE_MISSING",
+          "message": "操作失败，未输出SQL、密钥或联系人；已创建的失败目标保留，不覆盖原环境。"
+        }
+      },
+      {
+        "name": "CLI恢复保护3307且未创建目标",
+        "passed": true,
+        "exitCode": 1,
+        "result": {
+          "success": false,
+          "stage": "PREFLIGHT",
+          "reasonCode": "PROTECTED_PORT",
+          "message": "操作失败，未输出SQL、密钥或联系人；已创建的失败目标保留，不覆盖原环境。"
+        }
+      },
+      {
+        "name": "实际生成的私有连接绑定当前主项目，秘密未输出",
+        "passed": true,
+        "profileFile": "profile-20261022-185647-830-1a5e8d59.json"
+      },
+      {
+        "name": "CLI前后主库全27表/四配置/全媒体树不变",
+        "passed": true,
+        "tables": 27,
+        "configs": 4,
+        "mediaFiles": 106
+      },
+      {
+        "name": "连接生成器拒绝root junction且未向外部目标写秘密",
+        "passed": true,
+        "exitCode": 1
+      },
+      {
+        "name": "连接生成器拒绝child junction且未向外部目标写秘密",
+        "passed": true,
+        "exitCode": 1
+      },
+      {
+        "name": "正式fujian_app只读mysqldump权限预检",
+        "passed": true,
+        "scope": "Permission/readability only while app remains running; not a complete consistent backup and no COMPLETE marker",
+        "dumpBytes": 122432,
+        "dumpSha256": "58896f7c83732d58a53e4817744aaaa69fe22c4e73ab759c4f87ad9a079aff77"
+      }
+    ],
+    "checkCount": 9,
+    "allChecksPassed": true,
+    "currentSourceHashesMatchRecorded": true,
+    "sourceHashes": {
+      "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+      "scripts/New-BackupProfile.ps1": "21e9a496d4fcdcc94fb3c48f8127ca961463d3b80d1c5d7d6cd11c721167fb15",
+      "tests/test_backup_bundle.py": "2c1befa6039266b9b0a6ff5040a050dabbbac5e3103811fdff33aca1960f970b"
+    },
+    "mysqldumpPermissionBoundary": "正式fujian_app在主应用保持运行时只做权限/可读性预检；不是完整一致备份，不生成COMPLETE标记，也不代表正式主库已完成备份恢复",
+    "profileGeneratorReviewed": "仅生成唯一私有profile，读取runtime/四配置、创建backup-profiles目录及唯一目标文件前逐祖先拒绝ReparsePoint；CreateNew防覆盖，正常生成和真实root/child junction拒绝由CLI补充记录"
+  },
+  "cleanupAndMainServices": {
+    "report": "验收记录/T39_执行环境与清理核验_20261022.json",
+    "sha256": "3b65d21c79f320b20ec9e45701bfe6022120df2c5ead5aabe2970fbebb525f71",
+    "recordedEvidence": {
+      "at": "2026-10-22T18:54:24.691200+08:00",
+      "primaryRuntime": {
+        "pythonExecutable": "C:\\Users\\15987\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "pythonVersion": "3.12.14",
+        "cryptography": "50.0.2",
+        "scope": "Root execution interpreter used for T39 driver, boundary tests and CLI checks; differs from PATH Python"
+      },
+      "requirementsSha256": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+      "testPortsReleased": {
+        "2874": true,
+        "2875": true,
+        "18091": true,
+        "18093": true
+      },
+      "mainHttpStatus": {
+        "5173": 200,
+        "8081": 200
+      },
+      "complete": true
+    },
+    "observationBasis": "根代理公开清理/HTTP记录复核，最终模型未重新启动或连接数据库",
+    "requiredTestPorts": [
+      18091,
+      18093,
+      2874,
+      2875
+    ],
+    "mainApplicationPorts": [
+      8081,
+      5173
+    ]
+  },
+  "historicalEvidence": {
+    "runs": [
+      {
+        "report": "T39_非空订单成套恢复_20261022T183737+0800-fa804a.json",
+        "reportSha256": "66fc7102673543b293947d99983f03917a85a5c619784e8435edb16864497aa6",
+        "complete": false,
+        "checkCount": 28,
+        "passedCount": 28,
+        "failure": {
+          "reasonCode": "DATABASE_MISMATCH",
+          "stage": "FINGERPRINT",
+          "message": "恢复失败，原环境不变，目标保留诊断现场"
+        },
+        "driverSnapshot": "验收记录/脚本快照/T39_首次失败驱动_20261022T183737+0800-fa804a.py",
+        "driverSnapshotMatchesReport": true,
+        "toolSnapshot": "验收记录/脚本快照/T39_首次失败工具_20261022T183737+0800-fa804a.py",
+        "toolSnapshotMatchesReport": true
+      },
+      {
+        "report": "T39_非空订单成套恢复_20261022T183943+0800-0734b2.json",
+        "reportSha256": "53dd1a72a67981580b62abfbdc8a71a6ce74228ae087002bda85f0825242f523",
+        "complete": false,
+        "checkCount": 28,
+        "passedCount": 28,
+        "failure": {
+          "reasonCode": "DATABASE_MISMATCH",
+          "stage": "FINGERPRINT",
+          "message": "恢复失败，原环境不变，目标保留诊断现场"
+        },
+        "driverSnapshot": "验收记录/脚本快照/T39_二次失败驱动_20261022T183943+0800-0734b2.py",
+        "driverSnapshotMatchesReport": true,
+        "toolSnapshot": "验收记录/脚本快照/T39_二次失败工具_20261022T183943+0800-0734b2.py",
+        "toolSnapshotMatchesReport": true
+      },
+      {
+        "report": "T39_非空订单成套恢复_20261022T184619+0800-db504b.json",
+        "reportSha256": "b8f77d35ff7ed096a71e92690d9419ce54731c9336c39eb0e9fa3f8a0a265c7e",
+        "complete": true,
+        "checkCount": 70,
+        "passedCount": 70,
+        "failure": null,
+        "driverSnapshot": "验收记录/脚本快照/T39_第三轮执行驱动_20261022T184619+0800-db504b.py",
+        "driverSnapshotMatchesReport": true
+      }
+    ],
+    "snapshotHashes": {
+      "验收记录/脚本快照/T39_二次失败工具_20261022T183943+0800-0734b2.py": "d74bc799b52a2d20f6a98b0aad50464a0e78fdd93e477806678f6ffac58ea1b2",
+      "验收记录/脚本快照/T39_二次失败驱动_20261022T183943+0800-0734b2.py": "b8d0218bf196f4419e1ab39eb124d44566ef72ac0a2775652d899d8553e44eff",
+      "验收记录/脚本快照/T39_第三轮执行驱动_20261022T184619+0800-db504b.py": "45ff79423c22890e33005b8f046a035c8acdcb878d4f5b0ca485214b404afcfd",
+      "验收记录/脚本快照/T39_首次失败工具_20261022T183737+0800-fa804a.py": "0e5cf479f0fd3916f25da58825ff7cd6684c8cb91d30c8bafb03c975d79d65c1",
+      "验收记录/脚本快照/T39_首次失败驱动_20261022T183737+0800-fa804a.py": "f4756024e5834318be7b630449ca6990e205bc6394e36ee1b7742a921eb57ede"
+    },
+    "snapshotUse": "只审计执行字节与SHA，禁止把验收记录/脚本快照中的历史文件当作就地复现入口",
+    "preservedFailures": "首次与二次恢复因原始DDL展示差异在FINGERPRINT阶段失败，28项已到达检查通过不代表演练成功；第三轮70项成功后增加清理归属保护，以最终第四轮当前源码70项终态作签核依据"
+  },
+  "currentSourceAndArtifactHashes": {
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/requirements-backup.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/test_backup_bundle.py": "2c1befa6039266b9b0a6ff5040a050dabbbac5e3103811fdff33aca1960f970b",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "tests/fixtures/media/valid.png": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5",
+    "backend/target/tourism-0.1.0.jar": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "验收记录/T39_工具边界回归_20261022.txt": "cc3144aee26869cff1fe28a587a9196505468c21cbf659d194808eeeb295b581",
+    "验收记录/T39_DDL差异诊断_20261022T183943+0800-0734b2.json": "cfbd8526055b67b552c91e6bfba4a3ad1713cf25dae34731fc0cf33cbc9afc89",
+    "scripts/New-BackupProfile.ps1": "21e9a496d4fcdcc94fb3c48f8127ca961463d3b80d1c5d7d6cd11c721167fb15"
+  },
+  "addressedFindings": [
+    {
+      "finding": "根、祖先或树内junction可能绕过先resolve后的检查",
+      "resolution": "helper在resolve前lstat逐祖先拒绝reparse，实际Windows junction测试通过；新profile生成器也补齐读写前祖先拒绝"
+    },
+    {
+      "finding": "恢复输出可能与源/目标datadir、源media或bundle重叠",
+      "resolution": "resolved双向重叠拒绝及全新目录CreateNew/exists保护"
+    },
+    {
+      "finding": "恢复连接profile可能继续引用源媒体/key",
+      "resolution": "白名单重建新连接，mediaDir和四配置均指向destination及config-original，原runtime仅归档"
+    },
+    {
+      "finding": "失败只有通用FAILED而无阶段原因",
+      "resolution": "安全reasonCode与CREATE_SCHEMA/IMPORT/FINGERPRINT/MEDIA_VERIFY/DECRYPT阶段留存，实际损坏SQL导入失败保留现场"
+    },
+    {
+      "finding": "初始化SQL写入先于进程归属确认",
+      "resolution": "实际监听端口/datadir/父Popen确认先于SELECT/ALTER及后续业务写入"
+    },
+    {
+      "finding": "未确认初始化的finally可能发送数据库关闭命令",
+      "resolution": "listener_verified gate和shutdown前再次归属核对，独立回归证明未验证实例不发送命令"
+    },
+    {
+      "finding": "只核连续夜数不足以证明订单日期和库存归属",
+      "resolution": "逐单日期边界、票种/房型库存归属、单价、actor归属及安全记录补齐"
+    },
+    {
+      "finding": "原始SHOW CREATE的等价字符集展示导致恢复误失败",
+      "resolution": "限定列属性规范化与17字段元数据共同严格比对，原始DDL SHA及失败原件保留"
+    },
+    {
+      "finding": "固定依赖与PATH解释器版本读数不同",
+      "resolution": "分别实读指定runtime3.12.14/50.0.2及PATH3.14.6/50.0.1，两者独立unit各6项通过，正式依赖固定50.0.2"
+    }
+  ],
+  "remainingLimits": [
+    "只接受NFR06/TC43同一Windows主机上的非空测试库成套恢复子项，不关闭T39域名/HTTPS/目标部署环境任务",
+    "源/恢复实例均为MySQL26.7.0，同机独立进程和datadir；未认证异机或MySQL8.4跨版本恢复",
+    "要求源应用停止且无其他SQL/DDL写者；不声称在线数据库与媒体一致快照",
+    "使用合成身份、演示订单与模拟支付，不证明真实微信登录或真实交易恢复",
+    "历史故障主库最新写入的无损找回不在此次结论内",
+    "数据库与HTTP结果来自已审查脚本及运行证据，最终模型只独立复算报告和文件hash、运行工具边界unit，未重新查询数据库",
+    "完整性范围是可信自建备份及意外损坏检查，不承诺对恶意重写文件并重新生成manifest的抵抗",
+    "正式主库mysqldump权限预检只证明可读与权限，不能当成实际完整备份恢复"
+  ],
+  "unresolvedBlockingFindings": [],
+  "conclusion": "最终当前源码真实双实例演练70项断言、独立工具边界6项及CLI补充9项分别通过；六订单、27表语义结构/行摘要、媒体引用、同批独立密钥与联系人恢复证据闭合。限定接受本机NFR06/TC43恢复子项，保留数据库证据来源与部署环境边界。"
+}

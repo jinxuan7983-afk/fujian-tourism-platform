@@ -1,0 +1,2 @@
+@import "../../styles/community.wxss";
+.demo-banner button{margin-top:16rpx}

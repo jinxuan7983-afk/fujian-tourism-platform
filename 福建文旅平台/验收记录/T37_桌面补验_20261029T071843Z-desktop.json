@@ -1,0 +1,89 @@
+{
+  "runId": "20261029T071843Z-desktop",
+  "scope": "Windows devtools SDK, real isolated HTTP/MySQL; supplementary browser/content/hotel/audio checks; no phone acceptance",
+  "checks": [
+    {
+      "name": "资讯列表读取真实隔离数据",
+      "passed": true
+    },
+    {
+      "name": "资讯详情正文与封面加载",
+      "passed": true
+    },
+    {
+      "name": "活动列表状态正常",
+      "passed": true
+    },
+    {
+      "name": "活动详情正文和时间显示",
+      "passed": true
+    },
+    {
+      "name": "住宿列表加载",
+      "passed": true
+    },
+    {
+      "name": "住宿详情与真实逐晚报价读取",
+      "passed": true
+    },
+    {
+      "name": "住宿两晚报价为50元且可预订",
+      "passed": false,
+      "evidence": {
+        "event": "official SDK picker change event; not native picker interaction",
+        "dates": [
+          "2026-10-31",
+          "2026-11-02"
+        ],
+        "amountCents": null
+      }
+    },
+    {
+      "name": "住宿两晚50元报价等待完成后复测",
+      "passed": true,
+      "evidence": {
+        "nightPrices": [
+          2400,
+          2600
+        ],
+        "amountCents": 5000
+      }
+    },
+    {
+      "name": "Windows原生讲解出现非零播放进度",
+      "passed": true,
+      "evidence": {
+        "observedProgressSeconds": 11,
+        "source": "Windows Computer Use physical click and screenshot; no fake audio callbacks"
+      }
+    },
+    {
+      "name": "景点详情进入导览保留正确目标",
+      "passed": true,
+      "evidence": {
+        "targetId": "1",
+        "gpsTested": false,
+        "providerRouteTested": false
+      }
+    }
+  ],
+  "observations": [
+    {
+      "name": "住宿首个断言时序诊断",
+      "detail": "SDK触发日期事件后立即读取到了旧报价，首次断言失败保留；后续真实数据已为10月31日至11月2日、2晚、5000分、bookable=true。等待条件补充目标日期，不修改金额预期。"
+    },
+    {
+      "name": "范围限制",
+      "detail": "仅公开浏览、日期报价、桌面MP3播放和地图目标；没有执行手机GPS授权、腾讯新探测、下单支付取消、十分钟自然到期或iOS。"
+    }
+  ],
+  "screenshots": [
+    "T37_桌面补验_讲解进度_20261029T071843Z-desktop.png",
+    "T37_桌面补验_导览目标_20261029T071843Z-desktop.png"
+  ],
+  "complete": true,
+  "executionFinished": true,
+  "phoneAcceptance": false,
+  "originalDebugSessionRestored": true,
+  "ownedWindowClosed": true
+}

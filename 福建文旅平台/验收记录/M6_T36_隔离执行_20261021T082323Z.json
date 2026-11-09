@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-21T16:23:23.352459+08:00",
+  "scope": "new independent MySQL, never connects3306/3307",
+  "checks": [
+    {
+      "name": "独立端口避开主项目与系统库",
+      "passed": true,
+      "evidence": {
+        "port": 8826
+      }
+    },
+    {
+      "name": "全新数据库目录初始化",
+      "passed": true
+    },
+    {
+      "name": "后端矩阵/回归全部通过且无跳过",
+      "passed": true,
+      "evidence": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "106接口均有结果且无失败",
+      "passed": true
+    },
+    {
+      "name": "每接口六个维度均执行或明确不适用",
+      "passed": true
+    }
+  ],
+  "backend": {
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\m6-contract-20261021T082323Z-231d06ca",
+  "matrix": "M6_T36_接口矩阵_20261021T082323Z.json",
+  "fullRegression": false,
+  "complete": true,
+  "ownedProcessesStopped": true
+}

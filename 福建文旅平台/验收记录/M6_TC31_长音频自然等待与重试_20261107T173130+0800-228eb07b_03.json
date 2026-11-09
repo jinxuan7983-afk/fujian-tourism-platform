@@ -1,0 +1,22 @@
+{
+  "runId": "20261107T173130+0800-228eb07b",
+  "attempt": "03",
+  "at": "2026-11-07T09:32:34.698Z",
+  "driverSha256": "9fe2935573e8289c2b812f759aebb777401b4e2646af47abf9f505bfe020219d",
+  "scope": "Windows native: >600s cached playback/seek; cold naturally-expired descriptor recovery; explicit one-list-503 manual retry; not uncached same-stream Range expiry or phone QA",
+  "complete": false,
+  "strictRangeScenarioPassed": false,
+  "checks": [
+    {
+      "name": "隔离长音频三条配置完整",
+      "passed": true
+    }
+  ],
+  "samples": [],
+  "screenshots": [],
+  "failure": {
+    "type": "Error",
+    "message": "Failed connecting to ws://127.0.0.1:19449, check if target project window is opened with automation enabled"
+  },
+  "finishedAt": "2026-11-07T09:32:34.706Z"
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-29T09:36:40.677Z",
+  "demoRunId": "20261029T172708+0800-5ebde4b2",
+  "headless": true,
+  "operator": "Codex",
+  "firstHuman": false,
+  "scope": "Rendered Edge desktop workflow on isolated demo data; NOT novice-human or phone acceptance",
+  "sourceSha256": "761a79ff888923b1460c8c5e6131d02647de7d93dda1c94e749cae595010245d",
+  "checks": [
+    {
+      "name": "后台正常账号表单登录并显示22条景点含2非公开样本",
+      "passed": true
+    },
+    {
+      "name": "酒店实际页面显示5家酒店和来源对应名称",
+      "passed": true
+    },
+    {
+      "name": "实际审核按钮发布待审稿并显示已发布",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_03_完整景点.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_03_五家酒店.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_03_审核通过.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_03_失败现场.png"
+  ],
+  "pageErrors": [],
+  "complete": false,
+  "browserVersion": "156.0.4314.50",
+  "failure": {
+    "stage": "orders",
+    "message": "locator.isVisible: Error: strict mode violation: getByRole('dialog', { name: '演示订单详情', exact: true }).getByText('独立演示验收，取消合成住宿订单', { exact: true }) resolved to 2 elements:\n    1) <dd data-v-2cae3301=\"\">独立演示验收，取消合成住宿订单</dd> aka getByRole('definition').filter({ hasText: '独立演示验收，取消合成住宿订单' })\n    2) <p data-v-2cae3301=\"\">独立演示验收，取消合成住宿订单</p> aka getByRole('paragraph').filter({ hasText: '独立演示验收，取消合成住宿订单' })\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('dialog', { name: '演示订单详情', exact: true }).getByText('独立演示验收，取消合成住宿订单', { exact: true })\u001b[22m\n"
+  },
+  "finishedAt": "2026-10-29T09:36:44.567Z"
+}

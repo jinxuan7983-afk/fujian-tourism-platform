@@ -1,0 +1,158 @@
+{
+  "runId": "20261025T003521+0800-9f75b1f0",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+  "events": [
+    {
+      "kind": "longAudioPrepared",
+      "at": "2026-10-25T00:35:37.647205+08:00",
+      "monotonic": 59723.203,
+      "assetId": "3",
+      "spotId": "3",
+      "audioId": "2",
+      "durationSeconds": 700,
+      "fileBytes": 4201344,
+      "sourceAudioSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "longAudioSha256": "ebe59036ee3b355c9f4cf12d85606581c66340cdbf065847acb29093df2149b6",
+      "repeatCount": 28
+    },
+    {
+      "kind": "ready",
+      "at": "2026-10-25T00:35:37.875160+08:00",
+      "monotonic": 59723.437,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261025T003521+0800-9f75b1f0\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261025T003521+0800-9f75b1f0"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261025T003521+0800-9f75b1f0\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261025T003521+0800-9f75b1f0"
+        }
+      },
+      "longAudio": {
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 700
+      },
+      "dbPort": 13933
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-25T00:37:05.449597+08:00",
+      "monotonic": 59811.0,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-25T00:37:08.928491+08:00",
+      "monotonic": 59814.484,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792860425,
+      "requestAtEpoch": 1792859828.9284918,
+      "signedPathSha256": "d74a59022f79d5dcf53280118fee41ac5d51546dcb03c9f3fa77757e8fe1fa77",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "explicitAudioTransportCut",
+      "at": "2026-10-25T00:37:11.611685+08:00",
+      "monotonic": 59817.171,
+      "bytesSent": 16384,
+      "requestSignedPathSha256": "d74a59022f79d5dcf53280118fee41ac5d51546dcb03c9f3fa77757e8fe1fa77"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-25T00:37:11.626895+08:00",
+      "monotonic": 59817.187,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-25T00:37:11.660397+08:00",
+      "monotonic": 59817.218,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792860431,
+      "requestAtEpoch": 1792859831.6603975,
+      "signedPathSha256": "9d74da983cc31bc19448a899d27614f9d320b1813bb3c6c17854a6ad2263fac4",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "audioStreamFinished",
+      "at": "2026-10-25T00:37:32.685188+08:00",
+      "monotonic": 59838.234,
+      "bytesSent": 4201344,
+      "elapsedSeconds": 21.015999999995984,
+      "requestSignedPathSha256": "9d74da983cc31bc19448a899d27614f9d320b1813bb3c6c17854a6ad2263fac4"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-25T00:41:47.749774+08:00",
+      "monotonic": 60093.312,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-25T00:41:51.528328+08:00",
+      "monotonic": 60097.078,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792860707,
+      "requestAtEpoch": 1792860111.5283284,
+      "signedPathSha256": "254412d8c874d43e13c2f72f6956b92ada632497d33166bc4163fa7689545af1",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "explicitAudioTransportCut",
+      "at": "2026-10-25T00:41:54.179494+08:00",
+      "monotonic": 60099.734,
+      "bytesSent": 16384,
+      "requestSignedPathSha256": "254412d8c874d43e13c2f72f6956b92ada632497d33166bc4163fa7689545af1"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-25T00:41:54.196188+08:00",
+      "monotonic": 60099.75,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-25T00:41:54.233242+08:00",
+      "monotonic": 60099.781,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792860714,
+      "requestAtEpoch": 1792860114.233242,
+      "signedPathSha256": "2a1180d9429117a2abc4bd6c51313577dc5ca5f70a0be2b09cec2c82bbe3939d",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "transportClosed",
+      "at": "2026-10-25T00:42:01.456696+08:00",
+      "monotonic": 60107.015,
+      "method": "GET",
+      "path": "/api/v1/media/3"
+    }
+  ],
+  "checks": []
+}

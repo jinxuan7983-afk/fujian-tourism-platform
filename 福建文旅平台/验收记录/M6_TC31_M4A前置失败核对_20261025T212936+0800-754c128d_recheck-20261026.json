@@ -1,0 +1,237 @@
+{
+  "at": "2026-10-26T08:04:53.559254+08:00",
+  "runId": "20261025T212936+0800-754c128d",
+  "complete": true,
+  "scenarioPassed": false,
+  "capabilityPassed": false,
+  "auditLabel": "recheck-20261026",
+  "sourceSha256": "06b45eff94a8ecf4cb17d5335092ffb5e672096bc0a31709b534297e5add169c",
+  "checks": [
+    {
+      "name": "实际UI失败和正常runner退出分别保留",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原始失败没有改写为通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "运行编号/SDK及执行驱动匹配",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "环境及生产组件执行源码保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离组件与生产相同 index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离组件与生产相同 index.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离组件与生产相同 index.wxml",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离组件与生产相同 index.wxss",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离副本带唯一运行标记",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实编码及完整解码完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原始素材与本机FFmpeg绑定",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "索引位于媒体数据之前",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "三份隔离资产排除跨阶段URL缓存",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全速真实播放前进且没有恢复",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全速与慢速均为真实MP4完整200、无Range或到期响应",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "签名未到期时已发生真实原生错误",
+      "passed": true,
+      "evidence": {
+        "requestToErrorSeconds": 60.00457000732422,
+        "secondsBeforeExpiry": 535.9500000476837
+      }
+    },
+    {
+      "name": "全部慢速样本尚未播放",
+      "passed": true,
+      "evidence": {
+        "samples": 193
+      }
+    },
+    {
+      "name": "慢速前置失败未进入拖动或自然轮次",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实错误后只重新取一次实时列表",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "新链接等待时没有提前显示恢复成功",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "发送字节与提前关闭明确区分",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式及本轮会话检查实际通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离状态正常停止且无清理错误",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "生产JAR与本轮启动前相同",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL日志正常关闭",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮服务端口释放 14039",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮服务端口释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮服务端口释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮服务端口释放 18097",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮服务端口释放 18098",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式服务健康 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式服务健康 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "scope": "evidence audit of a failed native M4A progressive-playback prerequisite; not TC31 natural expiry",
+  "terminalObservation": {
+    "uiExitCode": 1,
+    "runnerExitCode": 0,
+    "source": "Primary observed native UI session80992/cd7368 exit1 and runner session71542/ecfa01 exit0 on 2026-10-25; this command only rechecks preserved evidence and current state. Original finalize session2451 terminal not recovered.",
+    "attribution": "Caller-observed terminal results, not independently captured by this verifier"
+  },
+  "evidenceSha256": {
+    "M6_TC31_M4A能力探测_20261025T212936+0800-754c128d.json": "c4bf51e130465cea1892368e124cdef8f1bc676a91543780b8b49651a4e2371a",
+    "M6_TC16_TC31_网络与隔离_20261025T212936+0800-754c128d.json": "ef1abdf8028696d8d42c0e97bf416845aa073b063e2a812c9c70b620f927f60b"
+  },
+  "diagnosticEvidenceVerified": true,
+  "timing": {
+    "requestToErrorSeconds": 60.00457000732422,
+    "secondsBeforeExpiry": 535.9500000476837
+  },
+  "nativeSamples": {
+    "total": 211,
+    "shaped": 193
+  },
+  "transportEnds": [
+    {
+      "case": "FAST",
+      "requestId": "7a5d709506264dd2b398ecc1bbcd512f",
+      "bytesSent": 15376246,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false
+    },
+    {
+      "case": "SHAPED",
+      "requestId": "b7e4ce883ffa4a33ba0524f2d296c309",
+      "bytesSent": 925696,
+      "completeBodyHandedToSocket": false,
+      "stopRequested": false
+    },
+    {
+      "case": "SHAPED",
+      "requestId": "529b6f6b6c2745658a777efcaf69e75c",
+      "bytesSent": 466944,
+      "completeBodyHandedToSocket": false,
+      "stopRequested": true
+    }
+  ],
+  "startupDiagnostic": {
+    "observation": "Primary exec session71542 initial chunk09dea8 showed a subprocess reader-thread UnicodeDecodeError before ready",
+    "attribution": "Caller-transcribed tool observation, not archived original stderr bytes",
+    "causeEstablished": false,
+    "allLaterNativeAndCleanupEvidenceRetained": true
+  },
+  "limits": [
+    "Probe failed before playback in shaped mode; TC31 remains partial, no natural expiry/Range pass",
+    "One desktop SDK/version and one host; near60s error does not prove a universal fixed timeout policy",
+    "Passive native properties/events and real proxy transport; no independent re-execution of the native case",
+    "Per-phase shared pacing is source-reviewed; socket handed bytes are not a browser cache map",
+    "Android/iOS, external identity/Tencent, first-user and manuscript remain pending; M6 not complete"
+  ]
+}

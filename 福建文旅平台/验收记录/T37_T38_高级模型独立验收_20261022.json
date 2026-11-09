@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-22T18:19:49+08:00",
+  "reviewModel": "GPT-6.1",
+  "reviewStatus": "COMPLETED_WITH_EXPLICIT_SCOPE_LIMITS",
+  "priorReview": {
+    "reviewModel": "GPT-6 Astra",
+    "provenance": "接续交接消息；本记录不冒称Astra完成最终签核",
+    "completedScope": "前期脚本与驱动保护审查、SMOKE阶段原始样本复算及11项驱动逻辑回归；发现并推动修复密文AAD绑定、逐单HELD明细、主库保护范围、屏障计时和MySQL launcher资源误采",
+    "interruption": "使用额度触发后中断，未完成本次FULL终态及最终签核",
+    "finalSignoffCompletedByPriorModel": false
+  },
+  "reviewMethod": {
+    "fullLoadRerunByFinalReviewer": false,
+    "rawSampleRecalculationByFinalReviewer": true,
+    "driverLogicTestsRerunByFinalReviewer": true,
+    "databaseRequeriedByFinalReviewer": false,
+    "physicalDeviceTestExecutedByFinalReviewer": false,
+    "databaseEvidenceBasis": "复核执行报告中的断言、字段和对应源码；未独立重查数据库，不将报告断言冒称本模型数据库实测",
+    "httpBodyEvidenceBasis": "原始gzip保留status/code/valid及路径、耗时，没有完整响应体；独立重算错误数并审查驱动语义判定代码，不冒称独立重放全部响应内容",
+    "onlyArtifactWrittenByFinalReviewer": "验收记录/T37_T38_高级模型独立验收_20261022.json"
+  },
+  "decisions": {
+    "t38FullLocalNumericalCriteria": "PASS",
+    "t38ConcurrencyRecordedAssertions": "PASS_WITH_RECORDED_ASSERTION_SCOPE",
+    "t38CorrectedRunnerSmoke": "PASS_TOOL_VALIDATION_ONLY",
+    "t37AndroidDriverLogic": "PASS_13_OF_13_VM_TESTS",
+    "t37AndroidPhysicalBusinessFlow": "NOT_ACCEPTED_NETWORK_FAILURE_AND_DEVICE_UNAVAILABLE",
+    "t37IOSPhysicalBusinessFlow": "NOT_TESTED_NO_DEVICE",
+    "target4Core8GBLanHttpsEnvironment": "NOT_CERTIFIED",
+    "allT37T38TargetScopeComplete": false
+  },
+  "fullRun": {
+    "report": "验收记录/T38_性能与正确性_20261022T133442+0800-866962.json",
+    "mode": "FULL_LOCAL",
+    "reportComplete": true,
+    "ownedProcessesStoppedRecorded": true,
+    "checksPassed": 17,
+    "allRecordedChecksPassed": true,
+    "originalExecutionSource": {
+      "snapshot": "验收记录/脚本快照/T38_实际执行脚本_20261022T133442+0800-866962.py",
+      "sha256": "0b56839de3bab07040085e1aa0ecc7b3be4fb5f7c238a45717107333f4971ae0",
+      "equalsExecutionReportScriptSha256": true,
+      "purpose": "只作原字节审计快照；其ROOT按文件位置计算，禁止将快照当作就地复现入口"
+    },
+    "independentRecalculation": {
+      "independentRawRecalculation": true,
+      "reportSha256": "cb649389a64717543cb3ce3f8dfc2821c92be8df5142ba7430002cf779b86b7d",
+      "rawSamplesSha256": "eb345db361741ff52d335eb2175c144849ade57c99e5b3975a2a9c8b1b64764a",
+      "rawSampleCount": 29661,
+      "reportedSampleCountMatches": true,
+      "metrics": {
+        "spots_list": {
+          "count": 11862,
+          "p50Ms": 25.0921,
+          "p95Ms": 36.7791,
+          "p99Ms": 40.7741,
+          "maxMs": 65.8718,
+          "errorCount": 0,
+          "weight": 0.39991908566804896
+        },
+        "spot_detail": {
+          "count": 8898,
+          "p50Ms": 1.2319,
+          "p95Ms": 2.1172,
+          "p99Ms": 3.2971,
+          "maxMs": 27.4186,
+          "errorCount": 0,
+          "weight": 0.2999898857085061
+        },
+        "articles_list": {
+          "count": 5933,
+          "p50Ms": 4.7417,
+          "p95Ms": 6.6396,
+          "p99Ms": 8.6408,
+          "maxMs": 30.1373,
+          "errorCount": 0,
+          "weight": 0.20002697144398368
+        },
+        "article_detail": {
+          "count": 2968,
+          "p50Ms": 0.9047,
+          "p95Ms": 1.6242,
+          "p99Ms": 2.7898,
+          "maxMs": 24.7318,
+          "errorCount": 0,
+          "weight": 0.10006405717946125
+        }
+      },
+      "reportMetricsExactMatch": true,
+      "throughputRps": 49.435,
+      "actualVirtualUsers": 50,
+      "allOffsetsInMeasurementWindow": true,
+      "sampleStartWindowSeconds": [
+        0.321457,
+        599.993738
+      ],
+      "requestFinishesAfterWindow": 1,
+      "minThinkGapMs": 1000.0279999999909,
+      "maxThinkGapMs": 1003.558399999981,
+      "gapsBelow999Ms": 0,
+      "gapsBelow1000Ms": 0,
+      "all50UserSeedSequencesUniquelyReconstructed": true,
+      "seedSequenceAlignment": [
+        {
+          "virtualUser": 0,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.462774,
+          "lastStartSeconds": 599.08298
+        },
+        {
+          "virtualUser": 1,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.388962,
+          "lastStartSeconds": 599.914879
+        },
+        {
+          "virtualUser": 2,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.504218,
+          "lastStartSeconds": 599.90982
+        },
+        {
+          "virtualUser": 3,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.710962,
+          "lastStartSeconds": 599.298953
+        },
+        {
+          "virtualUser": 4,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.378473,
+          "lastStartSeconds": 599.900841
+        },
+        {
+          "virtualUser": 5,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.61534,
+          "lastStartSeconds": 599.181358
+        },
+        {
+          "virtualUser": 6,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.553741,
+          "lastStartSeconds": 599.124224
+        },
+        {
+          "virtualUser": 7,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.476466,
+          "lastStartSeconds": 599.046092
+        },
+        {
+          "virtualUser": 8,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.534701,
+          "lastStartSeconds": 599.118687
+        },
+        {
+          "virtualUser": 9,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.588572,
+          "lastStartSeconds": 599.979104
+        },
+        {
+          "virtualUser": 10,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.504813,
+          "lastStartSeconds": 599.033579
+        },
+        {
+          "virtualUser": 11,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.500276,
+          "lastStartSeconds": 599.203912
+        },
+        {
+          "virtualUser": 12,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.571982,
+          "lastStartSeconds": 599.257869
+        },
+        {
+          "virtualUser": 13,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.625867,
+          "lastStartSeconds": 599.225894
+        },
+        {
+          "virtualUser": 14,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.493608,
+          "lastStartSeconds": 599.956883
+        },
+        {
+          "virtualUser": 15,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.645436,
+          "lastStartSeconds": 599.283695
+        },
+        {
+          "virtualUser": 16,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.490477,
+          "lastStartSeconds": 599.255402
+        },
+        {
+          "virtualUser": 17,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.390975,
+          "lastStartSeconds": 599.972075
+        },
+        {
+          "virtualUser": 18,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.794045,
+          "lastStartSeconds": 599.225465
+        },
+        {
+          "virtualUser": 19,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.627861,
+          "lastStartSeconds": 599.155561
+        },
+        {
+          "virtualUser": 20,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.608746,
+          "lastStartSeconds": 599.145128
+        },
+        {
+          "virtualUser": 21,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.603977,
+          "lastStartSeconds": 599.943258
+        },
+        {
+          "virtualUser": 22,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.616856,
+          "lastStartSeconds": 599.267014
+        },
+        {
+          "virtualUser": 23,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.606742,
+          "lastStartSeconds": 599.13292
+        },
+        {
+          "virtualUser": 24,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.500227,
+          "lastStartSeconds": 599.10138
+        },
+        {
+          "virtualUser": 25,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.426004,
+          "lastStartSeconds": 599.895193
+        },
+        {
+          "virtualUser": 26,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.390433,
+          "lastStartSeconds": 599.951838
+        },
+        {
+          "virtualUser": 27,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.601108,
+          "lastStartSeconds": 599.116877
+        },
+        {
+          "virtualUser": 28,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.634631,
+          "lastStartSeconds": 599.118406
+        },
+        {
+          "virtualUser": 29,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.543253,
+          "lastStartSeconds": 599.160259
+        },
+        {
+          "virtualUser": 30,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.657423,
+          "lastStartSeconds": 599.103375
+        },
+        {
+          "virtualUser": 31,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.511759,
+          "lastStartSeconds": 599.026304
+        },
+        {
+          "virtualUser": 32,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.635678,
+          "lastStartSeconds": 599.510562
+        },
+        {
+          "virtualUser": 33,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.579535,
+          "lastStartSeconds": 599.883183
+        },
+        {
+          "virtualUser": 34,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.321457,
+          "lastStartSeconds": 598.97386
+        },
+        {
+          "virtualUser": 35,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.606213,
+          "lastStartSeconds": 599.198602
+        },
+        {
+          "virtualUser": 36,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.471042,
+          "lastStartSeconds": 598.999284
+        },
+        {
+          "virtualUser": 37,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.633375,
+          "lastStartSeconds": 599.039582
+        },
+        {
+          "virtualUser": 38,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.603001,
+          "lastStartSeconds": 599.545083
+        },
+        {
+          "virtualUser": 39,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.592106,
+          "lastStartSeconds": 599.159741
+        },
+        {
+          "virtualUser": 40,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.57354,
+          "lastStartSeconds": 599.132416
+        },
+        {
+          "virtualUser": 41,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.544726,
+          "lastStartSeconds": 599.287851
+        },
+        {
+          "virtualUser": 42,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.484486,
+          "lastStartSeconds": 599.062531
+        },
+        {
+          "virtualUser": 43,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.566133,
+          "lastStartSeconds": 599.288745
+        },
+        {
+          "virtualUser": 44,
+          "measuredCount": 594,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.605702,
+          "lastStartSeconds": 599.993738
+        },
+        {
+          "virtualUser": 45,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.667008,
+          "lastStartSeconds": 599.241504
+        },
+        {
+          "virtualUser": 46,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.580013,
+          "lastStartSeconds": 599.009282
+        },
+        {
+          "virtualUser": 47,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.491531,
+          "lastStartSeconds": 599.006289
+        },
+        {
+          "virtualUser": 48,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.619309,
+          "lastStartSeconds": 599.146643
+        },
+        {
+          "virtualUser": 49,
+          "measuredCount": 593,
+          "warmupRequestsInferred": [
+            119
+          ],
+          "firstStartSeconds": 0.543304,
+          "lastStartSeconds": 599.115889
+        }
+      ],
+      "everyCheckPassed": true,
+      "checkCount": 17,
+      "reportComplete": true,
+      "ownedProcessesStopped": true,
+      "measurementClock": {
+        "warmupStartedAt": "2026-10-22T13:35:09.261475+08:00",
+        "measurementStartsAfterSeconds": 120,
+        "measurementDurationSeconds": 600,
+        "origin": "barrier action after all virtual users and controller arrive"
+      }
+    },
+    "countingBoundary": "请求发起时刻位于0<=offset<600即纳入计量；最后1个已发起请求的完成时刻跨过600秒，未截断其完整响应耗时",
+    "seedValidationMethod": "独立用Random(20261022+VU编号)和源脚本固定混合顺序重建路径，搜索0至200个预热前缀；50个VU均得到唯一、整段完全匹配的测量序列，前缀均为119次。未保存预热原始行，因此119为序列对齐推断",
+    "fixtureRecorded": {
+      "spots": 10000,
+      "orders": 100000,
+      "articles": 1000,
+      "users": 100,
+      "orderDistribution": "100000 CANCELLED; SQL cloned history, independent per-order/user AES-GCM AAD+nonce, all decrypted and normal detail API sampled; matching released lines and CREATE/CANCEL events",
+      "seed": 20261022
+    },
+    "environmentRecorded": {
+      "hostLogicalCpus": 16,
+      "javaActiveProcessors": 4,
+      "jvmMaxHeapMiB": 1024,
+      "mysqlBufferPoolMiB": 512,
+      "transport": "same-host loopback HTTP; not LAN/4-core-8GB certification",
+      "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+      "mysqlVersion": "26.7.0"
+    },
+    "databaseAndCorrectness": {
+      "evidenceBasis": "执行报告+归档源码，非最终验收模型重新查询数据库",
+      "ticketConcurrency": {
+        "users": 100,
+        "barrier": true,
+        "success": 10,
+        "stockRejected": 90,
+        "otherResults": [],
+        "inventory": "10\t10\t0",
+        "committedOrderCountAndQuantity": "10\t10",
+        "createEvents": "10",
+        "distinctOrderNumbers": 10,
+        "allOrderNumbersMatchResponses": true,
+        "dateLines": [
+          {
+            "orderNo": "T0b5c6f9b204d487fa23c65da417ce4e9",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "T0d2e6cc2a6c7447a9ad623d4999adb4a",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "T41b71698feaf4122ae4dc27933d095d9",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "T6c470f80b05d424c9e290ba94250f255",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "T74ef56072751460a90e769b9db2a6d71",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "T760f8450f90d48d29f3b0a214b7747a1",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "T7c5e91599c4b4ebebbbe12044043eecd",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "Tb4ddecefa61945f28c42f43297a4ca00",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "Tedd1b75223834abd9bee7ede0d169eba",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          },
+          {
+            "orderNo": "Tf808e1a5b40e40c28af4e97250fbcec5",
+            "lineCount": "1",
+            "quantity": "1",
+            "validHeldLines": "1"
+          }
+        ]
+      },
+      "ticketInterpretation": "100个有效用户各持不同会话和请求号，同屏障争10份；10个唯一订单成功，90个409/STOCK_INSUFFICIENT，无其他结果。库存10/HELD10/SOLD0；提交订单与响应集合相同，每单恰好一条正确HELD明细",
+      "createEventAssertionScope": "CREATE事件总量为10；原脚本未逐订单COUNT CREATE事件，不声明逐单CREATE事件已经独立查询核对",
+      "hotelRollback": {
+        "status": 409,
+        "code": "STOCK_INSUFFICIENT",
+        "beforeInventory": "1\t0\t0\n2\t0\t0\n3\t0\t0",
+        "afterInventory": "1\t0\t0\n2\t0\t0\n3\t0\t0",
+        "orders": "0"
+      },
+      "hotelInterpretation": "三晚库存5/0/5，报价2000+2100+2200=6300分；409/STOCK_INSUFFICIENT，订单0，前后所有逐夜HELD/SOLD完全相同",
+      "mainProtectionRecorded": {
+        "name": "正式主库全部表及四份私有配置在成功/失败路径均只读核对",
+        "passed": true,
+        "evidence": {
+          "tableCount": 27,
+          "configCount": 4
+        }
+      }
+    }
+  },
+  "resources": {
+    "originalFullReportMysqlResourcesRejectedAsServerEvidence": true,
+    "reason": "原执行脚本resource_sample读取Popen的mysqld启动进程，不能代表实际监听服务子进程",
+    "actualMysqlSupplementIndependentRecalculation": {
+      "source": "T38_MySQL实际服务资源补充_20261022T133442+0800-866962-73c6f2.json",
+      "sha256": "5c7fa8c99c61e3520664aa5867ce3cd910c26ed6daed95553aa727a431d0c084",
+      "scriptSha256": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+      "serverPid": 21496,
+      "launcherPid": 18700,
+      "dbPort": 12328,
+      "identityVerifiedRecorded": true,
+      "complete": true,
+      "endReason": "Verified server process exited",
+      "fullMeasurementCovered": false,
+      "observedMeasurementWindowSeconds": [
+        83.381383,
+        598.821346
+      ],
+      "missingPrefixSeconds": 83.381383,
+      "unobservedTailSeconds": 1.1786540000000514,
+      "coveredSampleSpanSeconds": 515.4399629999999,
+      "sampleCount": 104,
+      "peakWorkingSetMiB": 525.46875,
+      "peakPrivateMiB": 1236.23046875,
+      "peakCpuOneCorePercent": 53.06909277214782,
+      "meanCpuOneCorePercent": 45.80431483733891,
+      "allSampleOffsetsWithinMeasurementWindow": true,
+      "summaryExactMatch": true
+    },
+    "coverageInterpretation": "实际服务资源只有计量+83.381383至+598.821346秒的104个样本，样本跨度约515.440秒；漏前83.381383秒及末约1.178654秒，不能称完整600秒资源证据；此漏采不截断HTTP原始请求计量",
+    "identityEvidenceBasis": "审查sidecar只读识别源码及其运行报告：loopback端口、mysqld.exe可执行路径、隔离datadir、父子关系；最终模型未重新访问已退出进程",
+    "backendResourcesRecorded": {
+      "sampleCount": 146,
+      "firstSampleAt": "2026-10-22T13:35:09.264982+08:00",
+      "lastSampleAt": "2026-10-22T13:47:10.331553+08:00",
+      "summary": {
+        "peakWorkingSetMiB": 456.535,
+        "peakPrivateMiB": 543.008,
+        "peakCpuOneCorePercent": 91.37011291764391,
+        "meanCpuOneCorePercent": 8.962004165436845,
+        "cpuPercentDefinition": "100 percent = one logical CPU; not normalized to host count"
+      },
+      "measurementScope": "resource samples include warmup and final request drain; this is not a strict measurement-only aggregate"
+    },
+    "cpuDefinition": "100%=一个逻辑CPU的时间占比；不是除以整机16逻辑CPU后的百分比"
+  },
+  "correctedRunner": {
+    "currentRunnerSha256": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+    "dependencyHashes": {
+      "t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+      "m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb"
+    },
+    "sourceAndDependencyHashesMatchSmoke": true,
+    "reviewedChanges": [
+      "identify_mysql_server核对监听端口、127.0.0.1、可执行文件、隔离datadir与父子关系，随后断言launcherPid等于本轮Popen.pid",
+      "RESOURCE_PIDS将mysql绑定已验证的实际服务PID，resource_sample对该PID采样",
+      "正式报告保存t38_mysql_metrics.py及m6_runtime_audit.py依赖SHA256",
+      "上传原料改为仓库tests/fixtures/media/valid.png，不再依赖.local/m4-covers/sanfang.png",
+      "CPU均值改为按首尾CPU秒差除以首尾单调时间差的时间加权均值"
+    ],
+    "smokeIndependentRecalculation": {
+      "report": "T38_性能与正确性_20261022T181503+0800-639b83.json",
+      "reportSha256": "eb682ece66e0f1e74226db8ee0f18c721e33f09b1382d24357d372267a336af7",
+      "scriptSha256": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+      "scriptHashMatchesCurrent": true,
+      "dependencyHashes": {
+        "t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+        "m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb"
+      },
+      "dependencyHashesMatchCurrent": true,
+      "fixtureFile": "tests/fixtures/media/valid.png",
+      "fixtureSha256": "e1a09a7ad966678f866a2d085eece41cf981a662f4f49ea9713e8ff40aeef3f5",
+      "mode": "SMOKE_ONLY",
+      "complete": true,
+      "ownedProcessesStopped": true,
+      "fullLocalCriteriaPassed": false,
+      "targetEnvironmentAccepted": false,
+      "everyCheckPassed": true,
+      "checkCount": 18,
+      "rawSamples": "T38_请求样本_20261022T181503+0800-639b83.jsonl.gz",
+      "rawSha256": "63ad1ea3934a56ab2b9ef8421542712e2c4d94c5cc3048d203e4302432aacb84",
+      "rawCount": 25,
+      "metrics": {
+        "spots_list": {
+          "count": 8,
+          "errorCount": 0,
+          "p50Ms": 31.0846,
+          "p95Ms": 39.3456,
+          "p99Ms": 39.3456,
+          "maxMs": 39.3456
+        },
+        "spot_detail": {
+          "count": 8,
+          "errorCount": 0,
+          "p50Ms": 4.1919,
+          "p95Ms": 6.7293,
+          "p99Ms": 6.7293,
+          "maxMs": 6.7293
+        },
+        "articles_list": {
+          "count": 5,
+          "errorCount": 0,
+          "p50Ms": 12.6834,
+          "p95Ms": 16.5706,
+          "p99Ms": 16.5706,
+          "maxMs": 16.5706
+        },
+        "article_detail": {
+          "count": 4,
+          "errorCount": 0,
+          "p50Ms": 3.2061,
+          "p95Ms": 3.5954,
+          "p99Ms": 3.5954,
+          "maxMs": 3.5954
+        }
+      },
+      "metricsExactMatch": true,
+      "all5VirtualUsersPresent": true,
+      "allStartsWithin5Seconds": true,
+      "minThinkGapMs": 1000.1754,
+      "resourceProcessIdentity": {
+        "mysqlServerPid": 6860,
+        "mysqlLauncherPid": 3636,
+        "backendPid": 23972,
+        "source": "verified loopback listener, executable path, isolated data directory and owned launcher ancestry"
+      },
+      "distinctMySQLLauncherAndServer": true,
+      "resourceSummary": {
+        "mysql": {
+          "peakWorkingSetMiB": 718.168,
+          "peakPrivateMiB": 1219.637,
+          "peakCpuOneCorePercent": 5.306212774607234,
+          "meanCpuOneCorePercent": 5.2813491049967425
+        },
+        "backend": {
+          "peakWorkingSetMiB": 374.547,
+          "peakPrivateMiB": 473.195,
+          "peakCpuOneCorePercent": 12.476467718363999,
+          "meanCpuOneCorePercent": 11.76300482476547
+        }
+      },
+      "resourceSummaryExactMatch": true,
+      "resourceSampleCount": 3,
+      "ticketSuccess": 10,
+      "ticketStockRejected": 90,
+      "ticketOtherResults": [],
+      "hotelRollbackUnchanged": true,
+      "hotelOrders": "0",
+      "mainProtectionCheck": {
+        "name": "正式主库全部表及四份私有配置在成功/失败路径均只读核对",
+        "passed": true,
+        "evidence": {
+          "tableCount": 27,
+          "configCount": 4
+        }
+      }
+    },
+    "smokeInterpretation": "5VU、1秒预热、5秒计量、25条样本；18项检查通过。实际服务PID6860与launcher3636不同，3个资源样本及摘要可独立重算。mode=SMOKE_ONLY且fullLocalCriteriaPassed=false正确；该短测不能替代50VU十分钟性能证据"
+  },
+  "t37": {
+    "historicalEvidenceHashes": {
+      "验收记录/T37_Android连接与验收_20261021T100520Z.json": "ddfda55ec5dd83f05e21a608449e59c89ecad0c999831768170d9fb2081ead40",
+      "验收记录/T37_Android驱动逻辑回归_20261022.txt": "69bd2873bd22cc22e72ba36a9b3515729887c254f2750b901c8869acdc25881e",
+      "验收记录/T37_小程序桌面回归_20261021T090304Z.json": "79a03ae5db48a50fd9d52501fc329decc0109a7ae9769a99a488a07263e0755a"
+    },
+    "historicalDesktopEvidence": "仅复核已有桌面记录的范围说明；未将桌面回归、替身测试或设备CONNECTED状态提升为手机业务通过",
+    "actualAndroidRecord": {
+      "report": "验收记录/T37_Android连接与验收_20261021T100520Z.json",
+      "platform": "android",
+      "brand": "Redmi",
+      "model": "24122RKC7C",
+      "system": "Android 16",
+      "wechatVersion": "8.0.79",
+      "sdkVersion": "3.17.4",
+      "connectedStatusMeaning": "仅表示设备曾连接",
+      "homepageNetworkCheckPassed": false,
+      "currentDeviceAvailability": "交接及文档记录手机当前暂不可连接，未重新连接设备",
+      "accepted": false
+    },
+    "ios": {
+      "deviceAvailable": false,
+      "accepted": false
+    },
+    "driverRegression": {
+      "command": "node --test tests/t37-android-driver.test.cjs",
+      "independentFinalRun": {
+        "exitCode": 0,
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0,
+        "durationMs": 80.2868
+      },
+      "evidence": "验收记录/T37_Android驱动最终逻辑回归_20261022.txt",
+      "finalSourceAndEvidenceHashes": {
+        "tests/t37_android.cjs": "30fbb3ebe3c1bf991419f6138b7ae0e3d09964d7563229f29f79710c0dc69c07",
+        "tests/t37-android-driver.test.cjs": "3bca1d49a661d383c66259c533141e79b0fa9e61a1c32cf203ed8d42f54d4818",
+        "验收记录/T37_Android驱动最终逻辑回归_20261022.txt": "c03326b79d346f9f927d645d48ceb68bdc84f5137694998551e26d088b0ade93"
+      },
+      "historical11Tests": "验收记录/T37_Android驱动逻辑回归_20261022.txt保留原件；最终采用13项覆盖",
+      "scope": "Node VM及miniprogram-automator/文件系统替身，仅验证会话和报告保护逻辑，不构成手机业务验收"
+    },
+    "newlyFoundAndResolvedIssue": {
+      "issue": "成功cleanup后，不再次enterGuest，若外部会话变化或设备故障，再次cleanup曾保留上轮originalDebugSessionRestored=true，同时cleanupStatus已为PENDING_NEW_SESSION或PENDING_RESTORE",
+      "independentlyReproducedBeforeFix": {
+        "sourceSha256": "506bddb5e89f1269f1fde39a39d5f14c2ab5a3d22f001ffb903f6f00036baa8f",
+        "repeatedCleanupAfterExternalSession": {
+          "cleanupStatus": "PENDING_NEW_SESSION",
+          "originalDebugSessionRestored": true
+        },
+        "repeatedCleanupAfterFailure": {
+          "cleanupStatus": "PENDING_RESTORE",
+          "originalDebugSessionRestored": true
+        },
+        "writes": "stubbed; no filesystem or device mutation"
+      },
+      "fix": "cleanup入口先删除originalDebugSessionRestored",
+      "regression": "新增重复cleanup遇新会话与设备故障2项；独立复跑最终13项全通过",
+      "status": "RESOLVED"
+    }
+  },
+  "remainingLimits": [
+    "共享16逻辑CPU宿主；JVM ActiveProcessorCount=4/最大堆1GiB，MySQL缓冲池512MiB，未进行4核OS调度隔离；不是独占4核8GB认证",
+    "同机loopback HTTP，没有真实LAN时延与HTTPS目标部署环境验收",
+    "10万基线订单均为已取消合成订单，支持本次公共查询与并发场景，不证明后台订单查询性能",
+    "MySQL实际服务资源补充未覆盖完整600秒，必须保留漏采说明",
+    "数据库一致性与正式主库27表/四份配置保护来自执行报告和源码断言，最终模型未重新查询数据库",
+    "CREATE事件仅核对总量10，未逐单核对CREATE事件计数",
+    "Android真实首页网络失败且当前设备不可连接，iOS无设备；T37不能完成真机签核",
+    "Android驱动13项使用替身，只能证明已覆盖保护逻辑通过"
+  ],
+  "conclusion": "本机FULL的NFR01数值目标经原始样本独立复算通过；NFR02报告与源码断言、修正后工具SMOKE及Android驱动13项逻辑回归通过。保留资源漏采、CREATE总量断言和数据库复核来源边界，不宣称目标环境或Android/iOS真机验收完成。"
+}

@@ -1,0 +1,36 @@
+{
+  "runId": "20261023T235918+0800-45003ba6",
+  "at": "2026-10-23T16:00:54.579Z",
+  "scope": "desktop SDK; synthetic identity; genuine native events after real transport reset; no phone/TTL claim",
+  "driverSha256": "9c9c3a7bc538553aa14f0b0f4a22095b353ef4f1c5dee9445f81736c2d874853",
+  "checks": [
+    {
+      "name": "连接的是本轮18099隔离副本",
+      "passed": true
+    },
+    {
+      "name": "实际组件成功取得合成长音轨",
+      "passed": true
+    },
+    {
+      "name": "仅增加被动原生事件观察器",
+      "passed": false
+    },
+    {
+      "name": "正式会话键摘要保持",
+      "passed": true
+    },
+    {
+      "name": "同一隔离业务会话未因媒体故障清除",
+      "passed": true
+    },
+    {
+      "name": "原合成业务会话HTTP仍有效",
+      "passed": true
+    }
+  ],
+  "observations": [],
+  "screenshots": [],
+  "SDKVersion": "3.17.4",
+  "finishedAt": "2026-10-23T16:03:43.957Z"
+}

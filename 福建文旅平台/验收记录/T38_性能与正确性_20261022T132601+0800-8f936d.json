@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-22T13:26:01.812508+08:00",
+  "scope": "isolated t38_perf, main3307/8081 untouched",
+  "checks": [
+    {
+      "name": "端口与正式3306/3307隔离",
+      "passed": true,
+      "evidence": {
+        "dbPort": 1111,
+        "httpPort": 18089
+      }
+    },
+    {
+      "name": "全新独立MySQL目录初始化",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离库迁移V1至V10完成",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "environment": {
+    "hostLogicalCpus": 16,
+    "javaActiveProcessors": 4,
+    "jvmMaxHeapMiB": 1024,
+    "mysqlBufferPoolMiB": 512,
+    "transport": "same-host loopback HTTP; not LAN/4-core-8GB certification",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "mysqlVersion": "26.7.0"
+  },
+  "failure": "夹具API失败 POST /orders/Tb7438196e4704432950924f4d95d0f82/cancel 404 NOT_FOUND",
+  "ownedProcessesStopped": true
+}

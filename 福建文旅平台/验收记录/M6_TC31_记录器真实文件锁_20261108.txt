@@ -1,0 +1,10 @@
+✔ 证据更新保持完整JSON并清理自己的临时文件 (4.826ms)
+✔ Windows真实FileShare.Read占用释放后原子更新成功，旧内容不被截断 (1576.6571ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1683.1638

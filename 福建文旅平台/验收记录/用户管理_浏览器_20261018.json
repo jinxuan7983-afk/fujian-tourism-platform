@@ -1,0 +1,157 @@
+{
+  "time": "2026-10-18T13:34:20.512Z",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "取消禁用保留原状态",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "空原因提交被阻止",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "禁用成功刷新列表",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "详情显示状态和关联模块未接入说明",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "启用提示重新登录且刷新详情",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "状态筛选只返回启用游客",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "无匹配昵称展示空态",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "分页成功进入第二页",
+      "pass": true,
+      "source": "本次前段浏览器实际操作记录"
+    },
+    {
+      "name": "宽屏内部滚动且表头分页固定",
+      "pass": true,
+      "geometry": {
+        "before": {
+          "bodyClient": 329,
+          "bodyScroll": 935,
+          "headY": 337.5943298339844,
+          "height": 849,
+          "pageBottom": 765.7075347900391,
+          "pageY": 709.728759765625,
+          "scrollWidth": 1207,
+          "width": 1207
+        },
+        "after": {
+          "headY": 337.5943298339844,
+          "pageY": 709.728759765625,
+          "scrollTop": 605.2830810546875
+        }
+      }
+    },
+    {
+      "name": "手机宽度卡片列表和三个导航无横向溢出",
+      "pass": true,
+      "geometry": {
+        "cards": 2,
+        "height": 766,
+        "nav": [
+          {
+            "client": 97,
+            "scroll": 97
+          },
+          {
+            "client": 97,
+            "scroll": 97
+          },
+          {
+            "client": 96,
+            "scroll": 96
+          }
+        ],
+        "scrollWidth": 340,
+        "width": 354
+      }
+    },
+    {
+      "name": "侧栏宽度下使用卡片且无横向溢出",
+      "pass": true,
+      "geometry": {
+        "cards": 2,
+        "height": 773,
+        "scrollWidth": 595,
+        "width": 610
+      }
+    },
+    {
+      "name": "手机导航修复后三个入口单行且不挤出窗口",
+      "pass": true,
+      "geometry": {
+        "nav": [
+          {
+            "height": 35.82547378540039,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "height": 35.82547378540039,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "height": 37.33490753173828,
+            "whiteSpace": "nowrap"
+          }
+        ],
+        "scrollWidth": 340,
+        "width": 354
+      }
+    },
+    {
+      "name": "桌面临界宽度操作列固定且分页可见",
+      "pass": true,
+      "geometry": {
+        "actions": [
+          {
+            "position": "sticky",
+            "right": 943.2900848388672
+          },
+          {
+            "position": "sticky",
+            "right": 943.2900848388672
+          }
+        ],
+        "height": 724,
+        "paginationBottom": 675.9905548095703,
+        "scrollWidth": 966,
+        "table": true,
+        "width": 966
+      }
+    },
+    {
+      "name": "界面验收结束两位虚拟游客均停用",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "用户管理_最终界面_20261018.jpg",
+    "用户管理_手机导航修复_20261018.jpg"
+  ],
+  "limitations": [
+    "版本冲突通过真实数据库和HTTP测试；未在浏览器制造并发更新",
+    "首次手机截图发现导航文字挤压，CSS修复后复测通过"
+  ]
+}

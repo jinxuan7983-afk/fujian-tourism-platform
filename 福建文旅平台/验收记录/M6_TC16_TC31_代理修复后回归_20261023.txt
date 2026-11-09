@@ -1,0 +1,9 @@
+test_failure_list_not_saved_and_count_zero (test_resilience_proxy.ProxyRegression.test_failure_list_not_saved_and_count_zero) ... ok
+test_retry_null_error_data_keeps_http409 (test_resilience_proxy.ProxyRegression.test_retry_null_error_data_keeps_http409) ... ok
+test_stale_data_retains_live_envelope (test_resilience_proxy.ProxyRegression.test_stale_data_retains_live_envelope) ... ok
+test_success_discards_only_validated_commit (test_resilience_proxy.ProxyRegression.test_success_discards_only_validated_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.117s
+
+OK

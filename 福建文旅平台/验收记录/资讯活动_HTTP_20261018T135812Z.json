@@ -1,0 +1,188 @@
+{
+  "time": "2026-10-18T13:58:12.947319+00:00",
+  "passed": 45,
+  "total": 45,
+  "checks": [
+    {
+      "name": "POST /admin/auth/login → 200",
+      "pass": true
+    },
+    {
+      "name": "原创山形占位封面上传成功",
+      "pass": true
+    },
+    {
+      "name": "原创山形占位封面上传成功",
+      "pass": true
+    },
+    {
+      "name": "POST /admin/articles → 201",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/articles/44/status → 200",
+      "pass": true
+    },
+    {
+      "name": "POST /admin/articles → 201",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/articles/45/status → 200",
+      "pass": true
+    },
+    {
+      "name": "POST /admin/activities → 201",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/activities/12/status → 200",
+      "pass": true
+    },
+    {
+      "name": "POST /admin/activities → 201",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/activities/13/status → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/44 → 200",
+      "pass": true
+    },
+    {
+      "name": "公开正文保留永久文件编号并生成短期图片链接",
+      "pass": true
+    },
+    {
+      "name": "公开详情不含管理员版本和状态",
+      "pass": true
+    },
+    {
+      "name": "媒体引用访问 → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /articles → 200",
+      "pass": true
+    },
+    {
+      "name": "articles列表返回分页契约",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/44 → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/45 → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /activities → 200",
+      "pass": true
+    },
+    {
+      "name": "activities列表返回分页契约",
+      "pass": true
+    },
+    {
+      "name": "GET /activities/12 → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /activities/13 → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /activities/13 → 200",
+      "pass": true
+    },
+    {
+      "name": "结束活动保留详情",
+      "pass": true
+    },
+    {
+      "name": "POST /behaviors → 200",
+      "pass": true
+    },
+    {
+      "name": "首次匿名浏览计数",
+      "pass": true
+    },
+    {
+      "name": "POST /behaviors → 200",
+      "pass": true
+    },
+    {
+      "name": "同事件重放不计数",
+      "pass": true
+    },
+    {
+      "name": "POST /behaviors → 200",
+      "pass": true
+    },
+    {
+      "name": "同分钟新事件保留不计数回执",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/44 → 200",
+      "pass": true
+    },
+    {
+      "name": "详情只读且浏览次数来自事件",
+      "pass": true
+    },
+    {
+      "name": "GET /admin/articles → 401",
+      "pass": true
+    },
+    {
+      "name": "GET /activities → 400",
+      "pass": true
+    },
+    {
+      "name": "POST /admin/articles → 201",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/46 → 404",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/articles/46/status → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/46 → 200",
+      "pass": true
+    },
+    {
+      "name": "媒体引用访问 → 200",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/articles/46/status → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /articles/46 → 404",
+      "pass": true
+    },
+    {
+      "name": "媒体引用访问 → 404",
+      "pass": true
+    },
+    {
+      "name": "媒体引用访问 → 200",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/articles/46/status → 409",
+      "pass": true
+    }
+  ],
+  "scope": "T14真实HTTP与虚拟演示数据，不代表M1全部完成"
+}

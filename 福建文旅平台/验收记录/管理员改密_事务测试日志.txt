@@ -1,0 +1,76 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< cn.fujian:tourism >--------------------------
+[INFO] Building ��������ƽ̨ 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tourism ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ tourism ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tourism ---
+[INFO] skip non existing resourceDirectory C:\��ҵ���\��������ƽ̨\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ tourism ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ tourism ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.fujian.tourism.DatabaseTransactionTest
+15:58:49.314 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cn.fujian.tourism.DatabaseTransactionTest]: DatabaseTransactionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:58:49.413 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cn.fujian.tourism.TourismApplication for test class cn.fujian.tourism.DatabaseTransactionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-10-18T15:58:49.773+08:00  INFO 11412 --- [fujian-tourism] [           main] c.f.tourism.DatabaseTransactionTest      : Starting DatabaseTransactionTest using Java 21.0.12 with PID 11412 (started by 15987 in C:\��ҵ���\��������ƽ̨\backend)
+2026-10-18T15:58:49.773+08:00  INFO 11412 --- [fujian-tourism] [           main] c.f.tourism.DatabaseTransactionTest      : No active profile set, falling back to 1 default profile: "default"
+2026-10-18T15:58:50.874+08:00  INFO 11412 --- [fujian-tourism] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-18T15:58:51.202+08:00  INFO 11412 --- [fujian-tourism] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@675ec28b
+2026-10-18T15:58:51.203+08:00  INFO 11412 --- [fujian-tourism] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-18T15:58:51.238+08:00  INFO 11412 --- [fujian-tourism] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/fujian_tourism?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8 (MySQL 26.7)
+2026-10-18T15:58:51.562+08:00  WARN 11412 --- [fujian-tourism] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 26.7 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-10-18T15:58:51.595+08:00  INFO 11412 --- [fujian-tourism] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.023s)
+2026-10-18T15:58:51.606+08:00  INFO 11412 --- [fujian-tourism] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `fujian_tourism`: 1
+2026-10-18T15:58:51.610+08:00  INFO 11412 --- [fujian-tourism] [           main] o.f.core.internal.command.DbMigrate      : Schema `fujian_tourism` is up to date. No migration necessary.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\15987\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-10-18T15:58:53.430+08:00  INFO 11412 --- [fujian-tourism] [           main] c.f.tourism.DatabaseTransactionTest      : Started DatabaseTransactionTest in 3.91 seconds (process running for 4.582)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.757 s -- in cn.fujian.tourism.DatabaseTransactionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.305 s
+[INFO] Finished at: 2026-10-18T15:58:54+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T14:02:15.621978+08:00",
+  "reviewer": {
+    "task": "/root/t40_scope_review",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "configurationSource": "Parent agent dispatch configuration; not inferred from model self-identification"
+  },
+  "scope": "Independent read-only alignment review of final T40 proposal-to-implementation documents, selected original OOXML paragraphs, relevant source and retained historical evidence; no new runtime acceptance",
+  "verdict": "PASS_WITH_RETAINED_LIMITATIONS",
+  "blockingFindings": [],
+  "resolvedFindings": [
+    {
+      "severity": "minor",
+      "location": "开发文档/00_文档导航与设计基线.md 第6节",
+      "finding": "Task version and current evidence range still named V0.25 / 23至34",
+      "resolution": "Parent updated final bytes to V0.27 / 23至36 and added 35/36 references; independently reread and hashed"
+    }
+  ],
+  "sourceHead": "6c724a9b8683d98591089d0120d886f0258aa86f",
+  "reviewedReport": {
+    "path": "福建文旅平台/验收记录/T40_开题范围与实现核对_20261025.json",
+    "bytes": 35848,
+    "sha256": "7b8f4c20da336646bc535f1a19d575ea36edccfd62e0480d6896af2818a800df"
+  },
+  "inputIntegrity": {
+    "expectedCount": 54,
+    "verifiedSha256AndBytesCount": 54,
+    "mismatches": [],
+    "workingTreeFiles": {
+      "开发文档/00_文档导航与设计基线.md": {
+        "bytes": 22882,
+        "sha256": "dafdc9d9ce370eeed4a7d28ab18aa3dc75992dab4e9a06a87fcf00ea20d05daa"
+      },
+      "开发文档/01_软件需求规格说明书.md": {
+        "bytes": 20627,
+        "sha256": "b2854f63b026accb3ff6d7cc736b84e6fdd150af3b41b7cc347e36879f866391"
+      },
+      "开发文档/06_核心业务详细设计说明书.md": {
+        "bytes": 22028,
+        "sha256": "b6e3142368dd5495112f52c79a295f4df6f4a698b6e5e84d3aa198f9a1b10f94"
+      },
+      "开发文档/08_开发任务与验收清单.md": {
+        "bytes": 60193,
+        "sha256": "f47d35da7c240f7ba34870270b0e33c2a2f6a2c059559586ec987ee79dd7e67b"
+      },
+      "开发文档/13_后台用户管理与会话撤销验收记录.md": {
+        "bytes": 8613,
+        "sha256": "542813123a4864676f2b49b930dd2ce0ed5576b286472b2d7d4487a29308f3c1"
+      },
+      "开发文档/16_M1收尾验收记录.md": {
+        "bytes": 12869,
+        "sha256": "77001167d2675793581124f3eaf5ad9f0cc8accd5fdeae45cb1e9077004d7988"
+      },
+      "开发文档/17_M2实现与验收跟进记录.md": {
+        "bytes": 19353,
+        "sha256": "2d70020624e8e677e46ae11cd151de0a41d667e87e1838651f48ff474baf679a"
+      },
+      "开发文档/18_M3实现与验收跟进记录.md": {
+        "bytes": 11476,
+        "sha256": "de24d586672316e5fc13e0d4bb8bce2ce6f1b8b625504c806b1f5301cde6f1e4"
+      },
+      "开发文档/19_M4地图与音频实现与验收记录.md": {
+        "bytes": 17426,
+        "sha256": "3f7bcd7232cb746636340ce68a1acbba600626ce3eb942b7aa1961c2b0d1cecd"
+      },
+      "开发文档/20_M5社区推荐与统计实现与验收记录.md": {
+        "bytes": 11045,
+        "sha256": "f7ba3741cc7c2fbc92b64c61493a7d7e899da67a64dd8f924e8bfe95383152d4"
+      },
+      "开发文档/23_T37跨端回归与真机验收记录.md": {
+        "bytes": 14721,
+        "sha256": "cd2c294281cd192287650856e048c7b6db04e2724b5a78c7e40b3f96767b968d"
+      },
+      "开发文档/30_TC16丢响应与TC31自然到期补充验收.md": {
+        "bytes": 8673,
+        "sha256": "8155723ef2997fb0505583b744fcf097023ff808f70c30b7d33df51e14fad1e6"
+      },
+      "开发文档/31_TC31原生二次错误与离页释放补充验收.md": {
+        "bytes": 6355,
+        "sha256": "71b5976d6a8d42158dbff90cc430f6ddb07847c0cfa76c68011a8d1c80973d3a"
+      },
+      "开发文档/35_TC31限速诊断与播放恢复提示修复.md": {
+        "bytes": 9432,
+        "sha256": "f06846ec9d0d62f1ffa842f07f5767a92ecde84071b89700f6afcc242f82eafd"
+      },
+      "开发文档/36_开题范围与实现逐项核对.md": {
+        "bytes": 15659,
+        "sha256": "33ea5f8409306229ceca22adac912e2b4fa8fdfa2b2d1f748881e8930774cab8"
+      },
+      "开题材料/2301130103-王熠城-开题报告.docx": {
+        "bytes": 124866,
+        "sha256": "727d0dfdc1c801e07ef758c8a46f2b9c1a627ec7b7c5fc56aa417d508a31db0d"
+      },
+      "开题材料/2301130103-王熠城-题目审核表.docx": {
+        "bytes": 20391,
+        "sha256": "a5b9cb20ac98a2f935a53ff6cf481939839211ae1272c5dc8c316a9ff81000b4"
+      },
+      "开题材料/功能模块说明.docx": {
+        "bytes": 14298,
+        "sha256": "24db8e6933abbe7a38d15bbe0f35510300cc94cbba77fc009c7197f909aa12b5"
+      },
+      "福建文旅平台/admin/package.json": {
+        "bytes": 391,
+        "sha256": "2eecbd2a666842943e20e4babe1bc55d0f3ef0f8e3e4323342eef716fcb555a1"
+      },
+      "福建文旅平台/admin/src/App.vue": {
+        "bytes": 27212,
+        "sha256": "3e2feef94d580746b028339213dc328e701161594b544f9911cbcfc1559d642d"
+      },
+      "福建文旅平台/admin/src/DailyStats.vue": {
+        "bytes": 1820,
+        "sha256": "0befeebd321bc3cc85674433e78902d8f79e106ac0ab51e036d659fc55aa1cdc"
+      },
+      "福建文旅平台/admin/src/HotSpots.vue": {
+        "bytes": 1794,
+        "sha256": "c7190cd905e6cc54302e70fd5995ac62c0e5800741dfc9c43cd2dd5a682bc04d"
+      },
+      "福建文旅平台/admin/src/OrdersPanel.vue": {
+        "bytes": 5763,
+        "sha256": "f6e9ee0c46e3059752b52e416e570171ff41983c168aaf6ccddbb95e8fdd85a9"
+      },
+      "福建文旅平台/admin/src/StatsPanel.vue": {
+        "bytes": 5313,
+        "sha256": "91610275e01b09941f52decde8cc8cd9e7d2b9ca4cff59ed1e88b5bdd0a2d639"
+      },
+      "福建文旅平台/admin/src/UsersPanel.vue": {
+        "bytes": 11981,
+        "sha256": "f7a085d76ca0fec71983d4077e97a51b62a7233ae2ade9e577249be420d23c2c"
+      },
+      "福建文旅平台/backend/pom.xml": {
+        "bytes": 2349,
+        "sha256": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": {
+        "bytes": 10990,
+        "sha256": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": {
+        "bytes": 4437,
+        "sha256": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingController.java": {
+        "bytes": 4944,
+        "sha256": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelService.java": {
+        "bytes": 17331,
+        "sha256": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java": {
+        "bytes": 27402,
+        "sha256": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/TicketService.java": {
+        "bytes": 10268,
+        "sha256": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java": {
+        "bytes": 1501,
+        "sha256": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java": {
+        "bytes": 8275,
+        "sha256": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java": {
+        "bytes": 3775,
+        "sha256": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java": {
+        "bytes": 15240,
+        "sha256": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/Spot.java": {
+        "bytes": 527,
+        "sha256": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": {
+        "bytes": 133,
+        "sha256": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Audit.java": {
+        "bytes": 971,
+        "sha256": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/CommunityController.java": {
+        "bytes": 6175,
+        "sha256": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/NoteService.java": {
+        "bytes": 34940,
+        "sha256": "71a5967c6401741da32c7907e62f8c75a73210d447e5964f5ea2461f9d58e4e4"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentService.java": {
+        "bytes": 12305,
+        "sha256": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": {
+        "bytes": 597,
+        "sha256": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapService.java": {
+        "bytes": 17995,
+        "sha256": "67a4fccd0dcdb3cccf8179d41d1346978391f13f73f4c58d8734502f40958e2a"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": {
+        "bytes": 5659,
+        "sha256": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsService.java": {
+        "bytes": 9917,
+        "sha256": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280"
+      },
+      "福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": {
+        "bytes": 5362,
+        "sha256": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c"
+      },
+      "福建文旅平台/miniprogram/app.json": {
+        "bytes": 1578,
+        "sha256": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a"
+      },
+      "福建文旅平台/miniprogram/components/audio-panel/index.js": {
+        "bytes": 6416,
+        "sha256": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49"
+      },
+      "福建文旅平台/miniprogram/pages/content/detail.js": {
+        "bytes": 2136,
+        "sha256": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c"
+      },
+      "福建文旅平台/miniprogram/pages/index/index.js": {
+        "bytes": 3896,
+        "sha256": "3e1d09013b3a36a3c805cb669f13cef5996941551da4e4848aa9770424a1d558"
+      },
+      "福建文旅平台/miniprogram/pages/map/index.js": {
+        "bytes": 9288,
+        "sha256": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f"
+      },
+      "福建文旅平台/miniprogram/pages/spot/detail.js": {
+        "bytes": 3570,
+        "sha256": "18fdbf5f37abc8f48e29cb7f3791dcab7074d280771d7fd015fa12a60aa222e2"
+      },
+      "福建文旅平台/miniprogram/pages/spot/detail.wxml": {
+        "bytes": 3780,
+        "sha256": "1dcef8b2c840c130b5d5855f734f27dc4deb704958e40b53c33a811dcae1dccd"
+      }
+    },
+    "note": "Hashes describe reviewed working-tree bytes; source roots also have no Git-normalized diff against sourceHead"
+  },
+  "originalDocuments": [
+    {
+      "path": "开题材料/2301130103-王熠城-开题报告.docx",
+      "sha256": "727d0dfdc1c801e07ef758c8a46f2b9c1a627ec7b7c5fc56aa417d508a31db0d",
+      "documentXmlSha256": "642730d30952237be243956e1496f834fc1b34f836fbd0a866b7059210be88f0",
+      "xmlParagraphCount": 129,
+      "xmlTableCount": 3,
+      "selectedParagraphCount": 11,
+      "selectedParagraphNumbers": [
+        32,
+        42,
+        43,
+        44,
+        45,
+        53,
+        56,
+        57,
+        58,
+        71,
+        72
+      ],
+      "selectedParagraphsMatch": true,
+      "paragraphNumberBase": 1,
+      "trackedInsertions": 0,
+      "trackedDeletions": 0,
+      "equalsHeadBytes": true
+    },
+    {
+      "path": "开题材料/2301130103-王熠城-题目审核表.docx",
+      "sha256": "a5b9cb20ac98a2f935a53ff6cf481939839211ae1272c5dc8c316a9ff81000b4",
+      "documentXmlSha256": "4bf666401cbe18c997c1637b7b426f0d2d614e1fb1c89e13b6444f3d4aa9e3a4",
+      "xmlParagraphCount": 95,
+      "xmlTableCount": 1,
+      "selectedParagraphCount": 5,
+      "selectedParagraphNumbers": [
+        60,
+        61,
+        62,
+        65,
+        66
+      ],
+      "selectedParagraphsMatch": true,
+      "paragraphNumberBase": 1,
+      "trackedInsertions": 0,
+      "trackedDeletions": 0,
+      "equalsHeadBytes": true
+    },
+    {
+      "path": "开题材料/功能模块说明.docx",
+      "sha256": "24db8e6933abbe7a38d15bbe0f35510300cc94cbba77fc009c7197f909aa12b5",
+      "documentXmlSha256": "381b46cae4375408cf6bffd67ec4cfee7ea74509089c89994cfe8522d4b2ff13",
+      "xmlParagraphCount": 140,
+      "xmlTableCount": 4,
+      "selectedParagraphCount": 25,
+      "selectedParagraphNumbers": [
+        46,
+        68,
+        69,
+        72,
+        73,
+        76,
+        77,
+        80,
+        81,
+        84,
+        85,
+        88,
+        92,
+        93,
+        103,
+        107,
+        108,
+        111,
+        115,
+        119,
+        120,
+        124,
+        125,
+        126,
+        132
+      ],
+      "selectedParagraphsMatch": true,
+      "paragraphNumberBase": 1,
+      "trackedInsertions": 0,
+      "trackedDeletions": 0,
+      "equalsHeadBytes": true
+    }
+  ],
+  "documentLocators": {
+    "part": "word/document.xml",
+    "paragraphBase": 1,
+    "includesTableParagraphs": true,
+    "selectedParagraphsVerified": 41,
+    "renderedPageNumbersClaimed": false,
+    "wordLayoutReviewed": false
+  },
+  "moduleReview": {
+    "count": 12,
+    "markdownRowsMatchFinalReport": true,
+    "results": [
+      {
+        "module": 1,
+        "result": "consistent",
+        "basis": "ContentService published list/detail, rich content, browser events and content/detail share handler; no article/activity favorite relation or activity booking model"
+      },
+      {
+        "module": 2,
+        "result": "consistent",
+        "basis": "CatalogService city/category/parameterized contains search; detail invokes SpotMapper.selectOneById then same-source JDBC; description/open hours/food on scenic_spot"
+      },
+      {
+        "module": 3,
+        "result": "consistent",
+        "basis": "Native map and selected/current origin; Java HttpClient Tencent WebService plus clearly labelled OSRM fallback with GCJ02/WGS84 conversion and unified distance/time units; no request sent during review"
+      },
+      {
+        "module": 4,
+        "result": "consistent",
+        "basis": "AudioService administrator maintenance and published filtering; one InnerAudioContext, pause/seek, one automatic relink attempt, detach stop/destroy; recovery notice waits for onPlay"
+      },
+      {
+        "module": 5,
+        "result": "consistent",
+        "basis": "OrderService date/ticket and per-night hotel allocation, transaction replay/conflict handling, DEMO confirmation and policy-dependent cancellation; no real collection/refund/session model"
+      },
+      {
+        "module": 6,
+        "result": "consistent",
+        "basis": "NoteService and CommunityController drafts/submission, review, owner management, likes and moderated comments; favorites bind scenic IDs; no topic model"
+      },
+      {
+        "module": 7,
+        "result": "consistent",
+        "basis": "RecommendationService reads 30-day counted SPOT views and current scenic_favorite, distributes tag preference and combines normalized heat; no order or note text input; homepage display"
+      },
+      {
+        "module": 8,
+        "result": "consistent",
+        "basis": "Catalog/audio/ticket maintenance, category/tag/media associations and publication visibility; plain text scenic description and independent images, not scenic RichEditor"
+      },
+      {
+        "module": 9,
+        "result": "consistent",
+        "basis": "Order list/detail/events/snapshots plus rule-checked cancellation and administrator complete action; no QR redemption, refund approval or business file export"
+      },
+      {
+        "module": 10,
+        "result": "consistent",
+        "basis": "AuthService 32 random bytes, SHA256 server token digest, expiry/revocation/subject checks and BCrypt; AdminUserService lastLoginAt, order/note counts and enable/disable with session revocation; one admin role"
+      },
+      {
+        "module": 11,
+        "result": "consistent",
+        "basis": "Administrator manages/publishes articles and activities directly; note/comment review and hidden/rejected states use reasons and versions; no separate operator-to-reviewer content workflow"
+      },
+      {
+        "module": 12,
+        "result": "consistent",
+        "basis": "StatsService and Vue components implement DEMO metrics cards, daily tables and heat list; heat ln(1+views)+2ln(1+favorites); no ECharts dependency or order-count heat weight"
+      }
+    ]
+  },
+  "correctionReview": {
+    "count": 13,
+    "markdownRowsMatchFinalReport": true,
+    "allOriginalReferencesVerified": true,
+    "items": [
+      {
+        "id": "A01",
+        "result": "consistent"
+      },
+      {
+        "id": "A02",
+        "result": "consistent"
+      },
+      {
+        "id": "A03",
+        "result": "consistent"
+      },
+      {
+        "id": "A04",
+        "result": "consistent"
+      },
+      {
+        "id": "A05",
+        "result": "consistent"
+      },
+      {
+        "id": "A06",
+        "result": "consistent"
+      },
+      {
+        "id": "A07",
+        "result": "consistent"
+      },
+      {
+        "id": "A08",
+        "result": "consistent"
+      },
+      {
+        "id": "A09",
+        "result": "consistent"
+      },
+      {
+        "id": "A10",
+        "result": "consistent"
+      },
+      {
+        "id": "A11",
+        "result": "consistent"
+      },
+      {
+        "id": "A12",
+        "result": "consistent"
+      },
+      {
+        "id": "A13",
+        "result": "consistent"
+      }
+    ],
+    "importantRetainedCapabilities": [
+      "MyBatis Flex participates in scenic detail",
+      "Last login timestamp exists",
+      "Article and travel-note share handlers exist",
+      "Administrator can mark orders complete within rules"
+    ]
+  },
+  "additionalEvidenceHashes": {
+    "开发文档/33_T38基线版本全窗口性能补充验收.md": {
+      "bytes": 7393,
+      "sha256": "c956051fe1bbab8e3eec974e874dfd6c76f3e7fafe2e6442c1fabc6bef0de9d2"
+    },
+    "福建文旅平台/miniprogram/pages/community/detail.js": {
+      "bytes": 5904,
+      "sha256": "09a37e953a6b68845a11e29e54b15d4e27845f07a7855589a38f8627797c06f4"
+    },
+    "福建文旅平台/miniprogram/pages/map/index.wxml": {
+      "bytes": 4330,
+      "sha256": "8d9afc1745ba85fccb81a0c46222440a1455bfc1fa0e37b7c8008edec773a880"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V10__analytics_indexes.sql": {
+      "bytes": 242,
+      "sha256": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V1__catalog.sql": {
+      "bytes": 6364,
+      "sha256": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V2__media_cleanup.sql": {
+      "bytes": 145,
+      "sha256": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V3__wechat_identity.sql": {
+      "bytes": 267,
+      "sha256": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V4__admin_users.sql": {
+      "bytes": 198,
+      "sha256": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V5__content.sql": {
+      "bytes": 1832,
+      "sha256": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V6__ticket_booking.sql": {
+      "bytes": 5420,
+      "sha256": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V7__hotel_booking.sql": {
+      "bytes": 2747,
+      "sha256": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V8__spot_audio.sql": {
+      "bytes": 1025,
+      "sha256": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16"
+    },
+    "福建文旅平台/backend/src/main/resources/db/migration/V9__community.sql": {
+      "bytes": 3938,
+      "sha256": "92ab59bc220ac07641a1317994e76a94dbf7d9ee957a614f4c8abb9714421bd8"
+    }
+  },
+  "databaseStructureReview": {
+    "method": "Read-only migration SQL inspection",
+    "businessTableCreateCount": 26,
+    "uniqueBusinessTableCount": 26,
+    "flywayHistoryIsBusinessEntity": false,
+    "liveDatabaseReadPerformedByReviewer": false
+  },
+  "historicalEvidenceReview": {
+    "performance": "33 retained evidence supports 29648 requests, 50 users, 600-second measured window and maximum per-class P95 38.3618ms on shared 16-logical-CPU loopback host; not a target 4-core/8GB/LAN/HTTPS claim",
+    "audio": "35 retained evidence and current code support correction of premature recovery success feedback; controlled stream interruption is not natural expiry in one mounted component",
+    "tencent": "Only parent-provided retained 08:45 probe summary is referenced: HTTP200, upstream121, zero routes; no live Tencent/OSRM request or private raw response read by reviewer",
+    "mainProtection": "Parent report records unchanged main database/config/media/JAR state; reviewer did not independently query live DB, read private configs, inspect service state, or rerun restoration"
+  },
+  "manuscript": {
+    "status": "USER_CONFIRMED_NOT_STARTED",
+    "userConfirmation": {
+      "text": "尚未开始写论文正文",
+      "source": "human reply in this thread to manuscript-location question",
+      "date": "2026-10-25"
+    },
+    "basis": "Human confirmation conveyed by parent and present in reviewed final report",
+    "fullTextReviewPerformed": false,
+    "workspaceScanProvesWholeDiskAbsence": false,
+    "schoolTemplateAssumedBlank": false
+  },
+  "acceptanceBoundaries": {
+    "newFunctionalTestRuns": 0,
+    "newPhoneTestRuns": 0,
+    "newTcClosures": 0,
+    "directClassified": 37,
+    "partialClassified": 7,
+    "tc31": "PARTIAL",
+    "t40Complete": false,
+    "m6Complete": false,
+    "remaining": [
+      "Manuscript chapter-by-chapter review after writing",
+      "First-time user independent demonstration",
+      "Tencent primary route",
+      "Same-mounted-component natural audio-expiry interruption and continuation",
+      "Android and iOS device boundaries",
+      "Target deployment environment"
+    ]
+  },
+  "reviewDiagnostics": [
+    {
+      "description": "Initial read-only hash comparator incorrectly compared a SHA string with a metadata object and reported apparent mismatches; the corrected comparator verified both sha256 and bytes for all 54 inputs with zero mismatches. No files changed by that diagnostic."
+    }
+  ],
+  "preservation": {
+    "onlyReviewerCreatedFile": "福建文旅平台/验收记录/T40_范围一致性_高级模型独立验收_20261025.json",
+    "writeMode": "Exclusive create; refuse overwrite; UTF-8",
+    "originalWordFilesModified": false,
+    "productionCodeModified": false,
+    "pptOrMemoryModified": false,
+    "databaseMutationsPerformed": false,
+    "serviceControlPerformed": false,
+    "mapOrAudioNetworkRequestsPerformed": false,
+    "gitAddCommitResetPerformed": false,
+    "privateCredentialsReadOrEmitted": false
+  }
+}

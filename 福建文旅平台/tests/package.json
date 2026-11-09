@@ -1,0 +1,16 @@
+{
+  "name": "fujian-tourism-validation",
+  "private": true,
+  "scripts": {
+    "test": "node --test mini-session.test.cjs mini-login-flow.test.cjs mini-rich-content.test.cjs mini-local-images.test.cjs admin-dictionaries.test.cjs mini-booking.test.cjs mini-order-detail.test.cjs mini-order-list.test.cjs mini-hotel-booking.test.cjs mini-map-audio.test.cjs mini-audio-race.test.cjs mini-profile-session.test.cjs admin-hotel-order.test.cjs admin-query.test.mjs admin-analytics.test.mjs mini-community-recommendation.test.cjs mini-community-detail-race.test.cjs mini-note-author.test.cjs"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "0.13.0"
+  },
+  "overrides": {
+    "debug": "4.4.3",
+    "jpeg-js": "0.4.4",
+    "minimist": "1.2.8",
+    "phin": "3.7.1"
+  }
+}

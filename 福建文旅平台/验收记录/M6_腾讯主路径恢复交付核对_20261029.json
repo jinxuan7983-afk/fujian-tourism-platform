@@ -1,0 +1,146 @@
+{
+  "at": "2026-10-30T00:00:10.562670+08:00",
+  "scope": "Tencent primary path restored on actual local backend and Windows SDK; not phone/GPS/M6 completion",
+  "quota": {
+    "agentSavedAfterUserConfirmation": {
+      "walking": {
+        "perDay": 1000,
+        "perSecond": 1
+      },
+      "driving": {
+        "perDay": 1000,
+        "perSecond": 1
+      }
+    },
+    "laterState": {
+      "perDay": 6000,
+      "perSecond": 5
+    },
+    "laterActor": "user explicitly said 我一键配置了",
+    "agentDidNotOverwriteLaterState": true
+  },
+  "http": {
+    "failedOriginal": "M6_腾讯主路径HTTP_20261029T225116+0800.json",
+    "final": "M6_腾讯主路径HTTP_20261029T231356+0800.json",
+    "finalActualExitCode": 0,
+    "checksPassed": 18
+  },
+  "simulator": {
+    "failedOriginals": [
+      "M6_腾讯主路径小程序_20261029T152003593Z-34299c.json",
+      "M6_腾讯主路径小程序_20261029T152137560Z-753e6c.json",
+      "M6_腾讯主路径小程序_20261029T152311432Z-f40820.json",
+      "M6_腾讯主路径小程序_20261029T152311432Z-f40820_resume01.json",
+      "M6_腾讯主路径小程序_20261029T154726585Z-a4c6ca.json"
+    ],
+    "final": "M6_腾讯主路径小程序_20261029T154726585Z-a4c6ca_resume01.json",
+    "finalActualExitCode": 0,
+    "checksPassed": 13,
+    "SDKVersion": "3.17.5",
+    "nativeArrayPropertyLimitation": {
+      "rawType": "string",
+      "rawIsArray": false,
+      "rawPreview": "\"[object Object]\""
+    },
+    "screenshotReviewRequiredAndPerformed": true
+  },
+  "visualReview": [
+    {
+      "file": "M6_腾讯路线_WALKING_地图_20261029T154726585Z-a4c6ca.png",
+      "sha256": "718a054c1a5f142c004f907a6ca18babc8c27fc620d98a57f85873f51ba5bf71",
+      "passed": true,
+      "reviewer": "Codex actual image inspection",
+      "scope": "visible native route pixels and readable selected mode, target, summary and steps; driving route extends beyond current viewport"
+    },
+    {
+      "file": "M6_腾讯路线_WALKING_结果_20261029T154726585Z-a4c6ca.png",
+      "sha256": "b3c30703cc04d7f1eeb911eeb9ff60a36f854414291f6b8af1b588d5fa62356c",
+      "passed": true,
+      "reviewer": "Codex actual image inspection",
+      "scope": "visible native route pixels and readable selected mode, target, summary and steps; driving route extends beyond current viewport"
+    },
+    {
+      "file": "M6_腾讯路线_DRIVING_地图_20261029T154726585Z-a4c6ca.png",
+      "sha256": "2bec35b24c76c0509a68af25c6525e8dcbd2816845d65133d25cfc3a5ad4a83b",
+      "passed": true,
+      "reviewer": "Codex actual image inspection",
+      "scope": "visible native route pixels and readable selected mode, target, summary and steps; driving route extends beyond current viewport"
+    },
+    {
+      "file": "M6_腾讯路线_DRIVING_结果_20261029T154726585Z-a4c6ca.png",
+      "sha256": "bc11bfb271a451335175dab3a431f682b8293c87209953a869d374a12d2ec863",
+      "passed": true,
+      "reviewer": "Codex actual image inspection",
+      "scope": "visible native route pixels and readable selected mode, target, summary and steps; driving route extends beyond current viewport"
+    }
+  ],
+  "main": {
+    "unchanged": true,
+    "tables": 27,
+    "configs": 4,
+    "media": 106,
+    "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "unrelatedUserChangesPreserved": true,
+    "health": {
+      "8081": 200,
+      "5173": 200
+    },
+    "testAutomationPortStillListening": {
+      "13758": false,
+      "5005": false,
+      "5126": false,
+      "10352": false
+    }
+  },
+  "countsUnchanged": {
+    "directScenarios": 38,
+    "partialScenarios": 6,
+    "completedTasks": 36
+  },
+  "remaining": [
+    "phone GPS and complete Android/iOS",
+    "TC31 natural same-component expiry stream",
+    "TC44 first-time human",
+    "thesis matching deferred by user"
+  ],
+  "filesSha256": {
+    "开发文档/.gitattributes": "265d22419e7016281500738f8cbaa5b515553bfee6be3e7c1d70441107d337c6",
+    "开发文档/00_文档导航与设计基线.md": "5bbae99da94a5b2ea440b402b02b46197799268e7a5cc41f8253b731d31baf17",
+    "开发文档/08_开发任务与验收清单.md": "c6fa99699c1841c8ec808915658ad9c0c2cce968481979f950eac9dcafb4a8e3",
+    "开发文档/19_M4地图与音频实现与验收记录.md": "190f2f48b7ca918e59b6a458f66312c3bec18c09068853522372a59b90d39bf4",
+    "开发文档/28_系统测试报告.md": "740d8ce4228b762ab931ee6f2e82a63db533640ede45012cda6e81362b3f9c87",
+    "开发文档/51_腾讯路线账户与Key额度核对.md": "525bbc12b639af82da6f13a08db7f25c8c636858534f30601de162d85174a47e",
+    "开发文档/52_腾讯配额保存与主路径恢复验收.md": "d16e951b56fbc27aa0a3e2b43809356bf0a23aceaca85d21e958906f2c3f3de4",
+    "福建文旅平台/README.md": "03aea4aea7376dfeefad77196b3078a4e2b17489713dfc0e45da4dbe36c46acd",
+    "福建文旅平台/tests/.gitattributes": "e3a3c57f9922a706925452775b6962a461face4c46188ad0b98515df10c26ec4",
+    "福建文旅平台/tests/tencent_route_restoration.py": "d693005332de05cf421ba1a40eba925d72d1d3250fc621e55e78c5cfd31afba8",
+    "福建文旅平台/tests/tencent_route_ui.cjs": "b3be6ee67d44f6b511d2bc1d4f8fdbce490c5ebb44d61990c9dc4ce434cca3ac",
+    "福建文旅平台/验收记录/.gitattributes": "4ad8aa9c6905fa4f2a58fd935113add5939bef68c91afb5a85febb3ff2141aa4",
+    "福建文旅平台/验收记录/M6_腾讯主路径HTTP_20261029T225116+0800.json": "da17c8f3d11b39efce35fd919ad2b241c848659f8e99a1786210f6eebc0b736d",
+    "福建文旅平台/验收记录/M6_腾讯主路径HTTP_20261029T231356+0800.json": "b751b2a1e08f27977a5baa40c6b3661b6d4f66f8807c864d2e34d0d1fde57054",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261029T152003593Z-34299c.json": "871bfa2162e732ca26c54b5a531b13e2c20c09f5d08341dd65d3c62ae408b113",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261029T152137560Z-753e6c.json": "236e1b43caf2cc284922d6f607be7de6f9aefd38017f0ae0ef70eaa163ab99eb",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261029T152311432Z-f40820.json": "0c79e00590ad6817708346f8ad7c67002a28e22128f0c84b341f872f5d77d370",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261029T152311432Z-f40820_resume01.json": "7738b114894c4a98c79bb23d07a3513830c6dde27ad08218d60fac0907b9b990",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261029T154726585Z-a4c6ca.json": "6a697c671df6e551841c57790232b733c82af89d398b958f9be03e9e75e009da",
+    "福建文旅平台/验收记录/M6_腾讯主路径小程序_20261029T154726585Z-a4c6ca_resume01.json": "64c29a8509ffc92abd3bd8e10e274e9306f883cc4dfd034b8e748be58fa3e2d3",
+    "福建文旅平台/验收记录/M6_腾讯主路径首轮后端摘录_20261029.txt": "4d8423ea037fd230c2c5d04905124b4f663f92460716840cecad2b0b6a594003",
+    "福建文旅平台/验收记录/M6_腾讯小程序模拟器启动失败_20261029T152311432Z-f40820.png": "4b179fc0b6f6016925b3fabf4888f52c291aa20ff0e53aa4812373d08cbb717d",
+    "福建文旅平台/验收记录/M6_腾讯路线_DRIVING_地图_20261029T154726585Z-a4c6ca.png": "2bec35b24c76c0509a68af25c6525e8dcbd2816845d65133d25cfc3a5ad4a83b",
+    "福建文旅平台/验收记录/M6_腾讯路线_DRIVING_结果_20261029T154726585Z-a4c6ca.png": "bc11bfb271a451335175dab3a431f682b8293c87209953a869d374a12d2ec863",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_地图_20261029T152311432Z-f40820.png": "05796db6373ade47edbdd47c09ae53f4679104de6f3650e925c4cbf9c4650ee2",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_地图_20261029T154726585Z-a4c6ca.png": "718a054c1a5f142c004f907a6ca18babc8c27fc620d98a57f85873f51ba5bf71",
+    "福建文旅平台/验收记录/M6_腾讯路线_WALKING_结果_20261029T154726585Z-a4c6ca.png": "b3c30703cc04d7f1eeb911eeb9ff60a36f854414291f6b8af1b588d5fa62356c",
+    "福建文旅平台/验收记录/M6_腾讯路线额度后续状态_20261029.png": "a4a7a2f2c060a4fe1c8ed219b9efa1b9c95119c7b3e30e7d4038ee4f5a5acb81",
+    "福建文旅平台/验收记录/M6_腾讯路线额度已保存_20261029.png": "02494bd27715930ea688930e26839d9bb6bbba7eb0dc27f48771d67146bf6499",
+    "福建文旅平台/验收记录/M6_腾讯额度后驾车单次诊断_20261029.json": "cc8f04576d58f8a7c3668894167601b52e97bb093431e14fc87581f5ad6c0943",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_restoration_01.py": "86254d79f284ea30aae65ca6c15e068db71f6e43ecb4447f420dbb025abf9b99",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_restoration_final.py": "d693005332de05cf421ba1a40eba925d72d1d3250fc621e55e78c5cfd31afba8",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_ui_01.cjs": "4a88d6fcbfeb7e2e553c35c8429ec4b6c789e20c1d2f03f0ea76c3246a4b5266",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_ui_02.cjs": "f9d48e0a846ac40efcf4fa0756d3a8171ffb1e8e104609ea97bc86fbc4672428",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_ui_03.cjs": "a6c15a40eac9d2d3c06098c0fedceeb33eb4a356d9d404abeea8210f0ba9cfb4",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_ui_04_resume.cjs": "d5194601956229459a19db1871f74345a1829884013e19eed772adf09e3eef50",
+    "福建文旅平台/验收记录/脚本快照/腾讯主路径复测_20261029/tencent_route_ui_final.cjs": "b3be6ee67d44f6b511d2bc1d4f8fdbce490c5ebb44d61990c9dc4ce434cca3ac"
+  },
+  "documentByteNormalization": "19 document normalized to the already committed LF representation during commit audit; business/test originals unchanged"
+}

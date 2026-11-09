@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-24T08:17:32.905171+08:00",
+  "scope": "package checksums from official HTTPS sources plus executable Authenticode; portable no PATH/service install",
+  "packages": [
+    {
+      "name": "mysql-8.4.13-winx64.zip",
+      "url": "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.13-winx64.zip",
+      "bytes": 281154912,
+      "sha256": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+      "actualSha256": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+      "matchesAcquisition": true,
+      "expectedOfficialMd5": "7b94489d5524dea9b27097068bea25a8",
+      "officialChecksumMatches": true
+    },
+    {
+      "name": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+      "bytes": 190817615,
+      "sha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "actualSha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "matchesAcquisition": true,
+      "expectedOfficialSha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "officialChecksumMatches": true
+    }
+  ],
+  "signatures": [
+    {
+      "file": "java.exe",
+      "signer": "CN=Eclipse Foundation, O=Eclipse Foundation, L=Bruxelles, C=BE",
+      "sha256": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+      "status": "Valid"
+    },
+    {
+      "file": "mysqld.exe",
+      "signer": "CN=\"Oracle America, Inc.\", O=\"Oracle America, Inc.\", L=Redwood City, S=California, C=US",
+      "sha256": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+      "status": "Valid"
+    }
+  ],
+  "officialSources": [
+    "https://dev.mysql.com/downloads/mysql/8.4.html?os=3",
+    "https://github.com/adoptium/temurin17-binaries/releases/expanded_assets/jdk-17.0.20.1%2B1"
+  ]
+}

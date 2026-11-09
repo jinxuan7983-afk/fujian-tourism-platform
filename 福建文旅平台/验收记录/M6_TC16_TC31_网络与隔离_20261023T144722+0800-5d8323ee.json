@@ -1,0 +1,191 @@
+{
+  "runId": "20261023T144722+0800-5d8323ee",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "4fb38f4a9bd3f9b18e6e456f8c0fa55960f2b8f5c76d0f4194101fc3b8b77779",
+  "events": [
+    {
+      "kind": "longAudioPrepared",
+      "at": "2026-10-23T14:47:37.805718+08:00",
+      "monotonic": 3513.937,
+      "assetId": "3",
+      "spotId": "3",
+      "audioId": "2",
+      "durationSeconds": 700,
+      "fileBytes": 4201344,
+      "sourceAudioSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "longAudioSha256": "ebe59036ee3b355c9f4cf12d85606581c66340cdbf065847acb29093df2149b6",
+      "repeatCount": 28
+    },
+    {
+      "kind": "ready",
+      "at": "2026-10-23T14:47:38.047160+08:00",
+      "monotonic": 3514.171,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261023T144722+0800-5d8323ee\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261023T144722+0800-5d8323ee"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261023T144722+0800-5d8323ee\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261023T144722+0800-5d8323ee"
+        }
+      },
+      "longAudio": {
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 700
+      },
+      "dbPort": 5825
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-23T14:48:59.870901+08:00",
+      "monotonic": 3596.0,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T14:49:10.199624+08:00",
+      "monotonic": 3606.328,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792738739,
+      "requestAtEpoch": 1792738150.1996238,
+      "signedPathSha256": "97fd322628709ce718e09543ac30701d74aceff8471029d7fa2127daecdc43db",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "audioStreamFinished",
+      "at": "2026-10-23T14:49:10.624276+08:00",
+      "monotonic": 3606.75,
+      "bytesSent": 4201344,
+      "elapsedSeconds": 0.42200000000002547,
+      "requestSignedPathSha256": "97fd322628709ce718e09543ac30701d74aceff8471029d7fa2127daecdc43db"
+    },
+    {
+      "kind": "committedOrderResponseDiscarded",
+      "at": "2026-10-23T14:51:37.515664+08:00",
+      "monotonic": 3753.64,
+      "upstreamStatus": 201,
+      "code": "OK",
+      "committedRowProof": [
+        "1",
+        "T9a579531b9c34fd1b40589853f8f6ee8",
+        "2",
+        "2400"
+      ],
+      "downstreamResponseBytes": 0,
+      "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+      "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+      "quantity": 2,
+      "amountCents": 2400
+    },
+    {
+      "kind": "orderRetryForwarded",
+      "at": "2026-10-23T14:52:21.968640+08:00",
+      "monotonic": 3798.093,
+      "upstreamStatus": 200,
+      "code": "OK",
+      "returnedOrderNo": "T9a579531b9c34fd1b40589853f8f6ee8",
+      "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+      "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+      "quantity": 2,
+      "amountCents": 2400
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T14:59:14.077156+08:00",
+      "monotonic": 4210.203,
+      "method": "GET",
+      "upstreamStatus": 401,
+      "range": "bytes=3900000-3904095",
+      "expiresAtEpoch": 1792738739,
+      "requestAtEpoch": 1792738754.0771565,
+      "signedPathSha256": "97fd322628709ce718e09543ac30701d74aceff8471029d7fa2127daecdc43db",
+      "bodyBytes": 213,
+      "authenticated": false,
+      "code": "MEDIA_LINK_EXPIRED"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-23T15:00:04.375084+08:00",
+      "monotonic": 4260.5,
+      "upstreamStatus": 200,
+      "mode": "stale_descriptor_replay_with_cache_nonce",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T15:00:17.589604+08:00",
+      "monotonic": 4273.718,
+      "method": "GET",
+      "upstreamStatus": 401,
+      "range": null,
+      "expiresAtEpoch": 1792738739,
+      "requestAtEpoch": 1792738817.5896044,
+      "signedPathSha256": "8f9fb2b87cb5ebfb33d4f4f393411af40b92f6af92a466acfeec13df5fdab61a",
+      "bodyBytes": 213,
+      "authenticated": false,
+      "code": "MEDIA_LINK_EXPIRED"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-23T15:00:22.630910+08:00",
+      "monotonic": 4278.765,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T15:00:22.673563+08:00",
+      "monotonic": 4278.796,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792739422,
+      "requestAtEpoch": 1792738822.6735628,
+      "signedPathSha256": "0388fcaef22a75c7ae5542416577cbf13ef4e65095117cd38bd52f129f9473bd",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "audioStreamFinished",
+      "at": "2026-10-23T15:00:23.089647+08:00",
+      "monotonic": 4279.218,
+      "bytesSent": 4201344,
+      "elapsedSeconds": 0.4219999999995707,
+      "requestSignedPathSha256": "0388fcaef22a75c7ae5542416577cbf13ef4e65095117cd38bd52f129f9473bd"
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-23T15:01:35.437737+08:00",
+      "monotonic": 4351.562,
+      "method": "GET",
+      "upstreamStatus": 404,
+      "range": "bytes=3900000-3904095",
+      "expiresAtEpoch": 1792739422,
+      "requestAtEpoch": 1792738895.4377377,
+      "signedPathSha256": "0388fcaef22a75c7ae5542416577cbf13ef4e65095117cd38bd52f129f9473bd",
+      "bodyBytes": 195,
+      "authenticated": false,
+      "code": "NOT_FOUND"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-23T15:01:36.750765+08:00",
+      "monotonic": 4352.875,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 0
+    }
+  ],
+  "checks": []
+}

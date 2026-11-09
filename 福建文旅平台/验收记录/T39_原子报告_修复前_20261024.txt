@@ -1,0 +1,26 @@
+test_persistent_reader_failure_preserves_original (__main__.AtomicReportTests.test_persistent_reader_failure_preserves_original) ... ok
+test_reader_released_during_write (__main__.AtomicReportTests.test_reader_released_during_write) ... FAIL
+test_regular_replace (__main__.AtomicReportTests.test_regular_replace) ... ERROR
+
+======================================================================
+ERROR: test_regular_replace (__main__.AtomicReportTests.test_regular_replace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\毕业设计\福建文旅平台\tests\test_atomic_report.py", line 38, in test_regular_replace
+    atomic(self.path, {'version': 'new'})
+  File "C:\毕业设计\福建文旅平台\scripts\demo_environment.py", line 41, in atomic
+    os.replace(temp, path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\毕业设计\\福建文旅平台\\.local\\atomic-report-9bc22ba58f0b4e21b501982adfe60a2d\\report.json.032094e56bb24dfca3843ed33f55bf4c.tmp' -> 'C:\\毕业设计\\福建文旅平台\\.local\\atomic-report-9bc22ba58f0b4e21b501982adfe60a2d\\report.json'
+
+======================================================================
+FAIL: test_reader_released_during_write (__main__.AtomicReportTests.test_reader_released_during_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\毕业设计\福建文旅平台\tests\test_atomic_report.py", line 53, in test_reader_released_during_write
+    self.assertTrue(was_waiting, 'writer must tolerate a transient real reader lock')
+AssertionError: False is not true : writer must tolerate a transient real reader lock
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.171s
+
+FAILED (failures=1, errors=1)

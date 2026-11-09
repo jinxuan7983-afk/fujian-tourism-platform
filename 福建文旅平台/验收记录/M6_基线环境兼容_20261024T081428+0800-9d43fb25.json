@@ -1,0 +1,268 @@
+{
+  "at": "2026-10-24T08:14:28.106081+08:00",
+  "runId": "20261024T081428+0800-9d43fb25",
+  "scope": "Java17/MySQL8.4 isolated compatibility; not device, LAN/HTTPS or 4core/8GB performance",
+  "sourceSha256": "afabbf4cbb763b8c4b087377a049e0a47810720eb21e2a080b660bbbce32bbe2",
+  "checks": [
+    {
+      "name": "实际SQL为MySQL8.4独立端口",
+      "passed": true,
+      "evidence": {
+        "version": "8.4.13",
+        "port": 8946
+      }
+    },
+    {
+      "name": "现有JAR在目标组合完成10迁移和27表",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生产JAR实际JVM为Java17",
+      "passed": true,
+      "evidence": [
+        "6664:",
+        "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+        "JDK 17.0.20.1"
+      ]
+    },
+    {
+      "name": "原JAR真实HTTP创建两份2400分门票",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "目标组合幂等重放返回同一订单",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "目标组合冲突载荷返回409",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "目标组合模拟支付和SOLD两份一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "完整后端源码副本逐字节一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Java17完整编译打包及全部后端测试无失败跳过",
+      "passed": true,
+      "evidence": {
+        "totals": {
+          "tests": 253,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "javaVersions": [
+          "17.0.20.1"
+        ],
+        "reportCount": 16
+      }
+    },
+    {
+      "name": "8.4全106接口矩阵成功",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Java17新构建JAR实际JVM为Java17",
+      "passed": true,
+      "evidence": [
+        "11500:",
+        "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+        "JDK 17.0.20.1"
+      ]
+    },
+    {
+      "name": "新构建JAR复用原库会话及订单密钥正确解密",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "重启后取消释放两份且保留事件",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全流程正式源码与运行JAR未改动",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮正常停机且没有清理错误",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置媒体全树与开轮前不变",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "原生产JAR未被复制构建覆盖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 8946",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "failure": null,
+  "sources": {
+    "toolchain/java.exe": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+    "toolchain/jcmd.exe": "c5ac8cc9a4962bca4fc05f9ff05c024a1d353196e955336e4f397300dc06e72e",
+    "toolchain/mysqld.exe": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+    "toolchain/mysql.exe": "4617a66bf7509891d3a7be522d78a141b1d4dc16936c5077ddf119f7dd264b88",
+    "toolchain/mysqladmin.exe": "44bda80b8adacb890c99e9f3c9a876ca33b6eda2e02f896cd747a95ad1bb15ae"
+  },
+  "acquisition": [
+    {
+      "name": "mysql-8.4.13-winx64.zip",
+      "url": "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.13-winx64.zip",
+      "md5": "7b94489d5524dea9b27097068bea25a8",
+      "bytes": 281154912,
+      "sha256": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+      "verifiedMd5": "7b94489d5524dea9b27097068bea25a8",
+      "elapsedSeconds": 43.70300000000003,
+      "resolvedHost": "cdn.mysql.com"
+    },
+    {
+      "name": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+      "expectedSha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "bytes": 190817615,
+      "sha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "verifiedMd5": "ca2da9a0614489377d315f73e694cb5a",
+      "elapsedSeconds": 141.67200000000003,
+      "resolvedHost": "release-assets.githubusercontent.com"
+    }
+  ],
+  "syntheticOrderNo": "Te6458a01392d4ab0a3756688a7194486",
+  "sourceFiles": {
+    "backend/pom.xml": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07",
+    "backend/src/main/resources/application.yml": "3f7531633edd4bc30e78848aede6a310a3fecfa5bdd3e33b1c13d3f3523dead4",
+    "backend/src/main/java/cn/fujian/tourism/Bootstrap.java": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca",
+    "backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa",
+    "backend/src/main/java/cn/fujian/tourism/TourismApplication.java": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+    "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56",
+    "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c",
+    "backend/src/main/java/cn/fujian/tourism/booking/BookingController.java": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840",
+    "backend/src/main/java/cn/fujian/tourism/booking/BookingTransactions.java": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72",
+    "backend/src/main/java/cn/fujian/tourism/booking/HotelController.java": "1927a85006a5bf2d19afa8b8051640667f76b687efc6363a9714968bfb01441e",
+    "backend/src/main/java/cn/fujian/tourism/booking/HotelService.java": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a",
+    "backend/src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1",
+    "backend/src/main/java/cn/fujian/tourism/booking/OrderJournal.java": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6",
+    "backend/src/main/java/cn/fujian/tourism/booking/OrderService.java": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0",
+    "backend/src/main/java/cn/fujian/tourism/booking/PhoneCipher.java": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa",
+    "backend/src/main/java/cn/fujian/tourism/booking/TicketService.java": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45",
+    "backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8",
+    "backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf",
+    "backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458",
+    "backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65",
+    "backend/src/main/java/cn/fujian/tourism/catalog/Spot.java": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e",
+    "backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4",
+    "backend/src/main/java/cn/fujian/tourism/common/Api.java": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150",
+    "backend/src/main/java/cn/fujian/tourism/common/Audit.java": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8",
+    "backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d",
+    "backend/src/main/java/cn/fujian/tourism/common/Errors.java": "7f8a0184303c3ace46d6bc439828261117feb46f4bfd9c3b50d76efa0e572936",
+    "backend/src/main/java/cn/fujian/tourism/common/Problem.java": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a",
+    "backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2",
+    "backend/src/main/java/cn/fujian/tourism/community/CommunityController.java": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041",
+    "backend/src/main/java/cn/fujian/tourism/community/NoteService.java": "71a5967c6401741da32c7907e62f8c75a73210d447e5964f5ea2461f9d58e4e4",
+    "backend/src/main/java/cn/fujian/tourism/content/ContentController.java": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884",
+    "backend/src/main/java/cn/fujian/tourism/content/ContentService.java": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555",
+    "backend/src/main/java/cn/fujian/tourism/content/RichText.java": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29",
+    "backend/src/main/java/cn/fujian/tourism/geo/MapController.java": "b566fdb96e863161286c112ca7f67c7d3840730f8588d621ce17c6ca158ab9af",
+    "backend/src/main/java/cn/fujian/tourism/geo/MapService.java": "67a4fccd0dcdb3cccf8179d41d1346978391f13f73f4c58d8734502f40958e2a",
+    "backend/src/main/java/cn/fujian/tourism/media/AudioMeta.java": "253c803f609bc642474ac7a7ad16a1437e6c8cadbfc275d30f4131083f9e89f0",
+    "backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java": "5a24e2874eb5803eb1de822119684f280e6e1f7d9b64dbfa7e988a6d3111a547",
+    "backend/src/main/java/cn/fujian/tourism/media/MediaController.java": "0997fc19e5396ca2edd46e6142726295cd4ca6f03a220e1c594b58f40f385a81",
+    "backend/src/main/java/cn/fujian/tourism/media/MediaService.java": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681",
+    "backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationController.java": "f26e5ffebc0da4c3987b79d92bd0de66d29b0c7ee918045d3a705dcd80880f2c",
+    "backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587",
+    "backend/src/main/java/cn/fujian/tourism/stats/StatsController.java": "626c03a810df9b99eb4002508fcc97aed620a85ba6cd29a004cbe36a5fc163b2",
+    "backend/src/main/java/cn/fujian/tourism/stats/StatsService.java": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280",
+    "backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6",
+    "backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c",
+    "backend/src/main/resources/db/migration/V10__analytics_indexes.sql": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76",
+    "backend/src/main/resources/db/migration/V1__catalog.sql": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80",
+    "backend/src/main/resources/db/migration/V2__media_cleanup.sql": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797",
+    "backend/src/main/resources/db/migration/V3__wechat_identity.sql": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825",
+    "backend/src/main/resources/db/migration/V4__admin_users.sql": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927",
+    "backend/src/main/resources/db/migration/V5__content.sql": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055",
+    "backend/src/main/resources/db/migration/V6__ticket_booking.sql": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a",
+    "backend/src/main/resources/db/migration/V7__hotel_booking.sql": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4",
+    "backend/src/main/resources/db/migration/V8__spot_audio.sql": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16",
+    "backend/src/main/resources/db/migration/V9__community.sql": "92ab59bc220ac07641a1317994e76a94dbf7d9ee957a614f4c8abb9714421bd8",
+    "backend/src/test/java/cn/fujian/tourism/AdminUserTest.java": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3",
+    "backend/src/test/java/cn/fujian/tourism/BehaviorTest.java": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd",
+    "backend/src/test/java/cn/fujian/tourism/ContentTest.java": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d",
+    "backend/src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968",
+    "backend/src/test/java/cn/fujian/tourism/M1ContractTest.java": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca",
+    "backend/src/test/java/cn/fujian/tourism/M2BookingTest.java": "d250c08f928d1f3c4126343c7ef4f40a8e5b7ce995e3d510cb177038ec6b1352",
+    "backend/src/test/java/cn/fujian/tourism/M3HotelTest.java": "b8eb4fc56fd38372359f78bc8044f185476839569dafa32c73fb92f923db9739",
+    "backend/src/test/java/cn/fujian/tourism/M4MediaMapTest.java": "fbbee3af3083c661976bf000d28a001acb8e8ad6e7b79f2c76488cb2a0a732f3",
+    "backend/src/test/java/cn/fujian/tourism/M5AnalyticsTest.java": "418f964b7431180993b195a5156c8fde9f73ed6c9bf8e3903253c949256326c1",
+    "backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java": "51f3fcb7f2cf2b809cf084d7a6aaac4ddfda856be2d63fafaf6852d6edfdfbe6",
+    "backend/src/test/java/cn/fujian/tourism/M6ContractMatrixTest.java": "e5a1d74f7036d1e19862a70103259a1df6db82db3a4a0fc5639f3b32069c3850",
+    "backend/src/test/java/cn/fujian/tourism/MediaCleanupTest.java": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f",
+    "backend/src/test/java/cn/fujian/tourism/MediaScheduleTest.java": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675",
+    "backend/src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de",
+    "backend/src/test/java/cn/fujian/tourism/WechatUserTest.java": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f",
+    "backend/src/test/java/cn/fujian/tourism/auth/WechatClientTest.java": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41"
+  },
+  "junit": {
+    "totals": {
+      "tests": 253,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "javaVersions": [
+      "17.0.20.1"
+    ],
+    "reportCount": 16
+  },
+  "matrix": {
+    "file": "M6_基线环境_106接口矩阵_20261024T081428+0800-9d43fb25.json",
+    "sha256": "cd804c303be75ce10cd0d2b133bf469843413ed1aad2ae3cc76d90f06a6fb8ee",
+    "requests": 1012
+  },
+  "builtJarSha256": "0e0ae783d8e77511368d6ed4dc80e8af27501e8b59d425cbdcacfca215f26111",
+  "complete": true,
+  "finishedAt": "2026-10-24T08:17:01.511467+08:00"
+}

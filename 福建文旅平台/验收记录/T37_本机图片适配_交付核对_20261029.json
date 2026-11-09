@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-29T15:46:09.551002+08:00",
+  "scope": "Android first partial acceptance, local image fix, desktop supplement; not full T37 or M6",
+  "complete": true,
+  "fullPhoneAcceptance": false,
+  "phoneChecks": 4,
+  "desktopChecks": 9,
+  "desktopDriverDiagnosticFailures": 1,
+  "clientTests": 232,
+  "clientFailures": 0,
+  "mainUnchanged": true,
+  "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+  "isolatedProcessesStopped": true,
+  "ordersCreated": 0,
+  "phoneServerSessionRevoked": true,
+  "phoneStorageRestoration": "PENDING_DEVICE_UNAVAILABLE",
+  "usbForwardRemoval": "UNVERIFIED_DEVICE_DISCONNECTED",
+  "sourceFilesSha256": {
+    "miniprogram/utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "miniprogram/utils/local-images.js": "f33a7c97499a937509c0232d2fb7aaf81869bec60a2c8aa219121f656e62144a",
+    "tests/mini-local-images.test.cjs": "d3518ce9775e0ad202cbeaf9b55118fc818582c6e571318800750328c8b24447",
+    "tests/mini-profile-session.test.cjs": "b3eb892f87eacf67e062f5499f38c0a3d8e81f3f79c34d0facd125fd9d41eed5",
+    "tests/package.json": "b8216c744d92fc3e5d12f6782f1d57247cf57c6f7f09b9b1808ae57518fa4a5d",
+    "tests/t37_isolated.py": "9f1a2d7cc38dba0c10b9638941f44524d7e945cefcc48a08219d9a6a478e7fab",
+    "tests/t37_android.cjs": "30fbb3ebe3c1bf991419f6138b7ae0e3d09964d7563229f29f79710c0dc69c07"
+  },
+  "evidenceSha256": {
+    "T37_Android连接与验收_20261029T071843Z-64cf4fdd.json": "877302307621cf563619900a794ea15309d25dc3977bbbb2a31ab0581ca12f5f",
+    "T37_桌面补验_20261029T071843Z-desktop.json": "feb125f61988cfc552d8294f29694012654a86b2122531646d83112032413737",
+    "T37_隔离环境_20261029T071843Z.json": "4e76c8f63bc3eae04461040e8bcdfe1dc4b37652b3d3187d864a4aa6690f2924",
+    "T37_图片适配_客户端初次诊断_20261029.txt": "4bf2135498b65f4b1e83b1e31a4d98ecd0300594dc2caa4410532947f1d0ecf6",
+    "T37_图片适配_客户端最终回归_20261029.txt": "5fb2db1bfc8b5230ccce14eb0d639662261be28c37ac02214db6266868f01f21",
+    "T37_Android_首页图片失败_20261029T071843Z-64cf4fdd.png": "ffab7f85bbd8101a12372425ea63c8b92e69c1baa904d73f54298cc6b4777687",
+    "T37_Android_修复后首页_20261029T071843Z-64cf4fdd.png": "1a64ffd87fe442058df7182383c853ee66f6d4125194de40a33e52b8823e0e02",
+    "T37_桌面补验_讲解进度_20261029T071843Z-desktop.png": "bfe8242ab0180d7ed86f0b328f73ed9a6fbf7f31373cc5bf0fef64070a7581b9",
+    "T37_桌面补验_导览目标_20261029T071843Z-desktop.png": "49796379c53aef22950eabc7de914448be0e5eb917efa024b88158cc36c7ecea",
+    "T37_图片适配_客户端提交前回归_20261029.txt": "b11bad2eeaadacdaed699bdfda19f0ae89bf68c345b70273c512a03944924511"
+  },
+  "health": {
+    "8081": 200,
+    "5173": 200
+  },
+  "nativeTestSourceSnapshotsSha256": {
+    "api_首轮真机.js": "eb73177adcbee602530afbf4e90455c54e3e5ed5bfc1530768940f31be3a2abe",
+    "local-images_首轮真机.js": "f76680abf8877c9de4df7db1509c1e7ada41f7dae9833934dfb7157c33707ad6"
+  },
+  "postPhoneReviewDelta": "Rich content preparation restricted to article/activity detail APIs; plaintext notes/comments unchanged. Final 232 client tests pass; this restriction was not rerun on disconnected phone."
+}

@@ -1,0 +1,51 @@
+# Preserve exact evidence bytes, including execution source snapshots and JSON hashes.
+T38* -text whitespace=cr-at-eol
+M6_TC04* -text whitespace=cr-at-eol
+T37_T38* -text whitespace=cr-at-eol
+T37_Android* -text whitespace=cr-at-eol
+T39* -text whitespace=cr-at-eol
+T40* -text whitespace=cr-at-eol
+脚本快照/** -text whitespace=cr-at-eol
+M6_TC16_TC31* -text whitespace=cr-at-eol
+M6_TC16_* -text whitespace=cr-at-eol
+M6_TC31_* -text whitespace=cr-at-eol
+M6_基线环境* -text whitespace=cr-at-eol
+M6_启动归属* -text whitespace=cr-at-eol
+# Retain the original Node assertion formatter, including blank-line spaces.
+M6_TC31_恢复状态_修复前_20261025.txt -text -whitespace
+M6_外部条件_腾讯单次探测_20261026.json -text whitespace=cr-at-eol
+M6_地图竞态* -text whitespace=cr-at-eol
+M6_音频切换竞态* -text whitespace=cr-at-eol
+M6_个人资料会话* -text whitespace=cr-at-eol
+M6_外部条件_腾讯单次探测_20261027.json -text whitespace=cr-at-eol
+M6_社区详情竞态* -text whitespace=cr-at-eol
+M6_启动入口修复* -text whitespace=cr-at-eol
+M6_游记作者流程* -text whitespace=cr-at-eol
+M6_游记作者流程_客户端_修复前_*.txt -text -whitespace
+M6_游记作者流程_客户端_边界修复前_*.txt -text -whitespace
+M6_游记作者流程_*.txt -text -whitespace
+M6_外部条件_腾讯单次探测_20261028.json -text whitespace=cr-at-eol
+M6_交付同步与外部条件* -text whitespace=cr-at-eol
+
+T37_桌面补验* -text whitespace=cr-at-eol
+T37_隔离环境_20261029* -text whitespace=cr-at-eol
+T37_本机图片适配* -text whitespace=cr-at-eol
+T37_图片适配* -text -whitespace
+
+T37_后台跨浏览器* -text whitespace=cr-at-eol
+M6_外部条件_腾讯单次探测_20261029.json -text whitespace=cr-at-eol
+演示资料包_* -text whitespace=cr-at-eol
+.gitattributes -text whitespace=cr-at-eol
+T40_完整资料* -text whitespace=cr-at-eol
+T40_小程序演示复现_20261029T172708+0800-5ebde4b2.json -text whitespace=cr-at-eol
+M6_腾讯* -text whitespace=cr-at-eol
+M6_导览地图优化* -text whitespace=cr-at-eol
+M6_Android本地连接* -text whitespace=cr-at-eol
+
+# Original Node assertion output retains formatter blank-line spaces.
+M6_TC31_canplay循环_修前_20261108.txt -text -whitespace
+M6_TC31_延迟seek完成_修前_20261107.txt -text -whitespace
+M6_TC31_异步seek与旧源拖动_修前_20261107.txt -text -whitespace
+M6_TC31_手动重试与进度_修前_20261107.txt -text -whitespace
+M6_TC31_末尾事件_修前_20261108.txt -text -whitespace
+M6_TC31_末尾事件_修后_20261108.txt -text -whitespace

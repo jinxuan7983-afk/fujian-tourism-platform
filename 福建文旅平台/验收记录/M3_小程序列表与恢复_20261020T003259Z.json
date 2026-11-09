@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-20T00:32:16.036Z",
+  "method": "official SDK rendered pages / actual localhost APIs",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "checks": [
+    {
+      "name": "酒店关键词筛选实际显示既有发布酒店",
+      "pass": true
+    },
+    {
+      "name": "住宿查询按钮已收窄且可点击",
+      "pass": true,
+      "detail": {
+        "width": 50,
+        "height": 39
+      }
+    },
+    {
+      "name": "本人订单住宿筛选和首屏十条",
+      "pass": true
+    },
+    {
+      "name": "继续加载第二页完整无重复",
+      "pass": true,
+      "detail": {
+        "count": 14
+      }
+    },
+    {
+      "name": "住宿列表含入住离店晚数间数且仅脱敏电话",
+      "pass": true
+    },
+    {
+      "name": "昨日桌面三晚订单恢复显示已取消742元",
+      "pass": true
+    },
+    {
+      "name": "列表重新打开H订单详情，三晚快照与释放状态一致",
+      "pass": true
+    }
+  ],
+  "phase": "query button",
+  "SDKVersion": "3.16.3",
+  "failure": "timeout waiting for automator response",
+  "sessionRestored": true
+}

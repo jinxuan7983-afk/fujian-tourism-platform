@@ -1,0 +1,220 @@
+TAP version 13
+# Subtest: 加载已有游记正确设置页面编号与版本
+ok 1 - 加载已有游记正确设置页面编号与版本
+  ---
+  duration_ms: 8.9109
+  type: 'test'
+  ...
+# Subtest: 作者可打开HIDDEN并看到原因，继续修改为草稿
+ok 2 - 作者可打开HIDDEN并看到原因，继续修改为草稿
+  ---
+  duration_ms: 3.4775
+  type: 'test'
+  ...
+# Subtest: 保存等待时的新标题正文和景点仍是未保存草稿
+ok 3 - 保存等待时的新标题正文和景点仍是未保存草稿
+  ---
+  duration_ms: 3.1456
+  type: 'test'
+  ...
+# Subtest: 保存等待中移除图片，旧回执不能恢复图片
+ok 4 - 保存等待中移除图片，旧回执不能恢复图片
+  ---
+  duration_ms: 2.6969
+  type: 'test'
+  ...
+# Subtest: 新建回执接纳ID但保留新稿，下次用PUT不重复POST
+ok 5 - 新建回执接纳ID但保留新稿，下次用PUT不重复POST
+  ---
+  duration_ms: 2.6971
+  type: 'test'
+  ...
+# Subtest: 提交保存阶段继续编辑，不静默提交旧快照
+ok 6 - 提交保存阶段继续编辑，不静默提交旧快照
+  ---
+  duration_ms: 3.3946
+  type: 'test'
+  ...
+# Subtest: 提交POST等待时继续编辑，保留新稿并接纳回执版本且不跳走
+ok 7 - 提交POST等待时继续编辑，保留新稿并接纳回执版本且不跳走
+  ---
+  duration_ms: 2.3318
+  type: 'test'
+  ...
+# Subtest: 提交成功到延迟跳转前输入会取消旧跳转
+ok 8 - 提交成功到延迟跳转前输入会取消旧跳转
+  ---
+  duration_ms: 2.9074
+  type: 'test'
+  ...
+# Subtest: 当前无新修改仍保存后按返回版本提交并正常跳转
+ok 9 - 当前无新修改仍保存后按返回版本提交并正常跳转
+  ---
+  duration_ms: 2.6015
+  type: 'test'
+  ...
+# Subtest: 重复删除只打开一个确认框，取消后可重新操作
+ok 10 - 重复删除只打开一个确认框，取消后可重新操作
+  ---
+  duration_ms: 2.6844
+  type: 'test'
+  ...
+# Subtest: 删除确认等待期间保存提交选择图片均不并行
+ok 11 - 删除确认等待期间保存提交选择图片均不并行
+  ---
+  duration_ms: 3.2206
+  type: 'test'
+  ...
+# Subtest: DELETE等待期间不得保存提交上传或改图
+ok 12 - DELETE等待期间不得保存提交上传或改图
+  ---
+  duration_ms: 2.6536
+  type: 'test'
+  ...
+# Subtest: 选择器等待即占锁，返回取消后释放
+ok 13 - 选择器等待即占锁，返回取消后释放
+  ---
+  duration_ms: 2.6749
+  type: 'test'
+  ...
+# Subtest: 图片上传期间删除不并行，正常图片仍加入草稿
+ok 14 - 图片上传期间删除不并行，正常图片仍加入草稿
+  ---
+  duration_ms: 3.2317
+  type: 'test'
+  ...
+# Subtest: 当前保存401正常收尾并保留未保存稿供重新登录
+ok 15 - 当前保存401正常收尾并保留未保存稿供重新登录
+  ---
+  duration_ms: 2.4005
+  type: 'test'
+  ...
+# Subtest: 卸载后save响应不再写页面或跳转
+ok 16 - 卸载后save响应不再写页面或跳转
+  ---
+  duration_ms: 4.9641
+  type: 'test'
+  ...
+# Subtest: 卸载后submit响应不再写页面或跳转
+ok 17 - 卸载后submit响应不再写页面或跳转
+  ---
+  duration_ms: 4.2064
+  type: 'test'
+  ...
+# Subtest: A保存旧错误不覆盖B身份变化提示
+ok 18 - A保存旧错误不覆盖B身份变化提示
+  ---
+  duration_ms: 2.3868
+  type: 'test'
+  ...
+# Subtest: 自然过期保留本次草稿，同作者新会话恢复且不静默提交
+ok 19 - 自然过期保留本次草稿，同作者新会话恢复且不静默提交
+  ---
+  duration_ms: 2.168
+  type: 'test'
+  ...
+# Subtest: 显式退出清除私有草稿，重新登录同作者也不恢复旧缓存
+ok 20 - 显式退出清除私有草稿，重新登录同作者也不恢复旧缓存
+  ---
+  duration_ms: 2.7751
+  type: 'test'
+  ...
+# Subtest: 版本冲突保留标题图片与原版本，不自动重试
+ok 21 - 版本冲突保留标题图片与原版本，不自动重试
+  ---
+  duration_ms: 4.7895
+  type: 'test'
+  ...
+# Subtest: 当前空草稿可正常保存，重复点击不重复请求
+ok 22 - 当前空草稿可正常保存，重复点击不重复请求
+  ---
+  duration_ms: 2.5218
+  type: 'test'
+  ...
+# Subtest: 版本冲突有重新读取入口，取消确认不丢草稿，确认后才取新版本
+ok 23 - 版本冲突有重新读取入口，取消确认不丢草稿，确认后才取新版本
+  ---
+  duration_ms: 2.4276
+  type: 'test'
+  ...
+# Subtest: 新建获编号后登录入口仍回到原编辑页，保留本页草稿
+ok 24 - 新建获编号后登录入口仍回到原编辑页，保留本页草稿
+  ---
+  duration_ms: 2.4014
+  type: 'test'
+  ...
+# Subtest: 初次读取失败不允许保存空表单覆盖原稿，重新读取恢复
+ok 25 - 初次读取失败不允许保存空表单覆盖原稿，重新读取恢复
+  ---
+  duration_ms: 2.5684
+  type: 'test'
+  ...
+# Subtest: 新建200在自然过期后到达，同作者重登接纳编号且保留新稿
+not ok 26 - 新建200在自然过期后到达，同作者重登接纳编号且保留新稿
+  ---
+  duration_ms: 4.4078
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '9'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '9'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:42:347)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 新建请求未结算时重登不能再创建，结算后可继续PUT
+not ok 27 - 新建请求未结算时重登不能再创建，结算后可继续PUT
+  ---
+  duration_ms: 5003.2197
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:43:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 5000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 新建迟到成功不能给换号页面填回编号或正文
+ok 28 - 新建迟到成功不能给换号页面填回编号或正文
+  ---
+  duration_ms: 6.9582
+  type: 'test'
+  ...
+# Subtest: 初次读取失败后连续重试只发一轮GET，不留迟到读取覆盖新稿
+not ok 29 - 初次读取失败后连续重试只发一轮GET，不留迟到读取覆盖新稿
+  ---
+  duration_ms: 2.8318
+  type: 'test'
+  location: 'C:\\毕业设计\\福建文旅平台\\tests\\mini-note-author.test.cjs:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-note-author.test.cjs:45:277)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 26
+# fail 2
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 5109.5109

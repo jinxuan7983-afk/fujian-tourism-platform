@@ -1,0 +1,109 @@
+{
+  "runId": "20261027T165655+0800-603779",
+  "scope": "fresh owned MySQL on random port and ASCII datadir; main read-only",
+  "complete": false,
+  "checks": [
+    {
+      "name": "初始化账号前十种归属和认证故障注入均符合预期",
+      "passed": true
+    },
+    {
+      "name": "独立端口避开3306和3307",
+      "passed": true
+    },
+    {
+      "name": "旧全局marker不跳过新实例账号初始化",
+      "passed": false
+    },
+    {
+      "name": "主库配置和完整媒体保持",
+      "passed": true
+    }
+  ],
+  "sourceFiles": {
+    "scripts/Start-Database.ps1": "ae464f34b3bf819a6844e2a111d662d9f3e9891597f795b049588b6a533953e6",
+    "scripts/Stop-Database.ps1": "48b91c3cfccdead54e0770eb01132a2b0a7ca1768cd560304240c4f3ecb1d242",
+    "scripts/Database-Identity.ps1": "f08dd6eab3091aa765595b3bd0c49bc80797a48e3df4d7d3d5a446a85783b8ec",
+    "scripts/Database-Location.ps1": "3424a8ffd9e942c6d5d847e7556cbb6e2b6548b33ff61f8f22f2e31a5eb9cb45",
+    "tests/startup_database_regression.py": "9daee74aeac20d7b911f373e659984aaaf8cc8487d574f5080b1846d5eae5a9a",
+    "tests/startup_database_ownership.ps1": "9f5e091e50ee437e88857830c99f2d6864703effcb7bd01be59e1cf267d08337"
+  },
+  "ownershipCases": [
+    {
+      "name": "foreign-pid",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库监听不属于本轮启动进程，已停止，未初始化账号。"
+    },
+    {
+      "name": "exited-child",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库监听不属于本轮启动进程，已停止，未初始化账号。"
+    },
+    {
+      "name": "wrong-executable",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库端口被其他进程占用，未更新进程记录。"
+    },
+    {
+      "name": "wrong-datadir",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库进程参数与本项目不一致，未更新进程记录。"
+    },
+    {
+      "name": "wrong-pidfile",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库进程参数与本项目不一致，未更新进程记录。"
+    },
+    {
+      "name": "wrong-port",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库进程参数与本项目不一致，未更新进程记录。"
+    },
+    {
+      "name": "wrong-bind",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库进程参数与本项目不一致，未更新进程记录。"
+    },
+    {
+      "name": "listener-changed",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "数据库监听已变化，未初始化账号。"
+    },
+    {
+      "name": "existing-auth-failure",
+      "passed": true,
+      "bootstrapInvoked": false,
+      "rejected": true,
+      "failure": "已有数据库的路径或账号验证失败，数据保留；请核对.local/runtime.json，不会自动初始化空库。"
+    },
+    {
+      "name": "owned-fresh",
+      "passed": true,
+      "bootstrapInvoked": true,
+      "rejected": false,
+      "failure": null
+    }
+  ],
+  "exits": {
+    "fresh-with-stale-marker": 1
+  },
+  "failureType": "RuntimeError",
+  "failure": "旧全局marker不跳过新实例账号初始化",
+  "sourceFilesUnchanged": true
+}

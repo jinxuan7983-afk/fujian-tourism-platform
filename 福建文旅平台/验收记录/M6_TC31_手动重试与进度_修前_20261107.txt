@@ -1,0 +1,116 @@
+scope: simulated client component regression, not native playback
+sourceSha256: 5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b
+testSha256: 42f396bf93480bb12ddb5a5a9a9dfa703df70ffb2b02f5fe14563c5dcb19f7e3
+actualExitCode: 1
+
+✔ 切换讲解后，旧恢复success不能改写或停止当前讲解 (5.3984ms)
+✔ 切换讲解后，旧恢复removed不能改写或停止当前讲解 (1.6671ms)
+✔ 切换讲解后，旧恢复not-found不能改写或停止当前讲解 (0.9338ms)
+✔ 切换讲解后，旧恢复failure不能改写或停止当前讲解 (0.9133ms)
+✔ 旧恢复结束不能清除新讲解正在恢复的状态 (1.167ms)
+✔ 销毁的旧播放实例所有迟到事件均不能影响当前播放或发起恢复 (1.076ms)
+✔ 切回相同讲解也不能复用已销毁实例的恢复响应 (0.8342ms)
+✔ 离开组件后迟到恢复不能重建实例或改写数据 (0.9007ms)
+✔ 当前实例仍可恢复一次，等待真实播放事件并保留进度 (1.0359ms)
+✔ 当前讲解removed时释放实例并结束恢复等待 (0.9154ms)
+✔ 当前讲解not-found时释放实例并结束恢复等待 (0.7819ms)
+✖ 长音频取新链接失败后，手动重试重新查询链接并保留615秒进度 (1.7759ms)
+✖ 自动恢复后的第二次错误仍可手动重新取链，不再重放失效地址 (2.009ms)
+✖ 重新取链等待期间的重复点击和错误不会重播旧地址或重复请求 (1.5849ms)
+✖ 取链期间及新地址就绪前的零进度事件不能覆盖长音频恢复位置 (0.9896ms)
+✖ 取链等待期间继续拖动，以用户最后选择的位置恢复 (1.2315ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 11
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.2072
+
+✖ failing tests:
+
+test at tests\mini-audio-race.test.cjs:126:1
+✖ 长音频取新链接失败后，手动重试重新查询链接并保留615秒进度 (1.7759ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:136:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:146:1
+✖ 自动恢复后的第二次错误仍可手动重新取链，不再重放失效地址 (2.009ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:157:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:163:1
+✖ 重新取链等待期间的重复点击和错误不会重播旧地址或重复请求 (1.5849ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:171:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:177:1
+✖ 取链期间及新地址就绪前的零进度事件不能覆盖长音频恢复位置 (0.9896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 615
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:183:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 615,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-audio-race.test.cjs:194:1
+✖ 取链等待期间继续拖动，以用户最后选择的位置恢复 (1.2315ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1080
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-audio-race.test.cjs:204:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1080,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

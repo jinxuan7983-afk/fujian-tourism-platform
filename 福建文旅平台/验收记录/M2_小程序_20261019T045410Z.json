@@ -1,0 +1,28 @@
+{
+  "time": "2026-10-19T04:54:10.131Z",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "wxApiMocked": false,
+  "httpMocked": false,
+  "checks": [
+    {
+      "name": "景点详情真实加载两种演示票种",
+      "pass": true
+    },
+    {
+      "name": "预订页编译及90天真实日历",
+      "pass": true
+    },
+    {
+      "name": "游客提交先进入登录页且保留预订返回目标",
+      "pass": true
+    },
+    {
+      "name": "取消登录保留联系人表单",
+      "pass": true
+    }
+  ],
+  "orders": [],
+  "rendering": [],
+  "SDKVersion": "3.16.3",
+  "failure": "页面未就绪：pages/booking/index"
+}

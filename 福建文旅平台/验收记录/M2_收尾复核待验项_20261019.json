@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-19T13:37:06.947010+00:00",
+  "pass": false,
+  "pending": [
+    "T20 P13 current native list pay/cancel actions",
+    "T22 fresh runtime reconciliation after missing historical desktop order"
+  ],
+  "historicalFailure": "M2_运行版本与数据库审计_20261019T133422Z.json",
+  "previousGoalTurn": "progress: local deployment verified; current runtime evidence contradicted old desktop fixture"
+}

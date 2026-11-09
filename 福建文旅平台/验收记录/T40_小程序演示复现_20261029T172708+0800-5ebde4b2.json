@@ -1,0 +1,162 @@
+{
+  "at": "2026-10-29T09:28:06.765Z",
+  "runId": "20261029T172708+0800-5ebde4b2",
+  "scope": "desktop WeChat simulator, synthetic gateway identities, actual isolated backend; NOT real WeChat login or phone test",
+  "driverSha256": "b6c0174cd740f197e8e080b50dd503c545aabe1b30a9bc37358cdb1221e06e2e",
+  "checks": [
+    {
+      "name": "演示游客A从真实身份选择按钮进入首页，首屏10条且总数20",
+      "passed": true
+    },
+    {
+      "name": "实际滚动触底加载全部20景点且无重复",
+      "passed": true
+    },
+    {
+      "name": "景点详情读取示意图声明和DEMO票种",
+      "passed": true
+    },
+    {
+      "name": "门票预订初选可订日期与12元报价",
+      "passed": true
+    },
+    {
+      "name": "真实确认框点取消后表单保留，SQL订单数为0",
+      "passed": true,
+      "evidence": {
+        "orderCountObservedBySQL": 0
+      }
+    },
+    {
+      "name": "确认预订实际创建待支付1200分订单",
+      "passed": true
+    },
+    {
+      "name": "模拟支付确认后订单为CONFIRMED且明细已售",
+      "passed": true
+    },
+    {
+      "name": "游客取消演示门票后状态和库存明细释放",
+      "passed": true
+    },
+    {
+      "name": "我的订单列表能重新看到本人已取消门票",
+      "passed": true
+    },
+    {
+      "name": "酒店两种房型可见且选择两晚演示报价4800分",
+      "passed": true
+    },
+    {
+      "name": "住宿确认后生成4800分两晚待支付订单",
+      "passed": true
+    },
+    {
+      "name": "游客通过真实编辑表单保存新草稿",
+      "passed": true
+    },
+    {
+      "name": "提交审核后我的游记中显示待审核",
+      "passed": true
+    },
+    {
+      "name": "Windows实际音频控件播放到0分17秒，显示总长25秒",
+      "passed": true,
+      "evidence": {
+        "observation": "Windows screenshot after actual playback; no native callback replacement"
+      }
+    },
+    {
+      "name": "实际点击暂停后进度保持0分14秒",
+      "passed": true,
+      "evidence": {
+        "observations": "two consecutive Windows screenshots at 0:14 / 0:25"
+      }
+    },
+    {
+      "name": "真实文字稿展开并标明自撰合成、非景区官方",
+      "passed": true
+    },
+    {
+      "name": "景点到地图保留目标并显示20个公开标注",
+      "passed": true
+    },
+    {
+      "name": "实际步行路线返回OSRM来源、1024米并绘制折线",
+      "passed": true,
+      "evidence": {
+        "origin": "manually selected public reference coordinate, NOT GPS",
+        "provider": "OSRM",
+        "distanceMeters": 1024
+      }
+    },
+    {
+      "name": "后台审核后游客公开列表可见本人新游记",
+      "passed": true
+    },
+    {
+      "name": "公开游记详情正文与编辑时输入一致",
+      "passed": true
+    },
+    {
+      "name": "公开详情实际点赞成功",
+      "passed": true
+    },
+    {
+      "name": "缺房日界面显示不可预订且提交按钮禁用",
+      "passed": true
+    },
+    {
+      "name": "游客重新读取到门票与住宿均已取消",
+      "passed": true
+    },
+    {
+      "name": "资讯指南实际打开并读取正文",
+      "passed": true
+    },
+    {
+      "name": "活动详情实际展示合成演示说明",
+      "passed": true
+    },
+    {
+      "name": "演示游客正常退出且个人页清空",
+      "passed": true
+    },
+    {
+      "name": "正式小程序会话摘要保持",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "T40_完整资料首页_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料门票已确认_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料两晚住宿_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料游记待审_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料音频暂停_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料音频暂停复核_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料讲解文字稿_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料步行路线_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料审核后公开_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料缺房提示_20261029T172708+0800-5ebde4b2.png",
+    "T40_完整资料本人取消订单_20261029T172708+0800-5ebde4b2.png"
+  ],
+  "SDKVersion": "3.17.5",
+  "observations": [
+    {
+      "name": "初次启动导航诊断",
+      "message": "reLaunch returned getPageMetaByWebviewId null during startup; currentPage then confirmed demo gateway, followed by rendered user-A selection."
+    },
+    {
+      "name": "分页驱动诊断",
+      "message": "Scroll triggered onReachBottom and already loaded page 2; following .load-more selector was absent. Verified current items=20 and hasMore=false; no failing business assertion."
+    },
+    {
+      "name": "组件选择器诊断",
+      "message": "Official SDK audio-panel query returned null although Windows screenshot shows the rendered audio control; subsequent playback is operated through observed Windows UI."
+    }
+  ],
+  "operator": "Codex",
+  "firstHuman": false,
+  "complete": true,
+  "finishedAt": "2026-10-29T09:42:59.596Z"
+}

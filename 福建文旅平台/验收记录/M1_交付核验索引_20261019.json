@@ -1,0 +1,361 @@
+{
+  "at": "2026-10-19T11:28:19+08:00",
+  "milestone": "M1资源维护与浏览",
+  "result": "本机范围通过",
+  "taskCount": 15,
+  "completed": 15,
+  "nextStageStarted": false,
+  "humanSource": "M1_人工确认_20261019.json",
+  "limitations": [
+    "微信官方SDK空code与偶发截图超时，失败或未完成记录保留；人工业务操作通过",
+    "JDK17、MySQL8.4、真机及HTTPS目标环境随M6；音频社区引用随后续原阶段"
+  ],
+  "evidence": [
+    {
+      "path": "验收记录/M1_后端64项_20261018.txt",
+      "sha256": "f8b9dd6fcb800ad03cf1393a7c81c51894a54928a59ad620d1eac34d9a4b479d"
+    },
+    {
+      "path": "验收记录/M1_客户端27项_20261019.txt",
+      "sha256": "313a98da7a3f319ba8ea444f632d0a78a83ecd99464875d70e28fe785b3d86d3"
+    },
+    {
+      "path": "验收记录/M1_原生闭环_20261019T031214Z.json",
+      "sha256": "6679fd30a8b75bcb8a9954b7edaa3ce093da0816dca2a7b4cab9ea2d67fde4bd"
+    },
+    {
+      "path": "验收记录/M1_运行契约与分页_20261019T031508Z.json",
+      "sha256": "9e2f6453ce72649784162e666818960e5b5750b2537c5243e10b7ca508a3c02d"
+    },
+    {
+      "path": "验收记录/M1_审计与数据库_20261019T031944Z.json",
+      "sha256": "ed8f7edfabe575c895750e71d94ec6623d9f269a2a5c57f2a0181fcbf71d5a5f"
+    },
+    {
+      "path": "验收记录/M1_人工确认_20261019.json",
+      "sha256": "3f39495939639c93bd9259d185defe77f7f28db4155e1e477e61c8cd50db77a7"
+    },
+    {
+      "path": "验收记录/资讯活动_小程序_20261019T032423Z.json",
+      "sha256": "6079c69c56703c1e98f623ae9aa6c4f62d872a9978ccd853e2c63cce1a308653"
+    },
+    {
+      "path": "验收记录/微信真实登录_20261019T031330Z.json",
+      "sha256": "12d14ca9e54a20124a408821a8cc2d682d19f372b4fe97270f371f080d46035d"
+    },
+    {
+      "path": "验收记录/资讯活动_小程序_20261019T032121Z.json",
+      "sha256": "69b6c373acaafaf87a7bb6e50133b9aeb04ca502e4e018c82311a797b3c9f416"
+    },
+    {
+      "path": "验收记录/微信小程序_20261019T032549Z.json",
+      "sha256": "ef1d43d4ad4fbf12a6e40defe0e215ba45fcf661157fe859116e19e23b3d1ed2"
+    }
+  ],
+  "sources": [
+    {
+      "path": "admin/src/api.js",
+      "sha256": "8be863341421bca567e6a2a5e6cdc5f475fbbd38a84f76b116c0e70d7d9b7800"
+    },
+    {
+      "path": "admin/src/App.vue",
+      "sha256": "df398a5e6a212ff92d77db69c187a81986a0a7c844ec536ca8e36343a0076821"
+    },
+    {
+      "path": "admin/src/ContentPanel.vue",
+      "sha256": "5fd2bccda95b0f835a1601c40463b24fd3c8c0b20554a505bbdc1683a9a08036"
+    },
+    {
+      "path": "admin/src/dictionaries.js",
+      "sha256": "4f03364e22b28da90a05ba7a535d3104a9a11c8c8608acd92b121fb1167da0e1"
+    },
+    {
+      "path": "admin/src/main.js",
+      "sha256": "99a82ee9d72c2ee9e2cd3896d913f6bd28d7500b6cf4f4878f0c0b58502d2d96"
+    },
+    {
+      "path": "admin/src/RichEditor.vue",
+      "sha256": "90a4ed7e12626435f7cf9f1e735373402e558a9384b4e3449f3b0ec8ac5f119b"
+    },
+    {
+      "path": "admin/src/style.css",
+      "sha256": "ea8dc38d695f2b0a903af8deb59409b95b010fe6984b4ff2e1ce875ed0b844b0"
+    },
+    {
+      "path": "admin/src/TaxonomyPanel.vue",
+      "sha256": "b67b2e8217790ded7c9a1ab83a32523896e5fe6ac9cd88ee0bfa0459962913d2"
+    },
+    {
+      "path": "admin/src/UsersPanel.vue",
+      "sha256": "93a5b329dce6924e53fb9f94b039275dbc1fb7b266f974b0e416bb01e496f849"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java",
+      "sha256": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java",
+      "sha256": "8aab8e1c89ba336af0a415c41a9c9add4d2d56cea9b7c98726706a8c3cac819b"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java",
+      "sha256": "cf62a70420418c5a531cba23d6d258960b0fea5bc51bca1b7ad4481346800a75"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java",
+      "sha256": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java",
+      "sha256": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java",
+      "sha256": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java",
+      "sha256": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java",
+      "sha256": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java",
+      "sha256": "7a48bfc709057003e811a09a91815531a6f9b48afd4a14b4c399793c4eee10d6"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/Bootstrap.java",
+      "sha256": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java",
+      "sha256": "ae6e5a8de5cbe6a79e9caea6e906e3542d19b023c0622a98bf2ae614cfdb729e"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java",
+      "sha256": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/Spot.java",
+      "sha256": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java",
+      "sha256": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Api.java",
+      "sha256": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Audit.java",
+      "sha256": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java",
+      "sha256": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Errors.java",
+      "sha256": "06dbaa36cec363ca0f15ea1acd4191e0116792d2ee07b2584ac0a1ba264ba12c"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/Problem.java",
+      "sha256": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java",
+      "sha256": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/content/ContentController.java",
+      "sha256": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/content/ContentService.java",
+      "sha256": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/content/RichText.java",
+      "sha256": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java",
+      "sha256": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java",
+      "sha256": "0e68607d40dd53c156d7dfa5f0bb26353d650083ee7764446ec4001eaed89238"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/media/MediaController.java",
+      "sha256": "18f99add1002a1c885d9b3bbde27fe5d44fb1b9308ecea7f915bb01c1dcd8f20"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/media/MediaService.java",
+      "sha256": "142f5995e015207373fd876360cf2253fe67fd82049c66531376f6d25681d80c"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/TourismApplication.java",
+      "sha256": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java",
+      "sha256": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6"
+    },
+    {
+      "path": "backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java",
+      "sha256": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "6936678efd7357652fab507e3c2a6e844f947d6f2cfc337a8dae336a6b819ed5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__catalog.sql",
+      "sha256": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__media_cleanup.sql",
+      "sha256": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__wechat_identity.sql",
+      "sha256": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__admin_users.sql",
+      "sha256": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__content.sql",
+      "sha256": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055"
+    },
+    {
+      "path": "miniprogram/app.js",
+      "sha256": "7c6841fb1b4aca2d03bbc77ed16e56d7e1d57aaca9529df5012095c0dc756f66"
+    },
+    {
+      "path": "miniprogram/app.json",
+      "sha256": "2fdbf27c17d3515a93ed0ce9fa46fc129f3b5cb08425faca60eb832021a333dc"
+    },
+    {
+      "path": "miniprogram/app.wxss",
+      "sha256": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b"
+    },
+    {
+      "path": "miniprogram/pages/auth/index.js",
+      "sha256": "3e91eff6682e29b400ea5434297a7951f86f900f355e402b2d13773857be18b6"
+    },
+    {
+      "path": "miniprogram/pages/auth/index.json",
+      "sha256": "408dfc58855d353bdb98bfd09a5bbd9cb20b155af2260b0fd5474355fbef0aca"
+    },
+    {
+      "path": "miniprogram/pages/auth/index.wxml",
+      "sha256": "bf40b8d0686d2510f7375ada8c961166b10365a9453dfe918b38f156f5c0a429"
+    },
+    {
+      "path": "miniprogram/pages/auth/index.wxss",
+      "sha256": "861fa64e66c1306df81dc0b814a1f159b13d657467d719c2eba993867fe74d1c"
+    },
+    {
+      "path": "miniprogram/pages/content/detail.js",
+      "sha256": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c"
+    },
+    {
+      "path": "miniprogram/pages/content/detail.wxml",
+      "sha256": "a7276f36b11406bd44a58873d423e95542fca4eb0504ef21d26219ec6b0f5d7c"
+    },
+    {
+      "path": "miniprogram/pages/content/detail.wxss",
+      "sha256": "e748c581a0562db76f0d7d84542e12e7c58c90bdad8ad8ca43682e725cf4bed4"
+    },
+    {
+      "path": "miniprogram/pages/content/list.js",
+      "sha256": "1b3dbac12e3a7e8b6aa7ab3833525c665a56909fe257a9dbfce06e7613720298"
+    },
+    {
+      "path": "miniprogram/pages/content/list.wxml",
+      "sha256": "38ba0882a29e23e3267288d42e7a3d77b944fe3a8593a7c7fe215576e0d3b8d1"
+    },
+    {
+      "path": "miniprogram/pages/content/list.wxss",
+      "sha256": "c7df0583eddb000c62e95860030e0db447442fd978c889c98e2bd6bfe45b8c9e"
+    },
+    {
+      "path": "miniprogram/pages/index/index.js",
+      "sha256": "85ced5a278c6c216ce1044d62ac1a0b6e5a2f51708907726c41f9e3e801ce38e"
+    },
+    {
+      "path": "miniprogram/pages/index/index.wxml",
+      "sha256": "c724d8eb8ff975b4b321d2ee37ad4649a92a6e92fab1320959995ddf190c5172"
+    },
+    {
+      "path": "miniprogram/pages/index/index.wxss",
+      "sha256": "18856c8ea0ae7b8370355e06721ec87ed87af735ab864e2103525f01434247bd"
+    },
+    {
+      "path": "miniprogram/pages/me/index.js",
+      "sha256": "d88cddeaf26e34edd0c48268dd842820b04c21b5d572a6906e7de814bcd76a29"
+    },
+    {
+      "path": "miniprogram/pages/me/index.json",
+      "sha256": "0565de90eb74f11779db76870378f3feb2a928bad694347e88d5bec24a704b5e"
+    },
+    {
+      "path": "miniprogram/pages/me/index.wxml",
+      "sha256": "598b177b1e5397feca341d578482e4a7fe55f62b9e6603fcdbf67e04b65d2085"
+    },
+    {
+      "path": "miniprogram/pages/me/index.wxss",
+      "sha256": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1"
+    },
+    {
+      "path": "miniprogram/pages/spot/detail.js",
+      "sha256": "7ddbd6ef46116c9bc6f779d40f73334d81d0f635aeeaec0b1092dfdcbe98c498"
+    },
+    {
+      "path": "miniprogram/pages/spot/detail.wxml",
+      "sha256": "eb95554e3367e1e2bae0df6f00118618f1798347ab7e1500356492f6127a66c7"
+    },
+    {
+      "path": "miniprogram/pages/spot/detail.wxss",
+      "sha256": "18fea3b55ff75fb5c0d9a0fddc6db650596c79f3976737aa62beecb9428c0559"
+    },
+    {
+      "path": "miniprogram/project.config.json",
+      "sha256": "2079d6bb0ee86c34ebf1f2c4d377442289148347a098527c757a747d11aced5f"
+    },
+    {
+      "path": "miniprogram/sitemap.json",
+      "sha256": "03a48a86e81b99395a0f8c34f546d65592a3c1437f2f9be8a97c61988d3c4293"
+    },
+    {
+      "path": "miniprogram/utils/api.js",
+      "sha256": "a47d189eff3565bda44c14c356a67ef67599765baeb0f3dcb1cf33dcf621a119"
+    },
+    {
+      "path": "miniprogram/utils/behavior.js",
+      "sha256": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a"
+    },
+    {
+      "path": "miniprogram/utils/login-flow.js",
+      "sha256": "ab30986f2d7c379d71f571ef63d4e61e832912ccff5f19b9025aee4ffa371ae6"
+    },
+    {
+      "path": "miniprogram/utils/rich-content.js",
+      "sha256": "78dd84fd4cdf3dcc02b6e7f572b534cbb151c5068e8708e3b68d22ca98db6bd6"
+    },
+    {
+      "path": "miniprogram/utils/session.js",
+      "sha256": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4"
+    },
+    {
+      "path": "miniprogram/utils/wechat-login.js",
+      "sha256": "14f2aadfd4fcd0656040a4480fe2978bd93a67fae0421041978e212d1e8fdac4"
+    }
+  ]
+}

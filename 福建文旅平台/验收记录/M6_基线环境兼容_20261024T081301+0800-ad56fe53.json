@@ -1,0 +1,95 @@
+{
+  "at": "2026-10-24T08:13:01.482943+08:00",
+  "runId": "20261024T081301+0800-ad56fe53",
+  "scope": "Java17/MySQL8.4 isolated compatibility; not device, LAN/HTTPS or 4core/8GB performance",
+  "sourceSha256": "de468e9d3e0f88aa17d61f4b19ecad6929456696568fab3735001c8cd21c2df4",
+  "checks": [
+    {
+      "name": "实际SQL为MySQL8.4独立端口",
+      "passed": true,
+      "evidence": {
+        "version": "8.4.13",
+        "port": 11069
+      }
+    },
+    {
+      "name": "现有JAR在目标组合完成10迁移和27表",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生产JAR实际JVM为Java17",
+      "passed": true,
+      "evidence": [
+        "6316:",
+        "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+        "JDK 17.0.20.1"
+      ]
+    },
+    {
+      "name": "本轮正常停机且没有清理错误",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置媒体全树与开轮前不变",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "原生产JAR未被复制构建覆盖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮端口释放 11069",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "failure": "AttributeError",
+  "sources": {
+    "toolchain/java.exe": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+    "toolchain/jcmd.exe": "c5ac8cc9a4962bca4fc05f9ff05c024a1d353196e955336e4f397300dc06e72e",
+    "toolchain/mysqld.exe": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+    "toolchain/mysql.exe": "4617a66bf7509891d3a7be522d78a141b1d4dc16936c5077ddf119f7dd264b88",
+    "toolchain/mysqladmin.exe": "44bda80b8adacb890c99e9f3c9a876ca33b6eda2e02f896cd747a95ad1bb15ae"
+  },
+  "acquisition": [
+    {
+      "name": "mysql-8.4.13-winx64.zip",
+      "url": "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.13-winx64.zip",
+      "md5": "7b94489d5524dea9b27097068bea25a8",
+      "bytes": 281154912,
+      "sha256": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+      "verifiedMd5": "7b94489d5524dea9b27097068bea25a8",
+      "elapsedSeconds": 43.70300000000003,
+      "resolvedHost": "cdn.mysql.com"
+    },
+    {
+      "name": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+      "expectedSha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "bytes": 190817615,
+      "sha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+      "verifiedMd5": "ca2da9a0614489377d315f73e694cb5a",
+      "elapsedSeconds": 141.67200000000003,
+      "resolvedHost": "release-assets.githubusercontent.com"
+    }
+  ],
+  "finishedAt": "2026-10-24T08:13:32.302400+08:00"
+}

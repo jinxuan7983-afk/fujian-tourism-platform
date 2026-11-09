@@ -1,0 +1,14 @@
+test_real_child_is_registered_before_listener_observation (__main__.BaselineOwnershipTest.test_real_child_is_registered_before_listener_observation) ... FAIL
+
+======================================================================
+FAIL: test_real_child_is_registered_before_listener_observation (__main__.BaselineOwnershipTest.test_real_child_is_registered_before_listener_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\毕业设计\福建文旅平台\tests\test_t39_baseline_ownership.py", line 36, in test_real_child_is_registered_before_listener_observation
+    self.assertIs(instance.mysql,started[0])
+AssertionError: None is not <Popen: returncode: None args: ['C:\\Users\\15987\\.cache\\codex-runtimes\\c...>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

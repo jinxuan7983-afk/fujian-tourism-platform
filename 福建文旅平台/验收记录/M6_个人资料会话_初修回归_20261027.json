@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-27T09:07:10.167349+08:00",
+  "scope": "VM regression for two independently identified initial-fix issues; no real WeChat or backend auth",
+  "sourceFiles": {
+    "miniprogram/pages/me/index.js": "c7b6959c02c1c163a56a9e29638853120fef05f726c8d70fd6e169321bab6af6",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "tests/mini-profile-session.test.cjs": "69a8ba5fff63ce025c1f663f03e82b4132b31f103dc3ee62705c89ce4401bf43"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-profile-session.test.cjs"
+  ],
+  "exitCode": 1,
+  "complete": false,
+  "output": "✔ A迟到的资料成功不能改写B会话或B页面 (7.2545ms)\n✔ 同一会话最新资料请求完成后，旧资料不能覆盖它 (1.9498ms)\n✔ 旧请求finally不能提前结束新资料请求的等待状态 (1.5722ms)\n✔ 退出后重新登录B，退出前的A资料不能复活 (2.0503ms)\n✔ A头像上传返回前已切换B，不能向B提交A的头像或昵称 (2.15ms)\n✔ A资料保存的迟到成功不能写入B的缓存或页面 (1.9862ms)\n✔ A退出的迟到成功不能清除B会话或B资料 (1.9244ms)\n✔ A退出的迟到错误不能覆盖B页面 (1.8257ms)\n✔ onHide后迟到资料不更新页面 (2.6267ms)\n✔ onUnload后迟到资料不更新页面 (1.7809ms)\n✔ 当前会话仍能加载资料保存昵称并正常退出 (1.631ms)\n✔ 当前refresh返回401时退出登录并结束等待 (2.3329ms)\n✔ 当前save返回401时退出登录并结束等待 (1.4601ms)\n✔ 当前logout返回401时退出登录并结束等待 (1.4377ms)\n✔ 旧A的refresh返回401不能清B或覆盖B错误状态 (2.4467ms)\n✔ 旧A的save返回401不能清B或覆盖B错误状态 (1.963ms)\n✔ 旧A的logout返回401不能清B或覆盖B错误状态 (3.009ms)\n✔ 同账号换新令牌后也丢弃旧令牌的资料响应 (1.7979ms)\n✔ 资料缓存写入也校验可选的原请求令牌 (1.5097ms)\n✔ 同会话刷新保留未保存草稿，换身份清除昵称头像草稿 (1.9877ms)\n✔ 保存中隐藏再返回后可释放busy并衔接当前资料刷新 (1.8372ms)\n✖ 头像保存于隐藏期间完成也会消费草稿，返回后改昵称不重复上传 (2.3466ms)\n✖ 明确退出期间旧请求401先清会话，退出成功仍递增草稿清理版本 (2.1339ms)\n✔ 旧A保存结束不能清除B正在保存的busy (2.8244ms)\nℹ tests 24\nℹ suites 0\nℹ pass 22\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 112.2702\n\n✖ failing tests:\n\ntest at tests\\mini-profile-session.test.cjs:137:1\n✖ 头像保存于隐藏期间完成也会消费草稿，返回后改昵称不重复上传 (2.3466ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'fixture-a.png'\n  - ''\n  \n      at TestContext.<anonymous> (C:\\毕业设计\\福建文旅平台\\tests\\mini-profile-session.test.cjs:142:10)\n      at async Test.run (node:internal/test_runner/test:1332:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'fixture-a.png',\n    expected: '',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests\\mini-profile-session.test.cjs:148:1\n✖ 明确退出期间旧请求401先清会话，退出成功仍递增草稿清理版本 (2.1339ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 1\n  \n      at TestContext.<anonymous> (C:\\毕业设计\\福建文旅平台\\tests\\mini-profile-session.test.cjs:152:10)\n      at async Test.run (node:internal/test_runner/test:1332:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

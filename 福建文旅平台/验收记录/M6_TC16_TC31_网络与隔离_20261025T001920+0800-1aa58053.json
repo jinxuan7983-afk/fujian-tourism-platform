@@ -1,0 +1,125 @@
+{
+  "runId": "20261025T001920+0800-1aa58053",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+  "events": [
+    {
+      "kind": "longAudioPrepared",
+      "at": "2026-10-25T00:19:38.147538+08:00",
+      "monotonic": 58763.703,
+      "assetId": "3",
+      "spotId": "3",
+      "audioId": "2",
+      "durationSeconds": 700,
+      "fileBytes": 4201344,
+      "sourceAudioSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "longAudioSha256": "ebe59036ee3b355c9f4cf12d85606581c66340cdbf065847acb29093df2149b6",
+      "repeatCount": 28
+    },
+    {
+      "kind": "ready",
+      "at": "2026-10-25T00:19:38.516640+08:00",
+      "monotonic": 58764.078,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261025T001920+0800-1aa58053\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261025T001920+0800-1aa58053"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261025T001920+0800-1aa58053\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261025T001920+0800-1aa58053"
+        }
+      },
+      "longAudio": {
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 700
+      },
+      "dbPort": 13839
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-25T00:21:10.696841+08:00",
+      "monotonic": 58856.25,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-25T00:21:14.484368+08:00",
+      "monotonic": 58860.046,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792859470,
+      "requestAtEpoch": 1792858874.4843686,
+      "signedPathSha256": "04adfc72f2178d72b7a70404aeb8657e35a08c519e1a463c1a8677a213f035af",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "audioStreamProgress",
+      "at": "2026-10-25T00:21:44.877859+08:00",
+      "monotonic": 58890.437,
+      "bytesSent": 192512,
+      "elapsedSeconds": 30.390999999995984,
+      "rateLimitBytesPerSecond": 6200,
+      "requestSignedPathSha256": "04adfc72f2178d72b7a70404aeb8657e35a08c519e1a463c1a8677a213f035af"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-25T00:22:14.473376+08:00",
+      "monotonic": 58920.031,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "audioRequest",
+      "at": "2026-10-25T00:22:14.499381+08:00",
+      "monotonic": 58920.062,
+      "method": "GET",
+      "upstreamStatus": 200,
+      "range": null,
+      "expiresAtEpoch": 1792859534,
+      "requestAtEpoch": 1792858934.4993815,
+      "signedPathSha256": "513b6a4d81f1406e43fb9fcdb436947bd92991c02d91f42c08f0045131334ba3",
+      "bodyBytes": 4201344,
+      "authenticated": false
+    },
+    {
+      "kind": "transportClosed",
+      "at": "2026-10-25T00:22:15.276866+08:00",
+      "monotonic": 58920.828,
+      "method": "GET",
+      "path": "/api/v1/media/3"
+    },
+    {
+      "kind": "audioStreamProgress",
+      "at": "2026-10-25T00:22:44.914988+08:00",
+      "monotonic": 58950.468,
+      "bytesSent": 192512,
+      "elapsedSeconds": 30.406000000002678,
+      "rateLimitBytesPerSecond": 6200,
+      "requestSignedPathSha256": "513b6a4d81f1406e43fb9fcdb436947bd92991c02d91f42c08f0045131334ba3"
+    },
+    {
+      "kind": "transportClosed",
+      "at": "2026-10-25T00:23:15.293948+08:00",
+      "monotonic": 58980.843,
+      "method": "GET",
+      "path": "/api/v1/media/3"
+    }
+  ],
+  "checks": [
+    {
+      "name": "主27表/四配置/媒体全树摘要不变",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-10-25T00:24:57.999273+08:00"
+}

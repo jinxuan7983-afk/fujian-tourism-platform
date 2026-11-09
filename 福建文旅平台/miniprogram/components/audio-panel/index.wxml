@@ -1,0 +1,27 @@
+<view class="audio-panel">
+  <view wx:if="{{loading}}" class="audio-hint">正在读取讲解…</view>
+  <view wx:elif="{{error}}" class="audio-error">
+    <view>{{error}}</view>
+    <view class="audio-actions"><text bindtap="retry">重新加载</text><text wx:if="{{requestId}}" bindtap="copyRequestId">追踪编号</text></view>
+  </view>
+  <view wx:elif="{{empty}}" class="audio-hint">这处景点暂无语音讲解，先看图文介绍吧。</view>
+
+  <view wx:for="{{audios}}" wx:key="id" class="audio-item {{currentId === item.id ? 'audio-active' : ''}}">
+    <view class="audio-head" data-id="{{item.id}}" bindtap="tap">
+      <view class="audio-play">{{currentId === item.id && playing ? '❚❚' : '▶'}}</view>
+      <view class="audio-title-wrap">
+        <text class="audio-title">{{item.title}}</text>
+        <text class="audio-meta">{{item.timeText}} · {{item.mimeType === 'audio/mp4' ? 'M4A' : 'MP3'}}</text>
+      </view>
+      <text class="audio-toggle" data-id="{{item.id}}" catchtap="toggleTranscript">{{transcriptId === item.id ? '收起文字' : '文字稿'}}</text>
+    </view>
+
+    <view wx:if="{{currentId === item.id}}" class="audio-player">
+      <slider class="audio-slider" min="0" max="100" value="{{percent}}" block-size="16" activeColor="#2d6044" backgroundColor="#dbe5cd" bindchanging="seek" bindchange="seek" />
+      <view class="audio-time"><text>{{timeText}}</text><text>{{durationText}}</text></view>
+      <view wx:if="{{notice}}" class="audio-notice">{{notice}}</view>
+    </view>
+
+    <view wx:if="{{transcriptId === item.id}}" class="audio-transcript">{{item.transcript}}</view>
+  </view>
+</view>

@@ -1,0 +1,3043 @@
+{
+  "at": "2026-10-24T08:36:58.679907+08:00",
+  "scope": "isolated t38_perf, main3307/8081 untouched",
+  "checks": [
+    {
+      "name": "端口与正式3306/3307隔离",
+      "passed": true,
+      "evidence": {
+        "dbPort": 3821,
+        "httpPort": 18089
+      }
+    },
+    {
+      "name": "全新独立MySQL目录初始化",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL监听进程已验证且父进程属于本轮",
+      "passed": true,
+      "evidence": {
+        "serverPid": 8656,
+        "launcherPid": 8876
+      }
+    },
+    {
+      "name": "隔离库迁移V1至V10完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际后端JVM17及独立SQL8.4版本读回",
+      "passed": true,
+      "evidence": {
+        "jvm": [
+          "13328:",
+          "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+          "JDK 17.0.20.1"
+        ],
+        "mysql": "8.4.13"
+      }
+    },
+    {
+      "name": "十万订单均按自身订单号/用户号解密正确且nonce唯一",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 2",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 50000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 100000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "计量前具有1万景点/10万已取消订单/1000资讯/100身份",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "按运行模式的用户数执行，每用户顺序请求且至少思考1秒",
+      "passed": true,
+      "evidence": {
+        "actualVirtualUsers": 50
+      }
+    },
+    {
+      "name": "四类查询均有计量样本且语义正确",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "四类查询分别P95不高于1000ms且非预期错误率低于1%",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "混合查询期间固定数据不变",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "100有效用户同屏障争10份：恰好10单提交、90个明确库存不足",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "HELD与订单/CREATE事件一致且无负可售量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "成功响应等于全部提交订单集合、每单恰好一条正确HELD明细",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "酒店中间一晚缺房时拒绝且其他两晚无残留占用",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL及后端持有句柄采样完整包围600秒窗口",
+      "passed": true,
+      "evidence": {
+        "firstMeasurementOffsetSeconds": -119.999,
+        "lastMeasurementOffsetSeconds": 600.669918,
+        "maximumSampleGapSeconds": 5.01154280000037,
+        "wallVsMonotonicMaximumDriftSeconds": 0.00046830000017905604,
+        "fullMeasurementBracketed": true,
+        "sampleCount": 145,
+        "definition": "5-second periodic observations before and after the complete 600-second measurement, not continuous peak monitoring"
+      }
+    },
+    {
+      "name": "全窗口后实际MySQL监听和父进程身份保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮正常停机且没有清理错误",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 18089",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 3821",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表结构数据四配置及媒体全树保持",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "原生产JAR及执行源码未被覆盖",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "scriptSha256": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+  "dependencyHashes": {
+    "t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb"
+  },
+  "cryptographyVersion": "50.0.2",
+  "complete": true,
+  "failure": null,
+  "mode": "FULL_LOCAL",
+  "orchestrationSha256": "aae9891ddeb4f331609f7c8c14d86ab52b1ad15eca9693b2a86333587f755558",
+  "sourceFiles": {
+    "tests/t38_baseline_runtime.py": "aae9891ddeb4f331609f7c8c14d86ab52b1ad15eca9693b2a86333587f755558",
+    "tests/t38_performance.py": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c"
+  },
+  "toolchainSha256": {
+    "java.exe": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+    "jcmd.exe": "c5ac8cc9a4962bca4fc05f9ff05c024a1d353196e955336e4f397300dc06e72e",
+    "mysqld.exe": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+    "mysql.exe": "4617a66bf7509891d3a7be522d78a141b1d4dc16936c5077ddf119f7dd264b88",
+    "mysqladmin.exe": "44bda80b8adacb890c99e9f3c9a876ca33b6eda2e02f896cd747a95ad1bb15ae"
+  },
+  "resourceProcessIdentity": {
+    "mysqlServerPid": 8656,
+    "mysqlLauncherPid": 8876,
+    "backendPid": 13328,
+    "source": "verified loopback listener, executable path, isolated data directory and owned launcher ancestry"
+  },
+  "environment": {
+    "hostLogicalCpus": 16,
+    "javaActiveProcessors": 4,
+    "jvmMaxHeapMiB": 1024,
+    "mysqlBufferPoolMiB": 512,
+    "transport": "same-host loopback HTTP; not LAN/4-core-8GB certification",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "mysqlVersion": "8.4.13"
+  },
+  "fixture": {
+    "spots": 10000,
+    "orders": 100000,
+    "articles": 1000,
+    "users": 100,
+    "orderDistribution": "100000 CANCELLED; SQL cloned history, independent per-order/user AES-GCM AAD+nonce, all decrypted and normal detail API sampled; matching released lines and CREATE/CANCEL events",
+    "seed": 20261022
+  },
+  "measurementClock": {
+    "warmupStartedAt": "2026-10-24T08:37:30.001360+08:00",
+    "measurementStartsAfterSeconds": 120,
+    "measurementDurationSeconds": 600,
+    "origin": "barrier action after all virtual users and controller arrive"
+  },
+  "heldResourceProcesses": {
+    "mysql": {
+      "pid": 8656,
+      "creationFiletime": 134372758250718445,
+      "method": "one held Windows handle for the whole window; never reopen by reused PID"
+    },
+    "backend": {
+      "pid": 13328,
+      "creationFiletime": 134372758275663318,
+      "method": "one held Windows handle for the whole window; never reopen by reused PID"
+    }
+  },
+  "progress": {
+    "phase": "measurement",
+    "elapsedSeconds": 691,
+    "measuredRequests": 28198
+  },
+  "queryPerformance": {
+    "mode": "FULL",
+    "startedAt": "2026-10-24T08:37:29.995857+08:00",
+    "users": 50,
+    "warmupSeconds": 120,
+    "measurementSeconds": 600,
+    "thinkSeconds": 1.0,
+    "weights": {
+      "spots_list": 0.4,
+      "spot_detail": 0.3,
+      "articles_list": 0.2,
+      "article_detail": 0.1
+    },
+    "actualWeights": {
+      "spots_list": 0.3999932541824069,
+      "spot_detail": 0.3000202374527793,
+      "articles_list": 0.19997976254722072,
+      "article_detail": 0.1000067458175931
+    },
+    "metrics": {
+      "spots_list": {
+        "count": 11859,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 25.2275,
+        "p95Ms": 38.3618,
+        "p99Ms": 44.8034,
+        "maxMs": 67.4893,
+        "codes": {
+          "200:OK": 11859
+        }
+      },
+      "spot_detail": {
+        "count": 8895,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 1.1055,
+        "p95Ms": 2.1568,
+        "p99Ms": 6.0341,
+        "maxMs": 26.1406,
+        "codes": {
+          "200:OK": 8895
+        }
+      },
+      "articles_list": {
+        "count": 5929,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 4.5883,
+        "p95Ms": 8.0868,
+        "p99Ms": 11.737,
+        "maxMs": 29.8495,
+        "codes": {
+          "200:OK": 5929
+        }
+      },
+      "article_detail": {
+        "count": 2965,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 0.8225,
+        "p95Ms": 1.6922,
+        "p99Ms": 4.6966,
+        "maxMs": 24.9216,
+        "codes": {
+          "200:OK": 2965
+        }
+      }
+    },
+    "measuredRequests": 29648,
+    "throughputRps": 49.413333333333334,
+    "percentileMethod": "nearest rank ceil(p*N)",
+    "timing": "HTTP request start to full JSON response; same-host network/client overhead included",
+    "rawSamples": "T38_请求样本_20261024T083658+0800-a91afa.jsonl.gz",
+    "sampleWindowSeconds": {
+      "firstStart": 0.365393,
+      "lastStart": 599.264141
+    }
+  },
+  "resources": {
+    "sampleIntervalSeconds": 5,
+    "sampleCount": 145,
+    "hostTotalPhysicalMiB": 16013.04,
+    "samples": [
+      {
+        "at": "2026-10-24T08:37:30.002360+08:00",
+        "monotonic": 2233.1512454,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 8.78125,
+            "workingSetMiB": 673.582,
+            "privateMiB": 1134.605
+          },
+          "backend": {
+            "cpuSeconds": 13.8125,
+            "workingSetMiB": 354.406,
+            "privateMiB": 452.82
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:37:35.011247+08:00",
+        "monotonic": 2238.1600372,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 12.078125,
+            "workingSetMiB": 692.664,
+            "privateMiB": 1154.016
+          },
+          "backend": {
+            "cpuSeconds": 17.890625,
+            "workingSetMiB": 382.781,
+            "privateMiB": 483.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:37:40.014393+08:00",
+        "monotonic": 2243.1637467,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 15.203125,
+            "workingSetMiB": 692.836,
+            "privateMiB": 1153.711
+          },
+          "backend": {
+            "cpuSeconds": 20.953125,
+            "workingSetMiB": 386.422,
+            "privateMiB": 477.473
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:37:45.018865+08:00",
+        "monotonic": 2248.1679606,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 17.859375,
+            "workingSetMiB": 692.684,
+            "privateMiB": 1153.039
+          },
+          "backend": {
+            "cpuSeconds": 22.671875,
+            "workingSetMiB": 390.004,
+            "privateMiB": 481.07
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:37:50.023540+08:00",
+        "monotonic": 2253.1723193,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 20.359375,
+            "workingSetMiB": 692.84,
+            "privateMiB": 1153.145
+          },
+          "backend": {
+            "cpuSeconds": 23.484375,
+            "workingSetMiB": 389.023,
+            "privateMiB": 478.906
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:37:55.027336+08:00",
+        "monotonic": 2258.1760949,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 22.75,
+            "workingSetMiB": 692.66,
+            "privateMiB": 1152.836
+          },
+          "backend": {
+            "cpuSeconds": 24.09375,
+            "workingSetMiB": 395.59,
+            "privateMiB": 482.996
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:00.031270+08:00",
+        "monotonic": 2263.1800678,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 24.90625,
+            "workingSetMiB": 692.562,
+            "privateMiB": 1152.746
+          },
+          "backend": {
+            "cpuSeconds": 25.0,
+            "workingSetMiB": 394.77,
+            "privateMiB": 482.215
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:05.037934+08:00",
+        "monotonic": 2268.1868204,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 27.09375,
+            "workingSetMiB": 692.398,
+            "privateMiB": 1152.555
+          },
+          "backend": {
+            "cpuSeconds": 25.8125,
+            "workingSetMiB": 402.941,
+            "privateMiB": 491.0
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:10.041627+08:00",
+        "monotonic": 2273.1905887,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 29.40625,
+            "workingSetMiB": 692.383,
+            "privateMiB": 1152.543
+          },
+          "backend": {
+            "cpuSeconds": 26.53125,
+            "workingSetMiB": 393.91,
+            "privateMiB": 482.492
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:15.045322+08:00",
+        "monotonic": 2278.1942201,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 31.53125,
+            "workingSetMiB": 692.316,
+            "privateMiB": 1152.527
+          },
+          "backend": {
+            "cpuSeconds": 27.203125,
+            "workingSetMiB": 387.973,
+            "privateMiB": 475.004
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:20.048488+08:00",
+        "monotonic": 2283.1972941,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 33.828125,
+            "workingSetMiB": 692.711,
+            "privateMiB": 1152.941
+          },
+          "backend": {
+            "cpuSeconds": 27.578125,
+            "workingSetMiB": 389.977,
+            "privateMiB": 477.012
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:25.052448+08:00",
+        "monotonic": 2288.2013201,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 36.453125,
+            "workingSetMiB": 692.562,
+            "privateMiB": 1152.672
+          },
+          "backend": {
+            "cpuSeconds": 28.09375,
+            "workingSetMiB": 393.617,
+            "privateMiB": 480.73
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:30.054887+08:00",
+        "monotonic": 2293.2037495,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 38.96875,
+            "workingSetMiB": 692.457,
+            "privateMiB": 1152.512
+          },
+          "backend": {
+            "cpuSeconds": 28.640625,
+            "workingSetMiB": 385.375,
+            "privateMiB": 472.617
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:35.059248+08:00",
+        "monotonic": 2298.2080148,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 41.296875,
+            "workingSetMiB": 693.852,
+            "privateMiB": 1155.562
+          },
+          "backend": {
+            "cpuSeconds": 29.1875,
+            "workingSetMiB": 385.766,
+            "privateMiB": 472.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:40.062876+08:00",
+        "monotonic": 2303.2117278,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 44.078125,
+            "workingSetMiB": 692.258,
+            "privateMiB": 1152.309
+          },
+          "backend": {
+            "cpuSeconds": 29.625,
+            "workingSetMiB": 388.625,
+            "privateMiB": 475.734
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:45.066555+08:00",
+        "monotonic": 2308.2154013,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 46.515625,
+            "workingSetMiB": 692.57,
+            "privateMiB": 1152.684
+          },
+          "backend": {
+            "cpuSeconds": 30.171875,
+            "workingSetMiB": 398.293,
+            "privateMiB": 485.582
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:50.070512+08:00",
+        "monotonic": 2313.2192622,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 48.75,
+            "workingSetMiB": 694.43,
+            "privateMiB": 1156.016
+          },
+          "backend": {
+            "cpuSeconds": 30.609375,
+            "workingSetMiB": 384.34,
+            "privateMiB": 471.367
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:38:55.074448+08:00",
+        "monotonic": 2318.2231891,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 50.953125,
+            "workingSetMiB": 695.125,
+            "privateMiB": 1156.004
+          },
+          "backend": {
+            "cpuSeconds": 31.03125,
+            "workingSetMiB": 404.281,
+            "privateMiB": 492.621
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:00.078752+08:00",
+        "monotonic": 2323.2275015,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 52.890625,
+            "workingSetMiB": 697.555,
+            "privateMiB": 1161.863
+          },
+          "backend": {
+            "cpuSeconds": 31.4375,
+            "workingSetMiB": 405.465,
+            "privateMiB": 493.73
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:05.082938+08:00",
+        "monotonic": 2328.231768,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 54.96875,
+            "workingSetMiB": 692.777,
+            "privateMiB": 1152.945
+          },
+          "backend": {
+            "cpuSeconds": 31.984375,
+            "workingSetMiB": 406.426,
+            "privateMiB": 494.363
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:10.087141+08:00",
+        "monotonic": 2333.2358721,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 57.328125,
+            "workingSetMiB": 692.664,
+            "privateMiB": 1152.809
+          },
+          "backend": {
+            "cpuSeconds": 32.34375,
+            "workingSetMiB": 406.82,
+            "privateMiB": 494.723
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:15.090537+08:00",
+        "monotonic": 2338.2393829,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 60.21875,
+            "workingSetMiB": 692.457,
+            "privateMiB": 1152.516
+          },
+          "backend": {
+            "cpuSeconds": 32.953125,
+            "workingSetMiB": 384.566,
+            "privateMiB": 471.672
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:20.094738+08:00",
+        "monotonic": 2343.2434861,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 62.5625,
+            "workingSetMiB": 692.848,
+            "privateMiB": 1153.0
+          },
+          "backend": {
+            "cpuSeconds": 33.71875,
+            "workingSetMiB": 390.105,
+            "privateMiB": 477.266
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:25.099136+08:00",
+        "monotonic": 2348.2479604,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 64.921875,
+            "workingSetMiB": 692.68,
+            "privateMiB": 1152.801
+          },
+          "backend": {
+            "cpuSeconds": 35.015625,
+            "workingSetMiB": 416.848,
+            "privateMiB": 503.934
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:30.103617+08:00",
+        "monotonic": 2353.2524354,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 67.0,
+            "workingSetMiB": 692.719,
+            "privateMiB": 1152.844
+          },
+          "backend": {
+            "cpuSeconds": 35.40625,
+            "workingSetMiB": 416.918,
+            "privateMiB": 503.996
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:35.110593+08:00",
+        "monotonic": 2358.2593833,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 69.4375,
+            "workingSetMiB": 692.844,
+            "privateMiB": 1152.98
+          },
+          "backend": {
+            "cpuSeconds": 35.765625,
+            "workingSetMiB": 417.117,
+            "privateMiB": 504.199
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:40.114218+08:00",
+        "monotonic": 2363.2630075,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 71.578125,
+            "workingSetMiB": 692.227,
+            "privateMiB": 1152.266
+          },
+          "backend": {
+            "cpuSeconds": 36.15625,
+            "workingSetMiB": 417.188,
+            "privateMiB": 504.266
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:45.117932+08:00",
+        "monotonic": 2368.266686,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 73.75,
+            "workingSetMiB": 692.145,
+            "privateMiB": 1152.18
+          },
+          "backend": {
+            "cpuSeconds": 36.921875,
+            "workingSetMiB": 419.691,
+            "privateMiB": 506.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:50.121999+08:00",
+        "monotonic": 2373.2707439,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 75.734375,
+            "workingSetMiB": 692.215,
+            "privateMiB": 1152.309
+          },
+          "backend": {
+            "cpuSeconds": 37.25,
+            "workingSetMiB": 419.754,
+            "privateMiB": 506.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:39:55.125064+08:00",
+        "monotonic": 2378.2739939,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 78.0625,
+            "workingSetMiB": 692.648,
+            "privateMiB": 1152.797
+          },
+          "backend": {
+            "cpuSeconds": 37.640625,
+            "workingSetMiB": 419.754,
+            "privateMiB": 506.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:00.129361+08:00",
+        "monotonic": 2383.2781371,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 80.359375,
+            "workingSetMiB": 692.84,
+            "privateMiB": 1152.969
+          },
+          "backend": {
+            "cpuSeconds": 37.9375,
+            "workingSetMiB": 419.754,
+            "privateMiB": 506.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:05.134579+08:00",
+        "monotonic": 2388.2833323,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 82.4375,
+            "workingSetMiB": 692.852,
+            "privateMiB": 1152.973
+          },
+          "backend": {
+            "cpuSeconds": 38.328125,
+            "workingSetMiB": 420.0,
+            "privateMiB": 507.016
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:10.137950+08:00",
+        "monotonic": 2393.286913,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 84.703125,
+            "workingSetMiB": 692.734,
+            "privateMiB": 1152.879
+          },
+          "backend": {
+            "cpuSeconds": 38.75,
+            "workingSetMiB": 420.027,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:15.141880+08:00",
+        "monotonic": 2398.2906564,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 87.015625,
+            "workingSetMiB": 692.727,
+            "privateMiB": 1152.883
+          },
+          "backend": {
+            "cpuSeconds": 39.140625,
+            "workingSetMiB": 420.027,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:20.145479+08:00",
+        "monotonic": 2403.2941941,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 89.46875,
+            "workingSetMiB": 692.742,
+            "privateMiB": 1152.91
+          },
+          "backend": {
+            "cpuSeconds": 39.34375,
+            "workingSetMiB": 426.613,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:25.148993+08:00",
+        "monotonic": 2408.2978711,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 91.65625,
+            "workingSetMiB": 696.629,
+            "privateMiB": 1160.082
+          },
+          "backend": {
+            "cpuSeconds": 39.71875,
+            "workingSetMiB": 426.613,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:30.153507+08:00",
+        "monotonic": 2413.3022598,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 94.09375,
+            "workingSetMiB": 698.457,
+            "privateMiB": 1162.996
+          },
+          "backend": {
+            "cpuSeconds": 40.046875,
+            "workingSetMiB": 427.086,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:35.158624+08:00",
+        "monotonic": 2418.3073701,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 96.046875,
+            "workingSetMiB": 692.816,
+            "privateMiB": 1152.934
+          },
+          "backend": {
+            "cpuSeconds": 40.328125,
+            "workingSetMiB": 427.086,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:40.161752+08:00",
+        "monotonic": 2423.3104611,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 98.375,
+            "workingSetMiB": 693.223,
+            "privateMiB": 1153.988
+          },
+          "backend": {
+            "cpuSeconds": 40.671875,
+            "workingSetMiB": 427.086,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:45.165313+08:00",
+        "monotonic": 2428.3140868,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 100.703125,
+            "workingSetMiB": 692.895,
+            "privateMiB": 1153.023
+          },
+          "backend": {
+            "cpuSeconds": 40.9375,
+            "workingSetMiB": 427.133,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:50.169581+08:00",
+        "monotonic": 2433.3183395,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 102.953125,
+            "workingSetMiB": 692.832,
+            "privateMiB": 1152.953
+          },
+          "backend": {
+            "cpuSeconds": 41.328125,
+            "workingSetMiB": 427.133,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:40:55.173872+08:00",
+        "monotonic": 2438.3227924,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 105.265625,
+            "workingSetMiB": 692.238,
+            "privateMiB": 1152.297
+          },
+          "backend": {
+            "cpuSeconds": 41.546875,
+            "workingSetMiB": 427.141,
+            "privateMiB": 507.109
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:00.178519+08:00",
+        "monotonic": 2443.3272894,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 107.515625,
+            "workingSetMiB": 692.371,
+            "privateMiB": 1152.516
+          },
+          "backend": {
+            "cpuSeconds": 41.875,
+            "workingSetMiB": 427.105,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:05.183420+08:00",
+        "monotonic": 2448.3323444,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 109.875,
+            "workingSetMiB": 692.668,
+            "privateMiB": 1152.852
+          },
+          "backend": {
+            "cpuSeconds": 42.171875,
+            "workingSetMiB": 427.137,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:10.187063+08:00",
+        "monotonic": 2453.3358348,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 112.25,
+            "workingSetMiB": 692.488,
+            "privateMiB": 1152.594
+          },
+          "backend": {
+            "cpuSeconds": 42.484375,
+            "workingSetMiB": 427.137,
+            "privateMiB": 507.035
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:15.190649+08:00",
+        "monotonic": 2458.3394071,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 114.34375,
+            "workingSetMiB": 692.523,
+            "privateMiB": 1152.684
+          },
+          "backend": {
+            "cpuSeconds": 42.953125,
+            "workingSetMiB": 427.223,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:20.194107+08:00",
+        "monotonic": 2463.3428903,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 116.46875,
+            "workingSetMiB": 692.648,
+            "privateMiB": 1152.781
+          },
+          "backend": {
+            "cpuSeconds": 43.296875,
+            "workingSetMiB": 427.223,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:25.197456+08:00",
+        "monotonic": 2468.3462251,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 119.125,
+            "workingSetMiB": 692.863,
+            "privateMiB": 1152.977
+          },
+          "backend": {
+            "cpuSeconds": 43.796875,
+            "workingSetMiB": 427.223,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 67
+      },
+      {
+        "at": "2026-10-24T08:41:30.201239+08:00",
+        "monotonic": 2473.3504769,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 121.328125,
+            "workingSetMiB": 692.535,
+            "privateMiB": 1152.699
+          },
+          "backend": {
+            "cpuSeconds": 44.203125,
+            "workingSetMiB": 427.238,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:35.208896+08:00",
+        "monotonic": 2478.3577638,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 123.65625,
+            "workingSetMiB": 692.816,
+            "privateMiB": 1152.949
+          },
+          "backend": {
+            "cpuSeconds": 44.609375,
+            "workingSetMiB": 427.238,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:40.213698+08:00",
+        "monotonic": 2483.3625625,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 125.734375,
+            "workingSetMiB": 692.832,
+            "privateMiB": 1153.016
+          },
+          "backend": {
+            "cpuSeconds": 45.046875,
+            "workingSetMiB": 427.25,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:45.218721+08:00",
+        "monotonic": 2488.3676163,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 127.8125,
+            "workingSetMiB": 692.84,
+            "privateMiB": 1153.066
+          },
+          "backend": {
+            "cpuSeconds": 45.359375,
+            "workingSetMiB": 427.25,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:50.222768+08:00",
+        "monotonic": 2493.3716162,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 130.0625,
+            "workingSetMiB": 692.816,
+            "privateMiB": 1152.973
+          },
+          "backend": {
+            "cpuSeconds": 45.59375,
+            "workingSetMiB": 427.258,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:41:55.227127+08:00",
+        "monotonic": 2498.3759188,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 132.296875,
+            "workingSetMiB": 692.844,
+            "privateMiB": 1153.043
+          },
+          "backend": {
+            "cpuSeconds": 45.875,
+            "workingSetMiB": 427.258,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:00.230650+08:00",
+        "monotonic": 2503.3794321,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 134.78125,
+            "workingSetMiB": 692.645,
+            "privateMiB": 1152.824
+          },
+          "backend": {
+            "cpuSeconds": 46.234375,
+            "workingSetMiB": 427.258,
+            "privateMiB": 507.098
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:05.235719+08:00",
+        "monotonic": 2508.3844312,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 137.0625,
+            "workingSetMiB": 692.844,
+            "privateMiB": 1152.969
+          },
+          "backend": {
+            "cpuSeconds": 46.703125,
+            "workingSetMiB": 428.84,
+            "privateMiB": 508.609
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:10.238417+08:00",
+        "monotonic": 2513.3871565,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 139.359375,
+            "workingSetMiB": 692.898,
+            "privateMiB": 1153.004
+          },
+          "backend": {
+            "cpuSeconds": 46.890625,
+            "workingSetMiB": 428.996,
+            "privateMiB": 508.676
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:15.241374+08:00",
+        "monotonic": 2518.3900907,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 141.65625,
+            "workingSetMiB": 694.934,
+            "privateMiB": 1156.156
+          },
+          "backend": {
+            "cpuSeconds": 47.15625,
+            "workingSetMiB": 428.977,
+            "privateMiB": 508.645
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:20.244261+08:00",
+        "monotonic": 2523.3930718,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 143.734375,
+            "workingSetMiB": 695.156,
+            "privateMiB": 1156.137
+          },
+          "backend": {
+            "cpuSeconds": 47.53125,
+            "workingSetMiB": 428.977,
+            "privateMiB": 508.645
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:25.249369+08:00",
+        "monotonic": 2528.3982262,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 145.953125,
+            "workingSetMiB": 692.996,
+            "privateMiB": 1153.109
+          },
+          "backend": {
+            "cpuSeconds": 47.78125,
+            "workingSetMiB": 428.977,
+            "privateMiB": 508.645
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:30.253897+08:00",
+        "monotonic": 2533.4027805,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 148.46875,
+            "workingSetMiB": 693.023,
+            "privateMiB": 1153.145
+          },
+          "backend": {
+            "cpuSeconds": 48.109375,
+            "workingSetMiB": 428.977,
+            "privateMiB": 508.645
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:35.260849+08:00",
+        "monotonic": 2538.4097177,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 150.8125,
+            "workingSetMiB": 692.809,
+            "privateMiB": 1152.934
+          },
+          "backend": {
+            "cpuSeconds": 48.484375,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 65
+      },
+      {
+        "at": "2026-10-24T08:42:40.265967+08:00",
+        "monotonic": 2543.4147687,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 153.28125,
+            "workingSetMiB": 692.938,
+            "privateMiB": 1153.078
+          },
+          "backend": {
+            "cpuSeconds": 48.796875,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:42:45.269640+08:00",
+        "monotonic": 2548.4184956,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 155.453125,
+            "workingSetMiB": 692.996,
+            "privateMiB": 1153.133
+          },
+          "backend": {
+            "cpuSeconds": 49.125,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:42:50.273801+08:00",
+        "monotonic": 2553.42271,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 158.03125,
+            "workingSetMiB": 692.91,
+            "privateMiB": 1153.078
+          },
+          "backend": {
+            "cpuSeconds": 49.265625,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:42:55.278528+08:00",
+        "monotonic": 2558.4274293,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 160.484375,
+            "workingSetMiB": 693.051,
+            "privateMiB": 1153.148
+          },
+          "backend": {
+            "cpuSeconds": 49.546875,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:00.283337+08:00",
+        "monotonic": 2563.4322409,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 163.03125,
+            "workingSetMiB": 693.004,
+            "privateMiB": 1153.109
+          },
+          "backend": {
+            "cpuSeconds": 49.8125,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:05.291600+08:00",
+        "monotonic": 2568.440665,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 165.296875,
+            "workingSetMiB": 693.023,
+            "privateMiB": 1153.137
+          },
+          "backend": {
+            "cpuSeconds": 50.15625,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:10.296244+08:00",
+        "monotonic": 2573.4452664,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 167.359375,
+            "workingSetMiB": 692.852,
+            "privateMiB": 1152.906
+          },
+          "backend": {
+            "cpuSeconds": 50.515625,
+            "workingSetMiB": 429.039,
+            "privateMiB": 508.707
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:15.301177+08:00",
+        "monotonic": 2578.4500975,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 169.578125,
+            "workingSetMiB": 692.879,
+            "privateMiB": 1152.98
+          },
+          "backend": {
+            "cpuSeconds": 50.84375,
+            "workingSetMiB": 429.102,
+            "privateMiB": 508.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:20.306522+08:00",
+        "monotonic": 2583.4553545,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 172.0625,
+            "workingSetMiB": 693.016,
+            "privateMiB": 1153.102
+          },
+          "backend": {
+            "cpuSeconds": 51.078125,
+            "workingSetMiB": 429.102,
+            "privateMiB": 508.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:25.311174+08:00",
+        "monotonic": 2588.4600842,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 174.34375,
+            "workingSetMiB": 692.777,
+            "privateMiB": 1152.828
+          },
+          "backend": {
+            "cpuSeconds": 51.375,
+            "workingSetMiB": 429.102,
+            "privateMiB": 508.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:30.315618+08:00",
+        "monotonic": 2593.4644546,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 176.75,
+            "workingSetMiB": 692.969,
+            "privateMiB": 1153.047
+          },
+          "backend": {
+            "cpuSeconds": 51.828125,
+            "workingSetMiB": 429.18,
+            "privateMiB": 508.832
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:35.323154+08:00",
+        "monotonic": 2598.4719277,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 179.0625,
+            "workingSetMiB": 692.965,
+            "privateMiB": 1153.035
+          },
+          "backend": {
+            "cpuSeconds": 52.59375,
+            "workingSetMiB": 429.449,
+            "privateMiB": 509.086
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:40.328323+08:00",
+        "monotonic": 2603.477102,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 181.1875,
+            "workingSetMiB": 692.977,
+            "privateMiB": 1153.059
+          },
+          "backend": {
+            "cpuSeconds": 52.8125,
+            "workingSetMiB": 429.449,
+            "privateMiB": 509.086
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:45.332632+08:00",
+        "monotonic": 2608.4813656,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 183.359375,
+            "workingSetMiB": 693.66,
+            "privateMiB": 1154.082
+          },
+          "backend": {
+            "cpuSeconds": 53.21875,
+            "workingSetMiB": 429.574,
+            "privateMiB": 509.148
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:50.335640+08:00",
+        "monotonic": 2613.484357,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 185.734375,
+            "workingSetMiB": 692.594,
+            "privateMiB": 1152.332
+          },
+          "backend": {
+            "cpuSeconds": 53.46875,
+            "workingSetMiB": 429.66,
+            "privateMiB": 509.207
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:43:55.339542+08:00",
+        "monotonic": 2618.4882471,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 187.796875,
+            "workingSetMiB": 693.977,
+            "privateMiB": 1154.742
+          },
+          "backend": {
+            "cpuSeconds": 53.671875,
+            "workingSetMiB": 429.66,
+            "privateMiB": 509.207
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:00.347376+08:00",
+        "monotonic": 2623.4961193,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 190.15625,
+            "workingSetMiB": 695.309,
+            "privateMiB": 1156.484
+          },
+          "backend": {
+            "cpuSeconds": 54.125,
+            "workingSetMiB": 429.699,
+            "privateMiB": 509.277
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:05.352481+08:00",
+        "monotonic": 2628.5013704,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 192.390625,
+            "workingSetMiB": 692.707,
+            "privateMiB": 1152.504
+          },
+          "backend": {
+            "cpuSeconds": 54.453125,
+            "workingSetMiB": 429.66,
+            "privateMiB": 509.207
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:10.356759+08:00",
+        "monotonic": 2633.5056279,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 194.859375,
+            "workingSetMiB": 692.438,
+            "privateMiB": 1152.199
+          },
+          "backend": {
+            "cpuSeconds": 54.765625,
+            "workingSetMiB": 429.66,
+            "privateMiB": 509.207
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:15.360740+08:00",
+        "monotonic": 2638.5096092,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 197.1875,
+            "workingSetMiB": 692.863,
+            "privateMiB": 1152.668
+          },
+          "backend": {
+            "cpuSeconds": 55.078125,
+            "workingSetMiB": 429.66,
+            "privateMiB": 509.207
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:20.365138+08:00",
+        "monotonic": 2643.5139544,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 199.390625,
+            "workingSetMiB": 692.859,
+            "privateMiB": 1152.625
+          },
+          "backend": {
+            "cpuSeconds": 55.484375,
+            "workingSetMiB": 429.66,
+            "privateMiB": 509.207
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:25.368890+08:00",
+        "monotonic": 2648.5177571,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 202.0,
+            "workingSetMiB": 692.883,
+            "privateMiB": 1152.742
+          },
+          "backend": {
+            "cpuSeconds": 55.84375,
+            "workingSetMiB": 429.703,
+            "privateMiB": 509.281
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:30.373306+08:00",
+        "monotonic": 2653.522213,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 204.34375,
+            "workingSetMiB": 692.582,
+            "privateMiB": 1152.344
+          },
+          "backend": {
+            "cpuSeconds": 56.21875,
+            "workingSetMiB": 429.664,
+            "privateMiB": 509.227
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:35.380706+08:00",
+        "monotonic": 2658.5295499,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 206.875,
+            "workingSetMiB": 692.594,
+            "privateMiB": 1152.332
+          },
+          "backend": {
+            "cpuSeconds": 56.546875,
+            "workingSetMiB": 429.664,
+            "privateMiB": 509.227
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:40.384769+08:00",
+        "monotonic": 2663.5336512,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 209.5,
+            "workingSetMiB": 692.191,
+            "privateMiB": 1151.859
+          },
+          "backend": {
+            "cpuSeconds": 56.90625,
+            "workingSetMiB": 429.727,
+            "privateMiB": 509.289
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:45.388121+08:00",
+        "monotonic": 2668.5369882,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 212.09375,
+            "workingSetMiB": 692.418,
+            "privateMiB": 1152.113
+          },
+          "backend": {
+            "cpuSeconds": 57.21875,
+            "workingSetMiB": 429.727,
+            "privateMiB": 509.289
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:50.393599+08:00",
+        "monotonic": 2673.5424688,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 214.5625,
+            "workingSetMiB": 692.742,
+            "privateMiB": 1152.504
+          },
+          "backend": {
+            "cpuSeconds": 57.5625,
+            "workingSetMiB": 429.727,
+            "privateMiB": 509.289
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:44:55.398836+08:00",
+        "monotonic": 2678.5476174,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 217.0,
+            "workingSetMiB": 692.578,
+            "privateMiB": 1152.324
+          },
+          "backend": {
+            "cpuSeconds": 57.796875,
+            "workingSetMiB": 429.766,
+            "privateMiB": 509.359
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:00.403843+08:00",
+        "monotonic": 2683.5528876,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 219.4375,
+            "workingSetMiB": 692.688,
+            "privateMiB": 1152.445
+          },
+          "backend": {
+            "cpuSeconds": 58.171875,
+            "workingSetMiB": 429.766,
+            "privateMiB": 509.359
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:05.412785+08:00",
+        "monotonic": 2688.5615045,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 221.875,
+            "workingSetMiB": 692.762,
+            "privateMiB": 1152.555
+          },
+          "backend": {
+            "cpuSeconds": 58.40625,
+            "workingSetMiB": 429.727,
+            "privateMiB": 509.289
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:10.417591+08:00",
+        "monotonic": 2693.5664628,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 224.265625,
+            "workingSetMiB": 692.91,
+            "privateMiB": 1152.746
+          },
+          "backend": {
+            "cpuSeconds": 58.640625,
+            "workingSetMiB": 429.727,
+            "privateMiB": 509.289
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:15.422154+08:00",
+        "monotonic": 2698.5709459,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 226.78125,
+            "workingSetMiB": 692.754,
+            "privateMiB": 1152.566
+          },
+          "backend": {
+            "cpuSeconds": 59.0625,
+            "workingSetMiB": 393.59,
+            "privateMiB": 473.125
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:20.426354+08:00",
+        "monotonic": 2703.5751477,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 229.328125,
+            "workingSetMiB": 692.613,
+            "privateMiB": 1152.324
+          },
+          "backend": {
+            "cpuSeconds": 59.265625,
+            "workingSetMiB": 393.551,
+            "privateMiB": 473.055
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:25.429584+08:00",
+        "monotonic": 2708.5783035,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 231.65625,
+            "workingSetMiB": 692.855,
+            "privateMiB": 1152.621
+          },
+          "backend": {
+            "cpuSeconds": 59.578125,
+            "workingSetMiB": 393.59,
+            "privateMiB": 473.125
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:30.433597+08:00",
+        "monotonic": 2713.5823447,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 233.640625,
+            "workingSetMiB": 702.41,
+            "privateMiB": 1171.719
+          },
+          "backend": {
+            "cpuSeconds": 59.78125,
+            "workingSetMiB": 393.551,
+            "privateMiB": 473.055
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:35.439375+08:00",
+        "monotonic": 2718.5880928,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 235.90625,
+            "workingSetMiB": 698.281,
+            "privateMiB": 1162.535
+          },
+          "backend": {
+            "cpuSeconds": 60.1875,
+            "workingSetMiB": 393.551,
+            "privateMiB": 473.055
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:40.442517+08:00",
+        "monotonic": 2723.5912385,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 237.78125,
+            "workingSetMiB": 692.609,
+            "privateMiB": 1152.363
+          },
+          "backend": {
+            "cpuSeconds": 60.34375,
+            "workingSetMiB": 393.551,
+            "privateMiB": 473.055
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:45.446334+08:00",
+        "monotonic": 2728.5952136,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 240.09375,
+            "workingSetMiB": 692.5,
+            "privateMiB": 1152.191
+          },
+          "backend": {
+            "cpuSeconds": 60.75,
+            "workingSetMiB": 393.781,
+            "privateMiB": 473.285
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:50.449302+08:00",
+        "monotonic": 2733.5982442,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 242.6875,
+            "workingSetMiB": 692.891,
+            "privateMiB": 1152.68
+          },
+          "backend": {
+            "cpuSeconds": 61.125,
+            "workingSetMiB": 393.824,
+            "privateMiB": 473.359
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:45:55.453531+08:00",
+        "monotonic": 2738.6024344,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 245.46875,
+            "workingSetMiB": 692.738,
+            "privateMiB": 1152.52
+          },
+          "backend": {
+            "cpuSeconds": 61.453125,
+            "workingSetMiB": 393.844,
+            "privateMiB": 473.348
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:00.457347+08:00",
+        "monotonic": 2743.6062377,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 247.640625,
+            "workingSetMiB": 692.309,
+            "privateMiB": 1152.02
+          },
+          "backend": {
+            "cpuSeconds": 61.8125,
+            "workingSetMiB": 393.844,
+            "privateMiB": 473.348
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:05.467191+08:00",
+        "monotonic": 2748.6164801,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 250.234375,
+            "workingSetMiB": 692.848,
+            "privateMiB": 1152.645
+          },
+          "backend": {
+            "cpuSeconds": 62.140625,
+            "workingSetMiB": 395.152,
+            "privateMiB": 474.805
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:10.471714+08:00",
+        "monotonic": 2753.6206598,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 252.734375,
+            "workingSetMiB": 692.715,
+            "privateMiB": 1152.484
+          },
+          "backend": {
+            "cpuSeconds": 62.578125,
+            "workingSetMiB": 398.918,
+            "privateMiB": 478.523
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:15.476349+08:00",
+        "monotonic": 2758.625199,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 255.28125,
+            "workingSetMiB": 692.859,
+            "privateMiB": 1152.598
+          },
+          "backend": {
+            "cpuSeconds": 62.890625,
+            "workingSetMiB": 398.961,
+            "privateMiB": 478.535
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:20.480497+08:00",
+        "monotonic": 2763.6297506,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 257.890625,
+            "workingSetMiB": 692.891,
+            "privateMiB": 1152.695
+          },
+          "backend": {
+            "cpuSeconds": 63.078125,
+            "workingSetMiB": 399.012,
+            "privateMiB": 478.609
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:25.484722+08:00",
+        "monotonic": 2768.6335024,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 260.359375,
+            "workingSetMiB": 692.195,
+            "privateMiB": 1151.879
+          },
+          "backend": {
+            "cpuSeconds": 63.5,
+            "workingSetMiB": 398.969,
+            "privateMiB": 478.535
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:30.489823+08:00",
+        "monotonic": 2773.6386881,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 262.4375,
+            "workingSetMiB": 692.906,
+            "privateMiB": 1152.758
+          },
+          "backend": {
+            "cpuSeconds": 63.84375,
+            "workingSetMiB": 398.969,
+            "privateMiB": 478.535
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:35.497965+08:00",
+        "monotonic": 2778.646953,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 264.875,
+            "workingSetMiB": 692.848,
+            "privateMiB": 1152.617
+          },
+          "backend": {
+            "cpuSeconds": 64.203125,
+            "workingSetMiB": 412.73,
+            "privateMiB": 493.031
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:40.501934+08:00",
+        "monotonic": 2783.6508263,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 267.09375,
+            "workingSetMiB": 692.176,
+            "privateMiB": 1151.875
+          },
+          "backend": {
+            "cpuSeconds": 64.5625,
+            "workingSetMiB": 412.809,
+            "privateMiB": 493.031
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:45.506549+08:00",
+        "monotonic": 2788.6553994,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 269.765625,
+            "workingSetMiB": 692.832,
+            "privateMiB": 1152.676
+          },
+          "backend": {
+            "cpuSeconds": 64.78125,
+            "workingSetMiB": 413.605,
+            "privateMiB": 493.703
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:50.510666+08:00",
+        "monotonic": 2793.6595875,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 272.109375,
+            "workingSetMiB": 692.375,
+            "privateMiB": 1152.129
+          },
+          "backend": {
+            "cpuSeconds": 65.09375,
+            "workingSetMiB": 413.566,
+            "privateMiB": 493.633
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:46:55.515247+08:00",
+        "monotonic": 2798.6639972,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 274.5,
+            "workingSetMiB": 692.602,
+            "privateMiB": 1152.441
+          },
+          "backend": {
+            "cpuSeconds": 65.359375,
+            "workingSetMiB": 413.605,
+            "privateMiB": 493.703
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:00.518748+08:00",
+        "monotonic": 2803.6674612,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 276.71875,
+            "workingSetMiB": 694.164,
+            "privateMiB": 1155.426
+          },
+          "backend": {
+            "cpuSeconds": 65.734375,
+            "workingSetMiB": 413.594,
+            "privateMiB": 493.633
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:05.524285+08:00",
+        "monotonic": 2808.6730027,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 279.046875,
+            "workingSetMiB": 697.676,
+            "privateMiB": 1163.117
+          },
+          "backend": {
+            "cpuSeconds": 66.046875,
+            "workingSetMiB": 413.645,
+            "privateMiB": 493.703
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:10.527725+08:00",
+        "monotonic": 2813.6764478,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 281.46875,
+            "workingSetMiB": 695.887,
+            "privateMiB": 1159.602
+          },
+          "backend": {
+            "cpuSeconds": 66.375,
+            "workingSetMiB": 413.707,
+            "privateMiB": 493.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:15.533004+08:00",
+        "monotonic": 2818.6818139,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 283.625,
+            "workingSetMiB": 693.516,
+            "privateMiB": 1155.469
+          },
+          "backend": {
+            "cpuSeconds": 66.59375,
+            "workingSetMiB": 413.664,
+            "privateMiB": 493.699
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:20.537298+08:00",
+        "monotonic": 2823.6862215,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 286.375,
+            "workingSetMiB": 692.547,
+            "privateMiB": 1152.363
+          },
+          "backend": {
+            "cpuSeconds": 66.875,
+            "workingSetMiB": 413.664,
+            "privateMiB": 493.699
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:25.543240+08:00",
+        "monotonic": 2828.6921548,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 289.265625,
+            "workingSetMiB": 692.402,
+            "privateMiB": 1152.211
+          },
+          "backend": {
+            "cpuSeconds": 67.21875,
+            "workingSetMiB": 413.707,
+            "privateMiB": 493.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:30.547608+08:00",
+        "monotonic": 2833.6965743,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 291.796875,
+            "workingSetMiB": 692.836,
+            "privateMiB": 1152.723
+          },
+          "backend": {
+            "cpuSeconds": 67.515625,
+            "workingSetMiB": 413.664,
+            "privateMiB": 493.699
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:35.556491+08:00",
+        "monotonic": 2838.705338,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 294.5,
+            "workingSetMiB": 692.719,
+            "privateMiB": 1152.59
+          },
+          "backend": {
+            "cpuSeconds": 67.84375,
+            "workingSetMiB": 413.664,
+            "privateMiB": 493.699
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:40.561331+08:00",
+        "monotonic": 2843.7103577,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 297.046875,
+            "workingSetMiB": 692.848,
+            "privateMiB": 1152.68
+          },
+          "backend": {
+            "cpuSeconds": 68.25,
+            "workingSetMiB": 413.664,
+            "privateMiB": 493.699
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:45.566740+08:00",
+        "monotonic": 2848.7158579,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 299.78125,
+            "workingSetMiB": 692.824,
+            "privateMiB": 1152.656
+          },
+          "backend": {
+            "cpuSeconds": 68.65625,
+            "workingSetMiB": 413.707,
+            "privateMiB": 493.77
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:50.572245+08:00",
+        "monotonic": 2853.7211457,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 302.109375,
+            "workingSetMiB": 692.883,
+            "privateMiB": 1152.727
+          },
+          "backend": {
+            "cpuSeconds": 68.921875,
+            "workingSetMiB": 413.664,
+            "privateMiB": 493.699
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:47:55.576458+08:00",
+        "monotonic": 2858.7253351,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 304.59375,
+            "workingSetMiB": 692.535,
+            "privateMiB": 1152.375
+          },
+          "backend": {
+            "cpuSeconds": 69.1875,
+            "workingSetMiB": 413.973,
+            "privateMiB": 494.0
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:00.579643+08:00",
+        "monotonic": 2863.7285181,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 306.875,
+            "workingSetMiB": 692.855,
+            "privateMiB": 1152.723
+          },
+          "backend": {
+            "cpuSeconds": 69.609375,
+            "workingSetMiB": 413.973,
+            "privateMiB": 494.0
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:05.588761+08:00",
+        "monotonic": 2868.7375938,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 309.421875,
+            "workingSetMiB": 692.832,
+            "privateMiB": 1152.73
+          },
+          "backend": {
+            "cpuSeconds": 69.921875,
+            "workingSetMiB": 413.973,
+            "privateMiB": 494.0
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:10.593987+08:00",
+        "monotonic": 2873.7427422,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 311.90625,
+            "workingSetMiB": 692.855,
+            "privateMiB": 1152.719
+          },
+          "backend": {
+            "cpuSeconds": 70.171875,
+            "workingSetMiB": 413.973,
+            "privateMiB": 494.0
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:15.598024+08:00",
+        "monotonic": 2878.7469258,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 314.515625,
+            "workingSetMiB": 692.645,
+            "privateMiB": 1152.516
+          },
+          "backend": {
+            "cpuSeconds": 70.40625,
+            "workingSetMiB": 413.973,
+            "privateMiB": 494.0
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:20.602845+08:00",
+        "monotonic": 2883.7517185,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 317.21875,
+            "workingSetMiB": 692.492,
+            "privateMiB": 1152.32
+          },
+          "backend": {
+            "cpuSeconds": 70.828125,
+            "workingSetMiB": 413.973,
+            "privateMiB": 494.004
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:25.607507+08:00",
+        "monotonic": 2888.7563377,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 319.546875,
+            "workingSetMiB": 692.172,
+            "privateMiB": 1151.918
+          },
+          "backend": {
+            "cpuSeconds": 71.109375,
+            "workingSetMiB": 413.977,
+            "privateMiB": 494.004
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:30.611587+08:00",
+        "monotonic": 2893.7603841,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 321.90625,
+            "workingSetMiB": 692.742,
+            "privateMiB": 1152.594
+          },
+          "backend": {
+            "cpuSeconds": 71.484375,
+            "workingSetMiB": 420.145,
+            "privateMiB": 500.328
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:35.615895+08:00",
+        "monotonic": 2898.7647061,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 324.515625,
+            "workingSetMiB": 694.73,
+            "privateMiB": 1155.488
+          },
+          "backend": {
+            "cpuSeconds": 71.734375,
+            "workingSetMiB": 420.184,
+            "privateMiB": 500.398
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:40.619662+08:00",
+        "monotonic": 2903.7684121,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 326.921875,
+            "workingSetMiB": 695.285,
+            "privateMiB": 1158.57
+          },
+          "backend": {
+            "cpuSeconds": 71.984375,
+            "workingSetMiB": 420.188,
+            "privateMiB": 500.402
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:45.623539+08:00",
+        "monotonic": 2908.7723184,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 329.34375,
+            "workingSetMiB": 697.902,
+            "privateMiB": 1163.543
+          },
+          "backend": {
+            "cpuSeconds": 72.140625,
+            "workingSetMiB": 423.422,
+            "privateMiB": 503.215
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:50.627352+08:00",
+        "monotonic": 2913.776129,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 331.484375,
+            "workingSetMiB": 692.645,
+            "privateMiB": 1152.492
+          },
+          "backend": {
+            "cpuSeconds": 72.421875,
+            "workingSetMiB": 423.426,
+            "privateMiB": 503.277
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:48:55.631395+08:00",
+        "monotonic": 2918.7802995,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 333.765625,
+            "workingSetMiB": 692.422,
+            "privateMiB": 1152.219
+          },
+          "backend": {
+            "cpuSeconds": 72.65625,
+            "workingSetMiB": 423.426,
+            "privateMiB": 503.277
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:00.636086+08:00",
+        "monotonic": 2923.7851025,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 335.984375,
+            "workingSetMiB": 692.715,
+            "privateMiB": 1152.484
+          },
+          "backend": {
+            "cpuSeconds": 73.046875,
+            "workingSetMiB": 423.434,
+            "privateMiB": 503.277
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:05.643511+08:00",
+        "monotonic": 2928.7923921,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 338.0625,
+            "workingSetMiB": 692.852,
+            "privateMiB": 1152.688
+          },
+          "backend": {
+            "cpuSeconds": 73.375,
+            "workingSetMiB": 423.461,
+            "privateMiB": 503.277
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:10.647644+08:00",
+        "monotonic": 2933.7965415,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 340.328125,
+            "workingSetMiB": 692.555,
+            "privateMiB": 1152.414
+          },
+          "backend": {
+            "cpuSeconds": 73.78125,
+            "workingSetMiB": 424.281,
+            "privateMiB": 504.082
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:15.652823+08:00",
+        "monotonic": 2938.8016965,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 342.859375,
+            "workingSetMiB": 692.391,
+            "privateMiB": 1152.277
+          },
+          "backend": {
+            "cpuSeconds": 73.984375,
+            "workingSetMiB": 424.281,
+            "privateMiB": 504.082
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:20.656203+08:00",
+        "monotonic": 2943.8050793,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 345.21875,
+            "workingSetMiB": 692.371,
+            "privateMiB": 1152.102
+          },
+          "backend": {
+            "cpuSeconds": 74.265625,
+            "workingSetMiB": 424.359,
+            "privateMiB": 504.148
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:25.659373+08:00",
+        "monotonic": 2948.8084538,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 347.734375,
+            "workingSetMiB": 692.359,
+            "privateMiB": 1152.18
+          },
+          "backend": {
+            "cpuSeconds": 74.546875,
+            "workingSetMiB": 424.359,
+            "privateMiB": 504.148
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      },
+      {
+        "at": "2026-10-24T08:49:30.671278+08:00",
+        "monotonic": 2953.8199966,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 349.53125,
+            "workingSetMiB": 692.836,
+            "privateMiB": 1152.617
+          },
+          "backend": {
+            "cpuSeconds": 74.734375,
+            "workingSetMiB": 424.371,
+            "privateMiB": 504.148
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 64
+      }
+    ],
+    "summary": {
+      "mysql": {
+        "peakWorkingSetMiB": 702.41,
+        "peakPrivateMiB": 1171.719,
+        "peakCpuOneCorePercent": 65.82176164719101,
+        "meanCpuOneCorePercent": 47.282471930774044,
+        "cpuPercentDefinition": "100 percent = one logical CPU; time-weighted mean, not normalized to host count"
+      },
+      "backend": {
+        "peakWorkingSetMiB": 429.766,
+        "peakPrivateMiB": 509.359,
+        "peakCpuOneCorePercent": 81.41933549723628,
+        "meanCpuOneCorePercent": 8.45351972019846,
+        "cpuPercentDefinition": "100 percent = one logical CPU; time-weighted mean, not normalized to host count"
+      }
+    }
+  },
+  "ticketConcurrency": {
+    "users": 100,
+    "barrier": true,
+    "success": 10,
+    "stockRejected": 90,
+    "otherResults": [],
+    "inventory": "10\t10\t0",
+    "committedOrderCountAndQuantity": "10\t10",
+    "createEvents": "10",
+    "distinctOrderNumbers": 10,
+    "allOrderNumbersMatchResponses": true,
+    "dateLines": [
+      {
+        "orderNo": "T38cbaf16715b4159882a21f570bc1902",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T39de3173033f4a78a67ee5e419f0d425",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T3c281af0ad7d45ec95cdb7e07513e657",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T43420b1a74da451180973a0d9b3b7197",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T8403f5b341ac459a96d6a73fe0eb7ba2",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T8834280d8ab047b18cc99e2d1d841f55",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T917a57ea4c7544908dd719710e2b0670",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Ta489766d7195486d8c3d5ee77f329653",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Ta6af1020d9164aa18cf5646fc2c9dced",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Te89d88cb5bd24a739f96177a214f2f19",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      }
+    ]
+  },
+  "hotelRollback": {
+    "status": 409,
+    "code": "STOCK_INSUFFICIENT",
+    "beforeInventory": "1\t0\t0\n2\t0\t0\n3\t0\t0",
+    "afterInventory": "1\t0\t0\n2\t0\t0\n3\t0\t0",
+    "orders": "0"
+  },
+  "fullLocalCriteriaPassed": true,
+  "targetEnvironmentAccepted": false,
+  "limitations": [
+    "共享宿主，JVM按4处理器计算内部线程池等/1GiB堆、MySQL512MiB缓冲池，未限制OS调度为4核，不等同4核8GB整机",
+    "本机回环HTTP，未模拟真实局域网时延",
+    "10万基线订单均为已取消合成数据；不代表后台订单查询性能",
+    "Android/iOS及HTTPS目标环境另行验收"
+  ],
+  "resourceCoverage": {
+    "firstMeasurementOffsetSeconds": -119.999,
+    "lastMeasurementOffsetSeconds": 600.669918,
+    "maximumSampleGapSeconds": 5.01154280000037,
+    "wallVsMonotonicMaximumDriftSeconds": 0.00046830000017905604,
+    "fullMeasurementBracketed": true,
+    "sampleCount": 145,
+    "definition": "5-second periodic observations before and after the complete 600-second measurement, not continuous peak monitoring"
+  },
+  "cleanupErrors": [],
+  "ownedProcessesStopped": true,
+  "finishedAt": "2026-10-24T08:49:43.238611+08:00"
+}

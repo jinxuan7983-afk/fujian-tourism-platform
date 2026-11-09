@@ -1,0 +1,33 @@
+{
+  "restoredTables": 18,
+  "allCountsMatch": true,
+  "tableCounts": {
+    "activity": 25,
+    "admin_user": 281,
+    "app_user": 225,
+    "article": 86,
+    "auth_session": 593,
+    "booking_order": 14,
+    "file_asset": 370,
+    "flyway_schema_history": 6,
+    "operation_log": 460,
+    "order_event": 29,
+    "order_inventory": 14,
+    "resource_tag": 12,
+    "scenic_category": 18,
+    "scenic_spot": 63,
+    "scenic_tag": 34,
+    "ticket_inventory": 31,
+    "ticket_product": 2,
+    "user_behavior": 114
+  },
+  "invariants": {
+    "stockMismatch": 0,
+    "amountMismatch": 0,
+    "stateMismatch": 0,
+    "missingStatusEvent": 0
+  },
+  "originalRetained": true,
+  "method": "readonly recovery copy -> logical dump -> fresh datadir; original not modified",
+  "source": "https://dev.mysql.com/doc/refman/8.4/en/forcing-innodb-recovery.html"
+}

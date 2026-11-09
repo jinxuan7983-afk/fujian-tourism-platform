@@ -1,0 +1,240 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< cn.fujian:tourism >--------------------------
+[INFO] Building ��������ƽ̨ 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tourism ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ tourism ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 17] to target\classes
+mybatis flex processor run start...
+mybatis flex processor run start...
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tourism ---
+[INFO] skip non existing resourceDirectory C:\��ҵ���\��������ƽ̨\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ tourism ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[59,152] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[62,112] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[73,59] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[73,177] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[74,221] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[75,194] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[79,227] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[80,165] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[81,117] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[82,561] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[88,77] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[90,116] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[93,225] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[96,104] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[96,167] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[97,112] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[101,51] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[102,54] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[102,115] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[107,56] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[111,193] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[112,178] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[112,277] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+  ��Ҫ: long,int,java.lang.String,java.lang.String
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[INFO] 23 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.450 s
+[INFO] Finished at: 2026-10-18T19:40:27+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project tourism: Compilation failure: Compilation failure: 
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[59,152] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[62,112] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[73,59] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[73,177] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[74,221] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[75,194] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[79,227] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[80,165] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[81,117] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[82,561] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[88,77] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[90,116] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[93,225] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[96,104] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[96,167] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[97,112] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[101,51] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[102,54] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[102,115] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[107,56] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[111,193] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[112,178] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /C:/��ҵ���/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java:[112,277] �޷����� cn.fujian.tourism.AdminUserTest�еķ��� statusӦ�õ���������;
+[ERROR]   ��Ҫ: long,int,java.lang.String,java.lang.String
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

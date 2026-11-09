@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-19T08:50:08.466Z",
+  "method": "Computer Use direct Windows input and visual observations; database cross-check recorded separately",
+  "environment": "微信开发者工具 Stable 2.02.2608080 / Windows",
+  "wxApiMocked": false,
+  "httpMocked": false,
+  "identityMode": "existing signed-in user session; no new wx.login claim",
+  "checks": [
+    {
+      "name": "首页筛选并打开M2演示景点，选择成人票",
+      "pass": true
+    },
+    {
+      "name": "预订页数量2、虚构联系人输入及总金额24元",
+      "pass": true
+    },
+    {
+      "name": "系统确认框展示票种、使用日、2份、24元和演示说明",
+      "pass": true
+    },
+    {
+      "name": "真实PRICE_CHANGED后显示24元到26元，保留联系人，未静默下单",
+      "pass": true
+    },
+    {
+      "name": "重新提交弹出26元确认，未沿用24元旧金额",
+      "pass": true
+    },
+    {
+      "name": "取消重确认后表单保留，数据库中该桌面夹具订单数为0",
+      "pass": true
+    },
+    {
+      "name": "确认后进入待支付详情，金额26元、2份、DEMO标识与15分钟倒计时正确",
+      "pass": true
+    },
+    {
+      "name": "支付确认框明确26元演示订单且不扣款",
+      "pass": true
+    },
+    {
+      "name": "模拟支付后出现确认时间，日期明细转已售，支付按钮消失",
+      "pass": true
+    },
+    {
+      "name": "取消确认框展示正确订单日期金额及释放演示库存、不真实退款说明",
+      "pass": true
+    },
+    {
+      "name": "取消后出现取消时间与已释放明细，仅保留订单列表入口",
+      "pass": true
+    },
+    {
+      "name": "我的订单显示26元、2份已取消订单，列表手机号仅末四位",
+      "pass": true
+    },
+    {
+      "name": "从列表重进详情显示已取消，当前票价恢复后仍保持26元订单快照",
+      "pass": true
+    }
+  ],
+  "orderNo": "T6985254398684bb4bcd9a5b3ce591890",
+  "complete": true
+}

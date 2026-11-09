@@ -1,0 +1,1227 @@
+{
+  "runId": "20261108T212931+0800-f274d2ad",
+  "at": "2026-11-08T13:45:20.327Z",
+  "complete": true,
+  "scope": "supplementary Windows native near-end seek and actual ended; not natural-expiry or phone acceptance",
+  "driverSha256": "f7ebdfcf596abda2d82587641fd2f568a18cfbef51db9d1a262df744ed986dd3",
+  "checks": [
+    {
+      "name": "编译编号为当前最终隔离轮",
+      "passed": true
+    },
+    {
+      "name": "只登记真实事件观察器",
+      "passed": true
+    },
+    {
+      "name": "同实例实际播放到20分钟音轨末尾附近",
+      "passed": true,
+      "evidence": {
+        "currentTime": 1195.0293333333334,
+        "paused": false
+      }
+    },
+    {
+      "name": "向后拖到10分钟后原生与页面继续推进",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "at": 1794145533409,
+          "sameContext": true,
+          "alive": true,
+          "contextNull": false,
+          "native": {
+            "currentTime": 600.1999999999999,
+            "paused": false
+          },
+          "displayed": 600,
+          "position": 600,
+          "playing": true,
+          "events": [
+            {
+              "type": "seeked",
+              "at": 1794145526154
+            },
+            {
+              "type": "seeked",
+              "at": 1794145533209
+            }
+          ],
+          "eventCounts": {
+            "seeked": 2
+          }
+        },
+        "second": {
+          "at": 1794145536959,
+          "sameContext": true,
+          "alive": true,
+          "contextNull": false,
+          "native": {
+            "currentTime": 603.7493333333333,
+            "paused": false
+          },
+          "displayed": 604,
+          "position": 604,
+          "playing": true,
+          "events": [
+            {
+              "type": "seeked",
+              "at": 1794145526154
+            },
+            {
+              "type": "seeked",
+              "at": 1794145533209
+            }
+          ],
+          "eventCounts": {
+            "seeked": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "拖到末尾收到真实ended后页面正常归零",
+      "passed": true,
+      "evidence": {
+        "at": 1794145538053,
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "native": {
+          "currentTime": 0,
+          "paused": true
+        },
+        "displayed": 0,
+        "position": 0,
+        "playing": false,
+        "events": [
+          {
+            "type": "seeked",
+            "at": 1794145526154
+          },
+          {
+            "type": "seeked",
+            "at": 1794145533209
+          },
+          {
+            "type": "seeked",
+            "at": 1794145537879
+          },
+          {
+            "type": "ended",
+            "at": 1794145537888
+          }
+        ],
+        "eventCounts": {
+          "seeked": 3,
+          "ended": 1
+        }
+      }
+    },
+    {
+      "name": "三次拖动没有形成重复跳转风暴",
+      "passed": true,
+      "evidence": {
+        "seeked": 3,
+        "ended": 1
+      }
+    },
+    {
+      "name": "正式业务会话键保持",
+      "passed": true
+    },
+    {
+      "name": "补测离页释放实例且原生保持停止",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "at": 1794145523926,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145524137,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145524345,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145524556,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145524767,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145525073,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0.03999999999996362,
+        "paused": false
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145525282,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0.2479999999999336,
+        "paused": false
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145525492,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0.4586666666666588,
+        "paused": false
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145525706,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0.67999999999995,
+        "paused": false
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145525914,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0.8799999999999955,
+        "paused": false
+      },
+      "displayed": 1,
+      "position": 1,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145526125,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1.0879999999999654,
+        "paused": false
+      },
+      "displayed": 1,
+      "position": 1,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145526139,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1.1093333333333248,
+        "paused": false
+      },
+      "displayed": 1,
+      "position": 1,
+      "playing": true,
+      "events": [],
+      "eventCounts": {}
+    },
+    {
+      "at": 1794145526348,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1188.1999999999998,
+        "paused": false
+      },
+      "displayed": 1188,
+      "position": 1188,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145526558,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1188.408,
+        "paused": false
+      },
+      "displayed": 1188,
+      "position": 1188,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145526795,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1188.6399999999999,
+        "paused": false
+      },
+      "displayed": 1188,
+      "position": 1188,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145527005,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1188.848,
+        "paused": false
+      },
+      "displayed": 1189,
+      "position": 1189,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145527212,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1189.0586666666668,
+        "paused": false
+      },
+      "displayed": 1189,
+      "position": 1189,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145527424,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1189.2693333333332,
+        "paused": false
+      },
+      "displayed": 1189,
+      "position": 1189,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145527636,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1189.48,
+        "paused": false
+      },
+      "displayed": 1189,
+      "position": 1189,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145527848,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1189.6986666666667,
+        "paused": false
+      },
+      "displayed": 1189,
+      "position": 1189,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145528066,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1189.92,
+        "paused": false
+      },
+      "displayed": 1190,
+      "position": 1190,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145528274,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1190.12,
+        "paused": false
+      },
+      "displayed": 1190,
+      "position": 1190,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145528480,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1190.328,
+        "paused": false
+      },
+      "displayed": 1190,
+      "position": 1190,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145528691,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1190.5386666666666,
+        "paused": false
+      },
+      "displayed": 1190,
+      "position": 1190,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145528913,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1190.76,
+        "paused": false
+      },
+      "displayed": 1190,
+      "position": 1190,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145529133,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1190.9786666666666,
+        "paused": false
+      },
+      "displayed": 1191,
+      "position": 1191,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145529342,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1191.1893333333333,
+        "paused": false
+      },
+      "displayed": 1191,
+      "position": 1191,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145529553,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1191.4,
+        "paused": false
+      },
+      "displayed": 1191,
+      "position": 1191,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145529775,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1191.6186666666667,
+        "paused": false
+      },
+      "displayed": 1191,
+      "position": 1191,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145529986,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1191.84,
+        "paused": false
+      },
+      "displayed": 1191,
+      "position": 1191,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145530192,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1192.04,
+        "paused": false
+      },
+      "displayed": 1192,
+      "position": 1192,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145530404,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1192.248,
+        "paused": false
+      },
+      "displayed": 1192,
+      "position": 1192,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145530614,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1192.4586666666667,
+        "paused": false
+      },
+      "displayed": 1192,
+      "position": 1192,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145530830,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1192.6799999999998,
+        "paused": false
+      },
+      "displayed": 1193,
+      "position": 1193,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145531040,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1192.888,
+        "paused": false
+      },
+      "displayed": 1193,
+      "position": 1193,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145531248,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1193.0986666666668,
+        "paused": false
+      },
+      "displayed": 1193,
+      "position": 1193,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145531452,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1193.2986666666666,
+        "paused": false
+      },
+      "displayed": 1193,
+      "position": 1193,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145531672,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1193.52,
+        "paused": false
+      },
+      "displayed": 1193,
+      "position": 1193,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145531908,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1193.76,
+        "paused": false
+      },
+      "displayed": 1194,
+      "position": 1194,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145532112,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1193.96,
+        "paused": false
+      },
+      "displayed": 1194,
+      "position": 1194,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145532319,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1194.1680000000001,
+        "paused": false
+      },
+      "displayed": 1194,
+      "position": 1194,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145532540,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1194.3893333333333,
+        "paused": false
+      },
+      "displayed": 1194,
+      "position": 1194,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145532748,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1194.6,
+        "paused": false
+      },
+      "displayed": 1194,
+      "position": 1194,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145532971,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1194.8186666666666,
+        "paused": false
+      },
+      "displayed": 1195,
+      "position": 1195,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145533178,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1195.0293333333334,
+        "paused": false
+      },
+      "displayed": 1195,
+      "position": 1195,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145533196,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 1195.04,
+        "paused": false
+      },
+      "displayed": 1195,
+      "position": 1195,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        }
+      ],
+      "eventCounts": {
+        "seeked": 1
+      }
+    },
+    {
+      "at": 1794145533409,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 600.1999999999999,
+        "paused": false
+      },
+      "displayed": 600,
+      "position": 600,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        },
+        {
+          "type": "seeked",
+          "at": 1794145533209
+        }
+      ],
+      "eventCounts": {
+        "seeked": 2
+      }
+    },
+    {
+      "at": 1794145536959,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 603.7493333333333,
+        "paused": false
+      },
+      "displayed": 604,
+      "position": 604,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        },
+        {
+          "type": "seeked",
+          "at": 1794145533209
+        }
+      ],
+      "eventCounts": {
+        "seeked": 2
+      }
+    },
+    {
+      "at": 1794145537838,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 604.6293333333333,
+        "paused": false
+      },
+      "displayed": 605,
+      "position": 605,
+      "playing": true,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        },
+        {
+          "type": "seeked",
+          "at": 1794145533209
+        }
+      ],
+      "eventCounts": {
+        "seeked": 2
+      }
+    },
+    {
+      "at": 1794145538053,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        },
+        {
+          "type": "seeked",
+          "at": 1794145533209
+        },
+        {
+          "type": "seeked",
+          "at": 1794145537879
+        },
+        {
+          "type": "ended",
+          "at": 1794145537888
+        }
+      ],
+      "eventCounts": {
+        "seeked": 3,
+        "ended": 1
+      }
+    },
+    {
+      "at": 1794145539167,
+      "sameContext": false,
+      "alive": false,
+      "contextNull": true,
+      "native": {
+        "currentTime": 0,
+        "paused": true
+      },
+      "displayed": 0,
+      "position": 0,
+      "playing": false,
+      "events": [
+        {
+          "type": "seeked",
+          "at": 1794145526154
+        },
+        {
+          "type": "seeked",
+          "at": 1794145533209
+        },
+        {
+          "type": "seeked",
+          "at": 1794145537879
+        },
+        {
+          "type": "ended",
+          "at": 1794145537888
+        }
+      ],
+      "eventCounts": {
+        "seeked": 3,
+        "ended": 1
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_TC31_末尾向后拖动继续播放_20261108T212931+0800-f274d2ad_end.png",
+      "sha256": "99d601e887759337b72c17ecaeefea0984445685b685b88a8e7a4a158230af67"
+    },
+    {
+      "file": "M6_TC31_实际播放结束归零_20261108T212931+0800-f274d2ad_end.png",
+      "sha256": "2d55e87088fbce0bf6f54403030938d3878e0cd6f6944b8fd828871c3806825b"
+    }
+  ],
+  "finishedAt": "2026-11-08T13:45:39.176Z"
+}

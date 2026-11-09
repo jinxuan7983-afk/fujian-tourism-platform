@@ -1,0 +1,381 @@
+{
+  "at": "2026-10-21T15:29:40.299696+08:00",
+  "scope": "new real-resource baseline reconstruction, not lossless recovery; original data preserved",
+  "checks": [
+    {
+      "name": "严格限定项目独立目录与3307配置",
+      "passed": true
+    },
+    {
+      "name": "主项目离线且验证端口可用，未操作3306",
+      "passed": true
+    },
+    {
+      "name": "已有订单与微信密钥独立备份",
+      "passed": true
+    },
+    {
+      "name": "候选数据与媒体均为新目录",
+      "passed": true
+    },
+    {
+      "name": "新数据目录初始化成功",
+      "passed": true
+    },
+    {
+      "name": "SQL确认实际连接新候选目录",
+      "passed": true
+    },
+    {
+      "name": "V1至V10全迁移成功",
+      "passed": true
+    },
+    {
+      "name": "真实基线通过正常资源与上传接口写入",
+      "passed": true
+    },
+    {
+      "name": "27张表与交接真实资源基线逐项一致，无测试用户订单社区数据",
+      "passed": true,
+      "evidence": {
+        "scenic_spot": 11,
+        "scenic_category": 3,
+        "resource_tag": 4,
+        "hotel": 3,
+        "room_type": 6,
+        "room_inventory": 540,
+        "article": 2,
+        "activity": 2,
+        "scenic_audio": 3,
+        "file_asset": 14,
+        "admin_user": 1,
+        "app_user": 0,
+        "booking_order": 0,
+        "travel_note": 0,
+        "note_comment": 0,
+        "note_like": 0,
+        "scenic_favorite": 0,
+        "user_behavior": 0,
+        "ticket_product": 0
+      }
+    },
+    {
+      "name": "新库存无占用与销售且涵盖90天",
+      "passed": true
+    },
+    {
+      "name": "游客公开列表恰好为11个已确认真实景点",
+      "passed": true
+    },
+    {
+      "name": "空行为的推荐可用且来源为DISCOVERY",
+      "passed": true
+    },
+    {
+      "name": "社区公开列表为空",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 1",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 1",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 1",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 2",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 2",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 2",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 3",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 3",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 3",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 4",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 4",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 4",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 5",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 5",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 5",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 6",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 6",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 6",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 7",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 7",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 7",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 8",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 8",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 8",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 9",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 9",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 9",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 10",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 10",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 10",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 11",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 11",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 11",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 12",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 12",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 12",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 13",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 13",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 13",
+      "passed": true
+    },
+    {
+      "name": "媒体文件与元数据一致 14",
+      "passed": true
+    },
+    {
+      "name": "公开媒体链接属于本机候选服务 14",
+      "passed": true
+    },
+    {
+      "name": "签名媒体可读取 14",
+      "passed": true
+    },
+    {
+      "name": "原管理员口令可登录，统计为空订单且标记DEMO",
+      "passed": true
+    },
+    {
+      "name": "审计日志可分页查询",
+      "passed": true
+    },
+    {
+      "name": "27张表CHECK TABLE均OK",
+      "passed": true
+    },
+    {
+      "name": "新库逻辑备份成功",
+      "passed": true
+    },
+    {
+      "name": "逻辑备份恢复到新验证库后27张表数据摘要全部一致",
+      "passed": true
+    },
+    {
+      "name": "14个媒体与配置密钥已成套备份",
+      "passed": true
+    },
+    {
+      "name": "暂存后端与MySQL均已正常停止",
+      "passed": true
+    },
+    {
+      "name": "故障原目录逐文件保持不变",
+      "passed": true
+    },
+    {
+      "name": "运行配置在验证期间保持原样",
+      "passed": true
+    },
+    {
+      "name": "正常启动脚本成功启用新主库与后台",
+      "passed": true
+    },
+    {
+      "name": "正式项目服务可访问 http://127.0.0.1:8081/actuator/health",
+      "passed": true
+    },
+    {
+      "name": "正式项目服务可访问 http://127.0.0.1:5173/",
+      "passed": true
+    },
+    {
+      "name": "除数据目录指针外运行配置全部保留",
+      "passed": true
+    },
+    {
+      "name": "私有密钥文件保持不变 wechat.json",
+      "passed": true
+    },
+    {
+      "name": "私有密钥文件保持不变 order-keys.json",
+      "passed": true
+    },
+    {
+      "name": "私有密钥文件保持不变 map.json",
+      "passed": true
+    }
+  ],
+  "jarSha256": "7ca6a7cfd9b23bca4c00b5edad0273c7532a5b38622b99a54fa991fc47773d0a",
+  "counts": {
+    "activity": 2,
+    "admin_user": 1,
+    "app_user": 0,
+    "article": 2,
+    "auth_session": 1,
+    "booking_order": 0,
+    "file_asset": 14,
+    "flyway_schema_history": 10,
+    "hotel": 3,
+    "note_comment": 0,
+    "note_image": 0,
+    "note_like": 0,
+    "operation_log": 63,
+    "order_event": 0,
+    "order_inventory": 0,
+    "resource_tag": 4,
+    "room_inventory": 540,
+    "room_type": 6,
+    "scenic_audio": 3,
+    "scenic_category": 3,
+    "scenic_favorite": 0,
+    "scenic_spot": 11,
+    "scenic_tag": 16,
+    "ticket_inventory": 0,
+    "ticket_product": 0,
+    "travel_note": 0,
+    "user_behavior": 0
+  },
+  "media": {
+    "files": 14,
+    "bytes": 634817
+  },
+  "backupSha256": "9cda48caf777565e56863c615c9c5c6fc543f8331f381f3321d39089a377801c",
+  "restoredTableHashes": {
+    "activity": "80a27d94c2bfd9ae74376e4dd10c82be2dc17154c4cf8b6a3bd42eaab5065e5b",
+    "admin_user": "830278fc4eb59b85ce6203344276ee5e586d2453df11582033affbe648d68ec7",
+    "app_user": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "article": "affe447f1b4960882be9213f8aeb60e251b45cd1cbf08723cd95eee5a2265fe1",
+    "auth_session": "c001de3498efc0fd6934b66aa684b09a36515d205fdc001011decaedf7dc71e6",
+    "booking_order": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "file_asset": "4663bea890c8f55e1a957df43cd3f420a61d1f593bb252cb476275d1f9384606",
+    "flyway_schema_history": "e514ffe49d897d9b68230e581eb1222e0519669e673f66b4203493a187dd0654",
+    "hotel": "6c55ab9750fea17546dc465278bf0939c1985f2344a80d534ff42ed6639f4eb1",
+    "note_comment": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note_image": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note_like": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "operation_log": "53ed5d04cf80584146c6c9d3bd09a647de50357e1e6fcef292e679f9804d2c0d",
+    "order_event": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "order_inventory": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resource_tag": "9c781b99dc7e4153ff33da84ec752d0a3ad079bdb7f67b8365ebe511e07b9e32",
+    "room_inventory": "f8e8c52f0beb66c36b4cbf906a09f51f18a80353545db5424cdd309cdb647d40",
+    "room_type": "62ec6df559c7584fba68bf19889d8c72dc08153699207e752f306c2095a795ff",
+    "scenic_audio": "3309c3162a193c8d8b919df8b615d8d80fc6c71899ebd493cd813c85cd0b2083",
+    "scenic_category": "4f15b8f8f5280a153553d6a01cc2dfa48dcbeef9c69cb9909fa85357cbd714e2",
+    "scenic_favorite": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scenic_spot": "d53cd357ff5dae1ea4ebe80156ee36fe4ee7baae1a261f9c46e3dfb59478904f",
+    "scenic_tag": "06f56328bb06873ea39d955c0b6256d4917a22edbe67959dc5fb7338f4f0bfd6",
+    "ticket_inventory": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ticket_product": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "travel_note": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "user_behavior": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate": "C:\\Users\\15987\\AppData\\Local\\FujianTourismDev\\87f45bd7d60b\\mysql-data-baseline-20261021-152940",
+  "original": "C:\\Users\\15987\\AppData\\Local\\FujianTourismDev\\87f45bd7d60b\\mysql-data-rebuilt-20261019",
+  "privateBackup": "C:\\毕业设计\\福建文旅平台\\.local\\backup\\baseline-20261021-152940",
+  "validated": true,
+  "activated": true,
+  "complete": true
+}

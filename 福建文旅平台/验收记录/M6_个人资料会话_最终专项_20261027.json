@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-27T09:07:23.035339+08:00",
+  "scope": "VM client logic with controlled sessions/HTTP callbacks; not real WeChat or backend identity acceptance",
+  "sourceFiles": {
+    "miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "tests/mini-profile-session.test.cjs": "69a8ba5fff63ce025c1f663f03e82b4132b31f103dc3ee62705c89ce4401bf43",
+    "tests/package.json": "4f64d93762ef1ac19a4fa81b7ff9c1a511fe943f14acf84e9d2e5b9598415709"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-profile-session.test.cjs"
+  ],
+  "exitCode": 0,
+  "complete": true,
+  "output": "✔ A迟到的资料成功不能改写B会话或B页面 (102.2428ms)\n✔ 同一会话最新资料请求完成后，旧资料不能覆盖它 (2.0584ms)\n✔ 旧请求finally不能提前结束新资料请求的等待状态 (1.6569ms)\n✔ 退出后重新登录B，退出前的A资料不能复活 (2.4581ms)\n✔ A头像上传返回前已切换B，不能向B提交A的头像或昵称 (2.2042ms)\n✔ A资料保存的迟到成功不能写入B的缓存或页面 (1.8333ms)\n✔ A退出的迟到成功不能清除B会话或B资料 (2.0518ms)\n✔ A退出的迟到错误不能覆盖B页面 (2.027ms)\n✔ onHide后迟到资料不更新页面 (2.1831ms)\n✔ onUnload后迟到资料不更新页面 (1.6099ms)\n✔ 当前会话仍能加载资料保存昵称并正常退出 (1.6375ms)\n✔ 当前refresh返回401时退出登录并结束等待 (2.1486ms)\n✔ 当前save返回401时退出登录并结束等待 (1.4628ms)\n✔ 当前logout返回401时退出登录并结束等待 (1.557ms)\n✔ 旧A的refresh返回401不能清B或覆盖B错误状态 (2.5005ms)\n✔ 旧A的save返回401不能清B或覆盖B错误状态 (1.7087ms)\n✔ 旧A的logout返回401不能清B或覆盖B错误状态 (2.7137ms)\n✔ 同账号换新令牌后也丢弃旧令牌的资料响应 (1.7864ms)\n✔ 资料缓存写入也校验可选的原请求令牌 (1.37ms)\n✔ 同会话刷新保留未保存草稿，换身份清除昵称头像草稿 (1.8742ms)\n✔ 保存中隐藏再返回后可释放busy并衔接当前资料刷新 (1.793ms)\n✔ 头像保存于隐藏期间完成也会消费草稿，返回后改昵称不重复上传 (1.9394ms)\n✔ 明确退出期间旧请求401先清会话，退出成功仍递增草稿清理版本 (1.5633ms)\n✔ 旧A保存结束不能清除B正在保存的busy (2.6344ms)\nℹ tests 24\nℹ suites 0\nℹ pass 24\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 207.6174\n"
+}

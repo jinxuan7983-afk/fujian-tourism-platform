@@ -1,0 +1,70 @@
+{
+  "time": "2026-10-19T11:32:33.587927+08:00",
+  "scope": "用户要求重置admin及两位人工演示测试管理员，未修改普通微信身份或禁用的历史自动化夹具",
+  "accounts": [
+    "admin",
+    "m1_fixture_admin_a",
+    "m1_fixture_admin_b"
+  ],
+  "checks": [
+    {
+      "name": "admin旧会话失效",
+      "pass": true
+    },
+    {
+      "name": "admin新密码登录",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "admin身份核对",
+      "pass": true
+    },
+    {
+      "name": "admin验证会话退出",
+      "pass": true
+    },
+    {
+      "name": "admin退出后会话失效",
+      "pass": true
+    },
+    {
+      "name": "m1_fixture_admin_a新密码登录",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "m1_fixture_admin_a身份核对",
+      "pass": true
+    },
+    {
+      "name": "m1_fixture_admin_a验证会话退出",
+      "pass": true
+    },
+    {
+      "name": "m1_fixture_admin_a退出后会话失效",
+      "pass": true
+    },
+    {
+      "name": "m1_fixture_admin_b新密码登录",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "m1_fixture_admin_b身份核对",
+      "pass": true
+    },
+    {
+      "name": "m1_fixture_admin_b验证会话退出",
+      "pass": true
+    },
+    {
+      "name": "m1_fixture_admin_b退出后会话失效",
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "requestId": "local-reset-fce40f26622842b3ba67d9c5230915c9",
+  "note": "不记录密码哈希、旧密码或Token；对应旧会话已撤销，配置与本机账号说明已同步。"
+}

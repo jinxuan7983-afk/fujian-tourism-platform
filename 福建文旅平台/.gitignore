@@ -1,0 +1,11 @@
+.local/
+backend/target/
+admin/node_modules/
+tests/node_modules/
+admin/dist/
+miniprogram/project.private.config.json
+*.log
+.env.local
+__pycache__/
+*.pyc
+

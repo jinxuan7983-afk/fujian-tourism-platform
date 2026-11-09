@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "coordinateSystem": "GCJ02",
+  "coordinateSystemSource": "https://lbs.amap.com/faq/advisory/others/39838",
+  "purpose": "仅独立本机演示；真实名称资料与合成经营配置分开，非商业预订。",
+  "illustrations": [
+    "landscape.png",
+    "coast.png",
+    "heritage.png"
+  ],
+  "spots": [
+    {
+      "slug": "sanfang",
+      "name": "三坊七巷",
+      "city": "福州",
+      "address": "福州市鼓楼区南后街",
+      "latitude": 26.0806,
+      "longitude": 119.2965,
+      "summary": "由三条坊、七条巷组成的明清古建筑街区，被誉为“里坊制度活化石”和“明清建筑博物馆”。",
+      "description": "由三条坊、七条巷组成的明清古建筑街区，被誉为“里坊制度活化石”和“明清建筑博物馆”。",
+      "categoryId": "2",
+      "tagIds": [
+        "2",
+        "3"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "xihu",
+      "name": "福州西湖公园",
+      "city": "福州",
+      "address": "福州市鼓楼区湖滨路70号",
+      "latitude": 26.0908,
+      "longitude": 119.291,
+      "summary": "福州保留最完整的古典园林，开化、谢坪、窑角三座岛屿以桥堤相连。",
+      "description": "福州保留最完整的古典园林，开化、谢坪、窑角三座岛屿以桥堤相连。",
+      "categoryId": "1",
+      "tagIds": [
+        "1",
+        "4"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gulangyu",
+      "name": "鼓浪屿",
+      "city": "厦门",
+      "address": "厦门市思明区鼓浪屿街道",
+      "latitude": 24.4478,
+      "longitude": 118.0673,
+      "summary": "岛上禁行机动车，多国风格建筑沿山势分布，2017年列入世界文化遗产。",
+      "description": "岛上禁行机动车，多国风格建筑沿山势分布，2017年列入世界文化遗产。",
+      "categoryId": "2",
+      "tagIds": [
+        "3",
+        "1"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "xmu",
+      "name": "厦门大学",
+      "city": "厦门",
+      "address": "厦门市思明区思明南路422号",
+      "latitude": 24.4386,
+      "longitude": 118.0954,
+      "summary": "依山面海的校园，嘉庚建筑群以红砖白石、燕尾脊与西式柱廊相融。",
+      "description": "依山面海的校园，嘉庚建筑群以红砖白石、燕尾脊与西式柱廊相融。",
+      "categoryId": "2",
+      "tagIds": [
+        "4"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "qingyuan",
+      "name": "清源山",
+      "city": "泉州",
+      "address": "泉州市丰泽区清源山风景名胜区",
+      "latitude": 24.941,
+      "longitude": 118.578,
+      "summary": "泉州城北的道教名山，老君岩石造像为全国重点文物保护单位。",
+      "description": "泉州城北的道教名山，老君岩石造像为全国重点文物保护单位。",
+      "categoryId": "1",
+      "tagIds": [
+        "1",
+        "3"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tianluokeng",
+      "name": "田螺坑土楼群",
+      "city": "漳州",
+      "address": "漳州市南靖县书洋镇上坂村",
+      "latitude": 24.5774,
+      "longitude": 117.0621,
+      "summary": "由一座方楼、三座圆楼和一座椭圆楼组成的土楼群，俗称“四菜一汤”。",
+      "description": "由一座方楼、三座圆楼和一座椭圆楼组成的土楼群，俗称“四菜一汤”。",
+      "categoryId": "2",
+      "tagIds": [
+        "3"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "meizhou",
+      "name": "湄洲岛妈祖祖庙",
+      "city": "莆田",
+      "address": "莆田市秀屿区湄洲岛宫下村",
+      "latitude": 25.0897,
+      "longitude": 119.1108,
+      "summary": "妈祖信仰祖庭，依山面海，妈祖祭典列入国家级非物质文化遗产。",
+      "description": "妈祖信仰祖庭，依山面海，妈祖祭典列入国家级非物质文化遗产。",
+      "categoryId": "3",
+      "tagIds": [
+        "3"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dajinhu",
+      "name": "泰宁大金湖",
+      "city": "三明",
+      "address": "三明市泰宁县大金湖景区",
+      "latitude": 26.895,
+      "longitude": 117.118,
+      "summary": "丹霞地貌与湖泊相映，以水上丹霞、峡谷与岩穴文化为特色。",
+      "description": "丹霞地貌与湖泊相映，以水上丹霞、峡谷与岩穴文化为特色。",
+      "categoryId": "1",
+      "tagIds": [
+        "1"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wuyishan",
+      "name": "武夷山天游峰",
+      "city": "南平",
+      "address": "南平市武夷山市武夷山风景名胜区",
+      "latitude": 27.724,
+      "longitude": 117.679,
+      "summary": "武夷山九曲溪畔的观景高点，登顶可俯瞰群峰与九曲溪。",
+      "description": "武夷山九曲溪畔的观景高点，登顶可俯瞰群峰与九曲溪。",
+      "categoryId": "1",
+      "tagIds": [
+        "1",
+        "3"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hongkeng",
+      "name": "永定洪坑土楼群",
+      "city": "龙岩",
+      "address": "龙岩市永定区湖坑镇洪坑村",
+      "latitude": 24.658,
+      "longitude": 116.978,
+      "summary": "客家土楼聚落，振成楼、福裕楼、奎聚楼等沿溪而建。",
+      "description": "客家土楼聚落，振成楼、福裕楼、奎聚楼等沿溪而建。",
+      "categoryId": "2",
+      "tagIds": [
+        "3"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "taimushan",
+      "name": "太姥山",
+      "city": "宁德",
+      "address": "宁德市福鼎市太姥山镇",
+      "latitude": 27.074,
+      "longitude": 120.19,
+      "summary": "花岗岩峰林地貌，以“峰险、石奇、洞幽、雾幻”著称。",
+      "description": "花岗岩峰林地貌，以“峰险、石奇、洞幽、雾幻”著称。",
+      "categoryId": "1",
+      "tagIds": [
+        "1"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gushan",
+      "name": "鼓山旅游景区",
+      "city": "福州",
+      "address": "福州市晋安区福马路1000号",
+      "latitude": 26.053221,
+      "longitude": 119.37561,
+      "summary": "福州近郊的山地文化参观点。",
+      "description": "鼓山位于福州晋安，山地景观与寺院、摩崖等人文遗存相连。",
+      "categoryId": "1",
+      "tagIds": [
+        "1",
+        "2"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "鼓山旅游景区 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B024F05OS5"
+          },
+          {
+            "title": "鼓山旅游景区 官方公开资料",
+            "url": "https://lyj.fujian.gov.cn/bmsjk/fjmsq/202012/t20201209_5479139.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wushan",
+      "name": "乌山历史风貌区",
+      "city": "福州",
+      "address": "福州市鼓楼区乌山路116号",
+      "latitude": 26.075023,
+      "longitude": 119.295288,
+      "summary": "从城中山体了解福州历史风貌。",
+      "description": "乌山又称道山，历史风貌区内保留摩崖、古迹和园林空间。",
+      "categoryId": "2",
+      "tagIds": [
+        "2"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "乌山历史风貌区 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B024F0127D"
+          },
+          {
+            "title": "乌山历史风貌区 官方公开资料",
+            "url": "https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202406/t20240614_4843049.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "xichan",
+      "name": "西禅寺",
+      "city": "福州",
+      "address": "福州市鼓楼区工业路455号",
+      "latitude": 26.071711,
+      "longitude": 119.276006,
+      "summary": "福州市区的寺院文化参观点。",
+      "description": "西禅寺是福州寺院文化的参观点。游览时应尊重现场秩序与宗教礼仪。",
+      "categoryId": "2",
+      "tagIds": [
+        "2"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "西禅寺 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B024F03YOY"
+          },
+          {
+            "title": "西禅寺 官方公开资料",
+            "url": "https://wlt.fujian.gov.cn/wldt/btdt/202505/t20250528_6919014.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nanputuo",
+      "name": "南普陀寺",
+      "city": "厦门",
+      "address": "厦门市思明区思明南路515号",
+      "latitude": 24.442641,
+      "longitude": 118.097143,
+      "summary": "厦门思明区的寺院文化参观点。",
+      "description": "南普陀寺位于厦门思明区，可作为了解闽南寺院文化的参观点。参观安排以管理方公告为准。",
+      "categoryId": "2",
+      "tagIds": [
+        "4"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "南普陀寺 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B025003QZU"
+          },
+          {
+            "title": "南普陀寺 官方公开资料",
+            "url": "https://wlt.fujian.gov.cn/wldt/btdt/202505/t20250528_6919014.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hulishan",
+      "name": "胡里山炮台",
+      "city": "厦门",
+      "address": "厦门市思明区曾厝垵路2号",
+      "latitude": 24.429475,
+      "longitude": 118.106383,
+      "summary": "厦门海防历史主题参观点。",
+      "description": "胡里山炮台位于厦门思明区，适合结合海防历史主题阅读和参观。",
+      "categoryId": "2",
+      "tagIds": [
+        "4"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "胡里山炮台 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B025000BC5"
+          },
+          {
+            "title": "胡里山炮台 官方公开资料",
+            "url": "https://wlt.fujian.gov.cn/zwgk/wlyw/scglyw/201912/t20191231_5171437.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "botanical",
+      "name": "厦门市园林植物园",
+      "city": "厦门",
+      "address": "厦门市思明区虎园路25号",
+      "latitude": 24.447728,
+      "longitude": 118.109277,
+      "summary": "厦门城市植物景观参观点。",
+      "description": "厦门市园林植物园位于思明区，是认识植物和城市园林的参观点。预约、游览线路与开放安排以园方公告为准。",
+      "categoryId": "1",
+      "tagIds": [
+        "4"
+      ],
+      "illustration": "landscape.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "厦门市园林植物园 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B025003OPX"
+          },
+          {
+            "title": "厦门市园林植物园 官方公开资料",
+            "url": "https://ixm.xm.gov.cn/yyzx/202411/t20241106_97544.htm?type=web"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "aoyuan",
+      "name": "集美鳌园",
+      "city": "厦门",
+      "address": "厦门市集美区鳌园路24号嘉庚公园内",
+      "latitude": 24.565019,
+      "longitude": 118.107443,
+      "summary": "集美的嘉庚文化主题参观点。",
+      "description": "集美鳌园位于集美海滨，游览可结合周边嘉庚文化空间。坐标取鳌园参考点，未混用陈嘉庚纪念馆点位。",
+      "categoryId": "2",
+      "tagIds": [
+        "4"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "集美鳌园 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B02500UAQ0"
+          },
+          {
+            "title": "集美鳌园 官方公开资料",
+            "url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202201/t20220112_5814037.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "kaiyuan",
+      "name": "泉州开元寺",
+      "city": "泉州",
+      "address": "泉州市鲤城区西街176号",
+      "latitude": 24.914168,
+      "longitude": 118.585519,
+      "summary": "泉州古城的遗产文化参观点。",
+      "description": "泉州开元寺位于西街，可结合古城游览了解寺院建筑与泉州历史文化。",
+      "categoryId": "2",
+      "tagIds": [
+        "3"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "泉州开元寺 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B0253016EC"
+          },
+          {
+            "title": "泉州开元寺 官方公开资料",
+            "url": "https://www.quanzhou.gov.cn/zfb/xxgk/ztxxgk/ggwhty/whssml/202305/t20230516_2880608.htm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "luoyang",
+      "name": "洛阳桥",
+      "city": "泉州",
+      "address": "泉州市洛阳江下游古桥区域",
+      "latitude": 24.954189,
+      "longitude": 118.682668,
+      "summary": "泉州古桥与交通遗产参观点。",
+      "description": "洛阳桥横跨洛阳江，是了解泉州古代桥梁与交通文化的参观点。请按现场允许的游览范围通行。",
+      "categoryId": "2",
+      "tagIds": [
+        "3"
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口，未做重复偏移转换。",
+        "sources": [
+          {
+            "title": "洛阳桥 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B0253008FA"
+          },
+          {
+            "title": "洛阳桥 官方公开资料",
+            "url": "https://www.quanzhou.gov.cn/lyb/lysy/mnjz/200805/t20080514_3487.htm"
+          }
+        ]
+      }
+    }
+  ],
+  "hotels": [
+    {
+      "slug": "juchunyuan",
+      "name": "福州聚春园大酒店",
+      "city": "福州",
+      "address": "福州市鼓楼区东街2号",
+      "latitude": 26.0817,
+      "longitude": 119.3028,
+      "description": "本机演示资料沿用历史资源台账。",
+      "scenicSlug": "sanfang",
+      "rooms": [
+        {
+          "name": "DEMO·双床房",
+          "priceCents": 2400
+        },
+        {
+          "name": "DEMO·大床房",
+          "priceCents": 3600
+        }
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "xihu-hotel",
+      "name": "福州西湖大酒店",
+      "city": "福州",
+      "address": "福州市鼓楼区湖滨路158号",
+      "latitude": 26.0924,
+      "longitude": 119.2868,
+      "description": "本机演示资料沿用历史资源台账。",
+      "scenicSlug": "xihu",
+      "rooms": [
+        {
+          "name": "DEMO·双床房",
+          "priceCents": 2400
+        },
+        {
+          "name": "DEMO·大床房",
+          "priceCents": 3600
+        }
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "lujiang",
+      "name": "厦门鹭江宾馆",
+      "city": "厦门",
+      "address": "厦门市思明区鹭江道54号",
+      "latitude": 24.4545,
+      "longitude": 118.0778,
+      "description": "本机演示资料沿用历史资源台账。",
+      "scenicSlug": "gulangyu",
+      "rooms": [
+        {
+          "name": "DEMO·双床房",
+          "priceCents": 2400
+        },
+        {
+          "name": "DEMO·大床房",
+          "priceCents": 3600
+        }
+      ],
+      "illustration": "coast.png",
+      "provenance": {
+        "reviewState": "historical-baseline",
+        "reviewedOn": null,
+        "note": "沿用2026-10-20交接基线，本轮未重新核实资料及历史坐标。",
+        "sources": [
+          {
+            "title": "19_M4地图与音频实现与验收记录 §3",
+            "path": "../../../开发文档/19_M4地图与音频实现与验收记录.md"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "shangrila",
+      "name": "福州香格里拉",
+      "city": "福州",
+      "address": "福州市鼓楼区新权南路9号",
+      "latitude": 26.074321,
+      "longitude": 119.306145,
+      "description": "名称与地址按酒店品牌公开页面整理，地图位置采用高德参考点。",
+      "scenicSlug": "sanfang",
+      "rooms": [
+        {
+          "name": "DEMO·双床房",
+          "priceCents": 2400
+        },
+        {
+          "name": "DEMO·大床房",
+          "priceCents": 3600
+        }
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口。",
+        "sources": [
+          {
+            "title": "福州香格里拉 品牌地址说明",
+            "url": "https://www.shangri-la.com/cn/fuzhou/shangrila/about/map-directions/"
+          },
+          {
+            "title": "福州香格里拉 高德地点参考点",
+            "url": "https://ditu.amap.com/place/B024F01J4I"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "intercontinental",
+      "name": "福州世茂洲际酒店",
+      "city": "福州",
+      "address": "福州市台江区广达路108号",
+      "latitude": 26.068457,
+      "longitude": 119.306534,
+      "description": "名称与地址按酒店品牌公开页面整理，地图位置采用高德参考点。",
+      "scenicSlug": "sanfang",
+      "rooms": [
+        {
+          "name": "DEMO·双床房",
+          "priceCents": 2400
+        },
+        {
+          "name": "DEMO·大床房",
+          "priceCents": 3600
+        }
+      ],
+      "illustration": "heritage.png",
+      "provenance": {
+        "reviewState": "verified-public-source",
+        "reviewedOn": "2026-10-29",
+        "coordinateNote": "高德GCJ02地点参考点；非实测入口。",
+        "sources": [
+          {
+            "title": "福州世茂洲际酒店 品牌地址说明",
+            "url": "https://www.ihg.com/intercontinental/hotels/us/en/fuzhou/focha/hoteldetail/directions"
+          },
+          {
+            "title": "福州世茂洲际酒店 高德地点参考点",
+            "url": "https://www.amap.com/place/B024F0ZO42"
+          }
+        ]
+      }
+    }
+  ]
+}

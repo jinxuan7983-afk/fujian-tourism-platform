@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-29T09:37:34.759Z",
+  "demoRunId": "20261029T172708+0800-5ebde4b2",
+  "headless": true,
+  "operator": "Codex",
+  "firstHuman": false,
+  "scope": "Rendered Edge desktop workflow on isolated demo data; NOT novice-human or phone acceptance",
+  "sourceSha256": "cef1663c132502f5882631310c92792a3514eb15e4bcd05560e36372a2d65033",
+  "checks": [
+    {
+      "name": "后台正常账号表单登录并显示22条景点含2非公开样本",
+      "passed": true
+    },
+    {
+      "name": "酒店实际页面显示5家酒店和来源对应名称",
+      "passed": true
+    },
+    {
+      "name": "重新打开住宿订单显示已取消及原因（实际取消见03原件）",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_04_完整景点.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_04_五家酒店.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_04_后台取消住宿.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_04_失败现场.png"
+  ],
+  "pageErrors": [],
+  "complete": false,
+  "resumeAfterRecordedReviewAndCancel": true,
+  "browserVersion": "156.0.4314.50",
+  "failure": {
+    "stage": "stats",
+    "message": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+  },
+  "finishedAt": "2026-10-29T09:38:07.037Z"
+}

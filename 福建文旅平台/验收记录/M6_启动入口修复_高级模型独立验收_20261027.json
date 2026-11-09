@@ -1,0 +1,365 @@
+{
+  "complete": true,
+  "reviewedAt": "2026-10-27T17:05:38.093955+08:00",
+  "scope": "启动入口与物理数据库目录修复的独立只读源码/证据验收；无新的阻塞，不等同M6整体完成或全后端/性能重跑。",
+  "modelConfiguration": {
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "source": "调用方任务配置声明，未由运行时模型配置接口独立读取。"
+  },
+  "finalRuns": {
+    "BAT": "20261027T144717+0800-c556f1",
+    "isolatedSQL": "20261027T165812+0800-4f8aa8"
+  },
+  "checks": [
+    {
+      "name": "最终冻结源码与完成轮绑定",
+      "passed": true,
+      "evidence": "最终BAT c556f1及隔离4f8aa8的所有sourceFiles与当前原字节一致；已读审生产PS和三个测试，未发现剩余阻塞。"
+    },
+    {
+      "name": "根因与直接接回原物理目录有据",
+      "passed": true,
+      "evidence": "确认空且匹配exe/参数的11756正常关闭；备份manifest源目录与当前物理datadir一致，无回灌、密码重置、强杀或原目录清理。"
+    },
+    {
+      "name": "句柄物理路径及当前用户安装包根限制",
+      "passed": true,
+      "evidence": "请求及最终物理路径均按带分隔符项目hash根校验；只允许本用户Local和实际安装Codex包LocalCache，未安装相似目录拒绝。"
+    },
+    {
+      "name": "每库标记与既有目录防误初始化",
+      "passed": true,
+      "evidence": "旧全局标记不放行；已登记缺系统表拒绝；既有库缺新marker仅认证后登记；空root初始化只限本轮initialize-insecure成功的新库。"
+    },
+    {
+      "name": "同PID也校验进程账号schema自报路径",
+      "passed": true,
+      "evidence": "始终校验exe、no-defaults、端口、回环、datadir、pid-file，并用fujian_app连接指定schema核对@@port/@@datadir/@@pid_file，不靠PID/marker绕过。"
+    },
+    {
+      "name": "归属失败不被认证catch吞掉或触发DDL",
+      "passed": true,
+      "evidence": "认证catch外核父存活及UTC启动时间差≤1秒、父或合理直接子关系、父与监听完整参数；DDL前重查监听及同一归属。独立预审阻塞已修并重跑。"
+    },
+    {
+      "name": "十三种确定性故障注入正确分流",
+      "passed": true,
+      "evidence": "抽取实际生产post-listen块和ProcessIdentity；11种错误拒绝且不bootstrap，合法父/子2种允许。CIM/网络/认证为夹具，不算真实SQL场景。"
+    },
+    {
+      "name": "最终隔离MySQL十五项完成",
+      "passed": true,
+      "evidence": {
+        "runId": "20261027T165812+0800-4f8aa8",
+        "checks": 15,
+        "actualExit": "调用方记录76437/e0024d exit0；随机独立端口及ASCII目录，不写主库。"
+      }
+    },
+    {
+      "name": "错误账号与缺marker不改既有账号",
+      "passed": true,
+      "evidence": "真实同PID错密码拒绝、既有无marker只登记；账号摘要保持且实例可用，新库不被旧全局marker跳过。"
+    },
+    {
+      "name": "停止先核身份并正常确认退出",
+      "passed": true,
+      "evidence": "错datadir不能启动复用或停止既有实例；有效实例正常shutdown并确认监听退出，隔离端口释放；真实BAT另核系统3306保持。"
+    },
+    {
+      "name": "已有稳定JAR不按源码mtime自动重建",
+      "passed": true,
+      "evidence": "仅缺包或显式-Rebuild构建；mtime只提示；失败清理异常不覆盖最初启动错误。"
+    },
+    {
+      "name": "BAT原字节及普通桌面执行上下文保持",
+      "passed": true,
+      "evidence": "真实cmd /d /c执行，跨工作目录、-NoBrowser/FUJIAN_NO_PAUSE=1，三个命令均确认无包身份；不是物理鼠标双击。"
+    },
+    {
+      "name": "最终BAT十六项停启完整通过",
+      "passed": true,
+      "evidence": {
+        "runId": "20261027T144717+0800-c556f1",
+        "checks": 16,
+        "actualExit": "调用方记录68684/a414e4 exit0；重复启动复用PID且不构建，停止保留3306，冷启动两HTTP200和回环监听。"
+      }
+    },
+    {
+      "name": "稳定JAR与作者未完成源码分离",
+      "passed": true,
+      "evidence": {
+        "headFilesExact": 83,
+        "productionClassesExact": 90,
+        "jarSha256": "6efefa2a3ff0402ee2cbc779a02662ebfb4d2d71a98fdbbc8937389bb98e0428",
+        "scope": "Git f3999d1私有源码-DskipTests package；用户旧自动构建包原件保留，未声称全后端/性能重跑。"
+      }
+    },
+    {
+      "name": "接回时原主数据与上轮快照一致",
+      "passed": true,
+      "evidence": "接回时点27表结构及行摘要、106媒体、其余三配置完全一致，user_behavior=1；此时点与后续BAT窗口分别证明。"
+    },
+    {
+      "name": "最终两轮各自主状态前后完全相同",
+      "passed": true,
+      "evidence": [
+        {
+          "window": "BAT",
+          "equal": true,
+          "counts": {
+            "tables": 27,
+            "configs": 4,
+            "media": 106
+          }
+        },
+        {
+          "window": "SQL",
+          "equal": true,
+          "counts": {
+            "tables": 27,
+            "configs": 4,
+            "media": 106
+          }
+        }
+      ]
+    },
+    {
+      "name": "runtime仅两个路径字段获准改变",
+      "passed": true,
+      "evidence": {
+        "changedFields": [
+          "mysqlDataRoot",
+          "mysqlRuntime"
+        ],
+        "otherConfigBytesUnchanged": 3,
+        "note": "其他凭据字段和密钥配置保持；runtime序列化摘要允许变化，未输出秘密值。"
+      }
+    },
+    {
+      "name": "中间变化及两个证明窗口如实限定",
+      "passed": true,
+      "evidence": "中间admin_user摘要、auth_session 6→7、user_behavior 1→4无法归因；已在文档和本记录说明，不推定用户或代理行为。"
+    },
+    {
+      "name": "观察器和父子误拒诊断原件未改写",
+      "passed": true,
+      "evidence": "单对象、收尾路径、编码、父子误拒四轮均非完整通过；旧16/14完成轮只绑定旧源码，最终15/16另开重跑；辅助源码数量不作通过数。"
+    },
+    {
+      "name": "全部历史sourceFiles按原SHA闭合",
+      "passed": true,
+      "evidence": {
+        "reports": 8,
+        "sourceBindings": 63,
+        "rule": "当前文件或历史同SHA原字节快照，未以当前源码替代历史失败轮。"
+      }
+    },
+    {
+      "name": "关键文档和未完成任务边界一致",
+      "passed": true,
+      "evidence": "00/08/26/45/README一致；T29进行中、TC34部分覆盖，当前37直接7部分；手机、腾讯主路径、自然音频、首次使用者和论文暂缓保持。"
+    },
+    {
+      "name": "仅验收启动交付且不扩大执行范围",
+      "passed": true,
+      "evidence": "本次仅新增JSON；未启动服务、跑测试、连接数据库或修改生产/文档。作者NoteService/M5测试/新作者测试报告快照、backend/.idea和用户原改动不计本轮交付；父审另核白名单/敏感信息/链接/索引字节及提交后状态。"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "name": "两个窗口之间不证明连续零业务写入",
+      "evidence": [
+        {
+          "table": "admin_user",
+          "beforeRows": 1,
+          "afterRows": 1,
+          "changedFields": [
+            "rowSha256"
+          ]
+        },
+        {
+          "table": "auth_session",
+          "beforeRows": 6,
+          "afterRows": 7,
+          "changedFields": [
+            "ddlSha256",
+            "rowCount",
+            "rowSha256"
+          ]
+        },
+        {
+          "table": "user_behavior",
+          "beforeRows": 1,
+          "afterRows": 4,
+          "changedFields": [
+            "ddlSha256",
+            "rowCount",
+            "rowSha256"
+          ]
+        }
+      ],
+      "resolution": "45及本记录已明确两个独立快照范围；中间变化无法归因，不影响已证实的最终BAT轮内和隔离轮内保护结论。"
+    }
+  ],
+  "limitations": [
+    "15隔离项含13种工具故障注入聚合断言，16BAT项含工具/保护检查，不相加为业务场景。",
+    "实际cmd/BAT使用-NoBrowser/FUJIAN_NO_PAUSE=1，命令进程非打包上下文；不声称物理鼠标双击。",
+    "本次仅复核既有执行记录、源码和私有快照，无服务/测试/网络探测。",
+    "工作区作者补修未完成，当前37直接7部分和M6未完成边界保持。"
+  ],
+  "reviewedFilesSha256": {
+    "开发文档/.gitattributes": "3c513b4098a32d93e59c8c6c05f3e989104bd5664f73aba71975e2f50bb0c8a9",
+    "开发文档/00_文档导航与设计基线.md": "873022875a8db267ba169dbc0894c3de26dc0b009cb74a0fe6fc9f92d52519b5",
+    "开发文档/08_开发任务与验收清单.md": "0bc5a66f15750b3af3ea7c55629184e5127bcf697f4d84103ac4f77ecac2618b",
+    "开发文档/26_本机部署与运行说明.md": "317c58f964fdea2f9f1fc1afd75a1f5536e71058ddd8decb1a1d9b3c91745861",
+    "开发文档/45_启动入口与物理数据库目录修复验收.md": "7f16317448e679995bc8ec76ce49b9c739fe8af12245160c340a5481d904fff8",
+    "福建文旅平台/.local/backup/actual-main-20261024T235951+0800-29e60c06/manifest.json": "cb46c7798eddf0895d176e48c172487a4ec7eba85928147729248a15c382eb28",
+    "福建文旅平台/.local/community-detail-20261027T105051+0800-24ae914b/main-after-private.json": "8bb66469bd6978fa47a8aa351984ba783c3f5e98230118ecaf9a9b2b8fe3f650",
+    "福建文旅平台/.local/runtime.json": "6093ac04c8fa2fae50cb178800d60e52a7be8cc163110fe129a6cc23d44f5303",
+    "福建文旅平台/.local/startup-database-test-20261027T165812+0800-4f8aa8/main-after-private.json": "a54ec2f03c8eec5850a5c691430b1f17ae784f1ff2b7c25b05534ffaec13aacf",
+    "福建文旅平台/.local/startup-database-test-20261027T165812+0800-4f8aa8/main-before-private.json": "a54ec2f03c8eec5850a5c691430b1f17ae784f1ff2b7c25b05534ffaec13aacf",
+    "福建文旅平台/.local/startup-database-test-20261027T165812+0800-4f8aa8/ownership-private.log": "f7f43174d51119df09456f4b6165d673957b18d8df1a47f6f285ad535da0ea74",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/bat-first-result-private.json": "4d2fa8e4053015431b7000fb9818717ba243ae907cebf12247fe4e4e7d416566",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/bat-lifecycle-20261027T144717+0800-c556f1/bat-main-after-private.json": "a54ec2f03c8eec5850a5c691430b1f17ae784f1ff2b7c25b05534ffaec13aacf",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/bat-lifecycle-20261027T144717+0800-c556f1/bat-main-before-private.json": "a54ec2f03c8eec5850a5c691430b1f17ae784f1ff2b7c25b05534ffaec13aacf",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/bat-lifecycle-20261027T144717+0800-c556f1/repeat-source-newer-private.log": "dacc46e01d12790761d05a17e0483ad94a3f81b4be4c290dd1226791d76ffab7",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/bat-lifecycle-20261027T144717+0800-c556f1/restart-main-private.log": "5dbf8d0252dc385a5cddb9e2455d373eb74a55a191a51974d57d69b4b732e88b",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/bat-lifecycle-20261027T144717+0800-c556f1/stop-main-private.log": "69da42b4a6e8c66627f85b277a1df17007c0282d74bc4925076d3758e6abf71a",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build-private.log": "8d7b9f958cae72444b8f90e6c8bd7d521cd30ff18b8498bc333549fabd066907",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build-result-private.json": "bd20cc509789996b6f2470743a9a2e102ce1e600c47a97311104ce816526b411",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/.idea/.gitignore": "7ade64d47c121e7a8250564beeb6f0f521f2c27dc8e0ef4f3e11637453bec907",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/.idea/compiler.xml": "3115f8e82b6c9c3c09e33187c07db154c55444232db9b867ec71e67284794356",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/.idea/encodings.xml": "d2f61d3ce9654a13e858ce01d14cd0149cefcf814bc3133de4d5859f57451c66",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/.idea/jarRepositories.xml": "621c76f7e0f49133489d31a8ea1f1f7a744e2bc03067c9ebcf5506533ae9113b",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/.idea/misc.xml": "e43699ae9ab1ff66c73236ac267f0ccffdd28f7933102190c82e15e60a49ef88",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/pom.xml": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/Bootstrap.java": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/TourismApplication.java": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/BookingController.java": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/BookingTransactions.java": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/HotelController.java": "1927a85006a5bf2d19afa8b8051640667f76b687efc6363a9714968bfb01441e",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/HotelService.java": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/OrderJournal.java": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java": "b881e7a703f9a7aab15cf9e9b6ecfce998869faaf94b20630f66a76b73eb63c1",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/PhoneCipher.java": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/booking/TicketService.java": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java": "88d1e9c1ef432abcc9837351c1a8a3c19cdc126e91b4f1ec79f944e50d16a75e",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/catalog/Spot.java": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/common/Api.java": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/common/Audit.java": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/common/Errors.java": "7f8a0184303c3ace46d6bc439828261117feb46f4bfd9c3b50d76efa0e572936",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/common/Problem.java": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/community/CommunityController.java": "d6a2dcf88f89cdf3b4abcc0d4f45ad97919f745cdc280804e172b493132dd49d",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/community/NoteService.java": "8923b10527e31933b678ad8a505af1b52c6115b6accf567084a16a5a93fb62ed",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/content/ContentController.java": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/content/ContentService.java": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/content/RichText.java": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/geo/MapController.java": "b566fdb96e863161286c112ca7f67c7d3840730f8588d621ce17c6ca158ab9af",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/geo/MapService.java": "c325b3111069287da8c4dfd3be5e7f93601f13756ea607ea5846d021c8d4e0bb",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/media/AudioMeta.java": "253c803f609bc642474ac7a7ad16a1437e6c8cadbfc275d30f4131083f9e89f0",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java": "e0d5b2f8e49f1bf6fe4988d073a8c960582c08831e955e54458ade834e466efd",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/media/MediaController.java": "0997fc19e5396ca2edd46e6142726295cd4ca6f03a220e1c594b58f40f385a81",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/media/MediaService.java": "b6f9e2d3bcbe10362c87edeedbc1c8574444036b675466f7d0208829961b00b5",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationController.java": "f26e5ffebc0da4c3987b79d92bd0de66d29b0c7ee918045d3a705dcd80880f2c",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/stats/StatsController.java": "626c03a810df9b99eb4002508fcc97aed620a85ba6cd29a004cbe36a5fc163b2",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/stats/StatsService.java": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/application.yml": "939a8597ceb96ccfd97efaa2b3b4b7a9cc772b9b792386c359abdd94c5c473b3",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V10__analytics_indexes.sql": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V1__catalog.sql": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V2__media_cleanup.sql": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V3__wechat_identity.sql": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V4__admin_users.sql": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V5__content.sql": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V6__ticket_booking.sql": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V7__hotel_booking.sql": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V8__spot_audio.sql": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/main/resources/db/migration/V9__community.sql": "79334eadcd2f7d811190bd72645177c8c8f7b49fc4afd442c9265f5805948d6a",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/BehaviorTest.java": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/ContentTest.java": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M1ContractTest.java": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M2BookingTest.java": "e7659ca05fe84685fc2e91be08a44c3116b75b18cff495069f25a237afab4493",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M3HotelTest.java": "3bd77caee02fcac5336f3c549c193199f72b42b98254622b02d148478952c9d9",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M4MediaMapTest.java": "cbe03cf2c03bc74c3df809f9d6cf4f961e1b0cc03b29ef0be5007a3521b71111",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M5AnalyticsTest.java": "418f964b7431180993b195a5156c8fde9f73ed6c9bf8e3903253c949256326c1",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java": "1aa03de6b09a6cca1b9488aae91c576611d359e0cd62e57bf3415281a2c885cf",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/M6ContractMatrixTest.java": "e5a1d74f7036d1e19862a70103259a1df6db82db3a4a0fc5639f3b32069c3850",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/MediaCleanupTest.java": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/MediaScheduleTest.java": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/WechatUserTest.java": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/src/test/java/cn/fujian/tourism/auth/WechatClientTest.java": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/head-build/backend/target/tourism-0.1.0.jar": "6efefa2a3ff0402ee2cbc779a02662ebfb4d2d71a98fdbbc8937389bb98e0428",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/location-repair-private.json": "e235ddbfa746cc8fc966d2674b5c26a78cb0e87ce6b9191e3d7dfdfd7d360862",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/original-main-private.json": "e195d9a06a5695e4a9c1e08fad2a0e4f0a700371e6d8eb3b52fe43c0d5996acf",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/runtime-before-private.json": "15961763e09f6b30fb8b8a018422f55078f902959353befa8057c923f71fc719",
+    "福建文旅平台/.local/startup-repair-20261027T144717+0800/user-built-before.jar": "82a5c5789c4a49baee66da43b623094c59cab000d075d9431be894f524728835",
+    "福建文旅平台/README.md": "5ffdaff3b62d4e7e6617d2d0bca1321b1529288e96022544c8bc86348360e16e",
+    "福建文旅平台/backend/target/tourism-0.1.0.jar": "6efefa2a3ff0402ee2cbc779a02662ebfb4d2d71a98fdbbc8937389bb98e0428",
+    "福建文旅平台/scripts/.gitattributes": "7edb01b7a259641988ff28928042543f026fca07e1f478678205b6df329c1804",
+    "福建文旅平台/scripts/Database-Identity.ps1": "f08dd6eab3091aa765595b3bd0c49bc80797a48e3df4d7d3d5a446a85783b8ec",
+    "福建文旅平台/scripts/Database-Location.ps1": "3424a8ffd9e942c6d5d847e7556cbb6e2b6548b33ff61f8f22f2e31a5eb9cb45",
+    "福建文旅平台/scripts/Project-Common.ps1": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+    "福建文旅平台/scripts/Start-Database.ps1": "65ec1508a114de1ef9c33d22acdb4b4af899a6f13a1cfefa541f9338a76b67c6",
+    "福建文旅平台/scripts/Start-Project.ps1": "f3d65ea0113bfab006353cc2a7fa08cc2a98090d931d1c371c1f92e9d36e043a",
+    "福建文旅平台/scripts/Stop-Database.ps1": "48b91c3cfccdead54e0770eb01132a2b0a7ca1768cd560304240c4f3ecb1d242",
+    "福建文旅平台/scripts/Stop-Project.ps1": "926b60806f266d0ecbbad995e573fcffe428b28b66565520f9afeff2c4f8e118",
+    "福建文旅平台/scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "福建文旅平台/tests/.gitattributes": "1e656033babad351e45f8318af79a8298326f19a833023477ec259634b15c791",
+    "福建文旅平台/tests/startup_bat_regression.py": "1c300210e6841d8d654977d6c55707bb466dd7ae7c1d63b24e582857ac674417",
+    "福建文旅平台/tests/startup_database_ownership.ps1": "c16756996cbdd5e74ffe46e8ed1dd5389819845c175fcda334e1c58fd129b691",
+    "福建文旅平台/tests/startup_database_regression.py": "e4e4657ff4535e8c6237fa0be020124f0eb01ab2d2fe833baa85c141c066c9c6",
+    "福建文旅平台/tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "福建文旅平台/停止项目.bat": "5024941396b2fab29b216f2043627204d483f3d18f74b650910eab736c3628f9",
+    "福建文旅平台/启动项目.bat": "469f33e4f21d1f959a59c04d17c53ac360f5a8517427d9dde43cad9cd0ee76ce",
+    "福建文旅平台/验收记录/.gitattributes": "539ab429e2e077aea30eedf97f81c709d405a33b34dc9f833ac112766ebfd495",
+    "福建文旅平台/验收记录/M6_启动入口修复_BAT实测_20261027T144717+0800-a0c818.json": "2e42a4621dc6dfcc16539a1e11199d443177435b4eae582340645fc33259a202",
+    "福建文旅平台/验收记录/M6_启动入口修复_BAT实测_20261027T144717+0800-c556f1.json": "a6604b3ea165062cb521db5017782dc71dfc028e504f0f35a988360eb3a1f966",
+    "福建文旅平台/验收记录/M6_启动入口修复_BAT实测_20261027T144717+0800-f1fff3.json": "23bdcadd07deeb11778833aaff5191cc67ef9ad8bd9af4c832d5171ce0c448a3",
+    "福建文旅平台/验收记录/M6_启动入口修复_BAT实测_20261027T144717+0800.json": "0e0236ea48e4cd341664aad682bf5e35709491367038980b18a9c3860e4871dd",
+    "福建文旅平台/验收记录/M6_启动入口修复_隔离回归_20261027T151340+0800-bcee57.json": "50c6abc274e38aa949906dfc301cfd5d3d44e971ddc404a3f88ec50511ed128d",
+    "福建文旅平台/验收记录/M6_启动入口修复_隔离回归_20261027T165632+0800-ca3666.json": "e16dd218353feaea64728ebc1d69c5bfe85e987177b0ab038503319c96e13156",
+    "福建文旅平台/验收记录/M6_启动入口修复_隔离回归_20261027T165655+0800-603779.json": "65fa8a5f9fa524d1675f3ea94ea923b6d36c15b80c0092717bde4e59168a4795",
+    "福建文旅平台/验收记录/M6_启动入口修复_隔离回归_20261027T165812+0800-4f8aa8.json": "a7913296e6f70a7f7d5b67cb228bb14844130282feb0428c9cf0be7c6151d297",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_BAT收尾路径修正前_20261027/startup_bat_regression.py": "48a32757884fef9db92be195eabbe06bff4142b8772aacc5647f07251d444f20",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_BAT观察修正前_20261027/startup_bat_regression.py": "3317ab67babd120eb1b736c78b4e13de1a3e81ddd476d32b0d80e96b17f0bfc2",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_初始化归属加固前_20261027/Database-Identity.ps1": "0a2e2e1cad539b7bc23efbedd7ea8e8374aad4dd68ca844d0f5bdd4d7f0a429e",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_初始化归属加固前_20261027/Start-Database.ps1": "4ac154cb1d015f939afbe4b156c76c3121c543ef0653371820c470741a15a827",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_初始化归属加固前_20261027/startup_bat_regression.py": "1c300210e6841d8d654977d6c55707bb466dd7ae7c1d63b24e582857ac674417",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_初始化归属加固前_20261027/startup_database_regression.py": "44ed2d615a59f4afaffa66245e15b36874278f75ba97f815fa7407b411a2db4b",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_归属观察编码修正前_20261027/startup_database_ownership.ps1": "958442a1ff9948ef48a0a78747ad8bf6ce3cd54357ca574658f5eb1f9a81ff07",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_执行辅助_20261027/startup-build-head.py": "c896d7eea4717f4678972caf560f5bada8b35a0e9102a085f673b117f227e237",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_执行辅助_20261027/startup-credential-probe.py": "1448785d1b2f83e4c4ba7429cb8483b93812e2334a42a7778aa4c9fdc2368f21",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_执行辅助_20261027/startup-inspect.py": "1181f9976bfa4f6f23b7cda3aec9078328848885eb83e5ecd4fdccfa020e5810",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_执行辅助_20261027/startup-install-and-run.py": "472c1f76ecb0a78771e65fa52527c7fc13b9041271b7fd8844e885b1a77bb5a8",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_执行辅助_20261027/startup-locations.py": "a455186b7fd5dfdb4efca2adc4934a9584e9102c4c5cc32a91a6b434f9ddeeab",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_执行辅助_20261027/startup-use-original.py": "760a5320639549a6ec37d5da6dc937b2c05282042f6762b618f9480422045c3c",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_父子进程识别前_20261027/Database-Identity.ps1": "f08dd6eab3091aa765595b3bd0c49bc80797a48e3df4d7d3d5a446a85783b8ec",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_父子进程识别前_20261027/Start-Database.ps1": "ae464f34b3bf819a6844e2a111d662d9f3e9891597f795b049588b6a533953e6",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_父子进程识别前_20261027/startup_database_ownership.ps1": "9f5e091e50ee437e88857830c99f2d6864703effcb7bd01be59e1cf267d08337",
+    "福建文旅平台/验收记录/脚本快照/启动入口修复_父子进程识别前_20261027/startup_database_regression.py": "9daee74aeac20d7b911f373e659984aaaf8cc8487d574f5080b1846d5eae5a9a"
+  }
+}

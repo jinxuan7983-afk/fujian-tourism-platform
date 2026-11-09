@@ -1,0 +1,13 @@
+{
+  "time": "2026-10-18T14:04:28.090Z",
+  "scope": "T14原生微信开发工具页面，无微信或HTTP测试替身",
+  "checks": [
+    {
+      "name": "首页显示资讯与活动两个入口",
+      "pass": true
+    }
+  ],
+  "failure": "timeout waiting for automator response",
+  "passed": 1,
+  "total": 1
+}

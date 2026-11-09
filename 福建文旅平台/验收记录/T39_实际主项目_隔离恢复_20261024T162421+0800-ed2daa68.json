@@ -1,0 +1,154 @@
+{
+  "at": "2026-10-24T16:24:26.469960+08:00",
+  "runId": "20261024T162421+0800-ed2daa68",
+  "checks": [
+    {
+      "name": "actual_restore实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 16396,
+        "launcherPid": 27900,
+        "dbPort": 2421,
+        "backendPort": 18101
+      }
+    },
+    {
+      "name": "真实源数据库及两个主应用均停止，无法回源",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复启动前27表行数数据结构与真实备份一致",
+      "passed": true,
+      "evidence": {
+        "tables": 27
+      }
+    },
+    {
+      "name": "所有物理媒体及四配置逐字节恢复",
+      "passed": true,
+      "evidence": {
+        "mediaFiles": 106,
+        "configs": 4
+      }
+    },
+    {
+      "name": "恢复应用就绪时源三个端口仍关闭",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立API读出全部真实已发布资源 spots",
+      "passed": true,
+      "evidence": {
+        "published": 11
+      }
+    },
+    {
+      "name": "公开封面通过恢复API读取且字节SHA一致 spots",
+      "passed": true,
+      "evidence": {
+        "covers": 11
+      }
+    },
+    {
+      "name": "独立API读出全部真实已发布资源 hotels",
+      "passed": true,
+      "evidence": {
+        "published": 3
+      }
+    },
+    {
+      "name": "公开封面通过恢复API读取且字节SHA一致 hotels",
+      "passed": true,
+      "evidence": {
+        "covers": 3
+      }
+    },
+    {
+      "name": "独立API读出全部真实已发布资源 articles",
+      "passed": true,
+      "evidence": {
+        "published": 2
+      }
+    },
+    {
+      "name": "公开封面通过恢复API读取且字节SHA一致 articles",
+      "passed": true,
+      "evidence": {
+        "covers": 2
+      }
+    },
+    {
+      "name": "独立API读出全部真实已发布资源 activities",
+      "passed": true,
+      "evidence": {
+        "published": 2
+      }
+    },
+    {
+      "name": "恢复实例正常关库并释放两端口",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "complete": false,
+  "sourceSha256": "4836ce31eaef6b9c745d1d9ad0ef1e682a6babff8fbe128d18e21897afdc1f5b",
+  "scope": "restore of real local baseline, not synthetic orders or target deployment",
+  "restoredCounts": {
+    "activity": 2,
+    "admin_user": 1,
+    "app_user": 0,
+    "article": 2,
+    "auth_session": 6,
+    "booking_order": 0,
+    "file_asset": 14,
+    "flyway_schema_history": 10,
+    "hotel": 3,
+    "note_comment": 0,
+    "note_image": 0,
+    "note_like": 0,
+    "operation_log": 63,
+    "order_event": 0,
+    "order_inventory": 0,
+    "resource_tag": 4,
+    "room_inventory": 540,
+    "room_type": 6,
+    "scenic_audio": 3,
+    "scenic_category": 3,
+    "scenic_favorite": 0,
+    "scenic_spot": 11,
+    "scenic_tag": 16,
+    "ticket_inventory": 0,
+    "ticket_product": 0,
+    "travel_note": 0,
+    "user_behavior": 0
+  },
+  "tableFingerprintSha256": "b093e30e8ef566182008b00c77fd9b67b1d14013019480caecb6d09ceebf557f",
+  "restoreStatus": {
+    "status": "VERIFIED",
+    "stage": "COMPLETE",
+    "sourceManifestSha256": "8f09332fe3463fe6fbd5d359cc2b84788a6ce8fac98d0a4283aaafed59806f42",
+    "targetSchema": "t39_actual_restore",
+    "targetPort": 2421,
+    "equivalentDdlPresentationDifferences": {
+      "flyway_schema_history": {
+        "sourceRawSha256": "4784305c5f15b10d6e664cd8f7af05299ac3cef0ec74e8b203c6570bf091130b",
+        "restoredRawSha256": "595ed46b294082aaabea457b09648ab0a2a1ca9d5a28ea65ab7d6f235bff9b1d"
+      }
+    },
+    "tables": 27,
+    "contacts": 0
+  },
+  "environment": {
+    "dbPort": 2421,
+    "mysqlDataRoot": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\main-restore-20261024T162421+0800-ed2daa68\\actual_restore-data",
+    "schema": "t39_actual_restore",
+    "mysqlVersion": "26.7.0"
+  },
+  "failure": {
+    "type": "PermissionError",
+    "code": "OPERATION_FAILED"
+  },
+  "finishedAt": "2026-10-24T16:25:19.765542+08:00"
+}

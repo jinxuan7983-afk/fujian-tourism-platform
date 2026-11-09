@@ -1,0 +1,148 @@
+{
+  "serializedAt": "2026-10-23T06:25:33.438Z",
+  "scope": "snapshot from earlier official SDK page.data() after actual Windows map origin click; serialized after UI run, NOT an independent upstream replay",
+  "runId": "20261023T135547+0800-5d1d7802",
+  "route": {
+    "provider": "OSRM",
+    "mode": "WALKING",
+    "distanceMeters": 617,
+    "durationSeconds": 493,
+    "points": [
+      {
+        "latitude": 26.078389,
+        "longitude": 119.292521
+      },
+      {
+        "latitude": 26.078427,
+        "longitude": 119.292613
+      },
+      {
+        "latitude": 26.078581,
+        "longitude": 119.292861
+      },
+      {
+        "latitude": 26.078867,
+        "longitude": 119.29333
+      },
+      {
+        "latitude": 26.079187,
+        "longitude": 119.294271
+      },
+      {
+        "latitude": 26.079216,
+        "longitude": 119.294364
+      },
+      {
+        "latitude": 26.079227,
+        "longitude": 119.294399
+      },
+      {
+        "latitude": 26.079258,
+        "longitude": 119.294505
+      },
+      {
+        "latitude": 26.079287,
+        "longitude": 119.294605
+      },
+      {
+        "latitude": 26.079302,
+        "longitude": 119.294657
+      },
+      {
+        "latitude": 26.079525,
+        "longitude": 119.295432
+      },
+      {
+        "latitude": 26.080476,
+        "longitude": 119.295028
+      },
+      {
+        "latitude": 26.080713,
+        "longitude": 119.294937
+      },
+      {
+        "latitude": 26.080778,
+        "longitude": 119.29514
+      },
+      {
+        "latitude": 26.080841,
+        "longitude": 119.295341
+      },
+      {
+        "latitude": 26.080877,
+        "longitude": 119.295403
+      },
+      {
+        "latitude": 26.080929,
+        "longitude": 119.295485
+      },
+      {
+        "latitude": 26.08096,
+        "longitude": 119.295538
+      },
+      {
+        "latitude": 26.080994,
+        "longitude": 119.295603
+      },
+      {
+        "latitude": 26.081041,
+        "longitude": 119.295705
+      },
+      {
+        "latitude": 26.080989,
+        "longitude": 119.29572
+      },
+      {
+        "latitude": 26.081031,
+        "longitude": 119.295849
+      },
+      {
+        "latitude": 26.081005,
+        "longitude": 119.295861
+      },
+      {
+        "latitude": 26.081018,
+        "longitude": 119.295911
+      },
+      {
+        "latitude": 26.080948,
+        "longitude": 119.295944
+      },
+      {
+        "latitude": 26.081076,
+        "longitude": 119.296265
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "沿光禄坊前行",
+        "distanceMeters": 319
+      },
+      {
+        "instruction": "沿早题巷前行",
+        "distanceMeters": 141
+      },
+      {
+        "instruction": "沿大光里前行",
+        "distanceMeters": 85
+      },
+      {
+        "instruction": "沿丰井营巷前行",
+        "distanceMeters": 72
+      }
+    ],
+    "target": {
+      "latitude": 26.0806,
+      "name": "DEMO·坊巷风景",
+      "id": "1",
+      "longitude": 119.2965
+    }
+  },
+  "routeText": {
+    "distanceText": "617 米",
+    "durationText": "8 分钟",
+    "mode": "WALKING"
+  },
+  "routeNotice": "备用路线服务（OpenStreetMap），路线与耗时仅供参考",
+  "routeError": ""
+}

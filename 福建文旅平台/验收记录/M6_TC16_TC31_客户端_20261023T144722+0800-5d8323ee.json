@@ -1,0 +1,485 @@
+{
+  "at": "2026-10-23T06:47:59.236Z",
+  "runId": "20261023T144722+0800-5d8323ee",
+  "scope": "desktop official SDK + actual native controls; synthetic identities and isolated real backend; not phone or real WeChat login",
+  "driverSha256": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+  "checks": [
+    {
+      "name": "两份票提交前为2400分",
+      "passed": true
+    },
+    {
+      "name": "真实丢响应后表单进入不确定锁定",
+      "passed": true
+    },
+    {
+      "name": "联系人输入明确禁用",
+      "passed": true
+    },
+    {
+      "name": "不确定状态票数保持两份",
+      "passed": true
+    },
+    {
+      "name": "原生引擎实际连续进度超过600秒",
+      "passed": true
+    },
+    {
+      "name": "真实过期后原生引擎在658秒附近续播",
+      "passed": true
+    },
+    {
+      "name": "没有再次拖动时原生引擎继续增长",
+      "passed": false
+    },
+    {
+      "name": "恢复阶段先前原生样本660到670实际推进",
+      "passed": true
+    },
+    {
+      "name": "停用后尚未过期新链接也拒绝新媒体请求",
+      "passed": true
+    }
+  ],
+  "audioSamples": [
+    {
+      "at": "2026-10-23T06:48:12.075Z",
+      "monotonicMs": 2667515.3753,
+      "playing": false,
+      "currentTime": 0,
+      "duration": 0,
+      "percent": 0,
+      "notice": "",
+      "recovering": false,
+      "currentId": ""
+    },
+    {
+      "at": "2026-10-23T06:49:09.873Z",
+      "monotonicMs": 2725313.4078,
+      "playing": false,
+      "currentTime": 0,
+      "duration": 0,
+      "percent": 0,
+      "notice": "",
+      "recovering": false,
+      "currentId": ""
+    },
+    {
+      "at": "2026-10-23T06:49:18.453Z",
+      "monotonicMs": 2733893.086,
+      "playing": true,
+      "currentTime": 6,
+      "duration": 700,
+      "percent": 1,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:50:16.261Z",
+      "monotonicMs": 2791701.2909,
+      "playing": true,
+      "currentTime": 64,
+      "duration": 700,
+      "percent": 9,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:51:50.601Z",
+      "monotonicMs": 2886045.3173,
+      "playing": true,
+      "currentTime": 159,
+      "duration": 700,
+      "percent": 23,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:52:26.978Z",
+      "monotonicMs": 2922418.3346,
+      "playing": true,
+      "currentTime": 195,
+      "duration": 700,
+      "percent": 28,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:54:24.501Z",
+      "monotonicMs": 3039940.6017,
+      "playing": true,
+      "currentTime": 313,
+      "duration": 700,
+      "percent": 45,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:55:37.562Z",
+      "monotonicMs": 3113002.1363,
+      "playing": true,
+      "currentTime": 386,
+      "duration": 700,
+      "percent": 55,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:56:11.262Z",
+      "monotonicMs": 3146701.9443,
+      "playing": true,
+      "currentTime": 419,
+      "duration": 700,
+      "percent": 60,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:57:11.698Z",
+      "monotonicMs": 3207144.269,
+      "playing": true,
+      "currentTime": 480,
+      "duration": 700,
+      "percent": 69,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:58:10.327Z",
+      "monotonicMs": 3265773.0438,
+      "playing": true,
+      "currentTime": 538,
+      "duration": 700,
+      "percent": 77,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:59:14.445Z",
+      "monotonicMs": 3329885.3165,
+      "playing": true,
+      "currentTime": 602,
+      "duration": 700,
+      "percent": 86,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:59:24.601Z",
+      "monotonicMs": 3340040.9419,
+      "playing": true,
+      "currentTime": 613,
+      "duration": 700,
+      "percent": 88,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:59:48.658Z",
+      "monotonicMs": 3364098.0348,
+      "playing": true,
+      "currentTime": 659,
+      "duration": 700,
+      "percent": 94,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T07:00:17.837Z",
+      "monotonicMs": 3393277.6519,
+      "playing": false,
+      "currentTime": 0,
+      "duration": 700,
+      "percent": 0,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T07:00:26.349Z",
+      "monotonicMs": 3401789.3795,
+      "playing": true,
+      "currentTime": 660,
+      "duration": 700,
+      "percent": 94,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T07:00:35.989Z",
+      "monotonicMs": 3411429.2706,
+      "playing": true,
+      "currentTime": 670,
+      "duration": 700,
+      "percent": 96,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T07:01:06.674Z",
+      "monotonicMs": 3442114.1169,
+      "playing": false,
+      "currentTime": 0,
+      "duration": 700,
+      "percent": 0,
+      "notice": "已恢复播放",
+      "recovering": false,
+      "currentId": "2"
+    }
+  ],
+  "screenshots": [
+    "M6_TC31_真实进度起始_20261023T144722+0800-5d8323ee.png",
+    "M6_TC16_真实丢响应锁定_20261023T144722+0800-5d8323ee.png",
+    "M6_TC16_同号重试返回原单_20261023T144722+0800-5d8323ee.png",
+    "M6_TC31_六分钟真实进度_20261023T144722+0800-5d8323ee.png",
+    "M6_TC31_自然播放超过十分钟_20261023T144722+0800-5d8323ee.png",
+    "M6_TC31_过期后缓存拖动实际进度_20261023T144722+0800-5d8323ee.png",
+    "M6_TC31_换新签名恢复真实进度_20261023T144722+0800-5d8323ee.png"
+  ],
+  "observations": [
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:49:09.879Z",
+      "detail": null
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:49:18.457Z",
+      "detail": {
+        "currentTime": 6.629333333333333,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:50:16.269Z",
+      "detail": {
+        "currentTime": 64.44000000000001,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "orderRequestRetained",
+      "at": "2026-10-23T06:51:50.589Z",
+      "detail": {
+        "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+        "quantity": 2,
+        "amountCents": 2400
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:51:50.604Z",
+      "detail": {
+        "currentTime": 158.78133333333332,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:52:27.173Z",
+      "detail": {
+        "currentTime": 195.34133333333332,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:54:24.509Z",
+      "detail": {
+        "currentTime": 312.68,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "staleFixturePreparation",
+      "at": "2026-10-23T06:55:37.542Z",
+      "detail": {
+        "reason": "首个未经认证的旧项目请求曾被保存；用当前实际组件持有的原始描述符替换回放输入，envelope使用实时上游响应，exp/signature不变",
+        "count": 1,
+        "source": "read-only actual component audios + real live envelope; private only"
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:55:37.569Z",
+      "detail": {
+        "currentTime": 385.74133333333333,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:56:11.268Z",
+      "detail": {
+        "currentTime": 419.44,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:57:11.702Z",
+      "detail": {
+        "currentTime": 479.88,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "TC16FinalDatabaseProof",
+      "at": "2026-10-23T06:57:11.708Z",
+      "detail": {
+        "report": "M6_TC16_TC31_业务复核_20261023T144722+0800-5d8323ee.json",
+        "uniqueOrderChecks": 6,
+        "initialDiagnosticChecksRetained": 3
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:58:10.332Z",
+      "detail": {
+        "currentTime": 538.5093333333333,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:59:14.450Z",
+      "detail": {
+        "currentTime": 602.6213333333333,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "TC31Phase1",
+      "at": "2026-10-23T06:59:24.398Z",
+      "detail": {
+        "scope": "同一原生context自然连续播放超过600秒；旧流已完整缓存，未因签名到期中断"
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:59:24.606Z",
+      "detail": {
+        "currentTime": 612.7813333333334,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:59:48.663Z",
+      "detail": {
+        "currentTime": 679.6693333333334,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "TC31Phase2Preparation",
+      "at": "2026-10-23T06:59:50.211Z",
+      "detail": {
+        "scope": "新挂载组件，回放真实原始过期描述符，保留实时上游envelope，cacheProbe仅绕过IDE文件缓存；非同一旧缓存流自然中断"
+      }
+    },
+    {
+      "name": "TC31Phase2SeekRequested",
+      "at": "2026-10-23T07:00:17.826Z",
+      "detail": {
+        "percent": 94,
+        "targetSeconds": 658,
+        "method": "official SDK rendered slider change; no direct engine seek or state assignment"
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T07:00:17.840Z",
+      "detail": {
+        "currentTime": 0,
+        "duration": null,
+        "buffered": 0,
+        "paused": true
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T07:00:26.359Z",
+      "detail": {
+        "currentTime": 660.4293333333334,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T07:00:35.992Z",
+      "detail": {
+        "currentTime": 670.0586666666667,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": false
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T07:01:06.678Z",
+      "detail": {
+        "currentTime": 0,
+        "duration": 700.224,
+        "buffered": 700.224,
+        "paused": true
+      }
+    },
+    {
+      "name": "lateAdvanceSampleDiagnostic",
+      "at": "2026-10-23T07:01:35.422Z",
+      "detail": {
+        "reason": "后一次采样已超过700.224秒自然播放结束，不能用结束后0与670比较；原失败检查保留，以先前连续660.429→670.059样本复核"
+      }
+    },
+    {
+      "name": "disabledAudioRealRange",
+      "at": "2026-10-23T07:01:35.440Z",
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND"
+      }
+    }
+  ]
+}

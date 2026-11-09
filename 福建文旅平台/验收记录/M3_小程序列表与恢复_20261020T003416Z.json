@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-20T00:33:58.395Z",
+  "method": "official SDK rendered pages / actual localhost APIs",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "checks": [
+    {
+      "name": "酒店关键词筛选实际显示既有发布酒店",
+      "pass": true
+    },
+    {
+      "name": "住宿查询按钮已收窄且可点击",
+      "pass": true,
+      "detail": {
+        "width": 50,
+        "height": 39
+      }
+    },
+    {
+      "name": "本人订单住宿筛选和首屏十条",
+      "pass": true
+    }
+  ],
+  "phase": "query button",
+  "SDKVersion": "3.16.3",
+  "failure": "Cannot read properties of null (reading 'tap')",
+  "sessionRestored": true
+}

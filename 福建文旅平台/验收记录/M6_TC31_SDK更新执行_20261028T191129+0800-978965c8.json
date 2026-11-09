@@ -1,0 +1,18 @@
+{
+  "runId": "20261028T191129+0800-978965c8",
+  "at": "2026-10-28T11:13:56.165Z",
+  "scope": "single prerequisite recheck after SDK3.17.4 to3.17.5 update; not natural600s expiry acceptance",
+  "complete": true,
+  "scenarioPassed": false,
+  "driverSha256": "444e29c937a57ff48fc9567d472b9ebcc964d648e90e6767795902fae5b814cf",
+  "probeSha256": "bffc797057ed7128f9bc1aff55cc331a2067b5474fc99bb0da0bd83deaa4642e",
+  "cliExitCode": 0,
+  "readinessTimeouts": 0,
+  "SDKVersion": "3.17.5",
+  "probeExitCode": 1,
+  "probeFile": "M6_TC31_M4A能力探测_20261028T191129+0800-978965c8.json",
+  "probeReportSha256": "f5f6777fd7f0bf081d4e3aa2c1cf0198da3e587771604bc663bb80b7cb00cbfb",
+  "capabilityPassed": false,
+  "ownedWindowClosed": true,
+  "finishedAt": "2026-10-28T11:15:50.967Z"
+}

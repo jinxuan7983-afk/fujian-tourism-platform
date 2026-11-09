@@ -1,0 +1,54 @@
+{
+  "at": "2026-10-18T11:29:13.426Z",
+  "environment": "微信开发者工具模拟器",
+  "checks": [
+    {
+      "name": "探索按钮只占搜索框小部分且不超高",
+      "pass": true
+    },
+    {
+      "name": "缩小后的探索按钮可正常搜索",
+      "pass": true
+    },
+    {
+      "name": "分享按钮有足够文字高度且无上下内边距挤压",
+      "pass": true
+    },
+    {
+      "name": "分享文字水平及垂直居中",
+      "pass": true
+    }
+  ],
+  "screenshots": {
+    "home": "小程序按钮_首页_20261018T112913Z.png",
+    "detail": "小程序按钮_详情_20261018T112913Z.png"
+  },
+  "explore": {
+    "size": {
+      "width": 62,
+      "height": 33
+    },
+    "boxSize": {
+      "width": 352.3999938964844,
+      "height": 47
+    },
+    "display": "flex",
+    "align": "center",
+    "justify": "center",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+  },
+  "share": {
+    "size": {
+      "width": 184,
+      "height": 41
+    },
+    "display": "flex",
+    "align": "center",
+    "justify": "center",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "lineHeight": "18.2px",
+    "fontSize": "13px"
+  }
+}

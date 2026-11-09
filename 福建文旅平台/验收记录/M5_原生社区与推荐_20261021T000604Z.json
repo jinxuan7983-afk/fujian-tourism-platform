@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-21T00:06:04.712Z",
+  "method": "official SDK rendered pages, isolated copied project and actual HTTP backend",
+  "identityMode": "synthetic user in independent MySQL instance, no WeChat login claim",
+  "checks": [],
+  "phase": "launch",
+  "failure": "Failed to launch wechat web devTools, please make sure cliPath is correctly specified"
+}

@@ -1,0 +1,52 @@
+{
+  "runId": "20261027T092321+0800-3b688b87",
+  "at": "2026-10-27T01:23:28.379Z",
+  "complete": false,
+  "scope": "Official SDK rendered production profile, API and session; fictional fixture identities, real delayed HTTP; no wx.login, real backend identity or database acceptance",
+  "checks": [
+    {
+      "name": "官方CLI成功打开本轮副本",
+      "passed": true
+    }
+  ],
+  "requests": [],
+  "samples": [],
+  "screenshots": [],
+  "sourceFiles": {
+    "tests/profile_session_race.cjs": "92a51ae346f8048396832dc317cfadbfbef51398f6577b853c8d486c67a9c99c",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/app.wxss": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1"
+  },
+  "httpPort": 2416,
+  "automationPort": 2417,
+  "privateCopyFiles": {
+    "app.js": "2667fd12c8f1149a99654d0c450ee6d9192b5502f5485a242730df5cd8137d43",
+    "app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "project.config.json": "2a26774cf19e8e60d93f803de40e02baaa8633313ed6adadf3f488a6abff3169",
+    "utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "utils/session.js": "bc7e8277c0ecf5c7dc6898c82ea092a3863707ae39d5f15b397929c0c96d225c",
+    "pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321"
+  },
+  "appReadinessTimeouts": 0,
+  "failure": {
+    "name": "Error",
+    "message": "Connection closed, check if wechat web devTools is still running"
+  },
+  "ownedWindowClosed": false,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-27T01:23:39.942Z"
+}

@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-22T18:54:24.691200+08:00",
+  "primaryRuntime": {
+    "pythonExecutable": "C:\\Users\\15987\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "pythonVersion": "3.12.14",
+    "cryptography": "50.0.2",
+    "scope": "Root execution interpreter used for T39 driver, boundary tests and CLI checks; differs from PATH Python"
+  },
+  "requirementsSha256": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+  "testPortsReleased": {
+    "18091": true,
+    "18093": true,
+    "2874": true,
+    "2875": true
+  },
+  "mainHttpStatus": {
+    "8081": 200,
+    "5173": 200
+  },
+  "complete": true
+}

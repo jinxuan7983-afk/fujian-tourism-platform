@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-21T15:28:54.261232+08:00",
+  "scope": "new real-resource baseline reconstruction, not lossless recovery; original data preserved",
+  "checks": [
+    {
+      "name": "严格限定项目独立目录与3307配置",
+      "passed": true
+    },
+    {
+      "name": "主项目离线且验证端口可用，未操作3306",
+      "passed": true
+    },
+    {
+      "name": "已有订单与微信密钥独立备份",
+      "passed": true
+    },
+    {
+      "name": "候选数据与媒体均为新目录",
+      "passed": true
+    },
+    {
+      "name": "新数据目录初始化成功",
+      "passed": true
+    },
+    {
+      "name": "SQL确认实际连接新候选目录",
+      "passed": false
+    }
+  ],
+  "failure": "SQL确认实际连接新候选目录"
+}

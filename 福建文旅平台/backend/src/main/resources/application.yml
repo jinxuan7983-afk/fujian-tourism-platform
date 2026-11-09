@@ -1,0 +1,50 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8081}
+spring:
+  application:
+    name: fujian-tourism
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/fujian_tourism?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8}
+    username: ${DB_USER:fujian_app}
+    password: ${DB_PASSWORD}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      adjust-dates-to-context-time-zone: false
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  flyway:
+    enabled: true
+mybatis-flex:
+  global-config:
+    print-banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+app:
+  demo-payment-enabled: ${DEMO_PAYMENT_ENABLED:false}
+  order-phone-key: ${ORDER_PHONE_KEY:}
+  order-expiry-enabled: ${ORDER_EXPIRY_ENABLED:true}
+  wechat-app-id: ${WECHAT_APP_ID:}
+  wechat-app-secret: ${WECHAT_APP_SECRET:}
+  media-dir: ${MEDIA_DIR:./media}
+  media-secret: ${MEDIA_SECRET}
+  media-cleanup-enabled: ${MEDIA_CLEANUP_ENABLED:true}
+  bootstrap-admin: ${BOOTSTRAP_ADMIN:admin}
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:}
+  map-key: ${TENCENT_MAP_KEY:}
+  map-timeout-ms: ${TENCENT_MAP_TIMEOUT_MS:3000}
+  route-fallback-enabled: ${ROUTE_FALLBACK_ENABLED:true}
+  route-fallback-base: ${ROUTE_FALLBACK_BASE:https://routing.openstreetmap.de}
+  route-fallback-timeout-ms: ${ROUTE_FALLBACK_TIMEOUT_MS:5000}

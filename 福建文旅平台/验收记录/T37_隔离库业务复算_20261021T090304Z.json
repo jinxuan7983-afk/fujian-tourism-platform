@@ -1,0 +1,41 @@
+{
+  "scope": "isolated t37_e2e only",
+  "checks": [
+    {
+      "name": "两张演示订单均已取消",
+      "passed": true,
+      "expected": "2",
+      "actual": "2"
+    },
+    {
+      "name": "门票取消归还全部占用与已售",
+      "passed": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "name": "住宿取消归还两个日期全部占用与已售",
+      "passed": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "name": "订单三条日期明细全部释放",
+      "passed": true,
+      "expected": "3",
+      "actual": "3"
+    },
+    {
+      "name": "曾确认一张门票的演示金额为1200分",
+      "passed": true,
+      "expected": "1200",
+      "actual": "1200"
+    },
+    {
+      "name": "当前有效演示金额为零",
+      "passed": true,
+      "expected": "0",
+      "actual": "0"
+    }
+  ]
+}

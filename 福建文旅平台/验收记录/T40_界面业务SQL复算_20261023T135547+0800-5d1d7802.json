@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-23T14:18:33.625298+08:00",
+  "runId": "20261023T135547+0800-5d1d7802",
+  "scope": "read-only SQL recomputation after actual UI operations; isolated database only",
+  "sourceSha256": "49fdc461ed53877dedf2164fb16bef59bba0fd19d1b2dd90e77e1cfd07c709fd",
+  "checks": [
+    {
+      "name": "两张订单均已取消且总演示额6100分",
+      "passed": true,
+      "actual": "2\t2\t6100",
+      "expected": "2\t2\t6100"
+    },
+    {
+      "name": "门票1200分/住宿4900分两晚快照",
+      "passed": true,
+      "actual": "HOTEL:4900:1:2|TICKET:1200:1:0",
+      "expected": "HOTEL:4900:1:2|TICKET:1200:1:0"
+    },
+    {
+      "name": "三条库存明细均释放且逐单金额一致",
+      "passed": true,
+      "actual": "3\t3\t6100",
+      "expected": "3\t3\t6100"
+    },
+    {
+      "name": "两类全部日历无残留占用和已售",
+      "passed": true,
+      "actual": "0\t0",
+      "expected": "0\t0"
+    },
+    {
+      "name": "五条事件含后台取消及用户取消",
+      "passed": true,
+      "actual": "5\t2\t1\t1\t1",
+      "expected": "5\t2\t1\t1\t1"
+    },
+    {
+      "name": "曾确认1200分/当前有效0分与看板一致",
+      "passed": true,
+      "actual": "1200\t0",
+      "expected": "1200\t0"
+    },
+    {
+      "name": "游客A新游记发布v3而游客B预置稿待审v2",
+      "passed": true,
+      "actual": "1:PUBLISHED:3|2:PENDING:2",
+      "expected": "1:PUBLISHED:3|2:PENDING:2"
+    },
+    {
+      "name": "审核与后台取消写入管理审计",
+      "passed": true,
+      "actual": "1\t1",
+      "expected": "1\t1"
+    }
+  ]
+}

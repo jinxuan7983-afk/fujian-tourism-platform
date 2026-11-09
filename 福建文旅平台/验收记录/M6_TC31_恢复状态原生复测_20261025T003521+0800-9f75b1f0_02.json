@@ -1,0 +1,584 @@
+{
+  "runId": "20261025T003521+0800-9f75b1f0",
+  "at": "2026-10-24T16:41:41.904Z",
+  "scope": "native recovery notice after genuine TCP reset; not natural expiry, phone or real WeChat login",
+  "sourceSha256": "115e5173522edb4dd3bccd94c65b35a3516d12779b5cee3559c157afb4a13d50",
+  "checks": [
+    {
+      "name": "本轮18098隔离副本",
+      "passed": true
+    },
+    {
+      "name": "编译运行项目编号与本轮严格匹配",
+      "passed": true
+    },
+    {
+      "name": "本轮专属会话键确实由本轮演示入口写入",
+      "passed": true
+    },
+    {
+      "name": "只增被动真实事件观察器",
+      "passed": true
+    },
+    {
+      "name": "新链已到但未真实播放时保持等待提示",
+      "passed": true,
+      "evidence": {
+        "at": 1792860114354,
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "currentTime": 0,
+        "paused": true,
+        "playing": false,
+        "notice": "正在恢复播放…",
+        "recovering": false,
+        "events": [
+          {
+            "type": "error",
+            "at": 1792860114186,
+            "notice": "正在重新获取音频…"
+          }
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "at": 1792860113882,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "",
+      "recovering": false,
+      "events": []
+    },
+    {
+      "at": 1792860114039,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "",
+      "recovering": false,
+      "events": []
+    },
+    {
+      "at": 1792860114197,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在重新获取音频…",
+      "recovering": true,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860114354,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860114358,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860114525,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860114681,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860114836,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860114993,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860115150,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860115305,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860115460,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860115616,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860115775,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860115930,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860116085,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860116242,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860116411,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860116567,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860116723,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860116881,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117038,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117192,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117349,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117505,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117662,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117831,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860117990,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860118147,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    },
+    {
+      "at": 1792860118315,
+      "sameContext": true,
+      "alive": true,
+      "contextNull": false,
+      "currentTime": 0,
+      "paused": true,
+      "playing": false,
+      "notice": "正在恢复播放…",
+      "recovering": false,
+      "events": [
+        {
+          "type": "error",
+          "at": 1792860114186,
+          "notice": "正在重新获取音频…"
+        }
+      ]
+    }
+  ],
+  "complete": false,
+  "initialEventCount": 8,
+  "failure": {
+    "type": "Error",
+    "message": "Connection closed, check if wechat web devTools is still running"
+  },
+  "finalizationFailure": "Error",
+  "finishedAt": "2026-10-24T16:41:58.471Z"
+}

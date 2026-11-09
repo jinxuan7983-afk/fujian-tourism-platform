@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-27T10:44:36.046532+08:00",
+  "scope": "VM production page/API/session/community/behavior, controlled transport/storage/lifecycle; not backend or WeChat identity acceptance",
+  "sourceFiles": {
+    "miniprogram/pages/community/detail.js": "491fde62cb9bdd5904b621733062b76bc98f7637cafdebff1d3a42c6bbf3aebf",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "tests/mini-community-detail-race.test.cjs": "da83383d3b017d35f8e4787c2455b0ecd1d3cf95a790e7618ff429e3d9fa8cb5",
+    "tests/package.json": "b7f466f16ef9b2ff73288543b0a7ccfe06ee66cb969b6631afb3a5b05fecd028"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-community-detail-race.test.cjs"
+  ],
+  "exitCode": 0,
+  "complete": true,
+  "sourceFilesUnchanged": true,
+  "output": "✔ 较早详情成功不能在新404后复活正文和评论 (8.8644ms)\n✔ 较早404不能清空已经成功刷新的最新游记 (3.2114ms)\n✔ 详情刷新按最新请求保留正文及导航标题 (2.8696ms)\n✔ 换B身份后迟到A详情不覆盖B的点赞状态 (3.0938ms)\n✔ onHide后迟到详情不写页面或记录浏览 (2.8483ms)\n✔ onUnload后迟到详情不写页面或记录浏览 (3.5587ms)\n✔ 旧评论分页在新详情刷新开始后不能回填 (3.0378ms)\n✔ A点赞迟到失败不能覆盖B错误或提前清B忙状态 (2.9504ms)\n✔ A评论迟到失败不能覆盖B或清B发送状态 (3.0053ms)\n✔ 评论提交等待时继续输入，成功只消费原草稿 (3.0928ms)\n✔ 当前点赞成功后旧详情不滚回点赞结果 (2.8378ms)\n✔ 当前refresh遇401会结束等待并提示 (2.8181ms)\n✔ 当前toggleLike遇401会结束等待并提示 (2.7783ms)\n✔ 当前submitComment遇401会结束等待并提示 (2.8762ms)\n✔ 当前正常评论只清原输入且不直接公开，点赞和刷新仍可用 (3.9376ms)\n✔ 当前评论分页401清会话后结束等待并提示 (2.7148ms)\n✔ 同身份评论在隐藏时发送成功也消费原草稿，返回后可继续 (2.776ms)\n✔ 隐藏发送完成保留后来输入的新草稿 (2.6873ms)\n✔ 卸载后toggleLike成功或失败不再写页面或toast (5.4186ms)\n✔ 卸载后submitComment成功或失败不再写页面或toast (6.9714ms)\n✔ 首次资料未结束就换B，仍会为B补拉且忽略A结果 (2.3812ms)\n✔ 同用户换新token也拒绝旧个性化结果 (2.5153ms)\n✔ 旧A评论分页401不清B也不覆盖B公开评论 (2.4731ms)\n✔ 旧详情结束不提前清新详情loading (2.9927ms)\n✔ 游客点赞与评论均原路登录，不发业务变更 (2.7034ms)\n✔ 评论空白及超500字符不发请求，重复发送受抑制 (2.5698ms)\nℹ tests 26\nℹ suites 0\nℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 145.7159\n"
+}

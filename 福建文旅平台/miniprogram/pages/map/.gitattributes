@@ -1,0 +1,5 @@
+# Keep the exact map source bytes referenced by native acceptance records.
+.gitattributes -text whitespace=cr-at-eol
+index.js -text whitespace=cr-at-eol
+index.wxml -text whitespace=cr-at-eol
+index.wxss -text whitespace=cr-at-eol

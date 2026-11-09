@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-24T08:10:15.282607+08:00",
+  "runId": "20261024T080935+0800-1616f157",
+  "stage": "main_state before INSTANCE.start",
+  "outcome": "PREFLIGHT_ABORTED",
+  "sourceSha256": "6cfcc8c7e0641f9701ea092947b8c3739341d3d90935a29717cf43fadbdda0fb",
+  "reason": "Read-only main DB baseline unavailable; subsequent probe found3307/8081/5173 all absent",
+  "testServicesStarted": false,
+  "testDatabaseWrites": false,
+  "scope": "precondition failure, not compatibility test result"
+}

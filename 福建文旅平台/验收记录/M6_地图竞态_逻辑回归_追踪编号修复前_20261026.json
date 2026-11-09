@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-26T14:22:04.071393+08:00",
+  "scope": "controlled asynchronous map response regression, not real routing provider or phone acceptance",
+  "sourceFiles": {
+    "miniprogram/pages/map/index.js": "347ad97187ec9ccd89e0b1e994c0970be1377d5db9214fddd125886caf3a554e",
+    "miniprogram/utils/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "tests/mini-map-audio.test.cjs": "4d4d5265209c5ac720d159958add4e0833e0e46032d66245c75d7603fd91ead0"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-map-audio.test.cjs"
+  ],
+  "exitCode": 1,
+  "complete": false,
+  "output": "✔ 定位声明符合微信权限键约定，手动选点不强制获取位置 (2.8441ms)\n✔ 地图工具统一距离与时长单位，边界不出现负数或猜测 (0.3204ms)\n✔ 地图页按城市加载标注，超出上限时提示缩小范围 (4.0184ms)\n✔ 拒绝定位后仍可在地图手选起点，未选起点不发起路线请求 (1.2345ms)\n✔ 选择目标后规划路线显示距离耗时并绘制折线，失败时保留起终点 (1.1253ms)\n✔ 从景点详情进入导览时自动选中目标景点 (0.8851ms)\n✔ 首次进入地图等待列表后再选中景点，加载失败重试仍保留目标 (1.5111ms)\n✔ 城市筛选不包含详情目标时重新取全省列表，过期响应不能覆盖新目标 (0.9264ms)\n▶ 更换路线输入后，迟到的旧路线不能显示在新的选择下\n  ✔ 目标 (1.0326ms)\n  ✔ 起点 (0.9892ms)\n  ✔ 方式 (0.8517ms)\n  ✔ 清除目标 (1.2845ms)\n  ✔ 清除起点 (0.8687ms)\n  ✔ 城市 (0.8244ms)\n  ✔ 回到景点 (0.9657ms)\n✔ 更换路线输入后，迟到的旧路线不能显示在新的选择下 (7.4995ms)\n✔ 旧路线的失败不覆盖更换目标后的页面和追踪编号 (0.9333ms)\n✔ 输入改变后可立即重新规划，旧请求结束不清除新请求的等待状态 (0.9473ms)\n✖ 地图列表与路线错误分别保留追踪编号，修改路线不清除列表错误的编号 (1.6647ms)\n▶ 新路线先完成后，迟到的旧成功和旧失败都不能覆盖它\n  ✔ success (1.8108ms)\n  ✔ failure (0.9179ms)\n✔ 新路线先完成后，迟到的旧成功和旧失败都不能覆盖它 (2.9798ms)\n✔ 讲解面板只保留一个播放实例，切换讲解会停止上一段 (2.1653ms)\n✔ 播放时间更新进度，拖动与结束回到起点 (0.8004ms)\n✔ 重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功 (0.853ms)\n✔ 链接过期时重新取链并恢复进度，一次播放只自动恢复一次 (0.8045ms)\n✔ 讲解下架后停止恢复并清空当前讲解，退出页面释放实例 (1.3712ms)\n✔ 切换文字稿只展开当前条目，重复点击收起 (0.6901ms)\n✔ 地图页可把目标点交给微信内置地图，未选目标时只提示 (0.9133ms)\n✔ 景点与酒店详情都把坐标交给微信内置地图，不依赖路线服务 (1.3869ms)\n✔ 模拟器定位落在省外时不采用该点，提示手动选点 (0.8092ms)\n✔ 起点与目标相距过远时先拦截，不发起路线请求 (0.8004ms)\n✔ 备用路线源返回时提示 OpenStreetMap，正常路线不提示 (1.2538ms)\nℹ tests 33\nℹ suites 0\nℹ pass 32\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 99.5883\n\n✖ failing tests:\n\ntest at tests\\mini-map-audio.test.cjs:226:1\n✖ 地图列表与路线错误分别保留追踪编号，修改路线不清除列表错误的编号 (1.6647ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + undefined\n  - 'list-request'\n  \n      at TestContext.<anonymous> (C:\\毕业设计\\福建文旅平台\\tests\\mini-map-audio.test.cjs:234:10)\n      at async Test.run (node:internal/test_runner/test:1332:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: 'list-request',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

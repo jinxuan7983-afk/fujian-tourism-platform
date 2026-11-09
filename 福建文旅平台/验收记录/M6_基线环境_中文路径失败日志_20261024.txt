@@ -1,0 +1,10 @@
+2026-10-24T00:12:14.829545Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-10-24T00:12:15.034133Z 0 [System] [MY-010116] [Server] C:\ (mysqld 8.4.13) starting as process 21984
+2026-10-24T00:12:15.034139Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'
+2026-10-24T00:12:15.034190Z 0 [ERROR] [MY-010338] [Server] Can't find error-message file 'C:\share\english\errmsg.sys'. Check error-message file location and 'lc-messages-dir' configuration directive.
+2026-10-24T00:12:15.035018Z 0 [Warning] [MY-010091] [Server] Can't create test file C:\data\mysqld_tmp_file_case_insensitive_test.lower-test
+2026-10-24T00:12:15.035056Z 0 [Warning] [MY-010091] [Server] Can't create test file C:\data\mysqld_tmp_file_case_insensitive_test.lower-test
+2026-10-24T00:12:15.035115Z 0 [ERROR] [MY-013276] [Server] Failed to set datadir to 'C:\data\' (OS errno: 2 - No such file or directory)
+2026-10-24T00:12:15.035387Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-10-24T00:12:15.035727Z 0 [System] [MY-010910] [Server] C:\: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+2026-10-24T00:12:15.035728Z 0 [System] [MY-015016] [Server] MySQL Server - end.

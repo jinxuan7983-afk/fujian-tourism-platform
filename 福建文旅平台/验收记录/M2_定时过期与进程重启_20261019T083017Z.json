@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-19T08:30:17.394480+00:00",
+  "scope": "fresh isolated schema and child application processes; no production rows modified",
+  "identityMode": "synthetic database identity, not WeChat login",
+  "mockedBusinessApi": false,
+  "scheduledInitialDelayMs": 1000,
+  "scheduledDelayMs": 500,
+  "dbLockWaitSeconds": 1,
+  "checks": [
+    {
+      "name": "隔离端口可用且不会终止8081服务",
+      "pass": true,
+      "evidence": {
+        "port": 18082
+      }
+    },
+    {
+      "name": "空隔离库由当前JAR实际执行V1至V6迁移",
+      "pass": true
+    },
+    {
+      "name": "真实HTTP创建两单并分别占用两日期库存",
+      "pass": true
+    },
+    {
+      "name": "进程中断后数据库保留两单PENDING和HELD",
+      "pass": true
+    },
+    {
+      "name": "专用连接已持有第一日期库存锁",
+      "pass": true
+    },
+    {
+      "name": "第二进程确为新进程且首进程已退出",
+      "pass": true
+    },
+    {
+      "name": "实际定时器遇到第一单锁冲突后仍过期第二单",
+      "pass": true
+    },
+    {
+      "name": "锁故障期间第一单保持原子状态且库存未提前释放",
+      "pass": true
+    },
+    {
+      "name": "解除故障后下一轮真实扫描恢复第一单",
+      "pass": true
+    },
+    {
+      "name": "重复扫描只释放一次且事件为SYSTEM来源",
+      "pass": true
+    },
+    {
+      "name": "重启后原订单快照金额及联系人仍可授权读取",
+      "pass": true
+    }
+  ],
+  "complete": true,
+  "cleanup": {
+    "childProcessesStopped": true,
+    "isolatedSchemaRemoved": true,
+    "temporaryDbUserRemoved": true
+  }
+}

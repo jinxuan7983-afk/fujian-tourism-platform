@@ -1,0 +1,405 @@
+{
+  "executedAt": "2026-10-18T16:21:19.041803+08:00",
+  "scope": "管理员RESOURCE_IMAGE图片验收；不是完整T11或普通用户验收",
+  "checks": [
+    {
+      "name": "独立管理员1登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "80f34cfc-efe7-4e85-a120-bd3841cb15f3"
+    },
+    {
+      "name": "独立管理员2登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "33b9bcd2-e9ef-4ef0-8c00-842778a42e6f"
+    },
+    {
+      "name": "管理员上传合法PNG",
+      "pass": true,
+      "status": 201,
+      "requestId": "202f5c9b-72ad-4a87-9d08-ea307674941f"
+    },
+    {
+      "name": "PNG尺寸和类型由服务端提取",
+      "pass": true
+    },
+    {
+      "name": "匿名不能上传",
+      "pass": true,
+      "status": 401,
+      "requestId": "a74a6e62-10c2-4fca-9e77-7399d36ec542"
+    },
+    {
+      "name": "空文件返回参数错误",
+      "pass": true,
+      "status": 400,
+      "requestId": "6bfaf7b4-0001-4a0a-aa30-75b175a83c64"
+    },
+    {
+      "name": "文本伪装PNG拒绝",
+      "pass": true,
+      "status": 415,
+      "requestId": "2f5e35bf-3ccf-49f7-b4c4-b4e154d17bb6"
+    },
+    {
+      "name": "仅有IHDR的截断PNG拒绝",
+      "pass": true,
+      "status": 415,
+      "requestId": "27f00385-2b4b-400c-9caf-b0d805810d0a"
+    },
+    {
+      "name": "截断WebP拒绝",
+      "pass": true,
+      "status": 415,
+      "requestId": "1a383a12-e025-458e-bbcd-d72eda1e1e0c"
+    },
+    {
+      "name": "超过5MiB一字节拒绝",
+      "pass": true,
+      "status": 413,
+      "requestId": "f5cd4ced-c2d6-44d3-afaf-060137c658c5"
+    },
+    {
+      "name": "超出8000像素边长拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "1dc3158e-0749-4d04-ae43-7e28098cd10a"
+    },
+    {
+      "name": "管理员不能上传头像用途",
+      "pass": true,
+      "status": 400,
+      "requestId": "eee48c8c-cc03-4f72-aa20-5f26e84a64fc"
+    },
+    {
+      "name": "未知用途拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "cfc4a19b-d060-421e-9c57-66dd4c8edbc4"
+    },
+    {
+      "name": "SVG伪装图片拒绝",
+      "pass": true,
+      "status": 415,
+      "requestId": "15df45ee-fd14-4324-ae5b-ce9687d8c818"
+    },
+    {
+      "name": "动画WebP拒绝",
+      "pass": true,
+      "status": 415,
+      "requestId": "590defbb-0069-4974-b369-fbf71a136178"
+    },
+    {
+      "name": "失败上传不插入文件元数据",
+      "pass": true
+    },
+    {
+      "name": "正好5MiB合法图片允许",
+      "pass": true,
+      "status": 201,
+      "requestId": "683e7638-9357-4327-921b-3b4927a15d05"
+    },
+    {
+      "name": "5MiB元数据大小准确",
+      "pass": true
+    },
+    {
+      "name": "8000像素边长允许",
+      "pass": true,
+      "status": 201,
+      "requestId": "bc9baf68-c957-4ef6-a3bf-f9ab74c48112"
+    },
+    {
+      "name": "边长上限元数据准确",
+      "pass": true
+    },
+    {
+      "name": "真实JPEG上传",
+      "pass": true,
+      "status": 201,
+      "requestId": "7442d8a8-8dc3-4e36-acae-d15e46f2a7ae"
+    },
+    {
+      "name": "JPEG真实类型正确",
+      "pass": true
+    },
+    {
+      "name": "真实静态WebP上传",
+      "pass": true,
+      "status": 201,
+      "requestId": "d91a7ec1-79d9-41ea-824c-fed0ecebff4c"
+    },
+    {
+      "name": "WebP尺寸和类型正确",
+      "pass": true
+    },
+    {
+      "name": "原始文件名路径被清理",
+      "pass": true,
+      "status": 201,
+      "requestId": "23fcd81f-5f55-428e-af20-d4f672341687"
+    },
+    {
+      "name": "原始文件名只保留basename",
+      "pass": true
+    },
+    {
+      "name": "存储键由服务端生成",
+      "pass": true
+    },
+    {
+      "name": "管理员乙上传自己的图片",
+      "pass": true,
+      "status": 201,
+      "requestId": "089e4deb-795e-4df9-aa98-c1e32bd3f75a"
+    },
+    {
+      "name": "未公开图片匿名申请链接为404",
+      "pass": true,
+      "status": 404,
+      "requestId": "cd5fa326-4b3a-4786-8b52-7cb8a8bb3eff"
+    },
+    {
+      "name": "上传者私有签名可读",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "另一管理员按C02可申请私有预览",
+      "pass": true,
+      "status": 200,
+      "requestId": "297d927c-29fa-4861-b333-1a0601fd023a"
+    },
+    {
+      "name": "私有链接绑定申请管理员",
+      "pass": true
+    },
+    {
+      "name": "另一管理员获得的签名可读",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "不存在资产404",
+      "pass": true,
+      "status": 404,
+      "requestId": "d64f7da8-24b8-48f9-8fc3-603d46aebca8"
+    },
+    {
+      "name": "媒体签名篡改拒绝",
+      "pass": true,
+      "status": 403,
+      "requestId": "32c430b8-208a-4bf3-95c8-d63a47faae34"
+    },
+    {
+      "name": "媒体主体篡改拒绝",
+      "pass": true,
+      "status": 403,
+      "requestId": "2e3f90a8-5af4-4594-9e38-1380ef916898"
+    },
+    {
+      "name": "签名到期返回独立错误码",
+      "pass": true,
+      "status": 401,
+      "requestId": "fff2a4b8-b8eb-4952-af51-f5e3380c15cc"
+    },
+    {
+      "name": "图片签名到期不撤销业务会话",
+      "pass": true,
+      "status": 200,
+      "requestId": "e95866b9-f17a-4425-b91b-9ea1f3a980cc"
+    },
+    {
+      "name": "未知签名范围拒绝",
+      "pass": true,
+      "status": 403,
+      "requestId": "ed5e070d-726a-4064-9e1f-cd57c36f7b25"
+    },
+    {
+      "name": "读取合法景点分类",
+      "pass": true,
+      "status": 200,
+      "requestId": "03766dce-1b80-45fe-a4c8-30faefa0d31e"
+    },
+    {
+      "name": "乙不能绑定甲上传的图片",
+      "pass": true,
+      "status": 400,
+      "requestId": "84a457df-af08-40a3-bed8-eb89a4a1b253"
+    },
+    {
+      "name": "甲不能绑定乙上传的图片",
+      "pass": true,
+      "status": 400,
+      "requestId": "35f409c1-8dc4-4424-8461-e9d7278df5f7"
+    },
+    {
+      "name": "错误purpose不能绑定景点",
+      "pass": true,
+      "status": 400,
+      "requestId": "6ee6e397-0d98-4368-9a1d-06f2e7a05537"
+    },
+    {
+      "name": "错误真实类型不能绑定景点",
+      "pass": true,
+      "status": 400,
+      "requestId": "6058ada6-02e7-47d0-843d-e066943c1113"
+    },
+    {
+      "name": "本人PNG和WebP可绑定草稿",
+      "pass": true,
+      "status": 201,
+      "requestId": "b44e8dda-00f8-4cb0-ad54-d1bd8060e753"
+    },
+    {
+      "name": "管理员乙可维护景点的私有预览",
+      "pass": true,
+      "status": 200,
+      "requestId": "0b0ca2fe-fd2d-44fb-84ca-7598d72d47f6"
+    },
+    {
+      "name": "后台详情签名绑定当前查看者",
+      "pass": true
+    },
+    {
+      "name": "绑定后图片变ACTIVE",
+      "pass": true
+    },
+    {
+      "name": "草稿详情匿名不可见",
+      "pass": true,
+      "status": 404,
+      "requestId": "57236062-d28b-469f-b558-28be53a69883"
+    },
+    {
+      "name": "草稿图片仍不公开",
+      "pass": true,
+      "status": 404,
+      "requestId": "9c1a2afe-e502-43d1-bf32-4b7332b74889"
+    },
+    {
+      "name": "发布景点一",
+      "pass": true,
+      "status": 200,
+      "requestId": "6a67edc9-a555-4a06-8e2c-91bdef71e327"
+    },
+    {
+      "name": "同一图片可在本人另一景点引用",
+      "pass": true,
+      "status": 201,
+      "requestId": "82b5b10f-47da-404e-b402-53e1c6228bce"
+    },
+    {
+      "name": "发布景点二",
+      "pass": true,
+      "status": 200,
+      "requestId": "d5f50e59-7740-4793-a654-f0b148278725"
+    },
+    {
+      "name": "景点一公开详情",
+      "pass": true,
+      "status": 200,
+      "requestId": "6e5210b0-7f88-45d9-84df-264e007fed27"
+    },
+    {
+      "name": "景点二公开详情",
+      "pass": true,
+      "status": 200,
+      "requestId": "124ebda6-4188-4f86-9cff-64e988ad4fac"
+    },
+    {
+      "name": "公开图片字节类型与缓存策略正确",
+      "pass": true
+    },
+    {
+      "name": "公开相册WebP可读",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "下架景点一",
+      "pass": true,
+      "status": 200,
+      "requestId": "b8e4e2fd-363b-4c6a-98d6-84c84d6e08fd"
+    },
+    {
+      "name": "下架引用的旧链接失效",
+      "pass": true,
+      "status": 404,
+      "requestId": "7d8fb92c-69fb-4bf5-ad9b-3b83afbeb205"
+    },
+    {
+      "name": "其他公开引用的旧链接仍有效",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "C02仍能从其他公开引用取链接",
+      "pass": true,
+      "status": 200,
+      "requestId": "7b2d9b45-0c94-4366-8ab7-f74b20c5f651"
+    },
+    {
+      "name": "其他引用新签名可读",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "已发布景点替换原图片引用",
+      "pass": true,
+      "status": 200,
+      "requestId": "be425f31-50f0-4e68-8e61-3096f882a793"
+    },
+    {
+      "name": "图片引用被替换后旧链接失效",
+      "pass": true,
+      "status": 404,
+      "requestId": "a6ed4918-b1f9-4a24-af7f-3696eda4a1d5"
+    },
+    {
+      "name": "原图片没有公开引用后不能匿名申请",
+      "pass": true,
+      "status": 404,
+      "requestId": "5bfd8195-5107-4ba8-aa6d-ebb9c29b8ed5"
+    },
+    {
+      "name": "原图片所有者私有预览仍可读",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "测试景点二下架留存",
+      "pass": true,
+      "status": 200,
+      "requestId": "69d0b509-7d45-40aa-9061-3a35a331759c"
+    },
+    {
+      "name": "私有签名主体停用后拒绝",
+      "pass": true,
+      "status": 404,
+      "requestId": "deb82028-7f0c-42a2-a08a-21dba2b0ea7b"
+    },
+    {
+      "name": "另一启用管理员的独立签名仍有效",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    },
+    {
+      "name": "后台详情预览不受上传者停用影响",
+      "pass": true,
+      "status": 200,
+      "requestId": null
+    }
+  ],
+  "passed": 70,
+  "failed": 0,
+  "executionError": null
+}

@@ -1,0 +1,36 @@
+# These four deliverables have byte hashes in the T40 independent review.
+.gitattributes -text whitespace=cr-at-eol
+26_本机部署与运行说明.md -text whitespace=cr-at-eol
+27_用户与后台操作手册.md -text whitespace=cr-at-eol
+28_系统测试报告.md -text whitespace=cr-at-eol
+29_演示流程与可重置数据说明.md -text whitespace=cr-at-eol
+00_文档导航与设计基线.md -text whitespace=cr-at-eol
+08_开发任务与验收清单.md -text whitespace=cr-at-eol
+30_TC16丢响应与TC31自然到期补充验收.md -text whitespace=cr-at-eol
+31_TC31原生二次错误与离页释放补充验收.md -text whitespace=cr-at-eol
+32_Java17与MySQL8.4兼容及启动器修复验收.md -text whitespace=cr-at-eol
+33_T38基线版本全窗口性能补充验收.md -text whitespace=cr-at-eol
+34_T39实际主项目成套备份与恢复验收.md -text whitespace=cr-at-eol
+35_TC31限速诊断与播放恢复提示修复.md -text whitespace=cr-at-eol
+36_开题范围与实现逐项核对.md -text whitespace=cr-at-eol
+37_T39基线版本非空备份恢复补充验收.md -text whitespace=cr-at-eol
+01_软件需求规格说明书.md -text whitespace=cr-at-eol
+03_系统总体设计说明书.md -text whitespace=cr-at-eol
+38_本机交付范围与实际版本性能验收.md -text whitespace=cr-at-eol
+39_TC31真实M4A流式前置诊断.md -text whitespace=cr-at-eol
+43_个人资料会话隔离修复与验收.md -text whitespace=cr-at-eol
+44_游记详情异步竞态修复与验收.md -text whitespace=cr-at-eol
+45_启动入口与物理数据库目录修复验收.md -text whitespace=cr-at-eol
+46_游记作者草稿与重提流程修复验收.md -text whitespace=cr-at-eol
+27_用户与后台操作手册.md -text whitespace=cr-at-eol
+28_系统测试报告.md -text whitespace=cr-at-eol
+29_演示流程与可重置数据说明.md -text whitespace=cr-at-eol
+47_交付文档同步与外部条件复核.md -text whitespace=cr-at-eol
+
+48_Android首轮真机与本机图片适配.md -text whitespace=cr-at-eol
+
+49_Chrome与Edge后台兼容性补验.md -text whitespace=cr-at-eol
+50_完整演示资料包与代操作验收.md -text whitespace=cr-at-eol
+52_腾讯配额保存与主路径恢复验收.md -text whitespace=cr-at-eol
+53_导览地图与路线交互优化验收.md -text whitespace=cr-at-eol
+54_Android本地真机网络排查与启动入口.md -text whitespace=cr-at-eol

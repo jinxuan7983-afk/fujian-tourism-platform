@@ -1,0 +1,69 @@
+{
+  "time": "2026-10-19T05:05:51.669Z",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "wxApiMocked": false,
+  "httpMocked": false,
+  "checks": [
+    {
+      "name": "景点详情真实加载两种演示票种",
+      "pass": true
+    },
+    {
+      "name": "预订页编译及90天真实日历",
+      "pass": true
+    },
+    {
+      "name": "游客提交先进入登录页且保留预订返回目标",
+      "pass": true
+    },
+    {
+      "name": "取消登录保留联系人表单",
+      "pass": true
+    }
+  ],
+  "orders": [],
+  "rendering": [
+    {
+      "page": "pages/booking/index",
+      "selector": ".booking-primary",
+      "disabled": "false",
+      "offset": {
+        "left": 103.20000457763672,
+        "top": 577.6000366210938
+      },
+      "size": {
+        "width": 184,
+        "height": 44
+      }
+    }
+  ],
+  "SDKVersion": "3.16.3",
+  "modalDiagnostics": {
+    "nativeResponse": {},
+    "app": {
+      "route": "pages/booking/index",
+      "confirmationPending": false,
+      "requestPrepared": false,
+      "hasSession": true
+    }
+  },
+  "timeoutObserved": {
+    "page": "pages/booking/index",
+    "loading": false,
+    "submitting": false,
+    "error": "",
+    "priceNotice": "",
+    "uncertain": false,
+    "selected": {
+      "date": "2026-10-21",
+      "priceCents": 1600,
+      "availableCount": 60,
+      "saleStatus": "OPEN",
+      "bookable": true,
+      "priceText": "¥16.00"
+    },
+    "quantity": 2,
+    "amountText": "¥32.00"
+  },
+  "failure": "页面未就绪：pages/booking/index"
+}

@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-23T06:11:04.139Z",
+  "runId": "20261023T135547+0800-5d1d7802",
+  "scope": "actual browser login/moderation/analytics; independent synthetic data only",
+  "checks": [
+    {
+      "name": "本轮私有管理员凭证登录15179成功",
+      "passed": true
+    },
+    {
+      "name": "待审列表显示游客A新提交游记",
+      "passed": true
+    },
+    {
+      "name": "看板显示一单曾确认12元及当前有效12元并带DEMO",
+      "passed": true
+    },
+    {
+      "name": "后台操作日志包含游记审核记录",
+      "passed": true
+    },
+    {
+      "name": "后台取消已确认门票并显示释放明细和ADMIN事件",
+      "passed": true
+    },
+    {
+      "name": "取消后曾确认金额12元、当前有效金额0元",
+      "passed": true,
+      "evidence": {
+        "createdOrders": 2,
+        "everConfirmedOrders": 1,
+        "everConfirmedCents": 1200,
+        "currentEffectiveCents": 0
+      }
+    },
+    {
+      "name": "重新查询已发布列表，游客A手册游记持久状态为v3",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "T40_后台审核_20261023T135547+0800-5d1d7802.png",
+    "T40_确认后统计_20261023T135547+0800-5d1d7802.png",
+    "T40_取消后统计_20261023T135547+0800-5d1d7802.png",
+    "T40_游记发布持久态_20261023T135547+0800-5d1d7802.png"
+  ],
+  "finishedAt": "2026-10-23T06:17:40.200Z",
+  "previousObservation": {
+    "file": "T40_后台演示初次提示观察_20261023T135547+0800-5d1d7802.json",
+    "reason": "初次仅检测短暂“已通过并公开”toast，检测时已消失；原件保留。改为持久的已发布列表/v3与小程序公开态复核。"
+  }
+}

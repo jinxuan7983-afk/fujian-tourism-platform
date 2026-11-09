@@ -1,0 +1,252 @@
+{
+  "runId": "20261027T144717+0800-a0c818",
+  "at": "2026-10-27T16:40:12.217395+08:00",
+  "scope": "actual cmd/BAT, -NoBrowser and FUJIAN_NO_PAUSE=1; not a physical mouse double click",
+  "complete": true,
+  "checks": [
+    {
+      "name": "首次修复后实际BAT启动exit0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "运行包来自已验收Git源码并排除作者开发改动",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "90个生产class与作者修改前编译结果一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源码较新时重复启动BAT仍exit0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "重复启动复用同一组本项目进程",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源码更新仅提示而不自动构建",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "重复启动后三端本机回环且HTTP健康",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "停止BAT实际exit0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本项目三端停止且系统3306保留",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "冷启动BAT实际exit0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "冷启动后三端回环并HTTP健康",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际BAT命令进程为普通非打包桌面上下文",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "停启全过程主27表四配置106媒体保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "运行JAR保持且未发布作者未完成代码",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "配置已固定原物理数据库路径",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原运行配置仅两个路径字段改变",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "sourceFiles": {
+    "启动项目.bat": "469f33e4f21d1f959a59c04d17c53ac360f5a8517427d9dde43cad9cd0ee76ce",
+    "停止项目.bat": "5024941396b2fab29b216f2043627204d483f3d18f74b650910eab736c3628f9",
+    "scripts/Start-Project.ps1": "f3d65ea0113bfab006353cc2a7fa08cc2a98090d931d1c371c1f92e9d36e043a",
+    "scripts/Start-Database.ps1": "4ac154cb1d015f939afbe4b156c76c3121c543ef0653371820c470741a15a827",
+    "scripts/Stop-Project.ps1": "926b60806f266d0ecbbad995e573fcffe428b28b66565520f9afeff2c4f8e118",
+    "scripts/Stop-Database.ps1": "48b91c3cfccdead54e0770eb01132a2b0a7ca1768cd560304240c4f3ecb1d242",
+    "scripts/Database-Identity.ps1": "0a2e2e1cad539b7bc23efbedd7ea8e8374aad4dd68ca844d0f5bdd4d7f0a429e",
+    "scripts/Database-Location.ps1": "3424a8ffd9e942c6d5d847e7556cbb6e2b6548b33ff61f8f22f2e31a5eb9cb45",
+    "scripts/Project-Common.ps1": "6a11352a4180631c1d02e633551c9f6647f7476c25bcb02702fe88e0642ebe56",
+    "tests/startup_bat_regression.py": "1c300210e6841d8d654977d6c55707bb466dd7ae7c1d63b24e582857ac674417"
+  },
+  "mainClassHashes": {
+    "cn/fujian/tourism/auth/AuthController$Login.class": "7cc5cbea4949879a824e7189518905b9573d3d09a752c679c7066899b6e4fc8d",
+    "cn/fujian/tourism/auth/AuthController$PasswordChange.class": "faaa05e7ee68fcaa14e667ad1a2906736efb00da081f5fc3bc75e6fbe555257d",
+    "cn/fujian/tourism/auth/AuthController.class": "81b98e63047f33924e298e5948ce6b6088dc854c73458db8d9bbc2ec1f2abf40",
+    "cn/fujian/tourism/auth/AuthService$Identity.class": "fe48ae373d4c858650c528ee10a0bd3279a84507e883a98cefcc3ea8ef0794ff",
+    "cn/fujian/tourism/auth/AuthService.class": "f68a83e3fbd3cca4c76fb717570e3a0c44951f93d66e9fedf08804c1eab8e9a6",
+    "cn/fujian/tourism/auth/AuthWebConfiguration$1.class": "0b85d98adc40622694db2d1f2d2d47afd2b85ea184ce912cd9e3214fcfd1a72b",
+    "cn/fujian/tourism/auth/AuthWebConfiguration.class": "9b5cebce7fe9574b024734538203a2acb94c13f77b1399bba1f6d15bf2a21d54",
+    "cn/fujian/tourism/auth/WechatClient.class": "834e5a949937127360275343dd478b8e4eb6adc7f0a3bb9d9044ec6376c50f80",
+    "cn/fujian/tourism/auth/WechatGateway.class": "a1300abf85d47d1be0a52585f27f9abb6887697d8e303a2d6c129483a8c00d07",
+    "cn/fujian/tourism/auth/WechatUserController$ProfileWrite.class": "da6c1a5943abfe876ce14d9b71bbcc6bfd67c2b0d6895379f6b2d9692dd7e238",
+    "cn/fujian/tourism/auth/WechatUserController$WechatLogin.class": "2abdc0085b14d35bd3836b413c1afd59a41aa2b029a0061e654bc8f0251d6e3f",
+    "cn/fujian/tourism/auth/WechatUserController.class": "f15b5e8612e84d1638c7b8e6c8dbcae04904a4cc75b86c8306a49384b0b31d7b",
+    "cn/fujian/tourism/auth/WechatUserService.class": "e5c5645ac4df12d05f617d3617be198e6a243754265b5d4bafa622c1ce203298",
+    "cn/fujian/tourism/behavior/BehaviorController.class": "ac93c512cbaf2e65de10c14cfe648511d66124eee821f7d1da3b3c5db77b5256",
+    "cn/fujian/tourism/behavior/BehaviorService$Write.class": "a13430968026a9044b872fee910cea51c67c9a433c909a65387461fb65aa3128",
+    "cn/fujian/tourism/behavior/BehaviorService.class": "9ef5625febef0be7061a45dbde244b27c802e1a06dc95804e306562c58c0b9c6",
+    "cn/fujian/tourism/booking/BookingController.class": "a6fe3a773bcece23288f32fd1bde8e1ac53961389bd96f58a51b0abbcbf34214",
+    "cn/fujian/tourism/booking/BookingTransactions.class": "f3646c72365fb1ef2df068060d4cc4e8f3981e567f02ff20c6b59475b7c2d87f",
+    "cn/fujian/tourism/booking/HotelController.class": "537aebc2ce6a205e439bbdceee722a0d1dd9ee37ee79d0c8ccf8193ad03613ed",
+    "cn/fujian/tourism/booking/HotelService$1.class": "c971e1db06efe6af8fe0b28d6505eac98b66e5b437dc9a8f781e67aa26c75103",
+    "cn/fujian/tourism/booking/HotelService$HotelStatus.class": "c07546b15560c9b7646b6152f086e2c25b5f91c658e9dc0af72a3f3a5bc5a420",
+    "cn/fujian/tourism/booking/HotelService$HotelWrite.class": "67df6bef6b60cde0dcf060e1916448a8b0b839048c80ee9707e0bdfab9499e99",
+    "cn/fujian/tourism/booking/HotelService$RoomWrite.class": "16b48466d8d67c428b05496ddfb22aee593f0403e16d035b0a2e14299f6e3b30",
+    "cn/fujian/tourism/booking/HotelService.class": "da853aa2775557bc1fd553b7f585eb538cd73ec7b275e6f8ff61819c044e13c0",
+    "cn/fujian/tourism/booking/OrderExpiryService.class": "2b7de795d6f0bfb56197c16ab97bb551f7345a62dd09d40f7558cd0e5a226333",
+    "cn/fujian/tourism/booking/OrderJournal.class": "e12dfbad8fb069ff05c49d9a4141a93920ca06b979cbd017625dfccc7cc8174d",
+    "cn/fujian/tourism/booking/OrderService$1.class": "26460ebe71411cbaf5851390152d807551ab8762be3057569b786b282fbda61a",
+    "cn/fujian/tourism/booking/OrderService$CancelWrite.class": "addba03672dcd09f855919245cc64701b4da885df32105e785d5692521032c8a",
+    "cn/fujian/tourism/booking/OrderService$CompleteWrite.class": "a2c9822431f10d623367fa18d7f4a6e142e3884dc0aba1073a7b2565c445ba76",
+    "cn/fujian/tourism/booking/OrderService$Created.class": "8f28bf6037b27193aab1f44b58a674286c8409f6b11bf8a8c75605c52de8be7e",
+    "cn/fujian/tourism/booking/OrderService$OrderCreate.class": "0fe53b9fab7dd3850942d504eaec8f43daa6f0fd44ca7d6b4d2eff4ed31c3ab6",
+    "cn/fujian/tourism/booking/OrderService.class": "3384308a5f73f03c553c74e4457d794e1069603ceea2e9a61e84536657da12b3",
+    "cn/fujian/tourism/booking/PhoneCipher.class": "09a6c09222bdb546f18870c476bab16b426953ff122c32f7be1c601ef61eacd9",
+    "cn/fujian/tourism/booking/TicketService$CalendarWrite.class": "8f5cea5067c84c52bed149aa45fe463e36ab9aecc0ce79b420845f6eb9743f0f",
+    "cn/fujian/tourism/booking/TicketService$DayWrite.class": "351ad4ded2218be7f980d1f1915d96af70be92c6ec84f430e1dcecd13afcae14",
+    "cn/fujian/tourism/booking/TicketService$TicketWrite.class": "2245b1eaf9075dc9d50a1868a855a91b9cb59fecf2af978629de44ca4badda97",
+    "cn/fujian/tourism/booking/TicketService.class": "4a9c7bba3ad44cf8d6f70d5a92ef901f0bfd560bddcfc48b4f4960cfc2286c6f",
+    "cn/fujian/tourism/Bootstrap.class": "5459636685dc4050fa60ba19d8db170d9e3e9480df3eaf73b1bccd4b0419707c",
+    "cn/fujian/tourism/catalog/AudioController.class": "3aa476b4db1939f149a7fd86756f02a100d8c6a83d6207f75fc39f36f805c3a8",
+    "cn/fujian/tourism/catalog/AudioService$AudioWrite.class": "d99b9985dee0fc5769df5ca367959176832e620bf693f4985ab8d7a31044ba78",
+    "cn/fujian/tourism/catalog/AudioService.class": "127d6924c39ca5c4b87d14c1a0d6785ff58b0a77ab03cefa8353943a792b6d34",
+    "cn/fujian/tourism/catalog/CatalogController.class": "dbb81e529a27612c3080ca48ea7f56788f1aadb73e32ec9f922cb522fb1aafc8",
+    "cn/fujian/tourism/catalog/CatalogService$SpotWrite.class": "bcc3da0c4a1cf22723bac48d9380827618edfa68b8b580d322ccc7db9074906c",
+    "cn/fujian/tourism/catalog/CatalogService$StatusWrite.class": "4ea96f503f582cd185316139fd2e1600b7aa9a08104bc4e5341f85288814ce88",
+    "cn/fujian/tourism/catalog/CatalogService$TaxonomyWrite.class": "9df1adcbe4cc8f64602f3296477b9e3809b557b0f9414da7c6139bf624e61dbe",
+    "cn/fujian/tourism/catalog/CatalogService.class": "2a3267fa61da5b47ce13ef5aca5d2af16ddf28274ae267b2be6e61457dd85fc0",
+    "cn/fujian/tourism/catalog/Spot.class": "f10407eb2ae91c9b5ee6e87f62f061109427d7f644ef1257ad142bcfb3bda41e",
+    "cn/fujian/tourism/catalog/SpotMapper.class": "8a96716db4ccc07c3410cd58efff6643243c21380efcf42cdce8a83f93ce8cef",
+    "cn/fujian/tourism/catalog/table/SpotTableDef.class": "2faae02635488c8b5dbaf5b90283999efe18b333d2a66397c00ab960f221d122",
+    "cn/fujian/tourism/common/Api.class": "51410003e12adec2661d6f64aff659258c7ba18c00914f743a03817eac4926d7",
+    "cn/fujian/tourism/common/Audit.class": "629b920ed54f353581c5a66bbf0f7bb38df6300fc1e72256f657b918c415c5f6",
+    "cn/fujian/tourism/common/BusinessClock.class": "56b6732304ccce1686e05c17f7ee7920c421b67e086a0d292a4039993129a97a",
+    "cn/fujian/tourism/common/Errors.class": "3c6cda9bcd3766638d4ce1a8d2dea58d3cda2ccdd90429b6f5543f62520ee48a",
+    "cn/fujian/tourism/common/Problem.class": "1275c1470fd2bd8408ff3146cf36200e3d31b8cd3c3c58ec10bd73fb8181f41a",
+    "cn/fujian/tourism/common/RequestTrace.class": "94a20d2493bfcd81a408048c71c4a2df88144bdaa5b263b2f373ee1b7bfe6147",
+    "cn/fujian/tourism/community/CommunityController.class": "36835ef55aaa979060c44cf4122ff48a9676a120c717d3a90a9c67d686819d43",
+    "cn/fujian/tourism/community/NoteService$CommentWrite.class": "e1f45c85cfafacdce966f1c43ce4818e3173d0d4e30ec332ae4f2d07d87493cf",
+    "cn/fujian/tourism/community/NoteService$FavoriteWrite.class": "d501786048267eb9ac7951a3c6cf0e8b718d0bc50e403446a801b1a59052a908",
+    "cn/fujian/tourism/community/NoteService$HideWrite.class": "c91198ecf5c89739377ec6ab6a24469ff1ec7acdc157adb19e663ae249b4ffd8",
+    "cn/fujian/tourism/community/NoteService$LikeWrite.class": "0674185eb93e977635767a6b9adcade77116fa4e9294cec8c8e6b2933233c5dc",
+    "cn/fujian/tourism/community/NoteService$NoteWrite.class": "a6cdf039a99baaeafa59c47843214eedd124e1a94a94a156bdba392017c32498",
+    "cn/fujian/tourism/community/NoteService$ReviewWrite.class": "ec07d7a871ee8199e7f050dfaf0c77637f1fc7ecd6c6418216bb580171636019",
+    "cn/fujian/tourism/community/NoteService$SubmitWrite.class": "87b2490c54acdfa2854c9710d3d9a1ce10ee4a79be2ba36b12ec12833289d8f0",
+    "cn/fujian/tourism/community/NoteService$VersionWrite.class": "14f4d16f28bd6fc7998bdf797d197791952026ea4330caaa4d9a70dbc7d1a9f1",
+    "cn/fujian/tourism/community/NoteService.class": "6f0bfa941253fb872f3e5fcdf4524e8d99cc912c3577b44963b54d843659743e",
+    "cn/fujian/tourism/content/ContentController.class": "84ee950e0e8502356d2ebb5eb5b9b5a6f8ec63c5048224606fcaa34178bfb0f0",
+    "cn/fujian/tourism/content/ContentService$ActivityWrite.class": "e42eca19347f4816b32cbdd0974dddf0001afb369c969ad6710beca7ddd69dcc",
+    "cn/fujian/tourism/content/ContentService$ArticleWrite.class": "99faa0b32191e8f5e5974c786a288676469bc7462f011d32c64f59b4b07059ad",
+    "cn/fujian/tourism/content/ContentService.class": "5b652e0f1c320be8717c0d8ca5564299bbc5e18cab4b841541b91b5d51c83a3e",
+    "cn/fujian/tourism/content/RichText$Body.class": "549b15eb79b881aee36e3d9a8155d15548a9218c728774d287833b1f61822b16",
+    "cn/fujian/tourism/content/RichText.class": "472fc11e9cd50b628071b5457447fb988878e13c9a573413f07c702b42071a0d",
+    "cn/fujian/tourism/DatabaseConfiguration.class": "9fd092d551cc347bb783d53b018bee583faac55284a94ce6873a971949dc16f4",
+    "cn/fujian/tourism/geo/MapController.class": "c3867b78667861e8449566240afe543740c3f581216c564d71e2f36ac1a4321e",
+    "cn/fujian/tourism/geo/MapService.class": "baf7b882635b92769fd5a600647c0a965f6bf112458051eb272fe1f668c3b1f1",
+    "cn/fujian/tourism/media/AudioMeta$Box.class": "8b4864058ed2bd4af9ed6636068dc9b69151f0bef10f64612ab7278410cfdc34",
+    "cn/fujian/tourism/media/AudioMeta$Meta.class": "6b4de044fe2752086898c3a446b12f7b97ff1166e02b443128cccebc2f8ba856",
+    "cn/fujian/tourism/media/AudioMeta.class": "1c6abfc98fd16e95b555f9b7cbde90c16d0e36b126dcc346f7a05c3bfd8a9fb8",
+    "cn/fujian/tourism/media/MediaCleanupService.class": "69ad910f89f7a9690470e705b2068cc878c5b763735aedaf865612c04fca7add",
+    "cn/fujian/tourism/media/MediaController.class": "e8a01dcb9e7d8e403a98280753dbecea88a33e1d21a2f0143adf03371ecd60e3",
+    "cn/fujian/tourism/media/MediaService$BoundedInputStream.class": "112ec8a348350101b47879f946198713f7128b94ea21f15641dd3cde07b2d378",
+    "cn/fujian/tourism/media/MediaService.class": "e8b2625b7b5993a90099e715cbfa86feced535975bdd05e2b7cf9712ce62a258",
+    "cn/fujian/tourism/recommendation/RecommendationController.class": "bb68222eb9cb2314d12ae19e5c0da6f04a0e16c05882aefd84241e8d4ac11824",
+    "cn/fujian/tourism/recommendation/RecommendationService.class": "c5275a87e7cb12ce0ff85f909d9e42813a057435dc28bf7acc887ee0be08f925",
+    "cn/fujian/tourism/stats/StatsController.class": "e07b9fb8d1d4bc1db642aeec7e6c6a675d92834fdeb21f02a0aaa6b7115d2333",
+    "cn/fujian/tourism/stats/StatsService$Range.class": "2bbab6e32e4828c080f487d87dd2e35eb4c43d6f421db2cb98c87b197b8f60a8",
+    "cn/fujian/tourism/stats/StatsService.class": "bb15a622530984b26d08c5cda9b38534741a06602f6c31a233cf73a144e4d57c",
+    "cn/fujian/tourism/TourismApplication.class": "286fdc0f7d77e00671e2122f3dc786f5e5ff80c8e388dc788135b65e34fb7f06",
+    "cn/fujian/tourism/users/AdminUserController.class": "2f4ad5ec7718d450ecb9676b2baadc776c3adbff237d2d544b4084cf4bc76afb",
+    "cn/fujian/tourism/users/AdminUserService$StatusWrite.class": "f87630df5ffbffa7d1c679448b3ac417bf76ab81f898e7425f650393051435a9",
+    "cn/fujian/tourism/users/AdminUserService.class": "12e5052c83beeed8fc5b89eb0bc24505df9eaac387eb7bdf20ae6bbc36eb494e"
+  },
+  "executions": [
+    {
+      "label": "repeat-source-newer",
+      "exitCode": 0,
+      "cmdIdentity": {
+        "observed": true,
+        "packaged": false
+      }
+    },
+    {
+      "label": "stop-main",
+      "exitCode": 0,
+      "cmdIdentity": {
+        "observed": true,
+        "packaged": false
+      }
+    },
+    {
+      "label": "restart-main",
+      "exitCode": 0,
+      "cmdIdentity": {
+        "observed": true,
+        "packaged": false
+      }
+    }
+  ],
+  "mainCounts": {
+    "tables": 27,
+    "configs": 4,
+    "media": 106
+  },
+  "jarSha256": "6efefa2a3ff0402ee2cbc779a02662ebfb4d2d71a98fdbbc8937389bb98e0428",
+  "health": {
+    "8081": 200,
+    "5173": 200
+  },
+  "finalListeners": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 3306,
+      "OwningProcess": 8668
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 8081,
+      "OwningProcess": 2824
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5173,
+      "OwningProcess": 18576
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 3307,
+      "OwningProcess": 1872
+    }
+  ],
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-27T16:40:51.088229+08:00"
+}

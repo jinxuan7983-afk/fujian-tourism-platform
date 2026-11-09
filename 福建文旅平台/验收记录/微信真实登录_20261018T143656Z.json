@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-18T14:36:56.319Z",
+  "environment": "微信开发者工具wx.login与真实HTTP后端",
+  "mockedWechat": false,
+  "checks": [
+    {
+      "name": "真实wx.login返回可用code",
+      "pass": false
+    }
+  ],
+  "failure": "真实wx.login返回可用code"
+}

@@ -1,0 +1,39 @@
+{
+  "executedAt": "2026-10-18T16:10:26.397943+08:00",
+  "scope": "管理员RESOURCE_IMAGE图片验收修复前探针",
+  "checks": [
+    {
+      "name": "独立管理员1登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "7902fe3b-d9b6-4c08-8fba-9ada136c5213"
+    },
+    {
+      "name": "独立管理员2登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "90e07c98-f05a-4aa9-90a7-3dbf4d5ada9a"
+    },
+    {
+      "name": "管理员上传合法PNG",
+      "pass": true,
+      "status": 201,
+      "requestId": "d03ed9e1-578b-4c21-8fe2-145f36a5dc07"
+    },
+    {
+      "name": "仅有IHDR的截断PNG应拒绝",
+      "pass": false,
+      "status": 201,
+      "requestId": "6ed713c2-3fe4-43cd-8136-f83bee44b179"
+    },
+    {
+      "name": "另一管理员按C02可申请私有预览",
+      "pass": false,
+      "status": 400,
+      "requestId": "de54bff8-908b-4824-a8b1-ba1871d48254"
+    }
+  ],
+  "passed": 3,
+  "failed": 2,
+  "executionError": null
+}

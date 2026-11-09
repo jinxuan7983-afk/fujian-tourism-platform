@@ -1,0 +1,58 @@
+{
+  "runId": "20261023T144722+0800-5d8323ee",
+  "scope": "isolated HTTP/SQL; no phone or real WeChat identity claim",
+  "sourceSha256": "aec6c461bc19e2d6ea9c260bd041fe6da2149d3dcccd230903c0d5dd906867a4",
+  "checks": [
+    {
+      "at": "2026-10-23T14:54:24.325274+08:00",
+      "name": "首次确实提交201且未发送HTTP响应",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "committedOrderResponseDiscarded",
+          "at": "2026-10-23T14:51:37.515664+08:00",
+          "monotonic": 3753.64,
+          "upstreamStatus": 201,
+          "code": "OK",
+          "committedRowProof": [
+            "1",
+            "T9a579531b9c34fd1b40589853f8f6ee8",
+            "2",
+            "2400"
+          ],
+          "downstreamResponseBytes": 0,
+          "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+          "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+          "quantity": 2,
+          "amountCents": 2400
+        }
+      ]
+    },
+    {
+      "at": "2026-10-23T14:54:24.326288+08:00",
+      "name": "界面重试使用相同请求号及原始请求字节摘要",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "orderRetryForwarded",
+          "at": "2026-10-23T14:52:21.968640+08:00",
+          "monotonic": 3798.093,
+          "upstreamStatus": 200,
+          "code": "OK",
+          "returnedOrderNo": "T9a579531b9c34fd1b40589853f8f6ee8",
+          "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+          "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+          "quantity": 2,
+          "amountCents": 2400
+        }
+      ]
+    },
+    {
+      "at": "2026-10-23T14:54:24.327287+08:00",
+      "name": "重试200返回原订单号",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "observations": []
+}

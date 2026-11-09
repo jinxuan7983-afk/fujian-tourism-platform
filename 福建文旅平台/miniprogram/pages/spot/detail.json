@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "audio-panel": "/components/audio-panel/index"
+  }
+}

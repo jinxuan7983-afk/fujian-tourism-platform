@@ -1,0 +1,996 @@
+{
+  "runId": "20261027T111753+0800-8979d3be",
+  "at": "2026-10-27T11:17:53.362451+08:00",
+  "phase": "修复后",
+  "scope": "private source copy, real Spring proxy tests and owned MySQL; synthetic HTTP identities; no main business writes",
+  "complete": false,
+  "checks": [
+    {
+      "name": "noteauthor实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 21160,
+        "launcherPid": 9712,
+        "dbPort": 8592,
+        "backendPort": 8591
+      }
+    },
+    {
+      "name": "隔离真实Spring数据库测试通过且无跳过",
+      "passed": false,
+      "evidence": {
+        "tests": 150,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "sourceFiles": {
+    "tests/note_author_backend.py": "e0cd2b702d266782feadc33ddb1a3700d5b50936d87446784978ddd266e4dd1e",
+    "backend/pom.xml": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+    "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56",
+    "backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c",
+    "backend/src/main/java/cn/fujian/tourism/booking/BookingController.java": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840",
+    "backend/src/main/java/cn/fujian/tourism/booking/BookingTransactions.java": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72",
+    "backend/src/main/java/cn/fujian/tourism/booking/HotelController.java": "1927a85006a5bf2d19afa8b8051640667f76b687efc6363a9714968bfb01441e",
+    "backend/src/main/java/cn/fujian/tourism/booking/HotelService.java": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a",
+    "backend/src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1",
+    "backend/src/main/java/cn/fujian/tourism/booking/OrderJournal.java": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6",
+    "backend/src/main/java/cn/fujian/tourism/booking/OrderService.java": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0",
+    "backend/src/main/java/cn/fujian/tourism/booking/PhoneCipher.java": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa",
+    "backend/src/main/java/cn/fujian/tourism/booking/TicketService.java": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45",
+    "backend/src/main/java/cn/fujian/tourism/Bootstrap.java": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca",
+    "backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8",
+    "backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf",
+    "backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458",
+    "backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65",
+    "backend/src/main/java/cn/fujian/tourism/catalog/Spot.java": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e",
+    "backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4",
+    "backend/src/main/java/cn/fujian/tourism/common/Api.java": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150",
+    "backend/src/main/java/cn/fujian/tourism/common/Audit.java": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8",
+    "backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d",
+    "backend/src/main/java/cn/fujian/tourism/common/Errors.java": "7f8a0184303c3ace46d6bc439828261117feb46f4bfd9c3b50d76efa0e572936",
+    "backend/src/main/java/cn/fujian/tourism/common/Problem.java": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a",
+    "backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2",
+    "backend/src/main/java/cn/fujian/tourism/community/CommunityController.java": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041",
+    "backend/src/main/java/cn/fujian/tourism/community/NoteService.java": "5561afdfdc3b64cf4266471801c9e026914c7dc8f7fc5b9bca7e984bb49e1980",
+    "backend/src/main/java/cn/fujian/tourism/content/ContentController.java": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884",
+    "backend/src/main/java/cn/fujian/tourism/content/ContentService.java": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555",
+    "backend/src/main/java/cn/fujian/tourism/content/RichText.java": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29",
+    "backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa",
+    "backend/src/main/java/cn/fujian/tourism/geo/MapController.java": "b566fdb96e863161286c112ca7f67c7d3840730f8588d621ce17c6ca158ab9af",
+    "backend/src/main/java/cn/fujian/tourism/geo/MapService.java": "67a4fccd0dcdb3cccf8179d41d1346978391f13f73f4c58d8734502f40958e2a",
+    "backend/src/main/java/cn/fujian/tourism/media/AudioMeta.java": "253c803f609bc642474ac7a7ad16a1437e6c8cadbfc275d30f4131083f9e89f0",
+    "backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java": "5a24e2874eb5803eb1de822119684f280e6e1f7d9b64dbfa7e988a6d3111a547",
+    "backend/src/main/java/cn/fujian/tourism/media/MediaController.java": "0997fc19e5396ca2edd46e6142726295cd4ca6f03a220e1c594b58f40f385a81",
+    "backend/src/main/java/cn/fujian/tourism/media/MediaService.java": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681",
+    "backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationController.java": "f26e5ffebc0da4c3987b79d92bd0de66d29b0c7ee918045d3a705dcd80880f2c",
+    "backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587",
+    "backend/src/main/java/cn/fujian/tourism/stats/StatsController.java": "626c03a810df9b99eb4002508fcc97aed620a85ba6cd29a004cbe36a5fc163b2",
+    "backend/src/main/java/cn/fujian/tourism/stats/StatsService.java": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280",
+    "backend/src/main/java/cn/fujian/tourism/TourismApplication.java": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e",
+    "backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6",
+    "backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c",
+    "backend/src/main/resources/application.yml": "3f7531633edd4bc30e78848aede6a310a3fecfa5bdd3e33b1c13d3f3523dead4",
+    "backend/src/main/resources/db/migration/V10__analytics_indexes.sql": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76",
+    "backend/src/main/resources/db/migration/V1__catalog.sql": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80",
+    "backend/src/main/resources/db/migration/V2__media_cleanup.sql": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797",
+    "backend/src/main/resources/db/migration/V3__wechat_identity.sql": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825",
+    "backend/src/main/resources/db/migration/V4__admin_users.sql": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927",
+    "backend/src/main/resources/db/migration/V5__content.sql": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055",
+    "backend/src/main/resources/db/migration/V6__ticket_booking.sql": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a",
+    "backend/src/main/resources/db/migration/V7__hotel_booking.sql": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4",
+    "backend/src/main/resources/db/migration/V8__spot_audio.sql": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16",
+    "backend/src/main/resources/db/migration/V9__community.sql": "92ab59bc220ac07641a1317994e76a94dbf7d9ee957a614f4c8abb9714421bd8",
+    "backend/src/test/java/cn/fujian/tourism/AdminUserTest.java": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3",
+    "backend/src/test/java/cn/fujian/tourism/auth/WechatClientTest.java": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41",
+    "backend/src/test/java/cn/fujian/tourism/BehaviorTest.java": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd",
+    "backend/src/test/java/cn/fujian/tourism/ContentTest.java": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d",
+    "backend/src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968",
+    "backend/src/test/java/cn/fujian/tourism/M1ContractTest.java": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca",
+    "backend/src/test/java/cn/fujian/tourism/M2BookingTest.java": "d250c08f928d1f3c4126343c7ef4f40a8e5b7ce995e3d510cb177038ec6b1352",
+    "backend/src/test/java/cn/fujian/tourism/M3HotelTest.java": "b8eb4fc56fd38372359f78bc8044f185476839569dafa32c73fb92f923db9739",
+    "backend/src/test/java/cn/fujian/tourism/M4MediaMapTest.java": "fbbee3af3083c661976bf000d28a001acb8e8ad6e7b79f2c76488cb2a0a732f3",
+    "backend/src/test/java/cn/fujian/tourism/M5AnalyticsTest.java": "418f964b7431180993b195a5156c8fde9f73ed6c9bf8e3903253c949256326c1",
+    "backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java": "714b2e00e244c33a92aa905d893d3f3cb55dff690800a4f212f82ca2cc266133",
+    "backend/src/test/java/cn/fujian/tourism/M6ContractMatrixTest.java": "e5a1d74f7036d1e19862a70103259a1df6db82db3a4a0fc5639f3b32069c3850",
+    "backend/src/test/java/cn/fujian/tourism/MediaCleanupTest.java": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f",
+    "backend/src/test/java/cn/fujian/tourism/MediaScheduleTest.java": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675",
+    "backend/src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de",
+    "backend/src/test/java/cn/fujian/tourism/WechatUserTest.java": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3"
+  },
+  "mainJarBefore": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+  "privateBackendFiles": {
+    "pom.xml": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07",
+    "src/main/resources/application.yml": "3f7531633edd4bc30e78848aede6a310a3fecfa5bdd3e33b1c13d3f3523dead4",
+    "src/main/java/cn/fujian/tourism/Bootstrap.java": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca",
+    "src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa",
+    "src/main/java/cn/fujian/tourism/TourismApplication.java": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e",
+    "src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+    "src/main/java/cn/fujian/tourism/behavior/BehaviorController.java": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56",
+    "src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c",
+    "src/main/java/cn/fujian/tourism/booking/BookingController.java": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840",
+    "src/main/java/cn/fujian/tourism/booking/BookingTransactions.java": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72",
+    "src/main/java/cn/fujian/tourism/booking/HotelController.java": "1927a85006a5bf2d19afa8b8051640667f76b687efc6363a9714968bfb01441e",
+    "src/main/java/cn/fujian/tourism/booking/HotelService.java": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a",
+    "src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1",
+    "src/main/java/cn/fujian/tourism/booking/OrderJournal.java": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6",
+    "src/main/java/cn/fujian/tourism/booking/OrderService.java": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0",
+    "src/main/java/cn/fujian/tourism/booking/PhoneCipher.java": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa",
+    "src/main/java/cn/fujian/tourism/booking/TicketService.java": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45",
+    "src/main/java/cn/fujian/tourism/catalog/AudioController.java": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8",
+    "src/main/java/cn/fujian/tourism/catalog/AudioService.java": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf",
+    "src/main/java/cn/fujian/tourism/catalog/CatalogController.java": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458",
+    "src/main/java/cn/fujian/tourism/catalog/CatalogService.java": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65",
+    "src/main/java/cn/fujian/tourism/catalog/Spot.java": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e",
+    "src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4",
+    "src/main/java/cn/fujian/tourism/common/Api.java": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150",
+    "src/main/java/cn/fujian/tourism/common/Audit.java": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8",
+    "src/main/java/cn/fujian/tourism/common/BusinessClock.java": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d",
+    "src/main/java/cn/fujian/tourism/common/Errors.java": "7f8a0184303c3ace46d6bc439828261117feb46f4bfd9c3b50d76efa0e572936",
+    "src/main/java/cn/fujian/tourism/common/Problem.java": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a",
+    "src/main/java/cn/fujian/tourism/common/RequestTrace.java": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2",
+    "src/main/java/cn/fujian/tourism/community/CommunityController.java": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041",
+    "src/main/java/cn/fujian/tourism/community/NoteService.java": "5561afdfdc3b64cf4266471801c9e026914c7dc8f7fc5b9bca7e984bb49e1980",
+    "src/main/java/cn/fujian/tourism/content/ContentController.java": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884",
+    "src/main/java/cn/fujian/tourism/content/ContentService.java": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555",
+    "src/main/java/cn/fujian/tourism/content/RichText.java": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29",
+    "src/main/java/cn/fujian/tourism/geo/MapController.java": "b566fdb96e863161286c112ca7f67c7d3840730f8588d621ce17c6ca158ab9af",
+    "src/main/java/cn/fujian/tourism/geo/MapService.java": "67a4fccd0dcdb3cccf8179d41d1346978391f13f73f4c58d8734502f40958e2a",
+    "src/main/java/cn/fujian/tourism/media/AudioMeta.java": "253c803f609bc642474ac7a7ad16a1437e6c8cadbfc275d30f4131083f9e89f0",
+    "src/main/java/cn/fujian/tourism/media/MediaCleanupService.java": "5a24e2874eb5803eb1de822119684f280e6e1f7d9b64dbfa7e988a6d3111a547",
+    "src/main/java/cn/fujian/tourism/media/MediaController.java": "0997fc19e5396ca2edd46e6142726295cd4ca6f03a220e1c594b58f40f385a81",
+    "src/main/java/cn/fujian/tourism/media/MediaService.java": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681",
+    "src/main/java/cn/fujian/tourism/recommendation/RecommendationController.java": "f26e5ffebc0da4c3987b79d92bd0de66d29b0c7ee918045d3a705dcd80880f2c",
+    "src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587",
+    "src/main/java/cn/fujian/tourism/stats/StatsController.java": "626c03a810df9b99eb4002508fcc97aed620a85ba6cd29a004cbe36a5fc163b2",
+    "src/main/java/cn/fujian/tourism/stats/StatsService.java": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280",
+    "src/main/java/cn/fujian/tourism/users/AdminUserController.java": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6",
+    "src/main/java/cn/fujian/tourism/users/AdminUserService.java": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c",
+    "src/main/resources/db/migration/V10__analytics_indexes.sql": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76",
+    "src/main/resources/db/migration/V1__catalog.sql": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80",
+    "src/main/resources/db/migration/V2__media_cleanup.sql": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797",
+    "src/main/resources/db/migration/V3__wechat_identity.sql": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825",
+    "src/main/resources/db/migration/V4__admin_users.sql": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927",
+    "src/main/resources/db/migration/V5__content.sql": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055",
+    "src/main/resources/db/migration/V6__ticket_booking.sql": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a",
+    "src/main/resources/db/migration/V7__hotel_booking.sql": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4",
+    "src/main/resources/db/migration/V8__spot_audio.sql": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16",
+    "src/main/resources/db/migration/V9__community.sql": "92ab59bc220ac07641a1317994e76a94dbf7d9ee957a614f4c8abb9714421bd8",
+    "src/test/java/cn/fujian/tourism/AdminUserTest.java": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3",
+    "src/test/java/cn/fujian/tourism/BehaviorTest.java": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd",
+    "src/test/java/cn/fujian/tourism/ContentTest.java": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d",
+    "src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968",
+    "src/test/java/cn/fujian/tourism/M1ContractTest.java": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca",
+    "src/test/java/cn/fujian/tourism/M2BookingTest.java": "d250c08f928d1f3c4126343c7ef4f40a8e5b7ce995e3d510cb177038ec6b1352",
+    "src/test/java/cn/fujian/tourism/M3HotelTest.java": "b8eb4fc56fd38372359f78bc8044f185476839569dafa32c73fb92f923db9739",
+    "src/test/java/cn/fujian/tourism/M4MediaMapTest.java": "fbbee3af3083c661976bf000d28a001acb8e8ad6e7b79f2c76488cb2a0a732f3",
+    "src/test/java/cn/fujian/tourism/M5AnalyticsTest.java": "418f964b7431180993b195a5156c8fde9f73ed6c9bf8e3903253c949256326c1",
+    "src/test/java/cn/fujian/tourism/M5CommunityTest.java": "714b2e00e244c33a92aa905d893d3f3cb55dff690800a4f212f82ca2cc266133",
+    "src/test/java/cn/fujian/tourism/M6ContractMatrixTest.java": "e5a1d74f7036d1e19862a70103259a1df6db82db3a4a0fc5639f3b32069c3850",
+    "src/test/java/cn/fujian/tourism/MediaCleanupTest.java": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f",
+    "src/test/java/cn/fujian/tourism/MediaScheduleTest.java": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675",
+    "src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de",
+    "src/test/java/cn/fujian/tourism/WechatUserTest.java": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f",
+    "src/test/java/cn/fujian/tourism/auth/WechatClientTest.java": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41"
+  },
+  "junitExitCode": 1,
+  "junit": {
+    "totals": {
+      "tests": 150,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "file": "TEST-cn.fujian.tourism.AdminUserTest.xml",
+        "sha256": "6a15280813df4ea706c1cafa276678579408028d2ac8994f020f8a2560669d5c",
+        "name": "cn.fujian.tourism.AdminUserTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "disableRevokesEveryUserSessionPreservesHistoryAndRecordsAudit",
+            "failureKinds": []
+          },
+          {
+            "name": "listAndDetailArePaginatedFilteredAndDoNotExposeIdentitySecrets",
+            "failureKinds": []
+          },
+          {
+            "name": "endpointsRejectMissingWrongRoleAndExpiredAuthentication",
+            "failureKinds": []
+          },
+          {
+            "name": "enableRequiresNewLoginAndNeverResurrectsRevokedSessions",
+            "failureKinds": []
+          },
+          {
+            "name": "adminCanPreviewAvatarAfterDisableWithoutDeletingUserFiles",
+            "failureKinds": []
+          },
+          {
+            "name": "invalidFiltersIdsAndWritesCannotMutateUser",
+            "failureKinds": []
+          },
+          {
+            "name": "disableSerializesConcurrentLoginAndProfileWrite",
+            "failureKinds": []
+          },
+          {
+            "name": "staleVersionAndSameStateDoNotCreateDuplicateAudits",
+            "failureKinds": []
+          },
+          {
+            "name": "nicknameWildcardCharactersAreLiteralAndPaginationIsStable",
+            "failureKinds": []
+          },
+          {
+            "name": "auditFailureRollsBackStatusVersionAndAllSessions",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.auth.WechatClientTest.xml",
+        "sha256": "8542ec4862a5e918fd75ed8628da37775d38eb095b7351320761383f13e1bcb7",
+        "name": "cn.fujian.tourism.auth.WechatClientTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "invalidAndReusedCodesReturnSanitized401",
+            "failureKinds": []
+          },
+          {
+            "name": "sendsOnlyServerCredentialsToFixedWechatEndpoint",
+            "failureKinds": []
+          },
+          {
+            "name": "timeoutAndTransportErrorsNeverExposeRequestUri",
+            "failureKinds": []
+          },
+          {
+            "name": "throttlingIsRetryable",
+            "failureKinds": []
+          },
+          {
+            "name": "badJsonMissingOpenidHttpFailureAndWechatErrorsAreUnavailable",
+            "failureKinds": []
+          },
+          {
+            "name": "missingCredentialsDoNotMakeNetworkCall",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.BehaviorTest.xml",
+        "sha256": "1c4b231ed1469772a8d57293636e54dd2537b71c0b7f2ff8abf785f34d293bf9",
+        "name": "cn.fujian.tourism.BehaviorTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "loggedUserIgnoresVisitorAndDisabledOrForgedIdentityCannotRecord",
+            "failureKinds": []
+          },
+          {
+            "name": "concurrentReplayOfOneEventKeepsOneReceipt",
+            "failureKinds": []
+          },
+          {
+            "name": "sameEventAndSameMinuteAreIdempotentAndNullReceiptNeverUpgrades",
+            "failureKinds": []
+          },
+          {
+            "name": "hiddenTargetInvalidUuidAndUnknownFieldsAreRejectedThroughHttp",
+            "failureKinds": []
+          },
+          {
+            "name": "concurrentUniqueEventsInOneMinuteCountExactlyOnce",
+            "failureKinds": []
+          },
+          {
+            "name": "sameEventCannotChangeTargetOrSubject",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.ContentTest.xml",
+        "sha256": "e56410c547cc8b998e5278bf8ce724397cc9192355d4074c5349405738a20ea9",
+        "name": "cn.fujian.tourism.ContentTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "listsOnlyPublishPublicContentAndSupportAdminFilters",
+            "failureKinds": []
+          },
+          {
+            "name": "publishedActivityCanLinkToPublishedScenicDetail",
+            "failureKinds": []
+          },
+          {
+            "name": "articleCrudPublicationAndPermanentMediaWork",
+            "failureKinds": []
+          },
+          {
+            "name": "activityRejectsInvalidDatesAssociationAndUnexpectedFields",
+            "failureKinds": []
+          },
+          {
+            "name": "staleVersionAndAuditFailurePreserveContentAndAssets",
+            "failureKinds": []
+          },
+          {
+            "name": "activityCrudAndExactPhaseBoundariesUseBusinessTime",
+            "failureKinds": []
+          },
+          {
+            "name": "contentReferencesProtectTemporaryFilesFromCleanupEvenWhenHidden",
+            "failureKinds": []
+          },
+          {
+            "name": "bodyImageOwnershipPurposeAndExternalSourcesCannotBeBound",
+            "failureKinds": []
+          },
+          {
+            "name": "sharedImageContextsAreIndependentAndUnboundOldLinksStopWorking",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.DatabaseTransactionTest.xml",
+        "sha256": "d54f06f674e53609cdca4000d8badc65a5c762e250299ce87661c419f43675a2",
+        "name": "cn.fujian.tourism.DatabaseTransactionTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "jdbcWriteActuallyRollsBack",
+            "failureKinds": []
+          },
+          {
+            "name": "annotationBasedCatalogWriteAlsoRollsBackOnAuditFailure",
+            "failureKinds": []
+          },
+          {
+            "name": "auditFailureRollsBackPasswordAndSessionRevocationTogether",
+            "failureKinds": []
+          },
+          {
+            "name": "jdbcAndMapperShareTheTransactionDataSource",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M1ContractTest.xml",
+        "sha256": "fdfe82a469d159c5a0c4fdf2268809531d7b13ac201446a7c1567f294e3b1977",
+        "name": "cn.fujian.tourism.M1ContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "taxonomyPagingPastFiftyAndLiteralSearchWork",
+            "failureKinds": []
+          },
+          {
+            "name": "versionConflictUserHistoryAndReadOnlyAuditHaveExactContract",
+            "failureKinds": []
+          },
+          {
+            "name": "roleBoundariesAndQueryTokenCannotBypassAuthentication",
+            "failureKinds": []
+          },
+          {
+            "name": "m1SchemaEnforcesStatusesDatesOwnersAndReferences",
+            "failureKinds": []
+          },
+          {
+            "name": "responseEnvelopeAndManualValidationAlwaysIncludeRecoverableDetails",
+            "failureKinds": []
+          },
+          {
+            "name": "authenticationRunsBeforePrivateBodyValidation",
+            "failureKinds": []
+          },
+          {
+            "name": "allFortyThreeM1EndpointsAreRegisteredToBusinessControllers",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M2BookingTest.xml",
+        "sha256": "d173fb10d81c23ec1b8727b862a3a9f7966bb5fe0de9cbed2e090d621ae66ca3",
+        "name": "cn.fujian.tourism.M2BookingTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+            "failureKinds": []
+          },
+          {
+            "name": "allTicketAndOrderHttpRoutesHaveNormalBusinessFlows",
+            "failureKinds": []
+          },
+          {
+            "name": "createWritesOneSnapshotEncryptedPhoneLineAndEvent",
+            "failureKinds": []
+          },
+          {
+            "name": "allSixteenM2RoutesAreRegisteredAndAuthenticateBeforeMalformedBodies",
+            "failureKinds": []
+          },
+          {
+            "name": "failedPaymentAndAdminAuditRollBackEveryState",
+            "failureKinds": []
+          },
+          {
+            "name": "priceAndUnavailableDateHaveNoPartialOrderOrConsumedKey",
+            "failureKinds": []
+          },
+          {
+            "name": "phoneCipherUsesRandomNoncesAndBindsOrderAndOwner",
+            "failureKinds": []
+          },
+          {
+            "name": "concurrentSameKeyAndDifferentDatesHaveOneWinner",
+            "failureKinds": []
+          },
+          {
+            "name": "calendarBatchConflictsAndStockFloorRollbackEverything",
+            "failureKinds": []
+          },
+          {
+            "name": "payAndCancelReplaysChangeCountersAndEventsOnlyOnce",
+            "failureKinds": []
+          },
+          {
+            "name": "ticketHttpValidationAndAlreadyOrderedParentCannotChange",
+            "failureKinds": []
+          },
+          {
+            "name": "expiredCancelAlsoCommitsReleaseBefore409",
+            "failureKinds": []
+          },
+          {
+            "name": "transientFailureRetriesAtMostTwiceInFreshTransactions",
+            "failureKinds": []
+          },
+          {
+            "name": "failedJournalRollsBackOrderInventoryAndRequestKey",
+            "failureKinds": []
+          },
+          {
+            "name": "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders",
+            "failureKinds": []
+          },
+          {
+            "name": "ticketOrderWindowQuantitiesAndMidnightExpiryHaveExactBoundaries",
+            "failureKinds": []
+          },
+          {
+            "name": "transactionUsesReadCommittedAndRollsBackRealJdbc",
+            "failureKinds": []
+          },
+          {
+            "name": "oneHundredUsersContendForTenTicketsAtOneBarrier",
+            "failureKinds": []
+          },
+          {
+            "name": "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome",
+            "failureKinds": []
+          },
+          {
+            "name": "calendarsHaveUnconfiguredDatesAndEnforceWindowAndDuplicateDates",
+            "failureKinds": []
+          },
+          {
+            "name": "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+            "failureKinds": []
+          },
+          {
+            "name": "ordersCannotBeEditedArbitrarilyAndUserHistorySurvivesDisable",
+            "failureKinds": []
+          },
+          {
+            "name": "hiddenProductsBlockNewOrdersButSnapshotsStillProcess",
+            "failureKinds": []
+          },
+          {
+            "name": "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+            "failureKinds": []
+          },
+          {
+            "name": "sweepRecoversFailedOrderAndDoesNotStopOtherOrders",
+            "failureKinds": []
+          },
+          {
+            "name": "httpContractsIdentityFieldWhitelistAndMaskedLists",
+            "failureKinds": []
+          },
+          {
+            "name": "disableAndCreateSerializeOnSharedUserLock",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M3HotelTest.xml",
+        "sha256": "cedb2963981a4d20260fc1d5f0288bc1ff729d1ee5b0ca7790fc7b4fae6f4e36",
+        "name": "cn.fujian.tourism.M3HotelTest",
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "concurrentOverlappingThreeNightBookingsNeverPartiallyOversell",
+            "failureKinds": []
+          },
+          {
+            "name": "wrongImagePurposeAndOwnerCannotBindHotelOrRoom",
+            "failureKinds": []
+          },
+          {
+            "name": "concurrentSameKeyDifferentStayHasOneWinner",
+            "failureKinds": []
+          },
+          {
+            "name": "allThirteenHotelHttpRoutesExecuteWithAuthenticationFirst",
+            "failureKinds": []
+          },
+          {
+            "name": "hotelIdempotencyIncludesEveryDateAndReplaysTerminalSnapshot",
+            "failureKinds": []
+          },
+          {
+            "name": "calendarBatchVersionConflictAndMixedHoldSoldFloorAreAtomic",
+            "failureKinds": []
+          },
+          {
+            "name": "publicVisibilityScenicFilterAndVersionedHotelEditing",
+            "failureKinds": []
+          },
+          {
+            "name": "eventFailureRollsBackAllNightsAndAllowsSameKeyRetry",
+            "failureKinds": []
+          },
+          {
+            "name": "hiddenAndDisabledProductsBlockNewButKeepSnapshotsProcessable",
+            "failureKinds": []
+          },
+          {
+            "name": "multiNightExpiryCommitsBeforeErrorAndIsReentrant",
+            "failureKinds": []
+          },
+          {
+            "name": "missingAndClosedNightsAreUnbookableWithoutFakePrice",
+            "failureKinds": []
+          },
+          {
+            "name": "changedNightReturnsCompleteNewPriceWithoutConsumingRequest",
+            "failureKinds": []
+          },
+          {
+            "name": "disabledUserCannotCreateAfterSharedLockSerializes",
+            "failureKinds": []
+          },
+          {
+            "name": "hotelOrderHttpHasHotelDatesStrictFieldsAndCrossUserIsolation",
+            "failureKinds": []
+          },
+          {
+            "name": "tc25AvailabilityAndCreateIdentifyMiddleNightWithoutPartialHolds",
+            "failureKinds": []
+          },
+          {
+            "name": "tc27ConfirmedCancellationBeforeAtAndAfterDeadline",
+            "failureKinds": []
+          },
+          {
+            "name": "hotelAndRoomMediaHonorVisibilityAndRetainPrivateReferences",
+            "failureKinds": []
+          },
+          {
+            "name": "tc26NightsQuantityAndLastNightWindowHaveExactBoundaries",
+            "failureKinds": []
+          },
+          {
+            "name": "fourteenNightsFiveRoomsCreateFourteenAtomicLines",
+            "failureKinds": []
+          },
+          {
+            "name": "laterStockAndAdminAuditFailuresRollbackEarlierNights",
+            "failureKinds": []
+          },
+          {
+            "name": "tc24ThreeDifferentNightsTwoRoomsLeaveCheckoutUntouched",
+            "failureKinds": []
+          },
+          {
+            "name": "roomPointLockUsesCompositeUniqueIndex",
+            "failureKinds": []
+          },
+          {
+            "name": "completeOnlyAtCheckoutNoonKeepsAllSoldAndAuditsOnce",
+            "failureKinds": []
+          },
+          {
+            "name": "tc27CreateDeadlineAndHoldClipAtCheckInFourteen",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M4MediaMapTest.xml",
+        "sha256": "3761a68ea9a661bb1acb99b503d5ca93352cbe9021cd98ef324980252d8aa238",
+        "name": "cn.fujian.tourism.M4MediaMapTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "audioOwnershipAndVisibilityFollowSpotAndStatus",
+            "failureKinds": []
+          },
+          {
+            "name": "routeFallsBackToOsrmWhenTencentQuotaExhausted",
+            "failureKinds": []
+          },
+          {
+            "name": "replacingAudioDisablesOldAssetOnlyWhenUnreferenced",
+            "failureKinds": []
+          },
+          {
+            "name": "routeRejectsBadInputBeforeCallingUpstream",
+            "failureKinds": []
+          },
+          {
+            "name": "officialPolylineRejectsOddNonNumericAndOutOfBoundsCoordinates",
+            "failureKinds": []
+          },
+          {
+            "name": "mediaLinkSupportsRangeAndExpiresWithSignedMessage",
+            "failureKinds": []
+          },
+          {
+            "name": "routeMapsUpstreamFailuresWithoutLeakingKey",
+            "failureKinds": []
+          },
+          {
+            "name": "mapStopsAtTwoHundredMarkers",
+            "failureKinds": []
+          },
+          {
+            "name": "audioMetaReadsRealDurationAndRejectsDisguisedFiles",
+            "failureKinds": []
+          },
+          {
+            "name": "mapBoundsAreAllOrNothingAndOnlyPublishedSpots",
+            "failureKinds": []
+          },
+          {
+            "name": "routeParsesTencentContractAndConvertsUnits",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M5AnalyticsTest.xml",
+        "sha256": "ef3db56161d8a49c1f4827738aad40474d135d5eb54d62b562c0134c59e44a07",
+        "name": "cn.fujian.tourism.M5AnalyticsTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "userDailyIgnoresAnonymousAndNullReceiptAndFillsEmptyDays",
+            "failureKinds": []
+          },
+          {
+            "name": "datesTypesAndPaginationAreValidated",
+            "failureKinds": []
+          },
+          {
+            "name": "logsFilterPageAndHideSensitiveSummaryFields",
+            "failureKinds": []
+          },
+          {
+            "name": "multiTagWeightsAreSharedAndDisabledTagsDoNotContribute",
+            "failureKinds": []
+          },
+          {
+            "name": "adminRoutesRejectAnonymousAndUserAndOptionalIdentityIsValidated",
+            "failureKinds": []
+          },
+          {
+            "name": "amountsUseConfirmationDateAndKeepCancelledConfirmationHistory",
+            "failureKinds": []
+          },
+          {
+            "name": "anonymousHeatDoesNotCreatePersonalPreferenceAndHiddenSourceStillContributes",
+            "failureKinds": []
+          },
+          {
+            "name": "viewingFavoriteAndCancellationChangeExplainableScores",
+            "failureKinds": []
+          },
+          {
+            "name": "thirtyDayHalfOpenWindowAndDailyCapExcludeNullReceipts",
+            "failureKinds": []
+          },
+          {
+            "name": "coldStartAndZeroHeatHaveStableDiscoveryAndPublishedOnly",
+            "failureKinds": []
+          },
+          {
+            "name": "noteViewsReuseEventReceiptAndMinuteDedupe",
+            "failureKinds": []
+          },
+          {
+            "name": "heatIsRecomputableWithWindowAndOnlyPublicCandidates",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M5CommunityTest.xml",
+        "sha256": "020eb53b4595e7b2eeb4d7de5cf38fc26edb2a343e923a8ab13c73db1facad0a",
+        "name": "cn.fujian.tourism.M5CommunityTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "reviewVersionConflictDoesNotPublishNewerDraft",
+            "failureKinds": []
+          },
+          {
+            "name": "likeUsesExplicitTargetStateAndHiddenNoteOnlyAllowsCleanup",
+            "failureKinds": []
+          },
+          {
+            "name": "imagesMustBelongToAuthorAndOnlyAuthorCanOperate",
+            "failureKinds": []
+          },
+          {
+            "name": "commentsArePendingUntilApprovedAndFollowParentVisibility",
+            "failureKinds": []
+          },
+          {
+            "name": "hiddenEditStillChecksAuthorVersionAndRollsBackInvalidImages",
+            "failureKinds": []
+          },
+          {
+            "name": "deleteAfterHiddenDraftUsesFreshVersionAndRemainsTerminal",
+            "failureKinds": []
+          },
+          {
+            "name": "adminQueueFiltersAndDetailExposeVersionAndSubmittedAt",
+            "failureKinds": []
+          },
+          {
+            "name": "httpContractRejectsMissingVersionUnknownFieldsAndAdminToken",
+            "failureKinds": []
+          },
+          {
+            "name": "draftAllowsEmptyButSubmitEnforcesTitleAndContent",
+            "failureKinds": []
+          },
+          {
+            "name": "hiddenAuthorMaySaveDraftAndResubmitButOnlyFreshReviewPublishes",
+            "failureKinds": []
+          },
+          {
+            "name": "favoritesAreIdempotentAndKeepHiddenSpotVisibleAsUnavailable",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.M6ContractMatrixTest.xml",
+        "sha256": "24d8744fec48f20c5efe050c718f6420f101efc57d9c461e6887239a7515f3f0",
+        "name": "cn.fujian.tourism.M6ContractMatrixTest",
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "",
+            "failureKinds": [
+              "failure"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.MediaCleanupTest.xml",
+        "sha256": "96ebb60900c5047225f3f11a7bdcb445e4dc9c2cfc59faaf366c7f643833e9a2",
+        "name": "cn.fujian.tourism.MediaCleanupTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "unsupportedPurposeAndUnsafePathAreSkipped",
+            "failureKinds": []
+          },
+          {
+            "name": "oldUnusedTempIsPurgedIdempotently",
+            "failureKinds": []
+          },
+          {
+            "name": "bindingHoldsAssetLockUntilReferenceCommits",
+            "failureKinds": []
+          },
+          {
+            "name": "youngTempAndOldActiveAreProtected",
+            "failureKinds": []
+          },
+          {
+            "name": "unfinishedDeletionCanResumeAfterRestart",
+            "failureKinds": []
+          },
+          {
+            "name": "cleanupCommitCannotBeUndoneByOuterRollback",
+            "failureKinds": []
+          },
+          {
+            "name": "draftAndHiddenReferencesProtectCoverAndGallery",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.MediaScheduleTest.xml",
+        "sha256": "efb424ececa05fd32367086aedd4cddfea8ffaca7588c9168c96d382d6173af4",
+        "name": "cn.fujian.tourism.MediaScheduleTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "realScheduledWorkerPurgesOldFixtureWithoutCallingSweepDirectly",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.UserMediaCleanupTest.xml",
+        "sha256": "790c653d41f16ef671e0cfa1eb6ba5f4dc58e7baab9bdc6bea2c036c1606626d",
+        "name": "cn.fujian.tourism.UserMediaCleanupTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "expiredDeletedUserFileCanResumePurge",
+            "failureKinds": []
+          },
+          {
+            "name": "oldUnusedAvatarAndNoteImagesArePurgedButYoungFilesRemain",
+            "failureKinds": []
+          },
+          {
+            "name": "currentAvatarReferenceProtectsFileEvenIfTemporarilyMarkedTemp",
+            "failureKinds": []
+          }
+        ]
+      },
+      {
+        "file": "TEST-cn.fujian.tourism.WechatUserTest.xml",
+        "sha256": "4dd92810d22028a451c68525e40b9e30022f03b8ad9cd44239cb9838127bc5fc",
+        "name": "cn.fujian.tourism.WechatUserTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "userUploadAccessAndSignedScopeCannotCrossOwnersOrRoles",
+            "failureKinds": []
+          },
+          {
+            "name": "openidCaseRemainsDistinct",
+            "failureKinds": []
+          },
+          {
+            "name": "disabledExpiredAndForgedSessionsAreRejected",
+            "failureKinds": []
+          },
+          {
+            "name": "logoutRevokesOnlyCurrentSessionAndReplaySucceeds",
+            "failureKinds": []
+          },
+          {
+            "name": "upstreamFailureCreatesNeitherUserNorSession",
+            "failureKinds": []
+          },
+          {
+            "name": "avatarMustBeOwnedAndPurposeCorrectAndFailureIsAtomic",
+            "failureKinds": []
+          },
+          {
+            "name": "concurrentFirstLoginCreatesExactlyOneUser",
+            "failureKinds": []
+          },
+          {
+            "name": "invalidInputsNeverCallWechatOrChangeProfile",
+            "failureKinds": []
+          },
+          {
+            "name": "avatarUploadAndProfileBindingWorkThroughHttpRoutes",
+            "failureKinds": []
+          },
+          {
+            "name": "loginReturnsSevenDayOpaqueSessionAndOnlyPublicProfile",
+            "failureKinds": []
+          },
+          {
+            "name": "roleBoundaryAndOptionalAuthenticationAreEnforced",
+            "failureKinds": []
+          }
+        ]
+      }
+    ]
+  },
+  "failureType": "RuntimeError",
+  "failure": "隔离真实Spring数据库测试通过且无跳过",
+  "ownedProcessesStopped": true,
+  "mainUnchanged": true,
+  "mainCounts": {
+    "tables": 27,
+    "configs": 4,
+    "media": 106
+  },
+  "mainJarUnchanged": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-27T11:18:57.363834+08:00"
+}

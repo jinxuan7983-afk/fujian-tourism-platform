@@ -1,0 +1,9 @@
+{
+  "table": "flyway_schema_history",
+  "columnMetadataExactMatch": true,
+  "columnCount": 10,
+  "sourceDDL": "CREATE TABLE `flyway_schema_history` (\n  `installed_rank` int NOT NULL,\n  `version` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `description` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `script` varchar(1000) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `checksum` int DEFAULT NULL,\n  `installed_by` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `installed_on` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `execution_time` int NOT NULL,\n  `success` tinyint(1) NOT NULL,\n  PRIMARY KEY (`installed_rank`),\n  KEY `flyway_schema_history_s_idx` (`success`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+  "restoredDDL": "CREATE TABLE `flyway_schema_history` (\n  `installed_rank` int NOT NULL,\n  `version` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,\n  `type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,\n  `script` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,\n  `checksum` int DEFAULT NULL,\n  `installed_by` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,\n  `installed_on` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `execution_time` int NOT NULL,\n  `success` tinyint(1) NOT NULL,\n  PRIMARY KEY (`installed_rank`),\n  KEY `flyway_schema_history_s_idx` (`success`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+  "observation": "All column metadata identical; restored SHOW CREATE explicitly adds the charset implied by each COLLATE. No row or column semantic difference.",
+  "ownedDiagnosticProcessesStopped": true
+}

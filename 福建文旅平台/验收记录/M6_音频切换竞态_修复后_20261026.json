@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-26T20:49:29.004246+08:00",
+  "scope": "Client logic with synthetic events and stubs; not native playback, natural expiry or device acceptance",
+  "sourceFiles": {
+    "miniprogram/components/audio-panel/index.js": "fca8d9d01b3470d8bd3eadd99b69727c1e9ececb726efce1950ff73f93577db5",
+    "tests/mini-audio-race.test.cjs": "a9c9f3bd583d0e025f1de5543d0f2dca877204fd518bb4b7f54fc5196e6df603",
+    "tests/package.json": "e5bfe4942263feff1cd4bd521c6654ba4033d48c67563a7009173857813fd79e"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-audio-race.test.cjs"
+  ],
+  "exitCode": 0,
+  "complete": true,
+  "output": "✔ 切换讲解后，旧恢复success不能改写或停止当前讲解 (4.1553ms)\n✔ 切换讲解后，旧恢复removed不能改写或停止当前讲解 (1.0806ms)\n✔ 切换讲解后，旧恢复not-found不能改写或停止当前讲解 (1.4773ms)\n✔ 切换讲解后，旧恢复failure不能改写或停止当前讲解 (0.9487ms)\n✔ 旧恢复结束不能清除新讲解正在恢复的状态 (0.9454ms)\n✔ 销毁的旧播放实例所有迟到事件均不能影响当前播放或发起恢复 (1.0318ms)\n✔ 切回相同讲解也不能复用已销毁实例的恢复响应 (1.0185ms)\n✔ 离开组件后迟到恢复不能重建实例或改写数据 (0.9098ms)\n✔ 当前实例仍可恢复一次，等待真实播放事件并保留进度 (1.1882ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 64.5841\n"
+}

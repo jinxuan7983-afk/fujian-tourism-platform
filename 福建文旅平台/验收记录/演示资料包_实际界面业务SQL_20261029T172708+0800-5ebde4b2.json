@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-29T17:44:18.092253+08:00",
+  "demoRunId": "20261029T172708+0800-5ebde4b2",
+  "scope": "SQL aggregates recomputed from actual UI transactions in verified isolated DB; no main writes",
+  "scriptSha256": "b021a1a853d28619012a4dd1c36af6225097cc96dcd040e82920a5f5e39b7e34",
+  "checks": [
+    {
+      "name": "实际两单已取消，总演示金额6000分",
+      "sql": "SELECT COUNT(*),SUM(status='CANCELLED'),SUM(amount_cents) FROM booking_order",
+      "actual": "2\t2\t6000",
+      "expected": "2\t2\t6000",
+      "passed": true
+    },
+    {
+      "name": "门票1200分和住宿4800分两晚快照",
+      "sql": "SELECT GROUP_CONCAT(CONCAT(order_type,':',amount_cents,':',quantity,':',COALESCE(DATEDIFF(check_out,check_in),0)) ORDER BY order_type SEPARATOR '|') FROM booking_order",
+      "actual": "HOTEL:4800:1:2|TICKET:1200:1:0",
+      "expected": "HOTEL:4800:1:2|TICKET:1200:1:0",
+      "passed": true
+    },
+    {
+      "name": "三条库存明细均释放且总价一致",
+      "sql": "SELECT COUNT(*),SUM(state='RELEASED'),SUM(quantity*unit_price_cents) FROM order_inventory",
+      "actual": "3\t3\t6000",
+      "expected": "3\t3\t6000",
+      "passed": true
+    },
+    {
+      "name": "票房日历均无残留占用与已售",
+      "sql": "SELECT (SELECT SUM(held_count)+SUM(sold_count) FROM ticket_inventory),(SELECT SUM(held_count)+SUM(sold_count) FROM room_inventory)",
+      "actual": "0\t0",
+      "expected": "0\t0",
+      "passed": true
+    },
+    {
+      "name": "五条事件对应创建两次、支付一次、游客和后台各取消一次",
+      "sql": "SELECT COUNT(*),SUM(action='CREATE'),SUM(action='DEMO_PAY'),SUM(action='CANCEL' AND actor_type='USER'),SUM(action='CANCEL' AND actor_type='ADMIN') FROM order_event",
+      "actual": "5\t2\t1\t1\t1",
+      "expected": "5\t2\t1\t1\t1",
+      "passed": true
+    },
+    {
+      "name": "曾确认1200分而当前有效金额为零",
+      "sql": "SELECT SUM(CASE WHEN confirmed_at IS NOT NULL THEN amount_cents ELSE 0 END),SUM(CASE WHEN status IN ('CONFIRMED','COMPLETED') THEN amount_cents ELSE 0 END) FROM booking_order",
+      "actual": "1200\t0",
+      "expected": "1200\t0",
+      "passed": true
+    },
+    {
+      "name": "游客A新稿和游客B预置稿均审核发布v3",
+      "sql": "SELECT GROUP_CONCAT(CONCAT(user_id,':',status,':',version) ORDER BY user_id SEPARATOR '|') FROM travel_note",
+      "actual": "1:PUBLISHED:3|2:PUBLISHED:3",
+      "expected": "1:PUBLISHED:3|2:PUBLISHED:3",
+      "passed": true
+    },
+    {
+      "name": "两次审核与一次后台取消均留审计",
+      "sql": "SELECT SUM(action='NOTE_REVIEW'),SUM(action='ORDER_CANCEL') FROM operation_log",
+      "actual": "2\t1",
+      "expected": "2\t1",
+      "passed": true
+    },
+    {
+      "name": "实际点赞只形成一条关系",
+      "sql": "SELECT COUNT(*) FROM note_like",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "收尾后无未撤销且未过期的演示会话",
+      "sql": "SELECT COUNT(*) FROM auth_session WHERE revoked_at IS NULL AND expires_at>NOW()",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    }
+  ],
+  "sessionCleanup": "Unused synthetic B normal logout; remaining owned test sessions expired in isolated DB, including failed browser contexts.",
+  "complete": true
+}

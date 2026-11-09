@@ -1,0 +1,207 @@
+{
+  "runId": "20261023T144722+0800-5d8323ee",
+  "scope": "isolated HTTP/SQL; no phone or real WeChat identity claim",
+  "sourceSha256": "85bf4b9d893261cfc58b80b22541c2aba7f0b353edadb5d9ee3f808aff590458",
+  "checks": [
+    {
+      "at": "2026-10-23T14:54:24.325274+08:00",
+      "name": "首次确实提交201且未发送HTTP响应",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "committedOrderResponseDiscarded",
+          "at": "2026-10-23T14:51:37.515664+08:00",
+          "monotonic": 3753.64,
+          "upstreamStatus": 201,
+          "code": "OK",
+          "committedRowProof": [
+            "1",
+            "T9a579531b9c34fd1b40589853f8f6ee8",
+            "2",
+            "2400"
+          ],
+          "downstreamResponseBytes": 0,
+          "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+          "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+          "quantity": 2,
+          "amountCents": 2400
+        }
+      ]
+    },
+    {
+      "at": "2026-10-23T14:54:24.326288+08:00",
+      "name": "界面重试使用相同请求号及原始请求字节摘要",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "orderRetryForwarded",
+          "at": "2026-10-23T14:52:21.968640+08:00",
+          "monotonic": 3798.093,
+          "upstreamStatus": 200,
+          "code": "OK",
+          "returnedOrderNo": "T9a579531b9c34fd1b40589853f8f6ee8",
+          "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+          "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+          "quantity": 2,
+          "amountCents": 2400
+        }
+      ]
+    },
+    {
+      "at": "2026-10-23T14:54:24.327287+08:00",
+      "name": "重试200返回原订单号",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "at": "2026-10-23T14:55:37.292214+08:00",
+      "name": "首次确实提交201且未发送HTTP响应",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "committedOrderResponseDiscarded",
+          "at": "2026-10-23T14:51:37.515664+08:00",
+          "monotonic": 3753.64,
+          "upstreamStatus": 201,
+          "code": "OK",
+          "committedRowProof": [
+            "1",
+            "T9a579531b9c34fd1b40589853f8f6ee8",
+            "2",
+            "2400"
+          ],
+          "downstreamResponseBytes": 0,
+          "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+          "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+          "quantity": 2,
+          "amountCents": 2400
+        }
+      ]
+    },
+    {
+      "at": "2026-10-23T14:55:37.293220+08:00",
+      "name": "界面重试使用相同请求号及原始请求字节摘要",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "orderRetryForwarded",
+          "at": "2026-10-23T14:52:21.968640+08:00",
+          "monotonic": 3798.093,
+          "upstreamStatus": 200,
+          "code": "OK",
+          "returnedOrderNo": "T9a579531b9c34fd1b40589853f8f6ee8",
+          "requestKey": "7d448193-19d6-4407-bb22-cecb5deea1bb",
+          "payloadSha256": "31f767400ad4de4fac1a07c8e2603c0f5961af378e080ea9c1ba072783d8dba1",
+          "quantity": 2,
+          "amountCents": 2400
+        }
+      ]
+    },
+    {
+      "at": "2026-10-23T14:55:37.294218+08:00",
+      "name": "重试200返回原订单号",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "at": "2026-10-23T14:55:37.311167+08:00",
+      "name": "相同请求号更换载荷409冲突",
+      "passed": true,
+      "evidence": {
+        "status": 409,
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "at": "2026-10-23T14:55:37.373971+08:00",
+      "name": "真实重试及冲突后仅一订单/CREATE/两份HELD",
+      "passed": true,
+      "evidence": [
+        "1",
+        "2",
+        "2400",
+        "1",
+        "2",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "at": "2026-10-23T14:55:37.396941+08:00",
+      "name": "同一会话可读取重试订单",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "at": "2026-10-23T14:59:14.046559+08:00",
+      "name": "未改TTL自然等待旧签名到期",
+      "passed": true,
+      "evidence": {
+        "nowEpoch": 1792738754.0465598,
+        "expiresAtEpoch": 1792738739,
+        "secondsAfterExpiry": 15.046559810638428
+      }
+    },
+    {
+      "at": "2026-10-23T14:59:14.080155+08:00",
+      "name": "自然过期旧音频Range真实401拒绝",
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "code": "MEDIA_LINK_EXPIRED",
+        "range": "bytes=3900000-3904095",
+        "signedPathSha256": "97fd322628709ce718e09543ac30701d74aceff8471029d7fa2127daecdc43db"
+      }
+    },
+    {
+      "at": "2026-10-23T14:59:14.149027+08:00",
+      "name": "新签名真实Range206与4096字节",
+      "passed": true,
+      "evidence": {
+        "status": 206,
+        "bytes": 4096,
+        "signedPathSha256": "41c4f03b8892e4a3a7d567e759c13da57e565023f01cc24c6a0c4159b723f9f5"
+      }
+    },
+    {
+      "at": "2026-10-23T15:00:39.840772+08:00",
+      "name": "正常管理接口停用讲解",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "at": "2026-10-23T15:00:39.898102+08:00",
+      "name": "停用后公开讲解为空",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "listCount": 0
+      }
+    },
+    {
+      "at": "2026-10-23T15:00:39.987360+08:00",
+      "name": "媒体过期和停用后原业务会话仍可读本人订单",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "observations": [
+    {
+      "name": "直接HTTP换链与客户端回放测试分开计数",
+      "at": "2026-10-23T14:59:14.150027+08:00"
+    }
+  ],
+  "phaseSources": [
+    {
+      "phase": "expired",
+      "sha256": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5"
+    },
+    {
+      "phase": "disable",
+      "sha256": "dbb6ab3da9db13efd173f85a10515c9dfd306c66df8658b6574388ff3ba705c5"
+    }
+  ]
+}

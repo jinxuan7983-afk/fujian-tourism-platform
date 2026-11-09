@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-19T13:47:35.056Z",
+  "method": "Current browser UI with real local backend",
+  "checks": [
+    {
+      "name": "当前后台第二页显示5条订单",
+      "pass": true
+    },
+    {
+      "name": "当前已完成状态筛选返回1条且分页重置",
+      "pass": true
+    },
+    {
+      "name": "当前景点页面已移除M2尚未接入的旧提示",
+      "pass": true
+    }
+  ],
+  "geometry": {
+    "bodyWidth": 738,
+    "documentWidth": 738,
+    "viewport": 752
+  }
+}

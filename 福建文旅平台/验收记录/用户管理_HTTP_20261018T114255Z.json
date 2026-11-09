@@ -1,0 +1,105 @@
+{
+  "time": "2026-10-18T11:42:55.833662+00:00",
+  "scope": "T10 HTTP，微信身份为专用数据库夹具",
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "name": "POST /admin/auth/login → 200",
+      "pass": true
+    },
+    {
+      "name": "GET /admin/users → 200",
+      "pass": true
+    },
+    {
+      "name": "按昵称筛选本次两个虚拟用户",
+      "pass": true
+    },
+    {
+      "name": "编号字符串、列表不含openid",
+      "pass": true
+    },
+    {
+      "name": "GET /admin/users/109 → 200",
+      "pass": true
+    },
+    {
+      "name": "用户详情字段完整、无凭证",
+      "pass": true
+    },
+    {
+      "name": "GET /admin/users → 401",
+      "pass": true
+    },
+    {
+      "name": "GET /admin/users/109 → 403",
+      "pass": true
+    },
+    {
+      "name": "GET /admin/users → 400",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/users/109/status → 400",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/users/109/status → 200",
+      "pass": true
+    },
+    {
+      "name": "状态禁用且版本递增",
+      "pass": true
+    },
+    {
+      "name": "GET /me → 403",
+      "pass": true
+    },
+    {
+      "name": "旧会话明确返回ACCOUNT_DISABLED",
+      "pass": true
+    },
+    {
+      "name": "GET /me → 403",
+      "pass": true
+    },
+    {
+      "name": "旧会话明确返回ACCOUNT_DISABLED",
+      "pass": true
+    },
+    {
+      "name": "GET /me → 200",
+      "pass": true
+    },
+    {
+      "name": "全部用户会话撤销且历史保留",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/users/109/status → 409",
+      "pass": true
+    },
+    {
+      "name": "PATCH /admin/users/109/status → 200",
+      "pass": true
+    },
+    {
+      "name": "重新启用成功",
+      "pass": true
+    },
+    {
+      "name": "GET /me → 401",
+      "pass": true
+    },
+    {
+      "name": "两个操作均已记录带追踪编号的审计",
+      "pass": true
+    },
+    {
+      "name": "GET /categories → 200",
+      "pass": true
+    }
+  ],
+  "fixtures": "本次虚拟用户及管理员均已禁用，会话已撤销；历史记录保留"
+}

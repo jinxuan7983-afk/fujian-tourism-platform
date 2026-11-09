@@ -1,0 +1,255 @@
+{
+  "at": "2026-10-29T08:49:21.647Z",
+  "runId": "20261029T164504+0800-58befd9a",
+  "fixtureStamp": "20261029T084508Z",
+  "browser": "edge",
+  "attempt": "01",
+  "scope": "Headless branded desktop browser, real Vue UI and isolated backend/MySQL; not physical mobile, user first-use or native OS picker testing",
+  "driverSha256": "d080a9dc97f51ac22afd0fd5f746f832e2d3ca1d1df6ae22dfa3dfa3515e5a63",
+  "driverSnapshot": "脚本快照/后台跨浏览器_20261029/admin_browser_acceptance_edge_20261029T164504+0800-58befd9a_01.cjs",
+  "complete": false,
+  "checks": [
+    {
+      "name": "品牌与浏览器版本真实可读",
+      "passed": true,
+      "evidence": {
+        "version": "156.0.4314.50"
+      }
+    },
+    {
+      "name": "实际表单登录成功",
+      "passed": true
+    },
+    {
+      "name": "宽屏景点操作列未覆盖前一列",
+      "passed": true,
+      "evidence": [
+        {
+          "left": 265,
+          "right": 680
+        },
+        {
+          "left": 680,
+          "right": 790
+        },
+        {
+          "left": 790,
+          "right": 920
+        },
+        {
+          "left": 920,
+          "right": 1030
+        },
+        {
+          "left": 1030,
+          "right": 1251
+        },
+        {
+          "left": 1251,
+          "right": 1401
+        }
+      ]
+    },
+    {
+      "name": "真实签名封面实际解码显示",
+      "passed": true
+    },
+    {
+      "name": "景点关键词筛选",
+      "passed": true
+    },
+    {
+      "name": "无结果仍保留查询与重置入口",
+      "passed": true
+    },
+    {
+      "name": "景点草稿编辑保存后可重新读取",
+      "passed": true
+    },
+    {
+      "name": "分类通过实际弹窗创建",
+      "passed": true
+    },
+    {
+      "name": "分类编辑与停用状态保存",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "T37_后台跨浏览器_edge_20261029T164504+0800-58befd9a_01_失败现场.png"
+  ],
+  "pageErrors": [],
+  "observedRequests": [
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots/2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots/2/audios",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/spots/2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/spots",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/categories",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/categories/4",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/tags",
+      "status": 200
+    }
+  ],
+  "headless": true,
+  "browserVersion": "156.0.4314.50",
+  "playwrightVersion": "1.62.1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+  "failure": {
+    "stage": "responsive",
+    "name": "TimeoutError",
+    "message": "page.waitForResponse: Timeout 15000ms exceeded while waiting for event \"response\""
+  },
+  "ownedBrowserClosed": true,
+  "finishedAt": "2026-10-29T08:49:41.601Z"
+}

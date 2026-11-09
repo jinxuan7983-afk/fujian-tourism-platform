@@ -1,0 +1,214 @@
+{
+  "at": "2026-10-21T00:11:47.038Z",
+  "method": "actual browser interactions against isolated localhost 15173/18085",
+  "checks": [
+    {
+      "name": "原生提交游记在后台通过并公开",
+      "passed": true
+    },
+    {
+      "name": "驳回不允许空原因",
+      "passed": true
+    },
+    {
+      "name": "驳回后展示原因和新版本",
+      "passed": true
+    },
+    {
+      "name": "下架后显示已下架及处理原因",
+      "passed": true
+    },
+    {
+      "name": "原生待审评论通过后移出待审列表",
+      "passed": true
+    },
+    {
+      "name": "已发布筛选可检索原生评论",
+      "passed": true
+    },
+    {
+      "name": "日志分页到末页后上一页可用、下一页禁用",
+      "passed": true
+    },
+    {
+      "name": "日志管理员动作对象日期组合筛选",
+      "passed": true
+    },
+    {
+      "name": "日志详情展示前后摘要、原因和追踪编号",
+      "passed": true
+    },
+    {
+      "name": "统计页面拒绝倒置日期",
+      "passed": true
+    },
+    {
+      "name": "统计金额区分曾确认和当前有效并标注DEMO",
+      "passed": false
+    },
+    {
+      "name": "community布局宽度1440",
+      "passed": true
+    },
+    {
+      "name": "community布局宽度1024",
+      "passed": true
+    },
+    {
+      "name": "community布局宽度768",
+      "passed": true
+    },
+    {
+      "name": "community布局宽度390",
+      "passed": true
+    },
+    {
+      "name": "comments布局宽度390",
+      "passed": true
+    },
+    {
+      "name": "comments布局宽度768",
+      "passed": true
+    },
+    {
+      "name": "comments布局宽度1024",
+      "passed": true
+    },
+    {
+      "name": "comments布局宽度1440",
+      "passed": true
+    },
+    {
+      "name": "logs布局宽度1440",
+      "passed": true
+    },
+    {
+      "name": "logs布局宽度1024",
+      "passed": true
+    },
+    {
+      "name": "logs布局宽度768",
+      "passed": true
+    },
+    {
+      "name": "logs布局宽度390",
+      "passed": true
+    },
+    {
+      "name": "stats布局宽度390",
+      "passed": true
+    },
+    {
+      "name": "stats布局宽度768",
+      "passed": true
+    },
+    {
+      "name": "stats布局宽度1024",
+      "passed": true
+    },
+    {
+      "name": "stats布局宽度1440",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "page": "community",
+      "requestedWidth": 1440,
+      "bodyWidth": 1358,
+      "width": 1358
+    },
+    {
+      "page": "community",
+      "requestedWidth": 1024,
+      "bodyWidth": 966,
+      "width": 966
+    },
+    {
+      "page": "community",
+      "requestedWidth": 768,
+      "bodyWidth": 710,
+      "width": 724
+    },
+    {
+      "page": "community",
+      "requestedWidth": 390,
+      "bodyWidth": 354,
+      "width": 368
+    },
+    {
+      "page": "comments",
+      "requestedWidth": 390,
+      "bodyWidth": 354,
+      "width": 368
+    },
+    {
+      "page": "comments",
+      "requestedWidth": 768,
+      "bodyWidth": 710,
+      "width": 724
+    },
+    {
+      "page": "comments",
+      "requestedWidth": 1024,
+      "bodyWidth": 966,
+      "width": 966
+    },
+    {
+      "page": "comments",
+      "requestedWidth": 1440,
+      "bodyWidth": 1358,
+      "width": 1358
+    },
+    {
+      "page": "logs",
+      "requestedWidth": 1440,
+      "bodyWidth": 1358,
+      "width": 1358
+    },
+    {
+      "page": "logs",
+      "requestedWidth": 1024,
+      "bodyWidth": 966,
+      "width": 966
+    },
+    {
+      "page": "logs",
+      "requestedWidth": 768,
+      "bodyWidth": 710,
+      "width": 724
+    },
+    {
+      "page": "logs",
+      "requestedWidth": 390,
+      "bodyWidth": 354,
+      "width": 368
+    },
+    {
+      "page": "stats",
+      "requestedWidth": 390,
+      "bodyWidth": 354,
+      "width": 368
+    },
+    {
+      "page": "stats",
+      "requestedWidth": 768,
+      "bodyWidth": 710,
+      "width": 724
+    },
+    {
+      "page": "stats",
+      "requestedWidth": 1024,
+      "bodyWidth": 966,
+      "width": 966
+    },
+    {
+      "page": "stats",
+      "requestedWidth": 1440,
+      "bodyWidth": 1358,
+      "width": 1358
+    }
+  ],
+  "consoleErrors": [],
+  "complete": false
+}

@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-29T15:21:37.561Z",
+  "runId": "20261029T152137560Z-753e6c",
+  "scope": "Windows WeChat simulator, actual local backend + Tencent routes, fixed public Fuzhou map tap; not physical GPS or Android/iOS",
+  "complete": false,
+  "driverSha256": "f9d48e0a846ac40efcf4fa0756d3a8171ffb1e8e104609ea97bc86fbc4672428",
+  "sourceSha256": {
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "miniprogram/utils/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "miniprogram/pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+    "miniprogram/pages/map/index.wxml": "8195c53c63f9140801e023508ef0c3479b64efe7a40a30a3ad820db549ac5ceb",
+    "miniprogram/pages/map/index.wxss": "55abbe9c1a8670791e488cba208a4b781b090f537fdd3b6b5e1f4acfc21e77fd"
+  },
+  "checks": [
+    {
+      "name": "official CLI opened private test project",
+      "passed": true
+    },
+    {
+      "name": "production map source and WXML unchanged in test copy",
+      "passed": true
+    },
+    {
+      "name": "actual backend and separate anonymous storage",
+      "passed": true
+    },
+    {
+      "name": "real public scenic markers rendered",
+      "passed": true
+    },
+    {
+      "name": "public landmark selected through rendered map event",
+      "passed": true
+    },
+    {
+      "name": "WALKING real Tencent result in rendered page",
+      "passed": true,
+      "evidence": {
+        "error": "",
+        "requestId": ""
+      }
+    },
+    {
+      "name": "WALKING decoded polyline bound to map component",
+      "passed": false,
+      "evidence": {
+        "points": 141,
+        "boundPoints": null,
+        "firstRoute": {
+          "longitude": 119.296528,
+          "latitude": 26.080607
+        }
+      }
+    }
+  ],
+  "routes": [],
+  "screenshots": [],
+  "loginCalls": 0,
+  "gpsCalls": 0,
+  "routeButtonTaps": 1,
+  "privateCopySha256": {
+    "app.js": "fbfabeaff6a7989ce1fe9203f82f2f7d680524c4becf957ecfdd9dad70ba961c",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "utils/session.js": "510a5b4cb0457ed2061742e9b29c28be878b19a6cd660a556ec8ff52ccc3a351",
+    "project.config.json": "21a47ce3826d3a083d6ac7fad0bf59afe34e068c7cd36989c32861939ae6505d",
+    "pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+    "pages/map/index.wxml": "8195c53c63f9140801e023508ef0c3479b64efe7a40a30a3ad820db549ac5ceb"
+  },
+  "automationPort": 5005,
+  "SDKVersion": "3.17.5",
+  "failure": {
+    "name": "Error",
+    "message": "WALKING decoded polyline bound to map component"
+  },
+  "ownedTestWindowClosed": true,
+  "productionSourcesUnchanged": true,
+  "finishedAt": "2026-10-29T15:21:54.751Z"
+}

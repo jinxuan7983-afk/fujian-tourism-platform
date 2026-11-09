@@ -1,0 +1,76 @@
+{
+  "at": "2026-10-22T13:31:22.610087+08:00",
+  "scope": "isolated t38_perf, main3307/8081 untouched",
+  "checks": [
+    {
+      "name": "端口与正式3306/3307隔离",
+      "passed": true,
+      "evidence": {
+        "dbPort": 5421,
+        "httpPort": 18089
+      }
+    },
+    {
+      "name": "全新独立MySQL目录初始化",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离库迁移V1至V10完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "十万订单均按自身订单号/用户号解密正确且nonce唯一",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 2",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 50000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 100000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "计量前具有1万景点/10万已取消订单/1000资讯/100身份",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式主库全部表及四份私有配置在成功/失败路径均只读核对",
+      "passed": true,
+      "evidence": {
+        "tableCount": 27,
+        "configCount": 4
+      }
+    }
+  ],
+  "environment": {
+    "hostLogicalCpus": 16,
+    "javaActiveProcessors": 4,
+    "jvmMaxHeapMiB": 1024,
+    "mysqlBufferPoolMiB": 512,
+    "transport": "same-host loopback HTTP; not LAN/4-core-8GB certification",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "mysqlVersion": "26.7.0"
+  },
+  "fixture": {
+    "spots": 10000,
+    "orders": 100000,
+    "articles": 1000,
+    "users": 100,
+    "orderDistribution": "100000 CANCELLED; SQL cloned history, independent per-order/user AES-GCM AAD+nonce, all decrypted and normal detail API sampled; matching released lines and CREATE/CANCEL events",
+    "seed": 20261022
+  },
+  "failure": "独立SQL失败；诊断只写私有日志，不输出SQL/凭证",
+  "ownedProcessesStopped": true
+}

@@ -1,0 +1,45 @@
+{
+  "at": "2026-10-23T14:05:17.361176+08:00",
+  "scope": "attach to actual verified live isolated demo; UI actions separately recorded",
+  "runId": "20261023T135547+0800-5d1d7802",
+  "sourceSha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+  "testSha256": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+  "checks": [
+    {
+      "name": "实际MySQL监听归属及全新零订单已确认",
+      "passed": true,
+      "evidence": {
+        "dbPort": 7585,
+        "apiPort": 18095,
+        "adminPort": 15179
+      }
+    },
+    {
+      "name": "界面操作后演示正常关闭",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮演示端口已释放 18095",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮演示端口已释放 15179",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮演示端口已释放 7585",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "完整演示后正式27表/四配置/媒体全树保持",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "keptForUI": false,
+  "finishedAt": "2026-10-23T14:18:48.907888+08:00"
+}

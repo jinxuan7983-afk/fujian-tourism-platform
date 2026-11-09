@@ -1,0 +1,183 @@
+{
+  "at": "2026-10-19T09:19:25.054786+00:00",
+  "scope": "M2 T16-T22 / TC14-TC23; local Windows environment only",
+  "backend": {
+    "backend": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "cn.fujian.tourism.AdminUserTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.auth.WechatClientTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.BehaviorTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.ContentTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.DatabaseTransactionTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.M1ContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.M2BookingTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.MediaCleanupTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.MediaScheduleTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.UserMediaCleanupTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.fujian.tourism.WechatUserTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "client": {
+    "tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "adminBuild": {
+    "passed": true,
+    "bundleSizeWarningRetained": true
+  },
+  "commands": [
+    {
+      "command": "./scripts/Test-M2.ps1 -All",
+      "report": ".local/logs/m2-full-backend-release-20261019.txt",
+      "sha256": "9e2af49e6675b8a4307c550b708704f5e5a0ba67aae98920804f814a86f24f97"
+    },
+    {
+      "command": "npm test (tests directory)",
+      "report": ".local/logs/m2-client-release-20261019.txt",
+      "sha256": "5ceafb0823bf69d3ce31bb60e6c2fe4808eae7e7a8869b3f5410f3279766307c"
+    },
+    {
+      "command": "npm run build (admin directory)",
+      "report": ".local/logs/m2-admin-release-build-20261019.txt",
+      "sha256": "175f1a7184ceb7e826c52fbea36049355f9179934f9676a9de45bd1cb1b1e18c"
+    },
+    {
+      "command": "python tests/m2_expiry_restart.py",
+      "report": "M2_定时过期与进程重启_20261019T083017Z.json",
+      "sha256": "fead51e038d2e87bdb09683a709011ef456d76ebf3f647c2ecba040e85fd9305"
+    },
+    {
+      "command": "python tests/m2_runtime_audit.py",
+      "report": "M2_运行版本与数据库审计_20261019T091403Z.json",
+      "sha256": "9bb7e76137bbdfb88a07fc653b2671e2fa4ecd3e4dfd6196a040bae5494135e6"
+    }
+  ],
+  "evidence": {
+    "desktop": "M2_桌面小程序流程_20261019.json",
+    "paging": "M2_原生分页与筛选_20261019.json",
+    "layout": "M2_后台布局与查询_20261019.json",
+    "scheduler": "M2_定时过期与进程重启_20261019T083017Z.json",
+    "runtime": "M2_运行版本与数据库审计_20261019T091403Z.json",
+    "contract": "M2_16接口注册与角色矩阵_20261019.json"
+  },
+  "tcTestMethods": {
+    "TC14": [
+      "calendarBatchConflictsAndStockFloorRollbackEverything"
+    ],
+    "TC15": [
+      "createWritesOneSnapshotEncryptedPhoneLineAndEvent"
+    ],
+    "TC16": [
+      "sameKeyReplaysAfterResponseLossAndTerminalStateDifferentPayloadConflicts",
+      "concurrentSameKeyAndDifferentDatesHaveOneWinner"
+    ],
+    "TC17": [
+      "priceAndUnavailableDateHaveNoPartialOrderOrConsumedKey"
+    ],
+    "TC18": [
+      "oneHundredUsersContendForTenTicketsAtOneBarrier"
+    ],
+    "TC19": [
+      "payAndCancelReplaysChangeCountersAndEventsOnlyOnce"
+    ],
+    "TC20": [
+      "concurrentPayAndCancelAlwaysHaveLegalSerializedOutcome"
+    ],
+    "TC21": [
+      "expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant",
+      "ticketOrderWindowQuantitiesAndMidnightExpiryHaveExactBoundaries",
+      "expiryScanIsBoundedToTenHundredRowBatchesAndResumesAcrossFailedOrders"
+    ],
+    "TC22": [
+      "completeAtExactTimeKeepsSoldAndHasReasonAndAudit",
+      "ordersCannotBeEditedArbitrarilyAndUserHistorySurvivesDisable"
+    ],
+    "TC23": [
+      "disableAndCreateSerializeOnSharedUserLock",
+      "hiddenProductsBlockNewOrdersButSnapshotsStillProcess",
+      "failedJournalRollsBackOrderInventoryAndRequestKey",
+      "failedPaymentAndAdminAuditRollBackEveryState",
+      "sweepRecoversFailedOrderAndDoesNotStopOtherOrders"
+    ]
+  },
+  "userConfirmation": "用户在本次对话答复小程序完整流程全部通过；单独保留，非SDK自动化结果",
+  "limitations": [
+    "Windows模拟器及本机MySQL26.7/JDK21验证；真机、目标环境及部署属于M6",
+    "官方SDK系统确认框点击未取得回调；失败保留，最终使用Computer Use直接输入验证",
+    "演示支付，无真实供应商票务、扣款、退款或核销；酒店为M3"
+  ],
+  "pass": true
+}

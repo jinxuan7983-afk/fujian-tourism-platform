@@ -1,0 +1,578 @@
+{
+  "at": "2026-10-27T10:32:50.925262+08:00",
+  "complete": true,
+  "reviewerConfiguration": {
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "basis": "调用方配置；不声称自检身份"
+  },
+  "scope": "独立静态审查、原始证据复算、SHA绑定及截图查看。未重跑业务/原生测试，仅新增本JSON，未修改生产/测试/文档。",
+  "baseCommit": "1a9e030583c4038bba3e0928e2557f93800b8cd6",
+  "acceptedRunId": "20261027T101405+0800-c9814137",
+  "checks": [
+    {
+      "name": "生产API与WXML边界",
+      "passed": true,
+      "evidence": "对比HEAD：API逻辑未改；WXML正文仅新增两个稳定ID，样式/文案保持。实际CRLF另由执行摘要绑定。"
+    },
+    {
+      "name": "刷新归属及生命周期保护",
+      "passed": true,
+      "evidence": "逐行审查：完整令牌、最新序号及可见生命周期限制成功写缓存/页面；隐藏/卸载使旧刷新失效，旧finally不结束新等待。相同用户ID换令牌也隔离。"
+    },
+    {
+      "name": "保存上传后与PATCH前后保护",
+      "passed": true,
+      "evidence": "beginAction捕获令牌/操作序号；上传后、PATCH前、PATCH返回后三次复查，防止A上传完成后使用B令牌继续提交。"
+    },
+    {
+      "name": "缓存、旧错误及busy隔离",
+      "passed": true,
+      "evidence": "session.updateProfile支持可选预期令牌，clear按原令牌匹配；旧A 401不能清B，页面错误和finally也受会话/操作序号限制。"
+    },
+    {
+      "name": "草稿与隐藏保存预审回归已修",
+      "passed": true,
+      "evidence": "同会话刷新保留草稿；身份变化清昵称/头像/资产ID。隐藏保存成功在可见性判断外消费头像草稿，返回时可补刷新，不重复上传。"
+    },
+    {
+      "name": "退出版本预审回归已修",
+      "passed": true,
+      "evidence": "同会话先被401清除，明确退出成功仍递增logoutVersion；B存在时旧A退出不递增、不清B。"
+    },
+    {
+      "name": "四轮原始逻辑证据及输入字节绑定",
+      "passed": true,
+      "evidence": [
+        {
+          "tests": 11,
+          "pass": 1,
+          "fail": 10,
+          "skipped": 0,
+          "cancelled": 0,
+          "round": "修复前",
+          "exitCode": 1,
+          "complete": false,
+          "sourceHashesMatch": true
+        },
+        {
+          "tests": 24,
+          "pass": 22,
+          "fail": 2,
+          "skipped": 0,
+          "cancelled": 0,
+          "round": "初修回归",
+          "exitCode": 1,
+          "complete": false,
+          "sourceHashesMatch": true
+        },
+        {
+          "tests": 24,
+          "pass": 24,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "round": "最终专项",
+          "exitCode": 0,
+          "complete": true,
+          "sourceHashesMatch": true
+        },
+        {
+          "tests": 150,
+          "pass": 150,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "round": "最终全量客户端",
+          "exitCode": 0,
+          "complete": true,
+          "sourceHashesMatch": true
+        }
+      ]
+    },
+    {
+      "name": "原始失败来自HEAD生产页",
+      "passed": true,
+      "evidence": "原始11项仅正常操作通过，10项失败；初修24项22通过/2失败，分别为隐藏头像草稿及401先清会话后的退出版本。原件及旧源码保留，最终24项两回归均通过。"
+    },
+    {
+      "name": "专项确实纳入全量入口",
+      "passed": true,
+      "evidence": "npm test包含24项专项。150项是完整客户端逻辑检查，含重叠，不是150个原生业务场景。未重跑测试。"
+    },
+    {
+      "name": "六轮驱动/私有副本/回执绑定",
+      "passed": true,
+      "evidence": "逐轮核对11份privateCopyFiles实际SHA、原生报告SHA→主环境回执、历史驱动快照及截图摘要，全部相符。"
+    },
+    {
+      "name": "六轮主环境私人前后指纹一致",
+      "passed": true,
+      "evidence": {
+        "rounds": 6,
+        "counts": {
+          "tables": 27,
+          "configs": 4,
+          "media": 106
+        },
+        "method": "内存比较既存private前后指纹；不输出内容/值/摘要，不重连数据库。main_state源码为表指纹、四配置和媒体树只读采样。"
+      }
+    },
+    {
+      "name": "完成轮原生证据完整",
+      "passed": true,
+      "evidence": {
+        "runId": "20261027T101405+0800-c9814137",
+        "checks": 13,
+        "http": 14,
+        "samples": 23,
+        "nativeExitCode": 0,
+        "SDKPackage": "0.13.0",
+        "baseLibrary": "3.17.4",
+        "outerExit": "调用方实际观察exit0，归档runtime退出谓词及receipt交叉一致；独立评审未重跑外层。"
+      }
+    },
+    {
+      "name": "最终生产页原字节和透明API观察器",
+      "passed": true,
+      "evidence": "生产ME三文件原字节相同；session只换专属键；API完整生产前缀后追加Promise委托观察，原样返回/抛出，没有替换wx.request。"
+    },
+    {
+      "name": "真实HTTP及延迟完整正文机制",
+      "passed": true,
+      "evidence": "明确虚构身份经真实loopback HTTP取得；先200头/确切Content-Length，B缓存和页面ready后才end完整JSON。保持生产10秒超时，settle要求同requestId API resolved与server finish。"
+    },
+    {
+      "name": "old-profile确为成功迟到而非超时",
+      "passed": true,
+      "evidence": {
+        "phase": "old-profile",
+        "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+        "bReadyAt": "2026-10-27T02:14:39.794Z",
+        "releasedAt": "2026-10-27T02:14:39.795Z",
+        "serverFinishedAt": "2026-10-27T02:14:39.795Z",
+        "resolvedAt": "2026-10-27T02:14:39.799Z",
+        "actualResolvedResult": {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        "delaySeconds": 3.496,
+        "bFieldsPreserved": true,
+        "logoutVersionBefore": 1,
+        "logoutVersionAfter": 1
+      }
+    },
+    {
+      "name": "old-logout确为成功迟到而非超时",
+      "passed": true,
+      "evidence": {
+        "phase": "old-logout",
+        "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+        "bReadyAt": "2026-10-27T02:14:48.116Z",
+        "releasedAt": "2026-10-27T02:14:48.117Z",
+        "serverFinishedAt": "2026-10-27T02:14:48.118Z",
+        "resolvedAt": "2026-10-27T02:14:48.122Z",
+        "actualResolvedResult": {
+          "path": "/auth/logout",
+          "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+          "settled": "resolved"
+        },
+        "delaySeconds": 3.46,
+        "bFieldsPreserved": true,
+        "logoutVersionBefore": 2,
+        "logoutVersionAfter": 2
+      }
+    },
+    {
+      "name": "当前B表单保存及退出",
+      "passed": true,
+      "evidence": "SDK evaluate调用实际public refresh；渲染退出控件trigger(tap)，昵称input.input及渲染form.trigger(submit)发出真实B PATCH，最后B退出缓存空。不是物理触摸或头像授权验收。"
+    },
+    {
+      "name": "实际截图与摘要相符",
+      "passed": true,
+      "evidence": "已实际查看两图：B原昵称及B修改后昵称，无错误。截图只证静态可见状态；迟到成功以JSON结算链为据。"
+    },
+    {
+      "name": "五轮失败/中断如实保留",
+      "passed": true,
+      "evidence": "091104 SDK超时；091438/091802 A旧GET先超时不算成功；092056旧GET成功隔离但表单tap无PATCH，整轮exit1；092321 CLI后连接关闭无业务，外层观察中断，nativeExitCode保留null。"
+    },
+    {
+      "name": "外层执行和恢复器归档",
+      "passed": true,
+      "evidence": "两脚本与实际.private执行器字节相同。第五轮首次恢复因主服务未启动失败；10:13既有启动器恢复后读回主指纹相同。不猜停止原因；超时清理分支未触发，仅代码审查。开完成轮前驱动不存在由调用方实际观察。"
+    },
+    {
+      "name": "完成轮清理状态",
+      "passed": true,
+      "evidence": "原生报告关闭自有窗口、停止HTTP、源码保持；本次只读端口/CIM核对6348/6349监听0，profile_session_race驱动0。"
+    },
+    {
+      "name": "腾讯仍不可用且未重复轮询",
+      "passed": true,
+      "evidence": {
+        "requests": 1,
+        "http": 200,
+        "upstream": 121,
+        "routes": 0,
+        "primaryUsable": false,
+        "reviewSentExternalRequests": false
+      }
+    },
+    {
+      "name": "交付文档数量与待验边界一致",
+      "passed": true,
+      "evidence": "仅TC05/TC06客户端会话及T37桌面补证。38直接/6部分、T27/T28/T37/T40及M6待验保持，T38/T39按用户本机范围完成；手机、自然600秒音频、首次使用者及论文正文仍待条件。"
+    },
+    {
+      "name": "执行字节及EOL说明准确",
+      "passed": true,
+      "evidence": {
+        "miniprogram/pages/me/index.js": {
+          "crlf": 0,
+          "bareLf": 106
+        },
+        "miniprogram/utils/session.js": {
+          "crlf": 0,
+          "bareLf": 12
+        },
+        "miniprogram/pages/me/index.wxml": {
+          "crlf": 19,
+          "bareLf": 0
+        },
+        "tests/package.json": {
+          "crlf": 16,
+          "bareLf": 0
+        }
+      }
+    }
+  ],
+  "checkCount": 24,
+  "passedCount": 24,
+  "findings": [],
+  "nativeRounds": [
+    {
+      "runId": "20261027T091104+0800-9125ddb0",
+      "complete": false,
+      "nativeExitCode": 1,
+      "outerObservationInterrupted": false,
+      "checks": 3,
+      "requests": 2,
+      "samples": 1,
+      "failure": {
+        "name": "Error",
+        "message": "timeout waiting for automator response"
+      },
+      "driverSnapshotBound": true,
+      "privateCopyFiles": 11,
+      "allPrivateCopyHashesMatch": true,
+      "receiptReportHashMatch": true,
+      "mainBeforeAfterIdentical": true,
+      "mainCounts": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      },
+      "receiptMainCountsMatch": true,
+      "screenshotHashesMatch": true
+    },
+    {
+      "runId": "20261027T091438+0800-01294cc6",
+      "complete": false,
+      "nativeExitCode": 1,
+      "outerObservationInterrupted": false,
+      "checks": 5,
+      "requests": 5,
+      "samples": 5,
+      "failure": {
+        "name": "Error",
+        "message": "B资料已实际显示且A旧响应仍等待"
+      },
+      "driverSnapshotBound": true,
+      "privateCopyFiles": 11,
+      "allPrivateCopyHashesMatch": true,
+      "receiptReportHashMatch": true,
+      "mainBeforeAfterIdentical": true,
+      "mainCounts": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      },
+      "receiptMainCountsMatch": true,
+      "screenshotHashesMatch": true
+    },
+    {
+      "runId": "20261027T091802+0800-884b4753",
+      "complete": false,
+      "nativeExitCode": 1,
+      "outerObservationInterrupted": false,
+      "checks": 5,
+      "requests": 6,
+      "samples": 66,
+      "failure": {
+        "name": "Error",
+        "message": "B资料已实际显示且A旧响应仍等待"
+      },
+      "driverSnapshotBound": true,
+      "privateCopyFiles": 11,
+      "allPrivateCopyHashesMatch": true,
+      "receiptReportHashMatch": true,
+      "mainBeforeAfterIdentical": true,
+      "mainCounts": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      },
+      "receiptMainCountsMatch": true,
+      "screenshotHashesMatch": true
+    },
+    {
+      "runId": "20261027T092056+0800-dea644f8",
+      "complete": false,
+      "nativeExitCode": 1,
+      "outerObservationInterrupted": false,
+      "checks": 7,
+      "requests": 6,
+      "samples": 152,
+      "failure": {
+        "name": "Error",
+        "message": "Profile race observation timeout"
+      },
+      "driverSnapshotBound": true,
+      "privateCopyFiles": 11,
+      "allPrivateCopyHashesMatch": true,
+      "receiptReportHashMatch": true,
+      "mainBeforeAfterIdentical": true,
+      "mainCounts": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      },
+      "receiptMainCountsMatch": true,
+      "screenshotHashesMatch": true
+    },
+    {
+      "runId": "20261027T092321+0800-3b688b87",
+      "complete": false,
+      "nativeExitCode": null,
+      "outerObservationInterrupted": true,
+      "checks": 1,
+      "requests": 0,
+      "samples": 0,
+      "failure": {
+        "name": "Error",
+        "message": "Connection closed, check if wechat web devTools is still running"
+      },
+      "driverSnapshotBound": true,
+      "privateCopyFiles": 11,
+      "allPrivateCopyHashesMatch": true,
+      "receiptReportHashMatch": true,
+      "mainBeforeAfterIdentical": true,
+      "mainCounts": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      },
+      "receiptMainCountsMatch": true,
+      "screenshotHashesMatch": true
+    },
+    {
+      "runId": "20261027T101405+0800-c9814137",
+      "complete": true,
+      "nativeExitCode": 0,
+      "outerObservationInterrupted": false,
+      "checks": 13,
+      "requests": 14,
+      "samples": 23,
+      "failure": null,
+      "driverSnapshotBound": true,
+      "privateCopyFiles": 11,
+      "allPrivateCopyHashesMatch": true,
+      "receiptReportHashMatch": true,
+      "mainBeforeAfterIdentical": true,
+      "mainCounts": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      },
+      "receiptMainCountsMatch": true,
+      "screenshotHashesMatch": true
+    }
+  ],
+  "limitations": [
+    "各层检查包含重叠及工具屏障，不相加为业务场景。",
+    "虚构会话和SDK事件仅验证客户端隔离，不证明微信认证、物理触摸、头像授权或真机通过。",
+    "外层exit0和开成功轮前旧驱动已不存在来自调用方实际观察；本次核归档执行器、回执及当前状态，未重演历史。",
+    "私人主环境快照只在内存比较，内容及摘要不发布；中断轮退出码仍为null，服务停止原因不归因。"
+  ],
+  "reviewedFilesSha256": {
+    "开发文档/.gitattributes": "479e913dd4079adff2e69e7109562d48f5bd0bfc8f37f48968c2f129ec01bb2b",
+    "开发文档/00_文档导航与设计基线.md": "45741fc6ba115c6d1379d3d0d959b9584fe1873de0af4c615afdeff03f8b4308",
+    "开发文档/08_开发任务与验收清单.md": "2c1844e1cd00cad2ecbf1d807eb56754040b1b27a86d31c72e6b5cc2c127d1ea",
+    "开发文档/43_个人资料会话隔离修复与验收.md": "689a70cbd3403fd299e88c81d8fb994896a3bb5992d5e70b1fcbd71a7c4302db",
+    "福建文旅平台/.gitattributes": "508f505dba86ce8d8d5326da7a8dc49949ae84cf35f4c47a8eecc7b27be5f58f",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/app.js": "b740077d008259e0f19dff8e6722efff627f45c3cf0f2b7e7239034995ff4d99",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/pages/me/index.wxml": "e0e534bdd7dc29dbbc32ee1419dba1c267f4bfcabe1828a4ce89dfcff24251ba",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/project.config.json": "6160ac9d2fb6d537bf98d8f3813ef6c6ae9e784c0d517d03be79762a5502d762",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "福建文旅平台/.local/profile-race-20261027T091104+0800-9125ddb0/miniprogram/utils/session.js": "2d6e5d925bece092da660ec36e506aa11c5329a56862914a57ea7f922ee9b056",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/app.js": "baf448c0abe639a60483ec79618efd4320343e12b3c6d2b52c5b34559473cbf1",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/project.config.json": "cda093a6cb1d3aa76ae9c713e5ec4920f8364dcb39e445f50b0c329a56eec1bb",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "福建文旅平台/.local/profile-race-20261027T091438+0800-01294cc6/miniprogram/utils/session.js": "93f2c905e0eaa2bfa47082bb7769580f77e54636067490163dfebcfd51b779e0",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/app.js": "a7d789bd613727977798fa9818f405970cdb5c756d47b4b40f88b47d343ea56d",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/project.config.json": "858e34d0866079a3735297f9f817bb20b873ee3c66daf4117fcf6a0116d98473",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "福建文旅平台/.local/profile-race-20261027T091802+0800-884b4753/miniprogram/utils/session.js": "2491acbae85d96b1a5dd9b77493e74130b279a8550e84693fba83d25fa0fbc82",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/app.js": "30de01c611ea6748cc5f8796a780c8a55c4ee6005fdf298ccf15b94a59bce9f1",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/project.config.json": "35081b01e6e6a02b5f15859576f275e97cea7a5489da4d99882cc8556e06fab5",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "福建文旅平台/.local/profile-race-20261027T092056+0800-dea644f8/miniprogram/utils/session.js": "0f526b123fcab7584c3f3a474b41c485ed48032d7147cf322cacdfbf88375b60",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/app.js": "2667fd12c8f1149a99654d0c450ee6d9192b5502f5485a242730df5cd8137d43",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/project.config.json": "2a26774cf19e8e60d93f803de40e02baaa8633313ed6adadf3f488a6abff3169",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "福建文旅平台/.local/profile-race-20261027T092321+0800-3b688b87/miniprogram/utils/session.js": "bc7e8277c0ecf5c7dc6898c82ea092a3863707ae39d5f15b397929c0c96d225c",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/app.js": "218498897e1cf63e271b01a41449792cba373fb8fc0a4b7bee2b846ba5e8ebcf",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/project.config.json": "7c88ec2502b188a0e4c2b4e149f87dea9fb52918aff26d69123d67accf41054e",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "福建文旅平台/.local/profile-race-20261027T101405+0800-c9814137/miniprogram/utils/session.js": "a8893a11ba038c178f1da8c7dcb73325e782fb4eac67c340c946ee30a2b0ce2b",
+    "福建文旅平台/README.md": "859f474f64387b54542a0d681be6b7e030593c79cae725fefa23d409d87fd094",
+    "福建文旅平台/miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "福建文旅平台/miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "福建文旅平台/miniprogram/app.wxss": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b",
+    "福建文旅平台/miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "福建文旅平台/miniprogram/pages/auth/index.js": "3e91eff6682e29b400ea5434297a7951f86f900f355e402b2d13773857be18b6",
+    "福建文旅平台/miniprogram/pages/booking/index.js": "35a7034f9dbc332fbe69f5e2fb9e728640259c4aefd3e5f688938387465d17d3",
+    "福建文旅平台/miniprogram/pages/community/comments.js": "c4fc0192e32151cd157ae0b057e26b9b81f8b17a3234a3ca1c6e8df26eb08799",
+    "福建文旅平台/miniprogram/pages/community/detail.js": "09a37e953a6b68845a11e29e54b15d4e27845f07a7855589a38f8627797c06f4",
+    "福建文旅平台/miniprogram/pages/community/edit.js": "90430265fba114cd7b4494ab4f275a4172ea38c02c703ed5b9e4d9fa0af441b5",
+    "福建文旅平台/miniprogram/pages/community/favorites.js": "4fe45147679cf29933ab0a37011a0098486fda42e597ad358021a87c04292b78",
+    "福建文旅平台/miniprogram/pages/community/list.js": "4b5e1fc2e45b57d577a9d1bc07e66746cb84f3397197a33fb4f207a18db88337",
+    "福建文旅平台/miniprogram/pages/community/mine.js": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3",
+    "福建文旅平台/miniprogram/pages/content/detail.js": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c",
+    "福建文旅平台/miniprogram/pages/content/list.js": "1b3dbac12e3a7e8b6aa7ab3833525c665a56909fe257a9dbfce06e7613720298",
+    "福建文旅平台/miniprogram/pages/hotel/booking.js": "766ccf22d465bda655043c25226be59a3bf0daea0094cd6b48dfec076cf628a0",
+    "福建文旅平台/miniprogram/pages/hotel/detail.js": "7a93a11131464a73f8abfa82400e0fb4c0496771ea7ddf4fc93d0fa2b7ecf170",
+    "福建文旅平台/miniprogram/pages/hotel/list.js": "ae45af2fa5b27596fb17e719f411301932b08b0e1cc79c06ad9b5df96f80cb6d",
+    "福建文旅平台/miniprogram/pages/index/index.js": "3e1d09013b3a36a3c805cb669f13cef5996941551da4e4848aa9770424a1d558",
+    "福建文旅平台/miniprogram/pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+    "福建文旅平台/miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "福建文旅平台/miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "福建文旅平台/miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "福建文旅平台/miniprogram/pages/orders/detail.js": "fa6075b7aafb79bd633fadcce189f5bddec0343cd52d588bd867fb4df03fb394",
+    "福建文旅平台/miniprogram/pages/orders/index.js": "4c4ab09b794a045e08bb1c2e9aa0f01aece18c4f117588a2b82b523111033122",
+    "福建文旅平台/miniprogram/pages/spot/detail.js": "18fdbf5f37abc8f48e29cb7f3791dcab7074d280771d7fd015fa12a60aa222e2",
+    "福建文旅平台/miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "福建文旅平台/miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "福建文旅平台/miniprogram/utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "福建文旅平台/miniprogram/utils/booking.js": "1a9d4157b17e39031e6860702580d544ac70039de3f2cecbe2e3e55dd19cb9b4",
+    "福建文旅平台/miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "福建文旅平台/miniprogram/utils/hotel.js": "0c526f80f5f17164767244f9ce8a12a24dd799d7bd979d8f22cedd737e2f1efb",
+    "福建文旅平台/miniprogram/utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9",
+    "福建文旅平台/miniprogram/utils/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "福建文旅平台/miniprogram/utils/rich-content.js": "78dd84fd4cdf3dcc02b6e7f572b534cbb151c5068e8708e3b68d22ca98db6bd6",
+    "福建文旅平台/miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "福建文旅平台/miniprogram/utils/wechat-login.js": "14f2aadfd4fcd0656040a4480fe2978bd93a67fae0421041978e212d1e8fdac4",
+    "福建文旅平台/tests/.gitattributes": "160df9cfc13595b7723a85df61ebd66fa32f1c25ca582fc8112460abe953e08b",
+    "福建文旅平台/tests/admin-analytics.test.mjs": "b6df4c6b3ad43c71db42e687078da9f266c76fd2e44123232d590d400520ae86",
+    "福建文旅平台/tests/admin-dictionaries.test.cjs": "c31849239a3da261df593f3bc055422447e1e29e1d8eac14b4bd6dca8ca65735",
+    "福建文旅平台/tests/admin-hotel-order.test.cjs": "08c4bd242e16da1e748d1c9066a417f7fa8a9f62a0e76e7ff03710596f38eaff",
+    "福建文旅平台/tests/admin-query.test.mjs": "5dcfb3bac4e84255710905b77d8358d4f3663a6e91ca3e7e2a05d96408a31f00",
+    "福建文旅平台/tests/mini-audio-race.test.cjs": "5ec1be414a5dfd58b78aeeec050e382d7b8cad10f00c70f36f24bc19da03d21a",
+    "福建文旅平台/tests/mini-booking.test.cjs": "0c379adeede8fcf3dd9d86591e565da75a7566024b08bfda7fe75d428e12a2be",
+    "福建文旅平台/tests/mini-community-recommendation.test.cjs": "f96ccf006340b57af89e19c9d241fe24a51e42bfdfbc4504bb94e6cb4e777b00",
+    "福建文旅平台/tests/mini-hotel-booking.test.cjs": "2ff247340fb13a853852fe3135c2bd6f328041ba7dac648a1fbd9b1ca7287699",
+    "福建文旅平台/tests/mini-login-flow.test.cjs": "b4ef0be54fd3b553a5a2693e5680263f9d3978fe2c463a8224fa5b577be8c929",
+    "福建文旅平台/tests/mini-map-audio.test.cjs": "4d4d5265209c5ac720d159958add4e0833e0e46032d66245c75d7603fd91ead0",
+    "福建文旅平台/tests/mini-order-detail.test.cjs": "f5b900929633a0d9cf043a2a880b6d0b905d6a5dc25cb7941f8f3e5d2d82b1ea",
+    "福建文旅平台/tests/mini-order-list.test.cjs": "8f178defd907c26a9864db5fad613a7ddbc54705723b6e4ac0e59f11a09bfd65",
+    "福建文旅平台/tests/mini-profile-session.test.cjs": "69a8ba5fff63ce025c1f663f03e82b4132b31f103dc3ee62705c89ce4401bf43",
+    "福建文旅平台/tests/mini-rich-content.test.cjs": "38d2f15765c715a817d0e3461801f6df6b712e99e2018011fec14ba5c2f1644d",
+    "福建文旅平台/tests/mini-session.test.cjs": "757328926ff7749d5a1c40ff15317426a4933771c487b8e40cda15dfc00169f0",
+    "福建文旅平台/tests/package.json": "4f64d93762ef1ac19a4fa81b7ff9c1a511fe943f14acf84e9d2e5b9598415709",
+    "福建文旅平台/tests/profile_session_race.cjs": "92a51ae346f8048396832dc317cfadbfbef51398f6577b853c8d486c67a9c99c",
+    "福建文旅平台/tests/t37-android-driver.test.cjs": "3bca1d49a661d383c66259c533141e79b0fa9e61a1c32cf203ed8d42f54d4818",
+    "福建文旅平台/tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "福建文旅平台/tests/tc04-cleanup.test.cjs": "15431230aa24e912814ccae3d628061488cea79725b807dd563303144522f6a3",
+    "福建文旅平台/tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "福建文旅平台/验收记录/.gitattributes": "6d85c455efafee6586e807f6107f01fb7121936629adc4b38575a7ae16ea808d",
+    "福建文旅平台/验收记录/M6_个人资料会话_主环境核对_20261027T091104+0800-9125ddb0.json": "ca76cfd2f632ccb32885ded7b22cf182446e6706916e6b64917b522f0d8f4de0",
+    "福建文旅平台/验收记录/M6_个人资料会话_主环境核对_20261027T091438+0800-01294cc6.json": "343d631ef5f06e02528f92dab6fcedbd4b9d025d06ab4c907358531905608d65",
+    "福建文旅平台/验收记录/M6_个人资料会话_主环境核对_20261027T091802+0800-884b4753.json": "099c1b0d9247966dcc03c57bb9a67c665ec9faa13570ff6fb25b68c7f6bb99d5",
+    "福建文旅平台/验收记录/M6_个人资料会话_主环境核对_20261027T092056+0800-dea644f8.json": "0e9876230f94cb45c999a36158e8e13989671b19449f74c0c9bf8cb182500b93",
+    "福建文旅平台/验收记录/M6_个人资料会话_主环境核对_20261027T092321+0800-3b688b87.json": "855b366f3483e3a80505023692fbe888418f16f9b90a7a6a57ee002e5653e0ad",
+    "福建文旅平台/验收记录/M6_个人资料会话_主环境核对_20261027T101405+0800-c9814137.json": "f5ebc9351817aaa0bc0cc6af164407dc8f4d0dd4b668b4bb09ca9055f8079979",
+    "福建文旅平台/验收记录/M6_个人资料会话_修复前_20261027.json": "c2a1ec21360c6ff20878f472950518f5ba8a0c4f9f9e4c556df76d9f9dec8cb7",
+    "福建文旅平台/验收记录/M6_个人资料会话_初修回归_20261027.json": "169843a5074cd5e76d615210220d8ae2a86323e3de7ce80d69c78e0671b4bd41",
+    "福建文旅平台/验收记录/M6_个人资料会话_原生受控_20261027T091104+0800-9125ddb0.json": "d7ba5eb81c1bd80a35eafe39a251839402d5709e9a642308896ea71b8c3d4f14",
+    "福建文旅平台/验收记录/M6_个人资料会话_原生受控_20261027T091438+0800-01294cc6.json": "779db62a01c521e9220ec95ac5c74fb6de96d89a79a056804e82d0e4cdc97f4c",
+    "福建文旅平台/验收记录/M6_个人资料会话_原生受控_20261027T091802+0800-884b4753.json": "43e5ee9890d8cae67ce7705257b29cbbceac1247d4b9e314508370f1f43b04c3",
+    "福建文旅平台/验收记录/M6_个人资料会话_原生受控_20261027T092056+0800-dea644f8.json": "a56bb14c042b22f57b298eed3e20806685e27331579419d07f0f4aa264db714c",
+    "福建文旅平台/验收记录/M6_个人资料会话_原生受控_20261027T092321+0800-3b688b87.json": "737402884edc1e9a0ebd7a5b61aea33b3b41653155d6b434b6e7c6e2ed78e48d",
+    "福建文旅平台/验收记录/M6_个人资料会话_原生受控_20261027T101405+0800-c9814137.json": "bbf366110a104e080decc37a38780fc0feb7b7a25454c9dba49fb186a13d0386",
+    "福建文旅平台/验收记录/M6_个人资料会话_旧资料丢弃_20261027T092056+0800-dea644f8.png": "dd45c9f87b14337e4a1302bc32328d77968a94ae20c6b7be3f05b19bf4f69cc0",
+    "福建文旅平台/验收记录/M6_个人资料会话_旧资料丢弃_20261027T101405+0800-c9814137.png": "2d43c865a47df4bebbd6149b069ef9998a68234ca0498eabfc3ce286540e365d",
+    "福建文旅平台/验收记录/M6_个人资料会话_旧退出丢弃_20261027T101405+0800-c9814137.png": "a48b26d411ee4834e0ebb50188236554fadf227feff9a571bd1c1a89c86e6bb0",
+    "福建文旅平台/验收记录/M6_个人资料会话_最终专项_20261027.json": "70cba0b2bf895233128e7e35d164562bedea941a81e8aa96472eff696b6a7ad5",
+    "福建文旅平台/验收记录/M6_个人资料会话_最终全量客户端_20261027.json": "7e3bb4269bdf10e51e154c3a075d21cd1f01a78c84544232ea8aff572c28d075",
+    "福建文旅平台/验收记录/M6_外部条件_腾讯单次探测_20261027.json": "1fc7511477b68852991c4fd8cc3abb596b47b5b5d3c96fe45eadca9ebf5e40fa",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_修复前_20261027/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_修复前_20261027/mini-profile-session.test.cjs": "4aab5ae55fb124163029b69f32fd87f982ad6fa80f8efffc505885ac4e24a2a2",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_修复前_20261027/page.js": "70c66e24972ecb4dcbc115ae4349e87e4deb2b074f38c6213e131c2df3bdea6d",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_修复前_20261027/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_初修回归_20261027/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_初修回归_20261027/mini-profile-session.test.cjs": "69a8ba5fff63ce025c1f663f03e82b4132b31f103dc3ee62705c89ce4401bf43",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_初修回归_20261027/page.js": "c7b6959c02c1c163a56a9e29638853120fef05f726c8d70fd6e169321bab6af6",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_初修回归_20261027/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_原生观察修正前_20261027/profile_session_race.cjs": "3e170ee51195e1749d616959bbf9a31be2de4d7193b9bf4764b7eb6f404465b9",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_响应等待修正前_20261027/profile_session_race.cjs": "85288d6e694747ff123a58c12ad166f65afa4530b11096c539350c94715dcf42",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_外层执行_20261027/profile-race-interruption-recovery.py": "8511bb445c49ac880d6003a6053561926e9d9d42c360b159836ed88a6377dd8b",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_外层执行_20261027/profile-race-runtime.py": "0c97aee6bf4a0326f90e107179f3098d8d9746133b2285c7b5c485571fbd1065",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_表单事件修正前_20261027/profile_session_race.cjs": "417c666fe077e12908d1678b68fd936331f03a30b748e701278f509edced2e8f",
+    "福建文旅平台/验收记录/脚本快照/个人资料会话_预热与事件修正前_20261027/profile_session_race.cjs": "7fbef667dd44a8164cc92acca33a13268c01085966d83c6df038d424312c283c"
+  }
+}

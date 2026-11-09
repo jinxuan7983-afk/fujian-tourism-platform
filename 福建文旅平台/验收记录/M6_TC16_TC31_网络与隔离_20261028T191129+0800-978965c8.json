@@ -1,0 +1,724 @@
+{
+  "runId": "20261028T191129+0800-978965c8",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+  "events": [
+    {
+      "kind": "streamMediaPrepared",
+      "at": "2026-10-28T19:12:07.104792+08:00",
+      "monotonic": 25715.25,
+      "cases": {
+        "FAST": {
+          "case": "FAST",
+          "spotId": "3",
+          "audioId": "2",
+          "assetId": "3",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246,
+          "probeRateBytesPerSecond": 15377
+        },
+        "SHAPED": {
+          "case": "SHAPED",
+          "spotId": "4",
+          "audioId": "3",
+          "assetId": "4",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246,
+          "probeRateBytesPerSecond": 15377
+        },
+        "NATURAL": {
+          "case": "NATURAL",
+          "spotId": "5",
+          "audioId": "4",
+          "assetId": "5",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246,
+          "probeRateBytesPerSecond": 15377
+        }
+      },
+      "media": {
+        "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+        "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+        "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e",
+        "durationSeconds": 1200,
+        "bytes": 15376246,
+        "boxes": [
+          {
+            "type": "ftyp",
+            "offset": 0,
+            "size": 28
+          },
+          {
+            "type": "moov",
+            "offset": 28,
+            "size": 113471
+          },
+          {
+            "type": "free",
+            "offset": 113499,
+            "size": 8
+          },
+          {
+            "type": "mdat",
+            "offset": 113507,
+            "size": 15262739
+          }
+        ],
+        "encodeExitCode": 0,
+        "fullDecodeExitCode": 0
+      }
+    },
+    {
+      "kind": "ready",
+      "at": "2026-10-28T19:12:07.668056+08:00",
+      "monotonic": 25715.812,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261028T191129+0800-978965c8\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261028T191129+0800-978965c8"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261028T191129+0800-978965c8\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261028T191129+0800-978965c8"
+        }
+      },
+      "longAudio": {
+        "case": "NATURAL",
+        "spotId": "5",
+        "audioId": "4",
+        "assetId": "5",
+        "durationSeconds": 1200,
+        "fileBytes": 15376246,
+        "probeRateBytesPerSecond": 15377
+      },
+      "dbPort": 9908
+    },
+    {
+      "kind": "streamListRequest",
+      "at": "2026-10-28T19:14:21.044755+08:00",
+      "monotonic": 25849.187,
+      "requestId": "7cd04429e61c48d88a36de37014b400b",
+      "case": "FAST",
+      "phase": "FAST",
+      "method": "GET",
+      "requestAtEpoch": 1793186061.03281,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "streamListResponse",
+      "at": "2026-10-28T19:14:21.052760+08:00",
+      "monotonic": 25849.203,
+      "upstreamStatus": 200,
+      "bodyBytes": 519,
+      "mode": "live",
+      "requestId": "7cd04429e61c48d88a36de37014b400b",
+      "case": "FAST",
+      "phase": "FAST",
+      "method": "GET",
+      "requestAtEpoch": 1793186061.03281,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "streamAudioRequest",
+      "at": "2026-10-28T19:14:25.283670+08:00",
+      "monotonic": 25853.437,
+      "requestId": "6abcfe80058049fcaaa14603e4f3bf9b",
+      "case": "FAST",
+      "phase": "FAST",
+      "method": "GET",
+      "requestAtEpoch": 1793186065.2144904,
+      "signedPathSha256": "eaf80d07ba48108db6af6dd706a27ca011574c3bb40d0d16be4688e0ce341e70",
+      "range": null,
+      "expiresAtEpoch": 1793186661,
+      "upstreamStatus": 200,
+      "bodyBytes": 15376246,
+      "contentRange": null,
+      "contentLength": "15376246",
+      "contentType": "audio/mp4"
+    },
+    {
+      "kind": "streamResponseEnded",
+      "at": "2026-10-28T19:14:26.842776+08:00",
+      "monotonic": 25854.984,
+      "requestId": "6abcfe80058049fcaaa14603e4f3bf9b",
+      "case": "FAST",
+      "phase": "FAST",
+      "bytesSent": 15376246,
+      "bodyBytes": 15376246,
+      "upstreamStatus": 200,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false
+    },
+    {
+      "kind": "streamListRequest",
+      "at": "2026-10-28T19:14:40.456042+08:00",
+      "monotonic": 25868.609,
+      "requestId": "5703b318aaa247edabd6a4b658fad935",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "method": "GET",
+      "requestAtEpoch": 1793186080.4441662,
+      "signedPathSha256": "beb9e2105bae07942871274c9df0c770ac7378b675faf8123de980dd4fde1ed8",
+      "range": null
+    },
+    {
+      "kind": "streamListResponse",
+      "at": "2026-10-28T19:14:40.464201+08:00",
+      "monotonic": 25868.609,
+      "upstreamStatus": 200,
+      "bodyBytes": 520,
+      "mode": "live",
+      "requestId": "5703b318aaa247edabd6a4b658fad935",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "method": "GET",
+      "requestAtEpoch": 1793186080.4441662,
+      "signedPathSha256": "beb9e2105bae07942871274c9df0c770ac7378b675faf8123de980dd4fde1ed8",
+      "range": null
+    },
+    {
+      "kind": "streamAudioRequest",
+      "at": "2026-10-28T19:14:43.983434+08:00",
+      "monotonic": 25872.125,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "method": "GET",
+      "requestAtEpoch": 1793186083.9226215,
+      "signedPathSha256": "95a29fd59211b8766048e889e9914adbed4098e5a814cf9fee867e50c7032b58",
+      "range": null,
+      "expiresAtEpoch": 1793186680,
+      "upstreamStatus": 200,
+      "bodyBytes": 15376246,
+      "contentRange": null,
+      "contentLength": "15376246",
+      "contentType": "audio/mp4"
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:46.120276+08:00",
+      "monotonic": 25874.265,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 32768,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:48.253631+08:00",
+      "monotonic": 25876.406,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 65536,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:50.371829+08:00",
+      "monotonic": 25878.515,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 98304,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:52.499536+08:00",
+      "monotonic": 25880.64,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 131072,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:54.630648+08:00",
+      "monotonic": 25882.781,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 163840,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:56.771828+08:00",
+      "monotonic": 25884.921,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 196608,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:14:58.905261+08:00",
+      "monotonic": 25887.046,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 229376,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:01.027477+08:00",
+      "monotonic": 25889.171,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 262144,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:03.170296+08:00",
+      "monotonic": 25891.312,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 294912,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:05.287176+08:00",
+      "monotonic": 25893.437,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 327680,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:07.440234+08:00",
+      "monotonic": 25895.593,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 360448,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:09.554451+08:00",
+      "monotonic": 25897.703,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 393216,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:11.698087+08:00",
+      "monotonic": 25899.843,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 425984,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:13.820314+08:00",
+      "monotonic": 25901.968,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 458752,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:15.945712+08:00",
+      "monotonic": 25904.093,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 491520,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:18.090765+08:00",
+      "monotonic": 25906.234,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 524288,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:20.205343+08:00",
+      "monotonic": 25908.359,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 557056,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:22.338992+08:00",
+      "monotonic": 25910.484,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 589824,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:24.485653+08:00",
+      "monotonic": 25912.64,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 622592,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:26.604221+08:00",
+      "monotonic": 25914.75,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 655360,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:28.738865+08:00",
+      "monotonic": 25916.89,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 688128,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:30.865641+08:00",
+      "monotonic": 25919.015,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 720896,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:33.011159+08:00",
+      "monotonic": 25921.156,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 753664,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:35.134964+08:00",
+      "monotonic": 25923.281,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 786432,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:37.257844+08:00",
+      "monotonic": 25925.406,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 819200,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:39.384410+08:00",
+      "monotonic": 25927.531,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 851968,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:41.523839+08:00",
+      "monotonic": 25929.671,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 884736,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:43.644054+08:00",
+      "monotonic": 25931.796,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 917504,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamListRequest",
+      "at": "2026-10-28T19:15:43.927394+08:00",
+      "monotonic": 25932.078,
+      "requestId": "f125fdc670b3483898aaf103f116b5c6",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "method": "GET",
+      "requestAtEpoch": 1793186143.9273944,
+      "signedPathSha256": "beb9e2105bae07942871274c9df0c770ac7378b675faf8123de980dd4fde1ed8",
+      "range": null
+    },
+    {
+      "kind": "streamListResponse",
+      "at": "2026-10-28T19:15:43.936392+08:00",
+      "monotonic": 25932.078,
+      "upstreamStatus": 200,
+      "bodyBytes": 520,
+      "mode": "live",
+      "requestId": "f125fdc670b3483898aaf103f116b5c6",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "method": "GET",
+      "requestAtEpoch": 1793186143.9273944,
+      "signedPathSha256": "beb9e2105bae07942871274c9df0c770ac7378b675faf8123de980dd4fde1ed8",
+      "range": null
+    },
+    {
+      "kind": "streamAudioRequest",
+      "at": "2026-10-28T19:15:44.034021+08:00",
+      "monotonic": 25932.187,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "method": "GET",
+      "requestAtEpoch": 1793186143.9543996,
+      "signedPathSha256": "6ca5978d68502ccfe3cccc2cdd6505b1ab15306daebf1c0cafc0835782305730",
+      "range": null,
+      "expiresAtEpoch": 1793186743,
+      "upstreamStatus": 200,
+      "bodyBytes": 15376246,
+      "contentRange": null,
+      "contentLength": "15376246",
+      "contentType": "audio/mp4"
+    },
+    {
+      "kind": "streamClientOrUpstreamClosed",
+      "at": "2026-10-28T19:15:44.716185+08:00",
+      "monotonic": 25932.859,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "errorType": "ConnectionAbortedError",
+      "bytesSent": 925696
+    },
+    {
+      "kind": "streamResponseEnded",
+      "at": "2026-10-28T19:15:44.718161+08:00",
+      "monotonic": 25932.859,
+      "requestId": "bcb3d944bd04489d8519cd7cfcb5674b",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 925696,
+      "bodyBytes": 15376246,
+      "upstreamStatus": 200,
+      "completeBodyHandedToSocket": false,
+      "stopRequested": false
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:46.062411+08:00",
+      "monotonic": 25934.203,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 24576,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:48.174699+08:00",
+      "monotonic": 25936.328,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 57344,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:50.323257+08:00",
+      "monotonic": 25938.468,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 90112,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamBytesSent",
+      "at": "2026-10-28T19:15:52.452966+08:00",
+      "monotonic": 25940.593,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 122880,
+      "bodyBytes": 15376246,
+      "rateBytesPerSecond": 15377
+    },
+    {
+      "kind": "streamClientOrUpstreamClosed",
+      "at": "2026-10-28T19:15:54.572446+08:00",
+      "monotonic": 25942.718,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "errorType": "ConnectionAbortedError",
+      "bytesSent": 151552
+    },
+    {
+      "kind": "streamResponseEnded",
+      "at": "2026-10-28T19:15:54.573153+08:00",
+      "monotonic": 25942.718,
+      "requestId": "741b1dc158c94d428e493ebbb2f042c0",
+      "case": "SHAPED",
+      "phase": "SHAPED",
+      "bytesSent": 151552,
+      "bodyBytes": 15376246,
+      "upstreamStatus": 200,
+      "completeBodyHandedToSocket": false,
+      "stopRequested": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "主27表/四配置/媒体全树摘要不变",
+      "passed": true
+    }
+  ],
+  "streamEntrypointSha256": "7a0509ffaff52840c7904ba98d9281a390bfcf7caac4e6754e7ca00a2a7c33be",
+  "sourceFiles": {
+    "tests/tc31_stream_runtime.py": "7a0509ffaff52840c7904ba98d9281a390bfcf7caac4e6754e7ca00a2a7c33be",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b"
+  },
+  "streamCases": {
+    "FAST": {
+      "case": "FAST",
+      "spotId": "3",
+      "audioId": "2",
+      "assetId": "3",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246,
+      "probeRateBytesPerSecond": 15377
+    },
+    "SHAPED": {
+      "case": "SHAPED",
+      "spotId": "4",
+      "audioId": "3",
+      "assetId": "4",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246,
+      "probeRateBytesPerSecond": 15377
+    },
+    "NATURAL": {
+      "case": "NATURAL",
+      "spotId": "5",
+      "audioId": "4",
+      "assetId": "5",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246,
+      "probeRateBytesPerSecond": 15377
+    }
+  },
+  "media": {
+    "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+    "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e",
+    "durationSeconds": 1200,
+    "bytes": 15376246,
+    "boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "size": 28
+      },
+      {
+        "type": "moov",
+        "offset": 28,
+        "size": 113471
+      },
+      {
+        "type": "free",
+        "offset": 113499,
+        "size": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 113507,
+        "size": 15262739
+      }
+    ],
+    "encodeExitCode": 0,
+    "fullDecodeExitCode": 0
+  },
+  "finishedAt": "2026-10-28T19:18:45.990926+08:00"
+}

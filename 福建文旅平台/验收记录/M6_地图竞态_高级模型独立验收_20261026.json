@@ -1,0 +1,544 @@
+{
+  "schema": "fujian-tourism-map-race-independent-review/v1",
+  "at": "2026-10-26T20:43:21.669314+08:00",
+  "complete": true,
+  "decision": "accepted-with-stated-scope",
+  "configuredReviewerModel": "gpt-6-astra",
+  "configuredReasoningEffort": "xhigh",
+  "modelIdentityBasis": "调用者任务配置；不是运行时自省或独立证明模型身份。",
+  "scope": "独立只读代码、保存证据、原始输出、截图及当前主环境复核；唯一写入为本报告。",
+  "executionProvenance": "本审查未持有历史业务/原生执行句柄、未重新执行这些测试。历史exitCode来自已绑定公开JSON及外层回执；原始句柄与退出码由父代理当时直接观察。",
+  "checks": [
+    {
+      "name": "全部保存证据的字节绑定",
+      "passed": true,
+      "evidence": {
+        "reports": 21,
+        "sourceFiles": 156,
+        "archiveBindings": 12,
+        "privateCopies": 56,
+        "screenshots": 8,
+        "receipts": 8
+      }
+    },
+    {
+      "name": "八轮主环境保护回执绑定且前后相同",
+      "passed": true,
+      "evidence": {
+        "eachRun": {
+          "tables": 27,
+          "configs": 4,
+          "media": 106
+        },
+        "method": "重新计算8个原生JSON的SHA256；逐份比较私有before/after完整字典与实际组内数量，未输出数据值。"
+      }
+    },
+    {
+      "name": "生产路线输入与三种异步结算均受序号约束",
+      "passed": true,
+      "evidence": {
+        "files": [
+          "miniprogram/pages/map/index.js",
+          "miniprogram/pages/map/index.wxml"
+        ],
+        "review": "resetRoute同步递增_routeSequence并清除过时路线、提示和planning；plan捕获序号；成功、catch、finally均检查_alive和当前序号。手选起点、有效定位结果、清除/回到景点、目标选清、模式、城市以及待选目标消费接入失效逻辑。输入变化后允许新请求立即开始。未发现此次修改的阻断性逻辑问题。"
+      }
+    },
+    {
+      "name": "列表与路线错误追踪编号独立",
+      "passed": true,
+      "evidence": {
+        "review": "load/reset使用listRequestId；route使用requestId；WXML两块错误提示各绑定对应复制方法。路线输入变化不会清除已有列表编号。",
+        "regression": "新增回归核对错误共存及复制顺序list-request、route-request、list-request；最终原生DOM查到两个复制入口。"
+      }
+    },
+    {
+      "name": "逻辑回归原始输出与保存退出码一致",
+      "passed": true,
+      "evidence": [
+        {
+          "report": "M6_地图竞态_全量客户端回归_20261026.json",
+          "savedExitCode": 0,
+          "complete": true,
+          "summary": {
+            "tests": 115,
+            "pass": 115,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "report": "M6_地图竞态_逻辑回归_修复前_20261026.json",
+          "savedExitCode": 1,
+          "complete": false,
+          "summary": {
+            "tests": 32,
+            "pass": 20,
+            "fail": 12,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "report": "M6_地图竞态_逻辑回归_修复后_20261026.json",
+          "savedExitCode": 0,
+          "complete": true,
+          "summary": {
+            "tests": 32,
+            "pass": 32,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "report": "M6_地图竞态_逻辑回归_最终修复后_20261026.json",
+          "savedExitCode": 0,
+          "complete": true,
+          "summary": {
+            "tests": 33,
+            "pass": 33,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "report": "M6_地图竞态_逻辑回归_追踪编号修复前_20261026.json",
+          "savedExitCode": 1,
+          "complete": false,
+          "summary": {
+            "tests": 33,
+            "pass": 32,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "最终原生记录的8个真实HTTP响应与Promise结算一一对应",
+      "passed": true,
+      "evidence": {
+        "runId": "20261026T154937+0800-45a9b9aa",
+        "checks": 19,
+        "http": 16,
+        "routes": 8,
+        "success200": 6,
+        "failure504": 2,
+        "details": "逐条比对服务端finishedAt、状态码、夹具请求ID和resolved/rejected；普通网络失败不满足受控504断言。"
+      }
+    },
+    {
+      "name": "原生驱动先请求并读回输入再释放迟到响应",
+      "passed": true,
+      "evidence": {
+        "review": "start等待本轮服务真实收到路线HTTP；目标变化等待page.data目标102，模式变化等待DRIVING，清除目标等待null；目标变化另断言旧HTTP未释放。handled观察原API Promise而不替换wx.request，之后读回生产Page数据。正常200基线先验证页面能处理载荷。",
+        "limits": "固定虚构坐标通过官方SDK事件触发，目标与按钮使用已渲染元素tap；这不验证真实GPS、腾讯/OSRM路线或真机。"
+      }
+    },
+    {
+      "name": "私有副本的运行代码变换受限且生产页面原样执行",
+      "passed": true,
+      "evidence": {
+        "comparedFiles": 97,
+        "differences": [
+          "app.js",
+          "app.json",
+          "project.config.json",
+          "utils/api.js",
+          "utils/session.js",
+          "pages/map/.gitattributes"
+        ],
+        "review": "5项运行改动限定为本轮回环地址/App运行标记/单地图页配置/会话专属键/被动Promise观察器/项目名称。生产JS、WXML及其它运行文件原字节相同；API原文件是私有API的完整字节前缀，追加观察器原样返回value或抛出error。pages/map/.gitattributes为运行后的Git换行规则调整，不是运行代码。"
+      }
+    },
+    {
+      "name": "全部原生失败原件保留且未冒充通过",
+      "passed": true,
+      "evidence": [
+        {
+          "runId": "20261026T152640+0800-99215f52",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 3,
+          "http": 5,
+          "routes": 2,
+          "failure": {
+            "name": "Error",
+            "message": "Controlled map observation timed out"
+          }
+        },
+        {
+          "runId": "20261026T153021+0800-e3310e27",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 4,
+          "http": 7,
+          "routes": 3,
+          "failure": {
+            "name": "Error",
+            "message": "Controlled map observation timed out"
+          }
+        },
+        {
+          "runId": "20261026T153241+0800-64b405b4",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 5,
+          "http": 5,
+          "routes": 2,
+          "failure": {
+            "name": "Error",
+            "message": "更换目标后迟到成功不显示旧路线"
+          }
+        },
+        {
+          "runId": "20261026T153443+0800-9db72e1b",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 9,
+          "http": 14,
+          "routes": 7,
+          "failure": {
+            "name": "Error",
+            "message": "Uncaught this.retry is not a function"
+          }
+        },
+        {
+          "runId": "20261026T153722+0800-6d19c436",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 1,
+          "http": 0,
+          "routes": 0,
+          "failure": {
+            "name": "Error",
+            "message": "timeout waiting for automator response"
+          }
+        },
+        {
+          "runId": "20261026T154317+0800-dde93a2f",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 1,
+          "http": 0,
+          "routes": 0,
+          "failure": {
+            "name": "Error",
+            "message": "timeout waiting for automator response"
+          }
+        },
+        {
+          "runId": "20261026T154645+0800-98be0eea",
+          "complete": false,
+          "savedChildExitCode": 1,
+          "checks": 1,
+          "http": 0,
+          "routes": 0,
+          "failure": {
+            "name": "Error",
+            "message": "timeout waiting for automator response"
+          }
+        },
+        {
+          "runId": "20261026T154937+0800-45a9b9aa",
+          "complete": true,
+          "savedChildExitCode": 0,
+          "checks": 19,
+          "http": 16,
+          "routes": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "name": "关键截图已独立目视查看",
+      "passed": true,
+      "evidence": {
+        "files": [
+          "M6_地图竞态_修复前错配_20261026T153241+0800-64b405b4.png",
+          "M6_地图竞态_更换目标后旧响应丢弃_20261026T154937+0800-45a9b9aa.png",
+          "M6_地图竞态_最新路线保留_20261026T154937+0800-45a9b9aa.png",
+          "M6_地图竞态_列表与路线错误编号分离_20261026T154937+0800-45a9b9aa.png"
+        ],
+        "observations": [
+          "旧版画面为目标B却出现旧1.2公里步行结果；目标及HTTP对应关系结合已绑定数据报告判定。",
+          "修复后目标B画面没有路线结果卡；数据报告同时为route空和polyline零。",
+          "最新路线画面为驾车、2.1公里。",
+          "错误截图可见列表失败及复制入口；路线错误在当前可见区域外，不把DOM两入口声称为截图两处同屏。"
+        ]
+      }
+    },
+    {
+      "name": "当前服务与测试端口只读复查",
+      "passed": true,
+      "evidence": {
+        "at": "2026-10-26T20:39:22.874958+08:00",
+        "testPorts": {
+          "9008": "closed",
+          "9007": "closed",
+          "4582": "closed",
+          "4583": "closed",
+          "27669": "closed"
+        },
+        "mainPorts": {
+          "8081": "open",
+          "5173": "open",
+          "3307": "open"
+        },
+        "listenerAddresses": "127.0.0.1",
+        "http": {
+          "http://127.0.0.1:8081/actuator/health": 200,
+          "http://127.0.0.1:5173/": 200
+        },
+        "method": "本审查直接TCP连接检查、HTTP GET及Get-NetTCPConnection读取。",
+        "history": "父代理本次复核先发现主服务已停止，随后使用既有启动器恢复；此报告不将16点健康状态延伸为持续存活，也未启动服务或重跑业务/原生测试。"
+      }
+    },
+    {
+      "name": "当前主数据与最终历史保护快照一致",
+      "passed": true,
+      "evidence": {
+        "at": "2026-10-26T20:40:45.336189+08:00",
+        "counts": {
+          "tables": 27,
+          "configs": 4,
+          "media": 106
+        },
+        "changedGroups": [],
+        "method": "审查Database.identity/fingerprint只读SQL后，独立调用读取当前表指纹与配置/媒体摘要，逐组和最终main-before-private.json完整字典比较；禁用Python字节码写入，未输出私有值。"
+      }
+    },
+    {
+      "name": "生产页Git索引恢复CRLF后与实际执行字节一致",
+      "passed": true,
+      "evidence": [
+        {
+          "file": "福建文旅平台/miniprogram/pages/map/index.js",
+          "rawSha256": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+          "restoredCRLFMatches": true
+        },
+        {
+          "file": "福建文旅平台/miniprogram/pages/map/index.wxml",
+          "rawSha256": "8195c53c63f9140801e023508ef0c3479b64efe7a40a30a3ad820db549ac5ceb",
+          "restoredCRLFMatches": true
+        }
+      ]
+    },
+    {
+      "name": "文档链接及任务完成边界一致",
+      "passed": true,
+      "evidence": {
+        "localLinksChecked": 125,
+        "pendingReportLinkResolvedByThisFile": true,
+        "currentCoverage": "38直接/6部分",
+        "T27": "待验收；桌面/OSRM结果保留，腾讯与真机仍待验",
+        "T37": "进行中",
+        "T40": "进行中",
+        "M6": "未整体完成",
+        "T38T39": "用户指定本机范围已完成",
+        "resolvedFinding": "本次独立复核发现08表格T27仍标已完成；父代理已修正第126行并同步08节26、41末段，本审查复读后按最新原字节建立摘要。"
+      }
+    }
+  ],
+  "bindingCounts": {
+    "reports": 21,
+    "sourceFiles": 156,
+    "archiveBindings": 12,
+    "privateCopies": 56,
+    "screenshots": 8,
+    "receipts": 8
+  },
+  "archiveBindings": [
+    {
+      "report": "M6_地图竞态_原生受控_20261026T152640+0800-99215f52.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_首轮驱动.cjs",
+      "sha256": "5793d482240a1258c73f5c64f9c678aca407b00f4b6103232aaf467d1e2bdc5e"
+    },
+    {
+      "report": "M6_地图竞态_原生受控_20261026T153021+0800-e3310e27.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_二轮驱动.cjs",
+      "sha256": "7b6894bb1ba1e7b4322bd6ab742279bde360e7b99b743291f00fa9a5ef8060b1"
+    },
+    {
+      "report": "M6_地图竞态_原生受控_20261026T153241+0800-64b405b4.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_旧版有效复现驱动.cjs",
+      "sha256": "1937837842f0380df5dc8700b20865feda63ab2fe6bff1b7e9ac9f4e3ceaa0ff"
+    },
+    {
+      "report": "M6_地图竞态_原生受控_20261026T153443+0800-9db72e1b.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_结算加固前驱动.cjs",
+      "sha256": "2dd1c917adaa3464decd8417976c7719540abb3ba7b1ec2fcfdb7b843b952032"
+    },
+    {
+      "report": "M6_地图竞态_原生受控_20261026T153722+0800-6d19c436.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_就绪重试前驱动.cjs",
+      "sha256": "3e67863a29a248f82d802717737c86f6a7f8728525456d93712f7fe652e0cd95"
+    },
+    {
+      "report": "M6_地图竞态_原生受控_20261026T154317+0800-dde93a2f.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_就绪重试前驱动.cjs",
+      "sha256": "3e67863a29a248f82d802717737c86f6a7f8728525456d93712f7fe652e0cd95"
+    },
+    {
+      "report": "M6_地图竞态_原生受控_20261026T154645+0800-98be0eea.json",
+      "source": "tests/map_route_race.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_就绪重试前驱动.cjs",
+      "sha256": "3e67863a29a248f82d802717737c86f6a7f8728525456d93712f7fe652e0cd95"
+    },
+    {
+      "report": "M6_地图竞态_逻辑回归_修复前_20261026.json",
+      "source": "miniprogram/pages/map/index.js",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/index.js",
+      "sha256": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f"
+    },
+    {
+      "report": "M6_地图竞态_逻辑回归_修复前_20261026.json",
+      "source": "tests/mini-map-audio.test.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/mini-map-audio.test.cjs",
+      "sha256": "f346f84a584249e2fb3a8f4a4a15f47c817c2c43166719c15536fca54c8ec9e4"
+    },
+    {
+      "report": "M6_地图竞态_逻辑回归_修复后_20261026.json",
+      "source": "miniprogram/pages/map/index.js",
+      "archive": "验收记录/脚本快照/地图竞态_追踪编号修复前_20261026/index.js",
+      "sha256": "347ad97187ec9ccd89e0b1e994c0970be1377d5db9214fddd125886caf3a554e"
+    },
+    {
+      "report": "M6_地图竞态_逻辑回归_修复后_20261026.json",
+      "source": "tests/mini-map-audio.test.cjs",
+      "archive": "验收记录/脚本快照/地图竞态_修复前_20261026/mini-map-audio.test.cjs",
+      "sha256": "f346f84a584249e2fb3a8f4a4a15f47c817c2c43166719c15536fca54c8ec9e4"
+    },
+    {
+      "report": "M6_地图竞态_逻辑回归_追踪编号修复前_20261026.json",
+      "source": "miniprogram/pages/map/index.js",
+      "archive": "验收记录/脚本快照/地图竞态_追踪编号修复前_20261026/index.js",
+      "sha256": "347ad97187ec9ccd89e0b1e994c0970be1377d5db9214fddd125886caf3a554e"
+    }
+  ],
+  "remainingLimits": [
+    "受控HTTP与固定虚构坐标不能证明腾讯/OSRM真实路线、GPS、Android或iOS业务通过。",
+    "原生场景仅覆盖所列交互；有效定位结果/待选目标失效路径按生产代码审查，未宣称本轮逐项原生覆盖。",
+    "33项专项与115项全量包含子测试和重叠，19项原生检查与它们不相加为独立业务场景。",
+    "音频自然到期、首次使用者及论文核对仍待验；M6未整体完成。",
+    "本报告只独立核对地图生产页CRLF索引恢复；最终完整Git索引绑定与敏感字面量扫描由父代理提交前完成。"
+  ],
+  "blockingFindings": [],
+  "reviewedFilesSha256": {
+    "开发文档/00_文档导航与设计基线.md": "13ff89854d7e12191d63b31ef5fc587b20e8842a8dc7afb72bc32cecee79c903",
+    "开发文档/08_开发任务与验收清单.md": "1294dfb4e959891deabcccc351701303dc582a5ff0e3d893a8756997b8ea7d8b",
+    "开发文档/41_地图路线异步竞态修复与验收.md": "2414ee852606c04a0ab6c73ac47b7ffb7e3b8d06079307dc2582aae4f62f6091",
+    "福建文旅平台/README.md": "0654c3d2e9717046f307514623476e8e4eefe89b57f0ac40463ed8c005618b5b",
+    "福建文旅平台/miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "福建文旅平台/miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "福建文旅平台/miniprogram/assets/brand/marker.png": "5cbac4af26803e3d8fb0d8f8c43606c90d8c26d6ccbfbce3f05311b5cc300711",
+    "福建文旅平台/miniprogram/components/audio-panel/index.js": "a5ae0e3977bf41ccbd7eb75b06094e1c694871fab5a415fa8f067b27a02cfe49",
+    "福建文旅平台/miniprogram/pages/auth/index.js": "3e91eff6682e29b400ea5434297a7951f86f900f355e402b2d13773857be18b6",
+    "福建文旅平台/miniprogram/pages/booking/index.js": "35a7034f9dbc332fbe69f5e2fb9e728640259c4aefd3e5f688938387465d17d3",
+    "福建文旅平台/miniprogram/pages/community/comments.js": "c4fc0192e32151cd157ae0b057e26b9b81f8b17a3234a3ca1c6e8df26eb08799",
+    "福建文旅平台/miniprogram/pages/community/detail.js": "09a37e953a6b68845a11e29e54b15d4e27845f07a7855589a38f8627797c06f4",
+    "福建文旅平台/miniprogram/pages/community/edit.js": "90430265fba114cd7b4494ab4f275a4172ea38c02c703ed5b9e4d9fa0af441b5",
+    "福建文旅平台/miniprogram/pages/community/favorites.js": "4fe45147679cf29933ab0a37011a0098486fda42e597ad358021a87c04292b78",
+    "福建文旅平台/miniprogram/pages/community/list.js": "4b5e1fc2e45b57d577a9d1bc07e66746cb84f3397197a33fb4f207a18db88337",
+    "福建文旅平台/miniprogram/pages/community/mine.js": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3",
+    "福建文旅平台/miniprogram/pages/content/detail.js": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c",
+    "福建文旅平台/miniprogram/pages/content/list.js": "1b3dbac12e3a7e8b6aa7ab3833525c665a56909fe257a9dbfce06e7613720298",
+    "福建文旅平台/miniprogram/pages/hotel/booking.js": "766ccf22d465bda655043c25226be59a3bf0daea0094cd6b48dfec076cf628a0",
+    "福建文旅平台/miniprogram/pages/hotel/detail.js": "7a93a11131464a73f8abfa82400e0fb4c0496771ea7ddf4fc93d0fa2b7ecf170",
+    "福建文旅平台/miniprogram/pages/hotel/list.js": "ae45af2fa5b27596fb17e719f411301932b08b0e1cc79c06ad9b5df96f80cb6d",
+    "福建文旅平台/miniprogram/pages/index/index.js": "3e1d09013b3a36a3c805cb669f13cef5996941551da4e4848aa9770424a1d558",
+    "福建文旅平台/miniprogram/pages/map/.gitattributes": "53ff400a52ca0c53f6feb500ee42aa2bfefeaf7cea9a121d3f65d3daa640642c",
+    "福建文旅平台/miniprogram/pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+    "福建文旅平台/miniprogram/pages/map/index.wxml": "8195c53c63f9140801e023508ef0c3479b64efe7a40a30a3ad820db549ac5ceb",
+    "福建文旅平台/miniprogram/pages/map/index.wxss": "55abbe9c1a8670791e488cba208a4b781b090f537fdd3b6b5e1f4acfc21e77fd",
+    "福建文旅平台/miniprogram/pages/me/index.js": "70c66e24972ecb4dcbc115ae4349e87e4deb2b074f38c6213e131c2df3bdea6d",
+    "福建文旅平台/miniprogram/pages/orders/detail.js": "fa6075b7aafb79bd633fadcce189f5bddec0343cd52d588bd867fb4df03fb394",
+    "福建文旅平台/miniprogram/pages/orders/index.js": "4c4ab09b794a045e08bb1c2e9aa0f01aece18c4f117588a2b82b523111033122",
+    "福建文旅平台/miniprogram/pages/spot/detail.js": "18fdbf5f37abc8f48e29cb7f3791dcab7074d280771d7fd015fa12a60aa222e2",
+    "福建文旅平台/miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "福建文旅平台/miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "福建文旅平台/miniprogram/utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "福建文旅平台/miniprogram/utils/booking.js": "1a9d4157b17e39031e6860702580d544ac70039de3f2cecbe2e3e55dd19cb9b4",
+    "福建文旅平台/miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "福建文旅平台/miniprogram/utils/hotel.js": "0c526f80f5f17164767244f9ce8a12a24dd799d7bd979d8f22cedd737e2f1efb",
+    "福建文旅平台/miniprogram/utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9",
+    "福建文旅平台/miniprogram/utils/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "福建文旅平台/miniprogram/utils/rich-content.js": "78dd84fd4cdf3dcc02b6e7f572b534cbb151c5068e8708e3b68d22ca98db6bd6",
+    "福建文旅平台/miniprogram/utils/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "福建文旅平台/miniprogram/utils/wechat-login.js": "14f2aadfd4fcd0656040a4480fe2978bd93a67fae0421041978e212d1e8fdac4",
+    "福建文旅平台/scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "福建文旅平台/tests/.gitattributes": "4053cf5b206ac6c181f3b3303446b1171e06cdc420c6411743a3c736d5239ed3",
+    "福建文旅平台/tests/admin-analytics.test.mjs": "b6df4c6b3ad43c71db42e687078da9f266c76fd2e44123232d590d400520ae86",
+    "福建文旅平台/tests/admin-dictionaries.test.cjs": "c31849239a3da261df593f3bc055422447e1e29e1d8eac14b4bd6dca8ca65735",
+    "福建文旅平台/tests/admin-hotel-order.test.cjs": "08c4bd242e16da1e748d1c9066a417f7fa8a9f62a0e76e7ff03710596f38eaff",
+    "福建文旅平台/tests/admin-query.test.mjs": "5dcfb3bac4e84255710905b77d8358d4f3663a6e91ca3e7e2a05d96408a31f00",
+    "福建文旅平台/tests/map_route_race.cjs": "af32a1345a8967feb4d5083649a8b03d60f099f7d36e705b44dfee2d69f8b661",
+    "福建文旅平台/tests/mini-booking.test.cjs": "0c379adeede8fcf3dd9d86591e565da75a7566024b08bfda7fe75d428e12a2be",
+    "福建文旅平台/tests/mini-community-recommendation.test.cjs": "f96ccf006340b57af89e19c9d241fe24a51e42bfdfbc4504bb94e6cb4e777b00",
+    "福建文旅平台/tests/mini-hotel-booking.test.cjs": "2ff247340fb13a853852fe3135c2bd6f328041ba7dac648a1fbd9b1ca7287699",
+    "福建文旅平台/tests/mini-login-flow.test.cjs": "b4ef0be54fd3b553a5a2693e5680263f9d3978fe2c463a8224fa5b577be8c929",
+    "福建文旅平台/tests/mini-map-audio.test.cjs": "4d4d5265209c5ac720d159958add4e0833e0e46032d66245c75d7603fd91ead0",
+    "福建文旅平台/tests/mini-order-detail.test.cjs": "f5b900929633a0d9cf043a2a880b6d0b905d6a5dc25cb7941f8f3e5d2d82b1ea",
+    "福建文旅平台/tests/mini-order-list.test.cjs": "8f178defd907c26a9864db5fad613a7ddbc54705723b6e4ac0e59f11a09bfd65",
+    "福建文旅平台/tests/mini-rich-content.test.cjs": "38d2f15765c715a817d0e3461801f6df6b712e99e2018011fec14ba5c2f1644d",
+    "福建文旅平台/tests/mini-session.test.cjs": "757328926ff7749d5a1c40ff15317426a4933771c487b8e40cda15dfc00169f0",
+    "福建文旅平台/tests/package-lock.json": "7cd0a775e0ade138338bf88c63ad1fce57da00962aeb8693900d3d5a917f839a",
+    "福建文旅平台/tests/package.json": "a865b9819008107e5c236ac7da578d253d91f667d5f011f337c823cfda4ba9d1",
+    "福建文旅平台/tests/t37-android-driver.test.cjs": "3bca1d49a661d383c66259c533141e79b0fa9e61a1c32cf203ed8d42f54d4818",
+    "福建文旅平台/tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "福建文旅平台/tests/tc04-cleanup.test.cjs": "15431230aa24e912814ccae3d628061488cea79725b807dd563303144522f6a3",
+    "福建文旅平台/tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "福建文旅平台/验收记录/.gitattributes": "07b7994fcf1dc79dba329f76d26b2e751a6647c2e3065278e2f087be0c1e4ad7",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T152640+0800-99215f52.json": "555da5d7097d71c8989af3fc15249931a4e31f90d5d09ccd3f059ce6e6335b42",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T153021+0800-e3310e27.json": "724f1372e8fd95c0e2e3bcfa539fab7aff949247f278211d4eba24b7ce3bd75b",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T153241+0800-64b405b4.json": "4990b92a7924f30e518383a329150c35bfae50b21e136eafa8efef1ea798f8c5",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T153443+0800-9db72e1b.json": "aae25fca82b9a0584792b66513aa151c3a54d311347460bd0d32077eabf91eec",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T153722+0800-6d19c436.json": "e23b2e51d8a08c7fc5e4c1c6adc5db7631ce70b4edc1e43cb89ed2f7834b6465",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T154317+0800-dde93a2f.json": "787945ff463cccc912db640034961583fa303215dffe4219a6158e3e4817c40a",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T154645+0800-98be0eea.json": "0fabe26102d4f80cc4bc270ad62553155c615fa92c41a0ef99aad02aa8c92015",
+    "福建文旅平台/验收记录/M6_地图竞态_主环境核对_20261026T154937+0800-45a9b9aa.json": "308df7aedd5ba2be013579704c82f25f7f7aa445056a43e210910587f4ca2d28",
+    "福建文旅平台/验收记录/M6_地图竞态_修复前错配_20261026T152640+0800-99215f52.png": "d6b0c51f41db8687e7447d05a8f16fc1419120a0b8e0b15eb303717a48aa460c",
+    "福建文旅平台/验收记录/M6_地图竞态_修复前错配_20261026T153021+0800-e3310e27.png": "2b698c13bad284cc3319833030227173b08e1c2eae63539991407076bc7624bb",
+    "福建文旅平台/验收记录/M6_地图竞态_修复前错配_20261026T153241+0800-64b405b4.png": "804a2c7d890ca4db152b98dbbbd586f2a8ca661d8cecfef22d4155849fb716d0",
+    "福建文旅平台/验收记录/M6_地图竞态_全量客户端回归_20261026.json": "b6d45ef31d78fe9371818172e67002e5588df8af81a670fe09022f1904c6abcb",
+    "福建文旅平台/验收记录/M6_地图竞态_列表与路线错误编号分离_20261026T154937+0800-45a9b9aa.png": "a331259ff92306297902fdc18f7120a49f7df6ee12ad75e89896f4cc33a343ee",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T152640+0800-99215f52.json": "a2757170b7cc1af09329efbb1e18a4a794ed3886efd04bea2c245d6d2d52dcfc",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T153021+0800-e3310e27.json": "ec9bab6bb770f0e501b4a7994ac1cd2b5d60138541f58eb9410ec6761702c815",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T153241+0800-64b405b4.json": "fd8cd91bad89bcee74d81ba466be939435bdd74e8dd8673159b55bdc7e1e53d6",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T153443+0800-9db72e1b.json": "a2181c46cda549278baa4c324df71947bb52611888c82e7e6bec7498327e150d",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T153722+0800-6d19c436.json": "da9c7171a30a7b34b064d494843b92d0a4fd1c88d43201d4ba9f40396ce857e7",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T154317+0800-dde93a2f.json": "098b845f52d82a9b0b9a6acfd3e4b710b6be889363473cc66758988ff8bd80cd",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T154645+0800-98be0eea.json": "1fd5d114bd7f4083343062ac21d5a32ed758f5782edf79fc90ede04e76c236ca",
+    "福建文旅平台/验收记录/M6_地图竞态_原生受控_20261026T154937+0800-45a9b9aa.json": "9dd6335ee149ca67e343448cda79de40e5d8136316048fea695be17abc6a9ca1",
+    "福建文旅平台/验收记录/M6_地图竞态_更换目标后旧响应丢弃_20261026T153443+0800-9db72e1b.png": "3353ab399193cc7fa46cccaf319ec14fda84a39931e6e60f5a1985c2a13d2da9",
+    "福建文旅平台/验收记录/M6_地图竞态_更换目标后旧响应丢弃_20261026T154937+0800-45a9b9aa.png": "fadc934905d6c80dc20ba56526da89cb975b0e8eefc4c83ac9cafa85f1575394",
+    "福建文旅平台/验收记录/M6_地图竞态_最新路线保留_20261026T153443+0800-9db72e1b.png": "e62c9b1cf3c27233553bcfb5a6d448aa5051cbe0edb1831ef9e458ba85e8a6c7",
+    "福建文旅平台/验收记录/M6_地图竞态_最新路线保留_20261026T154937+0800-45a9b9aa.png": "ca03153b539f2a52cb7c06860f2874926e6c6b6794dc90097cbb80e6614c94bc",
+    "福建文旅平台/验收记录/M6_地图竞态_逻辑回归_修复前_20261026.json": "d08a773cd403ae87641420011d3f5d1356a4d29f7e28c6ac299f0ed00c7a96d5",
+    "福建文旅平台/验收记录/M6_地图竞态_逻辑回归_修复后_20261026.json": "bc9b97e6f2f9c35dfa53c588c41ce4148c2e567c59f19b7c1e0d370a7f16de22",
+    "福建文旅平台/验收记录/M6_地图竞态_逻辑回归_最终修复后_20261026.json": "c4856254b171d973c7120dc2a3e6541d4278d8f32761ea80a43322485faf23e0",
+    "福建文旅平台/验收记录/M6_地图竞态_逻辑回归_追踪编号修复前_20261026.json": "115b8daf3b1cc5d5b7ee9335dc0091f6befa968e2a8dcaeb830c85051826889e",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/index.js": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/index.wxml": "19f7d17be0ac28689d5674acb23d7038dd651f7a2dd8ca0d61046bdf25a68fef",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_二轮驱动.cjs": "7b6894bb1ba1e7b4322bd6ab742279bde360e7b99b743291f00fa9a5ef8060b1",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_就绪重试前驱动.cjs": "3e67863a29a248f82d802717737c86f6a7f8728525456d93712f7fe652e0cd95",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_旧版有效复现驱动.cjs": "1937837842f0380df5dc8700b20865feda63ab2fe6bff1b7e9ac9f4e3ceaa0ff",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_结算加固前驱动.cjs": "2dd1c917adaa3464decd8417976c7719540abb3ba7b1ec2fcfdb7b843b952032",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/map_route_race_首轮驱动.cjs": "5793d482240a1258c73f5c64f9c678aca407b00f4b6103232aaf467d1e2bdc5e",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_修复前_20261026/mini-map-audio.test.cjs": "f346f84a584249e2fb3a8f4a4a15f47c817c2c43166719c15536fca54c8ec9e4",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_追踪编号修复前_20261026/index.js": "347ad97187ec9ccd89e0b1e994c0970be1377d5db9214fddd125886caf3a554e",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_追踪编号修复前_20261026/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "福建文旅平台/验收记录/脚本快照/地图竞态_追踪编号修复前_20261026/mini-map-audio.test.cjs": "4d4d5265209c5ac720d159958add4e0833e0e46032d66245c75d7603fd91ead0"
+  }
+}

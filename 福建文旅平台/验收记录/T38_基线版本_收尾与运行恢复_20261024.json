@@ -1,0 +1,109 @@
+{
+  "at": "2026-10-24T16:05:56.372543+08:00",
+  "scope": "finalized full-run report, later main-service restart and full fingerprint protection; original exec exit code not recovered",
+  "runId": "20261024T083658+0800-a91afa",
+  "checks": [
+    {
+      "name": "完整运行报告25项全通过且收尾完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "前后及恢复服务后的27表四配置106媒体一致",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "七份执行源码摘要保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生产JAR保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "当前端口状态 3307",
+      "passed": true,
+      "evidence": {
+        "listening": true
+      }
+    },
+    {
+      "name": "当前端口状态 8081",
+      "passed": true,
+      "evidence": {
+        "listening": true
+      }
+    },
+    {
+      "name": "当前端口状态 5173",
+      "passed": true,
+      "evidence": {
+        "listening": true
+      }
+    },
+    {
+      "name": "当前端口状态 18089",
+      "passed": true,
+      "evidence": {
+        "listening": false
+      }
+    },
+    {
+      "name": "当前端口状态 3821",
+      "passed": true,
+      "evidence": {
+        "listening": false
+      }
+    },
+    {
+      "name": "当前HTTP可用 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "当前HTTP可用 5173",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离MySQL原日志含正常Shutdown complete",
+      "passed": true,
+      "evidence": {
+        "source": "isolated data directory/*.err",
+        "shutdownCompleteAtUtc": "2026-10-24T00:49:35.893137Z"
+      }
+    }
+  ],
+  "complete": true,
+  "evidenceSha256": {
+    "T38_基线版本全窗口_20261024T083658+0800-a91afa.json": "d0f70b049d76439025da5aa5769c06496aec3bc38673c1758a2ece25b6fad904",
+    "T38_请求样本_20261024T083658+0800-a91afa.jsonl.gz": "a8a6fb7636b64a351ea2dbb7787ed6d8eff0edb3c0f203d8a94329c4d9edd9cb"
+  },
+  "privateSources": {
+    "main-before-private.json": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+    "main-after-private.json": "84877d2b2c31071bd1ab3d5c66e5c12146b29a89eb03e071374f87f349de5915",
+    "startupLog": {
+      "name": "start-project-20261024-160252-9688.log",
+      "sha256": "f9867d9d6edfee5a74d91318f9f83402205f6a73158d542976474f32f2c9e549"
+    },
+    "mysqlLogSha256": "91909c4516da02d16e7f3793bd959267314ca20eff6c92ac7bbd7f74d4b9a8c3",
+    "mysqlLogName": "Leon.err"
+  },
+  "limitations": [
+    "08:49 report finalized; original exec handle51632 absent at16:01, actual process exit code was not retrieved",
+    "later all main services were stopped; restart at16:02:52 succeeded with original baseline; no cause of external stop inferred",
+    "backend Popen.terminate is controlled Windows termination; only MySQL used mysqladmin shutdown"
+  ],
+  "diagnostic": {
+    "originalFile": "T38_基线版本_收尾首轮诊断_20261024.json",
+    "originalSha256": "6ab500fb9d77413bf870df1291f8889dd1a089039907e8f554d4fb442706ed09",
+    "reason": "First finalizer looked for shutdown in empty stdout mysql.log. Actual MySQL *.err confirms received SHUTDOWN and Shutdown complete; performance run had no failed checks."
+  }
+}

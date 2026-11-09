@@ -1,0 +1,58 @@
+<view class="map-page">
+  <map class="tour-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" enable-zoom="{{true}}" enable-scroll="{{true}}" bindtap="pickOrigin" bindmarkertap="pickMarker"></map>
+
+  <view class="map-panel">
+    <view class="panel-head">
+      <view><text class="eyebrow">FUJIAN ON THE MAP</text><view class="panel-title">八闽导览</view></view>
+      <picker range="{{cities}}" value="{{cityIndex}}" bindchange="changeCity"><view class="city-picker">{{cities[cityIndex]}} ▾</view></picker>
+    </view>
+
+    <view wx:if="{{truncated}}" class="hint">当前范围标注超过 200 个，已显示前 200 个，请选择城市缩小范围。</view>
+    <view wx:if="{{loading}}" class="hint">正在加载景点标注…</view>
+
+    <view wx:if="{{error}}" class="error">
+      <view>{{error}}</view>
+      <view class="error-actions"><text bindtap="retry">重新加载</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+    </view>
+
+    <view wx:if="{{!loading && !spots.length && !error}}" class="hint">这个城市暂无可标注景点，换一个城市试试。</view>
+
+    <view class="card">
+      <view class="row"><text class="key">起点</text><text class="value">{{originText}}</text><text wx:if="{{origin}}" class="action" bindtap="clearOrigin">清除</text></view>
+      <view wx:if="{{originCoords}}" class="note">坐标 {{originCoords}}（GCJ02）</view>
+      <view class="note">直接在地图上点选起点，或使用当前位置。拒绝定位仍可浏览地图并手动选点。</view>
+      <button class="locate" bindtap="useCurrent" loading="{{locating}}" disabled="{{locating}}">使用当前位置</button>
+      <view class="divider"></view>
+      <view class="row"><text class="key">目标</text><text class="value">{{target ? target.name : '请选择景点'}}</text><text wx:if="{{target}}" class="action" bindtap="clearTarget">清除</text></view>
+      <view class="modes">
+        <view wx:for="{{modes}}" wx:key="value" class="mode {{mode === item.value ? 'mode-active' : ''}}" data-mode="{{item.value}}" bindtap="changeMode">{{item.label}}</view>
+      </view>
+      <button class="primary" bindtap="plan" loading="{{planning}}" disabled="{{planning}}">规划路线</button>
+    </view>
+
+    <view wx:if="{{routeText}}" class="result">
+      <view class="result-head"><text class="result-mode">{{route.mode === 'WALKING' ? '步行路线' : '驾车路线'}}</text><text>全程 {{routeText.distanceText}} · 约 {{routeText.durationText}}</text></view>
+      <view class="result-target" bindtap="openSpot">前往「{{target.name}}」详情 ›</view>
+      <view class="result-action" bindtap="openInMap">在微信地图中打开 {{target.name}} ›</view>
+      <view wx:if="{{routeNotice}}" class="result-note">{{routeNotice}}</view>
+      <view wx:if="{{route.steps.length}}" class="steps">
+        <view wx:for="{{route.steps}}" wx:key="index" class="step"><text class="step-index">{{index + 1}}</text><text class="step-text">{{item.instruction}}</text><text class="step-distance">{{item.distanceMeters}} 米</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{routeError}}" class="error">
+      <view>{{routeError}}</view>
+      <view class="note">起点与目标已保留，可调整后重新规划；也可以直接用微信地图导航到该景点。</view>
+      <view class="error-actions"><text bindtap="plan">重新规划</text><text bindtap="backToSpot">回到景点</text><text bindtap="openInMap">用微信地图导航</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+    </view>
+
+    <view wx:if="{{spots.length}}" class="spots">
+      <view class="spots-title">地图上的景点（{{total}}）</view>
+      <scroll-view scroll-x class="spot-scroll" enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{spots}}" wx:key="id" class="spot-chip {{target && target.id === item.id ? 'spot-active' : ''}}" data-id="{{item.id}}" bindtap="pickSpot">
+          <text class="spot-name">{{item.name}}</text><text class="spot-city">{{item.categoryName}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: cn.fujian.tourism.DatabaseTransactionTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.073 s -- in cn.fujian.tourism.DatabaseTransactionTest

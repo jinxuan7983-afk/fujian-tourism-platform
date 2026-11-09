@@ -1,0 +1,401 @@
+{
+  "at": "2026-10-21T00:03:37.798902+00:00",
+  "scope": "fresh independent MySQL instance, no connection to 3306/3307; synthetic identities only",
+  "checks": [
+    {
+      "name": "独立MySQL端口不使用3306与3307",
+      "passed": true,
+      "evidence": {
+        "port": 11489
+      }
+    },
+    {
+      "name": "全新隔离数据目录初始化",
+      "passed": true
+    },
+    {
+      "name": "后端真实数据库测试通过且无跳过",
+      "passed": true,
+      "evidence": {
+        "tests": 146,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "后端运行包构建",
+      "passed": true
+    },
+    {
+      "name": "真实JAR在全新UI库执行V1至V10迁移",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/auth/login HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "POST /admin/spots HTTP 201",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "PATCH /admin/spots/1/status HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "POST /me/notes HTTP 201",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "POST /me/notes/1/submit HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /notes/1 HTTP 404",
+      "passed": true,
+      "evidence": {
+        "status": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "POST /admin/notes/1/review HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /notes/1 HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "PUT /notes/1/like HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "PUT /notes/1/like HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /notes/1 HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "真实HTTP重复点赞不重复计数",
+      "passed": true
+    },
+    {
+      "name": "POST /notes/1/comments HTTP 201",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /notes/1/comments HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "评论待审时不公开",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/comments/1/review HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /notes/1/comments HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "审核通过后公开评论",
+      "passed": true
+    },
+    {
+      "name": "PUT /me/favorites/1 HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /spots/1 HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "景点详情真实收藏状态",
+      "passed": true
+    },
+    {
+      "name": "POST /behaviors HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "游记浏览首次记录",
+      "passed": true
+    },
+    {
+      "name": "POST /behaviors HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "游记浏览同事件重试不计数",
+      "passed": true
+    },
+    {
+      "name": "GET /recommendations HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "无标签收藏不产生偏好，按自身热度返回HOT",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/stats/hot-spots HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /admin/stats/overview HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "空订单统计金额为0且带演示标识",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/stats/users HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "游记计数浏览计入登录用户活跃",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/stats/orders HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /admin/operation-logs HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    },
+    {
+      "name": "GET /admin/stats/hot-spots HTTP 403",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "POST /admin/auth/logout HTTP 200",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "code": "OK"
+      }
+    }
+  ],
+  "backend": {
+    "tests": 146,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testClasses": [
+    {
+      "name": "cn.fujian.tourism.AdminUserTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.auth.WechatClientTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.BehaviorTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.ContentTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.DatabaseTransactionTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.M1ContractTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.M2BookingTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.M3HotelTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.M4MediaMapTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.M5AnalyticsTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.M5CommunityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.MediaCleanupTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.MediaScheduleTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.UserMediaCleanupTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.fujian.tourism.WechatUserTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "ready": true
+}

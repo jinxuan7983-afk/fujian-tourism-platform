@@ -1,0 +1,46 @@
+✔ 定位声明符合微信权限键约定，手动选点不强制获取位置 (2.7653ms)
+✔ 地图工具统一距离与时长单位，边界不出现负数或猜测 (0.3421ms)
+✔ 地图页按城市加载标注，超出上限时提示缩小范围 (57.1965ms)
+✔ 拒绝定位后仍可在地图手选起点，未选起点不发起路线请求 (1.3892ms)
+✔ 选择目标后规划路线显示距离耗时并绘制折线，失败时保留起终点 (1.2065ms)
+✔ 从景点详情进入导览时自动选中目标景点 (1.0062ms)
+✔ 首次进入地图等待列表后再选中景点，加载失败重试仍保留目标 (1.5112ms)
+✔ 城市筛选不包含详情目标时重新取全省列表，过期响应不能覆盖新目标 (0.9605ms)
+✔ 讲解面板只保留一个播放实例，切换讲解会停止上一段 (1.5066ms)
+✔ 播放时间更新进度，拖动与结束回到起点 (1.061ms)
+✖ 重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功 (1.6181ms)
+✔ 链接过期时重新取链并恢复进度，一次播放只自动恢复一次 (1.3849ms)
+✔ 讲解下架后停止恢复并清空当前讲解，退出页面释放实例 (1.4393ms)
+✔ 切换文字稿只展开当前条目，重复点击收起 (1.3309ms)
+✔ 地图页可把目标点交给微信内置地图，未选目标时只提示 (0.8224ms)
+✔ 景点与酒店详情都把坐标交给微信内置地图，不依赖路线服务 (3.2437ms)
+✔ 模拟器定位落在省外时不采用该点，提示手动选点 (1.1106ms)
+✔ 起点与目标相距过远时先拦截，不发起路线请求 (0.9792ms)
+✔ 备用路线源返回时提示 OpenStreetMap，正常路线不提示 (0.8365ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.201
+
+✖ failing tests:
+
+test at tests\mini-map-audio.test.cjs:236:1
+✖ 重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功 (1.6181ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '已恢复播放' !== '正在恢复播放…'
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-map-audio.test.cjs:244:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '已恢复播放',
+    expected: '正在恢复播放…',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

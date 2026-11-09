@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-18T09:07:46.478Z",
+  "environment": "微信开发者工具模拟器",
+  "mockedWechat": false,
+  "checks": [
+    {
+      "name": "首页编译与后端景点加载",
+      "pass": true
+    },
+    {
+      "name": "我的页面编译与登录或资料入口",
+      "pass": true
+    },
+    {
+      "name": "真实wx.login及后端微信交换成功",
+      "pass": true
+    },
+    {
+      "name": "个人资料不含openid或微信会话密钥",
+      "pass": true
+    }
+  ],
+  "SDKVersion": "3.17.4",
+  "platform": "devtools",
+  "failure": "Uncaught this.refresh is not a function"
+}

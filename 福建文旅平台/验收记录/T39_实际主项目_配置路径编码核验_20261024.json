@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-24T16:24:05.064936+08:00",
+  "scope": "real PowerShell UTF8 path producer/consumer with main services untouched; new private profile only",
+  "passed": true,
+  "exitCode": 0,
+  "outputByteCount": 101,
+  "decodedParentMatches": true,
+  "profileFileExists": true,
+  "driverSha256": "4836ce31eaef6b9c745d1d9ad0ef1e682a6babff8fbe128d18e21897afdc1f5b"
+}

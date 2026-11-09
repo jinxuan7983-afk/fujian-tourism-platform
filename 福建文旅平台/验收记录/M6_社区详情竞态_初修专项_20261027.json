@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-27T10:42:11.019406+08:00",
+  "scope": "VM production page/API/session/community/behavior, controlled transport/storage/lifecycle; not backend or WeChat identity acceptance",
+  "sourceFiles": {
+    "miniprogram/pages/community/detail.js": "2a3cac46c0d9ce5393e3631f03fc08437beaec8920b74f4e799d5b91c05b2444",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "tests/mini-community-detail-race.test.cjs": "8cc1aa115f8f32274104c0f8cdf764c96a858c1a3a788a286bd7c7dfa711f10a",
+    "tests/package.json": "4f64d93762ef1ac19a4fa81b7ff9c1a511fe943f14acf84e9d2e5b9598415709"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-community-detail-race.test.cjs"
+  ],
+  "exitCode": 0,
+  "complete": true,
+  "sourceFilesUnchanged": true,
+  "output": "✔ 较早详情成功不能在新404后复活正文和评论 (8.0424ms)\n✔ 较早404不能清空已经成功刷新的最新游记 (3.5229ms)\n✔ 详情刷新按最新请求保留正文及导航标题 (2.8225ms)\n✔ 换B身份后迟到A详情不覆盖B的点赞状态 (3.2066ms)\n✔ onHide后迟到详情不写页面或记录浏览 (5.4366ms)\n✔ onUnload后迟到详情不写页面或记录浏览 (3.5679ms)\n✔ 旧评论分页在新详情刷新开始后不能回填 (3.1932ms)\n✔ A点赞迟到失败不能覆盖B错误或提前清B忙状态 (3.3243ms)\n✔ A评论迟到失败不能覆盖B或清B发送状态 (3.7966ms)\n✔ 评论提交等待时继续输入，成功只消费原草稿 (3.2828ms)\n✔ 当前点赞成功后旧详情不滚回点赞结果 (2.7771ms)\n✔ 当前refresh遇401会结束等待并提示 (3.2281ms)\n✔ 当前toggleLike遇401会结束等待并提示 (2.7067ms)\n✔ 当前submitComment遇401会结束等待并提示 (2.9446ms)\n✔ 当前正常评论只清原输入且不直接公开，点赞和刷新仍可用 (3.4774ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 110.806\n"
+}

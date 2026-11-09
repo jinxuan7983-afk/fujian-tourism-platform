@@ -1,0 +1,1136 @@
+{
+  "at": "2026-10-25T14:10:06.621206+08:00",
+  "runId": "20261025T141006+0800-a68bd3b5",
+  "scope": "Java17/MySQL8.4 source and restore; same-host synthetic nonempty bundle only",
+  "sourceSha256": "f6211f12a45e3114c338dab2d25e4a53c33f1a42df8fc6141a6a88c5460d4919",
+  "reusedExerciseSha256": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+  "checks": [
+    {
+      "name": "开轮主HTTP可用 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "开轮主HTTP可用 5173",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "执行工具与已核验基线字节一致 java.exe",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "执行工具与已核验基线字节一致 jcmd.exe",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "执行工具与已核验基线字节一致 mysqld.exe",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "执行工具与已核验基线字节一致 mysqladmin.exe",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "执行工具与已核验基线字节一致 mysql.exe",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际备份客户端读回8.4.13",
+      "passed": true,
+      "evidence": {
+        "exitCode": 0,
+        "version": "mysqldump  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)"
+      }
+    },
+    {
+      "name": "source实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 14816,
+        "launcherPid": 22396,
+        "dbPort": 12981,
+        "backendPort": 18091
+      }
+    },
+    {
+      "name": "source真实SQL读回MySQL8.4.13",
+      "passed": true,
+      "evidence": {
+        "port": 12981,
+        "version": "8.4.13"
+      }
+    },
+    {
+      "name": "restore实际监听PID及独立数据目录已确认",
+      "passed": true,
+      "evidence": {
+        "serverPid": 1744,
+        "launcherPid": 1692,
+        "dbPort": 12982,
+        "backendPort": 18093
+      }
+    },
+    {
+      "name": "restore真实SQL读回MySQL8.4.13",
+      "passed": true,
+      "evidence": {
+        "port": 12982,
+        "version": "8.4.13"
+      }
+    },
+    {
+      "name": "source实际运行JVM读回Java17",
+      "passed": true,
+      "evidence": {
+        "instance": "source",
+        "pid": 23936,
+        "wrongKeyNegative": false,
+        "jcmdExit": 0,
+        "versionLines": [
+          "23936:",
+          "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+          "JDK 17.0.20.1"
+        ]
+      }
+    },
+    {
+      "name": "六笔门票/多晚住宿订单通过正常API形成三种状态，四媒体与双用户已准备",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 T95a0b6a9821a4ecab47bdd9a7d68f11b",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 Tfa1728b217954cce9ace0729a425d443",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 Tec709ffab5e04bcabcbad4dac8ef5233",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 Hae894a03fda945a0bfe20abde90b23ca",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 H246cab2ce6de4c3487b5d3d8420a2960",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单金额、数量、状态及连续夜明细 H0447cdde21f94811b3d2edfde495e904",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库ticket_inventory库存计数与明细汇总一致且不超卖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库room_inventory库存计数与明细汇总一致且不超卖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 T95a0b6a9821a4ecab47bdd9a7d68f11b",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 Tfa1728b217954cce9ace0729a425d443",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 Tec709ffab5e04bcabcbad4dac8ef5233",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 Hae894a03fda945a0bfe20abde90b23ca",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 H246cab2ce6de4c3487b5d3d8420a2960",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库逐单事件链完整 H0447cdde21f94811b3d2edfde495e904",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库状态分布及用户/订单/明细数量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源库六单演示总额37500分/当前确认7500分",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源应用运行时拒绝备份",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "APPLICATION_RUNNING"
+      }
+    },
+    {
+      "name": "停止写入后同批备份27表、四配置、四媒体与六联系人",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "缺订单key不能通过校验",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "FILESET_MISMATCH"
+      }
+    },
+    {
+      "name": "缺媒体不能通过校验",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "FILESET_MISMATCH"
+      }
+    },
+    {
+      "name": "SQL损坏不能通过校验",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "FILESET_MISMATCH"
+      }
+    },
+    {
+      "name": "有效长度错误key即使更新文件摘要也被AEAD探针拒绝",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "CONTACT_DECRYPT_FAILED"
+      }
+    },
+    {
+      "name": "恢复拒绝正式3307且不连接或创建目录",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "PROTECTED_PORT"
+      }
+    },
+    {
+      "name": "恢复目录拒绝源媒体树内写入",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "PATH_OVERLAP"
+      }
+    },
+    {
+      "name": "有效文件摘要但SQL导入失败留下阶段与失败状态",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "IMPORT_FAILED"
+      }
+    },
+    {
+      "name": "恢复应用启动前全部27表行数/规范摘要/DDL与原备份一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单金额、数量、状态及连续夜明细 T95a0b6a9821a4ecab47bdd9a7d68f11b",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单金额、数量、状态及连续夜明细 Tfa1728b217954cce9ace0729a425d443",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单金额、数量、状态及连续夜明细 Tec709ffab5e04bcabcbad4dac8ef5233",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单金额、数量、状态及连续夜明细 Hae894a03fda945a0bfe20abde90b23ca",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单金额、数量、状态及连续夜明细 H246cab2ce6de4c3487b5d3d8420a2960",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单金额、数量、状态及连续夜明细 H0447cdde21f94811b3d2edfde495e904",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库ticket_inventory库存计数与明细汇总一致且不超卖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库room_inventory库存计数与明细汇总一致且不超卖",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单事件链完整 T95a0b6a9821a4ecab47bdd9a7d68f11b",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单事件链完整 Tfa1728b217954cce9ace0729a425d443",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单事件链完整 Tec709ffab5e04bcabcbad4dac8ef5233",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单事件链完整 Hae894a03fda945a0bfe20abde90b23ca",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单事件链完整 H246cab2ce6de4c3487b5d3d8420a2960",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库逐单事件链完整 H0447cdde21f94811b3d2edfde495e904",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库状态分布及用户/订单/明细数量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复库六单演示总额37500分/当前确认7500分",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源/恢复用户数、订单金额、状态与逐夜明细全部一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "已有非空目标schema拒绝覆盖",
+      "passed": true,
+      "evidence": {
+        "reasonCode": "SCHEMA_EXISTS"
+      }
+    },
+    {
+      "name": "恢复应用启动前源库仍与原备份一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源应用及源MySQL完全关闭，恢复API不可能依赖源实例",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "restore实际运行JVM读回Java17",
+      "passed": true,
+      "evidence": {
+        "instance": "restore",
+        "pid": 23404,
+        "wrongKeyNegative": true,
+        "jcmdExit": 0,
+        "versionLines": [
+          "23404:",
+          "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+          "JDK 17.0.20.1"
+        ]
+      }
+    },
+    {
+      "name": "恢复应用错key真实详情失败且响应不泄露联系人",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "restore实际运行JVM读回Java17",
+      "passed": true,
+      "evidence": {
+        "instance": "restore",
+        "pid": 24452,
+        "wrongKeyNegative": false,
+        "jcmdExit": 0,
+        "versionLines": [
+          "24452:",
+          "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+          "JDK 17.0.20.1"
+        ]
+      }
+    },
+    {
+      "name": "恢复应用真实datasource连接独立库且媒体/key均指向新目录",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常本人详情接口恢复完整联系人/状态/金额 T95a0b6a9821a4ecab47bdd9a7d68f11b",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常本人详情接口恢复完整联系人/状态/金额 Tfa1728b217954cce9ace0729a425d443",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常本人详情接口恢复完整联系人/状态/金额 Tec709ffab5e04bcabcbad4dac8ef5233",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常本人详情接口恢复完整联系人/状态/金额 Hae894a03fda945a0bfe20abde90b23ca",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常本人详情接口恢复完整联系人/状态/金额 H246cab2ce6de4c3487b5d3d8420a2960",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常本人详情接口恢复完整联系人/状态/金额 H0447cdde21f94811b3d2edfde495e904",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复媒体实际字节一致 0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复媒体实际字节一致 1",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复媒体实际字节一致 2",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复媒体实际字节一致 3",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "草稿/他人私图拒绝发链且伪造签名拒绝",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "管理员授权详情解密一致 T95a0b6a9821a4ecab47bdd9a7d68f11b",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "管理员授权详情解密一致 Tfa1728b217954cce9ace0729a425d443",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "管理员授权详情解密一致 Tec709ffab5e04bcabcbad4dac8ef5233",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "管理员授权详情解密一致 Hae894a03fda945a0bfe20abde90b23ca",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "管理员授权详情解密一致 H246cab2ce6de4c3487b5d3d8420a2960",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "管理员授权详情解密一致 H0447cdde21f94811b3d2edfde495e904",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "恢复验收期间已关闭源库物理文件、源媒体与原四配置未变",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "两套独立数据库均实际为8.4.13",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "源及错key/正确key恢复三次JVM启动均实测Java17",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体与开轮前相同",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "media": 106
+      }
+    },
+    {
+      "name": "原驱动依赖及生产JAR均保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮独立端口释放 12982",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮独立端口释放 18093",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮独立端口释放 12981",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "本轮独立端口释放 18091",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "failures": [
+    {
+      "name": "源应用运行时拒绝备份",
+      "expected": true,
+      "reasonCode": "APPLICATION_RUNNING",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "缺订单key不能通过校验",
+      "expected": true,
+      "reasonCode": "FILESET_MISMATCH",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "缺媒体不能通过校验",
+      "expected": true,
+      "reasonCode": "FILESET_MISMATCH",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "SQL损坏不能通过校验",
+      "expected": true,
+      "reasonCode": "FILESET_MISMATCH",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "有效长度错误key即使更新文件摘要也被AEAD探针拒绝",
+      "expected": true,
+      "reasonCode": "CONTACT_DECRYPT_FAILED",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "恢复拒绝正式3307且不连接或创建目录",
+      "expected": true,
+      "reasonCode": "PROTECTED_PORT",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "恢复目录拒绝源媒体树内写入",
+      "expected": true,
+      "reasonCode": "PATH_OVERLAP",
+      "stage": "PREFLIGHT"
+    },
+    {
+      "name": "有效文件摘要但SQL导入失败留下阶段与失败状态",
+      "expected": true,
+      "reasonCode": "IMPORT_FAILED",
+      "stage": "IMPORT"
+    },
+    {
+      "name": "已有非空目标schema拒绝覆盖",
+      "expected": true,
+      "reasonCode": "SCHEMA_EXISTS",
+      "stage": "PREFLIGHT"
+    }
+  ],
+  "complete": true,
+  "jvmRuns": [
+    {
+      "instance": "source",
+      "pid": 23936,
+      "wrongKeyNegative": false,
+      "jcmdExit": 0,
+      "versionLines": [
+        "23936:",
+        "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+        "JDK 17.0.20.1"
+      ]
+    },
+    {
+      "instance": "restore",
+      "pid": 23404,
+      "wrongKeyNegative": true,
+      "jcmdExit": 0,
+      "versionLines": [
+        "23404:",
+        "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+        "JDK 17.0.20.1"
+      ]
+    },
+    {
+      "instance": "restore",
+      "pid": 24452,
+      "wrongKeyNegative": false,
+      "jcmdExit": 0,
+      "versionLines": [
+        "24452:",
+        "OpenJDK 64-Bit Server VM version 17.0.20.1+1",
+        "JDK 17.0.20.1"
+      ]
+    }
+  ],
+  "sources": {
+    "tests/t39_baseline_restore.py": "f6211f12a45e3114c338dab2d25e4a53c33f1a42df8fc6141a6a88c5460d4919",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "scripts/demo_environment.py": "15e36b625fab4d6cd5829f0556ff35e127b7910a13e482576dda3e2bdcb88db3",
+    "tests/t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "backend/target/tourism-0.1.0.jar": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3"
+  },
+  "toolHashes": {
+    "java.exe": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+    "jcmd.exe": "c5ac8cc9a4962bca4fc05f9ff05c024a1d353196e955336e4f397300dc06e72e",
+    "mysqld.exe": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+    "mysqladmin.exe": "44bda80b8adacb890c99e9f3c9a876ca33b6eda2e02f896cd747a95ad1bb15ae",
+    "mysql.exe": "4617a66bf7509891d3a7be522d78a141b1d4dc16936c5077ddf119f7dd264b88",
+    "mysqldump.exe": "f2bddb327a28a2059639918eb0f591a61224b4af33bf701e4c4bd2c697292eef"
+  },
+  "environment": {
+    "source": {
+      "dbPort": 12981,
+      "mysqlDataRoot": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\baseline-restore-20261025T141006+0800-a68bd3b5\\source-data",
+      "schema": "t39_source",
+      "mysqlVersion": "8.4.13"
+    },
+    "restored": {
+      "dbPort": 12982,
+      "mysqlDataRoot": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\baseline-restore-20261025T141006+0800-a68bd3b5\\restore-data",
+      "schema": "t39_restore",
+      "mysqlVersion": "8.4.13"
+    },
+    "mysqldSha256": "7a976874ef3974d612081960b1c193c663b4434692b6257382352c587e367ad6",
+    "mysqldumpSha256": "f2bddb327a28a2059639918eb0f591a61224b4af33bf701e4c4bd2c697292eef",
+    "mysqlClientSha256": "4617a66bf7509891d3a7be522d78a141b1d4dc16936c5077ddf119f7dd264b88",
+    "transport": "loopback HTTP; separate MySQL processes/data directories on one Windows host"
+  },
+  "sourceBusiness": {
+    "users": 2,
+    "orders": 6,
+    "inventoryLines": 12,
+    "events": 10,
+    "states": {
+      "PENDING_PAYMENT": 2,
+      "CONFIRMED": 2,
+      "CANCELLED": 2
+    },
+    "totalAmountCents": 37500,
+    "confirmedAmountCents": 7500,
+    "orderDetails": [
+      {
+        "orderNo": "T95a0b6a9821a4ecab47bdd9a7d68f11b",
+        "orderType": "TICKET",
+        "status": "PENDING_PAYMENT",
+        "quantity": 2,
+        "amountCents": 2400,
+        "lineAmountCents": 2400,
+        "lines": 1,
+        "validStateLines": 1,
+        "validQuantityLines": 1,
+        "dateSpan": 1,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 1
+      },
+      {
+        "orderNo": "Tfa1728b217954cce9ace0729a425d443",
+        "orderType": "TICKET",
+        "status": "CONFIRMED",
+        "quantity": 1,
+        "amountCents": 1200,
+        "lineAmountCents": 1200,
+        "lines": 1,
+        "validStateLines": 1,
+        "validQuantityLines": 1,
+        "dateSpan": 1,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 1
+      },
+      {
+        "orderNo": "Tec709ffab5e04bcabcbad4dac8ef5233",
+        "orderType": "TICKET",
+        "status": "CANCELLED",
+        "quantity": 2,
+        "amountCents": 2400,
+        "lineAmountCents": 2400,
+        "lines": 1,
+        "validStateLines": 1,
+        "validQuantityLines": 1,
+        "dateSpan": 1,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 1
+      },
+      {
+        "orderNo": "Hae894a03fda945a0bfe20abde90b23ca",
+        "orderType": "HOTEL",
+        "status": "PENDING_PAYMENT",
+        "quantity": 2,
+        "amountCents": 12600,
+        "lineAmountCents": 12600,
+        "lines": 3,
+        "validStateLines": 3,
+        "validQuantityLines": 3,
+        "dateSpan": 3,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 3
+      },
+      {
+        "orderNo": "H246cab2ce6de4c3487b5d3d8420a2960",
+        "orderType": "HOTEL",
+        "status": "CONFIRMED",
+        "quantity": 1,
+        "amountCents": 6300,
+        "lineAmountCents": 6300,
+        "lines": 3,
+        "validStateLines": 3,
+        "validQuantityLines": 3,
+        "dateSpan": 3,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 3
+      },
+      {
+        "orderNo": "H0447cdde21f94811b3d2edfde495e904",
+        "orderType": "HOTEL",
+        "status": "CANCELLED",
+        "quantity": 2,
+        "amountCents": 12600,
+        "lineAmountCents": 12600,
+        "lines": 3,
+        "validStateLines": 3,
+        "validQuantityLines": 3,
+        "dateSpan": 3,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 3
+      }
+    ],
+    "eventChains": [
+      {
+        "orderNo": "T95a0b6a9821a4ecab47bdd9a7d68f11b",
+        "status": "PENDING_PAYMENT",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:1"
+      },
+      {
+        "orderNo": "Tfa1728b217954cce9ace0729a425d443",
+        "status": "CONFIRMED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:2|PENDING_PAYMENT>CONFIRMED:DEMO_PAY:USER:2"
+      },
+      {
+        "orderNo": "Tec709ffab5e04bcabcbad4dac8ef5233",
+        "status": "CANCELLED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:1|PENDING_PAYMENT>CANCELLED:CANCEL:USER:1"
+      },
+      {
+        "orderNo": "Hae894a03fda945a0bfe20abde90b23ca",
+        "status": "PENDING_PAYMENT",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:2"
+      },
+      {
+        "orderNo": "H246cab2ce6de4c3487b5d3d8420a2960",
+        "status": "CONFIRMED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:1|PENDING_PAYMENT>CONFIRMED:DEMO_PAY:USER:1"
+      },
+      {
+        "orderNo": "H0447cdde21f94811b3d2edfde495e904",
+        "status": "CANCELLED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:2|PENDING_PAYMENT>CANCELLED:CANCEL:USER:2"
+      }
+    ]
+  },
+  "backup": {
+    "privatePath": ".local\\backup\\t39-20261025T141006+0800-a68bd3b5",
+    "manifestSha256": "a223a69850d110ffc60d03845eccd955cfb23a90d4f875cb1c73b726f1b9eacc",
+    "complete": true,
+    "tables": 27,
+    "contacts": 6,
+    "mediaFiles": 4
+  },
+  "tableVerification": {
+    "algorithm": "hex-columns-and-semantic-ddl/v2",
+    "tables": {
+      "activity": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "12ee532493cb4c13fd41f27248014361cee5834777faaf97393db1774b664e7a",
+        "columnMetadataSha256": "05870918194989c9162d0db84f8e375bb72efd04b678271a0799d7c454f40401"
+      },
+      "admin_user": {
+        "rowCount": 1,
+        "rowSha256": "0d34dd105cdd7a6135aa2df5d6f4a81dac7baee1c13ad02f758e44b01e35f9cb",
+        "ddlSha256": "fa37f66e6381fcde878b4fb0508f2f3c99251e0eb15cf28dfaa3d75e076de985",
+        "columnMetadataSha256": "f66a7a1cd3f66a858d383f7646f6a5e47332128db2773e993faa5bd479612bd2"
+      },
+      "app_user": {
+        "rowCount": 2,
+        "rowSha256": "7fb0abf2d50079c9239df00323d3d5d22502207b78a39e3d0a4bba2f6bfc6d82",
+        "ddlSha256": "b238430d4658b6fe222cbd4dc3577e28cc839323edcd5ac5a24498cef20bdbe6",
+        "columnMetadataSha256": "ee63d4da3f423e1fe83f0707d06a07962766f13a6272ea2e55ccf1fa23385ff8"
+      },
+      "article": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "0b1c800e289c080131f2f7d6e8a05c2383b612ff94e3c89c9dbbfaf1304b9614",
+        "columnMetadataSha256": "5de24760e6fc7f4e086b96bd64aa22d0e2e2872402cb020412186277b6036917"
+      },
+      "auth_session": {
+        "rowCount": 3,
+        "rowSha256": "881e6b73182c00971e45a689e990b36d92a8bf69df6a19a6e2f6cad17e38e1b0",
+        "ddlSha256": "d96a92f9d146a1249318bc0946b67a7fcd7ad939de4cb09b5d12a6ef3174ad3a",
+        "columnMetadataSha256": "f1a95c2d8893dd12bac5e628f27c20bf1cb590457080069f20cad654be86ffd7"
+      },
+      "booking_order": {
+        "rowCount": 6,
+        "rowSha256": "f6c5d62ae01590e19f1012bba484dcd25d901d1da0615a2d83865ddde190b086",
+        "ddlSha256": "2a9d5dd84beacd662e3eebf5bccf848410060db8c0043f183cd8c2876a3ed160",
+        "columnMetadataSha256": "4c720fc0da0377b21126baff94df8cd9c3f870c69d91d3bef823472db29e779b"
+      },
+      "file_asset": {
+        "rowCount": 4,
+        "rowSha256": "707f1ddc570708b701c83cc3dc62bace6048d847411c5db84576d37e76bf48cc",
+        "ddlSha256": "da171b21ff459aacf8067561ce678fdf2ae5adb63cc8e64794d36616bcc5a56a",
+        "columnMetadataSha256": "16f0de0bc51b871354880bb7ddf370f29cd14d174afe151ad971f4d1e40d65a4"
+      },
+      "flyway_schema_history": {
+        "rowCount": 10,
+        "rowSha256": "97db9d48f0505d23a664b09f5cfbb4d4690d0cfdaf62ca04ef66d4e7a03e21ad",
+        "ddlSha256": "4784305c5f15b10d6e664cd8f7af05299ac3cef0ec74e8b203c6570bf091130b",
+        "columnMetadataSha256": "7e91b2efd7b36f129ac39aefe4d9053a2b58952b25c1b5da0557a2391ed41151"
+      },
+      "hotel": {
+        "rowCount": 1,
+        "rowSha256": "0dd4adcdd346916e589ae541dd6bedf3e7a0338fb51fec225a7381c341fb67c8",
+        "ddlSha256": "daff9d7eef65cc1aa007d2ede132e4512e3a639023ecdb1305a9f6f98cf59b5c",
+        "columnMetadataSha256": "cdaf0f698cbb1efbe98bcecb70cb66f92dde0a21dd33cd4f8fc21809b64b5507"
+      },
+      "note_comment": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "247cf34797a2971dde1c1dfec2e144e2c0aa56f19dc8e2819f7b6a92d495ae10",
+        "columnMetadataSha256": "4b37c584f8fb6ce836ce6881679771198c830bd83d51318cdca76ef946892aab"
+      },
+      "note_image": {
+        "rowCount": 2,
+        "rowSha256": "b11ae787662aa47aa0dcbceb12a3c41428fe680f2da3aaaf8d81fe32cbedd41b",
+        "ddlSha256": "835437e5bf22dd5937236db700c86f8feb3b56f6c29b592b5b5f5369e4907902",
+        "columnMetadataSha256": "93023dfac9bf2d1026e68b0ed7a9181cb2b0d0fd078cb39bbbe7d6b75dba4c59"
+      },
+      "note_like": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "257947b411bdb429eadabce27edcf4a79ed0bd61d820bba39fd9871c12a1ad96",
+        "columnMetadataSha256": "7fd7c843e52681e37b17bde2eb6bd170723c37a7e29b1b710f49c2748f73f902"
+      },
+      "operation_log": {
+        "rowCount": 9,
+        "rowSha256": "3c3d619280a76c295220603be3c0f51eab9d8c068836929ef11e6129da8e213b",
+        "ddlSha256": "aff84b1e19f90b789ddbc794cb4dab7d49328514cd48b232db934061bf0f212d",
+        "columnMetadataSha256": "67f0d5824dde99488444b13f101ba47712afd117671093512046a45123e4a19a"
+      },
+      "order_event": {
+        "rowCount": 10,
+        "rowSha256": "64b44a26211ca868837e3ff124e8e2388d5f78077d50d1a5a0f596c05ddf5594",
+        "ddlSha256": "7d6d852c1706ba90aa5ebb9315f786e68a64e47861810bdb3f553a355af3d0b6",
+        "columnMetadataSha256": "88cae582c741ec9b41823faae984c4a4469972f6df4905067b52910a316e86da"
+      },
+      "order_inventory": {
+        "rowCount": 12,
+        "rowSha256": "3aa7f94b9d0070d8823c617bcb343bc47321cfe7957491f3f299f6285439fb57",
+        "ddlSha256": "f85c1f0e7adea052b309526719300611d216611864e8a481dbb15b7d3969e532",
+        "columnMetadataSha256": "af965ae25e04c7ec75fee1c52a76b3abd5bad9b3d5597ca1dfa6dfc13fa3ad89"
+      },
+      "resource_tag": {
+        "rowCount": 4,
+        "rowSha256": "43a94f096f8f1965185dfb3c56b57dd78163c6680b7fbaeae940672449e966da",
+        "ddlSha256": "4a8640e02cc443a8fffd450ac67c49684291de0ba946d6bc9c151794071abb08",
+        "columnMetadataSha256": "ad98c181a738e4db2a0d85c84fb8e3d1827f5cbe3d0ff57b514b816e35e787c3"
+      },
+      "room_inventory": {
+        "rowCount": 3,
+        "rowSha256": "32455e944134891d26bb36e0837135669c327a8085150b65420544aebdb29968",
+        "ddlSha256": "d72ce22151d3c49b27d358a55c659714aa00c7493b7c26fd26d906b9825fbd34",
+        "columnMetadataSha256": "6ede3a100d11b88dd55f7a2744870e0bef8219effad734bbde4082833953f978"
+      },
+      "room_type": {
+        "rowCount": 1,
+        "rowSha256": "1f97a283bb638acdd02bd9ef7ee8dbc273bb984a7f40ed71bbb1f8c14300f068",
+        "ddlSha256": "8c6d802b39844ff864ab5139b72e656c2efe1d222873badd8e453f715d1405e9",
+        "columnMetadataSha256": "47eaa1fb4987de769e8d17dc3b45e95f53c2a551145dea313dcd6ca4575c97a5"
+      },
+      "scenic_audio": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "3dbf45df896c8b1938acd2b02631a8057a0cb5330ee951ab5a12876a6d491b46",
+        "columnMetadataSha256": "70763fedd67b883a50272ca35cce2dc19a6edcfe1a126830daee02b46c73697e"
+      },
+      "scenic_category": {
+        "rowCount": 3,
+        "rowSha256": "0e1fb937dd0105bc4801a9c594b85278f9713043d5202ebf21e62a02025f9cd8",
+        "ddlSha256": "a6da20815c08bb3874e6caaaa4ff0487e6bb5296c8d1ae6577a524bf9a25718e",
+        "columnMetadataSha256": "4eacf016e4cfcb89f06950295dc030c3870448eec7b53c58a5ef857372806e38"
+      },
+      "scenic_favorite": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "1f677339a3efdd873d0b497344a939131ae8a805232b79808c97718ec37f9e02",
+        "columnMetadataSha256": "793b901209608344fa820d7c3a4c431c29195c64c59e1c754875bcce73d59557"
+      },
+      "scenic_spot": {
+        "rowCount": 1,
+        "rowSha256": "a30f67ee5cc5a8e60d9ad964fe47796dad5f4b01d650737f15a7d481d6924d91",
+        "ddlSha256": "d75d3f5df19fdc18b3a15ca8899e34d48e2e45755d9288a5a5122fcb9dc906de",
+        "columnMetadataSha256": "c1fcd2d8f68585525ae0fb5ad4d4b06826af9a8bfc881df4e8973460c0c5db16"
+      },
+      "scenic_tag": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "cfd0df49955e222e884bc6bf3343e9aa6a659879766be4aa788ce6ce394d18c7",
+        "columnMetadataSha256": "fa980810d54d0f5c899f889664f868a245ba3e26ce5621d93e21fd1efff61e87"
+      },
+      "ticket_inventory": {
+        "rowCount": 1,
+        "rowSha256": "41efd0d7330827d2ab6ef10e349718cd5c04fea70d50e1b56c1683e49d06edcd",
+        "ddlSha256": "99ab7d71df5b12a5221c9ad37be9214513c1d9124d33ecea90d087ab069ce522",
+        "columnMetadataSha256": "a1930dcbe6cc81b981555005f0bd61c4c790631b2f80c8888ed99d419eb120d4"
+      },
+      "ticket_product": {
+        "rowCount": 1,
+        "rowSha256": "0ab45fd980e194fa6701c9c8aed93c011c3566afb596c2460ca69eab3ab3fb0d",
+        "ddlSha256": "741e611bda9abb5c44d2056f40c8b33322a2f74649f1adffc5b6deca447de6bf",
+        "columnMetadataSha256": "f5edd1ee8ede827824365ed332c49719747df3131d3356ef17068936db3b876a"
+      },
+      "travel_note": {
+        "rowCount": 2,
+        "rowSha256": "a9082c039daa7cca929856bb99f2d6372e367c397b7379bc16f170ac9e0ca908",
+        "ddlSha256": "72576fd919aa52cef4f5a7c07666c6637ed89314516bd87fde50f796b3824446",
+        "columnMetadataSha256": "fe00889c01a59af6ca7e4dfd84e6970c635a26c426658bf986a452980f94d487"
+      },
+      "user_behavior": {
+        "rowCount": 0,
+        "rowSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ddlSha256": "00b1fcbe3b53ef57ff436946021015d87f33ae8d2e881300e0d9812ab20ba9b3",
+        "columnMetadataSha256": "d13ea7faac807a6a1c63bd25728c74b766bddb1b95e9d6f294367777f2be03ea"
+      }
+    },
+    "equivalentDdlPresentationDifferences": {
+      "flyway_schema_history": {
+        "sourceRawSha256": "4784305c5f15b10d6e664cd8f7af05299ac3cef0ec74e8b203c6570bf091130b",
+        "restoredRawSha256": "595ed46b294082aaabea457b09648ab0a2a1ca9d5a28ea65ab7d6f235bff9b1d"
+      }
+    }
+  },
+  "restoredBusiness": {
+    "users": 2,
+    "orders": 6,
+    "inventoryLines": 12,
+    "events": 10,
+    "states": {
+      "PENDING_PAYMENT": 2,
+      "CONFIRMED": 2,
+      "CANCELLED": 2
+    },
+    "totalAmountCents": 37500,
+    "confirmedAmountCents": 7500,
+    "orderDetails": [
+      {
+        "orderNo": "T95a0b6a9821a4ecab47bdd9a7d68f11b",
+        "orderType": "TICKET",
+        "status": "PENDING_PAYMENT",
+        "quantity": 2,
+        "amountCents": 2400,
+        "lineAmountCents": 2400,
+        "lines": 1,
+        "validStateLines": 1,
+        "validQuantityLines": 1,
+        "dateSpan": 1,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 1
+      },
+      {
+        "orderNo": "Tfa1728b217954cce9ace0729a425d443",
+        "orderType": "TICKET",
+        "status": "CONFIRMED",
+        "quantity": 1,
+        "amountCents": 1200,
+        "lineAmountCents": 1200,
+        "lines": 1,
+        "validStateLines": 1,
+        "validQuantityLines": 1,
+        "dateSpan": 1,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 1
+      },
+      {
+        "orderNo": "Tec709ffab5e04bcabcbad4dac8ef5233",
+        "orderType": "TICKET",
+        "status": "CANCELLED",
+        "quantity": 2,
+        "amountCents": 2400,
+        "lineAmountCents": 2400,
+        "lines": 1,
+        "validStateLines": 1,
+        "validQuantityLines": 1,
+        "dateSpan": 1,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 1
+      },
+      {
+        "orderNo": "Hae894a03fda945a0bfe20abde90b23ca",
+        "orderType": "HOTEL",
+        "status": "PENDING_PAYMENT",
+        "quantity": 2,
+        "amountCents": 12600,
+        "lineAmountCents": 12600,
+        "lines": 3,
+        "validStateLines": 3,
+        "validQuantityLines": 3,
+        "dateSpan": 3,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 3
+      },
+      {
+        "orderNo": "H246cab2ce6de4c3487b5d3d8420a2960",
+        "orderType": "HOTEL",
+        "status": "CONFIRMED",
+        "quantity": 1,
+        "amountCents": 6300,
+        "lineAmountCents": 6300,
+        "lines": 3,
+        "validStateLines": 3,
+        "validQuantityLines": 3,
+        "dateSpan": 3,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 3
+      },
+      {
+        "orderNo": "H0447cdde21f94811b3d2edfde495e904",
+        "orderType": "HOTEL",
+        "status": "CANCELLED",
+        "quantity": 2,
+        "amountCents": 12600,
+        "lineAmountCents": 12600,
+        "lines": 3,
+        "validStateLines": 3,
+        "validQuantityLines": 3,
+        "dateSpan": 3,
+        "firstDateMatchesOrder": true,
+        "lastDateMatchesOrder": true,
+        "validProductDatePriceLines": 3
+      }
+    ],
+    "eventChains": [
+      {
+        "orderNo": "T95a0b6a9821a4ecab47bdd9a7d68f11b",
+        "status": "PENDING_PAYMENT",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:1"
+      },
+      {
+        "orderNo": "Tfa1728b217954cce9ace0729a425d443",
+        "status": "CONFIRMED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:2|PENDING_PAYMENT>CONFIRMED:DEMO_PAY:USER:2"
+      },
+      {
+        "orderNo": "Tec709ffab5e04bcabcbad4dac8ef5233",
+        "status": "CANCELLED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:1|PENDING_PAYMENT>CANCELLED:CANCEL:USER:1"
+      },
+      {
+        "orderNo": "Hae894a03fda945a0bfe20abde90b23ca",
+        "status": "PENDING_PAYMENT",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:2"
+      },
+      {
+        "orderNo": "H246cab2ce6de4c3487b5d3d8420a2960",
+        "status": "CONFIRMED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:1|PENDING_PAYMENT>CONFIRMED:DEMO_PAY:USER:1"
+      },
+      {
+        "orderNo": "H0447cdde21f94811b3d2edfde495e904",
+        "status": "CANCELLED",
+        "chain": "NULL>PENDING_PAYMENT:CREATE:USER:2|PENDING_PAYMENT>CANCELLED:CANCEL:USER:2"
+      }
+    ]
+  },
+  "scopeAccepted": "NFR06/TC43 nonempty bundle recovery on Java17/MySQL8.4; same host only",
+  "targetDeploymentAccepted": false,
+  "limitations": [
+    "Synthetic six orders and four media, not a restore of the actual Java21/MySQL26.7 main project",
+    "Source and target are two MySQL8.4.13 instances on one Windows host, not cross-version downgrade or another machine",
+    "Loopback HTTP, not target LAN/domain/HTTPS deployment",
+    "Synthetic identity and DEMO payment, not real WeChat login/payment or Android/iOS acceptance",
+    "No new TC closure; 37 direct/7 partial, T39 and M6 remain incomplete"
+  ],
+  "cleanup": [
+    {
+      "instance": "restore",
+      "stopped": true,
+      "dbPort": 12982,
+      "apiPort": 18093
+    },
+    {
+      "instance": "source",
+      "stopped": true,
+      "dbPort": 12981,
+      "apiPort": 18091
+    }
+  ],
+  "ownedProcessesStopped": true,
+  "finishedAt": "2026-10-25T14:11:36.734136+08:00"
+}

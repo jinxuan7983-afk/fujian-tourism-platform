@@ -1,0 +1,967 @@
+{
+  "sourceReport": "T38_性能与正确性_20261022T133442+0800-866962.json",
+  "scriptSha256": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+  "scope": "read-only actual isolated MySQL server process; HTTP workload unchanged",
+  "correction": "Original report resources.mysql identifies the Windows mysqld launcher, not the actual server. Use this supplement for actual MySQL resource usage.",
+  "serverPid": 21496,
+  "launcherPid": 18700,
+  "dbPort": 12328,
+  "identityVerified": true,
+  "sampleIntervalSeconds": 5,
+  "expectedMeasurementStart": "2026-10-22T13:37:09.261475+08:00",
+  "expectedMeasurementEnd": "2026-10-22T13:47:09.261475+08:00",
+  "samples": [
+    {
+      "at": "2026-10-22T13:38:32.642858+08:00",
+      "monotonic": 8113.8191335,
+      "measurementOffsetSeconds": 83.381383,
+      "phase": "measurement",
+      "cpuSeconds": 107.53125,
+      "workingSetMiB": 517.83203125,
+      "privateMiB": 1223.25
+    },
+    {
+      "at": "2026-10-22T13:38:37.646968+08:00",
+      "monotonic": 8118.8232525,
+      "measurementOffsetSeconds": 88.385493,
+      "phase": "measurement",
+      "cpuSeconds": 109.625,
+      "workingSetMiB": 517.83984375,
+      "privateMiB": 1223.2734375
+    },
+    {
+      "at": "2026-10-22T13:38:42.651270+08:00",
+      "monotonic": 8123.8275608,
+      "measurementOffsetSeconds": 93.389795,
+      "phase": "measurement",
+      "cpuSeconds": 111.90625,
+      "workingSetMiB": 517.546875,
+      "privateMiB": 1222.89453125
+    },
+    {
+      "at": "2026-10-22T13:38:47.656490+08:00",
+      "monotonic": 8128.8327746,
+      "measurementOffsetSeconds": 98.395015,
+      "phase": "measurement",
+      "cpuSeconds": 114.1875,
+      "workingSetMiB": 517.80859375,
+      "privateMiB": 1223.2265625
+    },
+    {
+      "at": "2026-10-22T13:38:52.660369+08:00",
+      "monotonic": 8133.836652,
+      "measurementOffsetSeconds": 103.398894,
+      "phase": "measurement",
+      "cpuSeconds": 116.390625,
+      "workingSetMiB": 517.67578125,
+      "privateMiB": 1223.0625
+    },
+    {
+      "at": "2026-10-22T13:38:57.664427+08:00",
+      "monotonic": 8138.8407788,
+      "measurementOffsetSeconds": 108.402952,
+      "phase": "measurement",
+      "cpuSeconds": 118.59375,
+      "workingSetMiB": 517.80859375,
+      "privateMiB": 1223.234375
+    },
+    {
+      "at": "2026-10-22T13:39:02.669225+08:00",
+      "monotonic": 8143.8455231,
+      "measurementOffsetSeconds": 113.40775,
+      "phase": "measurement",
+      "cpuSeconds": 120.78125,
+      "workingSetMiB": 517.80859375,
+      "privateMiB": 1223.21484375
+    },
+    {
+      "at": "2026-10-22T13:39:07.673034+08:00",
+      "monotonic": 8148.8493182,
+      "measurementOffsetSeconds": 118.411559,
+      "phase": "measurement",
+      "cpuSeconds": 123.296875,
+      "workingSetMiB": 517.45703125,
+      "privateMiB": 1222.7578125
+    },
+    {
+      "at": "2026-10-22T13:39:12.676946+08:00",
+      "monotonic": 8153.853241,
+      "measurementOffsetSeconds": 123.415471,
+      "phase": "measurement",
+      "cpuSeconds": 125.640625,
+      "workingSetMiB": 517.8125,
+      "privateMiB": 1223.23828125
+    },
+    {
+      "at": "2026-10-22T13:39:17.681176+08:00",
+      "monotonic": 8158.857469,
+      "measurementOffsetSeconds": 128.419701,
+      "phase": "measurement",
+      "cpuSeconds": 128.078125,
+      "workingSetMiB": 517.3125,
+      "privateMiB": 1222.55859375
+    },
+    {
+      "at": "2026-10-22T13:39:22.686147+08:00",
+      "monotonic": 8163.862448,
+      "measurementOffsetSeconds": 133.424672,
+      "phase": "measurement",
+      "cpuSeconds": 130.09375,
+      "workingSetMiB": 517.80078125,
+      "privateMiB": 1223.2265625
+    },
+    {
+      "at": "2026-10-22T13:39:27.689914+08:00",
+      "monotonic": 8168.8662096,
+      "measurementOffsetSeconds": 138.428439,
+      "phase": "measurement",
+      "cpuSeconds": 132.53125,
+      "workingSetMiB": 517.82421875,
+      "privateMiB": 1223.2578125
+    },
+    {
+      "at": "2026-10-22T13:39:32.694695+08:00",
+      "monotonic": 8173.8709781,
+      "measurementOffsetSeconds": 143.43322,
+      "phase": "measurement",
+      "cpuSeconds": 134.828125,
+      "workingSetMiB": 517.62109375,
+      "privateMiB": 1222.96484375
+    },
+    {
+      "at": "2026-10-22T13:39:37.700752+08:00",
+      "monotonic": 8178.8770501,
+      "measurementOffsetSeconds": 148.439277,
+      "phase": "measurement",
+      "cpuSeconds": 137.234375,
+      "workingSetMiB": 517.83203125,
+      "privateMiB": 1223.2265625
+    },
+    {
+      "at": "2026-10-22T13:39:42.706031+08:00",
+      "monotonic": 8183.8823175,
+      "measurementOffsetSeconds": 153.444556,
+      "phase": "measurement",
+      "cpuSeconds": 139.890625,
+      "workingSetMiB": 517.8125,
+      "privateMiB": 1223.203125
+    },
+    {
+      "at": "2026-10-22T13:39:47.711101+08:00",
+      "monotonic": 8188.8873852,
+      "measurementOffsetSeconds": 158.449626,
+      "phase": "measurement",
+      "cpuSeconds": 142.34375,
+      "workingSetMiB": 517.94921875,
+      "privateMiB": 1223.31640625
+    },
+    {
+      "at": "2026-10-22T13:39:52.715244+08:00",
+      "monotonic": 8193.8915272,
+      "measurementOffsetSeconds": 163.453769,
+      "phase": "measurement",
+      "cpuSeconds": 144.375,
+      "workingSetMiB": 520.07421875,
+      "privateMiB": 1225.984375
+    },
+    {
+      "at": "2026-10-22T13:39:57.719443+08:00",
+      "monotonic": 8198.8957256,
+      "measurementOffsetSeconds": 168.457968,
+      "phase": "measurement",
+      "cpuSeconds": 146.78125,
+      "workingSetMiB": 518.73828125,
+      "privateMiB": 1224.328125
+    },
+    {
+      "at": "2026-10-22T13:40:02.723347+08:00",
+      "monotonic": 8203.8996305,
+      "measurementOffsetSeconds": 173.461872,
+      "phase": "measurement",
+      "cpuSeconds": 148.890625,
+      "workingSetMiB": 517.94140625,
+      "privateMiB": 1223.33203125
+    },
+    {
+      "at": "2026-10-22T13:40:07.728530+08:00",
+      "monotonic": 8208.9048134,
+      "measurementOffsetSeconds": 178.467055,
+      "phase": "measurement",
+      "cpuSeconds": 151.421875,
+      "workingSetMiB": 523.97265625,
+      "privateMiB": 1233.390625
+    },
+    {
+      "at": "2026-10-22T13:40:12.732574+08:00",
+      "monotonic": 8213.9088572,
+      "measurementOffsetSeconds": 183.471099,
+      "phase": "measurement",
+      "cpuSeconds": 153.8125,
+      "workingSetMiB": 520.52734375,
+      "privateMiB": 1226.15625
+    },
+    {
+      "at": "2026-10-22T13:40:17.735999+08:00",
+      "monotonic": 8218.9122976,
+      "measurementOffsetSeconds": 188.474524,
+      "phase": "measurement",
+      "cpuSeconds": 155.9375,
+      "workingSetMiB": 517.953125,
+      "privateMiB": 1223.34765625
+    },
+    {
+      "at": "2026-10-22T13:40:22.741346+08:00",
+      "monotonic": 8223.9176315,
+      "measurementOffsetSeconds": 193.479871,
+      "phase": "measurement",
+      "cpuSeconds": 158.21875,
+      "workingSetMiB": 517.79296875,
+      "privateMiB": 1223.9453125
+    },
+    {
+      "at": "2026-10-22T13:40:27.744565+08:00",
+      "monotonic": 8228.9208518,
+      "measurementOffsetSeconds": 198.48309,
+      "phase": "measurement",
+      "cpuSeconds": 160.34375,
+      "workingSetMiB": 517.79296875,
+      "privateMiB": 1223.125
+    },
+    {
+      "at": "2026-10-22T13:40:32.748371+08:00",
+      "monotonic": 8233.9246543,
+      "measurementOffsetSeconds": 203.486896,
+      "phase": "measurement",
+      "cpuSeconds": 162.84375,
+      "workingSetMiB": 517.94140625,
+      "privateMiB": 1223.2890625
+    },
+    {
+      "at": "2026-10-22T13:40:37.752013+08:00",
+      "monotonic": 8238.9282969,
+      "measurementOffsetSeconds": 208.490538,
+      "phase": "measurement",
+      "cpuSeconds": 165.0,
+      "workingSetMiB": 517.9609375,
+      "privateMiB": 1223.3359375
+    },
+    {
+      "at": "2026-10-22T13:40:42.756777+08:00",
+      "monotonic": 8243.9330626,
+      "measurementOffsetSeconds": 213.495302,
+      "phase": "measurement",
+      "cpuSeconds": 167.328125,
+      "workingSetMiB": 517.96875,
+      "privateMiB": 1223.328125
+    },
+    {
+      "at": "2026-10-22T13:40:47.761422+08:00",
+      "monotonic": 8248.937706,
+      "measurementOffsetSeconds": 218.499947,
+      "phase": "measurement",
+      "cpuSeconds": 169.75,
+      "workingSetMiB": 517.9453125,
+      "privateMiB": 1223.2890625
+    },
+    {
+      "at": "2026-10-22T13:40:52.766036+08:00",
+      "monotonic": 8253.9423256,
+      "measurementOffsetSeconds": 223.504561,
+      "phase": "measurement",
+      "cpuSeconds": 172.015625,
+      "workingSetMiB": 517.8203125,
+      "privateMiB": 1223.15625
+    },
+    {
+      "at": "2026-10-22T13:40:57.770736+08:00",
+      "monotonic": 8258.9470188,
+      "measurementOffsetSeconds": 228.509261,
+      "phase": "measurement",
+      "cpuSeconds": 174.03125,
+      "workingSetMiB": 517.796875,
+      "privateMiB": 1223.078125
+    },
+    {
+      "at": "2026-10-22T13:41:02.774306+08:00",
+      "monotonic": 8263.95059,
+      "measurementOffsetSeconds": 233.512831,
+      "phase": "measurement",
+      "cpuSeconds": 176.34375,
+      "workingSetMiB": 517.93359375,
+      "privateMiB": 1223.29296875
+    },
+    {
+      "at": "2026-10-22T13:41:07.778852+08:00",
+      "monotonic": 8268.9551353,
+      "measurementOffsetSeconds": 238.517377,
+      "phase": "measurement",
+      "cpuSeconds": 178.71875,
+      "workingSetMiB": 517.953125,
+      "privateMiB": 1223.28125
+    },
+    {
+      "at": "2026-10-22T13:41:12.782996+08:00",
+      "monotonic": 8273.9592789,
+      "measurementOffsetSeconds": 243.521521,
+      "phase": "measurement",
+      "cpuSeconds": 181.171875,
+      "workingSetMiB": 517.96875,
+      "privateMiB": 1223.3125
+    },
+    {
+      "at": "2026-10-22T13:41:17.786950+08:00",
+      "monotonic": 8278.9632369,
+      "measurementOffsetSeconds": 248.525475,
+      "phase": "measurement",
+      "cpuSeconds": 183.578125,
+      "workingSetMiB": 517.7890625,
+      "privateMiB": 1223.10546875
+    },
+    {
+      "at": "2026-10-22T13:41:22.790851+08:00",
+      "monotonic": 8283.9671334,
+      "measurementOffsetSeconds": 253.529376,
+      "phase": "measurement",
+      "cpuSeconds": 185.8125,
+      "workingSetMiB": 517.63671875,
+      "privateMiB": 1222.85546875
+    },
+    {
+      "at": "2026-10-22T13:41:27.794996+08:00",
+      "monotonic": 8288.9712811,
+      "measurementOffsetSeconds": 258.533521,
+      "phase": "measurement",
+      "cpuSeconds": 188.0625,
+      "workingSetMiB": 517.76171875,
+      "privateMiB": 1223.07421875
+    },
+    {
+      "at": "2026-10-22T13:41:32.799759+08:00",
+      "monotonic": 8293.9760418,
+      "measurementOffsetSeconds": 263.538284,
+      "phase": "measurement",
+      "cpuSeconds": 190.453125,
+      "workingSetMiB": 517.890625,
+      "privateMiB": 1223.1640625
+    },
+    {
+      "at": "2026-10-22T13:41:37.803064+08:00",
+      "monotonic": 8298.9793475,
+      "measurementOffsetSeconds": 268.541589,
+      "phase": "measurement",
+      "cpuSeconds": 192.46875,
+      "workingSetMiB": 519.578125,
+      "privateMiB": 1226.203125
+    },
+    {
+      "at": "2026-10-22T13:41:42.806662+08:00",
+      "monotonic": 8303.9829453,
+      "measurementOffsetSeconds": 273.545187,
+      "phase": "measurement",
+      "cpuSeconds": 194.84375,
+      "workingSetMiB": 517.890625,
+      "privateMiB": 1223.22265625
+    },
+    {
+      "at": "2026-10-22T13:41:47.811052+08:00",
+      "monotonic": 8308.9873349,
+      "measurementOffsetSeconds": 278.549577,
+      "phase": "measurement",
+      "cpuSeconds": 197.3125,
+      "workingSetMiB": 517.91015625,
+      "privateMiB": 1223.2265625
+    },
+    {
+      "at": "2026-10-22T13:41:52.815550+08:00",
+      "monotonic": 8313.9918318,
+      "measurementOffsetSeconds": 283.554075,
+      "phase": "measurement",
+      "cpuSeconds": 199.453125,
+      "workingSetMiB": 517.75,
+      "privateMiB": 1223.0
+    },
+    {
+      "at": "2026-10-22T13:41:57.819723+08:00",
+      "monotonic": 8318.9960055,
+      "measurementOffsetSeconds": 288.558248,
+      "phase": "measurement",
+      "cpuSeconds": 201.625,
+      "workingSetMiB": 517.56640625,
+      "privateMiB": 1222.8046875
+    },
+    {
+      "at": "2026-10-22T13:42:02.823494+08:00",
+      "monotonic": 8323.9997831,
+      "measurementOffsetSeconds": 293.562019,
+      "phase": "measurement",
+      "cpuSeconds": 203.96875,
+      "workingSetMiB": 517.73828125,
+      "privateMiB": 1223.04296875
+    },
+    {
+      "at": "2026-10-22T13:42:07.827917+08:00",
+      "monotonic": 8329.0042012,
+      "measurementOffsetSeconds": 298.566442,
+      "phase": "measurement",
+      "cpuSeconds": 206.375,
+      "workingSetMiB": 517.875,
+      "privateMiB": 1223.203125
+    },
+    {
+      "at": "2026-10-22T13:42:12.831766+08:00",
+      "monotonic": 8334.0080621,
+      "measurementOffsetSeconds": 303.570291,
+      "phase": "measurement",
+      "cpuSeconds": 208.65625,
+      "workingSetMiB": 517.87890625,
+      "privateMiB": 1223.21875
+    },
+    {
+      "at": "2026-10-22T13:42:17.836527+08:00",
+      "monotonic": 8339.0128096,
+      "measurementOffsetSeconds": 308.575052,
+      "phase": "measurement",
+      "cpuSeconds": 210.96875,
+      "workingSetMiB": 517.875,
+      "privateMiB": 1223.1875
+    },
+    {
+      "at": "2026-10-22T13:42:22.840725+08:00",
+      "monotonic": 8344.0170084,
+      "measurementOffsetSeconds": 313.57925,
+      "phase": "measurement",
+      "cpuSeconds": 213.5,
+      "workingSetMiB": 517.7109375,
+      "privateMiB": 1223.0
+    },
+    {
+      "at": "2026-10-22T13:42:27.843713+08:00",
+      "monotonic": 8349.0199976,
+      "measurementOffsetSeconds": 318.582238,
+      "phase": "measurement",
+      "cpuSeconds": 215.71875,
+      "workingSetMiB": 517.66796875,
+      "privateMiB": 1222.9296875
+    },
+    {
+      "at": "2026-10-22T13:42:32.847496+08:00",
+      "monotonic": 8354.023781,
+      "measurementOffsetSeconds": 323.586021,
+      "phase": "measurement",
+      "cpuSeconds": 217.859375,
+      "workingSetMiB": 517.6953125,
+      "privateMiB": 1222.97265625
+    },
+    {
+      "at": "2026-10-22T13:42:37.851429+08:00",
+      "monotonic": 8359.0277158,
+      "measurementOffsetSeconds": 328.589954,
+      "phase": "measurement",
+      "cpuSeconds": 220.265625,
+      "workingSetMiB": 517.5546875,
+      "privateMiB": 1222.76953125
+    },
+    {
+      "at": "2026-10-22T13:42:42.855978+08:00",
+      "monotonic": 8364.0322651,
+      "measurementOffsetSeconds": 333.594503,
+      "phase": "measurement",
+      "cpuSeconds": 222.640625,
+      "workingSetMiB": 517.91015625,
+      "privateMiB": 1223.25
+    },
+    {
+      "at": "2026-10-22T13:42:47.861243+08:00",
+      "monotonic": 8369.0375259,
+      "measurementOffsetSeconds": 338.599768,
+      "phase": "measurement",
+      "cpuSeconds": 224.765625,
+      "workingSetMiB": 517.75390625,
+      "privateMiB": 1223.05078125
+    },
+    {
+      "at": "2026-10-22T13:42:52.864700+08:00",
+      "monotonic": 8374.0409826,
+      "measurementOffsetSeconds": 343.603225,
+      "phase": "measurement",
+      "cpuSeconds": 226.8125,
+      "workingSetMiB": 520.38671875,
+      "privateMiB": 1226.25390625
+    },
+    {
+      "at": "2026-10-22T13:42:57.868924+08:00",
+      "monotonic": 8379.0452072,
+      "measurementOffsetSeconds": 348.607449,
+      "phase": "measurement",
+      "cpuSeconds": 229.25,
+      "workingSetMiB": 517.7421875,
+      "privateMiB": 1222.9765625
+    },
+    {
+      "at": "2026-10-22T13:43:02.872492+08:00",
+      "monotonic": 8384.048775,
+      "measurementOffsetSeconds": 353.611017,
+      "phase": "measurement",
+      "cpuSeconds": 231.421875,
+      "workingSetMiB": 520.74609375,
+      "privateMiB": 1226.2109375
+    },
+    {
+      "at": "2026-10-22T13:43:07.876909+08:00",
+      "monotonic": 8389.0531918,
+      "measurementOffsetSeconds": 358.615434,
+      "phase": "measurement",
+      "cpuSeconds": 233.578125,
+      "workingSetMiB": 517.73046875,
+      "privateMiB": 1222.9921875
+    },
+    {
+      "at": "2026-10-22T13:43:12.880552+08:00",
+      "monotonic": 8394.0568368,
+      "measurementOffsetSeconds": 363.619077,
+      "phase": "measurement",
+      "cpuSeconds": 235.578125,
+      "workingSetMiB": 518.078125,
+      "privateMiB": 1224.03125
+    },
+    {
+      "at": "2026-10-22T13:43:17.884228+08:00",
+      "monotonic": 8399.0605126,
+      "measurementOffsetSeconds": 368.622753,
+      "phase": "measurement",
+      "cpuSeconds": 237.515625,
+      "workingSetMiB": 517.5625,
+      "privateMiB": 1222.75390625
+    },
+    {
+      "at": "2026-10-22T13:43:22.887837+08:00",
+      "monotonic": 8404.064122,
+      "measurementOffsetSeconds": 373.626362,
+      "phase": "measurement",
+      "cpuSeconds": 239.546875,
+      "workingSetMiB": 517.84375,
+      "privateMiB": 1223.13671875
+    },
+    {
+      "at": "2026-10-22T13:43:27.891006+08:00",
+      "monotonic": 8409.0672895,
+      "measurementOffsetSeconds": 378.629531,
+      "phase": "measurement",
+      "cpuSeconds": 241.984375,
+      "workingSetMiB": 517.83984375,
+      "privateMiB": 1223.16796875
+    },
+    {
+      "at": "2026-10-22T13:43:32.894829+08:00",
+      "monotonic": 8414.071115,
+      "measurementOffsetSeconds": 383.633354,
+      "phase": "measurement",
+      "cpuSeconds": 244.28125,
+      "workingSetMiB": 521.1640625,
+      "privateMiB": 1229.953125
+    },
+    {
+      "at": "2026-10-22T13:43:37.899250+08:00",
+      "monotonic": 8419.0755334,
+      "measurementOffsetSeconds": 388.637775,
+      "phase": "measurement",
+      "cpuSeconds": 246.359375,
+      "workingSetMiB": 518.6484375,
+      "privateMiB": 1223.953125
+    },
+    {
+      "at": "2026-10-22T13:43:42.902042+08:00",
+      "monotonic": 8424.0783256,
+      "measurementOffsetSeconds": 393.640567,
+      "phase": "measurement",
+      "cpuSeconds": 248.65625,
+      "workingSetMiB": 517.5625,
+      "privateMiB": 1222.79296875
+    },
+    {
+      "at": "2026-10-22T13:43:47.906435+08:00",
+      "monotonic": 8429.0827303,
+      "measurementOffsetSeconds": 398.64496,
+      "phase": "measurement",
+      "cpuSeconds": 251.0625,
+      "workingSetMiB": 517.578125,
+      "privateMiB": 1222.82421875
+    },
+    {
+      "at": "2026-10-22T13:43:52.912099+08:00",
+      "monotonic": 8434.0884593,
+      "measurementOffsetSeconds": 403.650624,
+      "phase": "measurement",
+      "cpuSeconds": 253.5625,
+      "workingSetMiB": 517.69140625,
+      "privateMiB": 1222.921875
+    },
+    {
+      "at": "2026-10-22T13:43:57.917070+08:00",
+      "monotonic": 8439.0934427,
+      "measurementOffsetSeconds": 408.655595,
+      "phase": "measurement",
+      "cpuSeconds": 255.8125,
+      "workingSetMiB": 517.73828125,
+      "privateMiB": 1223.01953125
+    },
+    {
+      "at": "2026-10-22T13:44:02.922585+08:00",
+      "monotonic": 8444.0988836,
+      "measurementOffsetSeconds": 413.66111,
+      "phase": "measurement",
+      "cpuSeconds": 258.4375,
+      "workingSetMiB": 517.84375,
+      "privateMiB": 1223.1015625
+    },
+    {
+      "at": "2026-10-22T13:44:07.926565+08:00",
+      "monotonic": 8449.1028657,
+      "measurementOffsetSeconds": 418.66509,
+      "phase": "measurement",
+      "cpuSeconds": 260.46875,
+      "workingSetMiB": 517.88671875,
+      "privateMiB": 1223.21484375
+    },
+    {
+      "at": "2026-10-22T13:44:12.930988+08:00",
+      "monotonic": 8454.1072711,
+      "measurementOffsetSeconds": 423.669513,
+      "phase": "measurement",
+      "cpuSeconds": 262.796875,
+      "workingSetMiB": 517.60546875,
+      "privateMiB": 1222.875
+    },
+    {
+      "at": "2026-10-22T13:44:17.934373+08:00",
+      "monotonic": 8459.1106682,
+      "measurementOffsetSeconds": 428.672898,
+      "phase": "measurement",
+      "cpuSeconds": 265.03125,
+      "workingSetMiB": 517.7421875,
+      "privateMiB": 1223.0625
+    },
+    {
+      "at": "2026-10-22T13:44:22.939279+08:00",
+      "monotonic": 8464.1156005,
+      "measurementOffsetSeconds": 433.677804,
+      "phase": "measurement",
+      "cpuSeconds": 267.515625,
+      "workingSetMiB": 517.8515625,
+      "privateMiB": 1223.16796875
+    },
+    {
+      "at": "2026-10-22T13:44:27.944650+08:00",
+      "monotonic": 8469.1209319,
+      "measurementOffsetSeconds": 438.683175,
+      "phase": "measurement",
+      "cpuSeconds": 269.84375,
+      "workingSetMiB": 517.88671875,
+      "privateMiB": 1223.2265625
+    },
+    {
+      "at": "2026-10-22T13:44:32.947482+08:00",
+      "monotonic": 8474.1237664,
+      "measurementOffsetSeconds": 443.686007,
+      "phase": "measurement",
+      "cpuSeconds": 272.15625,
+      "workingSetMiB": 517.90234375,
+      "privateMiB": 1223.2265625
+    },
+    {
+      "at": "2026-10-22T13:44:37.951316+08:00",
+      "monotonic": 8479.1275986,
+      "measurementOffsetSeconds": 448.689841,
+      "phase": "measurement",
+      "cpuSeconds": 274.40625,
+      "workingSetMiB": 517.87109375,
+      "privateMiB": 1223.2109375
+    },
+    {
+      "at": "2026-10-22T13:44:42.954982+08:00",
+      "monotonic": 8484.131267,
+      "measurementOffsetSeconds": 453.693507,
+      "phase": "measurement",
+      "cpuSeconds": 276.828125,
+      "workingSetMiB": 521.984375,
+      "privateMiB": 1229.24609375
+    },
+    {
+      "at": "2026-10-22T13:44:47.958922+08:00",
+      "monotonic": 8489.135209,
+      "measurementOffsetSeconds": 458.697447,
+      "phase": "measurement",
+      "cpuSeconds": 279.21875,
+      "workingSetMiB": 520.1015625,
+      "privateMiB": 1226.30078125
+    },
+    {
+      "at": "2026-10-22T13:44:52.962287+08:00",
+      "monotonic": 8494.1385748,
+      "measurementOffsetSeconds": 463.700812,
+      "phase": "measurement",
+      "cpuSeconds": 281.25,
+      "workingSetMiB": 517.79296875,
+      "privateMiB": 1223.12890625
+    },
+    {
+      "at": "2026-10-22T13:44:57.966458+08:00",
+      "monotonic": 8499.1427431,
+      "measurementOffsetSeconds": 468.704983,
+      "phase": "measurement",
+      "cpuSeconds": 283.59375,
+      "workingSetMiB": 519.4609375,
+      "privateMiB": 1225.9375
+    },
+    {
+      "at": "2026-10-22T13:45:02.970649+08:00",
+      "monotonic": 8504.1469336,
+      "measurementOffsetSeconds": 473.709174,
+      "phase": "measurement",
+      "cpuSeconds": 285.921875,
+      "workingSetMiB": 517.55859375,
+      "privateMiB": 1222.734375
+    },
+    {
+      "at": "2026-10-22T13:45:07.974724+08:00",
+      "monotonic": 8509.1510079,
+      "measurementOffsetSeconds": 478.713249,
+      "phase": "measurement",
+      "cpuSeconds": 288.21875,
+      "workingSetMiB": 517.75390625,
+      "privateMiB": 1223.0546875
+    },
+    {
+      "at": "2026-10-22T13:45:12.978846+08:00",
+      "monotonic": 8514.1551287,
+      "measurementOffsetSeconds": 483.717371,
+      "phase": "measurement",
+      "cpuSeconds": 290.5625,
+      "workingSetMiB": 517.6328125,
+      "privateMiB": 1222.89453125
+    },
+    {
+      "at": "2026-10-22T13:45:17.983520+08:00",
+      "monotonic": 8519.1598096,
+      "measurementOffsetSeconds": 488.722045,
+      "phase": "measurement",
+      "cpuSeconds": 292.890625,
+      "workingSetMiB": 517.59375,
+      "privateMiB": 1222.8515625
+    },
+    {
+      "at": "2026-10-22T13:45:22.987965+08:00",
+      "monotonic": 8524.1642712,
+      "measurementOffsetSeconds": 493.72649,
+      "phase": "measurement",
+      "cpuSeconds": 295.3125,
+      "workingSetMiB": 517.9375,
+      "privateMiB": 1223.30859375
+    },
+    {
+      "at": "2026-10-22T13:45:27.993207+08:00",
+      "monotonic": 8529.1694958,
+      "measurementOffsetSeconds": 498.731732,
+      "phase": "measurement",
+      "cpuSeconds": 297.546875,
+      "workingSetMiB": 517.76953125,
+      "privateMiB": 1223.125
+    },
+    {
+      "at": "2026-10-22T13:45:32.998878+08:00",
+      "monotonic": 8534.1751724,
+      "measurementOffsetSeconds": 503.737403,
+      "phase": "measurement",
+      "cpuSeconds": 299.96875,
+      "workingSetMiB": 517.64453125,
+      "privateMiB": 1222.88671875
+    },
+    {
+      "at": "2026-10-22T13:45:38.003375+08:00",
+      "monotonic": 8539.1796735,
+      "measurementOffsetSeconds": 508.7419,
+      "phase": "measurement",
+      "cpuSeconds": 302.25,
+      "workingSetMiB": 517.91796875,
+      "privateMiB": 1223.2734375
+    },
+    {
+      "at": "2026-10-22T13:45:43.007575+08:00",
+      "monotonic": 8544.1839086,
+      "measurementOffsetSeconds": 513.7461,
+      "phase": "measurement",
+      "cpuSeconds": 304.75,
+      "workingSetMiB": 517.921875,
+      "privateMiB": 1223.25390625
+    },
+    {
+      "at": "2026-10-22T13:45:48.012470+08:00",
+      "monotonic": 8549.1887631,
+      "measurementOffsetSeconds": 518.750995,
+      "phase": "measurement",
+      "cpuSeconds": 306.9375,
+      "workingSetMiB": 517.53515625,
+      "privateMiB": 1222.7734375
+    },
+    {
+      "at": "2026-10-22T13:45:53.017592+08:00",
+      "monotonic": 8554.1938834,
+      "measurementOffsetSeconds": 523.756117,
+      "phase": "measurement",
+      "cpuSeconds": 309.203125,
+      "workingSetMiB": 517.9296875,
+      "privateMiB": 1223.28515625
+    },
+    {
+      "at": "2026-10-22T13:45:58.022447+08:00",
+      "monotonic": 8559.1987393,
+      "measurementOffsetSeconds": 528.760972,
+      "phase": "measurement",
+      "cpuSeconds": 311.8125,
+      "workingSetMiB": 517.8671875,
+      "privateMiB": 1223.17578125
+    },
+    {
+      "at": "2026-10-22T13:46:03.028121+08:00",
+      "monotonic": 8564.2044049,
+      "measurementOffsetSeconds": 533.766646,
+      "phase": "measurement",
+      "cpuSeconds": 314.0625,
+      "workingSetMiB": 517.7265625,
+      "privateMiB": 1223.0078125
+    },
+    {
+      "at": "2026-10-22T13:46:08.031946+08:00",
+      "monotonic": 8569.2082437,
+      "measurementOffsetSeconds": 538.770471,
+      "phase": "measurement",
+      "cpuSeconds": 316.3125,
+      "workingSetMiB": 517.8828125,
+      "privateMiB": 1223.18359375
+    },
+    {
+      "at": "2026-10-22T13:46:13.036516+08:00",
+      "monotonic": 8574.2128058,
+      "measurementOffsetSeconds": 543.775041,
+      "phase": "measurement",
+      "cpuSeconds": 318.640625,
+      "workingSetMiB": 517.765625,
+      "privateMiB": 1223.05859375
+    },
+    {
+      "at": "2026-10-22T13:46:18.041076+08:00",
+      "monotonic": 8579.2173669,
+      "measurementOffsetSeconds": 548.779601,
+      "phase": "measurement",
+      "cpuSeconds": 320.921875,
+      "workingSetMiB": 517.8828125,
+      "privateMiB": 1223.23046875
+    },
+    {
+      "at": "2026-10-22T13:46:23.045650+08:00",
+      "monotonic": 8584.2219341,
+      "measurementOffsetSeconds": 553.784175,
+      "phase": "measurement",
+      "cpuSeconds": 323.375,
+      "workingSetMiB": 520.5859375,
+      "privateMiB": 1226.25390625
+    },
+    {
+      "at": "2026-10-22T13:46:28.049932+08:00",
+      "monotonic": 8589.2262147,
+      "measurementOffsetSeconds": 558.788457,
+      "phase": "measurement",
+      "cpuSeconds": 325.5625,
+      "workingSetMiB": 517.76953125,
+      "privateMiB": 1223.03125
+    },
+    {
+      "at": "2026-10-22T13:46:33.054301+08:00",
+      "monotonic": 8594.2305828,
+      "measurementOffsetSeconds": 563.792826,
+      "phase": "measurement",
+      "cpuSeconds": 327.734375,
+      "workingSetMiB": 518.55859375,
+      "privateMiB": 1224.03125
+    },
+    {
+      "at": "2026-10-22T13:46:38.057936+08:00",
+      "monotonic": 8599.2342188,
+      "measurementOffsetSeconds": 568.796461,
+      "phase": "measurement",
+      "cpuSeconds": 330.078125,
+      "workingSetMiB": 521.6328125,
+      "privateMiB": 1230.22265625
+    },
+    {
+      "at": "2026-10-22T13:46:43.062255+08:00",
+      "monotonic": 8604.2385373,
+      "measurementOffsetSeconds": 573.80078,
+      "phase": "measurement",
+      "cpuSeconds": 332.265625,
+      "workingSetMiB": 521.3046875,
+      "privateMiB": 1230.0625
+    },
+    {
+      "at": "2026-10-22T13:46:48.066741+08:00",
+      "monotonic": 8609.243023,
+      "measurementOffsetSeconds": 578.805266,
+      "phase": "measurement",
+      "cpuSeconds": 334.421875,
+      "workingSetMiB": 517.90625,
+      "privateMiB": 1223.22265625
+    },
+    {
+      "at": "2026-10-22T13:46:53.070620+08:00",
+      "monotonic": 8614.2469054,
+      "measurementOffsetSeconds": 583.809145,
+      "phase": "measurement",
+      "cpuSeconds": 336.8125,
+      "workingSetMiB": 525.46875,
+      "privateMiB": 1236.23046875
+    },
+    {
+      "at": "2026-10-22T13:46:58.075099+08:00",
+      "monotonic": 8619.2513824,
+      "measurementOffsetSeconds": 588.813624,
+      "phase": "measurement",
+      "cpuSeconds": 338.90625,
+      "workingSetMiB": 519.5546875,
+      "privateMiB": 1225.94921875
+    },
+    {
+      "at": "2026-10-22T13:47:03.079171+08:00",
+      "monotonic": 8624.2554584,
+      "measurementOffsetSeconds": 593.817696,
+      "phase": "measurement",
+      "cpuSeconds": 341.265625,
+      "workingSetMiB": 517.90625,
+      "privateMiB": 1223.234375
+    },
+    {
+      "at": "2026-10-22T13:47:08.082821+08:00",
+      "monotonic": 8629.2591108,
+      "measurementOffsetSeconds": 598.821346,
+      "phase": "measurement",
+      "cpuSeconds": 343.625,
+      "workingSetMiB": 517.90234375,
+      "privateMiB": 1223.2109375
+    }
+  ],
+  "complete": true,
+  "endReason": "Verified server process exited",
+  "collectionEndedAt": "2026-10-22T13:47:13.087159+08:00",
+  "fullMeasurementCovered": false,
+  "observedWindowSeconds": [
+    83.381383,
+    598.821346
+  ],
+  "summary": {
+    "sampleCount": 104,
+    "peakWorkingSetMiB": 525.46875,
+    "peakPrivateMiB": 1236.23046875,
+    "peakCpuOneCorePercent": 53.06909277214782,
+    "meanCpuOneCorePercent": 45.80431483733891,
+    "cpuPercentDefinition": "100 percent = one logical CPU; time-weighted mean over observed sample window"
+  }
+}

@@ -1,0 +1,1920 @@
+{
+  "runId": "20261027T101405+0800-c9814137",
+  "at": "2026-10-27T02:14:10.193Z",
+  "complete": true,
+  "scope": "Official SDK rendered production profile, API and session; fictional fixture identities, real delayed HTTP; no wx.login, real backend identity or database acceptance",
+  "checks": [
+    {
+      "name": "官方CLI成功打开本轮副本",
+      "passed": true
+    },
+    {
+      "name": "生产资料页原字节执行",
+      "passed": true
+    },
+    {
+      "name": "A资料HTTP仍等待时触发已渲染退出按钮",
+      "passed": true
+    },
+    {
+      "name": "A退出后实际清除专属会话",
+      "passed": true
+    },
+    {
+      "name": "B资料已实际显示且A旧响应仍等待",
+      "passed": true
+    },
+    {
+      "name": "old-profile：迟到HTTP实际成功结算",
+      "passed": true,
+      "evidence": {
+        "path": "/me",
+        "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+        "profileId": "101",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "A迟到资料不能污染B缓存或页面",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "page": "pages/me/index",
+          "currentRole": "b",
+          "cachedId": "102",
+          "cachedNickname": "原生受控乙",
+          "profileId": "102",
+          "nickname": "原生受控乙",
+          "loggedIn": true,
+          "busy": false,
+          "loading": false,
+          "error": "",
+          "logoutVersion": 1,
+          "responses": [
+            {
+              "path": "/fixture/login/a",
+              "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/b",
+              "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+              "profileId": "102",
+              "settled": "resolved"
+            }
+          ]
+        },
+        "after": {
+          "page": "pages/me/index",
+          "currentRole": "b",
+          "cachedId": "102",
+          "cachedNickname": "原生受控乙",
+          "profileId": "102",
+          "nickname": "原生受控乙",
+          "loggedIn": true,
+          "busy": false,
+          "loading": false,
+          "error": "",
+          "logoutVersion": 1,
+          "responses": [
+            {
+              "path": "/fixture/login/a",
+              "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/b",
+              "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+              "profileId": "102",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+              "profileId": "101",
+              "settled": "resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "当前B表单事件发出实际PATCH并保存资料",
+      "passed": true
+    },
+    {
+      "name": "A退出HTTP仍在等待",
+      "passed": true
+    },
+    {
+      "name": "B会话与页面在旧退出完成前就绪",
+      "passed": true
+    },
+    {
+      "name": "old-logout：迟到HTTP实际成功结算",
+      "passed": true,
+      "evidence": {
+        "path": "/auth/logout",
+        "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "A迟到退出不能清B或递增其退出版本",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "page": "pages/me/index",
+          "currentRole": "b",
+          "cachedId": "102",
+          "cachedNickname": "原生受控乙修改",
+          "profileId": "102",
+          "nickname": "原生受控乙修改",
+          "loggedIn": true,
+          "busy": false,
+          "loading": false,
+          "error": "",
+          "logoutVersion": 2,
+          "responses": [
+            {
+              "path": "/fixture/login/a",
+              "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/b",
+              "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+              "profileId": "102",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+              "profileId": "102",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/a",
+              "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/b",
+              "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+              "profileId": "102",
+              "settled": "resolved"
+            }
+          ]
+        },
+        "after": {
+          "page": "pages/me/index",
+          "currentRole": "b",
+          "cachedId": "102",
+          "cachedNickname": "原生受控乙修改",
+          "profileId": "102",
+          "nickname": "原生受控乙修改",
+          "loggedIn": true,
+          "busy": false,
+          "loading": false,
+          "error": "",
+          "logoutVersion": 2,
+          "responses": [
+            {
+              "path": "/fixture/login/a",
+              "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/b",
+              "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+              "profileId": "102",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+              "profileId": "102",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/a",
+              "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+              "profileId": "101",
+              "settled": "resolved"
+            },
+            {
+              "path": "/fixture/login/b",
+              "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+              "settled": "resolved"
+            },
+            {
+              "path": "/me",
+              "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+              "profileId": "102",
+              "settled": "resolved"
+            },
+            {
+              "path": "/auth/logout",
+              "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+              "settled": "resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "最后当前B可正常退出且缓存清空",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/fixture/login/a",
+      "fixtureIdentity": null,
+      "connectionPort": 6422,
+      "at": "2026-10-27T02:14:25.384Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:25.384Z",
+      "finishedAt": "2026-10-27T02:14:25.385Z"
+    },
+    {
+      "id": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "a",
+      "connectionPort": 6423,
+      "at": "2026-10-27T02:14:26.155Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:26.155Z",
+      "finishedAt": "2026-10-27T02:14:26.156Z"
+    },
+    {
+      "id": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "a",
+      "connectionPort": 6439,
+      "at": "2026-10-27T02:14:36.299Z",
+      "headersFlushedAt": "2026-10-27T02:14:36.300Z",
+      "headerStatus": 200,
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:39.795Z",
+      "finishedAt": "2026-10-27T02:14:39.795Z"
+    },
+    {
+      "id": "bb61fe37-1641-479c-8833-c0e6afc24834",
+      "phase": "old-profile",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "fixtureIdentity": "a",
+      "connectionPort": 6440,
+      "at": "2026-10-27T02:14:36.333Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:36.333Z",
+      "finishedAt": "2026-10-27T02:14:36.333Z"
+    },
+    {
+      "id": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/fixture/login/b",
+      "fixtureIdentity": null,
+      "connectionPort": 6449,
+      "at": "2026-10-27T02:14:39.679Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:39.679Z",
+      "finishedAt": "2026-10-27T02:14:39.680Z"
+    },
+    {
+      "id": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+      "phase": "old-profile",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "b",
+      "connectionPort": 6450,
+      "at": "2026-10-27T02:14:39.698Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:39.698Z",
+      "finishedAt": "2026-10-27T02:14:39.699Z"
+    },
+    {
+      "id": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+      "phase": "old-profile",
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "b",
+      "connectionPort": 6451,
+      "at": "2026-10-27T02:14:41.030Z",
+      "savedNickname": "原生受控乙修改",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:41.030Z",
+      "finishedAt": "2026-10-27T02:14:41.031Z"
+    },
+    {
+      "id": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+      "phase": "old-profile",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "fixtureIdentity": "b",
+      "connectionPort": 6452,
+      "at": "2026-10-27T02:14:41.167Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:41.167Z",
+      "finishedAt": "2026-10-27T02:14:41.168Z"
+    },
+    {
+      "id": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+      "phase": "old-logout",
+      "method": "GET",
+      "path": "/api/v1/fixture/login/a",
+      "fixtureIdentity": null,
+      "connectionPort": 6457,
+      "at": "2026-10-27T02:14:44.523Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:44.523Z",
+      "finishedAt": "2026-10-27T02:14:44.523Z"
+    },
+    {
+      "id": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+      "phase": "old-logout",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "a",
+      "connectionPort": 6458,
+      "at": "2026-10-27T02:14:44.542Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:44.542Z",
+      "finishedAt": "2026-10-27T02:14:44.543Z"
+    },
+    {
+      "id": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+      "phase": "old-logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "fixtureIdentity": "a",
+      "connectionPort": 6459,
+      "at": "2026-10-27T02:14:44.657Z",
+      "headersFlushedAt": "2026-10-27T02:14:44.657Z",
+      "headerStatus": 200,
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:48.117Z",
+      "finishedAt": "2026-10-27T02:14:48.118Z"
+    },
+    {
+      "id": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+      "phase": "old-logout",
+      "method": "GET",
+      "path": "/api/v1/fixture/login/b",
+      "fixtureIdentity": null,
+      "connectionPort": 6463,
+      "at": "2026-10-27T02:14:48.000Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:48.000Z",
+      "finishedAt": "2026-10-27T02:14:48.000Z"
+    },
+    {
+      "id": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+      "phase": "old-logout",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "fixtureIdentity": "b",
+      "connectionPort": 6464,
+      "at": "2026-10-27T02:14:48.021Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:48.021Z",
+      "finishedAt": "2026-10-27T02:14:48.023Z"
+    },
+    {
+      "id": "dfc21f82-3746-4ae4-b3d5-f8e12e61a4bf",
+      "phase": "old-logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "fixtureIdentity": "b",
+      "connectionPort": 6467,
+      "at": "2026-10-27T02:14:49.171Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:14:49.171Z",
+      "finishedAt": "2026-10-27T02:14:49.172Z"
+    }
+  ],
+  "samples": [
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:26.167Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": "101",
+      "nickname": "原生受控甲",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 0,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:36.305Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": "101",
+      "nickname": "原生受控甲",
+      "loggedIn": true,
+      "busy": false,
+      "loading": true,
+      "error": "",
+      "logoutVersion": 0,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:36.318Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": "101",
+      "nickname": "原生受控甲",
+      "loggedIn": true,
+      "busy": false,
+      "loading": true,
+      "error": "",
+      "logoutVersion": 0,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:36.437Z",
+      "page": "pages/me/index",
+      "currentRole": null,
+      "cachedId": null,
+      "cachedNickname": "",
+      "profileId": null,
+      "nickname": "",
+      "loggedIn": false,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:36.440Z",
+      "page": "pages/me/index",
+      "currentRole": null,
+      "cachedId": null,
+      "cachedNickname": "",
+      "profileId": null,
+      "nickname": "",
+      "loggedIn": false,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:39.794Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙",
+      "profileId": "102",
+      "nickname": "原生受控乙",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:39.799Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙",
+      "profileId": "102",
+      "nickname": "原生受控乙",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:40.063Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙",
+      "profileId": "102",
+      "nickname": "原生受控乙",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:40.877Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙",
+      "profileId": "102",
+      "nickname": "原生受控乙",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:40.997Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:41.012Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:41.139Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙修改",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:41.151Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙修改",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 1,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-profile",
+      "at": "2026-10-27T02:14:41.258Z",
+      "page": "pages/me/index",
+      "currentRole": null,
+      "cachedId": null,
+      "cachedNickname": "",
+      "profileId": null,
+      "nickname": "",
+      "loggedIn": false,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:44.625Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": "101",
+      "nickname": "原生受控甲",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:44.640Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": "101",
+      "nickname": "原生受控甲",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:44.748Z",
+      "page": "pages/me/index",
+      "currentRole": "a",
+      "cachedId": "101",
+      "cachedNickname": "原生受控甲",
+      "profileId": "101",
+      "nickname": "原生受控甲",
+      "loggedIn": true,
+      "busy": true,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:48.116Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙修改",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+          "profileId": "102",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:48.122Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙修改",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:48.381Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙修改",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:49.154Z",
+      "page": "pages/me/index",
+      "currentRole": "b",
+      "cachedId": "102",
+      "cachedNickname": "原生受控乙修改",
+      "profileId": "102",
+      "nickname": "原生受控乙修改",
+      "loggedIn": true,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 2,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:49.268Z",
+      "page": "pages/me/index",
+      "currentRole": null,
+      "cachedId": null,
+      "cachedNickname": "",
+      "profileId": null,
+      "nickname": "",
+      "loggedIn": false,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 3,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "dfc21f82-3746-4ae4-b3d5-f8e12e61a4bf",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-logout",
+      "at": "2026-10-27T02:14:49.272Z",
+      "page": "pages/me/index",
+      "currentRole": null,
+      "cachedId": null,
+      "cachedNickname": "",
+      "profileId": null,
+      "nickname": "",
+      "loggedIn": false,
+      "busy": false,
+      "loading": false,
+      "error": "",
+      "logoutVersion": 3,
+      "responses": [
+        {
+          "path": "/fixture/login/a",
+          "requestId": "32935e9d-b2af-4e57-99aa-bdf53f1515c0",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "5692a470-f0b0-40ae-b0ab-6c761d3aff41",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "bb61fe37-1641-479c-8833-c0e6afc24834",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "9838d8ee-8b5c-4cdd-b165-da4b827e4bab",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c5ee10fd-598f-48bb-b46f-12b44790d5d7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "2a554e21-b90a-4fff-ad77-00164a864e2c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "c786c0b7-93cc-4aaa-8058-925eac6659a7",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "707a7b09-9969-4a53-966a-6ae0e26188c5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/a",
+          "requestId": "402ce3f3-969a-4b72-83a6-a2fd5237c502",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "fed4e8fa-3c9f-4159-910a-b6d859bdfc8c",
+          "profileId": "101",
+          "settled": "resolved"
+        },
+        {
+          "path": "/fixture/login/b",
+          "requestId": "907149b9-a60d-4a7e-b3ad-6e0d08d87f3d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/me",
+          "requestId": "a9fc68ec-0fa7-4111-afc0-a505c1495e10",
+          "profileId": "102",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "e3b7ac74-c79f-41e3-b9e8-a01fcc25f929",
+          "settled": "resolved"
+        },
+        {
+          "path": "/auth/logout",
+          "requestId": "dfc21f82-3746-4ae4-b3d5-f8e12e61a4bf",
+          "settled": "resolved"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_个人资料会话_旧资料丢弃_20261027T101405+0800-c9814137.png",
+      "sha256": "2d43c865a47df4bebbd6149b069ef9998a68234ca0498eabfc3ce286540e365d"
+    },
+    {
+      "file": "M6_个人资料会话_旧退出丢弃_20261027T101405+0800-c9814137.png",
+      "sha256": "a48b26d411ee4834e0ebb50188236554fadf227feff9a571bd1c1a89c86e6bb0"
+    }
+  ],
+  "sourceFiles": {
+    "tests/profile_session_race.cjs": "92a51ae346f8048396832dc317cfadbfbef51398f6577b853c8d486c67a9c99c",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/app.wxss": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "miniprogram/pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "miniprogram/pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1"
+  },
+  "httpPort": 6348,
+  "automationPort": 6349,
+  "privateCopyFiles": {
+    "app.js": "218498897e1cf63e271b01a41449792cba373fb8fc0a4b7bee2b846ba5e8ebcf",
+    "app.json": "7b3a62e7d8ce0884da7eca6cdd75a4463722e0d106a8575d65af1ed089ca551d",
+    "project.config.json": "7c88ec2502b188a0e4c2b4e149f87dea9fb52918aff26d69123d67accf41054e",
+    "utils/api.js": "aa1f4f90979c46169abc4efe1f357371a5ec9604791fe448e047f644bb5757e4",
+    "utils/session.js": "a8893a11ba038c178f1da8c7dcb73325e782fb4eac67c340c946ee30a2b0ce2b",
+    "pages/me/index.js": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+    "pages/me/index.wxml": "ef0612c73025630a304f4a7f4e6c9625d66308d53a024362f7e8679b8ca4aa51",
+    "pages/me/index.wxss": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1",
+    "pages/profile-race/index.js": "03b7ab19777d24b8efd0f1a5e3cb94ef0812baf0830f15e3b5f7e53d8c37abfc",
+    "pages/profile-race/index.json": "4560aa038424589ec6c476a07370819a760c53f6d0429180190e35f70be49c3e",
+    "pages/profile-race/index.wxml": "4429e546084dc0cc9a719451bd2b971c88c2a955ecf644694e9282dcd30a6321"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.4",
+  "step": "old-logout return rendered #profile-logout for tap",
+  "ownedWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-27T02:14:50.289Z"
+}

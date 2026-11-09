@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-19T08:56:12.791213+00:00",
+  "method": "real HTTP / current project MySQL / packaged class comparison",
+  "checks": [
+    {
+      "name": "当前8081后端及数据库健康",
+      "pass": true
+    },
+    {
+      "name": "运行中U17公开读取两种票种与统一响应",
+      "pass": true
+    },
+    {
+      "name": "运行中U18返回90个日期及可订标记",
+      "pass": true
+    },
+    {
+      "name": "私有查询先认证、角色隔离及无效会话拒绝",
+      "pass": true
+    },
+    {
+      "name": "运行中本人订单两页完整且无重复",
+      "pass": true,
+      "details": {
+        "total": 14,
+        "pages": 2
+      }
+    },
+    {
+      "name": "本人订单状态与类型过滤且列表脱敏",
+      "pass": true
+    },
+    {
+      "name": "桌面原生流程实单状态金额与三事件一致",
+      "pass": true
+    },
+    {
+      "name": "详情解密成功而跨用户同订单统一404",
+      "pass": true
+    },
+    {
+      "name": "运行包不存在任意修改订单金额与状态的接口",
+      "pass": true
+    },
+    {
+      "name": "后台列表不返回完整手机号、密文或微信标识",
+      "pass": true
+    },
+    {
+      "name": "全库六项订单和库存不变量均无违例",
+      "pass": true,
+      "details": {
+        "stockCountsEqualHeldAndSoldLines": 0,
+        "amountEqualsLineSum": 0,
+        "statusMatchesInventoryState": 0,
+        "currentStatusHasSingleEvent": 0,
+        "exactlyOneTicketLinePerOrder": 0,
+        "noNegativeOrOversoldStock": 0
+      }
+    },
+    {
+      "name": "V1至V6已应用且M2新增五张表齐全",
+      "pass": true
+    },
+    {
+      "name": "最终JAR包含与本次编译相同的全部业务class",
+      "pass": true,
+      "details": {
+        "classCount": 60,
+        "jarSha256": "127ce0e7a8e6594cc10230fb6bac7be597d1f182f9daafb8bc86d9b977a271d0"
+      }
+    },
+    {
+      "name": "运行JAR晚于全部后端源码及配置",
+      "pass": true
+    }
+  ],
+  "desktopOrderNo": "T6985254398684bb4bcd9a5b3ce591890",
+  "complete": true
+}

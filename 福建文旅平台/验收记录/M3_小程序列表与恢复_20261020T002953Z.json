@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-20T00:29:32.039Z",
+  "method": "official SDK rendered pages / actual localhost APIs",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "checks": [],
+  "SDKVersion": "3.16.3",
+  "failure": "页面未完成加载: pages/hotel/list",
+  "sessionRestored": "external change preserved"
+}

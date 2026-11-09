@@ -1,0 +1,12 @@
+{
+  "runId": "20261107T173130+0800-228eb07b",
+  "at": "2026-11-08T00:49:03.504898+08:00",
+  "scope": "read-only audit after prior execution handle disappeared; not normal shutdown or native acceptance",
+  "runtimeExitCode": null,
+  "terminalObservation": "write_stdin session52694 returned Unknown process id on resume",
+  "statusFileValue": "ready",
+  "networkFinishedAt": null,
+  "networkSha256": "c10a6960e6673c04270ed3a9f977145e06a68b71297912ed1da6c82732156866",
+  "nativeAudioRequests": 0,
+  "conclusion": "Saved ready state was stale; no normal-exit claim"
+}

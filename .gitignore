@@ -1,0 +1,14 @@
+# Local configuration and runtime data
+.local/
+**/.local/
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/target/
+**/dist/
+.idea/
+**/.idea/
+*.log
+Thumbs.db
+.DS_Store

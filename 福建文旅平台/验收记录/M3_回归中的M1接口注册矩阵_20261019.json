@@ -1,0 +1,263 @@
+{
+  "time" : "2026-10-19T22:28:11.137524300+08:00",
+  "items" : [ {
+    "samplePath" : "/api/v1/auth/wechat",
+    "handler" : "WechatUserController#login",
+    "registered" : true,
+    "id" : "U01",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/me",
+    "handler" : "WechatUserController#me",
+    "registered" : true,
+    "id" : "U02",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/me",
+    "handler" : "WechatUserController#update",
+    "registered" : true,
+    "id" : "U03",
+    "method" : "PATCH"
+  }, {
+    "samplePath" : "/api/v1/auth/logout",
+    "handler" : "WechatUserController#logout",
+    "registered" : true,
+    "id" : "U04",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/categories",
+    "handler" : "CatalogController#categories",
+    "registered" : true,
+    "id" : "U05",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/spots",
+    "handler" : "CatalogController#spots",
+    "registered" : true,
+    "id" : "U06",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/spots/1",
+    "handler" : "CatalogController#spot",
+    "registered" : true,
+    "id" : "U07",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/articles",
+    "handler" : "ContentController#list",
+    "registered" : true,
+    "id" : "U08",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/articles/1",
+    "handler" : "ContentController#detail",
+    "registered" : true,
+    "id" : "U09",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/activities",
+    "handler" : "ContentController#list",
+    "registered" : true,
+    "id" : "U10",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/activities/1",
+    "handler" : "ContentController#detail",
+    "registered" : true,
+    "id" : "U11",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/behaviors",
+    "handler" : "BehaviorController#record",
+    "registered" : true,
+    "id" : "U41",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/auth/login",
+    "handler" : "AuthController#login",
+    "registered" : true,
+    "id" : "A01",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/me",
+    "handler" : "AuthController#me",
+    "registered" : true,
+    "id" : "A02",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/auth/logout",
+    "handler" : "AuthController#logout",
+    "registered" : true,
+    "id" : "A03",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/me/password",
+    "handler" : "AuthController#password",
+    "registered" : true,
+    "id" : "A04",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/categories",
+    "handler" : "CatalogController#taxonomy",
+    "registered" : true,
+    "id" : "A05",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/categories",
+    "handler" : "CatalogController#createTaxonomy",
+    "registered" : true,
+    "id" : "A06",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/categories/1",
+    "handler" : "CatalogController#updateTaxonomy",
+    "registered" : true,
+    "id" : "A07",
+    "method" : "PUT"
+  }, {
+    "samplePath" : "/api/v1/admin/tags",
+    "handler" : "CatalogController#taxonomy",
+    "registered" : true,
+    "id" : "A08",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/tags",
+    "handler" : "CatalogController#createTaxonomy",
+    "registered" : true,
+    "id" : "A09",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/tags/1",
+    "handler" : "CatalogController#updateTaxonomy",
+    "registered" : true,
+    "id" : "A10",
+    "method" : "PUT"
+  }, {
+    "samplePath" : "/api/v1/admin/spots",
+    "handler" : "CatalogController#adminSpots",
+    "registered" : true,
+    "id" : "A11",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/spots/1",
+    "handler" : "CatalogController#adminSpot",
+    "registered" : true,
+    "id" : "A12",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/spots",
+    "handler" : "CatalogController#create",
+    "registered" : true,
+    "id" : "A13",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/spots/1",
+    "handler" : "CatalogController#update",
+    "registered" : true,
+    "id" : "A14",
+    "method" : "PUT"
+  }, {
+    "samplePath" : "/api/v1/admin/spots/1/status",
+    "handler" : "CatalogController#status",
+    "registered" : true,
+    "id" : "A15",
+    "method" : "PATCH"
+  }, {
+    "samplePath" : "/api/v1/admin/users",
+    "handler" : "AdminUserController#list",
+    "registered" : true,
+    "id" : "A38",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/users/1",
+    "handler" : "AdminUserController#detail",
+    "registered" : true,
+    "id" : "A39",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/users/1/status",
+    "handler" : "AdminUserController#status",
+    "registered" : true,
+    "id" : "A40",
+    "method" : "PATCH"
+  }, {
+    "samplePath" : "/api/v1/admin/articles",
+    "handler" : "ContentController#adminList",
+    "registered" : true,
+    "id" : "A41",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/articles/1",
+    "handler" : "ContentController#adminDetail",
+    "registered" : true,
+    "id" : "A42",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/articles",
+    "handler" : "ContentController#createArticle",
+    "registered" : true,
+    "id" : "A43",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/articles/1",
+    "handler" : "ContentController#updateArticle",
+    "registered" : true,
+    "id" : "A44",
+    "method" : "PUT"
+  }, {
+    "samplePath" : "/api/v1/admin/articles/1/status",
+    "handler" : "ContentController#status",
+    "registered" : true,
+    "id" : "A45",
+    "method" : "PATCH"
+  }, {
+    "samplePath" : "/api/v1/admin/activities",
+    "handler" : "ContentController#adminList",
+    "registered" : true,
+    "id" : "A46",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/activities/1",
+    "handler" : "ContentController#adminDetail",
+    "registered" : true,
+    "id" : "A47",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/admin/activities",
+    "handler" : "ContentController#createActivity",
+    "registered" : true,
+    "id" : "A48",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/admin/activities/1",
+    "handler" : "ContentController#updateActivity",
+    "registered" : true,
+    "id" : "A49",
+    "method" : "PUT"
+  }, {
+    "samplePath" : "/api/v1/admin/activities/1/status",
+    "handler" : "ContentController#status",
+    "registered" : true,
+    "id" : "A50",
+    "method" : "PATCH"
+  }, {
+    "samplePath" : "/api/v1/assets",
+    "handler" : "MediaController#upload",
+    "registered" : true,
+    "id" : "C01",
+    "method" : "POST"
+  }, {
+    "samplePath" : "/api/v1/assets/1/access",
+    "handler" : "MediaController#access",
+    "registered" : true,
+    "id" : "C02",
+    "method" : "GET"
+  }, {
+    "samplePath" : "/api/v1/media/1",
+    "handler" : "MediaController#read",
+    "registered" : true,
+    "id" : "C03",
+    "method" : "GET"
+  } ],
+  "scope" : "仅验证43条M1接口注册，不替代正常、参数及权限业务验收"
+}

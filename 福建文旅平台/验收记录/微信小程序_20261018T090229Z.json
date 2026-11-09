@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-18T09:02:29.923Z",
+  "environment": "微信开发者工具模拟器",
+  "mockedWechat": false,
+  "checks": [],
+  "SDKVersion": "3.17.4",
+  "platform": "devtools",
+  "failure": "Cannot destructure property 'rawPath' of 't.getPageMetaByWebviewId(...)' as it is null."
+}

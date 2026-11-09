@@ -1,0 +1,171 @@
+{
+  "runId": "20261025T001920+0800-1aa58053",
+  "at": "2026-10-24T16:21:04.780Z",
+  "scope": "desktop native stream; synthetic identity; shaped6200Bps; original descriptors and TTL; not phone QA",
+  "sourceSha256": "fb23b7b4db70a514f38c8acf913bdb893943307bbfedad9fa0324de7bf44fc0a",
+  "checks": [
+    {
+      "name": "连接本轮18098隔离副本",
+      "passed": true
+    },
+    {
+      "name": "单条真实解析长音轨超过600秒",
+      "passed": true
+    },
+    {
+      "name": "被动观察真实原生事件且不替换回调",
+      "passed": true
+    },
+    {
+      "name": "正式小程序会话键保持",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "at": "2026-10-24T16:21:14.467Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": false,
+        "position": 0,
+        "notice": "",
+        "events": [],
+        "now": 1792858874466
+      }
+    },
+    {
+      "at": "2026-10-24T16:21:24.475Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": false,
+        "position": 0,
+        "notice": "",
+        "events": [],
+        "now": 1792858884474
+      }
+    },
+    {
+      "at": "2026-10-24T16:21:34.485Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": false,
+        "position": 0,
+        "notice": "",
+        "events": [],
+        "now": 1792858894484
+      }
+    },
+    {
+      "at": "2026-10-24T16:21:44.505Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": false,
+        "position": 0,
+        "notice": "",
+        "events": [],
+        "now": 1792858904505
+      }
+    },
+    {
+      "at": "2026-10-24T16:21:54.524Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": false,
+        "position": 0,
+        "notice": "",
+        "events": [],
+        "now": 1792858914524
+      }
+    },
+    {
+      "at": "2026-10-24T16:22:04.536Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": false,
+        "position": 0,
+        "notice": "",
+        "events": [],
+        "now": 1792858924536
+      }
+    },
+    {
+      "at": "2026-10-24T16:22:14.545Z",
+      "value": {
+        "native": {
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "buffered": 0
+        },
+        "sameContext": true,
+        "alive": true,
+        "contextNull": false,
+        "recovered": true,
+        "position": 0,
+        "notice": "已恢复播放",
+        "events": [
+          {
+            "type": "error",
+            "at": 1792858934464
+          }
+        ],
+        "now": 1792858934544
+      }
+    }
+  ],
+  "complete": false,
+  "SDKVersion": "3.17.4",
+  "failure": {
+    "type": "Error",
+    "message": "自然到期前已有原生错误，不能作为同一正常播放证明"
+  },
+  "finishedAt": "2026-10-24T16:22:14.553Z"
+}

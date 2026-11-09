@@ -1,0 +1,56 @@
+{
+  "time": "2026-10-19T03:19:44.760673+00:00",
+  "scope": "只读数据库核验；原生流程管理动作经真实HTTP完成",
+  "checks": [
+    {
+      "name": "十一条原生测试景点创建与两次状态变更均有实际审计",
+      "pass": true
+    },
+    {
+      "name": "管理审计均有实际HTTP追踪编号",
+      "pass": true
+    },
+    {
+      "name": "本轮临时景点已全部下架保留历史",
+      "pass": true
+    },
+    {
+      "name": "M1十二张业务表及V5迁移已存在",
+      "pass": true
+    }
+  ],
+  "tables": [
+    "activity",
+    "admin_user",
+    "app_user",
+    "article",
+    "auth_session",
+    "file_asset",
+    "operation_log",
+    "resource_tag",
+    "scenic_category",
+    "scenic_spot",
+    "scenic_tag",
+    "user_behavior"
+  ],
+  "migration": "5",
+  "nativeFixtureIds": [
+    "232",
+    "233",
+    "234",
+    "235",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240",
+    "241",
+    "242"
+  ],
+  "actions": {
+    "SPOT_CREATE": 11,
+    "SPOT_STATUS": 22
+  },
+  "passed": 4,
+  "total": 4
+}

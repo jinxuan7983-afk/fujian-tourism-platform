@@ -1,0 +1,2 @@
+@import "../../styles/community.wxss";
+.editor-actions button{width:100%}

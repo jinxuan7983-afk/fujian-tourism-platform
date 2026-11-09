@@ -1,0 +1,502 @@
+{
+  "time": "2026-10-19T03:53:13.306Z",
+  "scope": "后台景点、用户、分类标签、资讯活动的实际浏览器响应式布局；编辑均取消，未提交业务修改",
+  "initialReport": "C:/毕业设计/福建文旅平台/验收记录/后台布局修复_20261019T033738Z.json",
+  "initialPassed": 23,
+  "initialTotal": 24,
+  "checks": [
+    {
+      "name": "景点资源：窄桌面列与筛选区不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 745.6486206054688,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "auto",
+        "viewport": {
+          "height": 943,
+          "width": 981
+        }
+      }
+    },
+    {
+      "name": "用户管理：窄桌面列与筛选区不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 745.6486206054688,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "auto",
+        "viewport": {
+          "height": 943,
+          "width": 981
+        }
+      }
+    },
+    {
+      "name": "分类与标签：窄桌面列与筛选区不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 0,
+        "filtersInside": true,
+        "listWidth": 745.6486206054688,
+        "mode": "table",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 10,
+        "scrollable": "hidden",
+        "viewport": {
+          "height": 943,
+          "width": 981
+        }
+      }
+    },
+    {
+      "name": "资讯与活动：窄桌面列与筛选区不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 745.6486206054688,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "auto",
+        "viewport": {
+          "height": 943,
+          "width": 981
+        }
+      }
+    },
+    {
+      "name": "景点资源：手机布局不溢出",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 320.4717102050781,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "visible",
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "用户管理：手机布局不溢出",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 320.4717102050781,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "visible",
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "分类与标签：手机布局不溢出",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 320.4717102050781,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "visible",
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "资讯与活动：手机布局不溢出",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 320.4717102050781,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "visible",
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "手机活动表单单列，开始和结束时间不溢出",
+      "pass": true,
+      "actual": {
+        "bodyScrollWidth": 354,
+        "bodyWidth": 354,
+        "grids": [
+          {
+            "cellCount": 2,
+            "columns": "313.986px",
+            "inside": true
+          },
+          {
+            "cellCount": 2,
+            "columns": "313.986px",
+            "inside": true
+          }
+        ],
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "手机日期浮层位于可视区域内",
+      "pass": true,
+      "actual": {
+        "left": 0,
+        "right": 323.5023498535156,
+        "viewport": 368
+      }
+    },
+    {
+      "name": "手机分类编辑弹窗不横向溢出",
+      "pass": true,
+      "actual": {
+        "bodyScrollWidth": 314,
+        "bodyWidth": 314,
+        "dialogLeft": 0,
+        "dialogRight": 368.3018798828125,
+        "noOverflow": true,
+        "viewport": 368
+      }
+    },
+    {
+      "name": "手机修改密码弹窗不横向溢出（仅查看）",
+      "pass": true,
+      "actual": {
+        "bodyScrollWidth": 314,
+        "bodyWidth": 314,
+        "dialogLeft": 0,
+        "dialogRight": 368.3018798828125,
+        "noOverflow": true,
+        "viewport": 368
+      }
+    },
+    {
+      "name": "游客详情入场动画结束后不溢出",
+      "pass": true,
+      "actual": {
+        "bodyScrollWidth": 368,
+        "bodyWidth": 368,
+        "left": 0,
+        "noOverflow": true,
+        "right": 368.3018798828125,
+        "viewport": 368
+      }
+    },
+    {
+      "name": "景点资源：宽屏完整列不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 0,
+        "filtersInside": true,
+        "listWidth": 1205.943359375,
+        "mode": "table",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 10,
+        "scrollable": "hidden",
+        "viewport": {
+          "height": 943,
+          "width": 1509
+        }
+      }
+    },
+    {
+      "name": "用户管理：宽屏完整列不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 0,
+        "filtersInside": true,
+        "listWidth": 1205.943359375,
+        "mode": "table",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 10,
+        "scrollable": "hidden",
+        "viewport": {
+          "height": 943,
+          "width": 1509
+        }
+      }
+    },
+    {
+      "name": "分类与标签：宽屏完整列不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 0,
+        "filtersInside": true,
+        "listWidth": 1205.943359375,
+        "mode": "table",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 10,
+        "scrollable": "hidden",
+        "viewport": {
+          "height": 943,
+          "width": 1509
+        }
+      }
+    },
+    {
+      "name": "资讯与活动：宽屏完整列不重叠",
+      "pass": true,
+      "actual": {
+        "cards": 0,
+        "filtersInside": true,
+        "listWidth": 1205.943359375,
+        "mode": "table",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 10,
+        "scrollable": "hidden",
+        "viewport": {
+          "height": 943,
+          "width": 1509
+        }
+      }
+    },
+    {
+      "name": "景点目录切换临界宽度：cards",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 970.4717407226562,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "auto",
+        "viewport": {
+          "height": 773,
+          "width": 1274
+        }
+      }
+    },
+    {
+      "name": "景点目录切换临界宽度：table",
+      "pass": true,
+      "actual": {
+        "cards": 0,
+        "filtersInside": true,
+        "listWidth": 979.5283203125,
+        "mode": "table",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 10,
+        "scrollable": "hidden",
+        "viewport": {
+          "height": 773,
+          "width": 1283
+        }
+      }
+    },
+    {
+      "name": "窄桌面内部滚动后可编辑末条且分页位置固定",
+      "pass": true,
+      "actual": {
+        "expectedName": "M1原生验收1019T03121402",
+        "openedName": "M1原生验收1019T03121402",
+        "paginationTop": 811.875,
+        "scrollTop": 2020.37744140625
+      }
+    },
+    {
+      "name": "手机特色标签列表与筛选不溢出",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 320.4717102050781,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "visible",
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "手机活动列表与城市筛选不溢出",
+      "pass": true,
+      "actual": {
+        "cards": 10,
+        "filtersInside": true,
+        "listWidth": 320.4717102050781,
+        "mode": "cards",
+        "noOverlap": true,
+        "pageOverflow": false,
+        "rows": 0,
+        "scrollable": "visible",
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "活动弹窗最终稳定复核",
+      "pass": true,
+      "actual": {
+        "bodyWidth": 354,
+        "scrollWidth": 354,
+        "width": 368
+      }
+    },
+    {
+      "name": "登录页响应式复测 368px",
+      "pass": true,
+      "actual": {
+        "boxRight": 343.3018798828125,
+        "boxWidth": 318.3018798828125,
+        "noOverflow": true,
+        "scrollWidth": 368,
+        "viewport": {
+          "height": 796,
+          "width": 368
+        }
+      }
+    },
+    {
+      "name": "登录页响应式复测 302px",
+      "pass": true,
+      "actual": {
+        "boxRight": 276.8867950439453,
+        "boxWidth": 251.8867950439453,
+        "noOverflow": true,
+        "scrollWidth": 302,
+        "viewport": {
+          "height": 717,
+          "width": 302
+        }
+      }
+    },
+    {
+      "name": "登录页响应式复测 755px",
+      "pass": true,
+      "actual": {
+        "boxRight": 714.728759765625,
+        "boxWidth": 312.4764099121094,
+        "noOverflow": true,
+        "scrollWidth": 755,
+        "viewport": {
+          "height": 849,
+          "width": 755
+        }
+      }
+    },
+    {
+      "name": "登录页响应式复测 1509px",
+      "pass": true,
+      "actual": {
+        "boxRight": 1296.9693603515625,
+        "boxWidth": 359.98822021484375,
+        "noOverflow": true,
+        "scrollWidth": 1509,
+        "viewport": {
+          "height": 943,
+          "width": 1509
+        }
+      }
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "diagnostics": [
+    {
+      "name": "手机游客详情抽屉不横向溢出",
+      "pass": false,
+      "actual": {
+        "bodyScrollWidth": 368,
+        "bodyWidth": 368,
+        "dialogLeft": 13.441591262817385,
+        "dialogRight": 381.7434711456299,
+        "noOverflow": false,
+        "viewport": 368
+      },
+      "note": "入场动画期间采样，随后稳定状态已复测通过，未更改抽屉动画"
+    }
+  ],
+  "screenshots": {
+    "narrow": "C:/毕业设计/福建文旅平台/验收记录/后台布局修复_景点窄窗口_20261019T033738Z.png",
+    "wide": "C:/毕业设计/福建文旅平台/验收记录/景点操作列_宽屏_20261019T033738Z.png",
+    "activityBefore": "C:/毕业设计/福建文旅平台/验收记录/全后台布局_活动弹窗检查_20261019T033738Z.png",
+    "activityAfter": "C:/毕业设计/福建文旅平台/验收记录/全后台布局_活动表单修复后_20261019T033738Z.png",
+    "loginBefore": "C:/毕业设计/福建文旅平台/验收记录/全后台布局_登录页修复前_20261019T033738Z.png",
+    "loginAfter": "C:/毕业设计/福建文旅平台/验收记录/全后台布局_登录页修复后_20261019T033738Z.png",
+    "narrowFull": "C:/毕业设计/福建文旅平台/验收记录/后台布局修复_窄窗口全图_20261019T033738Z.png",
+    "narrowClipNote": "早期裁剪截图保留，最终视觉核对使用完整窗口图。"
+  },
+  "note": "原登录页溢出检查失败保留在初始记录；修复后四种宽度定向复测通过。各检查不等同独立业务场景覆盖率。",
+  "sourceHashes": [
+    {
+      "path": "admin/src/App.vue",
+      "sha256": "d11b5c3dd9618d314a661fec6ea5c560538a5dc094c50aab9be24290cbbdf734"
+    },
+    {
+      "path": "admin/src/UsersPanel.vue",
+      "sha256": "e89db8b1360243e57f9a5340390a57efe12553b89dc3d4410cbb9ebd6985b2af"
+    },
+    {
+      "path": "admin/src/ContentPanel.vue",
+      "sha256": "ccc2e7d227c6c7424117fd6ce2c122374bea8941ccf19db13b0255248b1497a6"
+    },
+    {
+      "path": "admin/src/TaxonomyPanel.vue",
+      "sha256": "60edd254736649ea7b54b6df11915a04cce5e20db16d19e47246297c6d861dc6"
+    },
+    {
+      "path": "admin/src/useResponsiveList.js",
+      "sha256": "22107b4b019e30ee02a5c79dd9e78e446c2e10776e4b983fba8b5ccf8fa418c7"
+    },
+    {
+      "path": "admin/src/style.css",
+      "sha256": "577fb5c2425e03c61eda8578c3801f67811e9ad69dfae0d826935958425d74aa"
+    }
+  ],
+  "productionBuild": "验收记录/后台布局_生产构建_20261019.txt",
+  "implementation": [
+    "四种列表按容器实际宽度决定表格或卡片，宽屏保留固定操作列",
+    "桌面卡片列表内部滚动，分页保持固定",
+    "表单网格使用minmax(0,1fr)，600px以内单列",
+    "登录页内外网格可收缩，360px作为最大展示宽度"
+  ]
+}

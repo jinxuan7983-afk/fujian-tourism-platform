@@ -1,0 +1,301 @@
+{
+  "at": "2026-10-19T14:36:53.664122+00:00",
+  "method": "real HTTP / local packaged service / explicitly synthetic identities",
+  "checks": [
+    {
+      "name": "POST /admin/auth/login",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "02f85144-30c0-4430-9b3f-019d8281fd19"
+      }
+    },
+    {
+      "name": "本机C01上传图片成功",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/hotels",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "code": "OK",
+        "requestId": "219d56a6-b523-4997-b6bd-b304925bf008"
+      }
+    },
+    {
+      "name": "GET /hotels/103",
+      "passed": true,
+      "detail": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "requestId": "f9151e93-690d-44f3-af23-4b7769ff29a1"
+      }
+    },
+    {
+      "name": "PUT /admin/hotels/103",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "63ffd2bf-8a7f-41c2-834a-8467a4c32290"
+      }
+    },
+    {
+      "name": "PUT /admin/hotels/103",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "VERSION_CONFLICT",
+        "requestId": "cb39880e-9af1-437c-a0e6-23ff41b27926"
+      }
+    },
+    {
+      "name": "PATCH /admin/hotels/103/status",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "f4236007-8569-452d-b50d-8398c9b4ad8e"
+      }
+    },
+    {
+      "name": "POST /admin/room-types",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "code": "OK",
+        "requestId": "48ee3d67-2d69-49a8-862c-783283653040"
+      }
+    },
+    {
+      "name": "PUT /admin/room-types/95",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "bdbdeefd-baeb-4730-b589-e403fd1e67aa"
+      }
+    },
+    {
+      "name": "PUT /admin/room-types/95/calendar",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "31d6ee11-6df9-4b57-988c-878b92c8b23d"
+      }
+    },
+    {
+      "name": "GET /admin/room-types/95/calendar",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "966087f5-4e76-4f38-9e38-a2ffb7296980"
+      }
+    },
+    {
+      "name": "逐日历15条配置已保存",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/room-types",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "code": "OK",
+        "requestId": "a7dba8aa-df38-4ff2-a5e9-f0e56da155df"
+      }
+    },
+    {
+      "name": "PUT /admin/room-types/96",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "28c2e732-f654-4022-bcda-876221ecff3d"
+      }
+    },
+    {
+      "name": "PUT /admin/room-types/96/calendar",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "16abb490-840c-40df-be19-5091b0467d16"
+      }
+    },
+    {
+      "name": "GET /admin/room-types/96/calendar",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "5847668d-0a4a-4062-a378-5da95c3400e4"
+      }
+    },
+    {
+      "name": "逐日历15条配置已保存",
+      "passed": true
+    },
+    {
+      "name": "GET /hotels/103",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "11662953-0430-4273-a336-f9ce8e201709"
+      }
+    },
+    {
+      "name": "酒店及房型图片由本机公开返回",
+      "passed": true
+    },
+    {
+      "name": "GET /hotels",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "08dc2697-ccc5-4ba5-9517-fa8bd673577a"
+      }
+    },
+    {
+      "name": "关联景点查得已发布酒店",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/hotels",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "28f663f7-5193-4aec-904c-e0bdcd005f3a"
+      }
+    },
+    {
+      "name": "GET /admin/hotels/103",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "5daae880-abb7-4b49-b23b-5c82b58ecab2"
+      }
+    },
+    {
+      "name": "GET /admin/room-types",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "77e3d367-f2d4-4a86-8729-4356a8ab9b65"
+      }
+    },
+    {
+      "name": "GET /room-types/95/availability",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "afcfdba9-20f3-4659-906c-affb87e61357"
+      }
+    },
+    {
+      "name": "三晚异价乘两间合计740元且不计离店日",
+      "passed": true
+    },
+    {
+      "name": "GET /room-types/95/availability",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "0746e2a9-47f1-4dea-85ea-5f6e65bc0325"
+      }
+    },
+    {
+      "name": "GET /room-types/95/availability",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "85c16e97-c6cf-4abe-8cfe-1adfd6f718fd"
+      }
+    },
+    {
+      "name": "GET /room-types/95/availability",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "a796e11f-781c-484f-85b8-df0bcc4b1bc8"
+      }
+    },
+    {
+      "name": "GET /room-types/95/availability",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "requestId": "dbb322dc-f7f6-49d1-a699-9850fc39e705"
+      }
+    },
+    {
+      "name": "GET /admin/hotels",
+      "passed": true,
+      "detail": {
+        "status": 401,
+        "code": "UNAUTHENTICATED",
+        "requestId": "8146804e-fe0a-4409-aa44-fc7a67cddd91"
+      }
+    },
+    {
+      "name": "GET /admin/hotels",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "FORBIDDEN",
+        "requestId": "7b71e916-0225-4406-a728-a4d05f273035"
+      }
+    },
+    {
+      "name": "GET /me/orders",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "FORBIDDEN",
+        "requestId": "63e738ff-4282-4961-a9f9-e484150f511b"
+      }
+    },
+    {
+      "name": "POST /orders",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "code": "OK",
+        "requestId": "1852815d-4643-43a9-90d2-6b6389b45ed9"
+      }
+    },
+    {
+      "name": "POST /orders",
+      "passed": false,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "f470bd35-a645-44d6-94a9-f093f52b5248"
+      }
+    },
+    {
+      "name": "POST /admin/auth/logout",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "80e431a9-8671-4783-8218-8008733c158e"
+      }
+    }
+  ],
+  "failure": "POST /orders"
+}

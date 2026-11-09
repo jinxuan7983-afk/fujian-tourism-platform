@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "name": "ADB路径不存在时不调用任何命令",
+      "adbCalls": 0,
+      "passed": true
+    },
+    {
+      "name": "没有USB设备时明确拒绝且不建立映射",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "未授权设备提示手机授权且不建立映射",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "离线设备不作为已连接手机",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "恢复模式设备不作为已授权可用手机",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "多台可用手机没有指定目标时不任意选择",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "指定手机不存在时不退回其他设备",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "设备序号匹配区分大小写",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "指定未授权手机时不改用另一台已授权手机",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "设备列表命令失败不能被当成空设备成功",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "读取转发列表失败时不盲目建立映射",
+      "adbCalls": 2,
+      "passed": true
+    },
+    {
+      "name": "手机8081已转发到其他服务时保留现有映射",
+      "adbCalls": 2,
+      "passed": true
+    },
+    {
+      "name": "重复目标端口记录不被任意采用",
+      "adbCalls": 2,
+      "passed": true
+    },
+    {
+      "name": "已有正确映射时只复核不重复绑定",
+      "adbCalls": 3,
+      "passed": true
+    },
+    {
+      "name": "已有映射在复核前消失时不声称连接成功",
+      "adbCalls": 3,
+      "passed": true
+    },
+    {
+      "name": "空映射时使用no-rebind并再次读取确认",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "指定多设备中的目标时所有转发命令只使用该序号",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "已授权与未授权设备混合存在时仍要求显式选定目标",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "已授权与离线设备混合存在时不任意选择",
+      "adbCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "混合授权状态时显式指定已授权目标可建立映射",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "建立映射命令失败时不返回连接成功",
+      "adbCalls": 3,
+      "passed": true
+    },
+    {
+      "name": "建立命令成功但查无映射时仍失败",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "建立后映射目标不符时仍失败",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "建立后复核命令失败时仍失败",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "其他端口的已有映射既不阻挡也不被删除",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "非默认端口在绑定和复核中保持一致",
+      "adbCalls": 4,
+      "passed": true
+    },
+    {
+      "name": "端口越界1023 在任何ADB调用前拒绝",
+      "adbCalls": 0,
+      "passed": true
+    },
+    {
+      "name": "端口越界65536 在任何ADB调用前拒绝",
+      "adbCalls": 0,
+      "passed": true
+    }
+  ],
+  "testSha256": "99e2de239e73dfed43543d4cd84157af2cb8ac39817d7aaf8a9b47d07e5a5dfb",
+  "at": "2026-11-04T21:30:40.7492656+08:00",
+  "sourceSha256": "aa0718b3dc702d4584bdc6f6e1646c3b6d27f328f4cc8e0f71138f5d60e417ca",
+  "scope": "ADB boundary substitutes only; no real devices, mappings, servers or business requests"
+}

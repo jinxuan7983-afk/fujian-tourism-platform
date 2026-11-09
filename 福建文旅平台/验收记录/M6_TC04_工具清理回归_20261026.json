@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-26T14:00:40.576595+08:00",
+  "scope": "harness negative cleanup tests only; no real WeChat requests or business acceptance",
+  "sourceFiles": {
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "tests/tc04_real_runtime.py": "dac3bbabcdc2d4fbd4430a71c7a9323e3c852666229702197aa810ce0eaeca32",
+    "tests/tc04-cleanup.test.cjs": "15431230aa24e912814ccae3d628061488cea79725b807dd563303144522f6a3",
+    "tests/test_tc04_cleanup.py": "d483b24fe2bfefe088c481858f3bcd2e0636f328084c92fb65084232da5b9058"
+  },
+  "runs": [
+    {
+      "command": [
+        "D:/Program Files/nodejs/node.exe",
+        "--test",
+        "tests/tc04-cleanup.test.cjs"
+      ],
+      "exitCode": 0,
+      "output": "✔ unexpected successful consumed-code replay is recorded and revoked with earlier sessions (4.8002ms)\n✔ a failed logout or still-valid token cannot pass and does not skip later sessions (0.194ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 292.6595\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\15987\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_tc04_cleanup.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "output": "test_invalid_ledger_still_shuts_down (test_tc04_cleanup.CleanupTest.test_invalid_ledger_still_shuts_down) ... ok\r\ntest_revoke_failure_does_not_skip_next_session_or_shutdown (test_tc04_cleanup.CleanupTest.test_revoke_failure_does_not_skip_next_session_or_shutdown) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.007s\r\n\r\nOK\r\n"
+    }
+  ],
+  "sourceUnchanged": true,
+  "complete": true,
+  "finishedAt": "2026-10-26T14:00:41.165263+08:00"
+}

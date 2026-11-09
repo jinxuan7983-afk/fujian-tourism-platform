@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-20T00:31:14.238Z",
+  "method": "official SDK rendered pages / actual localhost APIs",
+  "identityMode": "synthetic database fixture, not WeChat login",
+  "checks": [],
+  "SDKVersion": "3.16.3",
+  "failure": "timeout waiting for automator response",
+  "sessionRestored": true
+}

@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-29T09:34:05.869Z",
+  "demoRunId": "20261029T172708+0800-5ebde4b2",
+  "headless": true,
+  "operator": "Codex",
+  "firstHuman": false,
+  "scope": "Rendered Edge desktop workflow on isolated demo data; NOT novice-human or phone acceptance",
+  "sourceSha256": "7e00b9423faa11dd38812b92e7a15be8266c13b2c356530f0636595df7176094",
+  "checks": [
+    {
+      "name": "后台正常账号表单登录并显示22条景点含2非公开样本",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_01_完整景点.png",
+    "演示资料包_后台操作_20261029T172708+0800-5ebde4b2_01_失败现场.png"
+  ],
+  "pageErrors": [],
+  "complete": false,
+  "browserVersion": "156.0.4314.50",
+  "failure": {
+    "stage": "hotels",
+    "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('共 5 条').first() to be visible\u001b[22m\n"
+  },
+  "finishedAt": "2026-10-29T09:34:37.705Z"
+}

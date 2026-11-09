@@ -1,0 +1,1332 @@
+TAP version 13
+# Subtest: 统计自然日区间含首尾，允许闰年366天，拒绝虚假日期与367天
+ok 1 - 统计自然日区间含首尾，允许闰年366天，拒绝虚假日期与367天
+  ---
+  duration_ms: 1.7489
+  type: 'test'
+  ...
+# Subtest: 金额按分转元保留两位，跨月跨年日期正确
+ok 2 - 金额按分转元保留两位，跨月跨年日期正确
+  ---
+  duration_ms: 18.4412
+  type: 'test'
+  ...
+# Subtest: 景点编辑字典读取第50项之后的分类和标签
+ok 3 - 景点编辑字典读取第50项之后的分类和标签
+  ---
+  duration_ms: 3.4629
+  type: 'test'
+  ...
+# Subtest: 分页字典保持唯一编号并拒绝未知字典类型
+ok 4 - 分页字典保持唯一编号并拒绝未知字典类型
+  ---
+  duration_ms: 1.7143
+  type: 'test'
+  ...
+# Subtest: 后台酒店订单显示入住离店和间数，详情没有门票专用字段
+ok 5 - 后台酒店订单显示入住离店和间数，详情没有门票专用字段
+  ---
+  duration_ms: 5.7233
+  type: 'test'
+  ...
+# Subtest: 后台门票日期及份数保持原显示语义
+ok 6 - 后台门票日期及份数保持原显示语义
+  ---
+  duration_ms: 0.3679
+  type: 'test'
+  ...
+# Subtest: 清除下拉后的 undefined 不应进入查询串
+ok 7 - 清除下拉后的 undefined 不应进入查询串
+  ---
+  duration_ms: 1.2618
+  type: 'test'
+  ...
+# Subtest: 空字符串与 null 被跳过，0 与 false 保留
+ok 8 - 空字符串与 null 被跳过，0 与 false 保留
+  ---
+  duration_ms: 0.5011
+  type: 'test'
+  ...
+# Subtest: 字符串去空白，中文按 URL 编码
+ok 9 - 字符串去空白，中文按 URL 编码
+  ---
+  duration_ms: 0.2193
+  type: 'test'
+  ...
+# Subtest: 清空分类后请求不再携带 categoryId
+ok 10 - 清空分类后请求不再携带 categoryId
+  ---
+  duration_ms: 0.3084
+  type: 'test'
+  ...
+# Subtest: 切换讲解后，旧恢复success不能改写或停止当前讲解
+ok 11 - 切换讲解后，旧恢复success不能改写或停止当前讲解
+  ---
+  duration_ms: 10.358
+  type: 'test'
+  ...
+# Subtest: 切换讲解后，旧恢复removed不能改写或停止当前讲解
+ok 12 - 切换讲解后，旧恢复removed不能改写或停止当前讲解
+  ---
+  duration_ms: 2.9364
+  type: 'test'
+  ...
+# Subtest: 切换讲解后，旧恢复not-found不能改写或停止当前讲解
+ok 13 - 切换讲解后，旧恢复not-found不能改写或停止当前讲解
+  ---
+  duration_ms: 3.6053
+  type: 'test'
+  ...
+# Subtest: 切换讲解后，旧恢复failure不能改写或停止当前讲解
+ok 14 - 切换讲解后，旧恢复failure不能改写或停止当前讲解
+  ---
+  duration_ms: 2.927
+  type: 'test'
+  ...
+# Subtest: 旧恢复结束不能清除新讲解正在恢复的状态
+ok 15 - 旧恢复结束不能清除新讲解正在恢复的状态
+  ---
+  duration_ms: 2.8931
+  type: 'test'
+  ...
+# Subtest: 销毁的旧播放实例所有迟到事件均不能影响当前播放或发起恢复
+ok 16 - 销毁的旧播放实例所有迟到事件均不能影响当前播放或发起恢复
+  ---
+  duration_ms: 2.0829
+  type: 'test'
+  ...
+# Subtest: 切回相同讲解也不能复用已销毁实例的恢复响应
+ok 17 - 切回相同讲解也不能复用已销毁实例的恢复响应
+  ---
+  duration_ms: 2.5705
+  type: 'test'
+  ...
+# Subtest: 离开组件后迟到恢复不能重建实例或改写数据
+ok 18 - 离开组件后迟到恢复不能重建实例或改写数据
+  ---
+  duration_ms: 2.1828
+  type: 'test'
+  ...
+# Subtest: 当前实例仍可恢复一次，等待真实播放事件并保留进度
+ok 19 - 当前实例仍可恢复一次，等待真实播放事件并保留进度
+  ---
+  duration_ms: 2.2831
+  type: 'test'
+  ...
+# Subtest: 当前讲解removed时释放实例并结束恢复等待
+ok 20 - 当前讲解removed时释放实例并结束恢复等待
+  ---
+  duration_ms: 2.7939
+  type: 'test'
+  ...
+# Subtest: 当前讲解not-found时释放实例并结束恢复等待
+ok 21 - 当前讲解not-found时释放实例并结束恢复等待
+  ---
+  duration_ms: 3.4518
+  type: 'test'
+  ...
+# Subtest: 订单响应丢失后锁定表单，重试复用完全相同的请求号与内容
+ok 22 - 订单响应丢失后锁定表单，重试复用完全相同的请求号与内容
+  ---
+  duration_ms: 4.1024
+  type: 'test'
+  ...
+# Subtest: 服务器RETRY_LATER同样复用请求号，不能静默创建新单
+ok 23 - 服务器RETRY_LATER同样复用请求号，不能静默创建新单
+  ---
+  duration_ms: 3.3425
+  type: 'test'
+  ...
+# Subtest: PRICE_CHANGED保留联系人并重新确认，新价格使用新的请求号
+ok 24 - PRICE_CHANGED保留联系人并重新确认，新价格使用新的请求号
+  ---
+  duration_ms: 2.0616
+  type: 'test'
+  ...
+# Subtest: STOCK_INSUFFICIENT刷新日期库存，失败不保留请求占用
+ok 25 - STOCK_INSUFFICIENT刷新日期库存，失败不保留请求占用
+  ---
+  duration_ms: 2.6188
+  type: 'test'
+  ...
+# Subtest: 确认弹窗尚未关闭时，连续点击只弹一次且只生成一个请求
+ok 26 - 确认弹窗尚未关闭时，连续点击只弹一次且只生成一个请求
+  ---
+  duration_ms: 2.3076
+  type: 'test'
+  ...
+# Subtest: 取消确认以及离开页面后返回的确认都不会下单
+ok 27 - 取消确认以及离开页面后返回的确认都不会下单
+  ---
+  duration_ms: 1.3299
+  type: 'test'
+  ...
+# Subtest: 明确退出或切换账号会清除联系人和未确认请求
+ok 28 - 明确退出或切换账号会清除联系人和未确认请求
+  ---
+  duration_ms: 2.9074
+  type: 'test'
+  ...
+# Subtest: 库存不足或手机格式错误时不会弹确认或调用订单接口
+ok 29 - 库存不足或手机格式错误时不会弹确认或调用订单接口
+  ---
+  duration_ms: 1.7961
+  type: 'test'
+  ...
+# Subtest: 较早详情成功不能在新404后复活正文和评论
+ok 30 - 较早详情成功不能在新404后复活正文和评论
+  ---
+  duration_ms: 24.6611
+  type: 'test'
+  ...
+# Subtest: 较早404不能清空已经成功刷新的最新游记
+ok 31 - 较早404不能清空已经成功刷新的最新游记
+  ---
+  duration_ms: 8.8419
+  type: 'test'
+  ...
+# Subtest: 详情刷新按最新请求保留正文及导航标题
+ok 32 - 详情刷新按最新请求保留正文及导航标题
+  ---
+  duration_ms: 6.5076
+  type: 'test'
+  ...
+# Subtest: 换B身份后迟到A详情不覆盖B的点赞状态
+ok 33 - 换B身份后迟到A详情不覆盖B的点赞状态
+  ---
+  duration_ms: 7.973
+  type: 'test'
+  ...
+# Subtest: onHide后迟到详情不写页面或记录浏览
+ok 34 - onHide后迟到详情不写页面或记录浏览
+  ---
+  duration_ms: 8.3468
+  type: 'test'
+  ...
+# Subtest: onUnload后迟到详情不写页面或记录浏览
+ok 35 - onUnload后迟到详情不写页面或记录浏览
+  ---
+  duration_ms: 8.4192
+  type: 'test'
+  ...
+# Subtest: 旧评论分页在新详情刷新开始后不能回填
+ok 36 - 旧评论分页在新详情刷新开始后不能回填
+  ---
+  duration_ms: 7.4924
+  type: 'test'
+  ...
+# Subtest: A点赞迟到失败不能覆盖B错误或提前清B忙状态
+ok 37 - A点赞迟到失败不能覆盖B错误或提前清B忙状态
+  ---
+  duration_ms: 9.0142
+  type: 'test'
+  ...
+# Subtest: A评论迟到失败不能覆盖B或清B发送状态
+ok 38 - A评论迟到失败不能覆盖B或清B发送状态
+  ---
+  duration_ms: 8.3508
+  type: 'test'
+  ...
+# Subtest: 评论提交等待时继续输入，成功只消费原草稿
+ok 39 - 评论提交等待时继续输入，成功只消费原草稿
+  ---
+  duration_ms: 6.96
+  type: 'test'
+  ...
+# Subtest: 当前点赞成功后旧详情不滚回点赞结果
+ok 40 - 当前点赞成功后旧详情不滚回点赞结果
+  ---
+  duration_ms: 5.368
+  type: 'test'
+  ...
+# Subtest: 当前refresh遇401会结束等待并提示
+ok 41 - 当前refresh遇401会结束等待并提示
+  ---
+  duration_ms: 7.3377
+  type: 'test'
+  ...
+# Subtest: 当前toggleLike遇401会结束等待并提示
+ok 42 - 当前toggleLike遇401会结束等待并提示
+  ---
+  duration_ms: 7.023
+  type: 'test'
+  ...
+# Subtest: 当前submitComment遇401会结束等待并提示
+ok 43 - 当前submitComment遇401会结束等待并提示
+  ---
+  duration_ms: 5.5868
+  type: 'test'
+  ...
+# Subtest: 当前正常评论只清原输入且不直接公开，点赞和刷新仍可用
+ok 44 - 当前正常评论只清原输入且不直接公开，点赞和刷新仍可用
+  ---
+  duration_ms: 8.4666
+  type: 'test'
+  ...
+# Subtest: 当前评论分页401清会话后结束等待并提示
+ok 45 - 当前评论分页401清会话后结束等待并提示
+  ---
+  duration_ms: 5.2818
+  type: 'test'
+  ...
+# Subtest: 同身份评论在隐藏时发送成功也消费原草稿，返回后可继续
+ok 46 - 同身份评论在隐藏时发送成功也消费原草稿，返回后可继续
+  ---
+  duration_ms: 4.2862
+  type: 'test'
+  ...
+# Subtest: 隐藏发送完成保留后来输入的新草稿
+ok 47 - 隐藏发送完成保留后来输入的新草稿
+  ---
+  duration_ms: 5.423
+  type: 'test'
+  ...
+# Subtest: 卸载后toggleLike成功或失败不再写页面或toast
+ok 48 - 卸载后toggleLike成功或失败不再写页面或toast
+  ---
+  duration_ms: 18.7979
+  type: 'test'
+  ...
+# Subtest: 卸载后submitComment成功或失败不再写页面或toast
+ok 49 - 卸载后submitComment成功或失败不再写页面或toast
+  ---
+  duration_ms: 6.959
+  type: 'test'
+  ...
+# Subtest: 首次资料未结束就换B，仍会为B补拉且忽略A结果
+ok 50 - 首次资料未结束就换B，仍会为B补拉且忽略A结果
+  ---
+  duration_ms: 4.362
+  type: 'test'
+  ...
+# Subtest: 同用户换新token也拒绝旧个性化结果
+ok 51 - 同用户换新token也拒绝旧个性化结果
+  ---
+  duration_ms: 3.7633
+  type: 'test'
+  ...
+# Subtest: 旧A评论分页401不清B也不覆盖B公开评论
+ok 52 - 旧A评论分页401不清B也不覆盖B公开评论
+  ---
+  duration_ms: 5.0215
+  type: 'test'
+  ...
+# Subtest: 旧详情结束不提前清新详情loading
+ok 53 - 旧详情结束不提前清新详情loading
+  ---
+  duration_ms: 5.2185
+  type: 'test'
+  ...
+# Subtest: 游客点赞与评论均原路登录，不发业务变更
+ok 54 - 游客点赞与评论均原路登录，不发业务变更
+  ---
+  duration_ms: 5.0533
+  type: 'test'
+  ...
+# Subtest: 评论空白及超500字符不发请求，重复发送受抑制
+ok 55 - 评论空白及超500字符不发请求，重复发送受抑制
+  ---
+  duration_ms: 4.1039
+  type: 'test'
+  ...
+# Subtest: 首次加载被隐藏后返回仍显示loading，迟到首轮不回填
+ok 56 - 首次加载被隐藏后返回仍显示loading，迟到首轮不回填
+  ---
+  duration_ms: 3.4381
+  type: 'test'
+  ...
+# Subtest: 首次加载中会话本地过期，拒绝旧200并以游客重新读取
+ok 57 - 首次加载中会话本地过期，拒绝旧200并以游客重新读取
+  ---
+  duration_ms: 3.7982
+  type: 'test'
+  ...
+# Subtest: 评论加载中本地会话过期，结束旧等待并重新读游客正文评论
+ok 58 - 评论加载中本地会话过期，结束旧等待并重新读游客正文评论
+  ---
+  duration_ms: 6.189
+  type: 'test'
+  ...
+# Subtest: 点赞完成后新发详情仍采用最新服务端点赞数
+ok 59 - 点赞完成后新发详情仍采用最新服务端点赞数
+  ---
+  duration_ms: 4.0379
+  type: 'test'
+  ...
+# Subtest: 下拉刷新在onHide后不调用全局收尾
+ok 60 - 下拉刷新在onHide后不调用全局收尾
+  ---
+  duration_ms: 3.02
+  type: 'test'
+  ...
+# Subtest: 下拉刷新在onUnload后不调用全局收尾
+ok 61 - 下拉刷新在onUnload后不调用全局收尾
+  ---
+  duration_ms: 2.9243
+  type: 'test'
+  ...
+# Subtest: 旧下拉请求完成不结束新下拉，当前结束只调用一次
+ok 62 - 旧下拉请求完成不结束新下拉，当前结束只调用一次
+  ---
+  duration_ms: 3.0886
+  type: 'test'
+  ...
+# Subtest: 首页推荐使用返回理由和景点编号，点击进入真实景点详情
+ok 63 - 首页推荐使用返回理由和景点编号，点击进入真实景点详情
+  ---
+  duration_ms: 5.708
+  type: 'test'
+  ...
+# Subtest: 较早推荐响应不能覆盖新请求，推荐失败不影响景点目录
+ok 64 - 较早推荐响应不能覆盖新请求，推荐失败不影响景点目录
+  ---
+  duration_ms: 7.6036
+  type: 'test'
+  ...
+# Subtest: 游记详情成功才记NOTE事件，下架后清除正文与旧评论
+ok 65 - 游记详情成功才记NOTE事件，下架后清除正文与旧评论
+  ---
+  duration_ms: 5.0876
+  type: 'test'
+  ...
+# Subtest: 游客点赞只进入登录页；登录用户提交明确目标态，重复点击被抑制
+ok 66 - 游客点赞只进入登录页；登录用户提交明确目标态，重复点击被抑制
+  ---
+  duration_ms: 2.148
+  type: 'test'
+  ...
+# Subtest: 评论提交保持先审后发，不直接追加公开评论
+ok 67 - 评论提交保持先审后发，不直接追加公开评论
+  ---
+  duration_ms: 1.4888
+  type: 'test'
+  ...
+# Subtest: 新游记先保存草稿再按服务端版本提交，重复提交被抑制
+ok 68 - 新游记先保存草稿再按服务端版本提交，重复提交被抑制
+  ---
+  duration_ms: 9.7496
+  type: 'test'
+  ...
+# Subtest: 游记版本冲突保留作者输入与图片，不自动覆盖新版本
+ok 69 - 游记版本冲突保留作者输入与图片，不自动覆盖新版本
+  ---
+  duration_ms: 4.8913
+  type: 'test'
+  ...
+# Subtest: 下架收藏禁止打开详情，但允许幂等取消本人关系
+ok 70 - 下架收藏禁止打开详情，但允许幂等取消本人关系
+  ---
+  duration_ms: 2.1638
+  type: 'test'
+  ...
+# Subtest: 社区本人列表退出或换账号后，旧响应不能填回原账号内容
+ok 71 - 社区本人列表退出或换账号后，旧响应不能填回原账号内容
+  ---
+  duration_ms: 7.0001
+  type: 'test'
+  ...
+# Subtest: 编辑页在保存期间退出，不再自动提交到新账号，回页清除原草稿
+ok 72 - 编辑页在保存期间退出，不再自动提交到新账号，回页清除原草稿
+  ---
+  duration_ms: 3.8662
+  type: 'test'
+  ...
+# Subtest: 更多评论加载第二页且保持第一页，重复点击不重复请求
+ok 73 - 更多评论加载第二页且保持第一页，重复点击不重复请求
+  ---
+  duration_ms: 2.7073
+  type: 'test'
+  ...
+# Subtest: 住宿入口正确还原URL编码的中文城市和关键词，错误编码不崩溃
+ok 74 - 住宿入口正确还原URL编码的中文城市和关键词，错误编码不崩溃
+  ---
+  duration_ms: 10.2361
+  type: 'test'
+  ...
+# Subtest: 酒店日期支持1至14晚与最后住宿日，拒绝虚假日期和越界返回参数
+ok 75 - 酒店日期支持1至14晚与最后住宿日，拒绝虚假日期和越界返回参数
+  ---
+  duration_ms: 1.9885
+  type: 'test'
+  ...
+# Subtest: 住宿确认显示酒店、房型、入住离店、晚数间数和演示金额，提交不带门票字段
+ok 76 - 住宿确认显示酒店、房型、入住离店、晚数间数和演示金额，提交不带门票字段
+  ---
+  duration_ms: 3.1537
+  type: 'test'
+  ...
+# Subtest: 住宿响应丢失后锁定联系人和调整入口，重试复用原号与完全相同内容
+ok 77 - 住宿响应丢失后锁定联系人和调整入口，重试复用原号与完全相同内容
+  ---
+  duration_ms: 2.6666
+  type: 'test'
+  ...
+# Subtest: 住宿503重试保留原请求号，不生成第二个业务意图
+ok 78 - 住宿503重试保留原请求号，不生成第二个业务意图
+  ---
+  duration_ms: 2.0537
+  type: 'test'
+  ...
+# Subtest: 单晚改价会重新读取完整报价、保留联系人并要求新的确认和请求号
+ok 79 - 单晚改价会重新读取完整报价、保留联系人并要求新的确认和请求号
+  ---
+  duration_ms: 2.6323
+  type: 'test'
+  ...
+# Subtest: 中间晚缺房后刷新全部夜晚、保留联系人，不再允许提交
+ok 80 - 中间晚缺房后刷新全部夜晚、保留联系人，不再允许提交
+  ---
+  duration_ms: 2.6998
+  type: 'test'
+  ...
+# Subtest: 住宿重复点击只弹出一个确认框并发起一个请求
+ok 81 - 住宿重复点击只弹出一个确认框并发起一个请求
+  ---
+  duration_ms: 2.5129
+  type: 'test'
+  ...
+# Subtest: 取消住宿确认、隐藏页面或切换身份，迟到确认均不创建订单
+ok 82 - 取消住宿确认、隐藏页面或切换身份，迟到确认均不创建订单
+  ---
+  duration_ms: 3.2937
+  type: 'test'
+  ...
+# Subtest: 住宿明确退出和换账号清除联系人及不确定请求
+ok 83 - 住宿明确退出和换账号清除联系人及不确定请求
+  ---
+  duration_ms: 1.7512
+  type: 'test'
+  ...
+# Subtest: 住宿提交后隐藏页面，返回重试仍复用已确认请求而不在隐藏页导航
+ok 84 - 住宿提交后隐藏页面，返回重试仍复用已确认请求而不在隐藏页导航
+  ---
+  duration_ms: 1.8793
+  type: 'test'
+  ...
+# Subtest: 酒店订单列表与支付取消文本使用住宿日期和间数
+ok 85 - 酒店订单列表与支付取消文本使用住宿日期和间数
+  ---
+  duration_ms: 0.6789
+  type: 'test'
+  ...
+# Subtest: 仅接收已实现公开页面，保留内容筛选并规范参数顺序
+ok 86 - 仅接收已实现公开页面，保留内容筛选并规范参数顺序
+  ---
+  duration_ms: 2.3188
+  type: 'test'
+  ...
+# Subtest: 拒绝外站、路径穿越、未知及重复参数，不携带凭证返回
+ok 87 - 拒绝外站、路径穿越、未知及重复参数，不携带凭证返回
+  ---
+  duration_ms: 1.4706
+  type: 'test'
+  ...
+# Subtest: 详情编号只允许正整数字符串且不超过数据库上限
+ok 88 - 详情编号只允许正整数字符串且不超过数据库上限
+  ---
+  duration_ms: 0.4456
+  type: 'test'
+  ...
+# Subtest: 游客跳转登录只返回false；已有身份不导航、不自动提交业务
+ok 89 - 游客跳转登录只返回false；已有身份不导航、不自动提交业务
+  ---
+  duration_ms: 3.7443
+  type: 'test'
+  ...
+# Subtest: 成功后返回完全相同的上一页，保留页面内未提交数据
+ok 90 - 成功后返回完全相同的上一页，保留页面内未提交数据
+  ---
+  duration_ms: 1.2473
+  type: 'test'
+  ...
+# Subtest: 相同路由但详情编号不同必须打开正确详情
+ok 91 - 相同路由但详情编号不同必须打开正确详情
+  ---
+  duration_ms: 0.4723
+  type: 'test'
+  ...
+# Subtest: 登录独立进入时返回tab；非法返回地址回首页
+ok 92 - 登录独立进入时返回tab；非法返回地址回首页
+  ---
+  duration_ms: 0.3197
+  type: 'test'
+  ...
+# Subtest: 取消登录仅返回浏览；独立登录页取消回首页
+ok 93 - 取消登录仅返回浏览；独立登录页取消回首页
+  ---
+  duration_ms: 0.3615
+  type: 'test'
+  ...
+# Subtest: M2登录返回保留原预订页面与订单目标，拒绝额外身份或凭证参数
+ok 94 - M2登录返回保留原预订页面与订单目标，拒绝额外身份或凭证参数
+  ---
+  duration_ms: 0.5945
+  type: 'test'
+  ...
+# Subtest: M5社区登录返回保留编辑目标与详情编号，拒绝额外参数
+ok 95 - M5社区登录返回保留编辑目标与详情编号，拒绝额外参数
+  ---
+  duration_ms: 0.5097
+  type: 'test'
+  ...
+# Subtest: 定位声明符合微信权限键约定，手动选点不强制获取位置
+ok 96 - 定位声明符合微信权限键约定，手动选点不强制获取位置
+  ---
+  duration_ms: 2.7695
+  type: 'test'
+  ...
+# Subtest: 地图工具统一距离与时长单位，边界不出现负数或猜测
+ok 97 - 地图工具统一距离与时长单位，边界不出现负数或猜测
+  ---
+  duration_ms: 0.7258
+  type: 'test'
+  ...
+# Subtest: 地图页按城市加载标注，超出上限时提示缩小范围
+ok 98 - 地图页按城市加载标注，超出上限时提示缩小范围
+  ---
+  duration_ms: 11.3984
+  type: 'test'
+  ...
+# Subtest: 拒绝定位后仍可在地图手选起点，未选起点不发起路线请求
+ok 99 - 拒绝定位后仍可在地图手选起点，未选起点不发起路线请求
+  ---
+  duration_ms: 3.1112
+  type: 'test'
+  ...
+# Subtest: 选择目标后规划路线显示距离耗时并绘制折线，失败时保留起终点
+ok 100 - 选择目标后规划路线显示距离耗时并绘制折线，失败时保留起终点
+  ---
+  duration_ms: 3.4592
+  type: 'test'
+  ...
+# Subtest: 从景点详情进入导览时自动选中目标景点
+ok 101 - 从景点详情进入导览时自动选中目标景点
+  ---
+  duration_ms: 2.6269
+  type: 'test'
+  ...
+# Subtest: 首次进入地图等待列表后再选中景点，加载失败重试仍保留目标
+ok 102 - 首次进入地图等待列表后再选中景点，加载失败重试仍保留目标
+  ---
+  duration_ms: 4.7772
+  type: 'test'
+  ...
+# Subtest: 城市筛选不包含详情目标时重新取全省列表，过期响应不能覆盖新目标
+ok 103 - 城市筛选不包含详情目标时重新取全省列表，过期响应不能覆盖新目标
+  ---
+  duration_ms: 2.0937
+  type: 'test'
+  ...
+# Subtest: 更换路线输入后，迟到的旧路线不能显示在新的选择下
+    # Subtest: 目标
+    ok 1 - 目标
+      ---
+      duration_ms: 2.4599
+      type: 'test'
+      ...
+    # Subtest: 起点
+    ok 2 - 起点
+      ---
+      duration_ms: 1.8981
+      type: 'test'
+      ...
+    # Subtest: 方式
+    ok 3 - 方式
+      ---
+      duration_ms: 1.994
+      type: 'test'
+      ...
+    # Subtest: 清除目标
+    ok 4 - 清除目标
+      ---
+      duration_ms: 2.1199
+      type: 'test'
+      ...
+    # Subtest: 清除起点
+    ok 5 - 清除起点
+      ---
+      duration_ms: 4.3918
+      type: 'test'
+      ...
+    # Subtest: 城市
+    ok 6 - 城市
+      ---
+      duration_ms: 2.4008
+      type: 'test'
+      ...
+    # Subtest: 回到景点
+    ok 7 - 回到景点
+      ---
+      duration_ms: 2.348
+      type: 'test'
+      ...
+    1..7
+ok 104 - 更换路线输入后，迟到的旧路线不能显示在新的选择下
+  ---
+  duration_ms: 19.1816
+  type: 'test'
+  ...
+# Subtest: 旧路线的失败不覆盖更换目标后的页面和追踪编号
+ok 105 - 旧路线的失败不覆盖更换目标后的页面和追踪编号
+  ---
+  duration_ms: 2.8742
+  type: 'test'
+  ...
+# Subtest: 输入改变后可立即重新规划，旧请求结束不清除新请求的等待状态
+ok 106 - 输入改变后可立即重新规划，旧请求结束不清除新请求的等待状态
+  ---
+  duration_ms: 2.49
+  type: 'test'
+  ...
+# Subtest: 地图列表与路线错误分别保留追踪编号，修改路线不清除列表错误的编号
+ok 107 - 地图列表与路线错误分别保留追踪编号，修改路线不清除列表错误的编号
+  ---
+  duration_ms: 2.0477
+  type: 'test'
+  ...
+# Subtest: 新路线先完成后，迟到的旧成功和旧失败都不能覆盖它
+    # Subtest: success
+    ok 1 - success
+      ---
+      duration_ms: 2.9822
+      type: 'test'
+      ...
+    # Subtest: failure
+    ok 2 - failure
+      ---
+      duration_ms: 1.9615
+      type: 'test'
+      ...
+    1..2
+ok 108 - 新路线先完成后，迟到的旧成功和旧失败都不能覆盖它
+  ---
+  duration_ms: 5.487
+  type: 'test'
+  ...
+# Subtest: 讲解面板只保留一个播放实例，切换讲解会停止上一段
+ok 109 - 讲解面板只保留一个播放实例，切换讲解会停止上一段
+  ---
+  duration_ms: 3.1299
+  type: 'test'
+  ...
+# Subtest: 播放时间更新进度，拖动与结束回到起点
+ok 110 - 播放时间更新进度，拖动与结束回到起点
+  ---
+  duration_ms: 1.1588
+  type: 'test'
+  ...
+# Subtest: 重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功
+ok 111 - 重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功
+  ---
+  duration_ms: 1.1819
+  type: 'test'
+  ...
+# Subtest: 链接过期时重新取链并恢复进度，一次播放只自动恢复一次
+ok 112 - 链接过期时重新取链并恢复进度，一次播放只自动恢复一次
+  ---
+  duration_ms: 1.1881
+  type: 'test'
+  ...
+# Subtest: 讲解下架后停止恢复并清空当前讲解，退出页面释放实例
+ok 113 - 讲解下架后停止恢复并清空当前讲解，退出页面释放实例
+  ---
+  duration_ms: 2.2376
+  type: 'test'
+  ...
+# Subtest: 切换文字稿只展开当前条目，重复点击收起
+ok 114 - 切换文字稿只展开当前条目，重复点击收起
+  ---
+  duration_ms: 1.1674
+  type: 'test'
+  ...
+# Subtest: 地图页可把目标点交给微信内置地图，未选目标时只提示
+ok 115 - 地图页可把目标点交给微信内置地图，未选目标时只提示
+  ---
+  duration_ms: 1.655
+  type: 'test'
+  ...
+# Subtest: 景点与酒店详情都把坐标交给微信内置地图，不依赖路线服务
+ok 116 - 景点与酒店详情都把坐标交给微信内置地图，不依赖路线服务
+  ---
+  duration_ms: 4.3063
+  type: 'test'
+  ...
+# Subtest: 模拟器定位落在省外时不采用该点，提示手动选点
+ok 117 - 模拟器定位落在省外时不采用该点，提示手动选点
+  ---
+  duration_ms: 1.6692
+  type: 'test'
+  ...
+# Subtest: 起点与目标相距过远时先拦截，不发起路线请求
+ok 118 - 起点与目标相距过远时先拦截，不发起路线请求
+  ---
+  duration_ms: 1.5996
+  type: 'test'
+  ...
+# Subtest: 备用路线源返回时提示 OpenStreetMap，正常路线不提示
+ok 119 - 备用路线源返回时提示 OpenStreetMap，正常路线不提示
+  ---
+  duration_ms: 1.6495
+  type: 'test'
+  ...
+# Subtest: 加载已有游记正确设置页面编号与版本
+ok 120 - 加载已有游记正确设置页面编号与版本
+  ---
+  duration_ms: 19.1327
+  type: 'test'
+  ...
+# Subtest: 作者可打开HIDDEN并看到原因，继续修改为草稿
+ok 121 - 作者可打开HIDDEN并看到原因，继续修改为草稿
+  ---
+  duration_ms: 5.5934
+  type: 'test'
+  ...
+# Subtest: 保存等待时的新标题正文和景点仍是未保存草稿
+ok 122 - 保存等待时的新标题正文和景点仍是未保存草稿
+  ---
+  duration_ms: 7.2414
+  type: 'test'
+  ...
+# Subtest: 保存等待中移除图片，旧回执不能恢复图片
+ok 123 - 保存等待中移除图片，旧回执不能恢复图片
+  ---
+  duration_ms: 5.6925
+  type: 'test'
+  ...
+# Subtest: 新建回执接纳ID但保留新稿，下次用PUT不重复POST
+ok 124 - 新建回执接纳ID但保留新稿，下次用PUT不重复POST
+  ---
+  duration_ms: 6.3054
+  type: 'test'
+  ...
+# Subtest: 提交保存阶段继续编辑，不静默提交旧快照
+ok 125 - 提交保存阶段继续编辑，不静默提交旧快照
+  ---
+  duration_ms: 6.7678
+  type: 'test'
+  ...
+# Subtest: 提交POST等待时继续编辑，保留新稿并接纳回执版本且不跳走
+ok 126 - 提交POST等待时继续编辑，保留新稿并接纳回执版本且不跳走
+  ---
+  duration_ms: 3.6131
+  type: 'test'
+  ...
+# Subtest: 提交成功到延迟跳转前输入会取消旧跳转
+ok 127 - 提交成功到延迟跳转前输入会取消旧跳转
+  ---
+  duration_ms: 4.367
+  type: 'test'
+  ...
+# Subtest: 当前无新修改仍保存后按返回版本提交并正常跳转
+ok 128 - 当前无新修改仍保存后按返回版本提交并正常跳转
+  ---
+  duration_ms: 6.2171
+  type: 'test'
+  ...
+# Subtest: 重复删除只打开一个确认框，取消后可重新操作
+ok 129 - 重复删除只打开一个确认框，取消后可重新操作
+  ---
+  duration_ms: 6.1418
+  type: 'test'
+  ...
+# Subtest: 删除确认等待期间保存提交选择图片均不并行
+ok 130 - 删除确认等待期间保存提交选择图片均不并行
+  ---
+  duration_ms: 4.2516
+  type: 'test'
+  ...
+# Subtest: DELETE等待期间不得保存提交上传或改图
+ok 131 - DELETE等待期间不得保存提交上传或改图
+  ---
+  duration_ms: 4.9311
+  type: 'test'
+  ...
+# Subtest: 选择器等待即占锁，返回取消后释放
+ok 132 - 选择器等待即占锁，返回取消后释放
+  ---
+  duration_ms: 3.3516
+  type: 'test'
+  ...
+# Subtest: 图片上传期间删除不并行，正常图片仍加入草稿
+ok 133 - 图片上传期间删除不并行，正常图片仍加入草稿
+  ---
+  duration_ms: 4.0119
+  type: 'test'
+  ...
+# Subtest: 当前保存401正常收尾并保留未保存稿供重新登录
+ok 134 - 当前保存401正常收尾并保留未保存稿供重新登录
+  ---
+  duration_ms: 7.0914
+  type: 'test'
+  ...
+# Subtest: 卸载后save响应不再写页面或跳转
+ok 135 - 卸载后save响应不再写页面或跳转
+  ---
+  duration_ms: 6.1138
+  type: 'test'
+  ...
+# Subtest: 卸载后submit响应不再写页面或跳转
+ok 136 - 卸载后submit响应不再写页面或跳转
+  ---
+  duration_ms: 5.9701
+  type: 'test'
+  ...
+# Subtest: A保存旧错误不覆盖B身份变化提示
+ok 137 - A保存旧错误不覆盖B身份变化提示
+  ---
+  duration_ms: 3.2817
+  type: 'test'
+  ...
+# Subtest: 自然过期保留本次草稿，同作者新会话恢复且不静默提交
+ok 138 - 自然过期保留本次草稿，同作者新会话恢复且不静默提交
+  ---
+  duration_ms: 3.3554
+  type: 'test'
+  ...
+# Subtest: 显式退出清除私有草稿，重新登录同作者也不恢复旧缓存
+ok 139 - 显式退出清除私有草稿，重新登录同作者也不恢复旧缓存
+  ---
+  duration_ms: 8.3795
+  type: 'test'
+  ...
+# Subtest: 版本冲突保留标题图片与原版本，不自动重试
+ok 140 - 版本冲突保留标题图片与原版本，不自动重试
+  ---
+  duration_ms: 3.7095
+  type: 'test'
+  ...
+# Subtest: 当前空草稿可正常保存，重复点击不重复请求
+ok 141 - 当前空草稿可正常保存，重复点击不重复请求
+  ---
+  duration_ms: 3.8726
+  type: 'test'
+  ...
+# Subtest: 版本冲突有重新读取入口，取消确认不丢草稿，确认后才取新版本
+ok 142 - 版本冲突有重新读取入口，取消确认不丢草稿，确认后才取新版本
+  ---
+  duration_ms: 2.7736
+  type: 'test'
+  ...
+# Subtest: 新建获编号后登录入口仍回到原编辑页，保留本页草稿
+ok 143 - 新建获编号后登录入口仍回到原编辑页，保留本页草稿
+  ---
+  duration_ms: 2.4848
+  type: 'test'
+  ...
+# Subtest: 初次读取失败不允许保存空表单覆盖原稿，重新读取恢复
+ok 144 - 初次读取失败不允许保存空表单覆盖原稿，重新读取恢复
+  ---
+  duration_ms: 2.8911
+  type: 'test'
+  ...
+# Subtest: 新建200在自然过期后到达，同作者重登接纳编号且保留新稿
+ok 145 - 新建200在自然过期后到达，同作者重登接纳编号且保留新稿
+  ---
+  duration_ms: 3.2664
+  type: 'test'
+  ...
+# Subtest: 新建请求未结算时重登不能再创建，结算后可继续PUT
+ok 146 - 新建请求未结算时重登不能再创建，结算后可继续PUT
+  ---
+  duration_ms: 4.0479
+  type: 'test'
+  ...
+# Subtest: 新建迟到成功不能给换号页面填回编号或正文
+ok 147 - 新建迟到成功不能给换号页面填回编号或正文
+  ---
+  duration_ms: 3.2459
+  type: 'test'
+  ...
+# Subtest: 初次读取失败后连续重试只发一轮GET，不留迟到读取覆盖新稿
+ok 148 - 初次读取失败后连续重试只发一轮GET，不留迟到读取覆盖新稿
+  ---
+  duration_ms: 2.7023
+  type: 'test'
+  ...
+# Subtest: 原生退页提醒在有新稿时启用，保存完成或卸载后解除
+ok 149 - 原生退页提醒在有新稿时启用，保存完成或卸载后解除
+  ---
+  duration_ms: 2.5441
+  type: 'test'
+  ...
+# Subtest: 已发布游记保存前必须确认，取消不撤公开也不丢输入
+ok 150 - 已发布游记保存前必须确认，取消不撤公开也不丢输入
+  ---
+  duration_ms: 2.8395
+  type: 'test'
+  ...
+# Subtest: 已发布游记提交前也确认，取消不产生PUT或POST
+ok 151 - 已发布游记提交前也确认，取消不产生PUT或POST
+  ---
+  duration_ms: 3.4298
+  type: 'test'
+  ...
+# Subtest: 离开菜单可继续编辑或放弃，继续编辑不丢未保存内容
+ok 152 - 离开菜单可继续编辑或放弃，继续编辑不丢未保存内容
+  ---
+  duration_ms: 4.0804
+  type: 'test'
+  ...
+# Subtest: 保存并离开只在保存成功且无后续新输入时返回
+ok 153 - 保存并离开只在保存成功且无后续新输入时返回
+  ---
+  duration_ms: 2.3717
+  type: 'test'
+  ...
+# Subtest: 保存并离开期间输入新稿，保存旧快照后仍留在本页
+ok 154 - 保存并离开期间输入新稿，保存旧快照后仍留在本页
+  ---
+  duration_ms: 2.8157
+  type: 'test'
+  ...
+# Subtest: 回执交接到期：write结算后时钟过期仍保留已创建编号
+ok 155 - 回执交接到期：write结算后时钟过期仍保留已创建编号
+  ---
+  duration_ms: 2.7469
+  type: 'test'
+  ...
+# Subtest: 隐藏期间回执可保留新稿，但不会把退页提醒挂到其他页面
+ok 156 - 隐藏期间回执可保留新稿，但不会把退页提醒挂到其他页面
+  ---
+  duration_ms: 2.8459
+  type: 'test'
+  ...
+# Subtest: 服务端时间到达截止时禁用支付并刷新，终态不再显示倒计时
+ok 157 - 服务端时间到达截止时禁用支付并刷新，终态不再显示倒计时
+  ---
+  duration_ms: 8.5365
+  type: 'test'
+  ...
+# Subtest: 离开详情后，迟到的过期刷新不能重新填回联系人
+ok 158 - 离开详情后，迟到的过期刷新不能重新填回联系人
+  ---
+  duration_ms: 1.5085
+  type: 'test'
+  ...
+# Subtest: 新一轮详情结果不能被上一轮过期刷新覆盖
+ok 159 - 新一轮详情结果不能被上一轮过期刷新覆盖
+  ---
+  duration_ms: 1.3998
+  type: 'test'
+  ...
+# Subtest: 切换身份后，旧身份详情响应不能显示
+ok 160 - 切换身份后，旧身份详情响应不能显示
+  ---
+  duration_ms: 1.5672
+  type: 'test'
+  ...
+# Subtest: 确认框期间重复支付只打开一次，离开后迟到确认不能发起支付
+ok 161 - 确认框期间重复支付只打开一次，离开后迟到确认不能发起支付
+  ---
+  duration_ms: 1.6658
+  type: 'test'
+  ...
+# Subtest: 支付响应在页面离开后到达，不重新加载隐藏页面
+ok 162 - 支付响应在页面离开后到达，不重新加载隐藏页面
+  ---
+  duration_ms: 1.8271
+  type: 'test'
+  ...
+# Subtest: 列表不允许服务端已禁止的动作或任意伪造动作
+ok 163 - 列表不允许服务端已禁止的动作或任意伪造动作
+  ---
+  duration_ms: 5.9693
+  type: 'test'
+  ...
+# Subtest: 取消系统确认不请求服务端，也不乐观修改列表状态
+ok 164 - 取消系统确认不请求服务端，也不乐观修改列表状态
+  ---
+  duration_ms: 1.7226
+  type: 'test'
+  ...
+# Subtest: 列表重复点击只确认及提交一次，支付后按真实查询刷新
+ok 165 - 列表重复点击只确认及提交一次，支付后按真实查询刷新
+  ---
+  duration_ms: 2.5313
+  type: 'test'
+  ...
+# Subtest: 列表取消携带原因并重置分页，保留用户筛选条件
+ok 166 - 列表取消携带原因并重置分页，保留用户筛选条件
+  ---
+  duration_ms: 1.5042
+  type: 'test'
+  ...
+# Subtest: 支付响应丢失时查询已确认结果，不重新提交或伪造成功
+ok 167 - 支付响应丢失时查询已确认结果，不重新提交或伪造成功
+  ---
+  duration_ms: 1.3595
+  type: 'test'
+  ...
+# Subtest: 确认框期间离开页面或切换身份，迟到确认不能提交
+ok 168 - 确认框期间离开页面或切换身份，迟到确认不能提交
+  ---
+  duration_ms: 1.6761
+  type: 'test'
+  ...
+# Subtest: 到期错误会重新查询并保留追踪编号，按钮数据以服务端终态为准
+ok 169 - 到期错误会重新查询并保留追踪编号，按钮数据以服务端终态为准
+  ---
+  duration_ms: 3.883
+  type: 'test'
+  ...
+# Subtest: 列表与详情共用的确认文本包含产品、日期、份数、金额及演示说明
+ok 170 - 列表与详情共用的确认文本包含产品、日期、份数、金额及演示说明
+  ---
+  duration_ms: 1.5043
+  type: 'test'
+  ...
+# Subtest: A迟到的资料成功不能改写B会话或B页面
+ok 171 - A迟到的资料成功不能改写B会话或B页面
+  ---
+  duration_ms: 15.1711
+  type: 'test'
+  ...
+# Subtest: 同一会话最新资料请求完成后，旧资料不能覆盖它
+ok 172 - 同一会话最新资料请求完成后，旧资料不能覆盖它
+  ---
+  duration_ms: 4.5154
+  type: 'test'
+  ...
+# Subtest: 旧请求finally不能提前结束新资料请求的等待状态
+ok 173 - 旧请求finally不能提前结束新资料请求的等待状态
+  ---
+  duration_ms: 4.1841
+  type: 'test'
+  ...
+# Subtest: 退出后重新登录B，退出前的A资料不能复活
+ok 174 - 退出后重新登录B，退出前的A资料不能复活
+  ---
+  duration_ms: 5.2849
+  type: 'test'
+  ...
+# Subtest: A头像上传返回前已切换B，不能向B提交A的头像或昵称
+ok 175 - A头像上传返回前已切换B，不能向B提交A的头像或昵称
+  ---
+  duration_ms: 4.1847
+  type: 'test'
+  ...
+# Subtest: A资料保存的迟到成功不能写入B的缓存或页面
+ok 176 - A资料保存的迟到成功不能写入B的缓存或页面
+  ---
+  duration_ms: 5.1658
+  type: 'test'
+  ...
+# Subtest: A退出的迟到成功不能清除B会话或B资料
+ok 177 - A退出的迟到成功不能清除B会话或B资料
+  ---
+  duration_ms: 2.548
+  type: 'test'
+  ...
+# Subtest: A退出的迟到错误不能覆盖B页面
+ok 178 - A退出的迟到错误不能覆盖B页面
+  ---
+  duration_ms: 2.4672
+  type: 'test'
+  ...
+# Subtest: onHide后迟到资料不更新页面
+ok 179 - onHide后迟到资料不更新页面
+  ---
+  duration_ms: 3.4472
+  type: 'test'
+  ...
+# Subtest: onUnload后迟到资料不更新页面
+ok 180 - onUnload后迟到资料不更新页面
+  ---
+  duration_ms: 2.019
+  type: 'test'
+  ...
+# Subtest: 当前会话仍能加载资料保存昵称并正常退出
+ok 181 - 当前会话仍能加载资料保存昵称并正常退出
+  ---
+  duration_ms: 2.3714
+  type: 'test'
+  ...
+# Subtest: 当前refresh返回401时退出登录并结束等待
+ok 182 - 当前refresh返回401时退出登录并结束等待
+  ---
+  duration_ms: 3.8816
+  type: 'test'
+  ...
+# Subtest: 当前save返回401时退出登录并结束等待
+ok 183 - 当前save返回401时退出登录并结束等待
+  ---
+  duration_ms: 2.2145
+  type: 'test'
+  ...
+# Subtest: 当前logout返回401时退出登录并结束等待
+ok 184 - 当前logout返回401时退出登录并结束等待
+  ---
+  duration_ms: 2.6244
+  type: 'test'
+  ...
+# Subtest: 旧A的refresh返回401不能清B或覆盖B错误状态
+ok 185 - 旧A的refresh返回401不能清B或覆盖B错误状态
+  ---
+  duration_ms: 4.8957
+  type: 'test'
+  ...
+# Subtest: 旧A的save返回401不能清B或覆盖B错误状态
+ok 186 - 旧A的save返回401不能清B或覆盖B错误状态
+  ---
+  duration_ms: 4.9959
+  type: 'test'
+  ...
+# Subtest: 旧A的logout返回401不能清B或覆盖B错误状态
+ok 187 - 旧A的logout返回401不能清B或覆盖B错误状态
+  ---
+  duration_ms: 4.0421
+  type: 'test'
+  ...
+# Subtest: 同账号换新令牌后也丢弃旧令牌的资料响应
+ok 188 - 同账号换新令牌后也丢弃旧令牌的资料响应
+  ---
+  duration_ms: 2.3061
+  type: 'test'
+  ...
+# Subtest: 资料缓存写入也校验可选的原请求令牌
+ok 189 - 资料缓存写入也校验可选的原请求令牌
+  ---
+  duration_ms: 1.8987
+  type: 'test'
+  ...
+# Subtest: 同会话刷新保留未保存草稿，换身份清除昵称头像草稿
+ok 190 - 同会话刷新保留未保存草稿，换身份清除昵称头像草稿
+  ---
+  duration_ms: 2.4588
+  type: 'test'
+  ...
+# Subtest: 保存中隐藏再返回后可释放busy并衔接当前资料刷新
+ok 191 - 保存中隐藏再返回后可释放busy并衔接当前资料刷新
+  ---
+  duration_ms: 3.0794
+  type: 'test'
+  ...
+# Subtest: 头像保存于隐藏期间完成也会消费草稿，返回后改昵称不重复上传
+ok 192 - 头像保存于隐藏期间完成也会消费草稿，返回后改昵称不重复上传
+  ---
+  duration_ms: 2.2773
+  type: 'test'
+  ...
+# Subtest: 明确退出期间旧请求401先清会话，退出成功仍递增草稿清理版本
+ok 193 - 明确退出期间旧请求401先清会话，退出成功仍递增草稿清理版本
+  ---
+  duration_ms: 1.6443
+  type: 'test'
+  ...
+# Subtest: 旧A保存结束不能清除B正在保存的busy
+ok 194 - 旧A保存结束不能清除B正在保存的busy
+  ---
+  duration_ms: 3.2422
+  type: 'test'
+  ...
+# Subtest: 富文本图片地址解码HTML实体后可作为微信网络地址使用
+ok 195 - 富文本图片地址解码HTML实体后可作为微信网络地址使用
+  ---
+  duration_ms: 1.5916
+  type: 'test'
+  ...
+# Subtest: 只适配图片地址，不解码正文中的HTML文本
+ok 196 - 只适配图片地址，不解码正文中的HTML文本
+  ---
+  duration_ms: 0.355
+  type: 'test'
+  ...
+# Subtest: 正文图片使用响应式宽度且保留永久编号
+ok 197 - 正文图片使用响应式宽度且保留永久编号
+  ---
+  duration_ms: 0.1812
+  type: 'test'
+  ...
+# Subtest: 过期、损坏及管理员会话不作为小程序用户身份
+ok 198 - 过期、损坏及管理员会话不作为小程序用户身份
+  ---
+  duration_ms: 3.0973
+  type: 'test'
+  ...
+# Subtest: 游客浏览不携带凭证，用户请求携带当前凭证
+ok 199 - 游客浏览不携带凭证，用户请求携带当前凭证
+  ---
+  duration_ms: 0.9997
+  type: 'test'
+  ...
+# Subtest: 微信登录仅提交code，成功后保存用户会话
+ok 200 - 微信登录仅提交code，成功后保存用户会话
+  ---
+  duration_ms: 0.7332
+  type: 'test'
+  ...
+# Subtest: 业务401清理当前失效身份，媒体链接过期保留身份
+ok 201 - 业务401清理当前失效身份，媒体链接过期保留身份
+  ---
+  duration_ms: 0.4818
+  type: 'test'
+  ...
+# Subtest: 旧请求401不会抹掉用户刚建立的新会话
+ok 202 - 旧请求401不会抹掉用户刚建立的新会话
+  ---
+  duration_ms: 0.4768
+  type: 'test'
+  ...
+# Subtest: 角色拒绝保留会话，账号停用清理当前会话
+ok 203 - 角色拒绝保留会话，账号停用清理当前会话
+  ---
+  duration_ms: 0.4142
+  type: 'test'
+  ...
+# Subtest: 头像上传携带用户身份并解析wx.uploadFile字符串响应
+ok 204 - 头像上传携带用户身份并解析wx.uploadFile字符串响应
+  ---
+  duration_ms: 0.6717
+  type: 'test'
+  ...
+# Subtest: 登录凭证被微信拒绝时保留之前有效会话
+ok 205 - 登录凭证被微信拒绝时保留之前有效会话
+  ---
+  duration_ms: 0.3814
+  type: 'test'
+  ...
+# Subtest: 微信成功回调没有有效code时不调用后端、不覆盖现有会话
+ok 206 - 微信成功回调没有有效code时不调用后端、不覆盖现有会话
+  ---
+  duration_ms: 0.6802
+  type: 'test'
+  ...
+# Subtest: 真机缺少code时提供重进小程序提示，兼容旧基础库环境判断
+ok 207 - 真机缺少code时提供重进小程序提示，兼容旧基础库环境判断
+  ---
+  duration_ms: 0.2213
+  type: 'test'
+  ...
+# Subtest: 微信超时、取消和调用失败分别提示，不泄露微信原始错误内容
+ok 208 - 微信超时、取消和调用失败分别提示，不泄露微信原始错误内容
+  ---
+  duration_ms: 1.3008
+  type: 'test'
+  ...
+# Subtest: 离开登录页后才取得微信code，不调用后端且保留已有身份
+ok 209 - 离开登录页后才取得微信code，不调用后端且保留已有身份
+  ---
+  duration_ms: 0.2214
+  type: 'test'
+  ...
+# Subtest: 离开登录页后才收到后端成功，只撤销迟到的新会话
+ok 210 - 离开登录页后才收到后端成功，只撤销迟到的新会话
+  ---
+  duration_ms: 0.307
+  type: 'test'
+  ...
+# Subtest: 无HTTP响应的网络错误不伪造requestId，不清除有效身份
+ok 211 - 无HTTP响应的网络错误不伪造requestId，不清除有效身份
+  ---
+  duration_ms: 0.2007
+  type: 'test'
+  ...
+1..211
+# tests 220
+# suites 0
+# pass 220
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 395.4324

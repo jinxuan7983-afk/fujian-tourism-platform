@@ -1,0 +1,638 @@
+{
+  "runId": "20261108T011329+0800-dc5a2ff5",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+  "events": [
+    {
+      "kind": "longMediaPrepared",
+      "at": "2026-11-08T01:14:10.641727+08:00",
+      "monotonic": 17676.781,
+      "cases": {
+        "A": {
+          "case": "A",
+          "spotId": "3",
+          "audioId": "2",
+          "assetId": "3",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246
+        },
+        "B": {
+          "case": "B",
+          "spotId": "3",
+          "audioId": "3",
+          "assetId": "4",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246
+        },
+        "C": {
+          "case": "C",
+          "spotId": "3",
+          "audioId": "4",
+          "assetId": "5",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246
+        }
+      },
+      "media": {
+        "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+        "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+        "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e",
+        "durationSeconds": 1200,
+        "bytes": 15376246,
+        "boxes": [
+          {
+            "type": "ftyp",
+            "offset": 0,
+            "size": 28
+          },
+          {
+            "type": "moov",
+            "offset": 28,
+            "size": 113471
+          },
+          {
+            "type": "free",
+            "offset": 113499,
+            "size": 8
+          },
+          {
+            "type": "mdat",
+            "offset": 113507,
+            "size": 15262739
+          }
+        ],
+        "encodeExitCode": 0,
+        "fullDecodeExitCode": 0
+      }
+    },
+    {
+      "kind": "ready",
+      "at": "2026-11-08T01:14:10.856568+08:00",
+      "monotonic": 17677.0,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261108T011329+0800-dc5a2ff5\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261108T011329+0800-dc5a2ff5"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261108T011329+0800-dc5a2ff5\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261108T011329+0800-dc5a2ff5"
+        }
+      },
+      "longAudio": {
+        "case": "A",
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 1200,
+        "fileBytes": 15376246,
+        "cases": {
+          "A": {
+            "case": "A",
+            "spotId": "3",
+            "audioId": "2",
+            "assetId": "3",
+            "durationSeconds": 1200,
+            "fileBytes": 15376246
+          },
+          "B": {
+            "case": "B",
+            "spotId": "3",
+            "audioId": "3",
+            "assetId": "4",
+            "durationSeconds": 1200,
+            "fileBytes": 15376246
+          },
+          "C": {
+            "case": "C",
+            "spotId": "3",
+            "audioId": "4",
+            "assetId": "5",
+            "durationSeconds": 1200,
+            "fileBytes": 15376246
+          }
+        }
+      },
+      "dbPort": 8976
+    },
+    {
+      "kind": "longListResponse",
+      "at": "2026-11-08T01:15:16.577677+08:00",
+      "monotonic": 17742.718,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bodyBytes": 1235,
+      "contentRange": null,
+      "contentLength": null,
+      "contentType": "application/json",
+      "injected": false,
+      "mode": "live",
+      "listCount": 3,
+      "audioIds": [
+        "2",
+        "3",
+        "4"
+      ],
+      "descriptors": [
+        {
+          "audioId": "2",
+          "assetId": "3",
+          "expiresAtEpoch": 1794072316,
+          "signedPathSha256": "d1b388e1c15a3fde4c70ab90db45894f3200f8ccaa386b29bf1f558ab0e3e064"
+        },
+        {
+          "audioId": "3",
+          "assetId": "4",
+          "expiresAtEpoch": 1794072316,
+          "signedPathSha256": "ac71bfa9563b6bcd0071195a895d9269239af3eca3f2ba816900bbb7c4a6ead3"
+        },
+        {
+          "audioId": "4",
+          "assetId": "5",
+          "expiresAtEpoch": 1794072316,
+          "signedPathSha256": "61fe53f26730c0af35f63b86cc94b46e20d82e5c2b7b7c3e883235381efd2803"
+        }
+      ],
+      "requestId": "21c7edbe4fda4b4c9263fae43b9bd80f",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794071716.5594044,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:15:16.579677+08:00",
+      "monotonic": 17742.718,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bytesSent": 1235,
+      "bodyBytes": 1235,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "21c7edbe4fda4b4c9263fae43b9bd80f",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794071716.5594044,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longAudioRequest",
+      "at": "2026-11-08T01:15:20.068163+08:00",
+      "monotonic": 17746.218,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bodyBytes": 15376246,
+      "contentRange": null,
+      "contentLength": "15376246",
+      "contentType": "audio/mp4",
+      "injected": false,
+      "requestId": "9519d902e9584c07a5b29f21d8efc34b",
+      "case": "A",
+      "method": "GET",
+      "requestAtEpoch": 1794071719.9877698,
+      "signedPathSha256": "d1b388e1c15a3fde4c70ab90db45894f3200f8ccaa386b29bf1f558ab0e3e064",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:15:20.101521+08:00",
+      "monotonic": 17746.25,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bytesSent": 15376246,
+      "bodyBytes": 15376246,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "9519d902e9584c07a5b29f21d8efc34b",
+      "case": "A",
+      "method": "GET",
+      "requestAtEpoch": 1794071719.9877698,
+      "signedPathSha256": "d1b388e1c15a3fde4c70ab90db45894f3200f8ccaa386b29bf1f558ab0e3e064",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longAudioRequest",
+      "at": "2026-11-08T01:25:34.951198+08:00",
+      "monotonic": 18361.093,
+      "upstreamStatus": 401,
+      "downstreamStatus": 401,
+      "bodyBytes": 213,
+      "contentRange": null,
+      "contentLength": null,
+      "contentType": "application/json",
+      "injected": false,
+      "code": "MEDIA_LINK_EXPIRED",
+      "requestId": "73edf2c643184eeeb4b72b452df54f49",
+      "case": "B",
+      "method": "GET",
+      "requestAtEpoch": 1794072334.9380744,
+      "signedPathSha256": "ac71bfa9563b6bcd0071195a895d9269239af3eca3f2ba816900bbb7c4a6ead3",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longExpiredResponseDelay",
+      "at": "2026-11-08T01:25:34.952739+08:00",
+      "monotonic": 18361.093,
+      "delaySeconds": 3,
+      "upstreamStatus": 401,
+      "code": "MEDIA_LINK_EXPIRED",
+      "requestId": "73edf2c643184eeeb4b72b452df54f49",
+      "case": "B",
+      "method": "GET",
+      "requestAtEpoch": 1794072334.9380744,
+      "signedPathSha256": "ac71bfa9563b6bcd0071195a895d9269239af3eca3f2ba816900bbb7c4a6ead3",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:37.958088+08:00",
+      "monotonic": 18364.109,
+      "upstreamStatus": 401,
+      "downstreamStatus": 401,
+      "bytesSent": 213,
+      "bodyBytes": 213,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "73edf2c643184eeeb4b72b452df54f49",
+      "case": "B",
+      "method": "GET",
+      "requestAtEpoch": 1794072334.9380744,
+      "signedPathSha256": "ac71bfa9563b6bcd0071195a895d9269239af3eca3f2ba816900bbb7c4a6ead3",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longListResponse",
+      "at": "2026-11-08T01:25:37.983135+08:00",
+      "monotonic": 18364.125,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bodyBytes": 1233,
+      "contentRange": null,
+      "contentLength": null,
+      "contentType": "application/json",
+      "injected": false,
+      "mode": "live",
+      "listCount": 3,
+      "audioIds": [
+        "2",
+        "3",
+        "4"
+      ],
+      "descriptors": [
+        {
+          "audioId": "2",
+          "assetId": "3",
+          "expiresAtEpoch": 1794072937,
+          "signedPathSha256": "74f554c6ac190d5a6ac31c9c2def5cc2b066774635d0a051f97c9f951c7e75ab"
+        },
+        {
+          "audioId": "3",
+          "assetId": "4",
+          "expiresAtEpoch": 1794072937,
+          "signedPathSha256": "26ff07c1203e1bfe94ff5ebd608e3398f72b914f69af2d6397940eaf0710f1d7"
+        },
+        {
+          "audioId": "4",
+          "assetId": "5",
+          "expiresAtEpoch": 1794072937,
+          "signedPathSha256": "79f772dbc8a775eba4c482cae0697ff4af5ed7aca654182c2d9dcf67c3f04540"
+        }
+      ],
+      "requestId": "8477f8cbf88f448ea6787b9fddd34391",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794072337.9704626,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:37.984135+08:00",
+      "monotonic": 18364.125,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bytesSent": 1233,
+      "bodyBytes": 1233,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "8477f8cbf88f448ea6787b9fddd34391",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794072337.9704626,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longAudioRequest",
+      "at": "2026-11-08T01:25:38.081935+08:00",
+      "monotonic": 18364.234,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bodyBytes": 15376246,
+      "contentRange": null,
+      "contentLength": "15376246",
+      "contentType": "audio/mp4",
+      "injected": false,
+      "requestId": "cf51c2c51a2a4bf9b9d1cb263ccfe0bc",
+      "case": "B",
+      "method": "GET",
+      "requestAtEpoch": 1794072337.9927478,
+      "signedPathSha256": "26ff07c1203e1bfe94ff5ebd608e3398f72b914f69af2d6397940eaf0710f1d7",
+      "range": null,
+      "expiresAtEpoch": 1794072937
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:38.104672+08:00",
+      "monotonic": 18364.25,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bytesSent": 15376246,
+      "bodyBytes": 15376246,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "cf51c2c51a2a4bf9b9d1cb263ccfe0bc",
+      "case": "B",
+      "method": "GET",
+      "requestAtEpoch": 1794072337.9927478,
+      "signedPathSha256": "26ff07c1203e1bfe94ff5ebd608e3398f72b914f69af2d6397940eaf0710f1d7",
+      "range": null,
+      "expiresAtEpoch": 1794072937
+    },
+    {
+      "kind": "longAudioRequest",
+      "at": "2026-11-08T01:25:45.563364+08:00",
+      "monotonic": 18371.703,
+      "upstreamStatus": 401,
+      "downstreamStatus": 401,
+      "bodyBytes": 213,
+      "contentRange": null,
+      "contentLength": null,
+      "contentType": "application/json",
+      "injected": false,
+      "code": "MEDIA_LINK_EXPIRED",
+      "requestId": "bc8c21cf33924e7e99850d701e6163c1",
+      "case": "C",
+      "method": "GET",
+      "requestAtEpoch": 1794072345.5449991,
+      "signedPathSha256": "61fe53f26730c0af35f63b86cc94b46e20d82e5c2b7b7c3e883235381efd2803",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longExpiredResponseDelay",
+      "at": "2026-11-08T01:25:45.576492+08:00",
+      "monotonic": 18371.718,
+      "delaySeconds": 3,
+      "upstreamStatus": 401,
+      "code": "MEDIA_LINK_EXPIRED",
+      "requestId": "bc8c21cf33924e7e99850d701e6163c1",
+      "case": "C",
+      "method": "GET",
+      "requestAtEpoch": 1794072345.5449991,
+      "signedPathSha256": "61fe53f26730c0af35f63b86cc94b46e20d82e5c2b7b7c3e883235381efd2803",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:48.581540+08:00",
+      "monotonic": 18374.734,
+      "upstreamStatus": 401,
+      "downstreamStatus": 401,
+      "bytesSent": 213,
+      "bodyBytes": 213,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "bc8c21cf33924e7e99850d701e6163c1",
+      "case": "C",
+      "method": "GET",
+      "requestAtEpoch": 1794072345.5449991,
+      "signedPathSha256": "61fe53f26730c0af35f63b86cc94b46e20d82e5c2b7b7c3e883235381efd2803",
+      "range": null,
+      "expiresAtEpoch": 1794072316
+    },
+    {
+      "kind": "longListResponse",
+      "at": "2026-11-08T01:25:48.593556+08:00",
+      "monotonic": 18374.734,
+      "upstreamStatus": null,
+      "downstreamStatus": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "mode": "injected_once_503",
+      "injected": true,
+      "bodyBytes": 180,
+      "requestId": "905949de418246e1841307247567c908",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794072348.5882044,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:48.596575+08:00",
+      "monotonic": 18374.734,
+      "upstreamStatus": null,
+      "downstreamStatus": 503,
+      "bodyBytes": 180,
+      "bytesSent": 180,
+      "completeBodyHandedToSocket": true,
+      "injected": true,
+      "stopRequested": false,
+      "requestId": "905949de418246e1841307247567c908",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794072348.5882044,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longListResponse",
+      "at": "2026-11-08T01:25:49.612399+08:00",
+      "monotonic": 18375.75,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bodyBytes": 1234,
+      "contentRange": null,
+      "contentLength": null,
+      "contentType": "application/json",
+      "injected": false,
+      "mode": "live",
+      "listCount": 3,
+      "audioIds": [
+        "2",
+        "3",
+        "4"
+      ],
+      "descriptors": [
+        {
+          "audioId": "2",
+          "assetId": "3",
+          "expiresAtEpoch": 1794072949,
+          "signedPathSha256": "781e13868b5b894d002cd13a46f381c4df9958358660184e2e8bb249ae5901d1"
+        },
+        {
+          "audioId": "3",
+          "assetId": "4",
+          "expiresAtEpoch": 1794072949,
+          "signedPathSha256": "af2f26f16b5460b449bac3e519f8451c0e137b4e8e350bce9c94959e62edcf21"
+        },
+        {
+          "audioId": "4",
+          "assetId": "5",
+          "expiresAtEpoch": 1794072949,
+          "signedPathSha256": "3106d6b172fd1209fefbfb996816bed4ed93f3fae22131aa74d40cae0f33974b"
+        }
+      ],
+      "requestId": "f6c7bf5284ef4f298956b7e3fb147b3e",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794072349.5967932,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:49.614610+08:00",
+      "monotonic": 18375.765,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bytesSent": 1234,
+      "bodyBytes": 1234,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "f6c7bf5284ef4f298956b7e3fb147b3e",
+      "case": "LIST",
+      "method": "GET",
+      "requestAtEpoch": 1794072349.5967932,
+      "signedPathSha256": "d65154dc4356fb10333d1addc25e10aad57537e7efc2ec27aeef053d70cca09b",
+      "range": null
+    },
+    {
+      "kind": "longAudioRequest",
+      "at": "2026-11-08T01:25:49.716928+08:00",
+      "monotonic": 18375.859,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bodyBytes": 15376246,
+      "contentRange": null,
+      "contentLength": "15376246",
+      "contentType": "audio/mp4",
+      "injected": false,
+      "requestId": "35e1cb7f15fc4cfa91dc1f069c6fcf04",
+      "case": "C",
+      "method": "GET",
+      "requestAtEpoch": 1794072349.6432612,
+      "signedPathSha256": "3106d6b172fd1209fefbfb996816bed4ed93f3fae22131aa74d40cae0f33974b",
+      "range": null,
+      "expiresAtEpoch": 1794072949
+    },
+    {
+      "kind": "longResponseEnded",
+      "at": "2026-11-08T01:25:49.754709+08:00",
+      "monotonic": 18375.906,
+      "upstreamStatus": 200,
+      "downstreamStatus": 200,
+      "bytesSent": 15376246,
+      "bodyBytes": 15376246,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false,
+      "injected": false,
+      "requestId": "35e1cb7f15fc4cfa91dc1f069c6fcf04",
+      "case": "C",
+      "method": "GET",
+      "requestAtEpoch": 1794072349.6432612,
+      "signedPathSha256": "3106d6b172fd1209fefbfb996816bed4ed93f3fae22131aa74d40cae0f33974b",
+      "range": null,
+      "expiresAtEpoch": 1794072949
+    }
+  ],
+  "checks": [],
+  "longCases": {
+    "A": {
+      "case": "A",
+      "spotId": "3",
+      "audioId": "2",
+      "assetId": "3",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246
+    },
+    "B": {
+      "case": "B",
+      "spotId": "3",
+      "audioId": "3",
+      "assetId": "4",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246
+    },
+    "C": {
+      "case": "C",
+      "spotId": "3",
+      "audioId": "4",
+      "assetId": "5",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246
+    }
+  },
+  "longEntrypointSha256": "6b4c6d909d56d2920bafd05b684fb471c0e3ff67efd09f2b72de5f32eb0eb60a",
+  "sourceFiles": {
+    "tests/tc31_long_runtime.py": "6b4c6d909d56d2920bafd05b684fb471c0e3ff67efd09f2b72de5f32eb0eb60a",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "scripts/demo_environment.py": "8148967612715879240a965a1d336cab1a1bd448829d98369074f37e4b070a52",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "miniprogram/components/audio-panel/index.js": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b"
+  },
+  "longFixtureScope": "full-speed natural expiry; optional one-shot explicitly injected list503",
+  "media": {
+    "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+    "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e",
+    "durationSeconds": 1200,
+    "bytes": 15376246,
+    "boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "size": 28
+      },
+      {
+        "type": "moov",
+        "offset": 28,
+        "size": 113471
+      },
+      {
+        "type": "free",
+        "offset": 113499,
+        "size": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 113507,
+        "size": 15262739
+      }
+    ],
+    "encodeExitCode": 0,
+    "fullDecodeExitCode": 0
+  }
+}

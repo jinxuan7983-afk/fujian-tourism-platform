@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-26T07:37:25.531Z",
+  "runId": "20261026T153722+0800-6d19c436",
+  "variant": "fixed-map",
+  "complete": false,
+  "scope": "SDK-rendered production map with fictional controlled HTTP responses; not provider, GPS or phone acceptance",
+  "sourceFiles": {
+    "tests/map_route_race.cjs": "3e67863a29a248f82d802717737c86f6a7f8728525456d93712f7fe652e0cd95",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+    "miniprogram/pages/map/index.wxml": "8195c53c63f9140801e023508ef0c3479b64efe7a40a30a3ad820db549ac5ceb",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4",
+    "miniprogram/utils/map.js": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe",
+    "miniprogram/pages/map/index.wxss": "55abbe9c1a8670791e488cba208a4b781b090f537fdd3b6b5e1f4acfc21e77fd",
+    "miniprogram/assets/brand/marker.png": "5cbac4af26803e3d8fb0d8f8c43606c90d8c26d6ccbfbce3f05311b5cc300711"
+  },
+  "checks": [
+    {
+      "name": "官方CLI打开本轮副本",
+      "passed": true
+    }
+  ],
+  "requests": [],
+  "screenshots": [],
+  "externalRouteProviderRequests": 0,
+  "loginCalls": 0,
+  "databaseCalls": 0,
+  "mapInputMethod": "official SDK Element.trigger tap with fixed fictional coordinates; selection/buttons use Element.tap",
+  "httpPort": 2467,
+  "automationPort": 2468,
+  "privateCopyFiles": {
+    "app.js": "7243978f867df8475a8e567ebd48618293facf994367841093df2c5e48ecb702",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "project.config.json": "9ca1433c49ab1d15a38c3da9bf45f345029ca2c49393b1db08d52116c475c434",
+    "utils/session.js": "2777b4ae5adad04ebc5697d2b5beef50b0d4eacf671bb89596f2eaaef544cf6f",
+    "utils/api.js": "227c0e8a8fe2171068bda0ac958e5821f5638f467044cf1235320b2efbce7466",
+    "pages/map/index.js": "9b5aa3ed70fffc49b2c955ce6508e8563b15bde49b155b4ef80d32c4a84e435d",
+    "pages/map/index.wxml": "8195c53c63f9140801e023508ef0c3479b64efe7a40a30a3ad820db549ac5ceb"
+  },
+  "failure": {
+    "name": "Error",
+    "message": "timeout waiting for automator response"
+  },
+  "ownedTestWindowClosed": false,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-26T07:37:39.881Z"
+}

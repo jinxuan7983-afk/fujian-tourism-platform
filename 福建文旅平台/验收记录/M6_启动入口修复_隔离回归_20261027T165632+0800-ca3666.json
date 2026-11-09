@@ -1,0 +1,22 @@
+{
+  "runId": "20261027T165632+0800-ca3666",
+  "scope": "fresh owned MySQL on random port and ASCII datadir; main read-only",
+  "complete": false,
+  "checks": [
+    {
+      "name": "主库配置和完整媒体保持",
+      "passed": true
+    }
+  ],
+  "sourceFiles": {
+    "scripts/Start-Database.ps1": "ae464f34b3bf819a6844e2a111d662d9f3e9891597f795b049588b6a533953e6",
+    "scripts/Stop-Database.ps1": "48b91c3cfccdead54e0770eb01132a2b0a7ca1768cd560304240c4f3ecb1d242",
+    "scripts/Database-Identity.ps1": "f08dd6eab3091aa765595b3bd0c49bc80797a48e3df4d7d3d5a446a85783b8ec",
+    "scripts/Database-Location.ps1": "3424a8ffd9e942c6d5d847e7556cbb6e2b6548b33ff61f8f22f2e31a5eb9cb45",
+    "tests/startup_database_regression.py": "9daee74aeac20d7b911f373e659984aaaf8cc8487d574f5080b1846d5eae5a9a",
+    "tests/startup_database_ownership.ps1": "958442a1ff9948ef48a0a78747ad8bf6ce3cd54357ca574658f5eb1f9a81ff07"
+  },
+  "failureType": "UnicodeDecodeError",
+  "failure": "'utf-8' codec can't decode byte 0xca in position 89: invalid continuation byte",
+  "sourceFilesUnchanged": true
+}

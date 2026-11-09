@@ -1,0 +1,61 @@
+{
+  "runId": "20261028T183138+0800-04da1844",
+  "at": "2026-10-28T10:31:57.294Z",
+  "scope": "Official SDK production author editor; fictional HTTP fixture author, not real WeChat identity, production backend or physical phone",
+  "complete": false,
+  "checks": [
+    {
+      "name": "官方CLI打开本轮隔离副本",
+      "passed": true
+    }
+  ],
+  "requests": [],
+  "samples": [],
+  "screenshots": [],
+  "sourceFiles": {
+    "tests/note_author_native.cjs": "4c281e2414415252cfb0bd52a2862e1e4bf7df30784e3c07e85d0dbc82d0b704",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/pages/community/edit.js": "0fbe8d679537aa5daff6982441c1cfbf082810c0df284505521ed43dd6a30736",
+    "miniprogram/pages/community/edit.wxml": "b5aaf755e107a6bd987d9d3fa219e749a4441119f316f271f70069dc0d797f9d",
+    "miniprogram/pages/community/edit.json": "9906342e6a96f8fb140456dfa97d150c618be3085c0c7ac4e5405d34901bedd8",
+    "miniprogram/pages/community/edit.wxss": "38f2402f9fa81a1205f3a5880bdad276a6b528c2c81c6874b01f1089a8d8760f",
+    "miniprogram/pages/community/mine.js": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3",
+    "miniprogram/pages/community/mine.wxml": "6a4e4ea83fbdde866f94b2be4e1c729f390f350344a749cf8c0a5827a0101e19",
+    "miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "miniprogram/utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9"
+  },
+  "httpPort": 1753,
+  "automationPort": 1754,
+  "projectName": "note-author-20261028T183138+0800-04da1844",
+  "privateCopyFiles": {
+    "app.js": "a387e151fb6ac2e03cd03d04fc3b04a86b9a83ae1d3c4083f95aa6593e160213",
+    "app.json": "6256ff898a4dd110a1af1582d2231e90e82cd3add2fe7d13fe1362d37808cbfd",
+    "project.config.json": "f62de320aa778bd29dfc0b5822510553808b29e14e0c539d4f628afabb54bb14",
+    "utils/api.js": "535ec4014534edcd86fae5ec6f45842af19fdc3abeca0273de57fb7c3841983f",
+    "utils/session.js": "ee1d1e27d76bc25f5f1b0295f034f1e6dd5c341c39642729cf7349c1ef9dc554",
+    "pages/community/edit.js": "0fbe8d679537aa5daff6982441c1cfbf082810c0df284505521ed43dd6a30736",
+    "pages/community/edit.wxml": "b5aaf755e107a6bd987d9d3fa219e749a4441119f316f271f70069dc0d797f9d",
+    "pages/community/edit.json": "9906342e6a96f8fb140456dfa97d150c618be3085c0c7ac4e5405d34901bedd8",
+    "pages/community/edit.wxss": "38f2402f9fa81a1205f3a5880bdad276a6b528c2c81c6874b01f1089a8d8760f",
+    "pages/community/mine.js": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3",
+    "pages/community/mine.wxml": "6a4e4ea83fbdde866f94b2be4e1c729f390f350344a749cf8c0a5827a0101e19",
+    "utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9",
+    "pages/note-fixture/index.js": "8c914f8049f0347d29f5982cfdc82b1c9119e3448d93911bb3fb94817ebe539c",
+    "pages/note-fixture/index.wxml": "3888eed4d2ba17a8beb41f4cdfa4ead5e4ecb17a67a8f50932007318474414f3",
+    "pages/note-fixture/index.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "failure": {
+    "name": "Error",
+    "message": "timeout waiting for automator response"
+  },
+  "ownedWindowClosed": false,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-28T10:32:19.347Z"
+}

@@ -1,0 +1,4932 @@
+{
+  "at" : "2026-10-21T16:17:13.579064500+08:00",
+  "scope" : "Spring MockMvc + fresh isolated real MySQL; WeChatGateway stub and local Tencent HTTP stub; not live external services or real device",
+  "designSha256" : "dc34f947e738563ef498ca3804042b09612dce37e707223c428b73de2f4f16e6",
+  "endpoints" : 106,
+  "failedChecks" : 15,
+  "complete" : false,
+  "items" : [ {
+    "id" : "U01",
+    "method" : "POST",
+    "path" : "/api/v1/auth/wechat",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "result" : "N/A",
+      "reason" : "公开登录入口接受凭证字段，旧Bearer不作为登录前提"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "用户和管理员分别通过各自登录入口建立身份"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "接口没有可选择的他人私有对象参数"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "LOGIN",
+    "responseShape" : "session",
+    "handler" : "WechatUserController#login"
+  }, {
+    "id" : "U02",
+    "method" : "GET",
+    "path" : "/api/v1/me",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "身份从会话派生，另一用户只读取或修改自己",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "result" : "N/A",
+      "reason" : "此接口无业务请求字段，未知查询参数不构成约定的校验失败"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "profile",
+    "handler" : "WechatUserController#me"
+  }, {
+    "id" : "U03",
+    "method" : "PATCH",
+    "path" : "/api/v1/me",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "身份从会话派生，另一用户只读取或修改自己",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "profile",
+    "handler" : "WechatUserController#update"
+  }, {
+    "id" : "U04",
+    "method" : "POST",
+    "path" : "/api/v1/auth/logout",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "接口没有可选择的他人私有对象参数"
+    }, {
+      "axis" : "validation",
+      "result" : "N/A",
+      "reason" : "此接口无业务请求字段，未知查询参数不构成约定的校验失败"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "ack",
+    "handler" : "WechatUserController#logout"
+  }, {
+    "id" : "U05",
+    "method" : "GET",
+    "path" : "/api/v1/categories",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "result" : "N/A",
+      "reason" : "此接口无业务请求字段，未知查询参数不构成约定的校验失败"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "array",
+    "handler" : "CatalogController#categories"
+  }, {
+    "id" : "U06",
+    "method" : "GET",
+    "path" : "/api/v1/spots",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "page",
+    "handler" : "CatalogController#spots"
+  }, {
+    "id" : "U07",
+    "method" : "GET",
+    "path" : "/api/v1/spots/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "id",
+    "handler" : "CatalogController#spot"
+  }, {
+    "id" : "U08",
+    "method" : "GET",
+    "path" : "/api/v1/articles",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "page",
+    "handler" : "ContentController#list"
+  }, {
+    "id" : "U09",
+    "method" : "GET",
+    "path" : "/api/v1/articles/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "id",
+    "handler" : "ContentController#detail"
+  }, {
+    "id" : "U10",
+    "method" : "GET",
+    "path" : "/api/v1/activities",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "page",
+    "handler" : "ContentController#list"
+  }, {
+    "id" : "U11",
+    "method" : "GET",
+    "path" : "/api/v1/activities/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "id",
+    "handler" : "ContentController#detail"
+  }, {
+    "id" : "U12",
+    "method" : "GET",
+    "path" : "/api/v1/map/spots",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "map",
+    "handler" : "MapController#spots"
+  }, {
+    "id" : "U13",
+    "method" : "GET",
+    "path" : "/api/v1/routes",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "route",
+    "handler" : "MapController#route"
+  }, {
+    "id" : "U14",
+    "method" : "GET",
+    "path" : "/api/v1/spots/{id}/audios",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "array",
+    "handler" : "AudioController#published"
+  }, {
+    "id" : "U15",
+    "method" : "GET",
+    "path" : "/api/v1/hotels",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "page",
+    "handler" : "HotelController#list"
+  }, {
+    "id" : "U16",
+    "method" : "GET",
+    "path" : "/api/v1/hotels/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "id",
+    "handler" : "HotelController#detail"
+  }, {
+    "id" : "U17",
+    "method" : "GET",
+    "path" : "/api/v1/spots/{id}/tickets",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "array",
+    "handler" : "BookingController#products"
+  }, {
+    "id" : "U18",
+    "method" : "GET",
+    "path" : "/api/v1/tickets/{id}/calendar",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "array",
+    "handler" : "BookingController#calendar"
+  }, {
+    "id" : "U19",
+    "method" : "GET",
+    "path" : "/api/v1/room-types/{id}/availability",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "availability",
+    "handler" : "HotelController#availability"
+  }, {
+    "id" : "U20",
+    "method" : "POST",
+    "path" : "/api/v1/orders",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "拒绝请求体伪造userId",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "order",
+    "handler" : "BookingController#order"
+  }, {
+    "id" : "U21",
+    "method" : "GET",
+    "path" : "/api/v1/me/orders",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "额外userId查询参数不扩大本人列表",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "page",
+    "handler" : "BookingController#mine"
+  }, {
+    "id" : "U22",
+    "method" : "GET",
+    "path" : "/api/v1/me/orders/{orderNo}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "order",
+    "handler" : "BookingController#mine"
+  }, {
+    "id" : "U23",
+    "method" : "POST",
+    "path" : "/api/v1/me/orders/{orderNo}/demo-pay",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "order",
+    "handler" : "BookingController#pay"
+  }, {
+    "id" : "U24",
+    "method" : "POST",
+    "path" : "/api/v1/me/orders/{orderNo}/cancel",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "order",
+    "handler" : "BookingController#cancel"
+  }, {
+    "id" : "U25",
+    "method" : "GET",
+    "path" : "/api/v1/notes",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "page",
+    "handler" : "CommunityController#list"
+  }, {
+    "id" : "U26",
+    "method" : "GET",
+    "path" : "/api/v1/notes/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "id",
+    "handler" : "CommunityController#detail"
+  }, {
+    "id" : "U27",
+    "method" : "GET",
+    "path" : "/api/v1/me/notes",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "额外userId查询参数不扩大本人列表",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "page",
+    "handler" : "CommunityController#mine"
+  }, {
+    "id" : "U28",
+    "method" : "POST",
+    "path" : "/api/v1/me/notes",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "拒绝请求体伪造userId",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "USER",
+    "responseShape" : "id",
+    "handler" : "CommunityController#create"
+  }, {
+    "id" : "U29",
+    "method" : "GET",
+    "path" : "/api/v1/me/notes/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "id",
+    "handler" : "CommunityController#mineDetail"
+  }, {
+    "id" : "U30",
+    "method" : "PUT",
+    "path" : "/api/v1/me/notes/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "id",
+    "handler" : "CommunityController#update"
+  }, {
+    "id" : "U31",
+    "method" : "POST",
+    "path" : "/api/v1/me/notes/{id}/submit",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "id",
+    "handler" : "CommunityController#submit"
+  }, {
+    "id" : "U32",
+    "method" : "DELETE",
+    "path" : "/api/v1/me/notes/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "USER",
+    "responseShape" : "ack",
+    "handler" : "CommunityController#delete"
+  }, {
+    "id" : "U33",
+    "method" : "PUT",
+    "path" : "/api/v1/notes/{id}/like",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开目标可互动，用户归属由当前会话派生，不能指定他人主体"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "like",
+    "handler" : "CommunityController#like"
+  }, {
+    "id" : "U34",
+    "method" : "GET",
+    "path" : "/api/v1/notes/{id}/comments",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "page",
+    "handler" : "CommunityController#comments"
+  }, {
+    "id" : "U35",
+    "method" : "POST",
+    "path" : "/api/v1/notes/{id}/comments",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "拒绝请求体伪造userId",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "id",
+    "handler" : "CommunityController#comment"
+  }, {
+    "id" : "U36",
+    "method" : "GET",
+    "path" : "/api/v1/me/comments",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "额外userId查询参数不扩大本人列表",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "USER",
+    "responseShape" : "page",
+    "handler" : "CommunityController#myComments"
+  }, {
+    "id" : "U37",
+    "method" : "DELETE",
+    "path" : "/api/v1/me/comments/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "USER",
+    "responseShape" : "ack",
+    "handler" : "CommunityController#deleteComment"
+  }, {
+    "id" : "U38",
+    "method" : "PUT",
+    "path" : "/api/v1/me/favorites/{spotId}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开目标可互动，用户归属由当前会话派生，不能指定他人主体"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "favorite",
+    "handler" : "CommunityController#favorite"
+  }, {
+    "id" : "U39",
+    "method" : "GET",
+    "path" : "/api/v1/me/favorites",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "额外userId查询参数不扩大本人列表",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "USER",
+    "responseShape" : "page",
+    "handler" : "CommunityController#favorites"
+  }, {
+    "id" : "U40",
+    "method" : "GET",
+    "path" : "/api/v1/recommendations",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "array",
+    "handler" : "RecommendationController#list"
+  }, {
+    "id" : "U41",
+    "method" : "POST",
+    "path" : "/api/v1/behaviors",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "公开接口无角色限制；正常项匿名请求，可选失效会话仍拒绝"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "公开资源无本人归属限制；可见性由资源发布状态约束"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "PUBLIC",
+    "responseShape" : "behavior",
+    "handler" : "BehaviorController#record"
+  }, {
+    "id" : "C01",
+    "method" : "POST",
+    "path" : "/api/v1/assets",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "C01两类主体均可上传，但purpose白名单不同，参数项用普通用户尝试RESOURCE_IMAGE验证"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "接口没有可选择的他人私有对象参数"
+    }, {
+      "axis" : "validation",
+      "scenario" : "普通用户不可上传管理资源图片",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "BOTH",
+    "responseShape" : "id",
+    "handler" : "MediaController#upload"
+  }, {
+    "id" : "C02",
+    "method" : "GET",
+    "path" : "/api/v1/assets/{id}/access",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "另一有效用户访问本人对象仍为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "私有未引用图片匿名为404",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "SIGNED",
+    "responseShape" : "access",
+    "handler" : "MediaController#access"
+  }, {
+    "id" : "C03",
+    "method" : "GET",
+    "path" : "/api/v1/media/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "scenario" : "签名绑定subject，篡改主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "媒体流以短期签名能力授权，不采用普通业务Token"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "媒体签名篡改拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "SIGNED",
+    "responseShape" : "media",
+    "handler" : "MediaController#read"
+  }, {
+    "id" : "A01",
+    "method" : "POST",
+    "path" : "/api/v1/admin/auth/login",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "result" : "N/A",
+      "reason" : "公开登录入口接受凭证字段，旧Bearer不作为登录前提"
+    }, {
+      "axis" : "role",
+      "result" : "N/A",
+      "reason" : "用户和管理员分别通过各自登录入口建立身份"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "接口没有可选择的他人私有对象参数"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "LOGIN",
+    "responseShape" : "session",
+    "handler" : "AuthController#login"
+  }, {
+    "id" : "A02",
+    "method" : "GET",
+    "path" : "/api/v1/admin/me",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "result" : "N/A",
+      "reason" : "此接口无业务请求字段，未知查询参数不构成约定的校验失败"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "profile",
+    "handler" : "AuthController#me"
+  }, {
+    "id" : "A03",
+    "method" : "POST",
+    "path" : "/api/v1/admin/auth/logout",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "result" : "N/A",
+      "reason" : "此接口无业务请求字段，未知查询参数不构成约定的校验失败"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "ack",
+    "handler" : "AuthController#logout"
+  }, {
+    "id" : "A04",
+    "method" : "POST",
+    "path" : "/api/v1/admin/me/password",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "ack",
+    "handler" : "AuthController#password"
+  }, {
+    "id" : "A05",
+    "method" : "GET",
+    "path" : "/api/v1/admin/categories",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "CatalogController#taxonomy"
+  }, {
+    "id" : "A06",
+    "method" : "POST",
+    "path" : "/api/v1/admin/categories",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#createTaxonomy"
+  }, {
+    "id" : "A07",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/categories/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#updateTaxonomy"
+  }, {
+    "id" : "A08",
+    "method" : "GET",
+    "path" : "/api/v1/admin/tags",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "CatalogController#taxonomy"
+  }, {
+    "id" : "A09",
+    "method" : "POST",
+    "path" : "/api/v1/admin/tags",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#createTaxonomy"
+  }, {
+    "id" : "A10",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/tags/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#updateTaxonomy"
+  }, {
+    "id" : "A11",
+    "method" : "GET",
+    "path" : "/api/v1/admin/spots",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "CatalogController#adminSpots"
+  }, {
+    "id" : "A12",
+    "method" : "GET",
+    "path" : "/api/v1/admin/spots/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#adminSpot"
+  }, {
+    "id" : "A13",
+    "method" : "POST",
+    "path" : "/api/v1/admin/spots",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#create"
+  }, {
+    "id" : "A14",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/spots/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#update"
+  }, {
+    "id" : "A15",
+    "method" : "PATCH",
+    "path" : "/api/v1/admin/spots/{id}/status",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CatalogController#status"
+  }, {
+    "id" : "A16",
+    "method" : "GET",
+    "path" : "/api/v1/admin/spots/{id}/audios",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "AudioController#list"
+  }, {
+    "id" : "A17",
+    "method" : "POST",
+    "path" : "/api/v1/admin/spots/{id}/audios",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "AudioController#create"
+  }, {
+    "id" : "A18",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/audios/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "AudioController#update"
+  }, {
+    "id" : "A19",
+    "method" : "GET",
+    "path" : "/api/v1/admin/tickets",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "BookingController#products"
+  }, {
+    "id" : "A20",
+    "method" : "POST",
+    "path" : "/api/v1/admin/tickets",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "BookingController#create"
+  }, {
+    "id" : "A21",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/tickets/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "BookingController#update"
+  }, {
+    "id" : "A22",
+    "method" : "GET",
+    "path" : "/api/v1/admin/tickets/{id}/calendar",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "BookingController#adminCalendar"
+  }, {
+    "id" : "A23",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/tickets/{id}/calendar",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "BookingController#saveCalendar"
+  }, {
+    "id" : "A24",
+    "method" : "GET",
+    "path" : "/api/v1/admin/hotels",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "HotelController#adminList"
+  }, {
+    "id" : "A25",
+    "method" : "GET",
+    "path" : "/api/v1/admin/hotels/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "HotelController#adminDetail"
+  }, {
+    "id" : "A26",
+    "method" : "POST",
+    "path" : "/api/v1/admin/hotels",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "HotelController#create"
+  }, {
+    "id" : "A27",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/hotels/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "HotelController#update"
+  }, {
+    "id" : "A28",
+    "method" : "PATCH",
+    "path" : "/api/v1/admin/hotels/{id}/status",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "HotelController#status"
+  }, {
+    "id" : "A29",
+    "method" : "GET",
+    "path" : "/api/v1/admin/room-types",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "HotelController#rooms"
+  }, {
+    "id" : "A30",
+    "method" : "POST",
+    "path" : "/api/v1/admin/room-types",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "HotelController#createRoom"
+  }, {
+    "id" : "A31",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/room-types/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "HotelController#updateRoom"
+  }, {
+    "id" : "A32",
+    "method" : "GET",
+    "path" : "/api/v1/admin/room-types/{id}/calendar",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "HotelController#calendar"
+  }, {
+    "id" : "A33",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/room-types/{id}/calendar",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "HotelController#calendar"
+  }, {
+    "id" : "A34",
+    "method" : "GET",
+    "path" : "/api/v1/admin/orders",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "BookingController#all"
+  }, {
+    "id" : "A35",
+    "method" : "GET",
+    "path" : "/api/v1/admin/orders/{orderNo}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "order",
+    "handler" : "BookingController#all"
+  }, {
+    "id" : "A36",
+    "method" : "POST",
+    "path" : "/api/v1/admin/orders/{orderNo}/cancel",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "order",
+    "handler" : "BookingController#cancelAdmin"
+  }, {
+    "id" : "A37",
+    "method" : "POST",
+    "path" : "/api/v1/admin/orders/{orderNo}/complete",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "order",
+    "handler" : "BookingController#complete"
+  }, {
+    "id" : "A38",
+    "method" : "GET",
+    "path" : "/api/v1/admin/users",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "AdminUserController#list"
+  }, {
+    "id" : "A39",
+    "method" : "GET",
+    "path" : "/api/v1/admin/users/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "AdminUserController#detail"
+  }, {
+    "id" : "A40",
+    "method" : "PATCH",
+    "path" : "/api/v1/admin/users/{id}/status",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "AdminUserController#status"
+  }, {
+    "id" : "A41",
+    "method" : "GET",
+    "path" : "/api/v1/admin/articles",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "ContentController#adminList"
+  }, {
+    "id" : "A42",
+    "method" : "GET",
+    "path" : "/api/v1/admin/articles/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#adminDetail"
+  }, {
+    "id" : "A43",
+    "method" : "POST",
+    "path" : "/api/v1/admin/articles",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#createArticle"
+  }, {
+    "id" : "A44",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/articles/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#updateArticle"
+  }, {
+    "id" : "A45",
+    "method" : "PATCH",
+    "path" : "/api/v1/admin/articles/{id}/status",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#status"
+  }, {
+    "id" : "A46",
+    "method" : "GET",
+    "path" : "/api/v1/admin/activities",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "ContentController#adminList"
+  }, {
+    "id" : "A47",
+    "method" : "GET",
+    "path" : "/api/v1/admin/activities/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#adminDetail"
+  }, {
+    "id" : "A48",
+    "method" : "POST",
+    "path" : "/api/v1/admin/activities",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#createActivity"
+  }, {
+    "id" : "A49",
+    "method" : "PUT",
+    "path" : "/api/v1/admin/activities/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#updateActivity"
+  }, {
+    "id" : "A50",
+    "method" : "PATCH",
+    "path" : "/api/v1/admin/activities/{id}/status",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "FAIL",
+      "failure" : "AssertionFailedError"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "ContentController#status"
+  }, {
+    "id" : "A51",
+    "method" : "GET",
+    "path" : "/api/v1/admin/notes",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "CommunityController#adminList"
+  }, {
+    "id" : "A52",
+    "method" : "GET",
+    "path" : "/api/v1/admin/notes/{id}",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CommunityController#adminDetail"
+  }, {
+    "id" : "A53",
+    "method" : "POST",
+    "path" : "/api/v1/admin/notes/{id}/review",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CommunityController#review"
+  }, {
+    "id" : "A54",
+    "method" : "POST",
+    "path" : "/api/v1/admin/notes/{id}/hide",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CommunityController#hide"
+  }, {
+    "id" : "A55",
+    "method" : "GET",
+    "path" : "/api/v1/admin/comments",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "CommunityController#adminComments"
+  }, {
+    "id" : "A56",
+    "method" : "POST",
+    "path" : "/api/v1/admin/comments/{id}/review",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CommunityController#reviewComment"
+  }, {
+    "id" : "A57",
+    "method" : "POST",
+    "path" : "/api/v1/admin/comments/{id}/hide",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "id",
+    "handler" : "CommunityController#hideComment"
+  }, {
+    "id" : "A58",
+    "method" : "GET",
+    "path" : "/api/v1/admin/stats/overview",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "stats",
+    "handler" : "StatsController#overview"
+  }, {
+    "id" : "A59",
+    "method" : "GET",
+    "path" : "/api/v1/admin/stats/orders",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "StatsController#orders"
+  }, {
+    "id" : "A60",
+    "method" : "GET",
+    "path" : "/api/v1/admin/stats/users",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "StatsController#users"
+  }, {
+    "id" : "A61",
+    "method" : "GET",
+    "path" : "/api/v1/admin/stats/hot-spots",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "array",
+    "handler" : "StatsController#hot"
+  }, {
+    "id" : "A62",
+    "method" : "GET",
+    "path" : "/api/v1/admin/operation-logs",
+    "checks" : [ {
+      "axis" : "registration",
+      "scenario" : "设计路径唯一映射到业务控制器",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "未登录拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "role",
+      "scenario" : "另一主体类型拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "伪造Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "过期Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "撤销Token拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "authentication",
+      "scenario" : "停用主体拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "ownership",
+      "result" : "N/A",
+      "reason" : "后台资源由管理员工作区共同维护，无作者专属权限；本人账户接口仅使用当前会话"
+    }, {
+      "axis" : "validation",
+      "scenario" : "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+      "result" : "PASS"
+    }, {
+      "axis" : "normal",
+      "scenario" : "正确主体请求、真实业务效果、DTO与响应包装",
+      "result" : "PASS"
+    } ],
+    "role" : "ADMIN",
+    "responseShape" : "page",
+    "handler" : "StatsController#logs"
+  } ]
+}

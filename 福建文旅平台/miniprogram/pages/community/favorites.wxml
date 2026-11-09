@@ -1,0 +1,17 @@
+<view class="community-page">
+  <text class="eyebrow">MY FAVORITES</text>
+  <view class="community-title">我的收藏</view>
+  <view wx:if="{{!loggedIn}}" class="demo-banner">登录后可以收藏景点，并在推荐中获得更贴近偏好的结果。<button class="booking-primary" bindtap="login">微信登录</button></view>
+  <block wx:else>
+    <view wx:for="{{items}}" wx:key="spotId" class="favorite-card">
+      <image wx:if="{{item.coverUrl}}" src="{{item.coverUrl}}" mode="aspectFill"/>
+      <view class="favorite-main" data-index="{{index}}" bindtap="open"><strong>{{item.name}}</strong><text>{{item.city}} · 收藏于 {{item.favoritedText}}</text><text wx:if="{{!item.available}}" class="pill-status HIDDEN">景点已下架，仅可取消收藏</text></view>
+      <button data-id="{{item.spotId}}" loading="{{busyId === item.spotId}}" disabled="{{!!busyId}}" bindtap="remove">取消收藏</button>
+    </view>
+    <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新加载</button></view>
+    <view wx:if="{{loading}}" class="state-box">正在加载收藏…</view>
+    <view wx:elif="{{!items.length && !error}}" class="empty-community"><view>还没有收藏的景点</view><view>在景点详情点击“收藏”，这里会保留你的福建清单。</view><button class="booking-secondary" bindtap="explore">去探索景点</button></view>
+    <view wx:elif="{{hasMore}}" class="state-box" bindtap="onReachBottom">继续加载</view>
+  </block>
+  <view class="page-footer">山海有约 · 闽地相逢</view>
+</view>

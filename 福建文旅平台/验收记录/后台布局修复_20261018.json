@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-18",
+  "scope": "T12 admin catalog layout",
+  "before": {
+    "windowWidth": 646,
+    "tableViewportWidth": 602,
+    "tableContentWidth": 960,
+    "problem": "右侧固定操作列遮挡窄窗口中的中间字段，整页长列表使横向滚动和分页难以找到"
+  },
+  "changes": [
+    "桌面工作区限制在窗口高度内，列表独立滚动，表头及分页保留在视野内",
+    "宽度不超过960px时使用卡片展示城市、分类、状态、时间及操作",
+    "操作按钮保持一行，长景点名截断或换行，筛选区域使用自适应网格"
+  ],
+  "checks": [
+    { "name": "桌面工作区无整页溢出", "width": 1280, "height": 900, "pass": true },
+    { "name": "表内纵向及横向滚动时表头、操作列、分页位置不变", "width": 966, "height": 724, "scrollTop": 756.98, "scrollLeft": 92.08, "pass": true },
+    { "name": "原窄窗口转换为卡片且页面无横向溢出", "width": 646, "height": 699, "pass": true },
+    { "name": "更窄窗口卡片及操作按钮不越界", "width": 354, "height": 766, "pass": true },
+    { "name": "窄窗口编辑可打开正确景点并取消", "pass": true },
+    { "name": "关键词筛选得到1条，重置恢复19条", "pass": true },
+    { "name": "下一页及上一页切换正常", "pass": true },
+    { "name": "恢复浏览器默认窗口且清除临时尺寸覆盖", "pass": true },
+    { "name": "Vite生产构建", "pass": true, "note": "已有大于500KB的打包提示保留" }
+  ],
+  "screenshot": "后台布局_窄屏修复_20261018.jpg",
+  "businessDataChanged": false
+}

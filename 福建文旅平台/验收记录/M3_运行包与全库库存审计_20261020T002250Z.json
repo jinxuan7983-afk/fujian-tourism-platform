@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-20T00:22:49.892931+00:00",
+  "method": "current packaged localhost service / all-database invariants / actual desktop fixture",
+  "checks": [
+    {
+      "name": "当前本机8081后端和数据库健康",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/auth/login",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "0ccd8c21-9d84-4e0c-8f76-c51df68236ca"
+      }
+    },
+    {
+      "name": "GET /admin/orders/He07d726f02214e809fe93989517c961f",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "94e0066f-0b88-418e-9f5c-1a96368459fb"
+      }
+    },
+    {
+      "name": "桌面实单三晚两间742元，三行释放且事件连续",
+      "passed": true,
+      "detail": {
+        "orderNo": "He07d726f02214e809fe93989517c961f",
+        "amountCents": 74200,
+        "lineCount": 3
+      }
+    },
+    {
+      "name": "GET /me/orders/He07d726f02214e809fe93989517c961f",
+      "passed": false,
+      "detail": {
+        "status": 401,
+        "code": "UNAUTHENTICATED",
+        "requestId": "542204d3-13bd-4957-8b68-1eb884d53ff2"
+      }
+    },
+    {
+      "name": "POST /admin/auth/logout",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "code": "OK",
+        "requestId": "63ef0746-b7b2-49aa-9fb2-3449148cc884"
+      }
+    }
+  ],
+  "failure": "GET /me/orders/He07d726f02214e809fe93989517c961f"
+}

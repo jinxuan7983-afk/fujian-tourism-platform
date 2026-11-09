@@ -1,0 +1,99 @@
+{
+  "at": "2026-11-01T00:54:14.501Z",
+  "runId": "20261101T005414500Z-3b6305",
+  "scope": "Windows WeChat simulator, actual local backend + Tencent routes, fixed public Fuzhou map tap; not physical GPS or Android/iOS; screenshot visual review recorded separately",
+  "complete": false,
+  "visualReviewRequired": true,
+  "driverSha256": "c06c2637cc864aa5e2e38d573837c2af1494310e7e3c90f95a9029abd375a470",
+  "sourceSha256": {
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "miniprogram/pages/map/index.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "miniprogram/pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338",
+    "miniprogram/pages/map/index.wxss": "b5e0d604a4bf5c2b88cfdf497d7815618f418614fa91c8fcc99f842d6adbe5d3"
+  },
+  "checks": [
+    {
+      "name": "official CLI opened private test project",
+      "passed": true
+    },
+    {
+      "name": "production map source and WXML unchanged in test copy",
+      "passed": true
+    },
+    {
+      "name": "actual backend and separate anonymous storage",
+      "passed": true
+    },
+    {
+      "name": "real public scenic markers rendered",
+      "passed": true,
+      "evidence": {
+        "spots": 11,
+        "markers": 11
+      }
+    },
+    {
+      "name": "destination list initially previews six actual controls",
+      "passed": true
+    },
+    {
+      "name": "full destination list expands through its button",
+      "passed": true
+    },
+    {
+      "name": "destination list collapses to six controls",
+      "passed": true
+    },
+    {
+      "name": "actual public dataset has a category with more than six searchable matches",
+      "passed": false,
+      "evidence": {
+        "categories": [
+          {
+            "name": "自然风光",
+            "count": 5
+          },
+          {
+            "name": "历史人文",
+            "count": 5
+          },
+          {
+            "name": "自然风光",
+            "count": 5
+          },
+          {
+            "name": "非遗文化",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "routes": [],
+  "screenshots": [],
+  "loginCalls": 0,
+  "gpsCalls": 0,
+  "routeButtonTaps": 0,
+  "privateCopySha256": {
+    "app.js": "540a0911729cfd277813a36be670c38cf8ad9fc2d029ceb833748091632935b2",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "utils/session.js": "803fed186efc96494f01648b85be7a70797977b60a50852e838957360f95f32f",
+    "project.config.json": "fc5de1264e953f5f5ab87a67d819bdcfed0e02411975d107a8476de77a15bcf0",
+    "pages/map/index.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338"
+  },
+  "automationPort": 7739,
+  "SDKVersion": "3.17.5",
+  "failure": {
+    "name": "Error",
+    "message": "actual public dataset has a category with more than six searchable matches"
+  },
+  "ownedTestWindowClosed": true,
+  "productionSourcesUnchanged": true,
+  "finishedAt": "2026-11-01T00:54:31.895Z"
+}

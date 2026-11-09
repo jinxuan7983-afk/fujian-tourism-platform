@@ -1,0 +1,195 @@
+{
+  "at": "2026-10-25T21:09:42.056381+08:00",
+  "runId": "20261025T205644+0800-0c4c5a",
+  "sourceSha256": "4ac9145c8284fbc8515e470b4119ebecebe129a272152b522890b319a55c7d0d",
+  "scope": "recomputation of current-host local scope; not a second load test or public deployment",
+  "observedRunnerExitCode": 0,
+  "exitEvidence": "functions.write_stdin session82660 terminal result df5401 on 2026-10-25 21:09:32+08:00: exit_code=0, complete=true, localDeploymentCriteriaPassed=true",
+  "exitEvidenceLimit": "Caller-attested terminal observation; this verifier does not execute the runner or independently capture its exit status",
+  "checks": [
+    {
+      "name": "调用者已提供实际运行退出零的观察",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主报告完整及本机门槛通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "新旧执行入口精确绑定",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "用户本机范围与参考目标区分",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际版本及固定测试资源参数",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原生产JAR与实际工具链摘要保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原数据量和完整负载保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原始样本属于当前运行编号",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全部原始请求落盘且位于600秒窗口",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "50个用户与HTTP语义标志有效",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "请求路径与四类分组相符",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "全部单用户请求顺序与1秒思考通过",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立复算计数/分位/状态 spots_list",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立复算计数/分位/状态 spot_detail",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立复算计数/分位/状态 articles_list",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立复算计数/分位/状态 article_detail",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "吞吐量与样本窗口复算",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "屏障时钟保持完整预热与计量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "真实服务资源完整包围计量窗口",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "资源统计复算 mysql",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "资源统计复算 backend",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "100抢10及酒店全回滚结果",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表四配置106媒体与开轮前后相同",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "configs": 4,
+        "physicalMedia": 106
+      }
+    },
+    {
+      "name": "实际MySQL26.7日志正常关闭",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 4561",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "独立端口释放 18089",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "收尾主HTTP健康 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "收尾主HTTP健康 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "complete": true,
+  "evidenceSha256": {
+    "T38_实际本机全窗口_20261025T205644+0800-0c4c5a.json": "33b52c6c5380c2c1cade146c336d77b756329080f2278cd944187b974150e714",
+    "T38_请求样本_20261025T205644+0800-0c4c5a.jsonl.gz": "1a34fb104b0f3c900dba099d0f4c0d09b9de2e78e4a3d4139aaefe3d1efa2dd9"
+  },
+  "recomputedQueries": {
+    "spots_list": {
+      "count": 11859,
+      "p95Ms": 38.5741,
+      "errors": 0
+    },
+    "spot_detail": {
+      "count": 8895,
+      "p95Ms": 2.6282,
+      "errors": 0
+    },
+    "articles_list": {
+      "count": 5929,
+      "p95Ms": 7.4338,
+      "errors": 0
+    },
+    "article_detail": {
+      "count": 2965,
+      "p95Ms": 1.9549,
+      "errors": 0
+    }
+  },
+  "resourceOffsetsSeconds": [
+    -119.998994,
+    601.162654
+  ],
+  "maximumSampleGapSeconds": 5.015900500000498,
+  "shutdownLogHashes": {
+    "Leon.err": "213ab6dbb1214502e64ab4b7d530a35d267f16c89e7159c21a1cc81edb4f5996"
+  },
+  "limits": [
+    "No second load test; row validity flags and validation source reviewed, not archived full HTTP payloads",
+    "Current shared host and isolated fixed-resource configuration; not an exact load on formal main service",
+    "Future4core8GB/LAN/publicHTTPS not exercised; phones/external identity/audio/first-user/manuscript remain pending"
+  ]
+}

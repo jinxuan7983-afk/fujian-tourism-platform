@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-18T09:04:14.982Z",
+  "environment": "微信开发者工具wx.login与真实HTTP后端",
+  "mockedWechat": false,
+  "checks": [
+    {
+      "name": "真实wx.login返回可用code",
+      "pass": true
+    },
+    {
+      "name": "真实微信凭证交换与用户会话创建",
+      "pass": true
+    },
+    {
+      "name": "资料未暴露openid或微信会话密钥",
+      "pass": true
+    },
+    {
+      "name": "真实用户会话可读取个人资料",
+      "pass": true
+    },
+    {
+      "name": "真实用户当前会话退出成功",
+      "pass": true
+    },
+    {
+      "name": "退出后旧Token已失效",
+      "pass": true
+    },
+    {
+      "name": "退出请求可幂等重放",
+      "pass": true
+    }
+  ],
+  "loginStatus": 200,
+  "loginCode": "OK"
+}

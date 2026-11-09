@@ -1,0 +1,108 @@
+{
+  "at": "2026-10-23T06:05:51.481Z",
+  "runId": "20261023T135547+0800-5d1d7802",
+  "scope": "desktop WeChat simulator, synthetic gateway identities, actual isolated backend; NOT real WeChat login or phone test",
+  "driverSha256": "b6c0174cd740f197e8e080b50dd503c545aabe1b30a9bc37358cdb1221e06e2e",
+  "checks": [
+    {
+      "name": "匿名首页仅公开DEMO景点",
+      "passed": true
+    },
+    {
+      "name": "匿名景点详情和演示票种可读",
+      "passed": true
+    },
+    {
+      "name": "登录页显式标注合成身份且没有微信伪装",
+      "passed": true
+    },
+    {
+      "name": "合成登录后返回票务表单且报价12元",
+      "passed": true
+    },
+    {
+      "name": "取消确认后仍在预订表单",
+      "passed": true
+    },
+    {
+      "name": "真实取消确认框后未跳转订单",
+      "passed": true
+    },
+    {
+      "name": "确认后原生详情显示12元待支付订单",
+      "passed": true
+    },
+    {
+      "name": "模拟支付后订单确认且金额仍为1200分",
+      "passed": true
+    },
+    {
+      "name": "待审预置游记没有公开到社区",
+      "passed": true
+    },
+    {
+      "name": "界面输入保存形成本人草稿",
+      "passed": true
+    },
+    {
+      "name": "后台通过后社区公开游客A游记",
+      "passed": true
+    },
+    {
+      "name": "原生点击讲解后实际进度达到16秒/25秒",
+      "passed": true,
+      "evidence": {
+        "observed": "0:16 / 0:25",
+        "method": "Windows screenshot; no audio callback substitution"
+      }
+    },
+    {
+      "name": "详情跳导览保留DEMO目标",
+      "passed": true
+    },
+    {
+      "name": "真实手选起点后的导览结果或明确失败提示可见",
+      "passed": true,
+      "evidence": {
+        "source": null,
+        "error": null
+      }
+    },
+    {
+      "name": "OSRM实际步行路线显示617米及8分钟",
+      "passed": true
+    },
+    {
+      "name": "两晚住宿实际报价49元且不占离店日",
+      "passed": true,
+      "evidence": {
+        "method": "official SDK picker change events; not a physical picker gesture",
+        "amountCents": 4900
+      }
+    },
+    {
+      "name": "两晚住宿真实下单4900分且两条HELD明细",
+      "passed": true
+    },
+    {
+      "name": "原生确认后住宿取消且两晚明细释放",
+      "passed": true
+    },
+    {
+      "name": "本人订单列表显示两张已取消演示订单且电话脱敏",
+      "passed": true
+    },
+    {
+      "name": "正式小程序会话摘要保持",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "T40_审核后社区_20261023T135547+0800-5d1d7802.png",
+    "T40_合成音频进度_20261023T135547+0800-5d1d7802.png",
+    "T40_手选地图路线_20261023T135547+0800-5d1d7802.png",
+    "T40_取消后本人订单_20261023T135547+0800-5d1d7802.png"
+  ],
+  "SDKVersion": "3.17.4",
+  "finishedAt": "2026-10-23T06:16:41.460Z"
+}

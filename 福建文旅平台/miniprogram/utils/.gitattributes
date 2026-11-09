@@ -1,0 +1,4 @@
+api.js -text whitespace=cr-at-eol
+.gitattributes -text whitespace=cr-at-eol
+local-images.js -text whitespace=cr-at-eol
+map.js -text whitespace=cr-at-eol

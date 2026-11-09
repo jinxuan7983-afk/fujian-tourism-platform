@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-21T17:44:18.624876+08:00",
+  "scope": "client regression and read-only main protection",
+  "checks": [
+    {
+      "name": "主库12张资源表与历史基线摘要完全一致",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "T37开始后主库管理员记录未被更新",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主库仍无合成用户订单社区收藏及浏览记录",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主项目服务保持就绪 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主项目服务保持就绪 5173",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "后端JAR保持T36已验收版本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离小程序已包含最终源码 app.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "隔离小程序已包含最终源码 pages/map/index.js",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "客户端全量100项通过，无失败或跳过",
+      "passed": true,
+      "evidence": {
+        "exitCode": 0
+      }
+    }
+  ],
+  "sourceHashes": {
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/pages/map/index.js": "1caae72b1af910ccbd6b8833fcdd52ca894c47a2edc661bc8bbd994e8a960b3f",
+    "tests/mini-map-audio.test.cjs": "22683bd12d800283007aedcdbc436a2595e4790e94cab0a7188f1d0182cf3086",
+    "tests/t37_isolated.py": "9f1a2d7cc38dba0c10b9638941f44524d7e945cefcc48a08219d9a6a478e7fab",
+    "tests/t37_miniprogram.cjs": "5902dba7b9c7b605c0cf109dfe97023583617ae07c949d9c6a6ec2034845b7ef",
+    "tests/t37_database.py": "fce831ec1ddb376a110d7786a00b0339b2c26a81ef07116af9077d81f686b532",
+    "tests/t37_final_verify.py": "e231c2b5730b1a627e3f19736c5cf9db3c92932d6ef5c2ce6139e603a318a8ad",
+    "scripts/Open-T37-Verification.ps1": "f876173911f39bccbf13d9fed76f8c9a11ae3adb484db584ac35c88bb7bd0e3f"
+  },
+  "complete": true
+}

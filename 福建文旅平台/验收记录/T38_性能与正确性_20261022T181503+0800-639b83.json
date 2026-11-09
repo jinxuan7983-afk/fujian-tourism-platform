@@ -1,0 +1,395 @@
+{
+  "at": "2026-10-22T18:15:03.035488+08:00",
+  "scope": "isolated t38_perf, main3307/8081 untouched",
+  "checks": [
+    {
+      "name": "端口与正式3306/3307隔离",
+      "passed": true,
+      "evidence": {
+        "dbPort": 1578,
+        "httpPort": 18089
+      }
+    },
+    {
+      "name": "全新独立MySQL目录初始化",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际MySQL监听进程已验证且父进程属于本轮",
+      "passed": true,
+      "evidence": {
+        "serverPid": 6860,
+        "launcherPid": 3636
+      }
+    },
+    {
+      "name": "隔离库迁移V1至V10完成",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "十万订单均按自身订单号/用户号解密正确且nonce唯一",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 2",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 50000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常详情接口解密样本 100000",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "计量前具有1万景点/10万已取消订单/1000资讯/100身份",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "按运行模式的用户数执行，每用户顺序请求且至少思考1秒",
+      "passed": true,
+      "evidence": {
+        "actualVirtualUsers": 5
+      }
+    },
+    {
+      "name": "四类查询均有计量样本且语义正确",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "四类查询分别P95不高于1000ms且非预期错误率低于1%",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "混合查询期间固定数据不变",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "100有效用户同屏障争10份：恰好10单提交、90个明确库存不足",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "HELD与订单/CREATE事件一致且无负可售量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "成功响应等于全部提交订单集合、每单恰好一条正确HELD明细",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "酒店中间一晚缺房时拒绝且其他两晚无残留占用",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式主库全部表及四份私有配置在成功/失败路径均只读核对",
+      "passed": true,
+      "evidence": {
+        "tableCount": 27,
+        "configCount": 4
+      }
+    }
+  ],
+  "scriptSha256": "670866df0d40f4036b7413f2ca0c2e87ad9b1d30b6c572a883a6efd7ed171068",
+  "dependencyHashes": {
+    "t38_mysql_metrics.py": "f8f4bb5b600d8042be41daf2a138471ebb7dd17708ac3be21a79628b7177532c",
+    "m6_runtime_audit.py": "d0b124f72f82af6ecba386ed4471ac28f463b1f7424555d599823e0945a022fb"
+  },
+  "cryptographyVersion": "50.0.2",
+  "resourceProcessIdentity": {
+    "mysqlServerPid": 6860,
+    "mysqlLauncherPid": 3636,
+    "backendPid": 23972,
+    "source": "verified loopback listener, executable path, isolated data directory and owned launcher ancestry"
+  },
+  "environment": {
+    "hostLogicalCpus": 16,
+    "javaActiveProcessors": 4,
+    "jvmMaxHeapMiB": 1024,
+    "mysqlBufferPoolMiB": 512,
+    "transport": "same-host loopback HTTP; not LAN/4-core-8GB certification",
+    "jarSha256": "b57dae55748cd7a7178389f8df556bcc5d80b60a62a5e386094df664d63c14b3",
+    "mysqlVersion": "26.7.0"
+  },
+  "fixture": {
+    "spots": 10000,
+    "orders": 100000,
+    "articles": 1000,
+    "users": 100,
+    "orderDistribution": "100000 CANCELLED; SQL cloned history, independent per-order/user AES-GCM AAD+nonce, all decrypted and normal detail API sampled; matching released lines and CREATE/CANCEL events",
+    "seed": 20261022
+  },
+  "measurementClock": {
+    "warmupStartedAt": "2026-10-22T18:15:31.341753+08:00",
+    "measurementStartsAfterSeconds": 1,
+    "measurementDurationSeconds": 5,
+    "origin": "barrier action after all virtual users and controller arrive"
+  },
+  "progress": {
+    "phase": "warmup",
+    "elapsedSeconds": 0,
+    "measuredRequests": 0
+  },
+  "queryPerformance": {
+    "mode": "SMOKE_ONLY",
+    "startedAt": "2026-10-22T18:15:31.340754+08:00",
+    "users": 5,
+    "warmupSeconds": 1,
+    "measurementSeconds": 5,
+    "thinkSeconds": 1.0,
+    "weights": {
+      "spots_list": 0.4,
+      "spot_detail": 0.3,
+      "articles_list": 0.2,
+      "article_detail": 0.1
+    },
+    "actualWeights": {
+      "spots_list": 0.32,
+      "spot_detail": 0.32,
+      "articles_list": 0.2,
+      "article_detail": 0.16
+    },
+    "metrics": {
+      "spots_list": {
+        "count": 8,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 31.0846,
+        "p95Ms": 39.3456,
+        "p99Ms": 39.3456,
+        "maxMs": 39.3456,
+        "codes": {
+          "200:OK": 8
+        }
+      },
+      "spot_detail": {
+        "count": 8,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 4.1919,
+        "p95Ms": 6.7293,
+        "p99Ms": 6.7293,
+        "maxMs": 6.7293,
+        "codes": {
+          "200:OK": 8
+        }
+      },
+      "articles_list": {
+        "count": 5,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 12.6834,
+        "p95Ms": 16.5706,
+        "p99Ms": 16.5706,
+        "maxMs": 16.5706,
+        "codes": {
+          "200:OK": 5
+        }
+      },
+      "article_detail": {
+        "count": 4,
+        "errorCount": 0,
+        "errorRate": 0.0,
+        "p50Ms": 3.2061,
+        "p95Ms": 3.5954,
+        "p99Ms": 3.5954,
+        "maxMs": 3.5954,
+        "codes": {
+          "200:OK": 4
+        }
+      }
+    },
+    "measuredRequests": 25,
+    "throughputRps": 5.0,
+    "percentileMethod": "nearest rank ceil(p*N)",
+    "timing": "HTTP request start to full JSON response; same-host network/client overhead included",
+    "rawSamples": "T38_请求样本_20261022T181503+0800-639b83.jsonl.gz",
+    "sampleWindowSeconds": {
+      "firstStart": 0.006951,
+      "lastStart": 4.088241
+    }
+  },
+  "resources": {
+    "sampleIntervalSeconds": 5,
+    "sampleCount": 3,
+    "hostTotalPhysicalMiB": 16013.04,
+    "samples": [
+      {
+        "at": "2026-10-22T18:15:31.341753+08:00",
+        "monotonic": 24732.5187688,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 9.375,
+            "workingSetMiB": 711.586,
+            "privateMiB": 1211.062
+          },
+          "backend": {
+            "cpuSeconds": 12.890625,
+            "workingSetMiB": 359.035,
+            "privateMiB": 459.02
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 67
+      },
+      {
+        "at": "2026-10-22T18:15:36.348153+08:00",
+        "monotonic": 24737.5246932,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 9.640625,
+            "workingSetMiB": 717.957,
+            "privateMiB": 1219.41
+          },
+          "backend": {
+            "cpuSeconds": 13.46875,
+            "workingSetMiB": 374.547,
+            "privateMiB": 473.195
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 67
+      },
+      {
+        "at": "2026-10-22T18:15:37.850501+08:00",
+        "monotonic": 24739.0275224,
+        "processes": {
+          "mysql": {
+            "cpuSeconds": 9.71875,
+            "workingSetMiB": 718.168,
+            "privateMiB": 1219.637
+          },
+          "backend": {
+            "cpuSeconds": 13.65625,
+            "workingSetMiB": 359.367,
+            "privateMiB": 458.16
+          }
+        },
+        "hostTotalPhysicalMiB": 16013.04,
+        "hostMemoryLoadPercent": 67
+      }
+    ],
+    "summary": {
+      "mysql": {
+        "peakWorkingSetMiB": 718.168,
+        "peakPrivateMiB": 1219.637,
+        "peakCpuOneCorePercent": 5.306212774607234,
+        "meanCpuOneCorePercent": 5.2813491049967425,
+        "cpuPercentDefinition": "100 percent = one logical CPU; time-weighted mean, not normalized to host count"
+      },
+      "backend": {
+        "peakWorkingSetMiB": 374.547,
+        "peakPrivateMiB": 473.195,
+        "peakCpuOneCorePercent": 12.476467718363999,
+        "meanCpuOneCorePercent": 11.76300482476547,
+        "cpuPercentDefinition": "100 percent = one logical CPU; time-weighted mean, not normalized to host count"
+      }
+    }
+  },
+  "ticketConcurrency": {
+    "users": 100,
+    "barrier": true,
+    "success": 10,
+    "stockRejected": 90,
+    "otherResults": [],
+    "inventory": "10\t10\t0",
+    "committedOrderCountAndQuantity": "10\t10",
+    "createEvents": "10",
+    "distinctOrderNumbers": 10,
+    "allOrderNumbersMatchResponses": true,
+    "dateLines": [
+      {
+        "orderNo": "T02c09eeb137d4728b620b2e756748c57",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T070bbc1a3ed84d34b3262fbc584fc7e9",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T5a6c08b142ac4c63a628356c830295fa",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T60c617a4c67c40088b39162e1144be28",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "T91c7d33f30a3487fac6ae45aca8cfa85",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Taba5464b660d48cc8a42c3ba64085fcd",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Td0a169243f9f4c10bf6fd93be1854e3f",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Te49cbad40d994bd3a205f1d7cdaa3e0b",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Teabe0f35e1de4ec9aa9c4a725b1406d4",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      },
+      {
+        "orderNo": "Tffd68a96d78e4bf49e093d2cff4cb4db",
+        "lineCount": "1",
+        "quantity": "1",
+        "validHeldLines": "1"
+      }
+    ]
+  },
+  "hotelRollback": {
+    "status": 409,
+    "code": "STOCK_INSUFFICIENT",
+    "beforeInventory": "1\t0\t0\n2\t0\t0\n3\t0\t0",
+    "afterInventory": "1\t0\t0\n2\t0\t0\n3\t0\t0",
+    "orders": "0"
+  },
+  "mode": "SMOKE_ONLY",
+  "fullLocalCriteriaPassed": false,
+  "targetEnvironmentAccepted": false,
+  "limitations": [
+    "共享宿主，JVM按4处理器计算内部线程池等/1GiB堆、MySQL512MiB缓冲池，未限制OS调度为4核，不等同4核8GB整机",
+    "本机回环HTTP，未模拟真实局域网时延",
+    "10万基线订单均为已取消合成数据；不代表后台订单查询性能",
+    "Android/iOS及HTTPS目标环境另行验收"
+  ],
+  "complete": true,
+  "ownedProcessesStopped": true
+}

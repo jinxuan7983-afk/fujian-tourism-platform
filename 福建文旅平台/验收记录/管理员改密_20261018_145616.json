@@ -1,0 +1,234 @@
+{
+  "executedAt": "2026-10-18T14:56:16.185848+08:00",
+  "scope": "A04管理员改密真实HTTP、数据库及并发回归；专用夹具账号，不修改主管理员密码",
+  "checks": [
+    {
+      "name": "无会话不能改密",
+      "pass": true,
+      "status": 401,
+      "requestId": "bcd0677a-d15d-44a3-8531-28418d491d34"
+    },
+    {
+      "name": "登录过长UTF8密码返回400而非500",
+      "pass": true,
+      "status": 400,
+      "requestId": "22892511-b7fe-422f-b0a1-dc016c83f36d"
+    },
+    {
+      "name": "专用管理员第一次登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "9ebe6fe0-32fe-40a9-8ea5-76f52906b6ea"
+    },
+    {
+      "name": "专用管理员第二个会话",
+      "pass": true,
+      "status": 200,
+      "requestId": "9034eb7d-ddd6-4168-a20b-fada9381a061"
+    },
+    {
+      "name": "另一个专用管理员登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "afa3e15f-1e8d-4ea4-8a10-ec2bcc4999df"
+    },
+    {
+      "name": "原密码错误返回400",
+      "pass": true,
+      "status": 400,
+      "requestId": "aaf5c400-de09-4a1d-92d1-94bad84f692c"
+    },
+    {
+      "name": "输入原密码错误不会退出当前会话",
+      "pass": true,
+      "status": 200,
+      "requestId": "12cb5a00-049c-44e1-a57e-b029c7822042"
+    },
+    {
+      "name": "新密码过短拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "0cd29f57-38b0-48fe-bf8b-5fb55a7b747b"
+    },
+    {
+      "name": "新密码无数字拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "10ecbf1e-8c52-47c5-aabc-035b8a634208"
+    },
+    {
+      "name": "新密码无字母拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "bff580e1-b4e4-4834-9b2b-286d500dbc3c"
+    },
+    {
+      "name": "新密码与原密码相同拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "a32d04d5-6744-4f22-b7fc-7cf97583ffd5"
+    },
+    {
+      "name": "新密码超过72字节拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "d3ade4f7-f31f-45d5-bbc9-aea60a209444"
+    },
+    {
+      "name": "原密码超过72字节拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "ab8e0c2a-a2cd-402a-ae18-732a1bd184a8"
+    },
+    {
+      "name": "新密码控制字符拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "08c8a921-5f34-4375-a7e3-11c3188ed61e"
+    },
+    {
+      "name": "不允许指定其他管理员",
+      "pass": true,
+      "status": 400,
+      "requestId": "9d63b989-8c79-43a9-8331-d9b47b19321b"
+    },
+    {
+      "name": "必填字段缺失拒绝",
+      "pass": true,
+      "status": 400,
+      "requestId": "df68de10-2abc-413e-8497-2701552e5263"
+    },
+    {
+      "name": "合法72字节新密码修改成功",
+      "pass": true,
+      "status": 200,
+      "requestId": "bb567a3e-27f4-4464-906c-f331078b0b39"
+    },
+    {
+      "name": "改密返回Ack且无密码字段",
+      "pass": true
+    },
+    {
+      "name": "当前旧会话被撤销",
+      "pass": true,
+      "status": 401,
+      "requestId": "ef6cdccd-7605-4ff0-a539-48fb2c120096"
+    },
+    {
+      "name": "其他终端旧会话被撤销",
+      "pass": true,
+      "status": 401,
+      "requestId": "7f946fe8-a0ff-4be3-a174-ea7a0615f418"
+    },
+    {
+      "name": "旧会话不能再次改密",
+      "pass": true,
+      "status": 401,
+      "requestId": "c8aa19b3-003a-4336-bc3f-cf44dedd96e4"
+    },
+    {
+      "name": "其他管理员会话不受影响",
+      "pass": true,
+      "status": 200,
+      "requestId": "90c5098a-78cf-4aa1-81cc-eb0b0f94e83e"
+    },
+    {
+      "name": "旧密码无法重新登录",
+      "pass": true,
+      "status": 401,
+      "requestId": "71a1ac74-36f2-4127-b7cb-7956acb517a5"
+    },
+    {
+      "name": "新密码可以重新登录",
+      "pass": true,
+      "status": 200,
+      "requestId": "277e7ccc-5322-4bce-8361-ba4a38b3113f"
+    },
+    {
+      "name": "新会话退出",
+      "pass": true,
+      "status": 200,
+      "requestId": "99e23323-97ae-4620-a930-efb343e7c337"
+    },
+    {
+      "name": "退出后会话失效",
+      "pass": true,
+      "status": 401,
+      "requestId": "d74832f0-884d-4bc3-adeb-12967c8193e6"
+    },
+    {
+      "name": "数据库存BCrypt哈希而非明文",
+      "pass": true
+    },
+    {
+      "name": "改密审计存在且不含密码哈希或Token",
+      "pass": true
+    },
+    {
+      "name": "准备原密码错误次数测试",
+      "pass": true,
+      "status": 200,
+      "requestId": "01acf346-be33-4e7c-bb72-0e252ae7ee4d"
+    },
+    {
+      "name": "改密原密码连续失败第1次",
+      "pass": true,
+      "status": 400,
+      "requestId": "e2fbf48e-6427-4f9f-a477-cc584760ad35"
+    },
+    {
+      "name": "改密原密码连续失败第2次",
+      "pass": true,
+      "status": 400,
+      "requestId": "a90d403d-46a1-448a-971e-dc51e3fe299d"
+    },
+    {
+      "name": "改密原密码连续失败第3次",
+      "pass": true,
+      "status": 400,
+      "requestId": "069ed99c-5d43-453f-ba05-67b54f052e92"
+    },
+    {
+      "name": "改密原密码连续失败第4次",
+      "pass": true,
+      "status": 400,
+      "requestId": "5ff812a3-9554-4708-a693-ebcc58fae9bd"
+    },
+    {
+      "name": "改密原密码连续失败第5次",
+      "pass": true,
+      "status": 429,
+      "requestId": "e0398afe-e205-48c5-a29f-2c2de65f6675"
+    },
+    {
+      "name": "认证锁定期间正确原密码仍拒绝",
+      "pass": true,
+      "status": 429,
+      "requestId": "57bf04f2-460e-46f9-96f3-e47c29f9aaa7"
+    },
+    {
+      "name": "锁定到期后恢复改密",
+      "pass": true,
+      "status": 200,
+      "requestId": "ec89dd69-8a79-4999-b434-a465f9c88e09"
+    },
+    {
+      "name": "并发改密会话一",
+      "pass": true,
+      "status": 200,
+      "requestId": "0cb6f2d7-83c7-48ed-b92d-03060e9b118d"
+    },
+    {
+      "name": "并发改密会话二",
+      "pass": true,
+      "status": 200,
+      "requestId": "f24cc10a-dd15-4953-9291-dfc8290d51ee"
+    },
+    {
+      "name": "并发改密恰好一份提交一份会话失效",
+      "pass": false
+    }
+  ],
+  "passed": 38,
+  "failed": 1
+}

@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-27T08:49:29.019667+08:00",
+  "scope": "Read-only delivery resumption; no native or business tests rerun; preserve existing main data",
+  "complete": true,
+  "historicalComparison": {
+    "mainUnchanged": false,
+    "changedTables": [
+      {
+        "table": "user_behavior",
+        "historicalRowCount": 0,
+        "currentRowCount": 1,
+        "changedFields": [
+          "rowCount",
+          "rowSha256",
+          "ddlSha256"
+        ]
+      }
+    ],
+    "configsUnchanged": true,
+    "mediaUnchanged": true,
+    "cause": "not attributed; historical protection is limited to the recorded native execution windows"
+  },
+  "resumeBeforeToNowUnchanged": true,
+  "counts": {
+    "tables": 27,
+    "configs": 4,
+    "media": 106
+  },
+  "health": {
+    "8081": 200,
+    "5173": 200
+  },
+  "resumePrivateSnapshotSha256": "8bb66469bd6978fa47a8aa351984ba783c3f5e98230118ecaf9a9b2b8fe3f650",
+  "historicalPublicEvidenceSha256": {
+    "M6_音频切换竞态_主环境核对_20261026T205716+0800-e0240c6b.json": "435526ca03f346f94cfd80eaa47d00fbfdb95d75926a8b8b4bb89c9771c2269d",
+    "M6_音频切换竞态_主环境核对_20261026T205922+0800-9dcb467c.json": "24a776a00e6ecdc1605b1901e33680ac1bea32b61be3f7d593ae056c3de61a6c",
+    "M6_音频切换竞态_高级模型独立验收_20261026.json": "8db96c8a023aa2da071b64cf539d6d34a587d7997137586a60c9d30103a37154"
+  },
+  "sourceFiles": {
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "miniprogram/components/audio-panel/index.js": "5f3df2a1a5322eb4b4e4962486dceeab56d904f856d906c058e7ffb87c96e57b"
+  }
+}

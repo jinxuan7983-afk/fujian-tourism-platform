@@ -1,0 +1,34 @@
+{
+  "runId": "20261108T011329+0800-dc5a2ff5",
+  "at": "2026-11-08T13:28:09.855Z",
+  "complete": false,
+  "scope": "Read-only cleanup probe; original UI command remains exit 1, no playback or navigation performed",
+  "driverSha256": "4d9e3a099e0269852eeecdc0978a48a0555167ab34f57f4f0542c729259622c0",
+  "original": {
+    "file": "M6_TC31_长音频自然等待与重试_20261108T011329+0800-dc5a2ff5_final.json",
+    "sha256": "bcc4d702a036864fc5e54ff7875aab983a74e934999c09b4de0af996c0aae3ba",
+    "uiExitCode": 1,
+    "driverSourceSnapshot": "TC31_长音频驱动_重复收尾报错_20261108.cjs",
+    "driverSha256": "f87c9cd7e2732701ce22a9ee6e24cce8053b009d0834d448bb714294aa43520c",
+    "finalizationFailure": {
+      "type": "Error",
+      "message": "Uncaught [object Object]"
+    }
+  },
+  "checks": [
+    {
+      "name": "原始命令失败与全部业务检查保留",
+      "passed": true
+    },
+    {
+      "name": "实际执行驱动快照逐字匹配",
+      "passed": true
+    }
+  ],
+  "disconnected": false,
+  "failure": {
+    "type": "Error",
+    "message": "Failed connecting to ws://127.0.0.1:19449, check if target project window is opened with automation enabled"
+  },
+  "finishedAt": "2026-11-08T13:28:09.868Z"
+}

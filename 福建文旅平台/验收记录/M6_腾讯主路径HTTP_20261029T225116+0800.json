@@ -1,0 +1,134 @@
+{
+  "at": "2026-10-29T22:51:16.201595+08:00",
+  "scope": "real local application GET routes, public landmark coordinates; not GPS or phone acceptance",
+  "scriptSha256": "86254d79f284ea30aae65ca6c15e068db71f6e43ecb4447f420dbb025abf9b99",
+  "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+  "routeRequestCount": 1,
+  "checks": [
+    {
+      "name": "runtime JAR matches accepted build",
+      "passed": true
+    },
+    {
+      "name": "real public markers loaded",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/v1/map/spots",
+      "httpStatus": 200,
+      "elapsedMs": 63.0,
+      "response": {
+        "code": "OK",
+        "message": "操作成功",
+        "data": {
+          "truncated": false,
+          "bounds": {
+            "south": 23.3,
+            "north": 28.6,
+            "west": 115.6,
+            "east": 120.8
+          },
+          "items": [
+            {
+              "id": "1",
+              "name": "三坊七巷",
+              "latitude": 26.0806,
+              "longitude": 119.2965,
+              "categoryName": "历史人文"
+            },
+            {
+              "id": "2",
+              "name": "福州西湖公园",
+              "latitude": 26.0908,
+              "longitude": 119.291,
+              "categoryName": "自然风光"
+            },
+            {
+              "id": "3",
+              "name": "鼓浪屿",
+              "latitude": 24.4478,
+              "longitude": 118.0673,
+              "categoryName": "历史人文"
+            },
+            {
+              "id": "4",
+              "name": "厦门大学",
+              "latitude": 24.4386,
+              "longitude": 118.0954,
+              "categoryName": "历史人文"
+            },
+            {
+              "id": "5",
+              "name": "清源山",
+              "latitude": 24.941,
+              "longitude": 118.578,
+              "categoryName": "自然风光"
+            },
+            {
+              "id": "6",
+              "name": "田螺坑土楼群",
+              "latitude": 24.5774,
+              "longitude": 117.0621,
+              "categoryName": "历史人文"
+            },
+            {
+              "id": "7",
+              "name": "湄洲岛妈祖祖庙",
+              "latitude": 25.0897,
+              "longitude": 119.1108,
+              "categoryName": "非遗文化"
+            },
+            {
+              "id": "8",
+              "name": "泰宁大金湖",
+              "latitude": 26.895,
+              "longitude": 117.118,
+              "categoryName": "自然风光"
+            },
+            {
+              "id": "9",
+              "name": "武夷山天游峰",
+              "latitude": 27.724,
+              "longitude": 117.679,
+              "categoryName": "自然风光"
+            },
+            {
+              "id": "10",
+              "name": "永定洪坑土楼群",
+              "latitude": 24.658,
+              "longitude": 116.978,
+              "categoryName": "历史人文"
+            },
+            {
+              "id": "11",
+              "name": "太姥山",
+              "latitude": 27.074,
+              "longitude": 120.19,
+              "categoryName": "自然风光"
+            }
+          ]
+        },
+        "errorDetails": null,
+        "requestId": "54a15016-1cf8-4485-a14f-78f1b0d4a081",
+        "serverTime": "2026-10-29T22:51:16.2850857+08:00"
+      }
+    }
+  ],
+  "complete": false,
+  "publicStart": "三坊七巷公开坐标",
+  "fromCoordinate": {
+    "latitude": 26.0806,
+    "longitude": 119.2965
+  },
+  "target": {
+    "id": "2",
+    "name": "福州西湖公园",
+    "latitude": 26.0908,
+    "longitude": 119.291,
+    "categoryName": "自然风光"
+  },
+  "failure": "HTTPError: HTTP Error 504: ",
+  "finishedAt": "2026-10-29T22:51:19.676878+08:00"
+}

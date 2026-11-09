@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-19T03:25:49.653Z",
+  "environment": "微信开发者工具模拟器",
+  "mockedWechat": false,
+  "checks": [
+    {
+      "name": "首页编译与后端景点加载",
+      "pass": true
+    },
+    {
+      "name": "景点详情页面编译与公开数据加载",
+      "pass": true
+    },
+    {
+      "name": "我的页面编译与登录或资料入口",
+      "pass": true
+    }
+  ],
+  "SDKVersion": "3.16.3",
+  "platform": "devtools",
+  "failure": "timeout waiting for automator response"
+}

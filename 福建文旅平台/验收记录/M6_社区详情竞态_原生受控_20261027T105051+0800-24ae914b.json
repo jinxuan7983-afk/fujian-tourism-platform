@@ -1,0 +1,3712 @@
+{
+  "runId": "20261027T105051+0800-24ae914b",
+  "at": "2026-10-27T02:51:12.691Z",
+  "scope": "Official SDK production community detail with fictional fixture identity and real delayed HTTP; not real WeChat/backend identity or device acceptance",
+  "complete": true,
+  "checks": [
+    {
+      "name": "官方CLI打开本轮项目",
+      "passed": true
+    },
+    {
+      "name": "生产页及社区行为模块原字节执行",
+      "passed": true
+    },
+    {
+      "name": "旧成功响应正文仍等待",
+      "passed": true
+    },
+    {
+      "name": "新404已清正文评论",
+      "passed": true
+    },
+    {
+      "name": "实际渲染不可公开空态",
+      "passed": true
+    },
+    {
+      "name": "old-success实际同号HTTP结算",
+      "passed": true,
+      "evidence": {
+        "path": "/notes/7",
+        "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "旧200完整结算后不复活正文评论",
+      "passed": true
+    },
+    {
+      "name": "新正文先就绪而旧404仍等待",
+      "passed": true
+    },
+    {
+      "name": "old-not-found实际同号HTTP结算",
+      "passed": true,
+      "evidence": {
+        "path": "/notes/7",
+        "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+        "settled": "rejected",
+        "code": "NOT_FOUND",
+        "statusCode": 404
+      }
+    },
+    {
+      "name": "旧404完整失败后不清新正文",
+      "passed": true
+    },
+    {
+      "name": "保留正文时刷新错误实际可见且可复制追踪号",
+      "passed": true
+    },
+    {
+      "name": "已渲染重试入口实际恢复",
+      "passed": true
+    },
+    {
+      "name": "已发送HTTP等待时新草稿已生效",
+      "passed": true
+    },
+    {
+      "name": "comment-draft实际同号HTTP结算",
+      "passed": true,
+      "evidence": {
+        "path": "/notes/7/comments",
+        "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "发送成功保留后来输入且不直接公开",
+      "passed": true
+    },
+    {
+      "name": "当前点赞实际完成而旧GET仍等待",
+      "passed": true
+    },
+    {
+      "name": "like-revision实际同号HTTP结算",
+      "passed": true,
+      "evidence": {
+        "path": "/notes/7",
+        "requestId": "85169ca9-6929-43a3-8c8c-c20a035bb755",
+        "settled": "resolved"
+      }
+    },
+    {
+      "name": "旧GET更新正文但不回滚较新点赞",
+      "passed": true
+    },
+    {
+      "name": "后续新GET仍可采用服务端新状态",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+      "phase": "startup",
+      "method": "GET",
+      "path": "/api/v1/fixture/login",
+      "fixtureIdentity": null,
+      "at": "2026-10-27T02:51:31.027Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:31.027Z",
+      "finishedAt": "2026-10-27T02:51:31.028Z"
+    },
+    {
+      "id": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+      "phase": "startup",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:31.827Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:31.827Z",
+      "finishedAt": "2026-10-27T02:51:31.829Z"
+    },
+    {
+      "id": "208aec7d-cb71-4d84-8892-a6df5c553324",
+      "phase": "startup",
+      "method": "POST",
+      "path": "/api/v1/behaviors",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:31.839Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:31.839Z",
+      "finishedAt": "2026-10-27T02:51:31.840Z"
+    },
+    {
+      "id": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+      "phase": "startup",
+      "method": "GET",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:31.843Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:31.843Z",
+      "finishedAt": "2026-10-27T02:51:31.844Z"
+    },
+    {
+      "id": "331d38a3-fc66-414f-9bab-023b4e47373e",
+      "phase": "old-success",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:31.973Z",
+      "headerStatus": 200,
+      "headersFlushedAt": "2026-10-27T02:51:31.974Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:32.102Z",
+      "finishedAt": "2026-10-27T02:51:32.104Z"
+    },
+    {
+      "id": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+      "phase": "old-success",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:31.983Z",
+      "status": 404,
+      "releasedAt": "2026-10-27T02:51:31.983Z",
+      "finishedAt": "2026-10-27T02:51:31.984Z"
+    },
+    {
+      "id": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+      "phase": "old-not-found",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.169Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:33.169Z",
+      "finishedAt": "2026-10-27T02:51:33.170Z"
+    },
+    {
+      "id": "b5723256-11a4-4020-8ab1-881c380583ae",
+      "phase": "old-not-found",
+      "method": "POST",
+      "path": "/api/v1/behaviors",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.177Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:33.177Z",
+      "finishedAt": "2026-10-27T02:51:33.177Z"
+    },
+    {
+      "id": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+      "phase": "old-not-found",
+      "method": "GET",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.179Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:33.179Z",
+      "finishedAt": "2026-10-27T02:51:33.180Z"
+    },
+    {
+      "id": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+      "phase": "old-not-found",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.293Z",
+      "headerStatus": 404,
+      "headersFlushedAt": "2026-10-27T02:51:33.293Z",
+      "status": 404,
+      "releasedAt": "2026-10-27T02:51:33.416Z",
+      "finishedAt": "2026-10-27T02:51:33.417Z"
+    },
+    {
+      "id": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+      "phase": "old-not-found",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.303Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:33.303Z",
+      "finishedAt": "2026-10-27T02:51:33.304Z"
+    },
+    {
+      "id": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+      "phase": "old-not-found",
+      "method": "POST",
+      "path": "/api/v1/behaviors",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.311Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:33.311Z",
+      "finishedAt": "2026-10-27T02:51:33.311Z"
+    },
+    {
+      "id": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+      "phase": "old-not-found",
+      "method": "GET",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:33.314Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:33.314Z",
+      "finishedAt": "2026-10-27T02:51:33.315Z"
+    },
+    {
+      "id": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+      "phase": "visible-error",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:34.441Z",
+      "status": 500,
+      "releasedAt": "2026-10-27T02:51:34.441Z",
+      "finishedAt": "2026-10-27T02:51:34.442Z"
+    },
+    {
+      "id": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+      "phase": "visible-error",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:35.368Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:35.368Z",
+      "finishedAt": "2026-10-27T02:51:35.369Z"
+    },
+    {
+      "id": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+      "phase": "visible-error",
+      "method": "POST",
+      "path": "/api/v1/behaviors",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:35.374Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:35.374Z",
+      "finishedAt": "2026-10-27T02:51:35.374Z"
+    },
+    {
+      "id": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+      "phase": "visible-error",
+      "method": "GET",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:35.377Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:35.377Z",
+      "finishedAt": "2026-10-27T02:51:35.377Z"
+    },
+    {
+      "id": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+      "phase": "comment-draft",
+      "method": "POST",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:35.611Z",
+      "submittedContent": "原生已发送内容",
+      "headerStatus": 200,
+      "headersFlushedAt": "2026-10-27T02:51:35.611Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:35.826Z",
+      "finishedAt": "2026-10-27T02:51:35.827Z"
+    },
+    {
+      "id": "85169ca9-6929-43a3-8c8c-c20a035bb755",
+      "phase": "like-revision",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:36.627Z",
+      "headerStatus": 200,
+      "headersFlushedAt": "2026-10-27T02:51:36.628Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:36.750Z",
+      "finishedAt": "2026-10-27T02:51:36.751Z"
+    },
+    {
+      "id": "17df003b-c797-4362-9b5c-fa3070d7c875",
+      "phase": "like-revision",
+      "method": "PUT",
+      "path": "/api/v1/notes/7/like",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:36.658Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:36.658Z",
+      "finishedAt": "2026-10-27T02:51:36.659Z"
+    },
+    {
+      "id": "ed6a8dab-bdda-44df-b4d0-4c6324cf357c",
+      "phase": "like-revision",
+      "method": "POST",
+      "path": "/api/v1/behaviors",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:36.755Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:36.755Z",
+      "finishedAt": "2026-10-27T02:51:36.756Z"
+    },
+    {
+      "id": "417864e2-6138-4e41-bed0-bb4b55a8d3d5",
+      "phase": "like-revision",
+      "method": "GET",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:36.759Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:36.759Z",
+      "finishedAt": "2026-10-27T02:51:36.760Z"
+    },
+    {
+      "id": "7b311000-9772-42dd-bfb3-d5bb55da060b",
+      "phase": "like-revision",
+      "method": "GET",
+      "path": "/api/v1/notes/7",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:37.528Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:37.528Z",
+      "finishedAt": "2026-10-27T02:51:37.529Z"
+    },
+    {
+      "id": "a326d908-5ecc-4d35-9d53-9b960ffb2d21",
+      "phase": "like-revision",
+      "method": "POST",
+      "path": "/api/v1/behaviors",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:37.533Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:37.533Z",
+      "finishedAt": "2026-10-27T02:51:37.534Z"
+    },
+    {
+      "id": "81ac89c9-d48b-4b42-8146-a81b78c78dfb",
+      "phase": "like-revision",
+      "method": "GET",
+      "path": "/api/v1/notes/7/comments",
+      "fixtureIdentity": "fixture-user",
+      "at": "2026-10-27T02:51:37.536Z",
+      "status": 200,
+      "releasedAt": "2026-10-27T02:51:37.536Z",
+      "finishedAt": "2026-10-27T02:51:37.538Z"
+    }
+  ],
+  "samples": [
+    {
+      "phase": "startup",
+      "at": "2026-10-27T02:51:31.852Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "原生受控公开游记",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [],
+      "loading": false,
+      "commentsLoading": true,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "startup",
+      "at": "2026-10-27T02:51:31.966Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "原生受控公开游记",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-success",
+      "at": "2026-10-27T02:51:31.976Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "原生受控公开游记",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-success",
+      "at": "2026-10-27T02:51:31.986Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "原生受控公开游记",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-success",
+      "at": "2026-10-27T02:51:32.090Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": null,
+      "comments": [],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": true,
+      "error": "受控游记暂不可公开",
+      "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        }
+      ]
+    },
+    {
+      "phase": "old-success",
+      "at": "2026-10-27T02:51:32.107Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": null,
+      "comments": [],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": true,
+      "error": "受控游记暂不可公开",
+      "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-success",
+      "at": "2026-10-27T02:51:32.369Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": null,
+      "comments": [],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": true,
+      "error": "受控游记暂不可公开",
+      "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.172Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": null,
+      "comments": [],
+      "loading": true,
+      "commentsLoading": false,
+      "unavailable": true,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.286Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "当前公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.296Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "当前公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.307Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "当前公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.415Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "更新后的公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.420Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "更新后的公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        }
+      ]
+    },
+    {
+      "phase": "old-not-found",
+      "at": "2026-10-27T02:51:33.688Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "更新后的公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        }
+      ]
+    },
+    {
+      "phase": "visible-error",
+      "at": "2026-10-27T02:51:34.443Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "更新后的公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        }
+      ]
+    },
+    {
+      "phase": "visible-error",
+      "at": "2026-10-27T02:51:34.552Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "更新后的公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "受控刷新失败，请重试",
+      "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        }
+      ]
+    },
+    {
+      "phase": "visible-error",
+      "at": "2026-10-27T02:51:35.352Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "更新后的公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "受控刷新失败，请重试",
+      "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        }
+      ]
+    },
+    {
+      "phase": "visible-error",
+      "at": "2026-10-27T02:51:35.458Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.477Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.582Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生已发送内容",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.592Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生已发送内容",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.708Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生已发送内容",
+      "liking": false,
+      "sending": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.714Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生已发送内容",
+      "liking": false,
+      "sending": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.824Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": true,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.839Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "comment-draft",
+      "at": "2026-10-27T02:51:35.844Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:36.630Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:36.641Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": false,
+        "likeCount": 0
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:36.748Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "重试后公开正文",
+        "liked": true,
+        "likeCount": 1
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/like",
+          "requestId": "17df003b-c797-4362-9b5c-fa3070d7c875",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:36.768Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "迟到仍可更新正文",
+        "liked": true,
+        "likeCount": 1
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": true,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/like",
+          "requestId": "17df003b-c797-4362-9b5c-fa3070d7c875",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "85169ca9-6929-43a3-8c8c-c20a035bb755",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:36.775Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "迟到仍可更新正文",
+        "liked": true,
+        "likeCount": 1
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/like",
+          "requestId": "17df003b-c797-4362-9b5c-fa3070d7c875",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "85169ca9-6929-43a3-8c8c-c20a035bb755",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "ed6a8dab-bdda-44df-b4d0-4c6324cf357c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "417864e2-6138-4e41-bed0-bb4b55a8d3d5",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:37.530Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "迟到仍可更新正文",
+        "liked": true,
+        "likeCount": 1
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/like",
+          "requestId": "17df003b-c797-4362-9b5c-fa3070d7c875",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "85169ca9-6929-43a3-8c8c-c20a035bb755",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "ed6a8dab-bdda-44df-b4d0-4c6324cf357c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "417864e2-6138-4e41-bed0-bb4b55a8d3d5",
+          "settled": "resolved"
+        }
+      ]
+    },
+    {
+      "phase": "like-revision",
+      "at": "2026-10-27T02:51:37.646Z",
+      "page": "pages/community/detail",
+      "fixtureSession": true,
+      "note": {
+        "id": "7",
+        "title": "新请求采用服务端计数",
+        "liked": false,
+        "likeCount": 9
+      },
+      "comments": [
+        {
+          "id": "51",
+          "content": "原生夹具公开评论"
+        }
+      ],
+      "loading": false,
+      "commentsLoading": false,
+      "unavailable": false,
+      "error": "",
+      "requestId": "",
+      "commentError": "",
+      "commentText": "原生下一条未发送草稿",
+      "liking": false,
+      "sending": false,
+      "responses": [
+        {
+          "path": "/fixture/login",
+          "requestId": "a14e709c-e2d6-41d5-958f-66a1f2e95747",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "6e2312f8-b81e-4aa1-a996-b88d3aa73470",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "208aec7d-cb71-4d84-8892-a6df5c553324",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "0da97f40-9f0e-41dd-82f0-434e0977577e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b80c72ea-c20e-4072-aae2-817c898c74e3",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "331d38a3-fc66-414f-9bab-023b4e47373e",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "5bf9840b-09a1-4ca2-945d-1dae774f464d",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "b5723256-11a4-4020-8ab1-881c380583ae",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "3faf2e6b-ea7e-42d4-8730-3c7a75c232e9",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "b1d2764d-0501-4ebb-b6cd-3a05810a9e61",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "e85b17c2-d175-4664-a94e-3407fc95e07c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "ce5c9a5f-9189-4840-abd8-86887c89fa02",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "098d40b3-02f7-45c7-8d75-a143f2a948ca",
+          "settled": "rejected",
+          "code": "NOT_FOUND",
+          "statusCode": 404
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "0bff0445-4e8c-4755-bf01-965bef4cb959",
+          "settled": "rejected",
+          "code": "UPSTREAM_TIMEOUT",
+          "statusCode": 500
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "fe9f718c-08d3-42d3-94d0-dd11353fba16",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "6c66f1f5-57fc-4200-8d15-afb7536ecae8",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "905e274f-f0a7-4f6d-8548-f14897386f7f",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments",
+          "requestId": "58901bde-6c7a-4566-bcbb-faedb9be7229",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/like",
+          "requestId": "17df003b-c797-4362-9b5c-fa3070d7c875",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "85169ca9-6929-43a3-8c8c-c20a035bb755",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "ed6a8dab-bdda-44df-b4d0-4c6324cf357c",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "417864e2-6138-4e41-bed0-bb4b55a8d3d5",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7",
+          "requestId": "7b311000-9772-42dd-bfb3-d5bb55da060b",
+          "settled": "resolved"
+        },
+        {
+          "path": "/behaviors",
+          "requestId": "a326d908-5ecc-4d35-9d53-9b960ffb2d21",
+          "settled": "resolved"
+        },
+        {
+          "path": "/notes/7/comments?page=1&size=10",
+          "requestId": "81ac89c9-d48b-4b42-8146-a81b78c78dfb",
+          "settled": "resolved"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_社区详情竞态_旧成功不复活_20261027T105051+0800-24ae914b.png",
+      "sha256": "f95b1060ff435d52f62ee40523d8b50668aad6ff45fdc2c7d1311283fc742259"
+    },
+    {
+      "file": "M6_社区详情竞态_旧失败不覆盖_20261027T105051+0800-24ae914b.png",
+      "sha256": "83e4954cba3120b155689d8ea57381c718b8495c0dbf68647e32fdfa4149cd4a"
+    },
+    {
+      "file": "M6_社区详情竞态_当前刷新错误可见_20261027T105051+0800-24ae914b.png",
+      "sha256": "80f81be461e31688da1986cfcc938f44e438828cde06d0046da353ae54cc4ff6"
+    },
+    {
+      "file": "M6_社区详情竞态_发送保留新草稿_20261027T105051+0800-24ae914b.png",
+      "sha256": "9c8adaece8eab1a5dfc96fc399b5b391e3b540b295762307963ab3cf91655462"
+    },
+    {
+      "file": "M6_社区详情竞态_旧详情保留新点赞_20261027T105051+0800-24ae914b.png",
+      "sha256": "6743f6e9688c66b5ec00f2bbb6f7fd503eac1a593a12b1480b0b81e3b0bd3db9"
+    }
+  ],
+  "sourceFiles": {
+    "tests/community_detail_race.cjs": "d07ea8dea988da724e2b441609478aec47a2e711ee795f4ca6364192f5618b53",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/app.wxss": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "miniprogram/utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "miniprogram/pages/community/detail.js": "e72edfe339dfd687ddbabe3534011b4e556e8e218d21e8199e272cfa2380a8b5",
+    "miniprogram/pages/community/detail.wxml": "1192d1757a58e9b73ab1747277fb1720dd889f6ecf85e5275e55e8c7143c03ca",
+    "miniprogram/pages/community/detail.wxss": "f7df7f2c3639aec078097b87d23c25d84190208a4a48ab08da45919037c2bac7"
+  },
+  "httpPort": 3867,
+  "automationPort": 3868,
+  "privateCopyFiles": {
+    "app.js": "9501a9cb599c2ff7f4182f925fcd1840bb394919de893216a6ef6382306905d1",
+    "app.json": "3612317356c579e27b6a53df30b97cafdbb014bb4e54c6ba92f3f44b2a046eeb",
+    "project.config.json": "c45560e1a23d3d8b75360d98e65b2c68d78b442d69cdb14f202e23540811a099",
+    "utils/api.js": "31f58fe1b7a3c47cd784d5e63adc08d7bcf3829a5bc4e7eb305fe95f99fc6db5",
+    "utils/session.js": "8dc68568c5f59beb9b960ff72f6b28a2121c0bb759a009914070c054575aad0a",
+    "utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "pages/community/detail.js": "e72edfe339dfd687ddbabe3534011b4e556e8e218d21e8199e272cfa2380a8b5",
+    "pages/community/detail.wxml": "1192d1757a58e9b73ab1747277fb1720dd889f6ecf85e5275e55e8c7143c03ca",
+    "pages/community/detail.wxss": "f7df7f2c3639aec078097b87d23c25d84190208a4a48ab08da45919037c2bac7",
+    "pages/community-fixture/index.js": "579aad667f85174f0c5456e842efe0a79b5abdec07f4cfc47ea3261874a5b358",
+    "pages/community-fixture/index.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "pages/community-fixture/index.wxml": "cb1c15624cf0650d0243b247a2f2eccc4ed4243a931cd1034dcca0c8560b23a6"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.4",
+  "ownedWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-10-27T02:51:38.662Z"
+}

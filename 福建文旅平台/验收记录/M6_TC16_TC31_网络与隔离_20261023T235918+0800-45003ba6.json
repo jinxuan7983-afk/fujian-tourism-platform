@@ -1,0 +1,185 @@
+{
+  "runId": "20261023T235918+0800-45003ba6",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+  "events": [
+    {
+      "kind": "longAudioPrepared",
+      "at": "2026-10-23T23:59:45.981307+08:00",
+      "monotonic": 1534.125,
+      "assetId": "3",
+      "spotId": "3",
+      "audioId": "2",
+      "durationSeconds": 700,
+      "fileBytes": 4201344,
+      "sourceAudioSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+      "longAudioSha256": "ebe59036ee3b355c9f4cf12d85606581c66340cdbf065847acb29093df2149b6",
+      "repeatCount": 28
+    },
+    {
+      "kind": "ready",
+      "at": "2026-10-23T23:59:46.961283+08:00",
+      "monotonic": 1535.109,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261023T235918+0800-45003ba6\\mini-TC16",
+          "port": 18100,
+          "projectname": "TC16-20261023T235918+0800-45003ba6"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261023T235918+0800-45003ba6\\mini-TC31",
+          "port": 18099,
+          "projectname": "TC31-20261023T235918+0800-45003ba6"
+        }
+      },
+      "longAudio": {
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 700
+      },
+      "dbPort": 7301
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-24T00:01:00.448800+08:00",
+      "monotonic": 1608.593,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "realAudioResponseHeldForReset",
+      "at": "2026-10-24T00:01:07.443005+08:00",
+      "monotonic": 1615.593,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "107562cf831ca47d92892cc0b0fcf9c3c166624403996d71ecd3a73d6fe2f7d9",
+      "expiresAtEpoch": 1792771860,
+      "requestAtEpoch": 1792771267.443005,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "realAudioResponseReset",
+      "at": "2026-10-24T00:01:12.447049+08:00",
+      "monotonic": 1620.593,
+      "downstreamResponseBytes": 0,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "107562cf831ca47d92892cc0b0fcf9c3c166624403996d71ecd3a73d6fe2f7d9",
+      "expiresAtEpoch": 1792771860,
+      "requestAtEpoch": 1792771267.443005,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-24T00:01:12.466101+08:00",
+      "monotonic": 1620.609,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "realAudioResponseHeldForReset",
+      "at": "2026-10-24T00:01:12.490052+08:00",
+      "monotonic": 1620.64,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "5dcd575bfb510cb492f1b3f7e0d904fb23b6a2d22a5845c606f0b74169366efd",
+      "expiresAtEpoch": 1792771872,
+      "requestAtEpoch": 1792771272.4900527,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "realAudioResponseReset",
+      "at": "2026-10-24T00:01:17.495636+08:00",
+      "monotonic": 1625.64,
+      "downstreamResponseBytes": 0,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "5dcd575bfb510cb492f1b3f7e0d904fb23b6a2d22a5845c606f0b74169366efd",
+      "expiresAtEpoch": 1792771872,
+      "requestAtEpoch": 1792771272.4900527,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-24T00:02:15.141477+08:00",
+      "monotonic": 1683.296,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "realAudioResponseHeldForReset",
+      "at": "2026-10-24T00:02:18.579591+08:00",
+      "monotonic": 1686.734,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "a098cbc1413a7b05ac5858a6dc64cbf4acbb21545580da0868d47e3006a26f03",
+      "expiresAtEpoch": 1792771935,
+      "requestAtEpoch": 1792771338.5795913,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "realAudioResponseReset",
+      "at": "2026-10-24T00:02:23.593943+08:00",
+      "monotonic": 1691.75,
+      "downstreamResponseBytes": 0,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "a098cbc1413a7b05ac5858a6dc64cbf4acbb21545580da0868d47e3006a26f03",
+      "expiresAtEpoch": 1792771935,
+      "requestAtEpoch": 1792771338.5795913,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-24T00:02:23.607941+08:00",
+      "monotonic": 1691.75,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 1
+    },
+    {
+      "kind": "realAudioResponseHeldForReset",
+      "at": "2026-10-24T00:02:23.630981+08:00",
+      "monotonic": 1691.781,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "a3820acfca43073f1ba7b25ef415bd3713f507eb1ecbb386244a5549eef97488",
+      "expiresAtEpoch": 1792771943,
+      "requestAtEpoch": 1792771343.630982,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "realAudioResponseReset",
+      "at": "2026-10-24T00:02:28.633935+08:00",
+      "monotonic": 1696.781,
+      "downstreamResponseBytes": 0,
+      "upstreamStatus": 200,
+      "upstreamBytes": 4201344,
+      "signedPathSha256": "a3820acfca43073f1ba7b25ef415bd3713f507eb1ecbb386244a5549eef97488",
+      "expiresAtEpoch": 1792771943,
+      "requestAtEpoch": 1792771343.630982,
+      "phase": "two-native-errors"
+    },
+    {
+      "kind": "audioListResponse",
+      "at": "2026-10-24T00:03:02.344737+08:00",
+      "monotonic": 1730.5,
+      "upstreamStatus": 200,
+      "mode": "live",
+      "listCount": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "主27表/四配置/媒体全树摘要不变",
+      "passed": true
+    }
+  ],
+  "lifecycleDriverSha256": "9f504af98516e9ab7a583f5abd6aa7afdb321aece1aec6505257a4dfd73abc18",
+  "lifecycleFaultScope": "real upstream200 read then downstreamTCP reset; native callbacks untouched",
+  "finishedAt": "2026-10-24T00:06:15.465685+08:00"
+}

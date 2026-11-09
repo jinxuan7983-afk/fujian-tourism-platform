@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-23T23:47:06.056149+08:00",
+  "runId": "20261023T144722+0800-5d8323ee",
+  "operation": "existing demo_environment.stop_current; free lock and endpoints, no PID killing",
+  "before": "ready",
+  "after": "abandoned",
+  "cleanupErrors": [
+    "runner已退出；Job回收后端口空闲，未声明正常停机"
+  ],
+  "toolSha256": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c"
+}

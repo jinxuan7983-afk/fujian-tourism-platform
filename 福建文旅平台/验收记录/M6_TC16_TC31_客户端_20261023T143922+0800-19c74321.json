@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-23T06:41:13.553Z",
+  "runId": "20261023T143922+0800-19c74321",
+  "scope": "desktop official SDK + actual native controls; synthetic identities and isolated real backend; not phone or real WeChat login",
+  "driverSha256": "ef07b008edaa7802ce2a49786818f92ce112d8ed89bcaa3f5b2ab04abd8fc4ac",
+  "checks": [
+    {
+      "name": "正式小程序会话摘要保持 TC31",
+      "passed": true
+    }
+  ],
+  "audioSamples": [
+    {
+      "at": "2026-10-23T06:42:05.559Z",
+      "monotonicMs": 2300999.2417,
+      "playing": false,
+      "currentTime": 0,
+      "duration": 700,
+      "percent": 0,
+      "notice": "",
+      "recovering": false,
+      "currentId": "2"
+    },
+    {
+      "at": "2026-10-23T06:45:25.134Z",
+      "monotonicMs": 2500573.7332,
+      "playing": false,
+      "currentTime": 0,
+      "duration": 700,
+      "percent": 0,
+      "notice": "音频加载失败，请稍后手动重试",
+      "recovering": false,
+      "currentId": "2"
+    }
+  ],
+  "screenshots": [
+    "M6_TC31_实际播放起始_20261023T143922+0800-19c74321.png"
+  ],
+  "observations": [
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:42:05.564Z",
+      "detail": {
+        "currentTime": 0,
+        "duration": null,
+        "buffered": 0,
+        "paused": true
+      }
+    },
+    {
+      "name": "nativeAudioContext",
+      "at": "2026-10-23T06:45:25.138Z",
+      "detail": {
+        "currentTime": 0,
+        "duration": null,
+        "buffered": 0,
+        "paused": true
+      }
+    }
+  ],
+  "finishedAt": "2026-10-23T06:47:21.697Z"
+}

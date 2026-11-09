@@ -1,0 +1,132 @@
+{
+  "at": "2026-10-21T16:27:53.632545+08:00",
+  "scope": "new independent MySQL, never connects3306/3307",
+  "checks": [
+    {
+      "name": "独立端口避开主项目与系统库",
+      "passed": true,
+      "evidence": {
+        "port": 11702
+      }
+    },
+    {
+      "name": "全新数据库目录初始化",
+      "passed": true
+    },
+    {
+      "name": "后端矩阵/回归全部通过且无跳过",
+      "passed": true,
+      "evidence": {
+        "tests": 253,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "106接口均有结果且无失败",
+      "passed": true
+    },
+    {
+      "name": "每接口六个维度均执行或明确不适用",
+      "passed": true
+    },
+    {
+      "name": "运行期间源码与设计摘要未变化",
+      "passed": true
+    }
+  ],
+  "sourceHashes": {
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/Bootstrap.java": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/TourismApplication.java": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthController.java": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java": "2c2a14de3fe893771d93d56f19b5062e2d432a552be2adefb1ab21c93d98876a",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingController.java": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingTransactions.java": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelController.java": "1927a85006a5bf2d19afa8b8051640667f76b687efc6363a9714968bfb01441e",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelService.java": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderJournal.java": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/PhoneCipher.java": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/TicketService.java": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/Spot.java": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Api.java": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Audit.java": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Errors.java": "7f8a0184303c3ace46d6bc439828261117feb46f4bfd9c3b50d76efa0e572936",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Problem.java": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/CommunityController.java": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/NoteService.java": "71a5967c6401741da32c7907e62f8c75a73210d447e5964f5ea2461f9d58e4e4",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentController.java": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentService.java": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/RichText.java": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapController.java": "b566fdb96e863161286c112ca7f67c7d3840730f8588d621ce17c6ca158ab9af",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapService.java": "67a4fccd0dcdb3cccf8179d41d1346978391f13f73f4c58d8734502f40958e2a",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/AudioMeta.java": "253c803f609bc642474ac7a7ad16a1437e6c8cadbfc275d30f4131083f9e89f0",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java": "5a24e2874eb5803eb1de822119684f280e6e1f7d9b64dbfa7e988a6d3111a547",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaController.java": "0997fc19e5396ca2edd46e6142726295cd4ca6f03a220e1c594b58f40f385a81",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaService.java": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationController.java": "f26e5ffebc0da4c3987b79d92bd0de66d29b0c7ee918045d3a705dcd80880f2c",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsController.java": "626c03a810df9b99eb4002508fcc97aed620a85ba6cd29a004cbe36a5fc163b2",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsService.java": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6",
+    "福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/BehaviorTest.java": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/ContentTest.java": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M1ContractTest.java": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M2BookingTest.java": "d250c08f928d1f3c4126343c7ef4f40a8e5b7ce995e3d510cb177038ec6b1352",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M3HotelTest.java": "b8eb4fc56fd38372359f78bc8044f185476839569dafa32c73fb92f923db9739",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M4MediaMapTest.java": "fbbee3af3083c661976bf000d28a001acb8e8ad6e7b79f2c76488cb2a0a732f3",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M5AnalyticsTest.java": "418f964b7431180993b195a5156c8fde9f73ed6c9bf8e3903253c949256326c1",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java": "51f3fcb7f2cf2b809cf084d7a6aaac4ddfda856be2d63fafaf6852d6edfdfbe6",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M6ContractMatrixTest.java": "e5a1d74f7036d1e19862a70103259a1df6db82db3a4a0fc5639f3b32069c3850",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/MediaCleanupTest.java": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/MediaScheduleTest.java": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/WechatUserTest.java": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f",
+    "福建文旅平台/backend/src/test/java/cn/fujian/tourism/auth/WechatClientTest.java": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41",
+    "福建文旅平台/backend/src/main/resources/application.yml": "3f7531633edd4bc30e78848aede6a310a3fecfa5bdd3e33b1c13d3f3523dead4",
+    "福建文旅平台/backend/src/main/resources/db/migration/V10__analytics_indexes.sql": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76",
+    "福建文旅平台/backend/src/main/resources/db/migration/V1__catalog.sql": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80",
+    "福建文旅平台/backend/src/main/resources/db/migration/V2__media_cleanup.sql": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797",
+    "福建文旅平台/backend/src/main/resources/db/migration/V3__wechat_identity.sql": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825",
+    "福建文旅平台/backend/src/main/resources/db/migration/V4__admin_users.sql": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927",
+    "福建文旅平台/backend/src/main/resources/db/migration/V5__content.sql": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055",
+    "福建文旅平台/backend/src/main/resources/db/migration/V6__ticket_booking.sql": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a",
+    "福建文旅平台/backend/src/main/resources/db/migration/V7__hotel_booking.sql": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4",
+    "福建文旅平台/backend/src/main/resources/db/migration/V8__spot_audio.sql": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16",
+    "福建文旅平台/backend/src/main/resources/db/migration/V9__community.sql": "92ab59bc220ac07641a1317994e76a94dbf7d9ee957a614f4c8abb9714421bd8",
+    "福建文旅平台/backend/pom.xml": "0c8974acc87237bec10f696c3a56a615c8e2f1ba2ca68db6e3e4a4670d4bad07",
+    "福建文旅平台/tests/m6_contract_isolated.py": "7ca78adfc2af96c99053c8b884276047ca3f1cdf60260d6eb46459cb3f402ab9",
+    "开发文档/05_接口设计文档.md": "8a823524b63cfab68486b7deac6af9518d695870b8bcd95a3f99b78ef5037462"
+  },
+  "backend": {
+    "tests": 253,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "C:\\Users\\15987\\AppData\\Local\\Temp\\FujianTourismDev\\m6-contract-20261021T082753Z-29e35c76",
+  "matrix": "M6_T36_接口矩阵_20261021T082753Z.json",
+  "fullRegression": true,
+  "complete": true,
+  "ownedProcessesStopped": true
+}

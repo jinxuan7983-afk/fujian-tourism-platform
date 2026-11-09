@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-18T14:29:47.950Z",
+  "mockedWechat": false,
+  "loggedIn": true,
+  "busy": false,
+  "error": "",
+  "realLoginPassed": true,
+  "unitChecks": {
+    "total": 14,
+    "passed": 14
+  }
+}

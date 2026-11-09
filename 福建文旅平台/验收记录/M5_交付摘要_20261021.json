@@ -1,0 +1,995 @@
+{
+  "at": "2026-10-21T15:10:43.652264+08:00",
+  "complete": true,
+  "scope": "M5 T29-T35 and TC32-TC41 verified in independent localhost environment; no production data modifications",
+  "productionDatabase": "Existing 3307 redo mismatch remains; recovery and main-schema upgrade are separate work",
+  "counts": {
+    "backend": 146,
+    "clients": 97,
+    "http": 41,
+    "native": 11,
+    "browser": 28
+  },
+  "checks": [
+    {
+      "name": "后端146项且无失败错误跳过",
+      "passed": true
+    },
+    {
+      "name": "M5社区9项与分析12项均实际执行",
+      "passed": true
+    },
+    {
+      "name": "真实HTTP41项全部通过",
+      "passed": true
+    },
+    {
+      "name": "最终隔离进程正常收尾",
+      "passed": true
+    },
+    {
+      "name": "原生11项通过并恢复会话",
+      "passed": true
+    },
+    {
+      "name": "后台28项通过且控制台无错误",
+      "passed": true
+    },
+    {
+      "name": "四种页面四档宽度均已记录",
+      "passed": true
+    },
+    {
+      "name": "客户端97项通过",
+      "passed": true
+    },
+    {
+      "name": "后台生产构建通过",
+      "passed": true
+    },
+    {
+      "name": "运行JAR与最终回归报告一致",
+      "passed": true
+    },
+    {
+      "name": "19个页面、4个底部入口",
+      "passed": true
+    },
+    {
+      "name": "任务T29至T35已同步且保留主库边界",
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "福建文旅平台/验收记录/M5_隔离全量与HTTP_20261021T070729Z.json",
+      "sha256": "6384ee0db7aa4d5e1c2ebcbe4b1939998ec96273cd8733e2e8ca3c21e7a157ae"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_原生社区与推荐_20261021T000652Z.json",
+      "sha256": "96ccfcd54a9c3df1c08905f896293a8a4a769d6a6e2c8d8f4b576b03bb94b630"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_后台界面验收_复测_20261021.json",
+      "sha256": "b4670caad2a38c3b30f4301e54fa2f5a8e5de1eb92156686a01c81ee65b328ec"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_原生收藏_20261021T000652Z.png",
+      "sha256": "3444190b78880ea785db71b8231cd7203343d3e7869684c6bbf548ca6a0be299"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_原生游记后台审核通过_20261021.png",
+      "sha256": "26ac2d6fb01f03d5659f0a74ef106a119add17483e069f5a42b570f06aba02fb"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_原生游记详情_20261021T000652Z.png",
+      "sha256": "1b077bbc454f20964c695de4dfd5f83c77f289304eb8b23640fa2a1f1c98b1c7"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_原生首页推荐_20261021T000652Z.png",
+      "sha256": "43ecee07180e85c65b149d103eefb3ca8054117df29c1742d18b555f1d8f2b78"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_操作日志_1024_20261021.png",
+      "sha256": "5aa19655048ba6380c123643612ed0cf52dc46e588339a635176e6b4ced00737"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_操作日志_1440_20261021.png",
+      "sha256": "7ffb3f952e44644900be6e003ff1926caaead7beb5dea0be0e4241b523df8c22"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_操作日志_390_20261021.png",
+      "sha256": "089bc71498ae98de30bec4cc7393ed5303dbf37ddedd8199aa3c143ed9724272"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_操作日志_768_20261021.png",
+      "sha256": "eb942385c27907c6724132cb1513e7f90f54b85d7ae988c837a97d487a1607e4"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_日志详情_20261021.png",
+      "sha256": "b874767d72b7fa1e84186c75a661ca6132b8af56fa54b8b704132199b3f41140"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_游记下架原因_20261021.png",
+      "sha256": "f30ed7387b789f8efd0977078eb3da756ec46c980645e333511ad38bebad3c6f"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_游记驳回原因_20261021.png",
+      "sha256": "d596934a63c4b9e3406b83ac687c2d6d22aefa728050858f854eed328dd03ae5"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_社区审核_1024_20261021.png",
+      "sha256": "6df35b1845487e328f3211f9253ac48e6d4642bff491ea6ead03e11283e1b6c0"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_社区审核_1440_20261021.png",
+      "sha256": "d14c201199d23a8b0d42abd94a4b841561a63fe1914436898db9130b3a2e98cf"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_社区审核_390_20261021.png",
+      "sha256": "0458a5153763a9a7c9640395013b629bb9bfe0d01c4910bd380aba44314fb9d7"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_社区审核_768_20261021.png",
+      "sha256": "7adda85f9190cf87c28dc3de7a437079855c20c0eb0e8e83c24d1ee1faaa089b"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_统计看板_1024_20261021.png",
+      "sha256": "f669b19d1f1952113f6af6c1a9d304189bffa8e04ebc14d7818ee8a3381c53c2"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_统计看板_1440_20261021.png",
+      "sha256": "928bca695ce6e641e37558b4a3fe75e0568a84cf1903735e25f54f61bdc6c50b"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_统计看板_390_20261021.png",
+      "sha256": "92993a9d978d96317d623d07c96cd5bc38d2ceddb71ccf87ca69c9120453ff7e"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_统计看板_768_20261021.png",
+      "sha256": "43c948711502008276ee8c41a2d6f2421cf2b5535386ad286314c92a26ff5540"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_评论审核_1024_20261021.png",
+      "sha256": "a5cb9de1911b1e0f9b1ff05b49c92dabacac4a2f2abd09f3999970caed58fa40"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_评论审核_1440_20261021.png",
+      "sha256": "b57f2a2735a2fbac7e62cbda52fb40548b54760c1f10f6a5ea43810ee79f4e63"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_评论审核_390_20261021.png",
+      "sha256": "cf0006d2e0f845a18875b0272a5a0036f1e87b8450b0d0d2a59da28a3cd6c285"
+    },
+    {
+      "path": "福建文旅平台/验收记录/M5_评论审核_768_20261021.png",
+      "sha256": "3ab9cced5bbf6a4514f125a4aa756344f9083a310b15dea3ef0a952517494f7c"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "开发文档/20_M5社区推荐与统计实现与验收记录.md",
+      "sha256": "f7ba3741cc7c2fbc92b64c61493a7d7e899da67a64dd8f924e8bfe95383152d4"
+    },
+    {
+      "path": "福建文旅平台/admin/src/analytics.js",
+      "sha256": "cc3a369081b22c6750bfb17331af66ca8c5876b008ffb2ad32de7d138f4ee75d"
+    },
+    {
+      "path": "福建文旅平台/admin/src/api/query.js",
+      "sha256": "0a49ae1f180264713af5bdf5754be9bb6a9bd5862f0ccae00d6c09fb73f550b1"
+    },
+    {
+      "path": "福建文旅平台/admin/src/api.js",
+      "sha256": "8be863341421bca567e6a2a5e6cdc5f475fbbd38a84f76b116c0e70d7d9b7800"
+    },
+    {
+      "path": "福建文旅平台/admin/src/App.vue",
+      "sha256": "3e2feef94d580746b028339213dc328e701161594b544f9911cbcfc1559d642d"
+    },
+    {
+      "path": "福建文旅平台/admin/src/AssetImages.vue",
+      "sha256": "b63e323812eda44c0aa82ff35dced2de91d76df4abdb4aa634d36f996ec113f8"
+    },
+    {
+      "path": "福建文旅平台/admin/src/AudioManager.vue",
+      "sha256": "14e159c9457ddffd3a57867d3d4078523c15ec852e7687ca22dd3daec9347d1f"
+    },
+    {
+      "path": "福建文旅平台/admin/src/booking.js",
+      "sha256": "1f40cde3ebdf354f3312ae2d8e69fdfccca8382b8ed92dbb4f7cedc100551063"
+    },
+    {
+      "path": "福建文旅平台/admin/src/CommunityPanel.vue",
+      "sha256": "e82b6ba542a21d48d52458d8a072f645d70271ced2568cd4ee449c7534b56209"
+    },
+    {
+      "path": "福建文旅平台/admin/src/ContentPanel.vue",
+      "sha256": "891f169d705a2398d9b99ae9169e6786a4975e43bfd89d1d62442640dc27b469"
+    },
+    {
+      "path": "福建文旅平台/admin/src/DailyStats.vue",
+      "sha256": "0befeebd321bc3cc85674433e78902d8f79e106ac0ab51e036d659fc55aa1cdc"
+    },
+    {
+      "path": "福建文旅平台/admin/src/dictionaries.js",
+      "sha256": "4f03364e22b28da90a05ba7a535d3104a9a11c8c8608acd92b121fb1167da0e1"
+    },
+    {
+      "path": "福建文旅平台/admin/src/HotelEditor.vue",
+      "sha256": "e52b9f940e217505744ed63ab1e2bcaec0ab2460ec7fcc81c34d67f7adc10340"
+    },
+    {
+      "path": "福建文旅平台/admin/src/HotelsPanel.vue",
+      "sha256": "091bcd7533246717681b6c59ceaeee5dabe075973ebd4c9cc8f88844dd995e4f"
+    },
+    {
+      "path": "福建文旅平台/admin/src/HotSpots.vue",
+      "sha256": "c7190cd905e6cc54302e70fd5995ac62c0e5800741dfc9c43cd2dd5a682bc04d"
+    },
+    {
+      "path": "福建文旅平台/admin/src/InventoryCalendar.vue",
+      "sha256": "6d0b824c5547949cbf44140edc41b9873b4b31ed4eec68d8a9c0ec15a5fb56a3"
+    },
+    {
+      "path": "福建文旅平台/admin/src/main.js",
+      "sha256": "99a82ee9d72c2ee9e2cd3896d913f6bd28d7500b6cf4f4878f0c0b58502d2d96"
+    },
+    {
+      "path": "福建文旅平台/admin/src/OperationLogsPanel.vue",
+      "sha256": "628978b541745a3c9682b0350c80ed16451ba29a03f612b939a2962ccfc18525"
+    },
+    {
+      "path": "福建文旅平台/admin/src/OrderDetail.vue",
+      "sha256": "6f739f8a682f23c8ad1c7d4f77eeda6ccb8ee721343d091a9f0f6b0573562a4f"
+    },
+    {
+      "path": "福建文旅平台/admin/src/OrdersPanel.vue",
+      "sha256": "f6e9ee0c46e3059752b52e416e570171ff41983c168aaf6ccddbb95e8fdd85a9"
+    },
+    {
+      "path": "福建文旅平台/admin/src/RichEditor.vue",
+      "sha256": "90a4ed7e12626435f7cf9f1e735373402e558a9384b4e3449f3b0ec8ac5f119b"
+    },
+    {
+      "path": "福建文旅平台/admin/src/RoomEditor.vue",
+      "sha256": "7bd2692ecd2c102cbf765e65b66ad9a014a97ed067f7504a7aab6f38740ae3b7"
+    },
+    {
+      "path": "福建文旅平台/admin/src/RoomTypesPanel.vue",
+      "sha256": "cf22bfbec90f6c00f90d38b5a36230199c08c4053aa40e75747ab23fba5466b4"
+    },
+    {
+      "path": "福建文旅平台/admin/src/StatsPanel.vue",
+      "sha256": "91610275e01b09941f52decde8cc8cd9e7d2b9ca4cff59ed1e88b5bdd0a2d639"
+    },
+    {
+      "path": "福建文旅平台/admin/src/style.css",
+      "sha256": "b294ec38960e6117e567e9ccb7d4989e762e09941bc0d6c0816cc568d5110770"
+    },
+    {
+      "path": "福建文旅平台/admin/src/TaxonomyPanel.vue",
+      "sha256": "7806817ab94b1b8e63675bf58b94b3d97ce638e6bc21b3140f7301fbb33e7077"
+    },
+    {
+      "path": "福建文旅平台/admin/src/TicketsPanel.vue",
+      "sha256": "f1976db985c76b81f4d9655726034d1795f34a3e067064e8583a9f082a987e03"
+    },
+    {
+      "path": "福建文旅平台/admin/src/useResponsiveList.js",
+      "sha256": "22107b4b019e30ee02a5c79dd9e78e446c2e10776e4b983fba8b5ccf8fa418c7"
+    },
+    {
+      "path": "福建文旅平台/admin/src/UsersPanel.vue",
+      "sha256": "f7a085d76ca0fec71983d4077e97a51b62a7233ae2ade9e577249be420d23c2c"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthController.java",
+      "sha256": "2a97177ddedb11d5271e5a6691ee7fca1662f8556e3a6400fc125a2ed35aed04"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthService.java",
+      "sha256": "0f8941e990b44ec826c7840a7803c7cbdcd48d4e6040cd255924893a2c97f541"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/AuthWebConfiguration.java",
+      "sha256": "abb3536bf81f92d9da00341c392cafc83a31cc7c6830b43969b25ca4833d733c"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatClient.java",
+      "sha256": "c8274f10fcf2b87201f4680883feab27a86756f498855c37b9975bcbe29ae0ef"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatGateway.java",
+      "sha256": "36df58566c9c11875636ad264f2df348196c18b2d586a7374a20bad04eadad99"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatUserController.java",
+      "sha256": "8e985bc8eb3897a6e73ef849e16b8184327e1c9505a853b72af368d5a349c8c6"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/auth/WechatUserService.java",
+      "sha256": "dddcb872af63b5c9c66cfcde9e2374f736add1b5892d29e3bd9769be0d3f4e1b"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorController.java",
+      "sha256": "7e275dbb4aa0791f85cfa6c18d1e1099af87ad15b9224aaef2c365b27767cb56"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/behavior/BehaviorService.java",
+      "sha256": "99381e8e4b4af97db6bd08ef819fc918eb5096206d5f8076dda308686ab9972c"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingController.java",
+      "sha256": "b75c73d74a91955cfad5ecee53a54cd86ba538b9f01c5f7d4dfb62631f060840"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/BookingTransactions.java",
+      "sha256": "cd72f61fd7c0872815f46935af4d0e8c64f8f1bcdbcde06a673c6a0d05540c72"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelController.java",
+      "sha256": "1927a85006a5bf2d19afa8b8051640667f76b687efc6363a9714968bfb01441e"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/HotelService.java",
+      "sha256": "636601359c3ec466bb0ce61b0d412aa90e91c759cb4b48f111733ace1967ae3a"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderExpiryService.java",
+      "sha256": "6189fff5b1defb6e5a919150d45794035489f935b14fcc8cbb3456dda3607fe1"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderJournal.java",
+      "sha256": "bf91d9edf68ccf8fde2cc18ec7afdc44f0ad95f2d8fc315b2df92030f81cb0b6"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/OrderService.java",
+      "sha256": "5f30427ccab638135caaf3cf2d2bc2989a8c1f76df79e904c32b2ee4ca91d4a0"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/PhoneCipher.java",
+      "sha256": "db9dafe1ba902ba5132bda4a9ca5aa3fab57bdfc94bd7d8317ed04b8888cb5fa"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/booking/TicketService.java",
+      "sha256": "2350ce8760e08082ed3dc932fb2c14707f4daeca7f577bda0b34079d819b6f45"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/Bootstrap.java",
+      "sha256": "2ea5b3083301d09d4bdf28c75fd32cf60a5495ea7bfa857b117b48ebfa1141ca"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioController.java",
+      "sha256": "756350991cba1bd9deaab78af43db1f2386b0d4a522d2134c4708dccd318dbe8"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/AudioService.java",
+      "sha256": "91772ae936e81bf33e2bee38480465541f45e0c85d65d41023bce79652bdb2cf"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogController.java",
+      "sha256": "d24e84d6e64f95460b6379c2758b74d3ecadbb2c5ffda729fb337b282f961458"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/CatalogService.java",
+      "sha256": "0227b27dbac5a111b52fdfd47e3e6032b299a1d21628029c641c8f0a413f3c65"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/Spot.java",
+      "sha256": "a82bbb19bf0e8d59b2cadff82f26f834ae066fb15bbe6d44de3f43d177b2ae1e"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/catalog/SpotMapper.java",
+      "sha256": "62458bbcf27b8bed75fe8b3cc72b5b661316dbb9246b8cbaade356d0ab3705e4"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Api.java",
+      "sha256": "96eceafe147b8626650d6d7e5a6cf0d0ab57ce9bbb1c681e7a4a8c8709ce5150"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Audit.java",
+      "sha256": "88d79f8545e5aa9741800e27a70a51fcbeab4361b2fa3ffbdbf8516e053a78a8"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/BusinessClock.java",
+      "sha256": "508342044ddbc95a30ce83af373e10cf375396869587beaba425ec45b327869d"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Errors.java",
+      "sha256": "7f8a0184303c3ace46d6bc439828261117feb46f4bfd9c3b50d76efa0e572936"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/Problem.java",
+      "sha256": "cc960c49a8b62dda7cb8701dec91932b95506412f77040c270ce604b8751423a"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/common/RequestTrace.java",
+      "sha256": "e176648674fc13efaf1db098528f4538e01399234c252546feda8e422d2b6de2"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/CommunityController.java",
+      "sha256": "6d788d97a3b9b467b5b61297997b7c71aeff58f753d7f8593d9d33f88b2dd041"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/community/NoteService.java",
+      "sha256": "375963a4d8ddb3dbf2942d4634ec14822aabdf92a660c950207188f436fc4536"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentController.java",
+      "sha256": "ff076da2ca487fa09e6a99b2ebd0dfa6fdcef72439030a6e4ac7775f6e50a884"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/ContentService.java",
+      "sha256": "10937f4ef36a328ebbab4f1675b91d0fff360d9deb9704f1ee3338a1f615f555"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/content/RichText.java",
+      "sha256": "a28769c13b8a822ef5b99a821158795a6c7b6700b076b21ca75113037556bd29"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/DatabaseConfiguration.java",
+      "sha256": "e183e66289206473e2ec758613a75cfaeb16fa5909cac74334e22d743b5a31aa"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapController.java",
+      "sha256": "b566fdb96e863161286c112ca7f67c7d3840730f8588d621ce17c6ca158ab9af"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/geo/MapService.java",
+      "sha256": "42dbdc1db2d58815a1653724a7383bf755a4c627ff7f10c5ab20c8a2a85a5c55"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/AudioMeta.java",
+      "sha256": "253c803f609bc642474ac7a7ad16a1437e6c8cadbfc275d30f4131083f9e89f0"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaCleanupService.java",
+      "sha256": "5a24e2874eb5803eb1de822119684f280e6e1f7d9b64dbfa7e988a6d3111a547"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaController.java",
+      "sha256": "0997fc19e5396ca2edd46e6142726295cd4ca6f03a220e1c594b58f40f385a81"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/media/MediaService.java",
+      "sha256": "c50078816b8029e349c55ee709507f31b544c521f15167077c2a0a1955ecb681"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationController.java",
+      "sha256": "f26e5ffebc0da4c3987b79d92bd0de66d29b0c7ee918045d3a705dcd80880f2c"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/recommendation/RecommendationService.java",
+      "sha256": "1e50a9c5d0f50f32e4d821da527c2ad1662ba6f6f8db6bcb694753f298a6a587"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsController.java",
+      "sha256": "626c03a810df9b99eb4002508fcc97aed620a85ba6cd29a004cbe36a5fc163b2"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/stats/StatsService.java",
+      "sha256": "1ff47997a2795634b32473cf5ae07c7b23025f38459d21ad72c44652d4151280"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/TourismApplication.java",
+      "sha256": "b6ffff6a6aa8756091f4b4c51b014c82ea52e5567c56a169fec96fad31b9b20e"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserController.java",
+      "sha256": "fc8c0739e1f48a566ca32a9741f2514b53d5a92e568514787775338d199f02b6"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/java/cn/fujian/tourism/users/AdminUserService.java",
+      "sha256": "3829af9e29076962bcc3e3bfd9c690ae1c010fb59e034a21ecd2cbdb02aec59c"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/application.yml",
+      "sha256": "3f7531633edd4bc30e78848aede6a310a3fecfa5bdd3e33b1c13d3f3523dead4"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V10__analytics_indexes.sql",
+      "sha256": "6e394cda3e2d5fec4d5f24fd58123fbd3809a746f18896cfbb06b4dd45afce76"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V1__catalog.sql",
+      "sha256": "99cef45490e2c0f21c51f9d08a246363fe1f4ff4581d22d86f1056cbf5f98e80"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V2__media_cleanup.sql",
+      "sha256": "7ed9af21e4bfd0336aaffa89149418c24f5261c1d4682a2225b7c49c19f56797"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V3__wechat_identity.sql",
+      "sha256": "b9825da7f547f5d33a65ac6ce991f55979b0a67104d92b0e2c0d4ec7134d1825"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V4__admin_users.sql",
+      "sha256": "9121f135d949b2848af5363b0800e146ccd923f8279cbadaac221a3a120d8927"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V5__content.sql",
+      "sha256": "4050c0c2320f0e88dfbd161f7e00d261ba4139261fd76086df2d7daa30820055"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V6__ticket_booking.sql",
+      "sha256": "9594a2e8238f33d69793c8f3280030fdd91d3cdffdd0f0119b79760c5a61760a"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V7__hotel_booking.sql",
+      "sha256": "587a380fd40c83b48ead890f1d9086b69cd8729df0c6b17b9ac828ee8b7ddaa4"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V8__spot_audio.sql",
+      "sha256": "5a8b64db76ee456192a40546bc01756e0c0f849416d5c9d029a0b1e44f66dc16"
+    },
+    {
+      "path": "福建文旅平台/backend/src/main/resources/db/migration/V9__community.sql",
+      "sha256": "92ab59bc220ac07641a1317994e76a94dbf7d9ee957a614f4c8abb9714421bd8"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/AdminUserTest.java",
+      "sha256": "09f02828183d91813ae08557565cb32b256c62f391c752e9d4e779219ea9f8c3"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/auth/WechatClientTest.java",
+      "sha256": "8b1b452e9c299411c077130df3d9a5edc028afbf53306130fc206e85e3198d41"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/BehaviorTest.java",
+      "sha256": "9852e41f9cfb4a294e56a7045ae983d810602876d4754b46d6944361318cdbcd"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/ContentTest.java",
+      "sha256": "128779339ec6136a660080fc614f41551744e280c1ba08e22fdb7746c57a2c1d"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/DatabaseTransactionTest.java",
+      "sha256": "740bad5b59ff76fcf4e140a628a66f85065255775d0263c84cee025b1c9fb968"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M1ContractTest.java",
+      "sha256": "b88cb2f6c8a7c8ca52bd5f1201d7615ded3c443fd4a4b3ceb66d9a2294a7f2ca"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M2BookingTest.java",
+      "sha256": "d250c08f928d1f3c4126343c7ef4f40a8e5b7ce995e3d510cb177038ec6b1352"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M3HotelTest.java",
+      "sha256": "b8eb4fc56fd38372359f78bc8044f185476839569dafa32c73fb92f923db9739"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M4MediaMapTest.java",
+      "sha256": "1256dba165a68bc60700d595224f400f0fb60e78869d6947db3d1a182c1c89fc"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M5AnalyticsTest.java",
+      "sha256": "418f964b7431180993b195a5156c8fde9f73ed6c9bf8e3903253c949256326c1"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java",
+      "sha256": "51f3fcb7f2cf2b809cf084d7a6aaac4ddfda856be2d63fafaf6852d6edfdfbe6"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/MediaCleanupTest.java",
+      "sha256": "fad3fb586ccb40d00df2a2866e6ec1f522e93caf8825726983d6d8056a2aaa8f"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/MediaScheduleTest.java",
+      "sha256": "a787913f73e1184128ffffc79820360f8bb3aa3b3fa52b5974d0d318aacf1675"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/UserMediaCleanupTest.java",
+      "sha256": "416663851dd017db26d1c82e4c6751239c74c52a7bbb086a96737ac811aad9de"
+    },
+    {
+      "path": "福建文旅平台/backend/src/test/java/cn/fujian/tourism/WechatUserTest.java",
+      "sha256": "6d508247d6aead3af80a765e67f639dcebd727305374e3c408236ef1b6feea0f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/app.js",
+      "sha256": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/app.json",
+      "sha256": "3545e7a26cc650083ccec2c7b0aafa9314ca17bf9c8533409d6c9315a5c5f2db"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/app.wxss",
+      "sha256": "2097e4631761a4e767170d4a28eb833569f2f6aed93737a0d5675aed17e6e98b"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/assets/brand/marker.png",
+      "sha256": "5cbac4af26803e3d8fb0d8f8c43606c90d8c26d6ccbfbce3f05311b5cc300711"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/assets/brand/README.md",
+      "sha256": "fc2d4f8fbf358ffa731eefbb3c07c8d303c62975bd0d72e5a4597ccd35da9aeb"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/assets/brand/shanhai-minxing-icon.png",
+      "sha256": "c003dda58549779063f0fb8445f36555482e04bd4d02afc26f9f9478f24006bb"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/components/audio-panel/index.js",
+      "sha256": "c68d84e5f9f44b97d47d268b4263a1a0ea3a7395d85684fe96f2ec0d77068023"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/components/audio-panel/index.json",
+      "sha256": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/components/audio-panel/index.wxml",
+      "sha256": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/components/audio-panel/index.wxss",
+      "sha256": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/auth/index.js",
+      "sha256": "3e91eff6682e29b400ea5434297a7951f86f900f355e402b2d13773857be18b6"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/auth/index.json",
+      "sha256": "408dfc58855d353bdb98bfd09a5bbd9cb20b155af2260b0fd5474355fbef0aca"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/auth/index.wxml",
+      "sha256": "bf40b8d0686d2510f7375ada8c961166b10365a9453dfe918b38f156f5c0a429"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/auth/index.wxss",
+      "sha256": "861fa64e66c1306df81dc0b814a1f159b13d657467d719c2eba993867fe74d1c"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/booking/index.js",
+      "sha256": "35a7034f9dbc332fbe69f5e2fb9e728640259c4aefd3e5f688938387465d17d3"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/booking/index.json",
+      "sha256": "5cf06e2d1f28eea4046a9268b9bf5c24b9022dab8eef83c212a9b09e82c6ba68"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/booking/index.wxml",
+      "sha256": "ea606256b07165f279a6dbfa879142f8b99441ca69e59bd1a40336c912817c7f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/booking/index.wxss",
+      "sha256": "18845e805b5a8b964cc92eb36a053072ab87e42ae619b11a32386b0650a1c3be"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/comments.js",
+      "sha256": "c4fc0192e32151cd157ae0b057e26b9b81f8b17a3234a3ca1c6e8df26eb08799"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/comments.json",
+      "sha256": "517eec09d2f89d64a7a90088732e31adb28d3f47672afe062d9015d6701f0b13"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/comments.wxml",
+      "sha256": "5223ecedd37a9998f4ac849cc8c7e1d802a22c98f58b53dd1d5a3614d901346a"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/comments.wxss",
+      "sha256": "e4e8aac6dc750c7b361eb9139d23307b4ae0cbbd9bd4a6410a191484f0c5024d"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/detail.js",
+      "sha256": "09a37e953a6b68845a11e29e54b15d4e27845f07a7855589a38f8627797c06f4"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/detail.json",
+      "sha256": "7165279411f7eaf7bbf29f00cda8bb7c889acf3331c91756e3c460261befec1d"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/detail.wxml",
+      "sha256": "ba804ea95197e99353fae842b2254b1a88d862da36c5f10e7ecda245e63662b9"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/detail.wxss",
+      "sha256": "f7df7f2c3639aec078097b87d23c25d84190208a4a48ab08da45919037c2bac7"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/edit.js",
+      "sha256": "90430265fba114cd7b4494ab4f275a4172ea38c02c703ed5b9e4d9fa0af441b5"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/edit.json",
+      "sha256": "ca6b5710950fddaa4930bef69a48c3689cd0ee75dc314b3dc3520acf4c53eb3b"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/edit.wxml",
+      "sha256": "1efb01ea20fe1c4197cbd0f2277b088d2ec777994c44de92b367129d12a3c495"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/edit.wxss",
+      "sha256": "38f2402f9fa81a1205f3a5880bdad276a6b528c2c81c6874b01f1089a8d8760f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/favorites.js",
+      "sha256": "4fe45147679cf29933ab0a37011a0098486fda42e597ad358021a87c04292b78"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/favorites.json",
+      "sha256": "761474689e3cac09b39a10434cf3bb8a76b9871545529e2df9a34c302ff60f73"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/favorites.wxml",
+      "sha256": "62b9b54c19fc745950dc5113289268ade88b064cd81de106a76f98bb6b8a1a61"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/favorites.wxss",
+      "sha256": "1e8459e093e66046de2651dca17c125e6f3e5a45a7cf0288029beca78c2a7798"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/list.js",
+      "sha256": "4b5e1fc2e45b57d577a9d1bc07e66746cb84f3397197a33fb4f207a18db88337"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/list.json",
+      "sha256": "0e5e925f45de1f8981ea037ede8f23d2a3ac02a443ca3b94e36b944001d899fd"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/list.wxml",
+      "sha256": "5ad9e254cf0c9ce4895449aec04e36288f773c2006a408d962d3b4925e450e55"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/list.wxss",
+      "sha256": "f7df7f2c3639aec078097b87d23c25d84190208a4a48ab08da45919037c2bac7"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.js",
+      "sha256": "375d70c342b99ab1c510e4cbde7343ac5e71bc950d193e78b70162a5b9d955e3"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.json",
+      "sha256": "1170c30b5f754f5bee8c0ca8007965a83d6079da77fe69e730d243f3a4aa3b19"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.wxml",
+      "sha256": "6791c38307b22c9b518c13a11750b8b3b974b11a884e6811616a641ef2bc39f9"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.wxss",
+      "sha256": "e4e8aac6dc750c7b361eb9139d23307b4ae0cbbd9bd4a6410a191484f0c5024d"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/content/detail.js",
+      "sha256": "752e794242c100acf74a8c63ff8bbc0f2fc3fe6eeaed887d8a63b82050a59b6c"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/content/detail.wxml",
+      "sha256": "a7276f36b11406bd44a58873d423e95542fca4eb0504ef21d26219ec6b0f5d7c"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/content/detail.wxss",
+      "sha256": "e748c581a0562db76f0d7d84542e12e7c58c90bdad8ad8ca43682e725cf4bed4"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/content/list.js",
+      "sha256": "1b3dbac12e3a7e8b6aa7ab3833525c665a56909fe257a9dbfce06e7613720298"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/content/list.wxml",
+      "sha256": "38ba0882a29e23e3267288d42e7a3d77b944fe3a8593a7c7fe215576e0d3b8d1"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/content/list.wxss",
+      "sha256": "c7df0583eddb000c62e95860030e0db447442fd978c889c98e2bd6bfe45b8c9e"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/booking.js",
+      "sha256": "766ccf22d465bda655043c25226be59a3bf0daea0094cd6b48dfec076cf628a0"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/booking.json",
+      "sha256": "90f835c40509ba1211802647cfad05f415f86d72adc11cb1b9b4081a49de1c6f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/booking.wxml",
+      "sha256": "7aa917783846c942fbb7b279697d1a5645a05684cdbaa83ceaa5089f86337ba7"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/booking.wxss",
+      "sha256": "0862c88afd1621358730c36091e30eac246ba6bcf683dc303827d15893f9fa89"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/detail.js",
+      "sha256": "7a93a11131464a73f8abfa82400e0fb4c0496771ea7ddf4fc93d0fa2b7ecf170"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/detail.json",
+      "sha256": "2add304b63ba5f5fa1959dcee806ed99536fb99c2356246f789b1d427238bb6c"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/detail.wxml",
+      "sha256": "f33e3b2b2949fa9cc08679384dc7f9e27d2fc4b94bbcb96b4bd7db175e2ae328"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/detail.wxss",
+      "sha256": "f572d4ca8e2d340b404420de30ba16f11cf7d2b5ded3a1bc855ab0a382d4e591"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/list.js",
+      "sha256": "ae45af2fa5b27596fb17e719f411301932b08b0e1cc79c06ad9b5df96f80cb6d"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/list.json",
+      "sha256": "2489e02b405bb191c8f599feaaf4cc11336f31ec9c4df56d88e74f90b5a5664f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/list.wxml",
+      "sha256": "d41148bc4a5d4440e71d756eb116ba4587cfbda6b086d408243c0c6b841ebc66"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/hotel/list.wxss",
+      "sha256": "a4c77410e56f8379fa018b2bb612db25a95f09412a56284a0d7f7aad1685a3eb"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/index/index.js",
+      "sha256": "3e1d09013b3a36a3c805cb669f13cef5996941551da4e4848aa9770424a1d558"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/index/index.wxml",
+      "sha256": "33cd697e0444ba53f4122e2d2a4b195cc5faa19eef458b196c60d272fd13e8c3"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/index/index.wxss",
+      "sha256": "8f99389280bf57d8d307587483261aee23e186d3ce0d0c4d88e4aa3131b241ed"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/map/index.js",
+      "sha256": "9c2434993efb247eccc7b3de16e8d8cfaf5785352829dcfd983827f93a3b0e45"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/map/index.wxml",
+      "sha256": "8d9afc1745ba85fccb81a0c46222440a1455bfc1fa0e37b7c8008edec773a880"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/map/index.wxss",
+      "sha256": "55abbe9c1a8670791e488cba208a4b781b090f537fdd3b6b5e1f4acfc21e77fd"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/me/index.js",
+      "sha256": "70c66e24972ecb4dcbc115ae4349e87e4deb2b074f38c6213e131c2df3bdea6d"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/me/index.json",
+      "sha256": "0565de90eb74f11779db76870378f3feb2a928bad694347e88d5bec24a704b5e"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/me/index.wxml",
+      "sha256": "e0e534bdd7dc29dbbc32ee1419dba1c267f4bfcabe1828a4ce89dfcff24251ba"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/me/index.wxss",
+      "sha256": "748e2e86bed5ef863c52dab9371b66991dc475771b00a40be926b4d42e4e2bc1"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.js",
+      "sha256": "fa6075b7aafb79bd633fadcce189f5bddec0343cd52d588bd867fb4df03fb394"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.json",
+      "sha256": "1a5923b6fd335988043e6a5262f5c506de00d28944c438b317c99b96d3d324ec"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.wxml",
+      "sha256": "a8289ce1c8155921cfe6167c69a8bfa9ff9ed49d6b73006096428b7f9d6c7bbb"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.wxss",
+      "sha256": "e13807d453bbca4cd5480cc5fd9083a5f1ae0027b50f1cab841a2f8a6f241c11"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/index.js",
+      "sha256": "4c4ab09b794a045e08bb1c2e9aa0f01aece18c4f117588a2b82b523111033122"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/index.json",
+      "sha256": "34477b7f21b939fc1be42694d1662b1da6b1cbc8e4af8a946cd0d7f2b6a0974f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/index.wxml",
+      "sha256": "5ba67737259a08f192169df817fa076ca960f1184c798f7afd32ebad3c3b1c6f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/index.wxss",
+      "sha256": "4c1001086de68d95669de2782427f6075216f47a94563d538d1e990be971c295"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.js",
+      "sha256": "18fdbf5f37abc8f48e29cb7f3791dcab7074d280771d7fd015fa12a60aa222e2"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.json",
+      "sha256": "dcf53a9cd0b8d1b452b1e3cb2cab6d9042c74893dcad661ddeac57f1d22ae124"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.wxml",
+      "sha256": "1dcef8b2c840c130b5d5855f734f27dc4deb704958e40b53c33a811dcae1dccd"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.wxss",
+      "sha256": "ea272b3b1cb627c388ded4c08d606fb37f7558a3da3fb2bafcbb6250674044a6"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/project.config.json",
+      "sha256": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/sitemap.json",
+      "sha256": "03a48a86e81b99395a0f8c34f546d65592a3c1437f2f9be8a97c61988d3c4293"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/styles/booking.wxss",
+      "sha256": "d0d319a8c6a338c920f2a0c9a821dab615630ef20b6ef23d9a2be50de56cf14b"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/styles/community.wxss",
+      "sha256": "eba37483e7dc754a617c4f4cf503748fd9b274c5c93fb6a70bf70110b30fee2f"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/api.js",
+      "sha256": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/behavior.js",
+      "sha256": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/booking.js",
+      "sha256": "1a9d4157b17e39031e6860702580d544ac70039de3f2cecbe2e3e55dd19cb9b4"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/community.js",
+      "sha256": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/hotel.js",
+      "sha256": "0c526f80f5f17164767244f9ce8a12a24dd799d7bd979d8f22cedd737e2f1efb"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/login-flow.js",
+      "sha256": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/map.js",
+      "sha256": "a73e41a21b7eb9a212cc04f1713d0c8e806258399f6bbdb26e127ef5590ccffe"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/rich-content.js",
+      "sha256": "78dd84fd4cdf3dcc02b6e7f572b534cbb151c5068e8708e3b68d22ca98db6bd6"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/session.js",
+      "sha256": "d70d22dd54e7403ceaa7875a365973f4a0c600a4f34828871f3ad37fe86a48b4"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/wechat-login.js",
+      "sha256": "14f2aadfd4fcd0656040a4480fe2978bd93a67fae0421041978e212d1e8fdac4"
+    },
+    {
+      "path": "福建文旅平台/scripts/Open-M5-Verification.ps1",
+      "sha256": "5e804c20d2bca3294cfdfeffcf09b31dc875314ee601c4c35838b43c207936cf"
+    },
+    {
+      "path": "福建文旅平台/tests/m5_finalize_evidence.py",
+      "sha256": "d2323780bbaee7c26bbc376c1a8feb599e961f00b4b9f719e2fbfe06cda24f7c"
+    },
+    {
+      "path": "福建文旅平台/tests/m5_isolated.py",
+      "sha256": "bfccb426f8c1e94dd440bff3226217e6a9beb839d0bfe910fe3fcab08d07687a"
+    },
+    {
+      "path": "福建文旅平台/tests/m5_miniprogram.cjs",
+      "sha256": "77df705806666fa861788fae2e1981ac47d9a029cff6ac71de690d5519e60b91"
+    },
+    {
+      "path": "福建文旅平台/tests/m5_ui_fixture.py",
+      "sha256": "820a202cdae7abfbf4348ced8878e6c8b049d09d4aa975624d427e6964cbb9e8"
+    }
+  ]
+}

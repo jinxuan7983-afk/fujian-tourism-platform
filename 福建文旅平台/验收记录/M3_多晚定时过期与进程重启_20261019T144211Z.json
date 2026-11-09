@@ -1,0 +1,58 @@
+{
+  "at": "2026-10-19T14:42:11.802087+00:00",
+  "scope": "M3 multi-night hotel recovery; fresh isolated schema and owned child processes",
+  "identityMode": "synthetic database identity, not WeChat login",
+  "mockedBusinessApi": false,
+  "jarSha256": "7836b727997a06a1528ff25fa7bca6c64e818bee451bd95e92e79b2284af4653",
+  "scheduledInitialDelayMs": 1000,
+  "scheduledDelayMs": 500,
+  "dbLockWaitSeconds": 1,
+  "checks": [
+    {
+      "name": "空隔离库由运行JAR真实执行V1至V7迁移",
+      "pass": true
+    },
+    {
+      "name": "两笔真实HTTP订单各三晚两间，共六条库存和12间占用",
+      "pass": true
+    },
+    {
+      "name": "进程中断后六晚HELD仍持久保存",
+      "pass": true
+    },
+    {
+      "name": "真实连接持有第一单中间一晚库存锁",
+      "pass": true
+    },
+    {
+      "name": "后端实际更换进程并连接原隔离库",
+      "pass": true
+    },
+    {
+      "name": "第一单中间夜锁冲突时，扫描继续过期第二笔三晚订单",
+      "pass": true
+    },
+    {
+      "name": "故障单三晚保持原子HELD，没有提前释放第一夜",
+      "pass": true
+    },
+    {
+      "name": "释放中间夜锁后实际下一轮扫描恢复第一单",
+      "pass": true
+    },
+    {
+      "name": "六晚全部释放一次且过期事件各一条SYSTEM来源",
+      "pass": true
+    },
+    {
+      "name": "重启后多晚价格快照与加密联系人可授权恢复",
+      "pass": true
+    }
+  ],
+  "complete": true,
+  "cleanup": {
+    "ownedProcessesStopped": true,
+    "isolatedSchemaRemoved": true,
+    "temporaryDbUserRemoved": true
+  }
+}

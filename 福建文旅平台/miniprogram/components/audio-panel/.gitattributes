@@ -1,0 +1,2 @@
+# Git stores text; checkout restores the exact CRLF bytes used by this Windows acceptance.
+index.js text eol=crlf whitespace=cr-at-eol

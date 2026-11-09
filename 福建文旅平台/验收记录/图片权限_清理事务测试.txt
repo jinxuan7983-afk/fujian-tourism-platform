@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: cn.fujian.tourism.MediaCleanupTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.500 s -- in cn.fujian.tourism.MediaCleanupTest

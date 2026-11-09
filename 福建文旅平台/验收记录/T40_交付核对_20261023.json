@@ -1,0 +1,365 @@
+{
+  "at": "2026-10-23T14:32:13.865524+08:00",
+  "scope": "delivery source/evidence/link/staged-byte validation, not extra business scenarios; manifest hashes staged Git blobs, docs normalize CRLF",
+  "sourceSha256": "e262a2c7a6b391e1120f62890f9ceb97e0b7d31eb464874c59bbd4976f345457",
+  "python": "3.12.14",
+  "cryptography": "50.0.2",
+  "checks": [
+    {
+      "name": "仅暂存本轮项目/文档，无开题材料和私有配置",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/.gitattributes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/00_文档导航与设计基线.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/08_开发任务与验收清单.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/26_本机部署与运行说明.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/27_用户与后台操作手册.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/28_系统测试报告.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 开发文档/29_演示流程与可重置数据说明.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/.gitattributes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/README.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/scripts/.gitattributes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/scripts/Run-Demo.ps1",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/scripts/demo_environment.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/.gitattributes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/fixtures/media/README.md",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/fixtures/media/demo-guide.mp3",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/t40_demo.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/t40_finalize.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/t40_launchers.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/t40_miniprogram.cjs",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/tests/t40_ui_database.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/停止独立演示.bat",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/启动独立演示.bat",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/重置独立演示.bat",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/.gitattributes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_BAT入口复核_20261023T142154-84b9ef.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_取消后本人订单_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_取消后统计_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_取消后统计页面文本_20261023T135547+0800-5d1d7802.txt",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_合成音频进度_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_后台审核_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_后台演示初次提示观察_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_后台演示复现_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_实际地图响应_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_审核后社区_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_小程序演示复现_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_手选地图路线_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_游记发布持久态_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_独立演示生命周期_20261022T191811-983ce6.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_独立演示生命周期_20261022T192112-aec1ee.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_界面轮次与主环境保护_20261023T140517-b85132.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_确认后统计_20261023T135547+0800-5d1d7802.png",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_确认后统计页面文本_20261023T135547+0800-5d1d7802.txt",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/T40_高级模型独立验收_20261023.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/脚本快照/T40_生命周期_20261022/demo_environment.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "暂存内容与当前文件一致（文档仅规范CRLF） 福建文旅平台/验收记录/脚本快照/T40_生命周期_20261022/t40_demo.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正式长凭证未进入任何暂存文件",
+      "passed": true,
+      "evidence": {
+        "scannedFiles": 46,
+        "matchingFiles": []
+      }
+    },
+    {
+      "name": "本轮文档及README所有本地链接有效",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "报告完整包含44条唯一TC且不改编号",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "证据层检查数及结果 T40_独立演示生命周期_20261022T192112-aec1ee.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "证据层检查数及结果 T40_小程序演示复现_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "证据层检查数及结果 T40_后台演示复现_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "证据层检查数及结果 T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "证据层检查数及结果 T40_界面轮次与主环境保护_20261023T140517-b85132.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "证据层检查数及结果 T40_BAT入口复核_20261023T142154-84b9ef.json",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "旧生命周期源/驱动快照精确匹配执行摘要",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "现行工具与attach/finish驱动摘要匹配",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "初次瞬时提示观察失败原件仍保留",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务只读HTTP200 8081",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主服务只读HTTP200 5173",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "fileSha256": {
+    "开发文档/.gitattributes": "760085eff52653908471f99892289275badd520b0cffbec0f323c094da512448",
+    "开发文档/00_文档导航与设计基线.md": "c3c4b8e87139c7b4b4f3345c3cce81583c960061759521416b8c5f6f4de3118e",
+    "开发文档/08_开发任务与验收清单.md": "0531b8447ecbc93d5b59b8e63fd27de1c9958d8a28e150e9dd9f29f662974b74",
+    "开发文档/26_本机部署与运行说明.md": "6359d94d67e31c170b66b667c4934df504f428b4229fca6e93c284550ceef525",
+    "开发文档/27_用户与后台操作手册.md": "7e0fc75252e60f774d9ac7fba5e99e0b1265de898a3ecfb5ea9631388b766fb8",
+    "开发文档/28_系统测试报告.md": "7d61f7254c7d0386ba608528e632dfd5cf04b015b30b42525e91a17e260e570c",
+    "开发文档/29_演示流程与可重置数据说明.md": "22084451a9334c942766a1b55d3b99b5edc27fb67c6b081743b190e677f996f4",
+    "福建文旅平台/.gitattributes": "a65398f22933fe4cbe8a2eb130d6ad5ea69ac4330e0b6eb879e1fa8fa7b66cd5",
+    "福建文旅平台/README.md": "6d03441599e11c9017810209e21c77bee5d49911dcf6427fa6ccb8001d17ea88",
+    "福建文旅平台/scripts/.gitattributes": "02cbec2890151830190ce03c2f1bfb9403b39c11e8259bf3eaeb98a54dc6a475",
+    "福建文旅平台/scripts/Run-Demo.ps1": "3b072cc635ee8a7cae7c99238c9d5c0e39fad8c8158cb23f2a3d62bcfdc3b13a",
+    "福建文旅平台/scripts/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+    "福建文旅平台/tests/.gitattributes": "c1e2fb9830b4a2bdd94ff30272401a3a6afe457f46b8f6a4bfe1348e94e5cfd7",
+    "福建文旅平台/tests/fixtures/media/README.md": "aae621aa9758b0defdc5e4b71a52165d9d6b20d6d45adf28d0d55d7b4c9c85c7",
+    "福建文旅平台/tests/fixtures/media/demo-guide.mp3": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "福建文旅平台/tests/t40_demo.py": "d98f4546c0108a4a73644c9bdb4eee12e52031710f538b8c3658111f76ea25ce",
+    "福建文旅平台/tests/t40_finalize.py": "e262a2c7a6b391e1120f62890f9ceb97e0b7d31eb464874c59bbd4976f345457",
+    "福建文旅平台/tests/t40_launchers.py": "f44115ead5af4b81eaf29cc0accd9523b10110b3d95a87451998a2979e13a72e",
+    "福建文旅平台/tests/t40_miniprogram.cjs": "b6c0174cd740f197e8e080b50dd503c545aabe1b30a9bc37358cdb1221e06e2e",
+    "福建文旅平台/tests/t40_ui_database.py": "49fdc461ed53877dedf2164fb16bef59bba0fd19d1b2dd90e77e1cfd07c709fd",
+    "福建文旅平台/停止独立演示.bat": "38afe8dcda3ceb8b13b72becf679bbdeb03c188c4c6c6d0b40621787ccf51724",
+    "福建文旅平台/启动独立演示.bat": "52039f2c92a13369768ad237ee7cf5f0dfe03c748ed247193f62dc828bb971d5",
+    "福建文旅平台/重置独立演示.bat": "cbacec381a63e0cfb9668cf4723d3377e73da99a10cd69dcab36af37b62a2407",
+    "福建文旅平台/验收记录/.gitattributes": "b3225fa23233d38c5ee972be01146dcba399a62af6e0edb08e1bb02aeaecd278",
+    "福建文旅平台/验收记录/T40_BAT入口复核_20261023T142154-84b9ef.json": "6a6a457650eb14d6b3f7aa62b50bd64fc5df83f1b27acc15859dcf3a787cfa5f",
+    "福建文旅平台/验收记录/T40_取消后本人订单_20261023T135547+0800-5d1d7802.png": "c4ee8102b9997d5e7b942d15b81e9bfca6a696a2776a90875558ec710b6d8799",
+    "福建文旅平台/验收记录/T40_取消后统计_20261023T135547+0800-5d1d7802.png": "27d36aae65d2506c99459efa498ff972549df5a5b83039b8d8045d1b0824adc4",
+    "福建文旅平台/验收记录/T40_取消后统计页面文本_20261023T135547+0800-5d1d7802.txt": "aad2d7534de22aca486c309f8da25ba591bf091fc10742193af7fcfe883246d7",
+    "福建文旅平台/验收记录/T40_合成音频进度_20261023T135547+0800-5d1d7802.png": "d3b147f0b1ecb718cb6cfd972ce4485ee4957d2e000a8f88614c9feb5af394cf",
+    "福建文旅平台/验收记录/T40_后台审核_20261023T135547+0800-5d1d7802.png": "c99044290bff69a08747df3e068508b4f652a9c252a01e268951473ab1449db4",
+    "福建文旅平台/验收记录/T40_后台演示初次提示观察_20261023T135547+0800-5d1d7802.json": "21df068aa06e873e5b59af30114991f965e9b5a62c044f6ce2af042034e977d2",
+    "福建文旅平台/验收记录/T40_后台演示复现_20261023T135547+0800-5d1d7802.json": "745cf07777fc727c434284a2f739b61ce1f1086662a88ef6de763d3f056fc6b6",
+    "福建文旅平台/验收记录/T40_实际地图响应_20261023T135547+0800-5d1d7802.json": "688eb7da88b8e88d6306f17979cfe4af6be77b76d25196794c7681054cc1b02c",
+    "福建文旅平台/验收记录/T40_审核后社区_20261023T135547+0800-5d1d7802.png": "01a125b6e58f4779b0d9c0d919a45775626d7cb91625bc625c8f7ea8b09016c2",
+    "福建文旅平台/验收记录/T40_小程序演示复现_20261023T135547+0800-5d1d7802.json": "177ffceddedf02a673a58a0bc5009e051ba5888fb97ec2941f2f7f464f3fe638",
+    "福建文旅平台/验收记录/T40_手选地图路线_20261023T135547+0800-5d1d7802.png": "675239a8d818d224685bd63f9b97f4339a66e6d0dec8fd6eaceceae954f141f7",
+    "福建文旅平台/验收记录/T40_游记发布持久态_20261023T135547+0800-5d1d7802.png": "3ab4707a533e95f011056419d4d5ae31eb12a0f556de75376e0f3a2ed7611eda",
+    "福建文旅平台/验收记录/T40_独立演示生命周期_20261022T191811-983ce6.json": "9fd8f00164a600e1cd53f4c423343a0b321be213287414e76c22e155e3d5a393",
+    "福建文旅平台/验收记录/T40_独立演示生命周期_20261022T192112-aec1ee.json": "a8ab9cf02fb329cfe2543f1307e09b4f2d607fd9ee53b71e477bb22fe8633ae0",
+    "福建文旅平台/验收记录/T40_界面业务SQL复算_20261023T135547+0800-5d1d7802.json": "2b28dcd8942dc8e85d391118d9d8df53e6601686100878d0fb428ef437202729",
+    "福建文旅平台/验收记录/T40_界面轮次与主环境保护_20261023T140517-b85132.json": "99f1bb99c9021e91141cee8b6106b602c890eabbfabb24837aefe0bf754aa3ff",
+    "福建文旅平台/验收记录/T40_确认后统计_20261023T135547+0800-5d1d7802.png": "27d36aae65d2506c99459efa498ff972549df5a5b83039b8d8045d1b0824adc4",
+    "福建文旅平台/验收记录/T40_确认后统计页面文本_20261023T135547+0800-5d1d7802.txt": "132e005be01e2030f7b531dca710682fb6c9bf7c07bd7b5131dc038810fe18e4",
+    "福建文旅平台/验收记录/T40_高级模型独立验收_20261023.json": "d6d657d50dae5419fc2a2cfb750c661244a293937ebc1da48a714906003dd862",
+    "福建文旅平台/验收记录/脚本快照/T40_生命周期_20261022/demo_environment.py": "aa95709ece288a35227a2a7a79f04865ca326cd123c3ed79b9809c246df6f36c",
+    "福建文旅平台/验收记录/脚本快照/T40_生命周期_20261022/t40_demo.py": "890c291f8d827d3226d3d91225b3df965c3234e1d383a437b90dcfe22f6a9ba6"
+  }
+}

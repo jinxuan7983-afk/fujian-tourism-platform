@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-27T10:43:56.971087+08:00",
+  "scope": "VM production page/API/session/community/behavior, controlled transport/storage/lifecycle; not backend or WeChat identity acceptance",
+  "sourceFiles": {
+    "miniprogram/pages/community/detail.js": "2a3cac46c0d9ce5393e3631f03fc08437beaec8920b74f4e799d5b91c05b2444",
+    "miniprogram/utils/api.js": "774584dfb7900993ad42de5b9aad0d4bdd0138e66cd39760839d7ddd3775fd5e",
+    "miniprogram/utils/community.js": "a40a2a010766e25d15de289a117d1c1d7a979233d6e7efcd272244cbaeeccb32",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/behavior.js": "0feaf2f5dce25024c3fb9044b472215a7e2af2797bf66fd64d54dfb403ad093a",
+    "tests/mini-community-detail-race.test.cjs": "da83383d3b017d35f8e4787c2455b0ecd1d3cf95a790e7618ff429e3d9fa8cb5",
+    "tests/package.json": "4f64d93762ef1ac19a4fa81b7ff9c1a511fe943f14acf84e9d2e5b9598415709"
+  },
+  "command": [
+    "D:/Program Files/nodejs/node.exe",
+    "--test",
+    "tests/mini-community-detail-race.test.cjs"
+  ],
+  "exitCode": 1,
+  "complete": false,
+  "sourceFilesUnchanged": true,
+  "output": "✔ 较早详情成功不能在新404后复活正文和评论 (8.9382ms)\n✔ 较早404不能清空已经成功刷新的最新游记 (3.1025ms)\n✔ 详情刷新按最新请求保留正文及导航标题 (2.7428ms)\n✔ 换B身份后迟到A详情不覆盖B的点赞状态 (2.9496ms)\n✔ onHide后迟到详情不写页面或记录浏览 (2.8505ms)\n✔ onUnload后迟到详情不写页面或记录浏览 (3.2254ms)\n✔ 旧评论分页在新详情刷新开始后不能回填 (2.9426ms)\n✔ A点赞迟到失败不能覆盖B错误或提前清B忙状态 (3.0741ms)\n✔ A评论迟到失败不能覆盖B或清B发送状态 (3.157ms)\n✔ 评论提交等待时继续输入，成功只消费原草稿 (3.5405ms)\n✔ 当前点赞成功后旧详情不滚回点赞结果 (2.8748ms)\n✔ 当前refresh遇401会结束等待并提示 (2.8394ms)\n✔ 当前toggleLike遇401会结束等待并提示 (2.8822ms)\n✔ 当前submitComment遇401会结束等待并提示 (2.8027ms)\n✔ 当前正常评论只清原输入且不直接公开，点赞和刷新仍可用 (3.9055ms)\n✖ 当前评论分页401清会话后结束等待并提示 (3.2529ms)\n✖ 同身份评论在隐藏时发送成功也消费原草稿，返回后可继续 (3.2443ms)\n✔ 隐藏发送完成保留后来输入的新草稿 (3.0232ms)\n✔ 卸载后toggleLike成功或失败不再写页面或toast (5.3827ms)\n✔ 卸载后submitComment成功或失败不再写页面或toast (9.3359ms)\n✔ 首次资料未结束就换B，仍会为B补拉且忽略A结果 (2.6927ms)\n✔ 同用户换新token也拒绝旧个性化结果 (2.7605ms)\n✔ 旧A评论分页401不清B也不覆盖B公开评论 (2.6887ms)\n✔ 旧详情结束不提前清新详情loading (2.728ms)\n✔ 游客点赞与评论均原路登录，不发业务变更 (3.2406ms)\n✔ 评论空白及超500字符不发请求，重复发送受抑制 (2.6953ms)\nℹ tests 26\nℹ suites 0\nℹ pass 24\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 148.8936\n\n✖ failing tests:\n\ntest at tests\\mini-community-detail-race.test.cjs:85:1\n✖ 当前评论分页401清会话后结束等待并提示 (3.2529ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (C:\\毕业设计\\福建文旅平台\\tests\\mini-community-detail-race.test.cjs:88:45)\n      at async Test.run (node:internal/test_runner/test:1332:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests\\mini-community-detail-race.test.cjs:90:1\n✖ 同身份评论在隐藏时发送成功也消费原草稿，返回后可继续 (3.2443ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  '已发送原草稿' !== ''\n  \n      at TestContext.<anonymous> (C:\\毕业设计\\福建文旅平台\\tests\\mini-community-detail-race.test.cjs:93:10)\n      at async Test.run (node:internal/test_runner/test:1332:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '已发送原草稿',\n    expected: '',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

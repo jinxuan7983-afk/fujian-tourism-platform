@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-23T06:11:04.139Z",
+  "runId": "20261023T135547+0800-5d1d7802",
+  "scope": "actual browser login/moderation/analytics; independent synthetic data only",
+  "checks": [
+    {
+      "name": "本轮私有管理员凭证登录15179成功",
+      "passed": true
+    },
+    {
+      "name": "待审列表显示游客A新提交游记",
+      "passed": true
+    },
+    {
+      "name": "核对作者正文版本后通过并公开至v3",
+      "passed": false
+    },
+    {
+      "name": "看板显示一单曾确认12元及当前有效12元并带DEMO",
+      "passed": true
+    },
+    {
+      "name": "后台操作日志包含游记审核记录",
+      "passed": true
+    },
+    {
+      "name": "后台取消已确认门票并显示释放明细和ADMIN事件",
+      "passed": true
+    },
+    {
+      "name": "取消后曾确认金额12元、当前有效金额0元",
+      "passed": true,
+      "evidence": {
+        "createdOrders": 2,
+        "everConfirmedOrders": 1,
+        "everConfirmedCents": 1200,
+        "currentEffectiveCents": 0
+      }
+    }
+  ],
+  "screenshots": [
+    "T40_后台审核_20261023T135547+0800-5d1d7802.png",
+    "T40_确认后统计_20261023T135547+0800-5d1d7802.png",
+    "T40_取消后统计_20261023T135547+0800-5d1d7802.png"
+  ],
+  "finishedAt": "2026-10-23T06:16:17.184Z"
+}

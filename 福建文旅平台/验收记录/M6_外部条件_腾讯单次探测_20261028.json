@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-28T19:09:59.190669+08:00",
+  "scope": "one real Tencent walking availability request, fixed public Fuzhou coordinates; not GPS/device acceptance or a passed business scenario",
+  "requestCount": 1,
+  "keyConfigured": true,
+  "complete": true,
+  "primaryUsable": false,
+  "probeScriptSha256": "8139e842058089c898a08f44a1878921a0c4d5de270990b1468e76a5b615dc77",
+  "httpStatus": 200,
+  "upstreamStatus": 121,
+  "routeCount": 0,
+  "upstreamMessage": "此key每日调用量已达到上限",
+  "mainUnchanged": true,
+  "finishedAt": "2026-10-28T19:10:02.639462+08:00"
+}

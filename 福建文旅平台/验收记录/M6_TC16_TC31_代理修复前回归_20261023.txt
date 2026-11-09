@@ -1,0 +1,92 @@
+test_failure_list_not_saved_and_count_zero (test_resilience_proxy.ProxyRegression.test_failure_list_not_saved_and_count_zero) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 1312)
+FAIL
+Traceback (most recent call last):
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\server.py", line 440, in handle
+    self.handle_one_request()
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "C:\毕业设计\福建文旅平台\tests\resilience_runtime.py", line 59, in do_GET
+    def do_GET(self):self.forward()
+                     ^^^^^^^^^^^^^^
+  File "C:\毕业设计\福建文旅平台\tests\resilience_runtime.py", line 127, in forward
+    event('audioListResponse',upstreamStatus=response.status,mode='stale_descriptor_replay_with_cache_nonce' if stale else 'live',listCount=len(json.loads(data).get('data',[])))
+                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+----------------------------------------
+test_retry_null_error_data_keeps_http409 (test_resilience_proxy.ProxyRegression.test_retry_null_error_data_keeps_http409) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 1318)
+Traceback (most recent call last):
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\server.py", line 440, in handle
+    self.handle_one_request()
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "C:\毕业设计\福建文旅平台\tests\resilience_runtime.py", line 60, in do_POST
+    def do_POST(self):self.forward()
+                      ^^^^^^^^^^^^^^
+  File "C:\毕业设计\福建文旅平台\tests\resilience_runtime.py", line 104, in forward
+    event('orderRetryForwarded',upstreamStatus=response.status,code=envelope.get('code'),returnedOrderNo=envelope.get('data',{}).get('orderNo'),**metadata)
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+----------------------------------------
+ERROR
+test_stale_data_retains_live_envelope (test_resilience_proxy.ProxyRegression.test_stale_data_retains_live_envelope) ... FAIL
+test_success_discards_only_validated_commit (test_resilience_proxy.ProxyRegression.test_success_discards_only_validated_commit) ... ok
+
+======================================================================
+ERROR: test_retry_null_error_data_keeps_http409 (test_resilience_proxy.ProxyRegression.test_retry_null_error_data_keeps_http409)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\毕业设计\福建文旅平台\tests\test_resilience_proxy.py", line 48, in test_retry_null_error_data_keeps_http409
+    status,body=self.request('/api/v1/orders','POST',self.order_body())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\毕业设计\福建文旅平台\tests\test_resilience_proxy.py", line 42, in request
+    response=connection.getresponse();return response.status,json.loads(response.read())
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\15987\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\http\client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+======================================================================
+FAIL: test_failure_list_not_saved_and_count_zero (test_resilience_proxy.ProxyRegression.test_failure_list_not_saved_and_count_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\毕业设计\福建文旅平台\tests\test_resilience_proxy.py", line 54, in test_failure_list_not_saved_and_count_zero
+    self.assertFalse((runtime.PRIVATE/'first-audio-list-private.json').exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_stale_data_retains_live_envelope (test_resilience_proxy.ProxyRegression.test_stale_data_retains_live_envelope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\毕业设计\福建文旅平台\tests\test_resilience_proxy.py", line 63, in test_stale_data_retains_live_envelope
+    self.assertEqual(status,200);self.assertEqual(body['serverTime'],live['serverTime']);self.assertEqual(body['requestId'],'live')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-10-23T14:00:00+08:00' != '2026-10-23T14:20:00+08:00'
+- 2026-10-23T14:00:00+08:00
+?               ^
++ 2026-10-23T14:20:00+08:00
+?               ^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.113s
+
+FAILED (failures=2, errors=1)

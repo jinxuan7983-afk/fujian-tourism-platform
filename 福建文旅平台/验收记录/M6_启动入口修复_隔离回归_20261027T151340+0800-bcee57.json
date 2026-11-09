@@ -1,0 +1,79 @@
+{
+  "runId": "20261027T151340+0800-bcee57",
+  "scope": "fresh owned MySQL on random port and ASCII datadir; main read-only",
+  "complete": true,
+  "checks": [
+    {
+      "name": "独立端口避开3306和3307",
+      "passed": true
+    },
+    {
+      "name": "旧全局marker不跳过新实例账号初始化",
+      "passed": true
+    },
+    {
+      "name": "应用和root使用本轮配置正常连接",
+      "passed": true
+    },
+    {
+      "name": "标记绑定本轮datadir",
+      "passed": true
+    },
+    {
+      "name": "相同PID但错密码也拒绝复用",
+      "passed": true
+    },
+    {
+      "name": "错误密码未修改既有账号或停止实例",
+      "passed": true
+    },
+    {
+      "name": "已初始化实例缺新marker仍正确复用",
+      "passed": true
+    },
+    {
+      "name": "补marker不修改任何账号",
+      "passed": true
+    },
+    {
+      "name": "同PID不同datadir拒绝启动复用",
+      "passed": true
+    },
+    {
+      "name": "不同datadir不能停止既有实例",
+      "passed": true
+    },
+    {
+      "name": "正确实例正常停止",
+      "passed": true
+    },
+    {
+      "name": "本轮测试端口释放",
+      "passed": true
+    },
+    {
+      "name": "端口根路径防护拒绝相似前缀和未安装包目录",
+      "passed": true
+    },
+    {
+      "name": "主库配置和完整媒体保持",
+      "passed": true
+    }
+  ],
+  "sourceFiles": {
+    "scripts/Start-Database.ps1": "4ac154cb1d015f939afbe4b156c76c3121c543ef0653371820c470741a15a827",
+    "scripts/Stop-Database.ps1": "48b91c3cfccdead54e0770eb01132a2b0a7ca1768cd560304240c4f3ecb1d242",
+    "scripts/Database-Identity.ps1": "0a2e2e1cad539b7bc23efbedd7ea8e8374aad4dd68ca844d0f5bdd4d7f0a429e",
+    "scripts/Database-Location.ps1": "3424a8ffd9e942c6d5d847e7556cbb6e2b6548b33ff61f8f22f2e31a5eb9cb45",
+    "tests/startup_database_regression.py": "44ed2d615a59f4afaffa66245e15b36874278f75ba97f815fa7407b411a2db4b"
+  },
+  "exits": {
+    "fresh-with-stale-marker": 0,
+    "same-pid-wrong-password": 1,
+    "existing-without-marker": 0,
+    "same-pid-wrong-datadir": 1,
+    "stop-wrong-datadir": 1,
+    "stop-owned": 0
+  },
+  "sourceFilesUnchanged": true
+}

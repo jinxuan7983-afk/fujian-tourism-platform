@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-20T02:04:19.867Z",
+  "environment": "微信开发者工具模拟器",
+  "mockedNetwork": false,
+  "checks": [],
+  "failure": "Failed connecting to ws://127.0.0.1:19420, check if target project window is opened with automation enabled"
+}

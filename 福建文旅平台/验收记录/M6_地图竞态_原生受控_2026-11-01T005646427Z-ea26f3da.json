@@ -1,0 +1,472 @@
+{
+  "at": "2026-11-01T00:56:46.428Z",
+  "runId": "2026-11-01T005646427Z-ea26f3da",
+  "variant": "fixed-map",
+  "complete": true,
+  "scope": "SDK-rendered production map with fictional controlled HTTP responses; not provider, GPS or phone acceptance",
+  "sourceFiles": {
+    "tests/map_route_race.cjs": "4f3f93d60165054b2617442dc190261f8691c1eed08d5f9552dffe1fe9e472c9",
+    "tests/tc04_real_login.cjs": "3e9f817c3e6af1c9657537af3e7b8299279e14bc7bff68ff2426199aa3f373c1",
+    "miniprogram/pages/map/index.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "miniprogram/pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338",
+    "miniprogram/app.js": "c722dda8332bd0239cbd99f5adb0e4ef9cf034b47ff4fc868d521fa28016f98a",
+    "miniprogram/app.json": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a",
+    "miniprogram/project.config.json": "87d050c9a034a1fec0285919594d148b81789433789369caaa45775d025c064e",
+    "miniprogram/utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "miniprogram/utils/session.js": "d10b83fd31a87d7f429f6150ec9b32bd28dc7e609a780b268db894fbc9d21ef3",
+    "miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "miniprogram/pages/map/index.wxss": "b5e0d604a4bf5c2b88cfdf497d7815618f418614fa91c8fcc99f842d6adbe5d3",
+    "miniprogram/assets/brand/marker.png": "5cbac4af26803e3d8fb0d8f8c43606c90d8c26d6ccbfbce3f05311b5cc300711"
+  },
+  "checks": [
+    {
+      "name": "官方CLI打开本轮副本",
+      "passed": true
+    },
+    {
+      "name": "编译运行标记及实际地图源码匹配",
+      "passed": true
+    },
+    {
+      "name": "受控八景点分类搜索默认渲染六项",
+      "passed": true,
+      "evidence": {
+        "fixtureScope": "fictional local HTTP only",
+        "matches": 8
+      }
+    },
+    {
+      "name": "真实控件展开搜索结果显示全部八项",
+      "passed": true
+    },
+    {
+      "name": "真实控件收起搜索结果且保留关键词",
+      "passed": true
+    },
+    {
+      "name": "清空搜索保留八景点与已选起终点",
+      "passed": true
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 1",
+      "passed": true,
+      "evidence": {
+        "requestId": "f73fe075-e746-49d9-a545-cb97d273edbd",
+        "httpStatus": 200,
+        "expectedKind": "resolved",
+        "observed": {
+          "number": 1,
+          "settled": "resolved",
+          "responseRequestId": "f73fe075-e746-49d9-a545-cb97d273edbd",
+          "provider": "CONTROLLED_TEST"
+        }
+      }
+    },
+    {
+      "name": "受控正常路线能够渲染",
+      "passed": true,
+      "evidence": {
+        "routePresent": true,
+        "routeError": "",
+        "planning": false
+      }
+    },
+    {
+      "name": "目标已实际改变且旧HTTP仍在等待",
+      "passed": true,
+      "evidence": {
+        "targetId": "102",
+        "oldResponseReleased": false
+      }
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 2",
+      "passed": true,
+      "evidence": {
+        "requestId": "ee1194a9-acbe-401f-9644-fd6397944a6a",
+        "httpStatus": 200,
+        "expectedKind": "resolved",
+        "observed": {
+          "number": 2,
+          "settled": "resolved",
+          "responseRequestId": "ee1194a9-acbe-401f-9644-fd6397944a6a",
+          "provider": "CONTROLLED_TEST"
+        }
+      }
+    },
+    {
+      "name": "更换目标后迟到成功不显示旧路线",
+      "passed": true,
+      "evidence": {
+        "targetId": "102",
+        "routePresent": false,
+        "routeError": "",
+        "polylineCount": 0,
+        "planning": false
+      }
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 3",
+      "passed": true,
+      "evidence": {
+        "requestId": "2d4b0624-4823-4b9b-ba2b-a14d7916a4f9",
+        "httpStatus": 200,
+        "expectedKind": "resolved",
+        "observed": {
+          "number": 3,
+          "settled": "resolved",
+          "responseRequestId": "2d4b0624-4823-4b9b-ba2b-a14d7916a4f9",
+          "provider": "CONTROLLED_TEST"
+        }
+      }
+    },
+    {
+      "name": "旧finally不清除新请求等待状态",
+      "passed": true,
+      "evidence": {
+        "mode": "DRIVING",
+        "planning": true
+      }
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 4",
+      "passed": true,
+      "evidence": {
+        "requestId": "6acc9602-e116-484f-975c-bbb141617ed0",
+        "httpStatus": 200,
+        "expectedKind": "resolved",
+        "observed": {
+          "number": 4,
+          "settled": "resolved",
+          "responseRequestId": "6acc9602-e116-484f-975c-bbb141617ed0",
+          "provider": "CONTROLLED_TEST"
+        }
+      }
+    },
+    {
+      "name": "最新驾车路线显示正确",
+      "passed": true
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 6",
+      "passed": true,
+      "evidence": {
+        "requestId": "02cb4a31-85d5-44ac-9574-0cc1c9f8a862",
+        "httpStatus": 200,
+        "expectedKind": "resolved",
+        "observed": {
+          "number": 6,
+          "settled": "resolved",
+          "responseRequestId": "02cb4a31-85d5-44ac-9574-0cc1c9f8a862",
+          "provider": "CONTROLLED_TEST"
+        }
+      }
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 5",
+      "passed": true,
+      "evidence": {
+        "requestId": "931600de-f0c3-4649-87b5-4ebc7b1ff079",
+        "httpStatus": 504,
+        "expectedKind": "rejected",
+        "observed": {
+          "number": 5,
+          "settled": "rejected",
+          "errorCode": "UPSTREAM_TIMEOUT",
+          "requestId": "931600de-f0c3-4649-87b5-4ebc7b1ff079",
+          "statusCode": 504
+        }
+      }
+    },
+    {
+      "name": "旧失败不覆盖已完成的新路线",
+      "passed": true
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 7",
+      "passed": true,
+      "evidence": {
+        "requestId": "ec0d60ff-8ba2-45a5-baee-f2426671b095",
+        "httpStatus": 200,
+        "expectedKind": "resolved",
+        "observed": {
+          "number": 7,
+          "settled": "resolved",
+          "responseRequestId": "ec0d60ff-8ba2-45a5-baee-f2426671b095",
+          "provider": "CONTROLLED_TEST"
+        }
+      }
+    },
+    {
+      "name": "清除目标后迟到响应不恢复路线",
+      "passed": true
+    },
+    {
+      "name": "列表刷新失败仍保留当前起终点",
+      "passed": true,
+      "evidence": {
+        "cityIndex": 0,
+        "targetId": "101",
+        "originPresent": true
+      }
+    },
+    {
+      "name": "实际HTTP结算对应受控响应 8",
+      "passed": true,
+      "evidence": {
+        "requestId": "6619893f-4b90-46a3-830f-cd57be1ae904",
+        "httpStatus": 504,
+        "expectedKind": "rejected",
+        "observed": {
+          "number": 8,
+          "settled": "rejected",
+          "errorCode": "UPSTREAM_TIMEOUT",
+          "requestId": "6619893f-4b90-46a3-830f-cd57be1ae904",
+          "statusCode": 504
+        }
+      }
+    },
+    {
+      "name": "列表和路线两类追踪编号分别保留并渲染",
+      "passed": true,
+      "evidence": {
+        "listRequestId": "ea475d7f-4b45-4edd-80e6-7369feb964a4",
+        "routeRequestId": "6619893f-4b90-46a3-830f-cd57be1ae904",
+        "renderedCopyActions": 2
+      }
+    },
+    {
+      "name": "全部业务HTTP只在本轮匿名受控服务",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "95eb0561-ee83-4cf3-a3b0-996ebff2a536",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:01.899Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:01.899Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:01.902Z"
+    },
+    {
+      "id": "ae345a74-c434-4366-90c0-2d01501da827",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:04.018Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:04.018Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:04.019Z"
+    },
+    {
+      "id": "f73fe075-e746-49d9-a545-cb97d273edbd",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-11-01T00:57:12.012Z",
+      "authorizationPresent": false,
+      "responseKind": "success",
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:12.089Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:12.091Z"
+    },
+    {
+      "id": "8d6cb1cd-e878-4b60-b952-f718f8e23931",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:14.133Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:14.133Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:14.134Z"
+    },
+    {
+      "id": "ee1194a9-acbe-401f-9644-fd6397944a6a",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-11-01T00:57:18.342Z",
+      "authorizationPresent": false,
+      "responseKind": "success",
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:19.007Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:19.008Z"
+    },
+    {
+      "id": "6955a13e-5691-45b5-b7f7-0a3a47d9954e",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:22.409Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:22.409Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:22.410Z"
+    },
+    {
+      "id": "2d4b0624-4823-4b9b-ba2b-a14d7916a4f9",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-11-01T00:57:26.919Z",
+      "authorizationPresent": false,
+      "responseKind": "success",
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:27.608Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:27.610Z"
+    },
+    {
+      "id": "6acc9602-e116-484f-975c-bbb141617ed0",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=DRIVING",
+      "at": "2026-11-01T00:57:27.523Z",
+      "authorizationPresent": false,
+      "responseKind": "success",
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:28.200Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:28.202Z"
+    },
+    {
+      "id": "8113d6db-3c34-4835-a43c-df2865a8b499",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:32.051Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:32.051Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:32.052Z"
+    },
+    {
+      "id": "931600de-f0c3-4649-87b5-4ebc7b1ff079",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-11-01T00:57:36.437Z",
+      "authorizationPresent": false,
+      "responseKind": "failure",
+      "status": 504,
+      "releasedAt": "2026-11-01T00:57:37.455Z",
+      "responseCode": "UPSTREAM_TIMEOUT",
+      "finishedAt": "2026-11-01T00:57:37.456Z"
+    },
+    {
+      "id": "02cb4a31-85d5-44ac-9574-0cc1c9f8a862",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=DRIVING",
+      "at": "2026-11-01T00:57:37.097Z",
+      "authorizationPresent": false,
+      "responseKind": "success",
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:37.179Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:37.182Z"
+    },
+    {
+      "id": "96557665-412f-4b8f-a6ec-595c344c158f",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:40.514Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:40.514Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:40.515Z"
+    },
+    {
+      "id": "ec0d60ff-8ba2-45a5-baee-f2426671b095",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=WALKING",
+      "at": "2026-11-01T00:57:45.029Z",
+      "authorizationPresent": false,
+      "responseKind": "success",
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:45.571Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:45.572Z"
+    },
+    {
+      "id": "f9d757eb-8d50-4472-8012-d1e0a205e799",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:47.796Z",
+      "authorizationPresent": false,
+      "status": 200,
+      "releasedAt": "2026-11-01T00:57:47.796Z",
+      "responseCode": "OK",
+      "finishedAt": "2026-11-01T00:57:47.798Z"
+    },
+    {
+      "id": "ea475d7f-4b45-4edd-80e6-7369feb964a4",
+      "path": "/api/v1/map/spots",
+      "query": "",
+      "at": "2026-11-01T00:57:52.163Z",
+      "authorizationPresent": false,
+      "status": 503,
+      "releasedAt": "2026-11-01T00:57:52.163Z",
+      "responseCode": "UPSTREAM_UNAVAILABLE",
+      "finishedAt": "2026-11-01T00:57:52.165Z"
+    },
+    {
+      "id": "6619893f-4b90-46a3-830f-cd57be1ae904",
+      "path": "/api/v1/routes",
+      "query": "?fromLatitude=26.079000&fromLongitude=119.295000&toSpotId=101&mode=DRIVING",
+      "at": "2026-11-01T00:57:52.631Z",
+      "authorizationPresent": false,
+      "responseKind": "failure",
+      "status": 504,
+      "releasedAt": "2026-11-01T00:57:52.711Z",
+      "responseCode": "UPSTREAM_TIMEOUT",
+      "finishedAt": "2026-11-01T00:57:52.713Z"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_地图竞态_分类搜索展开八项_2026-11-01T005646427Z-ea26f3da.png",
+      "sha256": "4eb31ef95cb7faa5c872b671b93caa25951766fefe3569764d1589d61f4e7393"
+    },
+    {
+      "file": "M6_地图竞态_分类搜索收起六项_2026-11-01T005646427Z-ea26f3da.png",
+      "sha256": "d47ae1e9c574f7d63f822141289ea6f706eab4a2c12a318ea8639de05ed57c5f"
+    },
+    {
+      "file": "M6_地图竞态_更换目标后旧响应丢弃_2026-11-01T005646427Z-ea26f3da.png",
+      "sha256": "0df6a594f8d0ade86c8888ae2522cfc79d8d3964f1571fe8eb6ec54ebd1d8545"
+    },
+    {
+      "file": "M6_地图竞态_最新路线保留_2026-11-01T005646427Z-ea26f3da.png",
+      "sha256": "392c7188986031144beddbc53f78b0210dded43106c124a3732879746ffb61da"
+    },
+    {
+      "file": "M6_地图竞态_列表与路线错误编号分离_2026-11-01T005646427Z-ea26f3da.png",
+      "sha256": "25f717e48598e038f7a390db3972f405d828e7b651aca1b70916af59db21b24e"
+    }
+  ],
+  "externalRouteProviderRequests": 0,
+  "loginCalls": 0,
+  "databaseCalls": 0,
+  "mapInputMethod": "official SDK Element.trigger tap with fixed fictional coordinates; selection/buttons use Element.tap",
+  "httpPort": 7956,
+  "automationPort": 7957,
+  "privateCopyFiles": {
+    "app.js": "6693d678a3c08f6bb06e76f7e39cab5137fe14cf0ddf5e168ecd1390362f2ce5",
+    "app.json": "26a82de564df9e3797c14b069db51893ab8176aa2bfa3d4ee54586ea91cf9485",
+    "project.config.json": "8bc1ef70d24f7e24de2ec8ac9bfbfcded258fa066728d82eff624379160ac3c4",
+    "utils/session.js": "e0b2458e9c3c69c7c179951c1816bac1541e27e0a8a9930af285ff927227d96e",
+    "utils/api.js": "3b2e98c0139d1274c9c16c99acf20263cb86599070f188fcee6ed0d1b1ab1c50",
+    "pages/map/index.js": "b809d77bec51f1e21a1dcaba9f411a79019c759607212221eeecf015533500aa",
+    "pages/map/index.wxml": "3becaeb58fc957427547497b437a3b371337b7c8cd44529584eb7567f76f9338"
+  },
+  "appReadinessTimeouts": 0,
+  "SDKVersion": "3.17.5",
+  "ownedTestWindowClosed": true,
+  "httpServerStopped": true,
+  "sourceFilesUnchanged": true,
+  "finishedAt": "2026-11-01T00:57:56.144Z"
+}
