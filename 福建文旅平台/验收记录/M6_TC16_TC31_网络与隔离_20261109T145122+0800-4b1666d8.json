@@ -1,0 +1,245 @@
+{
+  "runId": "20261109T145122+0800-4b1666d8",
+  "scope": "real isolated HTTP faults; no clock/TTL/wx callback replacement; 3306 untouched, 3307 read-only fingerprint",
+  "sourceSha256": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+  "events": [
+    {
+      "kind": "longMediaPrepared",
+      "at": "2026-11-09T14:52:03.444503+08:00",
+      "monotonic": 5667.593,
+      "cases": {
+        "A": {
+          "case": "A",
+          "spotId": "3",
+          "audioId": "2",
+          "assetId": "3",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246
+        },
+        "B": {
+          "case": "B",
+          "spotId": "3",
+          "audioId": "3",
+          "assetId": "4",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246
+        },
+        "C": {
+          "case": "C",
+          "spotId": "3",
+          "audioId": "4",
+          "assetId": "5",
+          "durationSeconds": 1200,
+          "fileBytes": 15376246
+        }
+      },
+      "media": {
+        "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+        "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+        "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e",
+        "durationSeconds": 1200,
+        "bytes": 15376246,
+        "boxes": [
+          {
+            "type": "ftyp",
+            "offset": 0,
+            "size": 28
+          },
+          {
+            "type": "moov",
+            "offset": 28,
+            "size": 113471
+          },
+          {
+            "type": "free",
+            "offset": 113499,
+            "size": 8
+          },
+          {
+            "type": "mdat",
+            "offset": 113507,
+            "size": 15262739
+          }
+        ],
+        "encodeExitCode": 0,
+        "fullDecodeExitCode": 0
+      }
+    },
+    {
+      "kind": "androidSharedBandwidthPrepared",
+      "at": "2026-11-09T14:52:03.449264+08:00",
+      "monotonic": 5667.593,
+      "phase": "ANDROID_SHARED_FIXED_20261109T145122+0800-4b1666d8",
+      "rateBytesPerSecond": 15377,
+      "burstBoundBytes": 8192,
+      "rateFormula": "ceil(encodedBytes/1200*1.2)",
+      "mode": "fixed_per_run_shared_token_bucket",
+      "clock": "monotonic_ns",
+      "listsAndErrorsShaped": false,
+      "nativeCallbacksModified": false,
+      "signaturesModified": false,
+      "explicitTransportTruncation": false,
+      "legacyAudioBytesPerSecondControlIgnored": true
+    },
+    {
+      "kind": "ready",
+      "at": "2026-11-09T14:52:03.775478+08:00",
+      "monotonic": 5667.921,
+      "projects": {
+        "TC16": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261109T145122+0800-4b1666d8\\mini-TC16",
+          "port": 18097,
+          "projectname": "TC16-20261109T145122+0800-4b1666d8"
+        },
+        "TC31": {
+          "path": "C:\\毕业设计\\福建文旅平台\\.local\\resilience-20261109T145122+0800-4b1666d8\\mini-TC31",
+          "port": 18098,
+          "projectname": "TC31-20261109T145122+0800-4b1666d8"
+        }
+      },
+      "longAudio": {
+        "case": "A",
+        "spotId": "3",
+        "audioId": "2",
+        "assetId": "3",
+        "durationSeconds": 1200,
+        "fileBytes": 15376246,
+        "cases": {
+          "A": {
+            "case": "A",
+            "spotId": "3",
+            "audioId": "2",
+            "assetId": "3",
+            "durationSeconds": 1200,
+            "fileBytes": 15376246
+          },
+          "B": {
+            "case": "B",
+            "spotId": "3",
+            "audioId": "3",
+            "assetId": "4",
+            "durationSeconds": 1200,
+            "fileBytes": 15376246
+          },
+          "C": {
+            "case": "C",
+            "spotId": "3",
+            "audioId": "4",
+            "assetId": "5",
+            "durationSeconds": 1200,
+            "fileBytes": 15376246
+          }
+        }
+      },
+      "dbPort": 3068
+    },
+    {
+      "kind": "androidStreamServerDrained",
+      "at": "2026-11-09T15:06:10.490842+08:00",
+      "monotonic": 6514.64,
+      "port": 18097,
+      "activeRequests": 0,
+      "drainFailed": false
+    },
+    {
+      "kind": "androidStreamServerDrained",
+      "at": "2026-11-09T15:06:10.998411+08:00",
+      "monotonic": 6515.14,
+      "port": 18098,
+      "activeRequests": 0,
+      "drainFailed": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "主27表/四配置/媒体全树摘要不变",
+      "passed": true
+    }
+  ],
+  "longCases": {
+    "A": {
+      "case": "A",
+      "spotId": "3",
+      "audioId": "2",
+      "assetId": "3",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246
+    },
+    "B": {
+      "case": "B",
+      "spotId": "3",
+      "audioId": "3",
+      "assetId": "4",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246
+    },
+    "C": {
+      "case": "C",
+      "spotId": "3",
+      "audioId": "4",
+      "assetId": "5",
+      "durationSeconds": 1200,
+      "fileBytes": 15376246
+    }
+  },
+  "longEntrypointSha256": "6b4c6d909d56d2920bafd05b684fb471c0e3ff67efd09f2b72de5f32eb0eb60a",
+  "sourceFiles": {
+    "tests/tc31_long_runtime.py": "6b4c6d909d56d2920bafd05b684fb471c0e3ff67efd09f2b72de5f32eb0eb60a",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "scripts/demo_environment.py": "8148967612715879240a965a1d336cab1a1bd448829d98369074f37e4b070a52",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "miniprogram/components/audio-panel/index.js": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "tests/tc31_android_runtime.py": "638cb7ceab89cf25a3b6da938dbd2cc1586cdee0d2a21733859dee5718f17366"
+  },
+  "longFixtureScope": "Android explicit shared-bandwidth test; live unchanged backend signatures and media; not an automatic acceptance claim",
+  "media": {
+    "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+    "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e",
+    "durationSeconds": 1200,
+    "bytes": 15376246,
+    "boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "size": 28
+      },
+      {
+        "type": "moov",
+        "offset": 28,
+        "size": 113471
+      },
+      {
+        "type": "free",
+        "offset": 113499,
+        "size": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 113507,
+        "size": 15262739
+      }
+    ],
+    "encodeExitCode": 0,
+    "fullDecodeExitCode": 0
+  },
+  "androidEntrypointSha256": "638cb7ceab89cf25a3b6da938dbd2cc1586cdee0d2a21733859dee5718f17366",
+  "androidBandwidth": {
+    "phase": "ANDROID_SHARED_FIXED_20261109T145122+0800-4b1666d8",
+    "rateBytesPerSecond": 15377,
+    "burstBoundBytes": 8192,
+    "rateFormula": "ceil(encodedBytes/1200*1.2)",
+    "mode": "fixed_per_run_shared_token_bucket",
+    "clock": "monotonic_ns",
+    "listsAndErrorsShaped": false,
+    "nativeCallbacksModified": false,
+    "signaturesModified": false,
+    "explicitTransportTruncation": false,
+    "legacyAudioBytesPerSecondControlIgnored": true
+  },
+  "finishedAt": "2026-11-09T15:06:18.806520+08:00"
+}

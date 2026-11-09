@@ -1,0 +1,125 @@
+{
+  "at": "2026-11-09T15:06:51.691426+08:00",
+  "auditCompleted": true,
+  "complete": false,
+  "scope": "Clean source publication snapshot build only; no service/database/browser/device execution. Historical source4e snapshot still has four missing mini-program page JSON files; parent repair is a different working-tree revision.",
+  "sourceCommit": "4e5388a08d4320a71601892b31308a38fe4c916a",
+  "remoteCommit": "e5d641b1a9bea6c72a10b88dbd48df5b1d273894",
+  "remoteTree": "b4ea884ad0558e5d0a363342a35019095383e03a",
+  "publicationCommit": "4460a65cd7a83ebe62e33e17ad7f282d1cbd29b5",
+  "repository": "https://github.com/jinxuan7983-afk/fujian-tourism-platform",
+  "trackedFiles": 1480,
+  "allTrackedSourceBytesUnchanged": true,
+  "sourceDigestSha256": "c2f4dc8dd5cc7e39a13b10e1e5c54ba1de88ad0f426e0e441bb34d982933eaec",
+  "trackedGitStatusClean": true,
+  "backend": {
+    "startedWithNoTarget": true,
+    "command": [
+      "mvn",
+      "-B",
+      "-o",
+      "-DskipTests",
+      "-Dstyle.color=never",
+      "package"
+    ],
+    "exitCode": 0,
+    "Maven": "3.9.11",
+    "JDK": "21.0.5 Azul",
+    "compiledRelease": 17,
+    "applicationClassMajor": 61,
+    "mainClass": "org.springframework.boot.loader.launch.JarLauncher",
+    "startClass": "cn.fujian.tourism.TourismApplication",
+    "SpringBoot": "3.5.16",
+    "jarBytes": 33973636,
+    "jarSha256": "8c2a4e7bac3e7dcc79dace0d9896daaaa0e13f129843dc8758a59eb5d5d5cb33",
+    "jarZipCrcValidated": true,
+    "businessOrDatabaseTestsExecuted": false,
+    "testsSkipped": true
+  },
+  "frontendOffline": {
+    "command": [
+      "npm",
+      "ci",
+      "--offline"
+    ],
+    "exitCode": 1,
+    "buildExitCode": null,
+    "blocker": "ENOTCACHED vue-component-type-helpers@3.3.13; dependency cache unavailable, not evidence of a source build failure",
+    "failureLogPreserved": true
+  },
+  "frontendOnline": {
+    "installCommand": [
+      "npm",
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "buildCommand": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "installExitCode": 0,
+    "buildExitCode": 0,
+    "Node": "v24.18.0",
+    "npm": "11.16.0",
+    "lockfileUnchanged": true,
+    "lockSha256": "6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc",
+    "publicationAdminFilesUnchanged": true,
+    "originalAdminFilesUnchanged": true,
+    "distFiles": [
+      {
+        "path": "assets/index-2NH0PJPW.js",
+        "bytes": 1143288,
+        "sha256": "a2fbb28a1e8819fdb3cb4085672b9bf7015e4d12981adf03131a28306bc01adb"
+      },
+      {
+        "path": "assets/index-UouLLUwL.css",
+        "bytes": 400389,
+        "sha256": "7c7e7307369c5877dd34352e4c23504f92015ca0cd9baf03a3463721e0740a6f"
+      },
+      {
+        "path": "index.html",
+        "bytes": 483,
+        "sha256": "192657054ab34cdec6448a3ceff5c4c9338c28e5b42a5a9749be1bcfcc7e123d"
+      }
+    ],
+    "warnings": [
+      "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:",
+      "npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)",
+      "npm warn allow-scripts",
+      "npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.",
+      "rendering chunks...",
+      "(!) Some chunks are larger than 500 kB after minification. Consider:",
+      "- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks",
+      "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+    ]
+  },
+  "miniProgramSnapshot": {
+    "manifestPages": 19,
+    "missingJson": [
+      "pages/index/index",
+      "pages/map/index",
+      "pages/content/list",
+      "pages/content/detail"
+    ],
+    "staticCompletenessPassed": false,
+    "nativeCompileOrDeviceExecuted": false
+  },
+  "mainStableJarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+  "mainStableJarUntouched": true,
+  "logsSha256": {
+    "M6_GitHub快照_后端离线打包_20261109.txt": "00220489841668774f15602cd1ba9d1dbc1f152948a4bdcd3d4776cb4048c2fb",
+    "M6_GitHub快照_后台离线安装_20261109.txt": "59fd94941f76a3fb1b64454b26744b4ee36f0647dbf916681902805a1e794522",
+    "M6_GitHub快照_后台生产构建_20261109.txt": "30d64d1cb0710ddbb801eaee59c406805741f5e47badad674f534bee48a64feb",
+    "M6_GitHub快照_后台联网安装_20261109.txt": "e304031fdeec2cea842a85e9c2f1eb280be68ebe35ef2ed05d458d42190dfbcc",
+    "M6_GitHub快照_后台联网后构建_20261109.txt": "0af431ad22a16d0fd5aa80dc3d89f8bf985a271df653f99126d32dadfa1fa81a"
+  },
+  "limits": [
+    "Backend compile/package only; skipTests is not a database or business-test pass.",
+    "Frontend install/build only; no browser or backend integration acceptance.",
+    "Build uses this computer's installed tools and Maven cache; initial frontend offline cache failure retained.",
+    "No secrets/config/database/media copied from the main runtime into publication source.",
+    "Known mini-program JSON defects in source4e remain in this snapshot and were not silently repaired in the tested copy."
+  ]
+}

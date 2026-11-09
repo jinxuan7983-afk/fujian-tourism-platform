@@ -1,0 +1,61 @@
+{
+  "runId": "20261109T145122+0800-4b1666d8",
+  "at": "2026-11-09T15:12:28.629379+08:00",
+  "scope": "post-stop isolation/source/main-state audit for DevTools page JSON repair; no Android acceptance",
+  "complete": true,
+  "checks": [
+    {
+      "name": "normalSTOPstatus",
+      "passed": true
+    },
+    {
+      "name": "sourceFilesUnchanged",
+      "passed": true
+    },
+    {
+      "name": "main27tables4configs106mediaSame",
+      "passed": true
+    },
+    {
+      "name": "networkProtectedChecks",
+      "passed": true
+    },
+    {
+      "name": "stableMainJar9106",
+      "passed": true
+    },
+    {
+      "name": "isolatedPortReleased3068",
+      "passed": true
+    },
+    {
+      "name": "isolatedPortReleased18095",
+      "passed": true
+    },
+    {
+      "name": "isolatedPortReleased15179",
+      "passed": true
+    },
+    {
+      "name": "isolatedPortReleased18097",
+      "passed": true
+    },
+    {
+      "name": "isolatedPortReleased18098",
+      "passed": true
+    },
+    {
+      "name": "mainHTTP2008081",
+      "passed": true
+    },
+    {
+      "name": "mainHTTP2005173",
+      "passed": true
+    }
+  ],
+  "evidenceSha256": {
+    "network.json": "c803fccbb79c95c270f822102733dc47ca5232e53731b341fb2a34ea3d24d1f0",
+    "gui-execution-manifest.json": "2f7816812dbc64d41ec5f962bc4c119a711813983e30bf602a7ff81830a7328a",
+    "M6_页面JSON配置补齐_原生_20261109T145122+0800-4b1666d8_01.json": "176689ed47a3b880aa8a866666436751deedb43f5b5dcd099804ad40ed78b99d"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-09T14:50:14.696786+08:00",
+  "scope": "four missing page configuration files observed in actual WeChat DevTools3.17.6 compile error; static registration check, native recompile pending",
+  "sourceManifestPages": 19,
+  "allRegisteredPageJsonExistAndParse": true,
+  "addedFiles": {
+    "pages/index/index": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/map/index": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/content/list": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/content/detail": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "beforeEvidence": "UIA document console on TC31-20261109T143909+0800-bdd424a3: 页面 json 文件缺失/无法注册，four specified routes",
+  "nativeRecompilePassed": false
+}

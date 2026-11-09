@@ -14,3 +14,9 @@ miniprogram/pages/community/edit.js -text whitespace=cr-at-eol
 miniprogram/pages/community/edit.wxml -text whitespace=cr-at-eol
 miniprogram/pages/community/edit.json -text whitespace=cr-at-eol
 miniprogram/pages/community/mine.wxml -text whitespace=cr-at-eol
+
+# Preserve the four native-verified empty page configurations.
+miniprogram/pages/index/index.json -text whitespace=cr-at-eol
+miniprogram/pages/map/index.json -text whitespace=cr-at-eol
+miniprogram/pages/content/list.json -text whitespace=cr-at-eol
+miniprogram/pages/content/detail.json -text whitespace=cr-at-eol

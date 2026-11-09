@@ -49,3 +49,8 @@ M6_TC31_异步seek与旧源拖动_修前_20261107.txt -text -whitespace
 M6_TC31_手动重试与进度_修前_20261107.txt -text -whitespace
 M6_TC31_末尾事件_修前_20261108.txt -text -whitespace
 M6_TC31_末尾事件_修后_20261108.txt -text -whitespace
+
+# Preserve publication build and page-registration evidence.
+M6_GitHub* -text whitespace=cr-at-eol
+M6_GitHub*.txt -text -whitespace
+M6_页面JSON* -text whitespace=cr-at-eol

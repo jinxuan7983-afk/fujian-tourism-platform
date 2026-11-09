@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-09T14:35:25.975835+08:00",
+  "repository": "https://github.com/jinxuan7983-afk/fujian-tourism-platform",
+  "visibility": "private",
+  "branch": "main",
+  "remoteCommit": "e5d641b1a9bea6c72a10b88dbd48df5b1d273894",
+  "tree": "b4ea884ad0558e5d0a363342a35019095383e03a",
+  "remoteBlobCount": 1480,
+  "everyRemotePathModeAndBlobMatched": true,
+  "sourceCommit": "4e5388a08d4320a71601892b31308a38fe4c916a",
+  "sanitizedFiles": [
+    {
+      "path": "福建文旅平台/验收记录/M1_活动时间首次失败_20261018.txt",
+      "replacements": 4
+    }
+  ],
+  "unrelatedLocalFilesUnchanged": 49,
+  "scope": "initial filtered publication snapshot, not full project/device acceptance"
+}

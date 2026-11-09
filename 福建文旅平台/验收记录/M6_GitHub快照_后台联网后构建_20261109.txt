@@ -1,0 +1,54 @@
+GitHub clean publication snapshot - admin production build after authorized online installation
+Publication root: C:\毕业设计\福建文旅平台\.local\github-upload\publish-raw-20261109-141757
+Frontend directory: C:\毕业设计\福建文旅平台\.local\github-upload\publish-raw-20261109-141757\福建文旅平台\admin
+Publication HEAD before: 4460a65cd7a83ebe62e33e17ad7f282d1cbd29b5
+Node version: v24.18.0
+npm version: 11.16.0
+Command: npm run build
+Scope: production compilation only; no browser, services, GitHub, SDK or ADB.
+Build started: 2026-11-09T15:05:27.0669559+08:00
+--- npm output ---
+
+> fujian-tourism-admin@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1644 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.48 kB │ gzip:   0.37 kB
+dist/assets/index-UouLLUwL.css    400.39 kB │ gzip:  56.04 kB
+dist/assets/index-2NH0PJPW.js   1,143.29 kB │ gzip: 368.71 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.00s
+Actual npm run build exit: 0
+Finished: 2026-11-09T15:05:37.0358098+08:00
+Publication tracked frontend files unchanged: True (32 files)
+Original source tracked frontend files unchanged: True (32 files)
+Lockfile SHA256 after: 6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc
+Lockfile unchanged: True
+Earlier offline failure logs unchanged: True
+Range: authorized online install and production compilation only; no service/browser/SDK/ADB/GitHub test.
+Dist files SHA256:
+[
+  {
+    "path": "assets/index-2NH0PJPW.js",
+    "bytes": 1143288,
+    "sha256": "a2fbb28a1e8819fdb3cb4085672b9bf7015e4d12981adf03131a28306bc01adb"
+  },
+  {
+    "path": "assets/index-UouLLUwL.css",
+    "bytes": 400389,
+    "sha256": "7c7e7307369c5877dd34352e4c23504f92015ca0cd9baf03a3463721e0740a6f"
+  },
+  {
+    "path": "index.html",
+    "bytes": 483,
+    "sha256": "192657054ab34cdec6448a3ceff5c4c9338c28e5b42a5a9749be1bcfcc7e123d"
+  }
+]

@@ -1,0 +1,194 @@
+GitHub clean publication snapshot - admin authorized online installation
+Started: 2026-11-09T15:05:08.7835277+08:00
+Publication root: C:\毕业设计\福建文旅平台\.local\github-upload\publish-raw-20261109-141757
+Frontend directory: C:\毕业设计\福建文旅平台\.local\github-upload\publish-raw-20261109-141757\福建文旅平台\admin
+Publication HEAD before: 4460a65cd7a83ebe62e33e17ad7f282d1cbd29b5
+Source snapshot declared: 4e5388a
+Node executable: D:\Program Files\nodejs\node.exe
+Node version: v24.18.0
+npm executable: D:\Program Files\nodejs\npm.cmd
+npm version: 11.16.0
+Versions reused from immediately preceding offline check.
+Precondition: node_modules absent; dist absent.
+Command: npm ci --no-audit --no-fund
+Existing lockfile retained; no dependency upgrade, registry change or source workspace node_modules copy.
+Earlier offline failure logs retained unchanged.
+Lockfile SHA256 before: 6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc
+Tracked publication frontend files before: 32
+[
+  {
+    "path": "福建文旅平台/admin/index.html",
+    "bytes": 383,
+    "sha256": "1d99c1fbca2301645da7308452ce8cf4c54faa8fb46b49f25a14ec5705fa5bc5"
+  },
+  {
+    "path": "福建文旅平台/admin/package-lock.json",
+    "bytes": 52742,
+    "sha256": "6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc"
+  },
+  {
+    "path": "福建文旅平台/admin/package.json",
+    "bytes": 391,
+    "sha256": "2eecbd2a666842943e20e4babe1bc55d0f3ef0f8e3e4323342eef716fcb555a1"
+  },
+  {
+    "path": "福建文旅平台/admin/src/analytics.js",
+    "bytes": 1192,
+    "sha256": "cc3a369081b22c6750bfb17331af66ca8c5876b008ffb2ad32de7d138f4ee75d"
+  },
+  {
+    "path": "福建文旅平台/admin/src/api.js",
+    "bytes": 1119,
+    "sha256": "8be863341421bca567e6a2a5e6cdc5f475fbbd38a84f76b116c0e70d7d9b7800"
+  },
+  {
+    "path": "福建文旅平台/admin/src/api/query.js",
+    "bytes": 748,
+    "sha256": "0a49ae1f180264713af5bdf5754be9bb6a9bd5862f0ccae00d6c09fb73f550b1"
+  },
+  {
+    "path": "福建文旅平台/admin/src/App.vue",
+    "bytes": 27015,
+    "sha256": "bfb5288bc3b8c260819e383e9fef7a6ad5940ac876ab5d3b9bc38f6bf83b3a2b"
+  },
+  {
+    "path": "福建文旅平台/admin/src/AssetImages.vue",
+    "bytes": 2714,
+    "sha256": "b63e323812eda44c0aa82ff35dced2de91d76df4abdb4aa634d36f996ec113f8"
+  },
+  {
+    "path": "福建文旅平台/admin/src/AudioManager.vue",
+    "bytes": 9932,
+    "sha256": "14e159c9457ddffd3a57867d3d4078523c15ec852e7687ca22dd3daec9347d1f"
+  },
+  {
+    "path": "福建文旅平台/admin/src/booking.js",
+    "bytes": 1718,
+    "sha256": "50f5737a093bec8ba855e5af23e9de293bf9374d2ca6139cbe092b864bd61ef1"
+  },
+  {
+    "path": "福建文旅平台/admin/src/CommunityPanel.vue",
+    "bytes": 15580,
+    "sha256": "f8f1c0d59098684d4db1d3f42ad07bde374b7289112a61c86567851790d1004f"
+  },
+  {
+    "path": "福建文旅平台/admin/src/ContentPanel.vue",
+    "bytes": 15391,
+    "sha256": "891f169d705a2398d9b99ae9169e6786a4975e43bfd89d1d62442640dc27b469"
+  },
+  {
+    "path": "福建文旅平台/admin/src/DailyStats.vue",
+    "bytes": 1820,
+    "sha256": "0befeebd321bc3cc85674433e78902d8f79e106ac0ab51e036d659fc55aa1cdc"
+  },
+  {
+    "path": "福建文旅平台/admin/src/dictionaries.js",
+    "bytes": 605,
+    "sha256": "4f03364e22b28da90a05ba7a535d3104a9a11c8c8608acd92b121fb1167da0e1"
+  },
+  {
+    "path": "福建文旅平台/admin/src/HotelEditor.vue",
+    "bytes": 5813,
+    "sha256": "e52b9f940e217505744ed63ab1e2bcaec0ab2460ec7fcc81c34d67f7adc10340"
+  },
+  {
+    "path": "福建文旅平台/admin/src/HotelsPanel.vue",
+    "bytes": 5960,
+    "sha256": "091bcd7533246717681b6c59ceaeee5dabe075973ebd4c9cc8f88844dd995e4f"
+  },
+  {
+    "path": "福建文旅平台/admin/src/HotSpots.vue",
+    "bytes": 1794,
+    "sha256": "c7190cd905e6cc54302e70fd5995ac62c0e5800741dfc9c43cd2dd5a682bc04d"
+  },
+  {
+    "path": "福建文旅平台/admin/src/InventoryCalendar.vue",
+    "bytes": 7377,
+    "sha256": "e4baf8a258b0037e77c1c7f6b9ab6a5c7f0a5fbadec92fe88d4bd987ec2e35c7"
+  },
+  {
+    "path": "福建文旅平台/admin/src/main.js",
+    "bytes": 274,
+    "sha256": "99a82ee9d72c2ee9e2cd3896d913f6bd28d7500b6cf4f4878f0c0b58502d2d96"
+  },
+  {
+    "path": "福建文旅平台/admin/src/OperationLogsPanel.vue",
+    "bytes": 6581,
+    "sha256": "628978b541745a3c9682b0350c80ed16451ba29a03f612b939a2962ccfc18525"
+  },
+  {
+    "path": "福建文旅平台/admin/src/OrderDetail.vue",
+    "bytes": 4926,
+    "sha256": "fb2b3a4b1ec4f021248d3ba3062261ce297bb5e290da0955126ecb12370bd523"
+  },
+  {
+    "path": "福建文旅平台/admin/src/OrdersPanel.vue",
+    "bytes": 5735,
+    "sha256": "4475bd267484b5c0ed0e7d3ddd0272672814738b377090f11ca4d8ad96ba6cfb"
+  },
+  {
+    "path": "福建文旅平台/admin/src/RichEditor.vue",
+    "bytes": 4395,
+    "sha256": "90a4ed7e12626435f7cf9f1e735373402e558a9384b4e3449f3b0ec8ac5f119b"
+  },
+  {
+    "path": "福建文旅平台/admin/src/RoomEditor.vue",
+    "bytes": 3396,
+    "sha256": "7bd2692ecd2c102cbf765e65b66ad9a014a97ed067f7504a7aab6f38740ae3b7"
+  },
+  {
+    "path": "福建文旅平台/admin/src/RoomTypesPanel.vue",
+    "bytes": 3995,
+    "sha256": "cf22bfbec90f6c00f90d38b5a36230199c08c4053aa40e75747ab23fba5466b4"
+  },
+  {
+    "path": "福建文旅平台/admin/src/StatsPanel.vue",
+    "bytes": 5313,
+    "sha256": "91610275e01b09941f52decde8cc8cd9e7d2b9ca4cff59ed1e88b5bdd0a2d639"
+  },
+  {
+    "path": "福建文旅平台/admin/src/style.css",
+    "bytes": 17897,
+    "sha256": "018eb1e6d7e3f51f57c11b8a39284b3cd8f04de7483bc308ec1a6ba0cf6da59b"
+  },
+  {
+    "path": "福建文旅平台/admin/src/TaxonomyPanel.vue",
+    "bytes": 7674,
+    "sha256": "7806817ab94b1b8e63675bf58b94b3d97ce638e6bc21b3140f7301fbb33e7077"
+  },
+  {
+    "path": "福建文旅平台/admin/src/TicketsPanel.vue",
+    "bytes": 7663,
+    "sha256": "f1976db985c76b81f4d9655726034d1795f34a3e067064e8583a9f082a987e03"
+  },
+  {
+    "path": "福建文旅平台/admin/src/useResponsiveList.js",
+    "bytes": 865,
+    "sha256": "22107b4b019e30ee02a5c79dd9e78e446c2e10776e4b983fba8b5ccf8fa418c7"
+  },
+  {
+    "path": "福建文旅平台/admin/src/UsersPanel.vue",
+    "bytes": 11981,
+    "sha256": "f7a085d76ca0fec71983d4077e97a51b62a7233ae2ade9e577249be420d23c2c"
+  },
+  {
+    "path": "福建文旅平台/admin/vite.config.js",
+    "bytes": 258,
+    "sha256": "4188b0d94e1c5bced85c9759827ef5a4a65c3b51fe09be8d1ff54c5985160f40"
+  }
+]
+--- npm output ---
+
+added 56 packages in 18s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+Actual npm ci exit: 0
+Finished: 2026-11-09T15:05:37.0358098+08:00
+Publication tracked frontend files unchanged: True (32 files)
+Original source tracked frontend files unchanged: True (32 files)
+Lockfile SHA256 after: 6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc
+Lockfile unchanged: True
+Earlier offline failure logs unchanged: True
+Range: authorized online install and production compilation only; no service/browser/SDK/ADB/GitHub test.

@@ -1,0 +1,55 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< cn.fujian:tourism >--------------------------
+[INFO] Building ��������ƽ̨ 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tourism ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 10 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ tourism ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 50 source files with javac [debug parameters release 17] to target\classes
+mybatis flex processor run start...
+mybatis flex processor run start...
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tourism ---
+[INFO] skip non existing resourceDirectory C:\��ҵ���\��������ƽ̨\.local\github-upload\publish-raw-20261109-141757\��������ƽ̨\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ tourism ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /C:/��ҵ���/��������ƽ̨/.local/github-upload/publish-raw-20261109-141757/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /C:/��ҵ���/��������ƽ̨/.local/github-upload/publish-raw-20261109-141757/��������ƽ̨/backend/src/test/java/cn/fujian/tourism/M5CommunityTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ tourism ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ tourism ---
+[INFO] Building jar: C:\��ҵ���\��������ƽ̨\.local\github-upload\publish-raw-20261109-141757\��������ƽ̨\backend\target\tourism-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ tourism ---
+[INFO] Replacing main artifact C:\��ҵ���\��������ƽ̨\.local\github-upload\publish-raw-20261109-141757\��������ƽ̨\backend\target\tourism-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\��ҵ���\��������ƽ̨\.local\github-upload\publish-raw-20261109-141757\��������ƽ̨\backend\target\tourism-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.892 s
+[INFO] Finished at: 2026-11-09T15:00:55+08:00
+[INFO] ------------------------------------------------------------------------

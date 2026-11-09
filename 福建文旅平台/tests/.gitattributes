@@ -81,3 +81,10 @@ tc31_long_ui.cjs -text whitespace=cr-at-eol
 tc31_prepare_gui.py -text whitespace=cr-at-eol
 tc31_after_capture_ui.cjs -text whitespace=cr-at-eol
 tc31_cleanup_ui.cjs -text whitespace=cr-at-eol
+
+# Executed page and Android evidence binds exact source bytes.
+page_config_native.cjs -text whitespace=cr-at-eol
+tc31_android_runtime.py -text whitespace=cr-at-eol
+tc31_android_ui.cjs -text whitespace=cr-at-eol
+tc31-android-evidence.test.cjs -text whitespace=cr-at-eol
+test_tc31_android_bandwidth.py -text whitespace=cr-at-eol

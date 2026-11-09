@@ -1,0 +1,12 @@
+{
+  "runId": "20261108T215447+0800-747c0dec",
+  "at": "2026-11-09T14:38:50.660121+08:00",
+  "runtimeHandleObservation": "exec23490 Unknown process id on 2026-11-09",
+  "runtimeExitCode": null,
+  "normalShutdownProven": false,
+  "scope": "Android connection/preparation interrupted; no phone playback/strict expiry acceptance claimed",
+  "lastNetworkSha256": "9b30e15f9ab72112cf148da7f056527c6709f8f94ecca33d18597516386c6b20",
+  "mediaRequestCount": 0,
+  "listResponseCount": 0,
+  "finishedAtInRaw": null
+}

@@ -1,0 +1,103 @@
+{
+  "runId": "20261109T145122+0800-4b1666d8",
+  "attempt": "01",
+  "at": "2026-11-09T07:00:25.982Z",
+  "complete": true,
+  "scope": "DevTools simulator page registration and isolated fixture rendering only; not Android, GPS, or long-audio acceptance",
+  "driverSha256": "73cbf87c5da170ed86fccaadb69f68fa7f3fc0101f99edf12f3205f5a555c359",
+  "checks": [
+    {
+      "name": "源清单全部页面JSON存在且可解析",
+      "passed": true
+    },
+    {
+      "name": "执行副本四份配置与生产源一致",
+      "passed": true
+    },
+    {
+      "name": "仅在电脑模拟器执行",
+      "passed": true
+    },
+    {
+      "name": "实际编译编号和隔离API匹配",
+      "passed": true
+    },
+    {
+      "name": "实际页面已注册 pages/index/index",
+      "passed": true
+    },
+    {
+      "name": "实际页面已注册 pages/map/index",
+      "passed": true
+    },
+    {
+      "name": "实际页面已注册 pages/content/list",
+      "passed": true
+    },
+    {
+      "name": "实际页面已注册 pages/content/detail",
+      "passed": true
+    },
+    {
+      "name": "返回隔离演示页",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "M6_页面JSON_首页_20261109T145122+0800-4b1666d8_01.png",
+      "sha256": "8565455820480e6c9123b9eb4a94dbc17d6f0dbe6d7b5c6dff6d4810b57b6e8b"
+    },
+    {
+      "file": "M6_页面JSON_导览_20261109T145122+0800-4b1666d8_01.png",
+      "sha256": "59a3aa2589f677235ae354b9416e7316ff75b330867bfbb9e989186524a051f9"
+    },
+    {
+      "file": "M6_页面JSON_资讯列表_20261109T145122+0800-4b1666d8_01.png",
+      "sha256": "ec7e2f835263d4070a2de586a5466330e5a02b488ea857813a45a87ac95da783"
+    },
+    {
+      "file": "M6_页面JSON_资讯详情_20261109T145122+0800-4b1666d8_01.png",
+      "sha256": "ada81105d8aba98c08a064dd2f6f9624af26c3c79d1ab50ca238817140e8ece8"
+    }
+  ],
+  "captureFailures": [],
+  "sourceFiles": {
+    "pages/index/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/map/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/content/list.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/content/detail.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "device": {
+    "platform": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "SDKVersion": "3.17.6"
+  },
+  "rendered": [
+    {
+      "route": "pages/index/index",
+      "error": "",
+      "itemCount": 2,
+      "hasDetail": false
+    },
+    {
+      "route": "pages/map/index",
+      "error": "",
+      "hasDetail": false
+    },
+    {
+      "route": "pages/content/list",
+      "error": "",
+      "itemCount": 1,
+      "hasDetail": false
+    },
+    {
+      "route": "pages/content/detail",
+      "error": "",
+      "hasDetail": true
+    }
+  ],
+  "detailUsesPublishedFixture": true,
+  "disconnected": true,
+  "finishedAt": "2026-11-09T07:00:48.912Z"
+}

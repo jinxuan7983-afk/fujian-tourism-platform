@@ -1,0 +1,83 @@
+{
+  "reviewAt": "2026-11-08T21:56:04.615404+08:00",
+  "decision": "当前摘要版本可启动隔离Android手机实验。代理预算、转发与正常STOP的验收结果如下。",
+  "scope": "独立源码复核、真实单调时钟/多线程、临时本地回环HTTP和内存处理器探针。未启动Android runtime、SDK、ADB或数据库。",
+  "sha256": {
+    "tests/tc31_long_runtime.py": "6b4c6d909d56d2920bafd05b684fb471c0e3ff67efd09f2b72de5f32eb0eb60a",
+    "tests/resilience_runtime.py": "f5e4c91405bcecb885a6e4efe90689326fe3f60d5346913830a35eb5668efd33",
+    "scripts/demo_environment.py": "8148967612715879240a965a1d336cab1a1bd448829d98369074f37e4b070a52",
+    "scripts/backup_bundle.py": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+    "tests/t39_restore.py": "85951c3bc08ed4b89916c7acf3626991372f155276886d3a58e70cd49840388f",
+    "miniprogram/components/audio-panel/index.js": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+    "miniprogram/components/audio-panel/index.json": "035503c1a56d8b4b9227ce8bb9145fbd1ef8ec7dce59e55f9d5d55fb5eb7d566",
+    "miniprogram/components/audio-panel/index.wxml": "441dc37a2412438c54948dd6f6429bdac5518f5551cd6a0ada1011c347061b71",
+    "miniprogram/components/audio-panel/index.wxss": "ac38ccbae0553a521de7620ec3f350ec3f6e752e1299c08a4bc88da2a4ceb59b",
+    "tests/tc31_android_runtime.py": "638cb7ceab89cf25a3b6da938dbd2cc1586cdee0d2a21733859dee5718f17366",
+    "tests/test_tc31_android_bandwidth.py": "ef7138741c7ce7d08a5902e63c71a79f6eadbb5a496d169a8fc28e3282cbc4e7"
+  },
+  "superseded": {
+    "wrapperSha256": "2d82c63e8569937429337b1925b5135657439cf6038e0d5f3783a51ad9e5df86",
+    "suiteSha256": "7667adcb7313af84def037510c2f78f37d34c584881d8f8d6c31312819efe7b5",
+    "unitCount": 5,
+    "unitExit": 0,
+    "unitSeconds": 1.635,
+    "handlerPass": 5,
+    "handlerTotal": 8,
+    "findings": [
+      "HEAD列表200无body时解析失败，响应头未发出且终态误记200",
+      "GET列表不透明200原文被JSON解析阻断",
+      "无法解析的exp导致请求在访问上游前退出"
+    ]
+  },
+  "fixedIndependentReview": {
+    "suite": "python -B -X utf8 tests/test_tc31_android_bandwidth.py",
+    "passed": 14,
+    "budgetTests": 5,
+    "loopbackHttpTests": 9,
+    "failed": 0,
+    "exitCode": 0,
+    "unittestSeconds": 2.037,
+    "separateInMemoryProbes": {
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        "HEAD list 200保留原Content-Length与空体",
+        "GET list 200保留65字节",
+        "HEAD media 200保留原Content-Length与空体",
+        "Range/If-Range原样转发；206、10000字节、原Content-Range/ETag、两次handoff",
+        "401上游29字节原样",
+        "503列表4字节原样",
+        "无效exp仍交给上游，模拟400/10字节保留",
+        "非JSON列表200保留6字节原文"
+      ]
+    },
+    "standaloneLoopbackAndNormalStop": {
+      "parallelRanges": 3,
+      "completeRangeResponses": 3,
+      "sharedBytes": 73728,
+      "handoffs": 9,
+      "elapsedFirstToLastSeconds": 0.765,
+      "sharedRate": 98304,
+      "maxBurst": 8192,
+      "allConsecutiveWindowsWithinBound": true,
+      "requestEndRowsAtClose": 4,
+      "stopFourthBytes": 8192,
+      "stopFourthComplete": false,
+      "lastEvent": "androidStreamServerDrained",
+      "activeAtDrain": 0,
+      "lateEventsAfter100ms": 0
+    },
+    "loopbackMethod": "3个线程经真实TCP代理并行请求三个不重叠的24576字节范围；从跨所有请求合并的成功write/flush时间戳验证所有连续窗口。另在第4个响应传输中STOP，读取端收到IncompleteRead；先记录4个响应终态，后排空。实验只绑定回环临时端口。"
+  },
+  "sourceReview": {
+    "fixture": "long.prepare单次编码真实1200秒AAC/M4A并完整解码，同一编码文件分别上传为A/B/C独立asset；沿用实时生产签名服务。",
+    "rate": "每轮一个SharedBandwidth，rate=ceil(encodedBytes/1200*1.2)，容量8192字节；条件变量+FIFO按共享令牌并行仲裁，写/flush持锁，写阻塞时间没有信用；读入完整上游响应后按块向下游发送。",
+    "receipts": "仅成功返回write/flush才有handoff，记录单调时钟、bodyOffset和可解析的mediaOffset；异常保留不确定的部分写入上界。handoff表示服务端socket接受，不证明手机接收或原生缓冲。",
+    "http": "媒体200/206 GET参与限速，HEAD、实时列表及错误绕过限速。元数据解析失败透传原文；记录上游状态与拟转发状态，发送头成功后才在终态填写downstreamStatus。",
+    "stop": "请求线程启动前即计数；注销前完成终态记录；shutdown停止接受后server_close排空。36秒未排空时标记drainFailed并在清理后以失败结束，该异常轮不可作完整正常收尾证据。",
+    "sourceProtection": "导入时记录入口与依赖摘要、正常停止后重新比较，同时检查隔离进程收尾和主环境指纹。该保护只覆盖sourceFiles列入项；本报告额外固定测试源码。"
+  },
+  "phoneStreamingResult": "待真机运行并核对客户端与网络时间线",
+  "sameStreamUncachedRangeAfterNaturalExpiry": "待真实运行；测试探针中的401由本地上游夹具提供",
+  "TC31andM6": "仍为部分覆盖"
+}

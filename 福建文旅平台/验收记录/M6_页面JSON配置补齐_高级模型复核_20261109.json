@@ -1,0 +1,128 @@
+{
+  "at": "2026-11-09T15:08:25.342487+08:00",
+  "runId": "20261109T145122+0800-4b1666d8",
+  "defect": "首页、导览、资讯列表、资讯详情各自缺少已注册路由对应的页面JSON",
+  "decision": "可以关闭本轮四页缺JSON导致的DevTools页面注册缺陷。",
+  "scope": "DevTools模拟器页面注册和隔离样例渲染；复核只读现存原件、源码、两个副本和四张图，未调用SDK或ADB。",
+  "sourceBefore": "旧bdd424a3轮隔离准备副本app.json包含这四条路由，逐一确认对应四个配置均缺失。原始控制台报错来源见静态核对。",
+  "after": {
+    "productionPageManifestEntries": 19,
+    "distinctRoutes": 19,
+    "all19ConfigurationsParseAsObjects": true,
+    "files": {
+      "pages/index/index.json": {
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "bytes": 3,
+        "content": "empty JSON object and newline",
+        "oldPreparedFilePresent": false,
+        "preparedAndExecutionMatch": true
+      },
+      "pages/map/index.json": {
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "bytes": 3,
+        "content": "empty JSON object and newline",
+        "oldPreparedFilePresent": false,
+        "preparedAndExecutionMatch": true
+      },
+      "pages/content/list.json": {
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "bytes": 3,
+        "content": "empty JSON object and newline",
+        "oldPreparedFilePresent": false,
+        "preparedAndExecutionMatch": true
+      },
+      "pages/content/detail.json": {
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "bytes": 3,
+        "content": "empty JSON object and newline",
+        "oldPreparedFilePresent": false,
+        "preparedAndExecutionMatch": true
+      }
+    },
+    "effect": "四个文件均为三字节空JSON对象加换行，提供对应页面配置文件，不添加页面级覆盖设置。",
+    "preparedAndGuiExecutionManifestFilesMatched": 114,
+    "appManifestHash": "62de44288fb9293e4fceaa4b9a23c4285446e967b727f7be173ad0be0c9aee8a"
+  },
+  "evidenceSha256": {
+    "M6_页面JSON配置补齐_原生_20261109T145122+0800-4b1666d8_01.json": "176689ed47a3b880aa8a866666436751deedb43f5b5dcd099804ad40ed78b99d",
+    "M6_页面JSON配置补齐_静态核对_20261109.json": "978910b6ab3e6423812a999f36333f3f26ab24bbac49d7ddbc4316c8190dcff7",
+    "gui-execution-manifest.json": "2f7816812dbc64d41ec5f962bc4c119a711813983e30bf602a7ff81830a7328a",
+    "tests/page_config_native.cjs": "73cbf87c5da170ed86fccaadb69f68fa7f3fc0101f99edf12f3205f5a555c359",
+    "tests/evidence-file.cjs": "02cfe77e2f219c6d5af4fc02a9daba381a63fe4009c119df20479b825af78929"
+  },
+  "rendering": {
+    "simulator": {
+      "platform": "devtools",
+      "model": "iPhone 12/13 (Pro)",
+      "SDKVersion": "3.17.6"
+    },
+    "sdkDriverChecksPassed": 9,
+    "runtimeGates": "实际平台devtools、编译verificationRunId、隔离apiBase=http://127.0.0.1:18098/api/v1 均由执行源码校验且原生记录通过。",
+    "capturesFailed": 0,
+    "routes": [
+      {
+        "route": "pages/index/index",
+        "error": "",
+        "itemCount": 2,
+        "hasDetail": false
+      },
+      {
+        "route": "pages/map/index",
+        "error": "",
+        "hasDetail": false
+      },
+      {
+        "route": "pages/content/list",
+        "error": "",
+        "itemCount": 1,
+        "hasDetail": false
+      },
+      {
+        "route": "pages/content/detail",
+        "error": "",
+        "hasDetail": true
+      }
+    ],
+    "detailUsesPublishedFixture": true,
+    "listItemUsedForDetail": "驱动取资讯列表首条实际返回的id作为详情参数；列表与详情截图标题一致，详情出现正文。",
+    "returnedToFixtureDemo": true,
+    "sdkDisconnected": true,
+    "pngs": [
+      {
+        "file": "M6_页面JSON_首页_20261109T145122+0800-4b1666d8_01.png",
+        "sha256": "8565455820480e6c9123b9eb4a94dbc17d6f0dbe6d7b5c6dff6d4810b57b6e8b",
+        "width": 479,
+        "height": 1035,
+        "visualObservation": "首页显示“一程山海，万般福建。”、搜索框、底部导航及两条推荐。"
+      },
+      {
+        "file": "M6_页面JSON_导览_20261109T145122+0800-4b1666d8_01.png",
+        "sha256": "59a3aa2589f677235ae354b9416e7316ff75b330867bfbb9e989186524a051f9",
+        "width": 479,
+        "height": 1035,
+        "visualObservation": "“八闽导览”显示腾讯地图、三坊七巷图标和起终点选择界面。"
+      },
+      {
+        "file": "M6_页面JSON_资讯列表_20261109T145122+0800-4b1666d8_01.png",
+        "sha256": "ec7e2f835263d4070a2de586a5466330e5a02b488ea857813a45a87ac95da783",
+        "width": 479,
+        "height": 1035,
+        "visualObservation": "资讯列表有隔离样例“DEMO·坊巷阅读指南”，标签“旅行攻略”。"
+      },
+      {
+        "file": "M6_页面JSON_资讯详情_20261109T145122+0800-4b1666d8_01.png",
+        "sha256": "ada81105d8aba98c08a064dd2f6f9624af26c3c79d1ab50ca238817140e8ece8",
+        "width": 479,
+        "height": 1035,
+        "visualObservation": "详情显示与列表相同的标题、分类、摘要“合成演示指南”、正文及分享按钮。"
+      }
+    ]
+  },
+  "readoutLimitation": "驱动的complete本身仅要求路由可打开；页面error、详情内容和截图完整性在本次通过复核逐项核对。过程码exit 0由根任务实际终端14374观测，本报告独立读取的依据为原件/源码/图片。",
+  "outOfScope": [
+    "Android或iOS真机",
+    "GPS定位权限、定位精度、路线规划与导航",
+    "严格TC31流式自然过期",
+    "其余15个页面的动态注册与业务功能"
+  ]
+}

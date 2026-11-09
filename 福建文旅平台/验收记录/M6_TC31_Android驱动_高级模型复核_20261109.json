@@ -1,0 +1,80 @@
+{
+  "reviewedAt": "2026-11-09T14:44:29.840897+08:00",
+  "decision": "驱动可用于隔离真机实验",
+  "approvedDriverSha256": "26c494ddf53dda80c6a399325f9e22806ec93c414a55d78828a259ed753c9f25",
+  "artifactsSha256": {
+    "tests/tc31_android_ui.cjs": "26c494ddf53dda80c6a399325f9e22806ec93c414a55d78828a259ed753c9f25",
+    "tests/tc31-android-evidence.test.cjs": "8daf0050e4ebe06e8f6bd9b8af9ccbd57f881baf38f7614d02f3858f8d4355c6",
+    "tests/evidence-file.cjs": "02cfe77e2f219c6d5af4fc02a9daba381a63fe4009c119df20479b825af78929",
+    "tests/tc31_android_runtime.py": "638cb7ceab89cf25a3b6da938dbd2cc1586cdee0d2a21733859dee5718f17366",
+    "miniprogram/components/audio-panel/index.js": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+    "验收记录/脚本快照/TC31_Android驱动_未缓存判据修前_20261108.cjs": "d21c117639905b5838f74a70f894c0682137f6a18d5a2347f77f695428e6c78d",
+    "验收记录/脚本快照/TC31_Android驱动_清理所有权修前_20261109.cjs": "f29a59385c3c788f09ef7cc2c92f3d7f3c6029b222e1e93eed99b5e7c3a4f509"
+  },
+  "scope": "独立审阅驱动及回归源码，实际运行Node语法、仓内纯证据回归与额外VM反例。复核未连接SDK、ADB或运行隔离服务。",
+  "previousReproducedDefects": [
+    {
+      "source": "验收记录/脚本快照/TC31_Android驱动_未缓存判据修前_20261108.cjs",
+      "finding": "旧判据仅查拖动前快照。以目标offset 9000为例，快照仅有0至999时判通过；增加另一个资产8500至9499的已交付区间，判定变为拒绝。",
+      "resolution": "最终驱动在离页及前序请求排空后，按服务器单调时间和writeStarted时刻重新合并同一编码的A/B/C整个事件历史。"
+    },
+    {
+      "source": "验收记录/脚本快照/TC31_Android驱动_清理所有权修前_20261109.cjs",
+      "finding": "直接用旧leaveOwned执行首页分支，B拥有者与A不同、仅有A已停止快照时，旧版记录“真实离页停止播放并释放引用 B”。",
+      "resolution": "新挂载清除旧观察器和快照；快照绑定runId/case/owner/context/observer及ownership引用；缺少本实例证据即拒绝，失败清理另记。"
+    }
+  ],
+  "executions": [
+    {
+      "command": "node --check tests/tc31_android_ui.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --test tests/tc31-android-evidence.test.cjs",
+      "node": "v24.18.0",
+      "exitCode": 0,
+      "passed": 11,
+      "failed": 0,
+      "durationMs": 109.7582
+    },
+    {
+      "type": "独立VM调用最终源码uncachedOffsetProof",
+      "exitCode": 0,
+      "checks": {
+        "仅前缀已传且目标无重叠": true,
+        "快照后有其他资产覆盖目标": false,
+        "跨cutoff写已开始": false,
+        "写入完全晚于cutoff": true,
+        "失败写不确定区间包含目标": false,
+        "前序请求尚未排空": false
+      },
+      "booleanMeaning": "是否接受请求偏移未缓存"
+    },
+    {
+      "type": "独立VM直接调用最终源码leaveOwned首页分支及序列化readCleanupState",
+      "exitCode": 0,
+      "checks": {
+        "B处在首页仅有A快照": false,
+        "缺少快照": false,
+        "当前B及其本人快照": true,
+        "替换观察器对象": false,
+        "替换native context": false,
+        "失败清理遇到旧A快照": false
+      },
+      "booleanMeaning": "能否作为本次B的离页证据；全部用例均断言没有导航操作"
+    }
+  ],
+  "reviewedAssertions": {
+    "entry": "读会话前需精确匹配本轮合成键+非空合成token。导航/点击前检查Android平台、API和编译runId。会话指纹仅访问隔离键。systemInfo和remote有有限截止时间。",
+    "preflightA": "有效签名、目标附近同一原生实例实际推进、206真实Content-Range与请求起点相符、实际socket写覆盖请求偏移。离页后合并所有ABC前序写入及不确定部分，并核对所有A请求包括HEAD的终态与2.5秒静默。",
+    "naturalB": "B此前没有任何媒体GET/HEAD，首次GET匹配本次实时约600秒原始签名、有音频写出。600秒以上单调计时，检查原生持续推进与同实例，并排除等待期间寻址、暂停、停止和错误。",
+    "recovery": "原签名拖动后过期Range完整转发401，实时新列表完整200，按请求和服务器单调时序，新的签名206覆盖旧请求偏移且有实际写出。恢复在同一B实例的1140秒附近并再推进。离页后补核原B首个音频请求及新206终态。",
+    "transportEvidence": "前序响应必须有终态；成功写既核对offset和长度也核对汇总bytesSent，跨时界写全计，失败部分写按上界全计。未知响应几何会拒绝。",
+    "scopeOfProof": "网络证据定位HTTP请求的字节偏移，原生证据定位19分钟附近的播放时间。这组证据不直接映射某一个AAC帧的交付时刻。",
+    "visual": "仅四张已落盘截图全部登记且无失败时标记visualEvidenceComplete。需对实际生成图像另行视觉核对。"
+  },
+  "deviceObservedByThisReview": false,
+  "runtimeNormalStopVerifiedByThisReview": false,
+  "phoneStreamingNaturalExpiryVerifiedByThisReview": false,
+  "projectAcceptance": "本次为代码放行，TC31/M6维持部分覆盖。"
+}

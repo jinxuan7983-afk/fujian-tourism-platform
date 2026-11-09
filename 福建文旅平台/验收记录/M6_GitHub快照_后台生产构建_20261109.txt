@@ -1,0 +1,16 @@
+GitHub clean publication snapshot - admin production build
+Publication root: C:\毕业设计\福建文旅平台\.local\github-upload\publish-raw-20261109-141757
+Frontend directory: C:\毕业设计\福建文旅平台\.local\github-upload\publish-raw-20261109-141757\福建文旅平台\admin
+Publication HEAD before: 4460a65cd7a83ebe62e33e17ad7f282d1cbd29b5
+Node version: v24.18.0
+npm version: 11.16.0
+Command: npm run build
+Scope: production compilation only; no browser, services, GitHub, SDK or ADB.
+BUILD NOT RUN: offline installation failed; no lockfile change or dependency reuse attempted.
+Finished: 2026-11-09T15:01:32.0925841+08:00
+Publication tracked frontend files unchanged: True (32 files)
+Original source tracked frontend files unchanged: True (32 files)
+Lockfile SHA256 after: 6c67e9c676be9e67d675848e795d56d85bf97ab92ca88d8ac43de1c3b6c263cc
+Lockfile unchanged: True
+Range: only offline install and production compilation; no service/browser/SDK/ADB/GitHub test.
+Dist files SHA256:

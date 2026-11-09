@@ -1,0 +1,419 @@
+// Genuine Android native stream/Range acceptance under an explicit shared budget.
+// No HTTP requests, URL replay, clocks, production callbacks or real sessions are replaced.
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto')
+const automator = require('miniprogram-automator')
+const { atomicJson } = require('./evidence-file.cjs')
+const root = path.resolve(__dirname, '..'), sha = value => crypto.createHash('sha256').update(value).digest('hex')
+const active = JSON.parse(fs.readFileSync(path.join(root, '.local/resilience-active.json'), 'utf8'))
+if (!/^\d{8}T\d{6}\+0800-[a-z0-9]{8}$/.test(active.runId)) throw Error('Invalid isolated run id')
+const cfg = JSON.parse(fs.readFileSync(path.join(active.directory, 'runtime-private.json'), 'utf8'))
+if (cfg.runId !== active.runId || cfg.projects.TC31.port !== 18098) throw Error('Isolated configuration mismatch')
+const output = path.join(root, '验收记录', `M6_TC31_Android长音频_${cfg.runId}.json`)
+const networkFile = path.join(cfg.privateDirectory, 'network.json')
+const report = { runId: cfg.runId, at: new Date().toISOString(), complete: false,
+  strictRangeScenarioPassed: false, backgroundAccepted: false, visualEvidenceComplete: false,
+  scope: 'Physical Android, explicit shared-bandwidth network test, original 600s backend signatures; synthetic fixture session only; no background or real WeChat-login acceptance',
+  driverSha256: sha(fs.readFileSync(__filename)), checks: [], samples: [], screenshots: [], screenshotFailures: [] }
+let mini, page, component, verified = false, owned = false, currentCase, fixtureFingerprint, configuredCases
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const fingerprint = value => sha(JSON.stringify(value) ?? 'undefined')
+const safeError = error => ({ type: error.name, message: String(error.message).replace(/(?:https?|wss?):\/\/\S+/g, '[private URL]') })
+function save() { if (owned) atomicJson(output, report) }
+function check(name, passed, evidence) {
+  report.checks.push({ name, passed: !!passed, ...(evidence === undefined ? {} : { evidence }) }); save()
+  if (!passed) throw Error(name)
+}
+async function trace() {
+  for (let i = 0; ; i++) {
+    try { return JSON.parse(fs.readFileSync(networkFile, 'utf8')) }
+    catch (error) { if (i >= 40 || !['EPERM', 'EACCES', 'EBUSY', 'ENOENT', 'UNKNOWN'].includes(error.code)) throw error; await sleep(25) }
+  }
+}
+async function until(read, accept, milliseconds = 60000) {
+  const deadline = Date.now() + milliseconds
+  while (Date.now() < deadline) { const value = await read(); if (accept(value)) return value; await sleep(250) }
+  throw Error('等待真实Android状态超时')
+}
+const mediaAll = (network, purpose) => network.events.filter(e => e.kind === 'androidStreamMediaRequest' && e.case === purpose)
+const media = (network, purpose) => network.events.filter(e => e.kind === 'androidStreamMediaRequest' && e.case === purpose && e.method === 'GET')
+const lists = network => network.events.filter(e => e.kind === 'androidStreamListResponse' && e.method === 'GET')
+const rangeStart = value => { const m = /^bytes=(\d+)-\d*$/.exec(value || ''); return m ? Number(m[1]) : null }
+function handoffs(network, purpose, signedHash) {
+  return network.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === purpose && e.signedPathSha256 === signedHash)
+    .flatMap(e => e.handoffs).filter(h => Number.isFinite(h.mediaOffset) && h.bytes > 0)
+}
+function contentGeometry(request, total) {
+  const match = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(request.contentRange || '')
+  if (request.upstreamStatus === 206 && match) {
+    const [start, end, length] = match.slice(1).map(Number)
+    if ([start, end, length].every(Number.isSafeInteger) && start >= 0 && end >= start && end < length && length === total
+      && request.bodyBytes === end - start + 1 && Number(request.contentLength) === request.bodyBytes) return { start, end, total }
+  }
+  if (request.upstreamStatus === 200 && !request.contentRange && request.bodyBytes === total && Number(request.contentLength) === total) return { start: 0, end: total - 1, total }
+  return null
+}
+function requestEnd(network, request) {
+  return network.events.find(e => e.kind === 'androidStreamResponseEnded' && e.requestId === request?.requestId)
+}
+function deliveredOffset(network, request, offset) {
+  return network.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === request?.requestId)
+    .flatMap(e => e.handoffs).some(h => Number.isSafeInteger(h.mediaOffset) && h.bytes > 0 && h.mediaOffset <= offset && offset < h.mediaOffset + h.bytes)
+}
+function completeHttp(network, request, status) {
+  const ended = requestEnd(network, request)
+  return !!request && request.upstreamStatus === status && !request.injected && !!ended && ended.downstreamStatus === status
+    && ended.completeBodyHandedToSocket === true && ended.bytesSent === request.bodyBytes
+    && ended.uncertainPartialWriteMaxBytes === 0 && !ended.errorType && !ended.stopRequested
+}
+function antecedents(network, target) {
+  if (!Number.isFinite(target?.monotonic)) return null
+  // Metadata is logged before headers/writes. Use its server monotonic time as
+  // an upper bound on target arrival. Cross-boundary writes count conservatively.
+  const cutoffNs = Math.ceil(target.monotonic * 1e9) + 1000000
+  return { cutoffNs, requests: network.events.filter(e => e.kind === 'androidStreamMediaRequest'
+    && e.requestId !== target.requestId && Number.isFinite(e.monotonic) && e.monotonic * 1e9 <= cutoffNs) }
+}
+function uncachedOffsetProof(network, target) {
+  const offset = rangeStart(target?.range), prior = antecedents(network, target)
+  const intervals = [], unknown = [], openRequests = []
+  if (!prior || !Number.isSafeInteger(offset) || offset <= 0) return { passed: false, reason: 'missing target Range/server monotonic clock' }
+  for (const request of prior.requests) {
+    const ended = requestEnd(network, request)
+    if (ended?.stopRequested || ended?.stopTruncated || request.injected || request.explicitTransportTruncation) { unknown.push(request.requestId); continue }
+    if (!ended) { openRequests.push(request.requestId); continue }
+    if (request.method === 'HEAD') {
+      if (ended.bytesSent !== 0 || ended.uncertainPartialWriteMaxBytes !== 0 || !ended.completeBodyHandedToSocket) unknown.push(request.requestId)
+      continue
+    }
+    if (request.method !== 'GET') { unknown.push(request.requestId); continue }
+    if (![200, 206].includes(request.upstreamStatus)) {
+      // Only an intact, known JSON expiry body can be excluded as non-media.
+      if (!(request.upstreamStatus === 401 && request.code === 'MEDIA_LINK_EXPIRED'
+        && /application\/json/i.test(request.contentType || '') && completeHttp(network, request, 401))) unknown.push(request.requestId)
+      continue
+    }
+    const geometry = contentGeometry(request, network.media.bytes)
+    const rows = network.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === request.requestId).flatMap(e => e.handoffs)
+    if (!geometry || ended.downstreamStatus !== request.upstreamStatus || !Number.isSafeInteger(ended.uncertainPartialWriteMaxBytes)
+      || ended.uncertainPartialWriteMaxBytes < 0 || ended.uncertainPartialWriteMaxBytes > network.androidBandwidth.burstBoundBytes) { unknown.push(request.requestId); continue }
+    let successful = 0
+    for (const h of rows) {
+      if (![h.mediaOffset, h.bodyOffset, h.bytes, h.writeStartedMonotonicNs, h.handedMonotonicNs].every(Number.isSafeInteger)
+        || h.bytes <= 0 || h.bytes > network.androidBandwidth.burstBoundBytes || h.mediaOffset !== geometry.start + h.bodyOffset
+        || h.bodyOffset < 0 || h.bodyOffset + h.bytes > request.bodyBytes || h.writeStartedMonotonicNs > h.handedMonotonicNs) { unknown.push(request.requestId); continue }
+      successful += h.bytes
+      // All assets share the exact encoded body. Include A/B/C writes, including
+      // newly appeared requests between the drag snapshot and target request.
+      if (h.writeStartedMonotonicNs <= prior.cutoffNs) intervals.push([h.mediaOffset, h.mediaOffset + h.bytes])
+    }
+    if (successful !== ended.bytesSent) unknown.push(request.requestId)
+    // The failed write has no start timestamp. Its whole possible partial chunk
+    // is counted even if the eventual error was observed after the target.
+    if (ended.uncertainPartialWriteMaxBytes) intervals.push([geometry.start + ended.bytesSent,
+      Math.min(geometry.end + 1, geometry.start + ended.bytesSent + ended.uncertainPartialWriteMaxBytes)])
+  }
+  const overlap = intervals.filter(([start, end]) => offset >= start && offset < end)
+  return { passed: prior.requests.length > 0 && !unknown.length && !openRequests.length && !overlap.length,
+    requestedOffset: offset, targetRequestId: target.requestId, cutoffMonotonicNs: prior.cutoffNs,
+    recordedIntervals: intervals.length, overlappingIntervals: overlap, unknownGeometryOrResponse: [...new Set(unknown)], openRequests,
+    method: 'all same-encoded ABC requests; server-metadata monotonic upper bound; cross-cutoff writes and every uncertain partial write counted; requires terminal records' }
+}
+async function drainedEvidence(target, milliseconds = 45000) {
+  return until(trace, network => {
+    const prior = antecedents(network, target)
+    return !!prior && prior.requests.every(request => requestEnd(network, request))
+  }, milliseconds)
+}
+function boundedTarget(s, purpose, target) {
+  return s && s.case === purpose && s.sameContext && s.alive && String(s.currentId) === String(configuredCases[purpose].audioId)
+    && s.native.paused === false && Number.isFinite(s.native.currentTime) && s.native.currentTime >= target - 2 && s.native.currentTime <= target + 10
+}
+async function deadline(promise, milliseconds, label) {
+  let timer
+  try { return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(Error(label + ' deadline; original operation is not restarted')), milliseconds) })]) }
+  finally { clearTimeout(timer) }
+}
+async function sample() {
+  const value = await mini.evaluate(() => {
+    const m = getApp().globalData.__tc31Android
+    if (!m) return null
+    const c = m.component, x = m.context, native = {}
+    for (const key of ['currentTime', 'duration', 'paused', 'buffered']) {
+      try { native[key] = x[key] === undefined ? null : x[key] } catch (_) { native[key] = null }
+    }
+    return { at: Date.now(), case: m.case, sameContext: c._context === x, alive: c._alive,
+      contextNull: c._context === null, currentId: c.data.currentId,
+      native, position: c._position, displayed: c.data.currentTime, playing: c.data.playing,
+      recovered: c._recovered, recovering: c.data.recovering, notice: c.data.notice,
+      events: m.events.slice(), eventCounts: { ...m.eventCounts } }
+  })
+  if (value) { report.samples.push(value); save() }
+  return value
+}
+function healthy(sampled, purpose) {
+  if (!sampled || sampled.case !== purpose || !sampled.sameContext || !sampled.alive || String(sampled.currentId) !== String(configuredCases[purpose].audioId)
+    || sampled.recovered || sampled.recovering || (sampled.eventCounts.error || 0) > 0 || (sampled.eventCounts.stop || 0) > 0
+    || (sampled.eventCounts.ended || 0) > 0 || !Number.isFinite(sampled.native.currentTime) || sampled.native.currentTime < 0 || sampled.native.currentTime > 1200) throw Error(purpose + '原始播放实例/正常播放条件变化')
+  return sampled
+}
+async function observe(purpose, audioId) {
+  await until(() => mini.evaluate(id => {
+    const c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')
+    return !!c?._context && String(c.data.currentId) === id
+  }, String(audioId)), Boolean)
+  check('只附加被动原生观察器 ' + purpose, await mini.evaluate(({ purpose, audioId }) => {
+    const c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio'), x = c._context
+    if (!x || String(c.data.currentId) !== audioId) return false
+    const m = { component: c, context: x, case: purpose, events: [], eventCounts: {}, lastTime: 0 }
+    getApp().globalData.__tc31Android = m
+    const event = (type, extra = {}) => {
+      m.eventCounts[type] = (m.eventCounts[type] || 0) + 1
+      if (m.events.length < 256) m.events.push({ type, at: Date.now(), ...extra })
+    }
+    for (const [method, type] of [['onPlay', 'play'], ['onPause', 'pause'], ['onStop', 'stop'], ['onEnded', 'ended'], ['onSeeking', 'seeking'], ['onSeeked', 'seeked']]) {
+      if (typeof x[method] === 'function') x[method](() => event(type))
+    }
+    x.onError(error => event('error', { errCode: error.errCode }))
+    x.onTimeUpdate(() => { if (Date.now() - m.lastTime >= 10000) { m.lastTime = Date.now(); event('time', { currentTime: x.currentTime }) } })
+    return true
+  }, { purpose, audioId: String(audioId) }))
+  currentCase = purpose
+}
+async function shot(label) {
+  const filename = `M6_TC31_Android_${label}_${cfg.runId}.png`
+  const temporary = path.join(cfg.privateDirectory, crypto.randomUUID() + '.png')
+  try {
+    await mini.screenshot({ path: temporary })
+    const bytes = fs.readFileSync(temporary)
+    fs.copyFileSync(temporary, path.join(root, '验收记录', filename), fs.constants.COPYFILE_EXCL)
+    fs.unlinkSync(temporary)
+    report.screenshots.push({ file: filename, sha256: sha(bytes), at: new Date().toISOString() })
+  } catch (error) {
+    report.visualEvidenceComplete = false
+    report.screenshotFailures.push({ label, ...safeError(error) })
+  }
+  save()
+}
+async function mount(purpose, cases) {
+  const before = lists(await trace()).length
+  page = await mini.reLaunch('/pages/verification-audio/index')
+  component = await until(() => page.$('#tc31-audio'), Boolean)
+  check('登记本次挂载组件所有权 ' + purpose, await mini.evaluate(() => {
+    const c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')
+    if (!c) return false
+    getApp().globalData.__tc31AndroidOwner = c; return true
+  }))
+  currentCase = purpose
+  const data = await until(() => component.data(), d => !d.loading && d.audios?.length === 3)
+  check('新挂载读取当轮三条真实20分钟音轨 ' + purpose, data.audios.every(a => a.durationSeconds === 1200)
+    && data.audios.map(a => String(a.id)).join(',') === ['A', 'B', 'C'].map(k => String(cases[k].audioId)).join(','))
+  const response = await until(async () => lists(await trace())[before], r => r?.upstreamStatus === 200 && r.mode === 'live' && r.descriptors?.length === 3)
+  await until(trace, n => completeHttp(n, response, 200))
+  check('列表真实完整交付且未注入 ' + purpose, completeHttp(await trace(), response, 200))
+  const descriptor = response.descriptors.find(d => String(d.audioId) === String(cases[purpose].audioId))
+  check('实时原始描述符600秒且来源明确 ' + purpose, descriptor && descriptor.expiresAtEpoch - response.requestAtEpoch >= 598
+    && descriptor.expiresAtEpoch - response.requestAtEpoch <= 602 && !response.injected)
+  return { response, descriptor }
+}
+async function play(purpose, cases) {
+  await (await component.$$('.audio-head'))[['A', 'B', 'C'].indexOf(purpose)].tap()
+  await observe(purpose, cases[purpose].audioId)
+  return until(sample, s => healthy(s, purpose).native.currentTime > 2 && s.native.paused === false)
+}
+async function leaveOwned() {
+  const current = await mini.currentPage()
+  if (current.path !== 'pages/index/index') {
+    check('收尾仍为当前验收页与本轮拥有的播放组件', current.path === 'pages/verification-audio/index' && await mini.evaluate(() => {
+      const owner = getApp().globalData.__tc31AndroidOwner
+      if (!owner || owner !== getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')) return false
+      const m = { component: owner, context: owner._context, stops: 0 }; getApp().globalData.__tc31AndroidCleanup = m
+      if (m.context) m.context.onStop(() => { m.stops += 1 })
+      return true
+    }))
+    await (await current.$('#leave-audio')).tap()
+    await until(() => mini.currentPage(), p => p?.path === 'pages/index/index')
+  }
+  const read = () => mini.evaluate(() => {
+    const m = getApp().globalData.__tc31AndroidCleanup
+    if (!m) return null
+    return { at: Date.now(), alive: m.component._alive, contextNull: m.component._context === null,
+      hadContext: !!m.context, paused: m.context ? m.context.paused : null,
+      currentTime: m.context ? m.context.currentTime : null, stops: m.stops }
+  })
+  await until(read, s => s && !s.alive && s.contextNull && (!s.hadContext || s.paused))
+  await sleep(1500); const later = await read()
+  report.cleanupSamples = report.cleanupSamples || []; report.cleanupSamples.push(later)
+  check('真实离页停止播放并释放引用 ' + currentCase, !later.alive && later.contextNull
+    && (!later.hadContext || later.paused && later.currentTime === 0 && later.stops > 0))
+}
+async function main() {
+  fs.writeFileSync(output, JSON.stringify(report, null, 2), { flag: 'wx' }); owned = true
+  const n0 = await trace(), cases = n0.longCases; configuredCases = cases
+  check('读取前明确隔离会话键与非空合成凭据', cfg.projects.TC31.storageKey === `tourism-demo-session-${cfg.runId}-TC31`
+    && typeof cfg.fixture?.sessions?.[0]?.token === 'string' && cfg.fixture.sessions[0].token.length > 0)
+  check('独立Android共享带宽网络场景明确', n0.runId === cfg.runId && n0.androidBandwidth?.mode === 'fixed_per_run_shared_token_bucket'
+    && n0.androidBandwidth.burstBoundBytes === 8192 && n0.androidBandwidth.signaturesModified === false
+    && n0.androidBandwidth.nativeCallbacksModified === false && n0.androidBandwidth.explicitTransportTruncation === false
+    && n0.androidBandwidth.phase === 'ANDROID_SHARED_FIXED_' + cfg.runId
+    && n0.androidBandwidth.rateBytesPerSecond === Math.ceil(n0.media.bytes / 1200 * 1.2)
+    && ['A', 'B', 'C'].every(k => cases[k]?.durationSeconds === 1200 && cases[k].fileBytes === n0.media.bytes))
+  console.log(JSON.stringify({ phase: 'connecting-official-sdk', runId: cfg.runId, at: new Date().toISOString() }))
+  mini = await automator.connect({ wsEndpoint: 'ws://127.0.0.1:19449' })
+  const waitingSince = new Date().toISOString()
+  let connectionPhase = 'checking-device-platform', info
+  const heartbeat = setInterval(() => console.log(JSON.stringify({ phase: connectionPhase, runId: cfg.runId,
+    waitingSince, at: new Date().toISOString() })), 15000)
+  try {
+    info = await deadline(mini.systemInfo(), 30000, 'systemInfo')
+    if (String(info.platform).toLowerCase() !== 'android') {
+      connectionPhase = 'waiting-physical-android'
+      console.log(JSON.stringify({ phase: connectionPhase, runId: cfg.runId, waitingSince, at: new Date().toISOString() }))
+      await deadline(mini.remote(true), 120000, 'remote Android connection')
+      connectionPhase = 'checking-connected-device-platform'
+      info = await deadline(mini.systemInfo(), 30000, 'systemInfo')
+    }
+  } finally { clearInterval(heartbeat) }
+  const actual = await mini.evaluate(() => ({ apiBase: getApp().globalData.apiBase, runId: getApp().globalData.verificationRunId }))
+  check('实际Android平台API和编译运行号三门槛', String(info.platform).toLowerCase() === 'android'
+    && actual.apiBase === 'http://127.0.0.1:18098/api/v1' && actual.runId === cfg.runId)
+  verified = true
+  report.device = Object.fromEntries(['platform', 'brand', 'model', 'system', 'version', 'SDKVersion'].map(k => [k, info[k]]))
+  report.bandwidth = n0.androidBandwidth; save()
+  const gate = await mini.reLaunch('/pages/demo/index')
+  await (await gate.$('button[data-index="0"]')).tap()
+  await until(() => mini.currentPage(), p => p?.path === 'pages/index/index')
+  const fixture = await mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey)
+  check('仅本轮合成会话，没有冒充真实微信登录', fixture?.token === cfg.fixture.sessions[0].token)
+  fixtureFingerprint = fingerprint(fixture)
+
+  check('A与B之前无任何媒体请求，包括HEAD', mediaAll(await trace(), 'A').length === 0 && mediaAll(await trace(), 'B').length === 0)
+  const a = await mount('A', cases), initialA = await play('A', cases), aPlayWall = Date.now()
+  await sleep(25000); const laterA = healthy(await sample(), 'A'), aNetwork = await trace()
+  const aRequest = media(aNetwork, 'A')[0], aWallSeconds = (Date.now() - aPlayWall) / 1000
+  const recordedABytes = aNetwork.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').flatMap(e => e.handoffs).reduce((sum, h) => sum + h.bytes, 0)
+  const aUnrecordedAllowance = Math.ceil(aNetwork.androidBandwidth.rateBytesPerSecond * 3) + aNetwork.androidBandwidth.burstBoundBytes
+  check('限速前置自然连续推进且整文件尚未完整传输', Math.abs(laterA.native.currentTime - initialA.native.currentTime - aWallSeconds) <= 4
+    && !laterA.native.paused && (laterA.eventCounts.pause || 0) === (initialA.eventCounts.pause || 0)
+    && (laterA.eventCounts.seeking || 0) === (initialA.eventCounts.seeking || 0)
+    && Number.isFinite(laterA.native.buffered) && laterA.native.buffered >= laterA.native.currentTime && laterA.native.buffered < 1070
+    && aRequest?.signedPathSha256 === a.descriptor.signedPathSha256 && aRequest.requestAtEpoch < aRequest.expiresAtEpoch
+    && recordedABytes + aUnrecordedAllowance < cases.A.fileBytes,
+    { first: initialA.native, second: laterA.native, recordedABytes, aUnrecordedAllowance, aWallSeconds })
+  const aSeekIssuedAtEpoch = Date.now() / 1000
+  await (await component.$('slider')).trigger('change', { value: 90 })
+  const aFar = await until(sample, s => healthy(s, 'A') && boundedTarget(s, 'A', 1080))
+  const aFarWall = Date.now()
+  await sleep(3500); const aFarLater = healthy(await sample(), 'A'), afterA = await trace()
+  const farA = media(afterA, 'A').find(e => e.requestAtEpoch >= aSeekIssuedAtEpoch && e.upstreamStatus === 206
+    && e.signedPathSha256 === a.descriptor.signedPathSha256 && e.requestAtEpoch < e.expiresAtEpoch
+    && rangeStart(e.range) > 0 && contentGeometry(e, cases.A.fileBytes)?.start === rangeStart(e.range)
+    && deliveredOffset(afterA, e, rangeStart(e.range)))
+  check('有效期拖动原生206实际交付请求偏移并在目标附近推进', farA && aFarLater.native.currentTime > aFar.native.currentTime + 2
+    && aFarLater.native.currentTime <= aFar.native.currentTime + (Date.now() - aFarWall) / 1000 + 2
+    && boundedTarget(aFarLater, 'A', 1080) && Math.abs(aFarLater.displayed - aFarLater.native.currentTime) <= 2,
+    { request: farA, aSeekIssuedAtEpoch, first: aFar.native, second: aFarLater.native })
+  await shot('有效期内Range拖动'); await leaveOwned()
+  const aDrained = await drainedEvidence(farA), aProof = uncachedOffsetProof(aDrained, farA)
+  check('排空后ABC完整证据确认A目标偏移之前未交付', aProof.passed, aProof)
+  await until(trace, n => mediaAll(n, 'A').every(request => requestEnd(n, request)), 45000)
+  const quietA = await trace(), aIds = mediaAll(quietA, 'A').map(e => e.requestId).sort()
+  const handoffCountA = quietA.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').length
+  await sleep(2500)
+  const afterQuiet = await trace(), closedA = mediaAll(afterQuiet, 'A').map(request => requestEnd(afterQuiet, request))
+  check('A全部GET集合终态且观察2.5秒不再传输', JSON.stringify(mediaAll(afterQuiet, 'A').map(e => e.requestId).sort()) === JSON.stringify(aIds)
+    && closedA.every(e => e && !e.stopRequested && !e.stopTruncated)
+    && requestEnd(afterQuiet, farA)?.downstreamStatus === 206 && deliveredOffset(afterQuiet, farA, rangeStart(farA.range))
+    && afterQuiet.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').length === handoffCountA, closedA)
+  report.streamingPreflightPassed = true
+
+  check('B自然轮尚无媒体请求，包括HEAD', mediaAll(await trace(), 'B').length === 0)
+  const b = await mount('B', cases), started = await play('B', cases)
+  const firstB = await until(async () => media(await trace(), 'B')[0], Boolean)
+  check('B首次请求逐字对应本次实时原描述符', firstB.signedPathSha256 === b.descriptor.signedPathSha256
+    && firstB.expiresAtEpoch === b.descriptor.expiresAtEpoch && firstB.requestAtEpoch < firstB.expiresAtEpoch && [200, 206].includes(firstB.upstreamStatus)
+    && contentGeometry(firstB, cases.B.fileBytes) !== null)
+  await until(trace, n => n.events.some(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === firstB.requestId && e.handoffs.some(h => h.bytes > 0)))
+  const wallStart = Date.now(), monotonicStart = process.hrtime.bigint(), baselineCounts = { ...started.eventCounts }
+  let previousNative = started.native.currentTime, previousElapsed = 0
+  while (true) {
+    const s = healthy(await sample(), 'B'), elapsed = Number(process.hrtime.bigint() - monotonicStart) / 1e9
+    if (s.native.paused || Math.abs(s.native.currentTime - started.native.currentTime - elapsed) > 5
+      || s.native.currentTime - previousNative > elapsed - previousElapsed + 2
+      || s.native.currentTime - previousNative < Math.max(0, (elapsed - previousElapsed) * .65 - 2)
+      || ['pause', 'seeking', 'seeked', 'stop', 'ended', 'error'].some(k => (s.eventCounts[k] || 0) !== (baselineCounts[k] || 0))) throw Error('自然等待中的进度不连续或发生未授权跳转/暂停')
+    previousNative = s.native.currentTime; previousElapsed = elapsed
+    console.log(JSON.stringify({ phase: 'android-natural-wait', nativeSeconds: s.native.currentTime, elapsedSeconds: Math.round(elapsed), expiryInSeconds: Math.ceil(firstB.expiresAtEpoch - Date.now() / 1000) }))
+    if (s.native.currentTime > 603 && elapsed > 600 && Date.now() / 1000 > firstB.expiresAtEpoch + 2) break
+    if (elapsed > 780) throw Error('Android自然长播780秒内未达门槛')
+    await sleep(10000)
+  }
+  const before = healthy(await sample(), 'B')
+  report.naturalWait = { wallStart, wallEnd: Date.now(), monotonicElapsedSeconds: Number(process.hrtime.bigint() - monotonicStart) / 1e9,
+    originalDescriptor: b.descriptor, firstRequest: firstB, initialNative: started.native, native: before.native }
+  check('同一B实例原签名自然过期且未缓冲到19分钟', before.native.currentTime > 603 && report.naturalWait.monotonicElapsedSeconds > 600
+    && Number.isFinite(before.native.buffered) && before.native.buffered >= before.native.currentTime && before.native.buffered < 1130
+    && Date.now() / 1000 > b.descriptor.expiresAtEpoch)
+  await shot('自然到期拖动前')
+  const immediatelyBeforeSeek = healthy(await sample(), 'B'), beforeNetwork = await trace()
+  const seekIssuedAtEpoch = Date.now() / 1000, beforeLists = lists(beforeNetwork).length, beforeBCount = media(beforeNetwork, 'B').length
+  check('截图之后仍未缓冲到目标，记录真实拖动发出时间', Number.isFinite(immediatelyBeforeSeek.native.buffered)
+    && immediatelyBeforeSeek.native.buffered >= immediatelyBeforeSeek.native.currentTime && immediatelyBeforeSeek.native.buffered < 1130)
+  report.seekIssuedAtEpoch = seekIssuedAtEpoch; report.nativeBeforeSeek = immediatelyBeforeSeek.native; save()
+  await (await component.$('slider')).trigger('change', { value: 95 })
+  const restored = await until(sample, s => boundedTarget(s, 'B', 1140) && s.recovered && s.notice === '已恢复播放', 90000)
+  const restoredAt = Date.now()
+  await sleep(3500); const later = await sample(), after = await trace()
+  const old = media(after, 'B').slice(beforeBCount).find(e => e.upstreamStatus === 401 && e.code === 'MEDIA_LINK_EXPIRED'
+    && e.signedPathSha256 === b.descriptor.signedPathSha256 && e.requestAtEpoch > e.expiresAtEpoch
+    && e.requestAtEpoch >= seekIssuedAtEpoch && rangeStart(e.range) > 0)
+  const freshList = lists(after).at(-1)
+  const freshDescriptor = freshList?.descriptors?.find(d => String(d.audioId) === String(cases.B.audioId))
+  const fresh = media(after, 'B').find(e => e.upstreamStatus === 206 && rangeStart(e.range) > 0 && old && freshList
+    && old.requestAtEpoch < freshList.requestAtEpoch && freshList.requestAtEpoch < e.requestAtEpoch
+    && old.monotonic < freshList.monotonic && freshList.monotonic < e.monotonic
+    && contentGeometry(e, cases.B.fileBytes)?.start === rangeStart(e.range)
+    && contentGeometry(e, cases.B.fileBytes)?.start <= rangeStart(old.range) && contentGeometry(e, cases.B.fileBytes)?.end >= rangeStart(old.range)
+    && e.expiresAtEpoch > old.expiresAtEpoch && e.signedPathSha256 !== old.signedPathSha256
+    && e.signedPathSha256 === freshDescriptor?.signedPathSha256 && !e.injected)
+  const freshBytesObserved = fresh && deliveredOffset(after, fresh, rangeStart(old?.range))
+  check('同一已播放B音流未缓存Range取得原签名真实401', old && !old.injected && old.expiresAtEpoch === b.descriptor.expiresAtEpoch && completeHttp(after, old, 401),
+    { request: old, completedResponse: requestEnd(after, old), nativeBufferedBeforeSeek: immediatelyBeforeSeek.native.buffered })
+  check('一次实时取链后新Range206同原生context恢复19分钟目标并推进', fresh && freshBytesObserved && completeHttp(after, freshList, 200) && freshList.mode === 'live' && !freshList.injected && lists(after).length === beforeLists + 1 && lists(after).at(-1).mode === 'live'
+    && lists(after).at(-1).upstreamStatus === 200 && later.sameContext && later.alive && !later.native.paused
+    && later.native.currentTime > restored.native.currentTime + 2 && boundedTarget(later, 'B', 1140) && later.native.currentTime <= restored.native.currentTime + (Date.now() - restoredAt) / 1000 + 2
+    && Math.abs(later.displayed - later.native.currentTime) <= 2 && later.events.some(e => e.type === 'error')
+    && (later.eventCounts.seeked || 0) <= 32, { freshRequest: fresh, first: restored.native, second: later.native, eventCounts: later.eventCounts })
+  await shot('自然过期Range恢复目标')
+  check('媒体401未清理本轮业务会话', fixtureFingerprint === fingerprint(await mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey)))
+  await leaveOwned()
+  await until(trace, n => !!requestEnd(n, fresh), 45000)
+  const bDrained = await drainedEvidence(old), finalBProof = uncachedOffsetProof(bDrained, old)
+  check('离页排空后全ABC前序写入仍未覆盖B目标偏移', finalBProof.passed, finalBProof)
+  check('B原始首次GET确已下发音频字节', requestEnd(bDrained, firstB)?.downstreamStatus === firstB.upstreamStatus
+    && bDrained.events.some(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === firstB.requestId && e.handoffs.some(h => h.bytes > 0)))
+  check('恢复206终态确认目标字节实际交付', requestEnd(bDrained, fresh)?.downstreamStatus === 206
+    && deliveredOffset(bDrained, fresh, rangeStart(old.range)))
+  report.strictRangeScenarioPassed = true
+  await shot('离页已停止')
+  report.complete = true
+}
+main().catch(error => { report.failure = safeError(error) }).finally(async () => {
+  if (mini) {
+    try {
+      if (verified && currentCase) {
+        const owner = await mini.evaluate(() => {
+          const c = getApp().globalData.__tc31AndroidOwner
+          return c ? { alive: c._alive, contextNull: c._context === null } : null
+        })
+        if (!owner || owner.alive || !owner.contextNull) await leaveOwned()
+        check('结束时本轮合成会话保持', fixtureFingerprint === fingerprint(await mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey)))
+      }
+    } catch (error) { report.finalizationFailure = safeError(error); report.complete = false }
+    finally { try { await mini.disconnect(); report.sdkDisconnected = true } catch (error) { report.finalizationFailure = safeError(error); report.complete = false } }
+  }
+  report.visualEvidenceComplete = report.screenshots.length === 4 && report.screenshotFailures.length === 0
+  report.finishedAt = new Date().toISOString(); save()
+  console.log(JSON.stringify({ complete: report.complete, strictRangeScenarioPassed: report.strictRangeScenarioPassed,
+    backgroundAccepted: false, report: path.basename(output), failure: report.failure?.message }))
+  process.exitCode = report.complete ? 0 : 1
+})
