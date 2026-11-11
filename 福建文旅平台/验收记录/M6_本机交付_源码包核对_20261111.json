@@ -1,0 +1,33 @@
+{
+  "complete": true,
+  "createdAt": "2026-11-11T23:43:47.238027+08:00",
+  "scope": "Local exact published source/docs ZIP; no build or business test executed",
+  "localSourceCommit": "c50ea9f97b3842f9146f39390c04d994c8663c39",
+  "githubRemoteCommit": "858b9f0d902ed3e57c0c03f604e512a63fa18a6c",
+  "githubTree": "b499b13fc05e7b911079423cf801102c37edb50f",
+  "archivePath": "C:\\毕业设计\\福建文旅平台\\.local\\delivery\\source-c50ea9f-20261111\\福建文旅平台_源码与开发文档_c50ea9f_20261111.zip",
+  "archiveSha256": "b8cd5eef15fc7dd4418ebe03e0fbc3d9135a9a2865e49cc7516e8f6b827e9920",
+  "archiveSizeBytes": 30637948,
+  "sourceManifestPath": "C:\\毕业设计\\福建文旅平台\\.local\\delivery\\source-c50ea9f-20261111\\source-manifest.json",
+  "sourceManifestSha256": "aa92117bbb4e7cc145197aa3c21b39b11d762f2417aa9447dabd77c45aad0a69",
+  "checks": {
+    "authoritativeTreeNotTruncated": true,
+    "exactPublicationFileCount": 1526,
+    "pathsModesAndGitBlobShaMatched": 1526,
+    "sourceFromCommittedGitBlobs": 1523,
+    "explicitPublicationOnlyOverrides": 3,
+    "zipCrcPassed": true,
+    "zipReadbackPathModeBlobSha256AndSizeMatched": 1526,
+    "privateRuntimeConfigsDatabaseAndUserMediaExcluded": true,
+    "worktreeAndGitUnchangedByPackaging": true,
+    "buildExecuted": false,
+    "businessAcceptanceExecuted": false
+  },
+  "externalPending": [
+    "strict TC31 same-stream naturally expired uncached Range recovery",
+    "phone background lifecycle",
+    "GPS and complete Android/iOS",
+    "TC44 first-use human evidence"
+  ],
+  "paper": "deferred by user; M6 remains incomplete"
+}

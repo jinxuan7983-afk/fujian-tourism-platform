@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-11T23:43:16.076157+08:00",
+  "runId": "20261111T234316+0800-32e06c22",
+  "complete": true,
+  "scope": "Current actual local project batch backup and read-only verify; not a new restore exercise or phone acceptance.",
+  "sourceCommit": "c50ea9f97b3842f9146f39390c04d994c8663c39",
+  "driverSha256": "f90dd8d3827ef880dd5fe744fc8b94c29069e67bead4812b7b193c05ad8b5343",
+  "toolSha256": "b8070049ab06a9bd357f5cc51a50205d40761d28626d8e9cb5bbf2c980a63ca8",
+  "checks": [
+    {
+      "name": "main backend and admin healthy before backup",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "current batch backup and verify completed",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "mediaFiles": 106,
+        "contacts": 0
+      }
+    },
+    {
+      "name": "backup carries the current exact database, media and four configs",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "main backend and admin restored after backup",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "main database media configs and stable JAR unchanged",
+      "passed": true,
+      "evidence": {
+        "tables": 27,
+        "mediaFiles": 106,
+        "configs": 4,
+        "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "script": "Stop-Project.ps1",
+      "exitCode": 0,
+      "logSha256": "ede3a0fc8560919b7c2a21db7337aa5cadb10e7ad822404479f7a8df85e26727"
+    },
+    {
+      "script": "Start-Database.ps1",
+      "exitCode": 0,
+      "logSha256": "a8dde77974140cc2fb9ae0cabcbfae3e7790875bfbb0334a0dac4957bc901f29"
+    },
+    {
+      "script": "Start-Project.ps1",
+      "exitCode": 0,
+      "logSha256": "4bc9d0a03bc77845a24f6d2abcbeb2e0e774f2429ac65c5ae39e8651059c0a27"
+    }
+  ],
+  "backupRelativePath": ".local/backup/local-delivery-20261111T234316+0800-32e06c22",
+  "manifestSha256": "28f2ae35858057df007524f434811266c0af5abd13b3bfc67540c4639ddb0f49",
+  "payloadFiles": 111,
+  "bodyPassed": true,
+  "finishedAt": "2026-11-11T23:44:05.285275+08:00"
+}

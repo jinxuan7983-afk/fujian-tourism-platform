@@ -57,3 +57,5 @@ M6_页面JSON* -text whitespace=cr-at-eol
 M6_导览地图* -text whitespace=cr-at-eol
 M6_导览地图*.txt -text -whitespace
 脚本快照/导览地图点击_20261111/*.ps1 -text whitespace=cr-at-eol
+M6_本机交付* -text whitespace=cr-at-eol
+脚本快照/本机交付_20261111/*.py -text whitespace=cr-at-eol

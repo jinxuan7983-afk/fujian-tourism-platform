@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-11T23:54:31.600880+08:00",
+  "complete": true,
+  "scope": "Current Windows DevTools stale automation-object log recovery and mouse map interaction; not a vendor patch or phone acceptance.",
+  "sourceOfObservedError": {
+    "operation": "automation_page_action callMethod during prior native attempt",
+    "failedAttempt": "M6_导览地图视野_原生_20261111T232600+0800.json",
+    "beforeConsoleExactlyMatchesPreviousRecordedConsole": true,
+    "methodAdapterAlreadyCommitted": "tests/map_viewport_native.ps1 Call uses current getCurrentPages instance and a method whitelist"
+  },
+  "recovery": {
+    "simulatorRecompiled": true,
+    "actualHomePageAfterCompileObserved": true,
+    "returnedToMapThroughPhysicalTabClick": true,
+    "page": {
+      "pageId": 14,
+      "path": "pages/map/index",
+      "query": {},
+      "route": "/pages/map/index",
+      "title": "山海闽行"
+    },
+    "physicalMapClickOrigin": {
+      "latitude": 27.05440510914848,
+      "longitude": 118.60873401429217
+    },
+    "finalCliErrorBuffer": "",
+    "visibleConsoleHadNoRedErrorCounter": true,
+    "screenshot": "M6_导览地图_旧调试引用恢复_20261111.jpg",
+    "screenshotSha256": "fd9d9bf5ed93d2e33624a18dd2aafcb1046f4d684f7a7df00a1082e1d3195d24"
+  },
+  "preservedAutomationFailure": {
+    "operation": "automation_evaluate immediately after compile",
+    "result": "timeout waiting for automator response",
+    "notCountedAsPassed": true,
+    "followup": "Observed actual home page, selected map tab and verified real map click instead of treating stale page metadata as success."
+  },
+  "businessCodeChanged": false,
+  "doesNotProve": [
+    "Every external automation client is fixed.",
+    "All future renderer errors are impossible."
+  ]
+}
