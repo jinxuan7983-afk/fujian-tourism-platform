@@ -1,0 +1,72 @@
+{
+  "at": "2026-11-11",
+  "scope": "Windows devtools map fix only; no physical Android/iOS, GPS, padding or strict TC31 acceptance",
+  "complete": true,
+  "reviewer": {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "independentTests": {
+      "total": 79,
+      "passed": 79,
+      "failed": 0
+    }
+  },
+  "codeFindings": [],
+  "reviewConclusion": "限定修复可接受；原命令身份与序列保护不复活旧视野；原生中心/缩放与路线范围已验。",
+  "native": {
+    "report": "M6_导览地图视野_原生_20261111T232624+0800.json",
+    "sha256": "198cd4a1e4793aaad20a6bdb7a19cac47cefc1580c6b68493c5505a6bc1fab53",
+    "actualProcessExitCode": 0,
+    "checks": 14,
+    "sourceHashesMatch": true,
+    "screenshotHashesMatch": true
+  },
+  "visualReview": {
+    "reviewedBy": [
+      "Codex root",
+      "gpt-6-astra"
+    ],
+    "files": [
+      {
+        "sha256": "c04bfde0754292304addb00e5c7a903b3aabaafd3204cd60aa0ae386641c5283",
+        "file": "M6_导览地图_全部景点_20261111T232624+0800.jpg"
+      },
+      {
+        "sha256": "b605b7935a4a4065accb2bf30b7bb2e34f1a43e27c639777a5f1c691c3e767c3",
+        "file": "M6_导览地图_路线全程_20261111T232624+0800.jpg"
+      }
+    ],
+    "result": "全部景点和全程路线可见，起终点标记完整；不据此验收真机padding。"
+  },
+  "baselineCounterexamples": {
+    "source": "d146236",
+    "total": 47,
+    "passed": 43,
+    "failed": 4,
+    "fixture": "VM fs overlay, no production file replacement",
+    "log": "M6_导览地图_修前反例_20261111.txt"
+  },
+  "mouseSupplement": {
+    "operator": "Codex via @oai/sky",
+    "action": "observed map window mouse click at (377,365)",
+    "origin": {
+      "latitude": 27.054405109148455,
+      "longitude": 118.60873401429217
+    },
+    "isPhysicalPhoneGps": false,
+    "screenshot": "M6_导览地图_鼠标实点_20261111.jpg",
+    "sha256": "75964456a101abd85296135bf7fbebe96b935ca2a707e435451a50032d10891a",
+    "observation": "起点和视野实际更新；CLI错误缓冲与之前旧objectId诊断相同，未新增lat异常。"
+  },
+  "preservation": {
+    "unrelatedFilesUnchanged": 49,
+    "jarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "backendRebuilt": false,
+    "schemaOrBusinessWritesPerformed": false
+  },
+  "limitations": [
+    "No captured pre-fix native lat reproduction; root cause is source/stack inference.",
+    "CLI error buffer does not guarantee coverage of every render-layer log.",
+    "Earlier failed reports remain complete=false and have matching driver snapshots."
+  ]
+}

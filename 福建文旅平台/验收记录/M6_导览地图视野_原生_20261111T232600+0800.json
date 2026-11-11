@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-11T23:26:00.3207137+08:00",
+  "runId": "20261111T232600+0800",
+  "complete": false,
+  "scope": "Windows simulator; native map and real local route service; coordinate events use automation trigger, not physical map gestures. CLI console observation does not guarantee capture of every render-layer error. No phone or padding acceptance.",
+  "sources": {
+    "miniprogram/pages/map/index.js": "361ea00b893a109d07c6a3457cb18ce89ad4888c7923bffe32a9ed430e9e593c",
+    "miniprogram/pages/map/index.wxml": "df7333b7ecd06f79309d65288db49b4d0d86a2f236077afa6d9b7da4f63633f1",
+    "miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "tests/map_viewport_native.ps1": "437f289d6984a8993edc0c9f6d1d70eb12a46eb421224362bb8873af460a5aa3"
+  },
+  "checks": [
+    {
+      "name": "live map has valid loaded spots",
+      "passed": true,
+      "evidence": {
+        "spots": 11
+      }
+    }
+  ],
+  "screenshots": [],
+  "runtime": {
+    "SDKVersion": "3.17.4",
+    "platform": "devtools",
+    "version": "8.0.5",
+    "system": "iOS 10.0.1",
+    "model": "iPhone 12/13 (Pro)"
+  },
+  "consoleBefore": "",
+  "failure": "automation_page_action failed: No context found for objectId 2"
+}

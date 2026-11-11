@@ -88,3 +88,4 @@ tc31_android_runtime.py -text whitespace=cr-at-eol
 tc31_android_ui.cjs -text whitespace=cr-at-eol
 tc31-android-evidence.test.cjs -text whitespace=cr-at-eol
 test_tc31_android_bandwidth.py -text whitespace=cr-at-eol
+map_viewport_native.ps1 -text whitespace=cr-at-eol

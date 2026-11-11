@@ -36,7 +36,23 @@ const plain = value => JSON.parse(JSON.stringify(value))
 function harness() {
   let definition
   let responder = async url => url.startsWith('/map/spots') ? { items: structuredClone(spots) } : route()
-  const requests = [], toasts = [], locationJobs = [], fitCalls = [], contexts = [], ticks = []
+  const requests = [], toasts = [], locationJobs = [], fitCalls = [], contexts = [], ticks = [], nativeFitCalls = []
+  const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
+  const mapTag = template.match(/<map\b(?:[^>"']|"[^"]*"|'[^']*')*>/)[0]
+  const includeBinding = mapTag.match(/\binclude-points="([^"]*)"/)
+  let lastBoundPoints = Symbol('not rendered')
+  // Observe the actual WXML boundary as well as MapContext calls. This models
+  // property changes only; it does not emulate Tencent's native map renderer.
+  const renderMap = data => {
+    if (!includeBinding) return
+    const expression = includeBinding[1].match(/^\{\{([\s\S]*)\}\}$/)
+    const points = expression ? vm.runInNewContext(expression[1], plain(data)) : includeBinding[1]
+    const serialized = JSON.stringify(points)
+    if (serialized !== lastBoundPoints) {
+      lastBoundPoints = serialized
+      nativeFitCalls.push({ source: 'attribute', points: points === undefined ? undefined : plain(points) })
+    }
+  }
   const app = { globalData: { mapTargetId: '' } }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.js'), 'utf8'), {
     require: name => name.endsWith('/map') ? maps : {
@@ -48,17 +64,21 @@ function harness() {
       nextTick: callback => ticks.push(callback),
       createMapContext: (id, owner) => {
         contexts.push({ id, owner })
-        return { includePoints: value => fitCalls.push(plain(value)) }
+        return { includePoints: value => {
+          fitCalls.push(plain(value))
+          nativeFitCalls.push({ source: 'context', ...plain(value) })
+        } }
       },
       navigateTo() {}, openLocation() {}, setClipboardData() {}
     }
   })
   const page = {
     ...definition, data: structuredClone(definition.data),
-    setData(value, callback) { Object.assign(this.data, value); callback?.() }
+    setData(value, callback) { Object.assign(this.data, value); renderMap(this.data); callback?.() }
   }
+  renderMap(page.data)
   return {
-    page, requests, toasts, locationJobs, fitCalls, contexts,
+    page, requests, toasts, locationJobs, fitCalls, contexts, nativeFitCalls,
     respond: value => { responder = value },
     runTicks() { while (ticks.length) ticks.shift()() }
   }
@@ -104,6 +124,101 @@ function buttonView(page, handler) {
     .replace(/<[^>]*>/g, '').trim()
   return { visible: condition === undefined || Boolean(condition), disabled: Boolean(binding('disabled')), text }
 }
+
+test('地图渲染边界在初次选点、清除和路线重置时不收到空适配命令', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan(); h.runTicks()
+  h.page.changeMode(modeEvent('DRIVING'))
+  h.page.startPickOrigin(); h.page.pickOrigin(tap({ latitude: 26.12, longitude: 119.32 }))
+  h.page.clearOrigin(); h.page.clearTarget()
+  assert.ok(h.nativeFitCalls.length > 0, '实际经过地图视野适配入口')
+  for (const command of h.nativeFitCalls) {
+    assert.ok(Array.isArray(command.points) && command.points.length > 0,
+      command.source + ' 不应把空坐标集合交给原生地图计算边界')
+    for (const point of command.points) {
+      assert.equal(typeof point.latitude, 'number')
+      assert.equal(typeof point.longitude, 'number')
+      assert.ok(maps.validCoordinate(point.latitude, point.longitude))
+    }
+  }
+})
+
+test('从景点聚焦切回全部景点时只发送一次原生适配命令', async () => {
+  const h = await ready()
+  h.page.focusSpot('102'); h.runTicks()
+  h.nativeFitCalls.length = 0
+  h.page.fitSpots(); h.runTicks()
+  assert.equal(h.nativeFitCalls.length, 1, '属性绑定与 MapContext 不应重复控制同一次视野适配')
+  assert.deepEqual(bounds(h.nativeFitCalls[0].points), bounds(spots))
+})
+
+test('景点列表先于地图就绪时保留适配需求，就绪后只执行一次', async () => {
+  const h = harness()
+  h.page.onLoad(); h.page.onShow()
+  await flush(); h.runTicks()
+  assert.equal(h.page.data.loading, false)
+  assert.equal(h.fitCalls.length, 0)
+  h.page.onReady(); h.runTicks()
+  assert.equal(h.fitCalls.length, 1)
+  assert.deepEqual(bounds(h.fitCalls[0].points), bounds(spots))
+  h.page.onShow(); h.runTicks(); h.runTicks()
+  assert.equal(h.fitCalls.length, 1, '后续显示和时间片不应重复消费已完成适配')
+})
+
+test('地图就绪前多次列表更新只适配最新景点范围', async () => {
+  const h = harness()
+  h.page.onLoad(); h.page.onShow()
+  await flush()
+  const latest = spots.slice(0, 2)
+  h.respond(async () => ({ items: structuredClone(latest) }))
+  await h.page.load(false)
+  h.page.onReady(); h.runTicks()
+  assert.equal(h.fitCalls.length, 1)
+  assert.deepEqual(bounds(h.fitCalls[0].points), bounds(latest))
+})
+
+test('早到的适配在就绪前或已排队后被新操作取消，不能恢复旧视野', async t => {
+  const actions = {
+    focus: page => page.backToSpot(),
+    reset: page => page.changeMode(modeEvent('DRIVING')),
+    hide: page => page.onHide(),
+    hideAndShow: page => { page.onHide(); page.onShow() },
+    startPickOrigin: page => page.startPickOrigin(),
+    unload: page => page.onUnload()
+  }
+  for (const timing of ['beforeReady', 'beforeNextTick']) {
+    for (const [action, perform] of Object.entries(actions)) await t.test(timing + '/' + action, async () => {
+      const h = harness()
+      h.page.onLoad(); h.page.onShow()
+      await flush()
+      assert.equal(h.fitCalls.length, 0)
+      if (timing === 'beforeNextTick') h.page.onReady()
+      perform(h.page)
+      const snapshot = plain(h.page.data)
+      if (timing === 'beforeReady') h.page.onReady()
+      h.runTicks()
+      assert.equal(h.fitCalls.length, 0, '被取消的旧范围不能通过就绪重放或旧时间片复活')
+      assert.deepEqual(plain(h.page.data), snapshot)
+    })
+  }
+})
+
+test('空或无效坐标不调用原生适配，单个有效坐标保持居中与缩放', async () => {
+  const h = await ready()
+  const previous = { latitude: h.page.data.latitude, longitude: h.page.data.longitude, scale: h.page.data.scale }
+  h.page.fitBounds([])
+  h.page.fitBounds([null, undefined, {}, { latitude: NaN, longitude: 119.3 }, { latitude: 26.1, longitude: Infinity }])
+  h.runTicks()
+  assert.equal(h.fitCalls.length, 0)
+  assert.deepEqual({ latitude: h.page.data.latitude, longitude: h.page.data.longitude, scale: h.page.data.scale }, previous)
+  h.page.fitBounds([null, { latitude: '26.123', longitude: '119.456' }, { latitude: -1, longitude: 119.3 }])
+  h.runTicks()
+  assert.equal(h.fitCalls.length, 0)
+  assert.equal(h.page.data.latitude, 26.123)
+  assert.equal(h.page.data.longitude, 119.456)
+  assert.equal(h.page.data.scale, 14)
+})
 
 test('首次地图选点后普通点击保留路线，重选起点需明确进入并支持取消', async () => {
   const h = await ready()

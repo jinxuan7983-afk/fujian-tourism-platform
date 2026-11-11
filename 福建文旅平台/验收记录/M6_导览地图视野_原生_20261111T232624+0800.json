@@ -1,0 +1,156 @@
+{
+  "at": "2026-11-11T23:26:24.0467160+08:00",
+  "runId": "20261111T232624+0800",
+  "complete": true,
+  "scope": "Windows simulator; native map and real local route service; coordinate events use automation trigger, not physical map gestures. CLI console observation does not guarantee capture of every render-layer error. No phone or padding acceptance.",
+  "sources": {
+    "miniprogram/pages/map/index.js": "361ea00b893a109d07c6a3457cb18ce89ad4888c7923bffe32a9ed430e9e593c",
+    "miniprogram/pages/map/index.wxml": "df7333b7ecd06f79309d65288db49b4d0d86a2f236077afa6d9b7da4f63633f1",
+    "miniprogram/utils/map.js": "21f669c5958a3ad64115a27cb7dc10ff25896f0fa5c3320b48250e218079e890",
+    "tests/map_viewport_native.ps1": "3593e39fc61f187c55c1d52f616e4965fa0c1d8211270f9cc5b16e7566d97005"
+  },
+  "checks": [
+    {
+      "name": "live map has valid loaded spots",
+      "passed": true,
+      "evidence": {
+        "spots": 11
+      }
+    },
+    {
+      "name": "native initial overview contains all spots",
+      "passed": true,
+      "evidence": {
+        "errMsg": "getMapRegion:ok",
+        "northeast": {
+          "latitude": 29.682256731985373,
+          "longitude": 123.1232886348896
+        },
+        "southwest": {
+          "latitude": 23.248082895809706,
+          "longitude": 114.0447113651104
+        }
+      }
+    },
+    {
+      "name": "first coordinate event sets origin and valid center",
+      "passed": true,
+      "evidence": {
+        "latitude": 26.081,
+        "longitude": 119.294
+      }
+    },
+    {
+      "name": "native region remains readable after first point",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "explicit reselect updates origin",
+      "passed": true,
+      "evidence": {
+        "latitude": 26.0806,
+        "longitude": 119.2965
+      }
+    },
+    {
+      "name": "ordinary coordinate event preserves confirmed origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "rendered destination chip selects the expected public spot",
+      "passed": true,
+      "evidence": {
+        "name": "福州西湖公园",
+        "id": "2"
+      }
+    },
+    {
+      "name": "real walking route succeeds",
+      "passed": true,
+      "evidence": {
+        "provider": "TENCENT",
+        "points": 141,
+        "error": ""
+      }
+    },
+    {
+      "name": "native route view contains complete route and endpoints",
+      "passed": true,
+      "evidence": {
+        "errMsg": "getMapRegion:ok",
+        "northeast": {
+          "latitude": 26.097847533154972,
+          "longitude": 119.30966200482294
+        },
+        "southwest": {
+          "latitude": 26.075141908371535,
+          "longitude": 119.27775399517691
+        }
+      }
+    },
+    {
+      "name": "single destination focus keeps route and valid center",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "native camera really returns to destination at scale 14",
+      "passed": true,
+      "evidence": [
+        {
+          "errMsg": "getMapCenterLocation:ok",
+          "latitude": 26.090799999999987,
+          "longitude": 119.29100000000005
+        },
+        {
+          "errMsg": "getMapScale:ok",
+          "scale": 14
+        }
+      ]
+    },
+    {
+      "name": "returning to full route restores native bounds",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "clearing endpoints restores browseable overview",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "CLI error buffer contains no lat or exparser errors",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "screenshots": [
+    {
+      "sha256": "c04bfde0754292304addb00e5c7a903b3aabaafd3204cd60aa0ae386641c5283",
+      "file": "M6_导览地图_全部景点_20261111T232624+0800.jpg"
+    },
+    {
+      "sha256": "b605b7935a4a4065accb2bf30b7bb2e34f1a43e27c639777a5f1c691c3e767c3",
+      "file": "M6_导览地图_路线全程_20261111T232624+0800.jpg"
+    }
+  ],
+  "runtime": {
+    "SDKVersion": "3.17.4",
+    "platform": "devtools",
+    "version": "8.0.5",
+    "system": "iOS 10.0.1",
+    "model": "iPhone 12/13 (Pro)"
+  },
+  "consoleBefore": [
+    "[error]",
+    "inspectee Runtime.callFunctionOn error:",
+    "[Error] Error: No context found for objectId 2\n    at Tv.callFunctionOn (<anonymous>:1:507056)\n    at _i.handleCommand (<anonymous>:1:146743)\n    at h.handleCommand (<anonymous>:1:730503)\n    at async _ (<anonymous>:1:750238)\n    at async <anonymous>:1:773790\n    at async Object.r [as cb] (<anonymous>:1:773749)"
+  ],
+  "consoleAfter": [
+    "[error]",
+    "inspectee Runtime.callFunctionOn error:",
+    "[Error] Error: No context found for objectId 2\n    at Tv.callFunctionOn (<anonymous>:1:507056)\n    at _i.handleCommand (<anonymous>:1:146743)\n    at h.handleCommand (<anonymous>:1:730503)\n    at async _ (<anonymous>:1:750238)\n    at async <anonymous>:1:773790\n    at async Object.r [as cb] (<anonymous>:1:773749)"
+  ]
+}

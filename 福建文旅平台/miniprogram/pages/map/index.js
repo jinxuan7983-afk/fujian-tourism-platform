@@ -14,7 +14,7 @@ Page({
     loading: false, planning: false, error: '', listRequestId: ''
   },
   onLoad() { this._alive = true; this._visible = true; this.load(false) },
-  onReady() { this._mapReady = true },
+  onReady() { this._mapReady = true; this.applyPendingFit() },
   onHide() {
     this._visible = false
     this.stopLocationWatch()
@@ -232,13 +232,21 @@ Page({
     if (fitPoints.length === 1) { this.focusView(fitPoints[0], 14); return }
     const viewportSequence = this._viewportSequence = (this._viewportSequence || 0) + 1
     const routeSequence = this._routeSequence
+    // Keep the original command until the map is ready; never revive an old viewport.
+    this._pendingFit = { points: fitPoints, viewportSequence, routeSequence }
     this.setData({ fitPoints })
-    if (!this._mapReady || !this._visible || !wx.createMapContext) return
+    this.applyPendingFit()
+  },
+  applyPendingFit() {
+    const pending = this._pendingFit
+    if (!pending || !this._mapReady || !this._visible || !wx.createMapContext) return
     const apply = () => {
-      if (!this._alive || !this._visible || !this._mapReady || viewportSequence !== this._viewportSequence || routeSequence !== this._routeSequence) return
+      if (this._pendingFit !== pending || !this._alive || !this._visible || !this._mapReady ||
+        pending.viewportSequence !== this._viewportSequence || pending.routeSequence !== this._routeSequence) return
+      this._pendingFit = null
       const context = wx.createMapContext('tour-map', this)
       // Top space includes the selected pin and its always-visible destination callout.
-      if (context && context.includePoints) context.includePoints({ points: fitPoints, padding: [96, 36, 56, 36] })
+      if (context && context.includePoints) context.includePoints({ points: pending.points, padding: [96, 36, 56, 36] })
     }
     if (wx.nextTick) wx.nextTick(apply)
     else apply()

@@ -54,3 +54,6 @@ M6_TC31_末尾事件_修后_20261108.txt -text -whitespace
 M6_GitHub* -text whitespace=cr-at-eol
 M6_GitHub*.txt -text -whitespace
 M6_页面JSON* -text whitespace=cr-at-eol
+M6_导览地图* -text whitespace=cr-at-eol
+M6_导览地图*.txt -text -whitespace
+脚本快照/导览地图点击_20261111/*.ps1 -text whitespace=cr-at-eol

@@ -3,7 +3,7 @@
     <view><text class="eyebrow">山海之间 · 自在出发</text><view class="panel-title">八闽导览</view></view>
     <picker range="{{cities}}" value="{{cityIndex}}" bindchange="changeCity"><view class="city-picker">{{cities[cityIndex]}} ▾</view></picker>
   </view>
-  <map id="tour-map" class="tour-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" markers="{{markers}}" polyline="{{polyline}}" include-points="{{fitPoints}}" show-location="{{false}}" enable-zoom="{{true}}" enable-scroll="{{true}}" bindtap="pickOrigin" bindmarkertap="pickMarker"></map>
+  <map id="tour-map" class="tour-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" enable-zoom="{{true}}" enable-scroll="{{true}}" bindtap="pickOrigin" bindmarkertap="pickMarker"></map>
   <view class="map-panel">
     <view class="map-toolbar">
       <button wx:if="{{pickingOrigin}}" class="tool-button picking" bindtap="cancelPickOrigin">取消选点</button>

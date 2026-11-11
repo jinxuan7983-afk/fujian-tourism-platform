@@ -20,3 +20,7 @@ miniprogram/pages/index/index.json -text whitespace=cr-at-eol
 miniprogram/pages/map/index.json -text whitespace=cr-at-eol
 miniprogram/pages/content/list.json -text whitespace=cr-at-eol
 miniprogram/pages/content/detail.json -text whitespace=cr-at-eol
+
+# Map rendering acceptance binds the exact executed bytes.
+miniprogram/pages/map/index.js -text whitespace=cr-at-eol
+miniprogram/pages/map/index.wxml -text whitespace=cr-at-eol

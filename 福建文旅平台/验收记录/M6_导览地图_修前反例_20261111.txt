@@ -1,0 +1,128 @@
+Historical production injection: d146236 map/index.js and map/index.wxml; workspace source unchanged
+✖ 地图渲染边界在初次选点、清除和路线重置时不收到空适配命令 (16.6577ms)
+✖ 从景点聚焦切回全部景点时只发送一次原生适配命令 (5.8333ms)
+✖ 景点列表先于地图就绪时保留适配需求，就绪后只执行一次 (4.7382ms)
+✖ 地图就绪前多次列表更新只适配最新景点范围 (5.8354ms)
+▶ 早到的适配在就绪前或已排队后被新操作取消，不能恢复旧视野
+  ✔ beforeReady/focus (6.6244ms)
+  ✔ beforeReady/reset (3.8008ms)
+  ✔ beforeReady/hide (3.7563ms)
+  ✔ beforeReady/hideAndShow (4.2922ms)
+  ✔ beforeReady/startPickOrigin (3.681ms)
+  ✔ beforeReady/unload (4.1245ms)
+  ✔ beforeNextTick/focus (4.4585ms)
+  ✔ beforeNextTick/reset (4.8137ms)
+  ✔ beforeNextTick/hide (4.8495ms)
+  ✔ beforeNextTick/hideAndShow (3.4284ms)
+  ✔ beforeNextTick/startPickOrigin (4.368ms)
+  ✔ beforeNextTick/unload (4.0435ms)
+✔ 早到的适配在就绪前或已排队后被新操作取消，不能恢复旧视野 (55.5153ms)
+✔ 空或无效坐标不调用原生适配，单个有效坐标保持居中与缩放 (4.7161ms)
+✔ 首次地图选点后普通点击保留路线，重选起点需明确进入并支持取消 (14.451ms)
+✔ 明确选起点时点击景点标记采用其坐标，保留原目标和独立起点标记 (15.216ms)
+✔ 手动选点会取消旧定位，迟到的定位成功、失败和完成均无副作用 (7.4484ms)
+✔ 清除起点后可重新定位，旧complete不能清除新定位的等待状态 (6.6209ms)
+✔ 已有起终点时等待新定位也不能规划，定位完成后使用新起点恢复规划 (14.6541ms)
+▶ 隐藏或卸载页面后旧定位不更新数据，重新显示也不会接收旧回调
+  ✔ onHide (4.9014ms)
+  ✔ onUnload (4.9932ms)
+  ✔ hideAndShow (4.3808ms)
+✔ 隐藏或卸载页面后旧定位不更新数据，重新显示也不会接收旧回调 (15.2166ms)
+✔ 规划成功的视野覆盖整条路线的四向极值和起终点，查看全程不重复请求 (9.1343ms)
+✔ 路线没有几何时仍能把起终点完整纳入视野 (8.021ms)
+▶ 旧路线晚到的成功或失败不覆盖新路线，也不改变新路线视野
+  ✔ success (8.4662ms)
+  ✔ failure (11.7295ms)
+✔ 旧路线晚到的成功或失败不覆盖新路线，也不改变新路线视野 (21.3549ms)
+▶ 已排队的旧视野调整在改变路线或离开页面后失效
+  ✔ changeMode (9.5025ms)
+  ✔ backToSpot (7.9608ms)
+  ✔ onHide (9.2176ms)
+  ✔ onUnload (12.568ms)
+  ✔ hideAndShow (8.0169ms)
+✔ 已排队的旧视野调整在改变路线或离开页面后失效 (49.3416ms)
+✔ 景点搜索覆盖折叠列表外的名称与分类，展开和清空均在本地完成 (8.1256ms)
+✔ 搜索超过六项时仍提供展开入口，计数与展示均采用匹配结果 (12.102ms)
+✔ 路线步骤默认预览三条，展开收起不请求并在路线改变后恢复折叠 (9.5527ms)
+✔ 切换城市立即撤销旧目标和景点列表，加载期间不能误规划旧目标 (8.3574ms)
+✔ 同城重新加载期间禁止规划，失败保留目标与已有路线供重试 (9.9288ms)
+▶ 同城列表更新后校验目标，已移除或坐标变化的目标不能沿用旧路线
+  ✔ removed (9.9289ms)
+  ✔ moved (10.0719ms)
+✔ 同城列表更新后校验目标，已移除或坐标变化的目标不能沿用旧路线 (20.9594ms)
+✔ 重复选择同一景点与回到景点仅调整视野，保留已完成路线和起点 (10.1053ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 43
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.582
+
+✖ failing tests:
+
+test at tests\mini-map-ux.test.cjs:128:1
+✖ 地图渲染边界在初次选点、清除和路线重置时不收到空适配命令 (16.6577ms)
+  AssertionError [ERR_ASSERTION]: attribute 不应把空坐标集合交给原生地图计算边界
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-map-ux.test.cjs:137:12)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\mini-map-ux.test.cjs:147:1
+✖ 从景点聚焦切回全部景点时只发送一次原生适配命令 (5.8333ms)
+  AssertionError [ERR_ASSERTION]: 属性绑定与 MapContext 不应重复控制同一次视野适配
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-map-ux.test.cjs:152:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-map-ux.test.cjs:156:1
+✖ 景点列表先于地图就绪时保留适配需求，就绪后只执行一次 (4.7382ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-map-ux.test.cjs:163:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mini-map-ux.test.cjs:169:1
+✖ 地图就绪前多次列表更新只适配最新景点范围 (5.8354ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\毕业设计\福建文旅平台\tests\mini-map-ux.test.cjs:177:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
