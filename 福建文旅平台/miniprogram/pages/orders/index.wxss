@@ -2,3 +2,9 @@
 .order-filters{display:flex;gap:16rpx;align-items:center;margin:26rpx 0}.order-filters button{font-size:23rpx;line-height:1.4;padding:16rpx 18rpx;margin:0;background:#edf1e5;color:#748d65;border-radius:8rpx}.order-filters button.active{color:#f7f6e9;background:#315f43}.order-filters picker{margin-left:auto;font-size:23rpx;color:#718b61}.order-heading{display:flex;gap:18rpx;justify-content:space-between;font-size:29rpx;color:#31583f;line-height:1.8}.order-heading>text:first-child{flex:1;min-width:0;word-break:break-all}.order-heading>text:last-child{flex:none;font-size:23rpx;color:#9c8959}.order-product{font-size:24rpx;line-height:1.8;color:#819474;margin-top:16rpx;word-break:break-all}.order-meta{display:flex;gap:20rpx;justify-content:space-between;margin-top:25rpx;font-size:25rpx;color:#4e784e}.order-phone{margin-top:20rpx;font-size:21rpx;color:#a4ae98}
 
 .order-actions{display:flex;gap:16rpx;margin-top:22rpx}.order-actions button{flex:1;width:0;margin:0;padding:0 12rpx;height:74rpx;min-height:0;display:flex;align-items:center;justify-content:center;font-size:24rpx;line-height:1.4;border-radius:8rpx;background:#edf1e5;color:#5f7e52;box-sizing:border-box}.order-actions .order-pay{background:#2d6044;color:#f8f7e9}.order-actions button[disabled]{opacity:.55}
+
+.order-filters{display:block}
+.order-type-filters{display:flex;flex-wrap:wrap}
+.order-type-filters button{width:auto;flex:0 0 auto;margin:0 16rpx 12rpx 0;box-sizing:border-box}
+.order-filters picker{display:block;margin:0;font-size:23rpx;color:#718b61}
+.order-status-value{display:flex;align-items:center;justify-content:space-between;min-height:72rpx;padding:0 18rpx;background:#edf1e5;border-radius:8rpx;box-sizing:border-box}

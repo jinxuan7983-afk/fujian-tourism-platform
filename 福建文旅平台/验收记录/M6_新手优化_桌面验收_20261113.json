@@ -1,0 +1,546 @@
+{
+  "date": "2026-11-13",
+  "scope": "First implementation batch from report 60; actual native desktop acceptance, not physical-device or independent human first-use experiment",
+  "baselineCommit": "6f3d20675480b434f402b43016c11c761411918f",
+  "runId": "20261113T150512+0800-e0bb08eb",
+  "report": "开发文档/61_新手体验问题优化与桌面验收.md",
+  "sourceFiles": [
+    {
+      "path": "福建文旅平台/miniprogram/pages/index/index.js",
+      "sha256": "22510819fc5e11c4bcd717e9a096e25993d4f5bf6c8a918aa7875b450db65ece",
+      "expectedGitBlobSha1": "d003f9bd1672849763243102a4201448d29f98d5"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/index/index.wxml",
+      "sha256": "04339ce22be342e6ed3adb91a600f77298cb570ac2b4df7d30ffcf31bfa2d455",
+      "expectedGitBlobSha1": "348d2600fda4df2b8e8cf68a1fd4426fe7ba7697"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/index/index.wxss",
+      "sha256": "b6e38d8ab5013c360642676df5e767be670a9bf12c613bddab76d7a3507a20e3",
+      "expectedGitBlobSha1": "a17fc2ad1e55fcbf48ba9834568f3d5dba6006a0"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/edit.wxml",
+      "sha256": "5383c8562cc2be268b529025e3162ea467623089b9fc6f5b2196e7d7ac87bc19",
+      "expectedGitBlobSha1": "3111f5bc7a2f71a0e95867858fb4452db7a68611"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.js",
+      "sha256": "dc8ac8012e3b028b95d1d7a20d68022311f4331de32ca97f614f6b08a531c603",
+      "expectedGitBlobSha1": "2db56e2e6b778325bd87f9138dc2d0ad206acc19"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.wxml",
+      "sha256": "4646ddca042d1c366369fbf1317f6578cb92809493a406f9d0709ece31a1cba4",
+      "expectedGitBlobSha1": "92b883efe8e9f03c74c6a762c05dc41270961fde"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/community/mine.wxss",
+      "sha256": "791a9545c9f19797bd351ebb2c4d9611f6c9d98eaf8e81cb01808de7dc07f9a5",
+      "expectedGitBlobSha1": "cc7847bd8164464a6cd6f60baf675995be25c111"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/map/index.wxss",
+      "sha256": "c37f6f21ed5e802f25a93932c52410f7169c618e729f0aa27ed3f754bc12942c",
+      "expectedGitBlobSha1": "10090249dd196db0e7706237ad84ee68db9cfae0"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/index.wxml",
+      "sha256": "5f7db836c4f1ccc851b7cdda02ae1d6d376d96e12a019a3d0aedbf201f7e8bd3",
+      "expectedGitBlobSha1": "77378bc3f30984e10bbcac093a6769578e0291d5"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/index.wxss",
+      "sha256": "b352464332d52ad2b5dd9d08b3e51229e6adcefc5607fb9d028b34ed97e90a73",
+      "expectedGitBlobSha1": "e96e3d888c225640a0378f2222a8904a18653ddd"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.js",
+      "sha256": "549b2b356cd868a047c442d73d871eb27c3d940afc43812563ee668139ae7f23",
+      "expectedGitBlobSha1": "fb77ada4f912fadbf770f1a5dd3601998bcdaa53"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.wxml",
+      "sha256": "703b1969f2c5a6d7a7c07d6264dd631d30d6e9f12cbd44e8966f05af235b35e6",
+      "expectedGitBlobSha1": "b5fa84839e15578a131c4de1d3abb2bc466517f4"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/orders/detail.wxss",
+      "sha256": "4b37f3d5ae69273f02d4c9a750292f1675e4ef5b5c5401522b99127b9a11271b",
+      "expectedGitBlobSha1": "c2736f9d02ae579ea7e8a077f68b6ae71c04d313"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.js",
+      "sha256": "c4d7ba689d1f97ba5bbea6f9c1b0dca978096996675b66b5b213af0ccc24d28e",
+      "expectedGitBlobSha1": "e428e7310edb7c21b4afec407a880067684cf0b3"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.wxml",
+      "sha256": "32698f06e60f92ee9fce5e7c97c4596ea0a550b8792bf324614528998cf3b6d3",
+      "expectedGitBlobSha1": "87ff73bf18c701a11ba9c201650e64046121f433"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/pages/spot/detail.wxss",
+      "sha256": "0582562b5d6eb0f6ec05152d394246723a346f9a60dde9f0627f0a5e1ccf0d00",
+      "expectedGitBlobSha1": "b6689182bac272c5c9fc6e498fea859bf2162243"
+    },
+    {
+      "path": "福建文旅平台/miniprogram/utils/booking.js",
+      "sha256": "7f10702bdd81fa638ba43413819222562f3e3238c04b92670febc1cf35f92aa0",
+      "expectedGitBlobSha1": "5f947d0c34b5c8e14587f137be4a1ad10e410437"
+    },
+    {
+      "path": "福建文旅平台/tests/mini-home-search.test.cjs",
+      "sha256": "3cad188537148a2ba3c452ca7ef755a905a721e85cc42356eac0b65113c9f2ec",
+      "expectedGitBlobSha1": "f13518531d22e510d62c79fabc314edebb38e43b"
+    },
+    {
+      "path": "福建文旅平台/tests/mini-note-summary.test.cjs",
+      "sha256": "7663609ce1bacec3ca4264a8840b16348e6346a13129b74554f70eedd8ff2592",
+      "expectedGitBlobSha1": "671b931f000b96e580511e64c1fcea2450214d2c"
+    },
+    {
+      "path": "福建文旅平台/tests/mini-booking-presentation.test.cjs",
+      "sha256": "a35572f5c211b0a5b3f972de5d7c2ecc2c2668d7102fc9cfad11e41caf2f2d5a",
+      "expectedGitBlobSha1": "d835c95bd4efea83a842a6dc1a857ca09af6383e"
+    },
+    {
+      "path": "福建文旅平台/tests/mini-order-detail.test.cjs",
+      "sha256": "efe6b914d99719b9fa65c06a2d3ca3f9e3d9e7ed6b4a62e85d01abc88713541b",
+      "expectedGitBlobSha1": "7578ba1564f45c1f04c985652db907c2d3a10c3d"
+    },
+    {
+      "path": "福建文旅平台/tests/package.json",
+      "sha256": "886b1dcf6eed7fc01271cbf2180aa8dd319573999680727f39cf474769974350",
+      "expectedGitBlobSha1": "6f8db7c1efc904b0e8e07ac86dce5749a2eaa51b"
+    }
+  ],
+  "testEvidence": {
+    "command": "npm test",
+    "directory": "福建文旅平台/tests",
+    "actualExitCode": 0,
+    "total": 259,
+    "passed": 259,
+    "failed": 0,
+    "stdout": "福建文旅平台/验收记录/M6_新手优化_客户端回归_20261113.txt",
+    "stdoutSha256": "57a7a5023358bdf9c637c5b8627e3326521b5f297923eceddb17e7c3a0a7ae61",
+    "correctedCodeFocusedRegression": {
+      "total": 20,
+      "passed": 20,
+      "actualExitCode": 0,
+      "note": "Independent reviewer reran focused logic after the WXML visibility correction; native rendering separately verified"
+    }
+  },
+  "native": {
+    "operator": "Codex actual Windows mouse/keyboard; no physical device",
+    "results": {
+      "search": {
+        "keyword": "鼓浪屿",
+        "visibleResultCount": 1,
+        "clearRestores": 20
+      },
+      "scenic": {
+        "fixedActions": [
+          "路线",
+          "讲解",
+          "门票",
+          "住宿"
+        ],
+        "audioSectionVisible": true,
+        "ticketChoiceStillRequired": true,
+        "hotelLinkedFilterVisible": true,
+        "mapTarget": "三坊七巷"
+      },
+      "map": {
+        "visibleCardsFullWidth": true,
+        "selectedTarget": "福州西湖公园",
+        "gpsUsed": false,
+        "routePlannedThisRun": false
+      },
+      "community": {
+        "bodyChars": 49,
+        "draftVersion": 1,
+        "bodyRetainedOnReopen": true,
+        "correctDraftExcerpt": true,
+        "pendingVersion": 2,
+        "correctPendingExcerpt": true,
+        "pendingFilterSelected": true,
+        "images": 0,
+        "linkedScenic": false
+      },
+      "order": {
+        "fixtureCreatedVia": "one normal API POST, not booking UI",
+        "amountFen": 1200,
+        "quantity": 1,
+        "useDate": "2026-11-15",
+        "fixedPendingActionsVisible": true,
+        "pendingFutureEventHeadingsAbsent": true,
+        "demoPaymentViaUI": true,
+        "confirmedMessageVisible": true,
+        "successReturnsToTop": true,
+        "bottomContentAccessible": true,
+        "chinaTimeReadable": true,
+        "unoccurredEventHeadingsAbsent": true,
+        "cancelKeepRetainsConfirmed": true,
+        "cancelConfirmViaUI": true,
+        "finalState": "CANCELLED",
+        "terminalActionBarAbsent": true,
+        "typeAndStatusFiltersSeparate": true,
+        "statusPickerViaUI": "待支付",
+        "pendingFilterEmpty": true
+      },
+      "limits": [
+        "No physical device/GPS/audio-background acceptance",
+        "No independent human first-use experiment",
+        "Booking form itself was not retested this run"
+      ]
+    },
+    "screenshots": [
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_搜索结果_20261113.jpg",
+        "sha256": "a0d54f7af182a26a1bd3c7eab32d877aa8d6cd94a781125d4fc7592fa1ebb120",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_清除搜索_20261113.jpg",
+        "sha256": "76b0987e15db956863f68ef5cc8d092cb8defee33f9108537fadf8f2bee1d0c0",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_景点固定入口_20261113.jpg",
+        "sha256": "aee8a184f40cf87aaf164943de78d80289e48c63ad4d9c22e0c3b85be11f67ee",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_讲解直达_20261113.jpg",
+        "sha256": "4f7c35ef456155300c87d32ba28059dfe9a520b74e29009ce275a0b7cb8e5765",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_门票入口_20261113.jpg",
+        "sha256": "df04527a7a3c29f235884e3190598b1d61bf28470285895d06dedca668db6f9e",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_住宿入口_20261113.jpg",
+        "sha256": "35c4ddfe9b4823551712707b12257e6f2ee165d8ff2c66fbebe98869e5c98a36",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_路线带入景点_20261113.jpg",
+        "sha256": "82fc641fc953acf8717f0a53e147fd9468688fe1a795cff3f2668a1f297fd0c5",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_导览满宽列表_20261113.jpg",
+        "sha256": "a481ae25c862c8b32248d1a3014103a3427b3ff222ece911d221189d0c0c999e",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_图片用户提示_20261113.jpg",
+        "sha256": "f0b86f455e6822dcd17b1aa0800c07128b75be805c5cab2c5f68d67d6fc9e727",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_草稿摘要与筛选_20261113.jpg",
+        "sha256": "abe4b9fcc4ffc72792c21beff54793f6d0092f32b019f38f91751ff0245f6074",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_草稿重开_20261113.jpg",
+        "sha256": "f736dfd1c1da696269545c16eb14261eee2bd42ff691b7532c1ac7824711e8ba",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_待审核摘要_20261113.jpg",
+        "sha256": "23356feee44b5c98c81e45a62f24a9c59068313ca9ac91386df191263cfa450a",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_游记筛选待审核_20261113.jpg",
+        "sha256": "28413e5c7365ee5be0342a075ea4c67343101f1e47504c6ffbe4b519155e8e96",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_待支付固定操作_20261113.jpg",
+        "sha256": "1f97ef465859be52a016a5dd340f1c2b6358b289107e88367f4f93d32c99b249",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_支付后状态_20261113.jpg",
+        "sha256": "6a463eae11aed8208aa9f5e4ea2cf592f140e8dd2ca30d7824b1ff2b6531ab57",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_时间与底部留白_20261113.jpg",
+        "sha256": "9de76c434247f372338b3fb89814f7a5fdc47fb16caa0eff2b1738ed98d6ecc6",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_取消确认文案_20261113.jpg",
+        "sha256": "a2afbb00023ef9c3d8aae1462b242292df8cd2a553003eecb3e98b785eb5eac3",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_取消后状态_20261113.jpg",
+        "sha256": "b8b9129089cb7c3e110b933b48c17fde6701bcca7367f26154bc1cff85f2a96a",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_订单筛选分行_20261113.jpg",
+        "sha256": "8991f81b5dd8f12d0380838ae20de8dc2556f53238935df1ccdc78a46d8a2a57",
+        "originalWindowCapture": true
+      },
+      {
+        "path": "福建文旅平台/验收记录/UX_优化复测_订单状态筛选空态_20261113.jpg",
+        "sha256": "78c545bdb60c6ba0dfe171c615a3b407e7b31419ad7af678aea9144d3efe6dbf",
+        "originalWindowCapture": true
+      }
+    ]
+  },
+  "copyVerification": {
+    "at": "2026-11-13T15:07:43.658843+08:00",
+    "runId": "20261113T150512+0800-e0bb08eb",
+    "sourceFileCount": 107,
+    "cloneFileCount": 111,
+    "unchangedCopyShaMatched": 100,
+    "unchangedPageShaMatched": 75,
+    "unchangedComponentShaMatched": 5,
+    "intentionalDemoTransformsVerified": [
+      "app.js",
+      "app.json",
+      "pages/auth/index.js",
+      "pages/auth/index.wxml",
+      "project.config.json",
+      "utils/session.js"
+    ],
+    "intentionalGeneratedFiles": [
+      "pages/demo/index.js",
+      "pages/demo/index.json",
+      "pages/demo/index.wxml",
+      "pages/demo/index.wxss",
+      "utils/demo-sessions.js"
+    ],
+    "sourcePrivateConfigExcluded": true,
+    "productionSourceStillMatchesBaseline": true
+  },
+  "advancedReview": {
+    "configuredModel": "gpt-6-astra",
+    "status": "code-and-native-screenshot-review-passed-with-stated-boundaries",
+    "openFindings": [],
+    "resolvedFindings": [
+      {
+        "priority": "P2",
+        "file": "miniprogram/pages/index/index.js",
+        "issue": "旧search的setData回调可在clear成功后重新请求并跳滚，第二次请求失败遮蔽成功结果",
+        "evidence": "延迟回调内存VM独立复现；现已立即load，仅scroll放回调，并以_scrollIntent在新搜索/clear/hide/unload时作废",
+        "status": "fixed-and-retested"
+      },
+      {
+        "priority": "P2",
+        "file": "miniprogram/pages/orders/detail.wxml",
+        "issue": "时间显示映射空值为—时，依据映射字段的wx:if把所有未发生状态都显示",
+        "evidence": "四个可选时间的显隐均已恢复为order.confirmedAt/cancelledAt/expiredAt/completedAt；仅显示文本使用timestamps",
+        "status": "fixed-and-reinspected"
+      }
+    ],
+    "visualStatus": "passed",
+    "independentlyViewedScreenshots": 20,
+    "codeHashes": [
+      {
+        "file": "miniprogram/pages/index/index.js",
+        "sha256": "22510819fc5e11c4bcd717e9a096e25993d4f5bf6c8a918aa7875b450db65ece",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/index/index.wxml",
+        "sha256": "04339ce22be342e6ed3adb91a600f77298cb570ac2b4df7d30ffcf31bfa2d455",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/community/mine.js",
+        "sha256": "dc8ac8012e3b028b95d1d7a20d68022311f4331de32ca97f614f6b08a531c603",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/community/mine.wxss",
+        "sha256": "791a9545c9f19797bd351ebb2c4d9611f6c9d98eaf8e81cb01808de7dc07f9a5",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/community/edit.wxml",
+        "sha256": "5383c8562cc2be268b529025e3162ea467623089b9fc6f5b2196e7d7ac87bc19",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/map/index.wxss",
+        "sha256": "c37f6f21ed5e802f25a93932c52410f7169c618e729f0aa27ed3f754bc12942c",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/orders/index.wxml",
+        "sha256": "5f7db836c4f1ccc851b7cdda02ae1d6d376d96e12a019a3d0aedbf201f7e8bd3",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/orders/index.wxss",
+        "sha256": "b352464332d52ad2b5dd9d08b3e51229e6adcefc5607fb9d028b34ed97e90a73",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/orders/detail.js",
+        "sha256": "549b2b356cd868a047c442d73d871eb27c3d940afc43812563ee668139ae7f23",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/orders/detail.wxml",
+        "sha256": "703b1969f2c5a6d7a7c07d6264dd631d30d6e9f12cbd44e8966f05af235b35e6",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/orders/detail.wxss",
+        "sha256": "4b37f3d5ae69273f02d4c9a750292f1675e4ef5b5c5401522b99127b9a11271b",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/spot/detail.js",
+        "sha256": "c4d7ba689d1f97ba5bbea6f9c1b0dca978096996675b66b5b213af0ccc24d28e",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/spot/detail.wxml",
+        "sha256": "32698f06e60f92ee9fce5e7c97c4596ea0a550b8792bf324614528998cf3b6d3",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/pages/spot/detail.wxss",
+        "sha256": "0582562b5d6eb0f6ec05152d394246723a346f9a60dde9f0627f0a5e1ccf0d00",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "miniprogram/utils/booking.js",
+        "sha256": "7f10702bdd81fa638ba43413819222562f3e3238c04b92670febc1cf35f92aa0",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "tests/mini-home-search.test.cjs",
+        "sha256": "3cad188537148a2ba3c452ca7ef755a905a721e85cc42356eac0b65113c9f2ec",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "tests/mini-note-summary.test.cjs",
+        "sha256": "7663609ce1bacec3ca4264a8840b16348e6346a13129b74554f70eedd8ff2592",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "tests/mini-order-detail.test.cjs",
+        "sha256": "efe6b914d99719b9fa65c06a2d3ca3f9e3d9e7ed6b4a62e85d01abc88713541b",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "tests/mini-booking-presentation.test.cjs",
+        "sha256": "a35572f5c211b0a5b3f972de5d7c2ecc2c2668d7102fc9cfad11e41caf2f2d5a",
+        "unchangedSinceCodeReview": true
+      },
+      {
+        "file": "tests/package.json",
+        "sha256": "886b1dcf6eed7fc01271cbf2180aa8dd319573999680727f39cf474769974350",
+        "unchangedSinceCodeReview": true
+      }
+    ],
+    "limits": [
+      "没有执行git；基线版本和既有cloud改动边界由根代理提供，复核文件清单不是git改动清单。",
+      "截图来自开发者工具单一模拟屏幕；不等于真实设备、其他屏幕尺寸、真实GPS或音频后台验收。",
+      "本轮票单由隔离正常API一次创建，未将预订表单算作UI验收完成。",
+      "没有独立人类新手首次使用实验；静态截图只能支持所见布局与状态。",
+      "未依据截图中的开发工具警告数量推断应用无运行告警；本轮代码和界面变更范围未见未解决P1/P2。"
+    ]
+  },
+  "finalReadOnlyBusiness": {
+    "orderCount": 1,
+    "publicNoteCount": 0,
+    "targetNoteCount": 1,
+    "orderEventCounts": {
+      "CANCEL": 1,
+      "CREATE": 1,
+      "DEMO_PAY": 1
+    },
+    "targetNoteImages": 0,
+    "totalAmountCents": 1200,
+    "affectedInventory": {
+      "rows": 1,
+      "heldCount": 0,
+      "soldCount": 0,
+      "totalCount": 20
+    },
+    "orderStatusCounts": {
+      "EXPIRED": 0,
+      "CANCELLED": 1,
+      "COMPLETED": 0,
+      "CONFIRMED": 0,
+      "PENDING_PAYMENT": 0
+    },
+    "orderInventoryLines": {
+      "HELD": 0,
+      "SOLD": 0,
+      "rows": 1,
+      "RELEASED": 1,
+      "quantity": 1
+    },
+    "targetNoteVersionMax": 2,
+    "targetNoteVersionMin": 2,
+    "targetNoteScenicLinks": 0,
+    "targetNoteStatusCounts": {
+      "DRAFT": 0,
+      "PENDING": 1,
+      "PUBLISHED": 0
+    },
+    "targetNoteBodyLengthMax": 49,
+    "targetNoteBodyLengthMin": 49
+  },
+  "cleanup": {
+    "runId": "20261113T150512+0800-e0bb08eb",
+    "normalStopProven": true,
+    "stopCommandActualExitCode": 0,
+    "runnerActualExitCode": 0,
+    "finalStatus": "stopped",
+    "cleanupErrors": [],
+    "isolatedPortsFree": {
+      "18095": true,
+      "15179": true,
+      "13171": true
+    },
+    "mysqlShutdownCompleteLogObserved": true,
+    "mainHttpStatuses": {
+      "8081": 200,
+      "5173": 200
+    },
+    "mainFingerprintUnchangedDuringRun": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "mainDifferences": {
+      "tables": [],
+      "configs": [],
+      "mediaEqual": true
+    },
+    "unrelated49EntriesMatched": true,
+    "unrelatedDifferences": [],
+    "productionSourceUnchanged": true,
+    "sourceDifferences": [],
+    "stableJarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "businessFinalStateMatched": true,
+    "liveHandleObservationCount": 28
+  },
+  "remaining": [
+    "Hotel available-date guidance",
+    "Named origin search",
+    "Global typography/readability and location-specific licensed photos",
+    "Physical devices/GPS/background audio and strict TC31",
+    "Independent human first-use evidence; paper deferred"
+  ],
+  "completionScope": "This batch only; does not close M6 or add business TC passes"
+}

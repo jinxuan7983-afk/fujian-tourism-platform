@@ -1,2 +1,9 @@
 @import "../../styles/booking.wxss";
 .order-name{font-size:33rpx;font-weight:550;line-height:1.8;color:#31543b}.detail-pair{display:flex;justify-content:space-between;align-items:center;margin:25rpx 0;font-size:26rpx}.detail-pair .amount{font-size:35rpx;color:#345e40}.order-number{word-break:break-all;font-size:23rpx;line-height:1.9;color:#738d62}.booking-card>view{font-size:25rpx;line-height:1.8}.date-text{word-break:break-all;color:#6e8661}.inventory-line{padding:15rpx 0}.inventory-line+.inventory-line{border-top:1rpx solid #e4eada}.inventory-line>view+view{font-size:23rpx;color:#86977c;margin-top:8rpx}
+
+.has-order-actions{padding-bottom:calc(230rpx + env(safe-area-inset-bottom))}
+.order-action-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:18rpx 30rpx;padding-bottom:calc(18rpx + env(safe-area-inset-bottom));background:#fffef8;border-top:1rpx solid #dbe5d2;box-shadow:0 -6rpx 24rpx #31543b0d}
+.order-action-caption{display:flex;justify-content:space-between;align-items:center;gap:20rpx;font-size:24rpx;line-height:1.6;color:#315b3e}
+.order-action-caption text+text{font-size:22rpx;color:#8b723d}
+.order-action-buttons{display:flex;gap:18rpx;margin-top:12rpx}
+.order-action-buttons button{flex:1;width:0;min-width:0;margin:0;height:84rpx}

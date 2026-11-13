@@ -82,7 +82,7 @@ MockHttpServletRequest:
       HTTP Method = POST
       Request URI = /api/v1/admin/activities
        Parameters = {}
-          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer wuRI_s1S9HXUcNtVmqJh9sDl7kHdk-p1ApEjHVvgqPk", Content-Length:"240"]
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer [REDACTED]", Content-Length:"240"]
              Body = {"location":"�����ص㣬��������ʵ����","startAt":"2026-10-19T10:00:00+08:00","title":"ct_8cc25f14�����","coverAssetId":"178","content":"<p>��������</p>","city":"����","endAt":"2026-10-19T10:00:00+08:00"}
     Session Attrs = {}
 
@@ -119,7 +119,7 @@ MockHttpServletRequest:
       HTTP Method = POST
       Request URI = /api/v1/admin/activities
        Parameters = {}
-          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer wuRI_s1S9HXUcNtVmqJh9sDl7kHdk-p1ApEjHVvgqPk", Content-Length:"235"]
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer [REDACTED]", Content-Length:"235"]
              Body = {"location":"�����ص㣬��������ʵ����","startAt":"2026-10-19T02:00:00Z","title":"ct_8cc25f14�����","coverAssetId":"178","content":"<p>��������</p>","city":"����","endAt":"2026-10-19T12:00:00+08:00"}
     Session Attrs = {}
 
@@ -289,7 +289,7 @@ MockHttpServletRequest:
       HTTP Method = POST
       Request URI = /api/v1/admin/activities
        Parameters = {}
-          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer S_6X4oMu_FgAKZx6KTmjwwxaQ7p9xj5XUDBpxTJSZRc", Content-Length:"240"]
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer [REDACTED]", Content-Length:"240"]
              Body = {"location":"�����ص㣬��������ʵ����","startAt":"2026-10-19T10:00:00+08:00","title":"ct_4aee6edd�����","coverAssetId":"183","content":"<p>��������</p>","city":"����","endAt":"2026-10-19T12:00:00+08:00"}
     Session Attrs = {}
 
@@ -326,7 +326,7 @@ MockHttpServletRequest:
       HTTP Method = PATCH
       Request URI = /api/v1/admin/activities/2/status
        Parameters = {}
-          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer S_6X4oMu_FgAKZx6KTmjwwxaQ7p9xj5XUDBpxTJSZRc", Content-Length:"70"]
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer [REDACTED]", Content-Length:"70"]
              Body = {"version":1,"reason":"��������״̬�л�","status":"PUBLISHED"}
     Session Attrs = {}
 

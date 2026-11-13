@@ -31,7 +31,9 @@ Page({
       const mapped = data.items.map(item => Object.assign(community.note(item), {
         statusText: community.STATUS[item.status] || item.status,
         updatedText: community.dateText(item.updatedAt),
-        excerptText: community.excerpt(item.content, 60)
+        excerptText: typeof item.excerpt === 'string'
+          ? (community.excerpt(item.excerpt, 60) || (item.status === 'DRAFT' ? '草稿还没有正文内容' : '暂无正文内容'))
+          : '摘要暂不可用'
       }))
       const items = (reset ? [] : this.data.items).concat(mapped).filter((item, index, all) => all.findIndex(other => other.id === item.id) === index)
       this.setData({ items, total: data.total, page, hasMore: page * 10 < data.total })

@@ -7,3 +7,8 @@
 .route-main{font-size:26rpx;color:#33553f}
 .route-sub{font-size:21rpx;color:#9aa98a}
 .route-link{margin-top:6rpx;font-size:22rpx;color:#8d6b3f}
+
+.detail-body{padding-bottom:calc(150rpx + env(safe-area-inset-bottom))}
+.detail-actions{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;padding:18rpx 24rpx;padding-bottom:calc(18rpx + env(safe-area-inset-bottom));background:#fffef8;border-top:1rpx solid #dbe5d2;box-shadow:0 -6rpx 24rpx #31543b0d}
+.detail-actions button{display:flex;align-items:center;justify-content:center;flex:1;width:0;min-width:0;min-height:84rpx;margin:0 6rpx;padding:0 10rpx;border-radius:10rpx;font-size:27rpx;line-height:1.4;color:#315b3e;background:#edf1e5}
+.detail-actions .detail-action-primary{background:#2d6044;color:#fffef8}

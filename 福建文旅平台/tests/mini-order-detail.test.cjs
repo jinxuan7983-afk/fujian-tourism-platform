@@ -5,16 +5,16 @@ const fs = require('node:fs'), vm = require('node:vm'), path = require('node:pat
 function harness() {
   let definition, currentTime = Date.parse('2026-10-19T10:00:00+08:00'), resolveConfirm
   let responder = async () => structuredClone(order), identity = { profile: { id: '7' } }, confirmations = 0
-  const calls = [], intervals = new Set()
+  const calls = [], intervals = new Set(), scrolls = []
   const order = { orderNo: 'T' + '1'.repeat(32), status: 'PENDING_PAYMENT', expiresAt: '2026-10-19T10:00:01+08:00', allowedActions: { demoPay: true, cancel: true }, contactPhone: '13800001234', amountText: '¥12.00' }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/orders/detail.js'), 'utf8'), {
     Page: value => { definition = value },
     require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) }, serverNow: () => currentTime }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open: () => Boolean(identity) }, '../../utils/booking': { order: value => value, actionPrompt: () => ({}), confirm: () => { confirmations++; return new Promise(resolve => { resolveConfirm = resolve }) } } })[name],
-    wx: {}, setInterval: fn => { intervals.add(fn); return fn }, clearInterval: fn => intervals.delete(fn), console
+    wx: { pageScrollTo: value => scrolls.push(value) }, setInterval: fn => { intervals.add(fn); return fn }, clearInterval: fn => intervals.delete(fn), console
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value) } }
   page.onLoad({ orderNo: order.orderNo }); page._visible = true
-  return { page, order, calls, intervals, time: value => { currentTime = value }, respond: fn => { responder = fn }, identity: value => { identity = value }, accept: () => resolveConfirm(true), confirmations: () => confirmations }
+  return { page, order, calls, intervals, scrolls, time: value => { currentTime = value }, respond: fn => { responder = fn }, identity: value => { identity = value }, accept: () => resolveConfirm(true), confirmations: () => confirmations }
 }
 test('服务端时间到达截止时禁用支付并刷新，终态不再显示倒计时', async () => { const h = harness(); await h.page.load(); assert.equal(h.page.data.payEnabled, true); h.time(Date.parse(h.order.expiresAt)); h.respond(async () => ({ ...h.order, status: 'EXPIRED', allowedActions: { demoPay: false, cancel: false } })); h.page.tick(); await new Promise(resolve => setImmediate(resolve)); assert.equal(h.page.data.payEnabled, false); assert.equal(h.page.data.order.status, 'EXPIRED'); h.page.tick(); assert.equal(h.page.data.remaining, '') })
 test('离开详情后，迟到的过期刷新不能重新填回联系人', async () => { const h = harness(); await h.page.load(); let finish; h.respond(() => new Promise(resolve => { finish = resolve })); const request = h.page.refreshExpired(); h.page.onHide(); finish(h.order); await request; assert.equal(h.page.data.order, null); assert.equal(h.page.data.remaining, ''); assert.equal(h.intervals.size, 0) })
@@ -22,3 +22,5 @@ test('新一轮详情结果不能被上一轮过期刷新覆盖', async () => { 
 test('切换身份后，旧身份详情响应不能显示', async () => { const h = harness(); let finish; h.respond(() => new Promise(resolve => { finish = resolve })); const request = h.page.load(); h.identity({ profile: { id: '8' } }); finish(h.order); await request; assert.equal(h.page.data.order, null) })
 test('确认框期间重复支付只打开一次，离开后迟到确认不能发起支付', async () => { const h = harness(); await h.page.load(); h.calls.length = 0; const first = h.page.pay(); await h.page.pay(); assert.equal(h.confirmations(), 1); h.page.onHide(); h.accept(); await first; assert.equal(h.calls.length, 0) })
 test('支付响应在页面离开后到达，不重新加载隐藏页面', async () => { const h = harness(); await h.page.load(); h.calls.length = 0; let finish; h.respond(() => new Promise(resolve => { finish = resolve })); const action = h.page.act('demo-pay'); h.page.onHide(); finish({}); await action; assert.equal(h.calls.length, 1); assert.equal(h.page.data.order, null); assert.equal(h.page.data.busy, false) })
+
+test('订单操作成功后刷新并回到状态区，隐藏页面的迟到结果不触发滚动', async () => { const h = harness(); await h.page.load(); h.respond(async () => ({ ...h.order, status: 'CONFIRMED', allowedActions: { demoPay: false, cancel: true } })); await h.page.act('demo-pay'); assert.equal(h.page.data.order.status, 'CONFIRMED'); assert.equal(h.scrolls.length, 1); assert.equal(h.scrolls[0].scrollTop, 0); let finish; h.respond(() => new Promise(resolve => { finish = resolve })); const pending = h.page.act('cancel'); h.page.onHide(); finish({}); await pending; assert.equal(h.scrolls.length, 1); assert.equal(h.page.data.order, null) })

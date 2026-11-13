@@ -4,6 +4,8 @@ const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list?scenicId=' + this._id }) },
+  showAudio() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-audio', duration: 250 }) },
+  showTickets() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-tickets', duration: 250 }) },
   data: { spot: null, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketError: '', favoriteBusy: false },
   onLoad(options) { this._id = options.id; this._eventId = behavior.uuid(); this.load() },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },

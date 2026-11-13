@@ -38,7 +38,7 @@ Page({
   async confirmAndAct(action, prompt, data) { const owner = session.get()?.profile.id; this._confirming = true; try { if (await booking.confirm(prompt) && this._alive && this._visible && owner === session.get()?.profile.id) await this.act(action, data) } finally { this._confirming = false } },
   async act(action, data) {
     this.setData({ busy: true, error: '', requestId: '' })
-    try { await api.request(`/me/orders/${this._number}/${action}`, { method: 'POST', data: data || undefined }); if (this._alive && this._visible) await this.load() }
+    try { await api.request(`/me/orders/${this._number}/${action}`, { method: 'POST', data: data || undefined }); if (this._alive && this._visible) { await this.load(); if (this._alive && this._visible && wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 200 }) } }
     catch (error) { if (!this._alive || !this._visible) return; const text = error.message; const trace = error.requestId || ''; await this.load(); if (this._alive && this._visible) this.setData({ error: this.data.order?.status === 'CONFIRMED' && action === 'demo-pay' ? '' : text, requestId: trace }) }
     finally { if (this._alive) this.setData({ busy: false }) }
   },

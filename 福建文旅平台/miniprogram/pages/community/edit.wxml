@@ -18,7 +18,7 @@
         <view wx:for="{{images}}" wx:key="id" class="editor-image"><image src="{{item.url}}" mode="aspectFill" data-url="{{item.url}}" bindtap="previewImage"/><text class="remove" data-index="{{index}}" bindtap="removeImage">×</text></view>
         <view wx:if="{{images.length < 9}}" class="editor-add" bindtap="chooseImages"><text>＋</text><text>{{selecting ? '选择中…' : uploading ? '上传中…' : '添加图片'}}</text></view>
       </view>
-      <view class="comment-tip">图片会随草稿保存；删除图片只解除引用，不会立即删除服务器文件。</view>
+      <view class="comment-tip">图片会随草稿保存；移除图片后，保存草稿即可更新游记中的照片。</view>
     </view>
     <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
     <button wx:if="{{reloadAvailable}}" class="booking-secondary" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}" bindtap="reloadNote">重新读取最新版本（放弃未保存修改）</button>

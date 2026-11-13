@@ -1,2 +1,5 @@
 @import "../../styles/community.wxss";
 .demo-banner button{margin-top:16rpx}
+
+.filter-tabs{gap:0}
+.filter-tabs button{width:auto;flex:0 0 auto;margin:0 12rpx 12rpx 0;box-sizing:border-box}

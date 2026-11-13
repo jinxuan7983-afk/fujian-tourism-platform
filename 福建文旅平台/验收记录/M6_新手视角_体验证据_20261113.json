@@ -1,0 +1,269 @@
+{
+  "dateRange": [
+    "2026-11-12",
+    "2026-11-13"
+  ],
+  "operator": "Codex simulated novice perspective, actual Windows UI; not an independent human participant",
+  "scope": "Usability walkthrough and suggestions only; no business code implementation",
+  "report": "开发文档/60_小程序新手视角体验与优化建议.md",
+  "screenshots": [
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_住宿两晚报价_窗口_20261112.jpg",
+      "sha256": "d831d2ee21f0aa29f19b1b5955034b350b2072dbc5aabd6056f561617c973fc0",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_住宿默认日期空态_窗口_20261112.jpg",
+      "sha256": "dbe55fbd6df2c09d6f2696aa098c1b99bc740a7969cf768105620d25abfcf6be",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_写游记空表_窗口_20261113.jpg",
+      "sha256": "2acada4f843abe39d37e100a2f7922c66085f76eb569e921de5f0b0581211689",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_取消后订单_20261112.jpg",
+      "sha256": "321927a80c94f91cc96e61a87c29f8e65bc95e001122f25be33950f811c497b6",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_审核后公开区_窗口_20261113.jpg",
+      "sha256": "21b4ab4792ff41c7b7fb59f5273b72cbe5237da45d2526a3877c3f259780d45d",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_导览目的地列表_窗口_20261112.jpg",
+      "sha256": "a7c6c963cbc195a5ff8ae2e85eff747a26e198d02fe0fdda5883dce057f3ff51",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_导览首屏_窗口_20261112.jpg",
+      "sha256": "635860783f5d47dfd2d4ccd360ce786e6439108e97404ffc2d391bd9dc4203ac",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_我的游记草稿_窗口_20261113.jpg",
+      "sha256": "0eaa88844648ab568f8ede912a29fa113e33988f9d4948cc9ebefb741e6e9bef",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_我的订单_20261112.jpg",
+      "sha256": "89973fc80f9a087cf3b650d14f88236c2ab670b1036e65df0c384f7381705943",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_搜索后首屏_20261112.jpg",
+      "sha256": "f4b6a75e6cc1f2a8f668e4bc0613571305ad92ce5567a6049fffcdb98a903103",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_景点详情_20261112.jpg",
+      "sha256": "6e205e48b3352a1dc3955c3a0a08f1862f042ebd95fbdd34a23c2f2a3e9f69af",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_步行路线结果_窗口_20261113.jpg",
+      "sha256": "7618088a995293aca77300b298f2d7ae20d11237dcc33cb7a0de6688927b409d",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_游记待审核_窗口_20261113.jpg",
+      "sha256": "672d454101fc666faf25f1e1e2d1312300224f2a696ed067c5cba2081465b147",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_演示首页_20261112.jpg",
+      "sha256": "fcaa2d5c85cb20e8ae3a7e9d8364aa056cbcaef13b72b396afd3dc2c25549c0d",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_社区空态_窗口_20261113.jpg",
+      "sha256": "92180b41d70b24be079fe12cf4d5050b5aecb299cb78a6d8bcb8c11c2619f78b",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_草稿重开正文_窗口_20261113.jpg",
+      "sha256": "324a6101d835c1fc142188b22a7eec863fe5537bb0077cefc489fdfd4c30445f",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_详情功能入口_20261112.jpg",
+      "sha256": "28513f773049f92095aec8e8017647edf0a08fc4d684b55a715329fb613015da",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_酒店房型_窗口_20261112.jpg",
+      "sha256": "e1a03741c7e2340ec5936ce2623d127bb29ecd134bfe6b18c1ad9e46dde1645f",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_门票日期_20261112.jpg",
+      "sha256": "d25830f7fc94067ad057db04784f9a4558319d5e87c5dc311c12187355c5edcc",
+      "originalCapture": true
+    },
+    {
+      "path": "福建文旅平台/验收记录/UX_新手视角_首页_20261112.jpg",
+      "sha256": "5d883b32ae7fddc1b4d42fe46dd1465dfa34c5f0bf8c402c71297f6828340ea7",
+      "originalCapture": true
+    }
+  ],
+  "journeys": {
+    "ticket": {
+      "runId": "20261112T000715+0800-cab8c5a7",
+      "operator": "mouse UI",
+      "steps": [
+        "cancel first booking confirmation",
+        "confirm ticket booking",
+        "confirm DEMO pay",
+        "my all orders",
+        "confirm cancel"
+      ],
+      "uiPaidState": "已确认",
+      "uiFinalState": "已取消",
+      "sqlResult": {
+        "orders": 1,
+        "amountFen": 1200,
+        "CANCELLED": 1,
+        "inventoryHeld": 0,
+        "inventorySold": 0,
+        "inventoryReleased": 1,
+        "events": [
+          "CREATE",
+          "DEMO_PAY",
+          "CANCEL"
+        ]
+      },
+      "mainBusinessWrites": false
+    },
+    "hotel": {
+      "runId": "20261112T193403+0800-81b89890",
+      "hotel": "福州世茂洲际酒店",
+      "room": "DEMO·双床房",
+      "initialCheckIn": "2026-11-13 unavailable in demo inventory",
+      "selectedCheckIn": "2026-11-14",
+      "selectedCheckOut": "2026-11-16",
+      "nights": 2,
+      "roomsPerNight": 1,
+      "perNightFen": [
+        2400,
+        2400
+      ],
+      "totalFen": 4800,
+      "steps": [
+        "physical date-wheel scroll",
+        "quote",
+        "contact synthetic only",
+        "native confirm booking",
+        "pending payment",
+        "native confirm cancellation"
+      ],
+      "paymentPerformed": false,
+      "finalState": "CANCELLED",
+      "inventoryReleasedRoomNights": 2
+    },
+    "map": {
+      "runId": "20261113T005223+0800-1d9c032f",
+      "origin": "三坊七巷",
+      "target": "福州西湖公园",
+      "operator": "actual mouse UI, destination list then local map marker",
+      "mode": "walking",
+      "displayDistance": "1.5 公里",
+      "displayDuration": "约 20 分钟",
+      "displaySource": "备用路线服务（OpenStreetMap）",
+      "gpsUsed": false,
+      "tencentSuccessThisRun": false,
+      "evidence": "验收记录/UX_新手视角_步行路线结果_窗口_20261113.jpg"
+    },
+    "community": {
+      "runId": "20261113T005223+0800-1d9c032f",
+      "operator": "actual mouse/keyboard UI, synthetic tourist A",
+      "bodyChars": 69,
+      "images": 0,
+      "linkedScenic": false,
+      "steps": [
+        "write title and body",
+        "save draft",
+        "back to community",
+        "my notes shows draft v1",
+        "reopen edit confirms body retained",
+        "submit for review",
+        "my notes shows pending v2",
+        "back to public list still empty"
+      ],
+      "finalStatus": "PENDING",
+      "publicCount": 0,
+      "issue": "card summary incorrectly says 草稿还没有正文内容 for both draft and pending despite body retained"
+    }
+  },
+  "independentVisualReview": {
+    "reviewerTask": "map_advanced_acceptance",
+    "configuredModel": "gpt-6-astra",
+    "scope": "基于实际截图像素及主代理现场记录的新手视角体验复核，业务代码未参与此轮判断",
+    "reviewedScreenshotCount": 20,
+    "status": "本轮已保存界面证据复核完成，正式体验建议已补齐地图规划与社区流程"
+  },
+  "cleanup": {
+    "runId": "20261113T005223+0800-1d9c032f",
+    "normalStopProven": true,
+    "stopCommandActualExitCode": 0,
+    "runnerActualExitCode": 0,
+    "finalStatus": "stopped",
+    "cleanupErrors": [],
+    "isolatedPortsFree": {
+      "18095": true,
+      "15179": true,
+      "2480": true
+    },
+    "mainHttpStatuses": {
+      "8081": 200,
+      "5173": 200
+    },
+    "mainFingerprintUnchangedDuringFinalRun": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "finalBaselineDifferences": {
+      "tables": [],
+      "configFiles": [],
+      "mediaEqual": true
+    },
+    "vsPreviousResumeBaseline": {
+      "changedTables": [],
+      "configsEqual": true,
+      "mediaEqual": true
+    },
+    "vsEarliestBaseline": {
+      "changedTables": [
+        "user_behavior"
+      ],
+      "configsEqual": true,
+      "mediaEqual": true,
+      "attribution": "Observed across prior interruptions and UI browsing; no attribution or compensating cleanup"
+    },
+    "productionSourceUnchanged": true,
+    "stableJarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "priorRuns": [
+      {
+        "runId": "20261112T000715+0800-cab8c5a7",
+        "actualRunnerExitCode": null,
+        "normalStopProven": false
+      },
+      {
+        "runId": "20261112T193403+0800-81b89890",
+        "actualRunnerExitCode": null,
+        "normalStopProven": false
+      }
+    ]
+  },
+  "limits": [
+    "No physical-device, GPS or background-audio acceptance",
+    "No independent human first-use experiment; TC44 remains partial",
+    "No new full business regression or performance run",
+    "Earlier two runner exits unknown, evidence retained",
+    "Main existing session means no clean anonymous-login experiment",
+    "No user photos or production orders/notes written"
+  ]
+}
