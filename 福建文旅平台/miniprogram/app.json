@@ -21,8 +21,8 @@
     "pages/community/favorites"
   ],
   "tabBar": {
-    "color": "#819585",
-    "selectedColor": "#24583d",
+    "color": "#4f6b56",
+    "selectedColor": "#1f5136",
     "backgroundColor": "#f7f8f2",
     "borderStyle": "white",
     "list": [
@@ -49,7 +49,9 @@
       "desc": "仅在你选择当前位置时读取定位，用于计算景点路线"
     }
   },
-  "requiredPrivateInfos": ["getLocation"],
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
   "window": {
     "navigationBarTitleText": "山海闽行",
     "navigationBarBackgroundColor": "#f7f8f2",

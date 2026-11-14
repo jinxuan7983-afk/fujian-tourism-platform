@@ -8,4 +8,25 @@ function bookingTarget(options) {
   if (!validId(options.hotelId) || !validId(options.roomTypeId) || !/^[1-5]$/.test(quantity) || count < 1 || count > 14 || !Number.isFinite(count)) return null
   return '/pages/hotel/booking?hotelId=' + options.hotelId + '&roomTypeId=' + options.roomTypeId + '&checkIn=' + options.checkIn + '&checkOut=' + options.checkOut + '&quantity=' + quantity
 }
-module.exports = { validId, validDate, addDays, nights, bookingTarget, decodeQuery }
+function availabilityView(data, money) {
+  const days = data.days.map(day => {
+    let statusText = '房量充足'
+    if (day.saleStatus === 'UNCONFIGURED') statusText = '尚未开放报价'
+    else if (day.saleStatus !== 'OPEN') statusText = '暂未开放预订'
+    else if (day.availableCount < data.quantity) statusText = `房量不足（剩余${day.availableCount}间）`
+    const hasPrice = day.priceCents != null
+    return Object.assign({}, day, {
+      statusText, hasPrice,
+      priceText: hasPrice ? money(day.priceCents) : '',
+      subtotalText: hasPrice ? money(day.priceCents * data.quantity) : ''
+    })
+  })
+  return Object.assign({}, data, {
+    days,
+    affectedDays: days.filter(day => data.unavailableDates.includes(day.date)),
+    cutoffReached: !data.bookable && data.unavailableDates.length === 0,
+    hasAmount: data.amountCents != null,
+    amountText: data.amountCents != null ? money(data.amountCents) : ''
+  })
+}
+module.exports = { validId, validDate, addDays, nights, bookingTarget, decodeQuery, availabilityView }

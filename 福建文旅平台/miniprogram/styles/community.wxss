@@ -2,16 +2,16 @@
 .community-page{padding:34rpx 30rpx 40rpx}
 .community-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20rpx}
 .community-title{font-size:42rpx;color:#2d4f39;margin:14rpx 0 8rpx;font-weight:600}
-.community-sub{font-size:22rpx;color:#8b9b82;line-height:1.8;margin-bottom:22rpx}
+.community-sub{font-size:24rpx;color:#617357;line-height:1.8;margin-bottom:22rpx}
 .community-links{display:flex;gap:14rpx;flex-wrap:wrap;margin:22rpx 0 8rpx}
-.community-links text{font-size:21rpx;color:#5f7e52;background:#edf1e5;border-radius:8rpx;padding:12rpx 16rpx}
+.community-links text{font-size:24rpx;color:#5f7e52;background:#edf1e5;border-radius:8rpx;padding:12rpx 16rpx}
 .note-card{margin-top:24rpx;background:#fffef8;border:1rpx solid #e3e9d9;border-radius:14rpx;overflow:hidden}
 .note-cover{width:100%;height:300rpx;display:block;background:#e8eee1}
 .note-cover-fallback{width:100%;height:300rpx;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dfe8d5,#c8d8bc);color:#5a7a51;font-size:26rpx;letter-spacing:6rpx}
 .note-body{padding:24rpx 26rpx 26rpx}
 .note-title{font-size:31rpx;color:#2f5139;line-height:1.6;font-weight:600}
-.note-excerpt{margin-top:12rpx;font-size:24rpx;color:#7d9075;line-height:1.9}
-.note-meta{display:flex;align-items:center;gap:14rpx;margin-top:20rpx;font-size:21rpx;color:#95a48c}
+.note-excerpt{margin-top:12rpx;font-size:26rpx;color:#5d7354;line-height:1.9}
+.note-meta{display:flex;align-items:center;gap:14rpx;margin-top:20rpx;font-size:23rpx;color:#64775b}
 .note-avatar{width:40rpx;height:40rpx;border-radius:50%;background:#dfe8d5}
 .note-meta .spacer{flex:1}
 .note-stats{display:flex;gap:26rpx;font-size:21rpx;color:#829574;border-top:1rpx solid #eef2e6;padding-top:18rpx;margin-top:18rpx}
@@ -24,8 +24,8 @@
 .note-actions button{flex:1;min-width:130rpx;margin:0;height:70rpx;min-height:0;display:flex;align-items:center;justify-content:center;font-size:23rpx;line-height:1.4;border-radius:8rpx;background:#edf1e5;color:#5f7e52;padding:0 10rpx}
 .note-actions button.primary{background:#2d6044;color:#f8f7e9}
 .note-actions button.danger{background:#f7e9e5;color:#9c5142}
-.filter-tabs{display:flex;gap:12rpx;flex-wrap:wrap;margin:22rpx 0 4rpx}
-.filter-tabs button{margin:0;height:64rpx;min-height:0;padding:0 20rpx;display:flex;align-items:center;font-size:22rpx;line-height:1.4;border-radius:32rpx;background:#edf1e5;color:#748d65}
+.filter-tabs{display:flex;gap:0;flex-wrap:wrap;margin:22rpx 0 4rpx}
+.filter-tabs button{width:auto;flex:0 0 auto;box-sizing:border-box;margin:0 12rpx 12rpx 0;height:64rpx;min-height:0;padding:0 20rpx;display:flex;align-items:center;font-size:24rpx;line-height:1.4;border-radius:32rpx;background:#edf1e5;color:#526b47}
 .filter-tabs button.active{background:#315f43;color:#f7f6e9}
 .detail-head{padding:10rpx 0 0}
 .detail-title{font-size:40rpx;line-height:1.5;color:#284b36;font-weight:600;margin:14rpx 0}

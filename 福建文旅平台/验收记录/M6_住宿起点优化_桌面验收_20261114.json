@@ -1,0 +1,712 @@
+{
+  "createdAt": "2026-11-14T15:52:02.272340+00:00",
+  "scope": "Second novice-perspective UX batch, desktop only; actual UI plus scoped logic and independent advanced review",
+  "sourceBefore": "33a198ca3ec2a8b86a1d419980cd7801545f5776",
+  "sourceFiles": [
+    {
+      "file": "miniprogram/app.json",
+      "sha256": "86fdc14ffe9985f58619685f925af539089b8f35cbd78541a66236f465b6a967",
+      "expectedGitBlobSha1": "81cdba257ebca24c2421762fd036c87cf3f8d4c8"
+    },
+    {
+      "file": "miniprogram/app.wxss",
+      "sha256": "f7a9a20da497ba0e103cf52c8c0603d1fe52ac8ebc73df81d074a1fe355b9457",
+      "expectedGitBlobSha1": "6dcb5c674eacec9807cbe8fd652f7b45f9586a42"
+    },
+    {
+      "file": "miniprogram/pages/index/index.wxss",
+      "sha256": "b5dd6d9abc2ba1dba0ffee0f1dd4bc3c7c17e85eb34245f0d6006e24eaa1c178",
+      "expectedGitBlobSha1": "fe360a94cee9c0dca1c68bd9f6445da000ed2186"
+    },
+    {
+      "file": "miniprogram/pages/spot/detail.wxss",
+      "sha256": "2bef44f7751e71f90b04e895a38b3f3dbd3062f534d74bafb5808749e536486e",
+      "expectedGitBlobSha1": "49e330be32f4d6b16417a4f021f823dd1aca9df2"
+    },
+    {
+      "file": "miniprogram/styles/booking.wxss",
+      "sha256": "e0ec56d538840772a4ff119e19df1e0e62e4222309a765cd3a0b39a582254bdc",
+      "expectedGitBlobSha1": "d8e2effcff1757d780f9c0e3bccc70664711f267"
+    },
+    {
+      "file": "miniprogram/styles/community.wxss",
+      "sha256": "a6b84f6ba6d6c6454a9dbb15b9561119e880fc6144b4f7072acec54c77f86018",
+      "expectedGitBlobSha1": "ca1798585eb0c99438736492e105ebb96004b607",
+      "nativeOrPreviouslyTestedSha256": "6ad55b077312f46fb6343d5485d88dfcd9cd6e5382dcc11b6fa32d7ca2c09c45"
+    },
+    {
+      "file": "miniprogram/pages/me/index.wxml",
+      "sha256": "59b06b330483eabb244b1628c85f1eabdbe0fff3d9ac375cc3f36e31b75a5963",
+      "expectedGitBlobSha1": "3365ca7e3c7478f2318dd8fa835a792c04d539c5"
+    },
+    {
+      "file": "miniprogram/pages/me/index.wxss",
+      "sha256": "87dff7630832a054af65edc8aeb811900eeea695fa54605614aead27ac97e369",
+      "expectedGitBlobSha1": "93f55de21ebbdedad8b90280d2f6b2170bd64faa",
+      "nativeOrPreviouslyTestedSha256": "fb7c0230aa923549fb214b9f38d876da35de1fc6b3abe001d4a7ba602e7194e2"
+    },
+    {
+      "file": "miniprogram/pages/map/index.js",
+      "sha256": "6b924957efdc34dd15b59851562b8487c3608b5b8e234ee539a56ecab98f28a3",
+      "expectedGitBlobSha1": "075177e68d7cfcb1db22b67fc9c42a952348eb3d"
+    },
+    {
+      "file": "miniprogram/pages/map/index.wxml",
+      "sha256": "37bba805b7824439236872b891dfeb1b9ee2e606e1b37f760c9ba42fdcbf9e44",
+      "expectedGitBlobSha1": "902467ef29561dc82f3d9d07437f2d00eeabeae9"
+    },
+    {
+      "file": "miniprogram/pages/map/index.wxss",
+      "sha256": "531a3295134ceae30329e9dcd89cfb63f7403d74a07499815b757353693534e7",
+      "expectedGitBlobSha1": "448bdfce85175bff46cb7949479fb3bcb1aea869"
+    },
+    {
+      "file": "miniprogram/pages/hotel/detail.js",
+      "sha256": "1ac613dbc3880056f59e116fb0ae41e6f94ce2885869c9cd4b2250df46777020",
+      "expectedGitBlobSha1": "2355f49dab37a99e12ab8b6b7981ea21ec0119f8"
+    },
+    {
+      "file": "miniprogram/pages/hotel/detail.wxml",
+      "sha256": "2d824c87722f7fd8972b70f976bc5769163a96c640fbbc93ad22064d1b9b4fc8",
+      "expectedGitBlobSha1": "415662be4830debb094f57f4c30b84c7b9ccf2b6"
+    },
+    {
+      "file": "miniprogram/pages/hotel/booking.js",
+      "sha256": "6d01eeae568d14e96d8344f7ceeb0cc95db374be5105609de3ecf07d5810c845",
+      "expectedGitBlobSha1": "f1982852ea39a206c8e9d6d197fbd0e5b88b6ff2"
+    },
+    {
+      "file": "miniprogram/pages/hotel/booking.wxml",
+      "sha256": "9a2714c8d2614008d1cefc7723fc22dc9d7d87533c05533eddb1ed20a5d8719a",
+      "expectedGitBlobSha1": "d71eba63fb1b4e779be3d314e292270420f956c8"
+    },
+    {
+      "file": "miniprogram/utils/hotel.js",
+      "sha256": "bfd74e3ca1992a17441607e92f13a1bd381494babb5318431fbbe00aab43b25b",
+      "expectedGitBlobSha1": "1726aa3da5c2abe364f940a4e8fb2d84d89c54e2"
+    },
+    {
+      "file": "tests/mini-map-origin-search.test.cjs",
+      "sha256": "ef12b6176a09d040a943b8ada8e3e9746a1fa03e6d20c0d171cb60761509a2fc",
+      "expectedGitBlobSha1": "ddb808430dcd5adc7a0e7f8d2ac9d106f34e4e0a"
+    },
+    {
+      "file": "tests/mini-hotel-availability-view.test.cjs",
+      "sha256": "41a8143bf0a30089e84b3af33dc399d37c727aaf1c80b9125bf0d950f4e86d98",
+      "expectedGitBlobSha1": "978bc0e46ff1d7910610bda5ae214a5983070395",
+      "nativeOrPreviouslyTestedSha256": "6df8c97c46b163a5784c0053e0992dbd43c59f16e4d748669a3236dd458b563d"
+    },
+    {
+      "file": "tests/package.json",
+      "sha256": "03d75ba023dded5c531620d16c26f28c2ab2eb163fc22418e97bab12d3502332",
+      "expectedGitBlobSha1": "9824f1010ed2009a579d3ecee5671810b77fe39c"
+    }
+  ],
+  "tests": {
+    "command": "npm test",
+    "workingDirectory": "tests",
+    "executedDate": "2026-11-14",
+    "passed": 314,
+    "failed": 0,
+    "actualExitCode": 0,
+    "rawOutputFile": "验收记录/M6_住宿起点优化_客户端回归_20261114.txt",
+    "rawOutputSha256": "d43c5b841aab6afa4cc149d078912a0492b1af558f76e136ceaef8ecc6e5ce48",
+    "notAddedToBusinessTcCounts": true,
+    "actualExitEvidenceChunk": "084162",
+    "prior314Run": {
+      "executedDate": "2026-11-13",
+      "actualExitCode": 0,
+      "rawOutputSha256": "6a18bb086496dc61ad25443ddd94e80cfce4a2b8fc7ffb3c76951b62ccdd6a6d",
+      "originalRetainedLocally": true
+    }
+  },
+  "native": {
+    "devtoolsVersion": "2.02.2609250",
+    "baseLibrary": "3.17.4",
+    "screenshotCount": 20,
+    "rawUneditedScreenshots": [
+      {
+        "file": "验收记录/UX_第二批复测_个人页收藏入口_20261113.jpg",
+        "sha256": "e2869e3fb842c9cce4fb22c6597f738fdfdf7d8c11dbf3d69e4d0d5bfdf44c67",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_个人页服务与圆形头像_20261113.jpg",
+        "sha256": "a360a1b426c391247c17052d519c504c7f9f08d8d769e8d77c6ae078417b7ce7",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_个人页游记入口_20261113.jpg",
+        "sha256": "94f690d3815ac2278a51d714d316d435c4c3f2a6ec0368ac5ee187726abb89b9",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_个人页订单入口_20261113.jpg",
+        "sha256": "392b2e2a5f359fa598f2fb21310c207595488336bb09778bb56b9971eaa2d7c8",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_名称起点已选_20261113.jpg",
+        "sha256": "8377d4352603cdb3e0e50a3f54cf48bed19018870b2796bd2cfe1f3e5326d560",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_游记筛选最终_20261113.jpg",
+        "sha256": "d56a97965ff46383812a33eea68e4703aaa1b0996935e981edfac7ba9fd0ee80",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_评论筛选最终_20261113.jpg",
+        "sha256": "1d5093602ae23c8807fa2f38da7d2de13628ba9caa04baf0aa88213d127fbd44",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_起点名称选择范围_20261113.jpg",
+        "sha256": "19e426c893cd1b7442d2c99e076c6996fb591bf0e21a9d3a8f09143677911c46",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_起点搜索命中_20261113.jpg",
+        "sha256": "aeba25e5233e383f22553921c9eda69e68a6c18b4690266c1803a799b0f08d2e",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_起点搜索空态_20261113.jpg",
+        "sha256": "3cd780f601378a81764496eeb942f42cdbf8781d47efd0162a16eff593b1c8b6",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批复测_首页文字_20261113.jpg",
+        "sha256": "985eac914afe37bb6fda690817218b1153857c26b06d391d341ca2dc6e539cc8",
+        "sourceRun": "20261113T215220+0800-654d3a27"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_景点说明文字_20261114.jpg",
+        "sha256": "da24457c39428808bd1ed54d5a9f27e7aae6bf0762e6bbe2d5e44f58a4196680",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:32:59.631Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_名称起点路线结果_20261114.jpg",
+        "sha256": "a58eeaad436c14374ed36a36d02776ee069ad0be1446ce0af619ec4e9591f29f",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:35:10.636Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_住宿未开放报价_20261114.jpg",
+        "sha256": "4b6af10d212cae4384b47c36ab8da4279ffc98bd6a1b75c2725affc14d202a79",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:38:49.526Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_改期返回日期区_20261114.jpg",
+        "sha256": "7eb6b2265861b5574f84e8b1d0f0d8f1598055c5fdf19c09387511f6a779f255",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:39:23.931Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_实际改期两晚报价_20261114.jpg",
+        "sha256": "bd3d38cb5be60f31f57c582731c36895ca8d6fef45f4f65504dea6d796643d95",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:40:21.488Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_改期后确认页_20261114.jpg",
+        "sha256": "4ea94e348c62f39630cafae634e262f9427f2f2afef3f20551287df5209cc373",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:40:39.848Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_确认页返回保留两晚日期_20261114.jpg",
+        "sha256": "5efcd8412cdfb1da5bbac02c48517ea05edc0759db4ed5f016e0aa95fd74b5d8",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:45:04.636Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_房量不足保留真实报价_20261114.jpg",
+        "sha256": "cb041a0b5e46d2b27c77c4c6ce5f89122289b0941954050ef7c87fafb4509359",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:45:31.875Z"
+      },
+      {
+        "file": "验收记录/UX_第二批补测_房量不足禁用提交_20261114.jpg",
+        "sha256": "2884ef3ea38d62bfb11df49184ad02af3945956b39e9d508d29f9d42e000a126",
+        "sourceRun": "20261114T232910+0800-09e72bfe",
+        "capturedAt": "2026-11-14T15:45:47.659Z"
+      }
+    ],
+    "completedObservations": {
+      "homeReadabilityObserved": true,
+      "meFourServicesVisible": true,
+      "meOrdersActualNavigation": "pages/orders/index",
+      "meNotesActualNavigation": "pages/community/mine",
+      "meFavoritesActualNavigation": "pages/community/favorites",
+      "meCommentsActualNavigation": "pages/community/comments",
+      "avatarCircleAfterFix": true,
+      "commentsCompactFilterAndPendingSelectionAfterFix": true,
+      "mineCompactFilterAfterSharedFix": true,
+      "mapTarget": "福州西湖公园",
+      "mapNamedOriginSearchKeyword": "三坊",
+      "mapNameMatchedOne": "三坊七巷",
+      "mapEmptyKeyword": "三坊不存在",
+      "mapEmptyHintObserved": true,
+      "mapOriginSelected": "三坊七巷",
+      "mapTargetRetainedAfterOrigin": true,
+      "mapOriginPanelCollapsedAfterSelection": true,
+      "mapPlanDisabledWhileSearchOpen": true
+    },
+    "finalRunObservations": {
+      "namedOriginRoute": {
+        "origin": "三坊七巷",
+        "target": "福州西湖公园",
+        "mode": "WALKING",
+        "distance": "1.5 公里",
+        "duration": "约 20 分钟",
+        "providerLabel": "备用路线服务（OpenStreetMap）",
+        "actualMousePlan": true,
+        "gpsUsed": false
+      },
+      "interactionRecovery": "One accessibility text click used stale scrolled bounds and returned to Home; resumed via map tab and selected the visible candidate by coordinates. Not counted as product failure.",
+      "hotelReturn": {
+        "passed": true,
+        "checkIn": "2026-11-16",
+        "checkOut": "2026-11-18",
+        "nights": 2,
+        "total": "48.00",
+        "realUiClick": true,
+        "orderSubmitted": false
+      },
+      "hotelShortage": {
+        "passed": true,
+        "checkIn": "2026-11-22",
+        "checkOut": "2026-11-23",
+        "nightlyKnownPrice": "24.00",
+        "remainingRooms": 0,
+        "serverTotal": null,
+        "uiTotal": "所选日期暂无法计算总金额",
+        "submitDisabledInAccessibility": true,
+        "orderSubmitted": false
+      },
+      "hotelRequote": {
+        "passed": true,
+        "unconfiguredDates": [
+          "2026-11-15",
+          "2026-11-16"
+        ],
+        "changedByActualDatePicker": true,
+        "checkIn": "2026-11-16",
+        "checkOut": "2026-11-18",
+        "nights": 2,
+        "nightly": "24.00",
+        "total": "48.00",
+        "confirmationEntered": true,
+        "orderSubmitted": false
+      }
+    },
+    "noBookingOrNoteSubmission": true
+  },
+  "copyVerification": {
+    "runId": "20261114T232910+0800-09e72bfe",
+    "sourceFileCount": 107,
+    "cloneFileCount": 111,
+    "unchangedCopyShaMatched": 100,
+    "unchangedPageShaMatched": 75,
+    "intentionalDemoTransformsVerified": [
+      "app.js",
+      "app.json",
+      "pages/auth/index.js",
+      "pages/auth/index.wxml",
+      "project.config.json",
+      "utils/session.js"
+    ],
+    "intentionalGeneratedFiles": [
+      "pages/demo/index.js",
+      "pages/demo/index.json",
+      "pages/demo/index.wxml",
+      "pages/demo/index.wxss",
+      "utils/demo-sessions.js"
+    ],
+    "appJsonColorsPreserved": true,
+    "business19CurrentShaMatched": true,
+    "syntheticSessionFilesNotRead": true
+  },
+  "independentAdvancedReview": {
+    "model": "gpt-6-astra",
+    "reviewedAt": "2026-11-14T15:46:57.653Z",
+    "status": "code-and-native-visual-review-passed-with-boundaries",
+    "findings": [],
+    "resolvedFindings": [
+      {
+        "priority": "P2",
+        "file": "miniprogram/pages/hotel/detail.js",
+        "issue": "edit=1自动日期滚动在报价等待后卸载仍执行；隐藏也无滚动可见性保护",
+        "evidence": "独立内存VM：onLoad(edit=1)→hotel resolved→quote pending→onUnload→quote resolved，alive=false仍调用pageScrollTo(#stay-options)。",
+        "recommendation": "生命周期、load/scroll代次及渲染回调保护，延迟回调回归。",
+        "status": "fixed-and-reviewed",
+        "resolution": "新增_alive/_visible/_scrollIntent双阶段检查，onHide/onUnload/onPageScroll使旧意图失效；测试覆盖报价与渲染回调延期。"
+      },
+      {
+        "priority": "P2",
+        "file": "miniprogram/pages/hotel/booking.js",
+        "issue": "PRICE_CHANGED后重新报价变不可订且amountCents=null时当前总价提示为空",
+        "evidence": "availabilityView(null)返回amountText空串；PRICE_CHANGED分支仍无条件拼接当前总价。此为静态确认的并发库存变化边界。",
+        "recommendation": "根据新bookable/hasAmount显示新价格或无法报价/不可订提示；不改变原幂等与确认流程。",
+        "status": "fixed-and-reviewed",
+        "resolution": "PRICE_CHANGED重报价按bookable与hasAmount分类显示不可订/无法报价/新总价，保留原再确认与请求号处理。"
+      },
+      {
+        "priority": "P2",
+        "file": "miniprogram/pages/map/index.js",
+        "issue": "打开名称选择面板未撤销未完成规划和旧视野，旧路线成功收起正在编辑的面板",
+        "evidence": "根提出边界后独立VM复现：plan pending→toggleOriginSearch→旧route成功；originSearchOpen=true但plannerExpanded由true变false，hasRoute=true，原viewport仍允许fitRoute。",
+        "recommendation": "打开时作废未完成route与viewport序列，停止planning；已完成route保留；覆盖未选中、旧成功/失败和排队视野的回归。",
+        "status": "fixed-and-reviewed",
+        "resolution": "toggleOriginSearch打开时停止定位、递增_routeSequence/_viewportSequence、planning=false；新面板中禁用plan；关闭保留已完成路线。"
+      }
+    ],
+    "visualFixes": [
+      {
+        "file": "miniprogram/pages/me/index.wxss",
+        "issue": "根原生验收发现头像按钮呈椭圆",
+        "beforeImageIndependentlyViewed": true,
+        "observation": "修前截图可见闽字头像背景明显横向拉伸；服务卡布局清楚。",
+        "fix": "限定.account-page .avatar-button的width/min/max-width与height/min-height为148rpx，flex居中，保留原border-radius。",
+        "sha256": "fb7c0230aa923549fb214b9f38d876da35de1fc6b3abe001d4a7ba602e7194e2",
+        "status": "fixed-after-image-independently-verified",
+        "afterImage": "验收记录/UX_第二批复测_个人页服务与圆形头像_20261113.jpg"
+      },
+      {
+        "file": "miniprogram/styles/community.wxss",
+        "issue": "根原生发现评论筛选半宽，统一修正共用筛选样式",
+        "status": "final-source-and-images-verified",
+        "sha256": "6ad55b077312f46fb6343d5485d88dfcd9cd6e5382dcc11b6fa32d7ca2c09c45",
+        "afterImages": [
+          "验收记录/UX_第二批复测_评论筛选最终_20261113.jpg",
+          "验收记录/UX_第二批复测_游记筛选最终_20261113.jpg"
+        ],
+        "evidenceBoundary": "独立查看最终图和当前样式，修前问题来自根现场记录。"
+      }
+    ],
+    "visualStatus": "passed-in-scoped-desktop-evidence",
+    "screenshotCount": 20,
+    "all20IndependentlyViewed": true,
+    "all19FrozenSourceHashesMatched": true,
+    "boundaries": [
+      "20张原始开发工具截图已独立查看，静态图证明布局与状态；鼠标/picker动作和UIA disabled依据根现场记录。",
+      "缺房逐晚已知价24元，不是总额24元；server amountCents=null，总额显示无法计算。",
+      "住宿本轮未提交任何订单，不将确认页进入算下单成功。",
+      "新路线显示OpenStreetMap备用来源，不能声称腾讯主路线或真实GPS验证。"
+    ],
+    "postNativeFormattingReview": {
+      "reviewedAt": "2026-11-14T15:54:55.792Z",
+      "status": "passed",
+      "files": [
+        {
+          "file": "miniprogram/pages/me/index.wxss",
+          "beforeSha256": "fb7c0230aa923549fb214b9f38d876da35de1fc6b3abe001d4a7ba602e7194e2",
+          "afterSha256": "87dff7630832a054af65edc8aeb811900eeea695fa54605614aead27ac97e369",
+          "beforeHashMatches": true,
+          "afterHashMatches": true,
+          "exactAllowedTransformation": true,
+          "onlyCRRemoval": true,
+          "testTrimsBlankEOF": false
+        },
+        {
+          "file": "miniprogram/styles/community.wxss",
+          "beforeSha256": "6ad55b077312f46fb6343d5485d88dfcd9cd6e5382dcc11b6fa32d7ca2c09c45",
+          "afterSha256": "a6b84f6ba6d6c6454a9dbb15b9561119e880fc6144b4f7072acec54c77f86018",
+          "beforeHashMatches": true,
+          "afterHashMatches": true,
+          "exactAllowedTransformation": true,
+          "onlyCRRemoval": true,
+          "testTrimsBlankEOF": false
+        },
+        {
+          "file": "tests/mini-hotel-availability-view.test.cjs",
+          "beforeSha256": "6df8c97c46b163a5784c0053e0992dbd43c59f16e4d748669a3236dd458b563d",
+          "afterSha256": "41a8143bf0a30089e84b3af33dc399d37c727aaf1c80b9125bf0d950f4e86d98",
+          "beforeHashMatches": true,
+          "afterHashMatches": true,
+          "exactAllowedTransformation": true,
+          "onlyCRRemoval": false,
+          "testTrimsBlankEOF": true
+        }
+      ],
+      "nativeRepeatRequired": false,
+      "reason": "两份CSS逐字节等于原件仅移除CR；测试仅另归一末尾空行。未改变任何CSS规则或测试逻辑，原生视觉结论仍适用。",
+      "testEvidence": {
+        "file": ".local/ux62-final-client-20261114-private.log",
+        "passed": 314,
+        "failed": 0,
+        "exitCode": 0,
+        "exitEvidence": "根代理提供实际工具chunk084162；本代理核对日志314/314，未重新运行。"
+      },
+      "historicalNativeHashesPreserved": true,
+      "cleanupEvidence": {
+        "file": ".local/ux62-native-support-20261114T232803+0800/cleanup-publicsafe.json",
+        "report": {
+          "at": "2026-11-14T23:50:29.115431+08:00",
+          "scope": "Final route/hotel native continuation cleanup only; no phone/GPS/strictTC31/first-use-human closure",
+          "runId": "20261114T232910+0800-09e72bfe",
+          "runnerSession": 27924,
+          "normalStopProven": true,
+          "stopCommandActualExitCode": 0,
+          "runnerActualExitCode": 0,
+          "exitEvidence": {
+            "stopCommandChunk": "6d149f",
+            "runnerWaitChunk": "965f35"
+          },
+          "finalStatus": "stopped",
+          "cleanupErrors": [],
+          "isolatedPortsFree": {
+            "6440": true,
+            "15179": true,
+            "18095": true
+          },
+          "mysqlShutdownCompleteLogObserved": true,
+          "mainHttpStatuses": {
+            "5173": 200,
+            "8081": 200
+          },
+          "mainFingerprintUnchangedDuringRun": true,
+          "mainCounts": {
+            "tables": 27,
+            "configs": 4,
+            "mediaFiles": 106
+          },
+          "mainDifferences": {
+            "tables": [],
+            "configs": [],
+            "mediaEqual": true
+          },
+          "unrelated49EntriesMatched": true,
+          "unrelatedDifferences": [],
+          "business19FilesMatched": true,
+          "business19Differences": [],
+          "productionSourceUnchanged": true,
+          "sourceDifferences": [],
+          "stableJarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+          "finalMeCssSha256": "fb7c0230aa923549fb214b9f38d876da35de1fc6b3abe001d4a7ba602e7194e2",
+          "finalCommunityCssSha256": "6ad55b077312f46fb6343d5485d88dfcd9cd6e5382dcc11b6fa32d7ca2c09c45",
+          "businessFinalStateMatched": true,
+          "stockEvidenceBoundary": "All ticket/room calendar versions remain initial v1; no updated-after-created rows; held/sold zero; no order/inventory/event rows. This is seed-state evidence, not a pre-recorded full calendar row-hash comparison.",
+          "liveHandleObservationCount": 24,
+          "former654d": {
+            "status": "abandoned",
+            "actualRunnerExitCode": null,
+            "normalStopProven": false,
+            "readyOriginalPreserved": "former-run-stale-status-private.json",
+            "interruptionEvidence": "former-run-interruption-publicsafe.json",
+            "oldApprovedCssBaselinesPreserved": true
+          },
+          "excludedMisdrivenMapRun": {
+            "runId": "2026-11-13T074719023Z-c44b4cf0",
+            "notCountedAsSuccess": true,
+            "actualOuterExitCode": null
+          },
+          "privateRuntimeLogSetsCopied": 2,
+          "evidenceFiles": [
+            "setup-publicsafe.json",
+            "owned-listeners-publicsafe.json",
+            "miniprogram-copy-verification-private.json",
+            "native-targets-publicsafe.json",
+            "business-final-readonly-publicsafe.json",
+            "live-handle-observations-publicsafe.json",
+            "stopped-status-private.json",
+            "main-before-private.json",
+            "main-after-private.json",
+            "source-before-private.json",
+            "source-after-private.json",
+            "business19-before-private.json",
+            "business19-after-private.json",
+            "unrelated49-before-private.json",
+            "unrelated49-after-private.json",
+            "runtime-log-manifests-private.json"
+          ],
+          "complete": true
+        },
+        "boundary": "仅说明最终09e72bfe轮收尾；不改变654d旧轮exit未知记录。"
+      }
+    },
+    "frozenSourceHashCheckBoundary": "At native completion; three later formatting-only changes separately bound to final source and reviewed."
+  },
+  "businessReadOnlyFinal": {
+    "at": "2026-11-14T23:48:14.337366+08:00",
+    "runId": "20261114T232910+0800-09e72bfe",
+    "scope": "Single final read-only isolated aggregation after root route/hotel native UI; no order/note fixture writes performed",
+    "expectedFinalStateMatched": true,
+    "summary": {
+      "notes": 1,
+      "orders": 0,
+      "orderEvents": 0,
+      "publicNotes": 0,
+      "pendingNotes": 1,
+      "roomInventory": {
+        "held": 0,
+        "rows": 70,
+        "sold": 0,
+        "maxVersion": 1,
+        "minVersion": 1,
+        "totalCount": 300,
+        "rowsChangedAfterCreation": 0
+      },
+      "ticketInventory": {
+        "held": 0,
+        "rows": 7,
+        "sold": 0,
+        "maxVersion": 1,
+        "minVersion": 1,
+        "totalCount": 120,
+        "rowsChangedAfterCreation": 0
+      },
+      "orderInventoryRows": 0,
+      "isolatedBehaviorRows": 1,
+      "originalSeedPendingV2": 1
+    },
+    "inventoryEvidence": "All ticket/room calendar versions remain initial v1; no updated-after-created rows; held/sold zero; no order/inventory/event rows. This is seed-state evidence, not a pre-recorded full calendar row-hash comparison.",
+    "noIdentityContactsBodyOrSessionsQueried": true
+  },
+  "cleanup": {
+    "at": "2026-11-14T23:50:29.115431+08:00",
+    "scope": "Final route/hotel native continuation cleanup only; no phone/GPS/strictTC31/first-use-human closure",
+    "runId": "20261114T232910+0800-09e72bfe",
+    "runnerSession": 27924,
+    "normalStopProven": true,
+    "stopCommandActualExitCode": 0,
+    "runnerActualExitCode": 0,
+    "exitEvidence": {
+      "stopCommandChunk": "6d149f",
+      "runnerWaitChunk": "965f35"
+    },
+    "finalStatus": "stopped",
+    "cleanupErrors": [],
+    "isolatedPortsFree": {
+      "18095": true,
+      "15179": true,
+      "6440": true
+    },
+    "mysqlShutdownCompleteLogObserved": true,
+    "mainHttpStatuses": {
+      "8081": 200,
+      "5173": 200
+    },
+    "mainFingerprintUnchangedDuringRun": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "mainDifferences": {
+      "tables": [],
+      "configs": [],
+      "mediaEqual": true
+    },
+    "unrelated49EntriesMatched": true,
+    "unrelatedDifferences": [],
+    "business19FilesMatched": true,
+    "business19Differences": [],
+    "productionSourceUnchanged": true,
+    "sourceDifferences": [],
+    "stableJarSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+    "finalMeCssSha256": "fb7c0230aa923549fb214b9f38d876da35de1fc6b3abe001d4a7ba602e7194e2",
+    "finalCommunityCssSha256": "6ad55b077312f46fb6343d5485d88dfcd9cd6e5382dcc11b6fa32d7ca2c09c45",
+    "businessFinalStateMatched": true,
+    "stockEvidenceBoundary": "All ticket/room calendar versions remain initial v1; no updated-after-created rows; held/sold zero; no order/inventory/event rows. This is seed-state evidence, not a pre-recorded full calendar row-hash comparison.",
+    "liveHandleObservationCount": 24,
+    "former654d": {
+      "status": "abandoned",
+      "actualRunnerExitCode": null,
+      "normalStopProven": false,
+      "readyOriginalPreserved": "former-run-stale-status-private.json",
+      "interruptionEvidence": "former-run-interruption-publicsafe.json",
+      "oldApprovedCssBaselinesPreserved": true
+    },
+    "excludedMisdrivenMapRun": {
+      "runId": "2026-11-13T074719023Z-c44b4cf0",
+      "notCountedAsSuccess": true,
+      "actualOuterExitCode": null
+    },
+    "privateRuntimeLogSetsCopied": 2,
+    "complete": true
+  },
+  "preservedFailures": [
+    {
+      "run": "2026-11-13T074719023Z-c44b4cf0",
+      "complete": false,
+      "httpServerStopped": true,
+      "actualOuterExitCode": null,
+      "sourceFilesUnchanged": false,
+      "countedAsPassed": false,
+      "originalFile": "验收记录/M6_地图竞态_原生受控_2026-11-13T074719023Z-c44b4cf0.json",
+      "reason": "Native driver accidentally included in unit command; WebSocket failure and edits during run; originals retained outside this commit."
+    },
+    {
+      "preparation": "2026-11-13 15:51",
+      "runCreated": false,
+      "normalStopClaimed": false
+    },
+    {
+      "run": "20261113T215220+0800-654d3a27",
+      "status": "abandoned",
+      "actualRunnerExitCode": null,
+      "normalStopProven": false,
+      "screenshotsRetained": 11,
+      "cssCorrectionRecordsRetained": true
+    },
+    {
+      "tool": "official cmd wrapper with ampersand query",
+      "actualOuterExitCode": 1,
+      "countedAsProductFailure": false,
+      "correction": "Same installed official CLI entry with intact arguments; actual native page dates verified"
+    },
+    {
+      "tool": "cached accessibility bounds after scroll",
+      "countedAsProductFailure": false,
+      "correction": "Fresh screenshot coordinate used to choose intended origin"
+    }
+  ],
+  "boundaries": {
+    "tasksComplete": 36,
+    "tcDirect": 38,
+    "tcPartial": 6,
+    "m6Complete": false,
+    "phoneLast": true,
+    "paperDeferred": true,
+    "independentHumanFirstUseCompleted": false,
+    "phoneGpsAndBackgroundAudioCompleted": false,
+    "strictSameStreamNaturalExpiryCompleted": false,
+    "hotelListDateAndStartingPriceStillPending": true,
+    "licensedRealImagesStillPending": true,
+    "nativeTabBarFontUnchanged": true,
+    "accessibilityCertificationClaimed": false
+  },
+  "postNativeFormatting": {
+    "changes": [
+      {
+        "file": "miniprogram/pages/me/index.wxss",
+        "nativeOrTestedBeforeSha256": "fb7c0230aa923549fb214b9f38d876da35de1fc6b3abe001d4a7ba602e7194e2",
+        "finalSha256": "87dff7630832a054af65edc8aeb811900eeea695fa54605614aead27ac97e369",
+        "onlyChange": "CR removal; test additionally trims empty EOF lines",
+        "sameNonLineEndingBytes": true
+      },
+      {
+        "file": "miniprogram/styles/community.wxss",
+        "nativeOrTestedBeforeSha256": "6ad55b077312f46fb6343d5485d88dfcd9cd6e5382dcc11b6fa32d7ca2c09c45",
+        "finalSha256": "a6b84f6ba6d6c6454a9dbb15b9561119e880fc6144b4f7072acec54c77f86018",
+        "onlyChange": "CR removal; test additionally trims empty EOF lines",
+        "sameNonLineEndingBytes": true
+      },
+      {
+        "file": "tests/mini-hotel-availability-view.test.cjs",
+        "nativeOrTestedBeforeSha256": "6df8c97c46b163a5784c0053e0992dbd43c59f16e4d748669a3236dd458b563d",
+        "finalSha256": "41a8143bf0a30089e84b3af33dc399d37c727aaf1c80b9125bf0d950f4e86d98",
+        "onlyChange": "CR removal; test additionally trims empty EOF lines",
+        "sameNonLineEndingBytes": true
+      }
+    ],
+    "nativeReexecutionRequired": false,
+    "reason": "CSS only removes CR line-ending bytes; test additionally trims blank EOF; no non-line-ending byte changes",
+    "independentlyReviewed": true,
+    "clientRegressionRerunPassed": 314
+  }
+}

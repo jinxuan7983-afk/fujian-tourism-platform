@@ -21,7 +21,8 @@ Page({
   async quote() {
     const data = await api.request(`/room-types/${this._options.roomTypeId}/availability?checkIn=${this.data.checkIn}&checkOut=${this.data.checkOut}&quantity=${this.data.quantity}`)
     if (!this._alive) return
-    this.setData({ availability: Object.assign({},data,{ days: data.days.map(day => Object.assign({},day,{ priceText: booking.money(day.priceCents), subtotalText: booking.money(day.priceCents == null ? null : day.priceCents * data.quantity) })) }), amountText: booking.money(data.amountCents) })
+    const availability = ranges.availabilityView(data, booking.money)
+    this.setData({ availability, amountText: availability.amountText })
   },
   nameChanged(event) { if (!this.data.uncertain && !this.data.submitting) { this._request = null; this.setData({ contactName: event.detail.value }) } },
   phoneChanged(event) { if (!this.data.uncertain && !this.data.submitting) { this._request = null; this.setData({ contactPhone: event.detail.value }) } },
@@ -46,12 +47,12 @@ Page({
       if (!active()) return
       const uncertain = !error.code || error.code === 'RETRY_LATER' || error.statusCode >= 500
       this.setData({ uncertain, error: error.message, requestId: error.requestId || '' })
-      if (error.code === 'PRICE_CHANGED') { const old = this.data.amountText; this._request = null; try { await this.quote(); if (active()) this.setData({ priceNotice: `价格发生变化：此前 ${old}，当前总价 ${this.data.amountText}。请核对逐晚明细后再次确认。` }) } catch (_) { if (active()) this.setData({ availability: null, priceNotice: '价格已变化，请重新加载住宿报价后再确认。' }) } }
+      if (error.code === 'PRICE_CHANGED') { const old = this.data.amountText; this._request = null; try { await this.quote(); if (active()) { const current = this.data.availability; this.setData({ priceNotice: !current.bookable ? `价格发生变化：此前 ${old}，当前所选日期不可预订，请调整日期或间数。` : !current.hasAmount ? `价格发生变化：此前 ${old}，当前无法计算总价，请重新加载报价。` : `价格发生变化：此前 ${old}，当前总价 ${this.data.amountText}。请核对逐晚明细后再次确认。` }) } } catch (_) { if (active()) this.setData({ availability: null, priceNotice: '价格已变化，请重新加载住宿报价后再确认。' }) } }
       else if (!uncertain && !['UNAUTHENTICATED','ACCOUNT_DISABLED'].includes(error.code)) { this._request = null; if (error.code === 'STOCK_INSUFFICIENT') try { await this.quote() } catch (_) {} }
     }
     finally { if (this._alive) this.setData({ submitting: false }) }
   },
-  adjust() { if (!this.data.submitting && !this.data.uncertain) { if (getCurrentPages().length > 1) wx.navigateBack(); else wx.redirectTo({ url: '/pages/hotel/detail?id=' + this._options.hotelId }) } },
+  adjust() { if (!this.data.submitting && !this.data.uncertain && !this._confirming) { const pages = getCurrentPages(), previous = pages[pages.length - 2]; if (previous && previous.route === 'pages/hotel/detail' && previous._id === this._options.hotelId) { previous._focusDates = true; wx.navigateBack() } else wx.redirectTo({ url: '/pages/hotel/detail?id=' + this._options.hotelId + '&edit=1' }) } },
   viewOrders() { wx.navigateTo({ url: '/pages/orders/index' }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })
