@@ -1,0 +1,665 @@
+{
+  "at": "2026-11-15T23:42:49.228562+08:00",
+  "scope": "UX09 hotel list full-stay starting total and retained detail selection; local deployment",
+  "sourceBefore": "b68c765b9c0342b939e4d9f21a8891029fae0506",
+  "sourceFiles": [
+    {
+      "file": "backend/src/main/java/cn/fujian/tourism/booking/HotelController.java",
+      "sha256": "30ce33d03bcfe77f1fbbf7a0b9e689458d15b5da1797f76163f5e6a1ab810e68",
+      "expectedGitBlobSha1": "7fbc02d90621c17caae00bcda350ed91460ad87c"
+    },
+    {
+      "file": "backend/src/main/java/cn/fujian/tourism/booking/HotelService.java",
+      "sha256": "95f32d15629b6bfa14fed2afe3bfa67eb6e3152a89a9220463039170f6b14576",
+      "expectedGitBlobSha1": "f5ce660524de56a130b0694c081b72f288e7ad04"
+    },
+    {
+      "file": "backend/src/test/java/cn/fujian/tourism/booking/HotelStaySearchTest.java",
+      "sha256": "a90bd3981ca23bff5927fa7e40a9092b4e29aadb80a6b4ce74b362e6af493ae2",
+      "expectedGitBlobSha1": "cc495c967b033c9b17306cd07b7eff3fcc8e5506"
+    },
+    {
+      "file": "miniprogram/pages/hotel/list.js",
+      "sha256": "2895db20311f54ee43e5ff007939354fedf3f321b5e52dd31ca6f38d3b68e83f",
+      "expectedGitBlobSha1": "faba9aca6f72f4b2a4f91637e5250636e0a003c1"
+    },
+    {
+      "file": "miniprogram/pages/hotel/list.wxml",
+      "sha256": "4e17432ff6ce4736c5d144151c7787c5933995a88fd08965e43baa772c85e367",
+      "expectedGitBlobSha1": "6f450ae0d4e1f1f3a9c4168229f852d8b4b6eaad"
+    },
+    {
+      "file": "miniprogram/pages/hotel/list.wxss",
+      "sha256": "ce310fad7431d0bf72d7336f63a9d8bb1a2f912453b87b7f210a2a15eb27f1c8",
+      "expectedGitBlobSha1": "ab38fcbb12f3bf953fe739c1ac01a1ecbbce27b5"
+    },
+    {
+      "file": "miniprogram/pages/hotel/detail.js",
+      "sha256": "0a49da4c5979e0eba06e1f817473b3eaf8eaa01df070c10da46a9dba1fd4b2a6",
+      "expectedGitBlobSha1": "2a22bf689b76310bcff912a7e27abb595dc270ef"
+    },
+    {
+      "file": "miniprogram/pages/hotel/detail.wxml",
+      "sha256": "1e7162827df6637ada0105bd7f3dfa51c18d8c2a84c68b8021fe896bf0a33219",
+      "expectedGitBlobSha1": "e80f8948bce2256e53486b8b8863c0323a015761"
+    },
+    {
+      "file": "miniprogram/utils/hotel.js",
+      "sha256": "a5590bdb6723f75462f70543b2ebf7cac7191d4cf04cf1b3f647918f15e151f6",
+      "expectedGitBlobSha1": "7ff9552c0f7e83702d9704c8cf8d79e05ce04022"
+    },
+    {
+      "file": "tests/mini-hotel-search.test.cjs",
+      "sha256": "7a18a63d6d39f5de683888e985818a5281759dc7db4fa94a1d03b9807ca716e6",
+      "expectedGitBlobSha1": "49314f8c8d08ffe49f61f5f6a6d500f85944a4f5"
+    },
+    {
+      "file": "tests/mini-hotel-booking.test.cjs",
+      "sha256": "ebda394f4219d08473ad5f2acd927d1d4de28f3729ccafb94acaa4987ccced29",
+      "expectedGitBlobSha1": "b5e6754d634480e6722a93385ddcbbb1ff552d3f"
+    },
+    {
+      "file": "tests/package.json",
+      "sha256": "f2a4d5a5afe1abe94bf7dfc83e697748e730c7da79d35c4dc4c3a12d5e401d9a",
+      "expectedGitBlobSha1": "c937a272ee31c4a7481ac30a1ba6488d47c95bef"
+    }
+  ],
+  "clientRegression": {
+    "workingTree": {
+      "passed": 329,
+      "failed": 0,
+      "actualExitCode": 0,
+      "evidenceChunk": "79dd06"
+    },
+    "cleanHeadOverlay": {
+      "passed": 329,
+      "failed": 0,
+      "actualExitCode": 0,
+      "evidenceChunk": "4eefcb",
+      "all12FrozenFilesEqual": true
+    },
+    "rawFile": "验收记录/M6_酒店列表起价_客户端回归_20261115.txt",
+    "rawSha256": "063e71f6c68af80ed93b59e8ff3028607d1f50a7aaaf7606867c36c185a3c5bd"
+  },
+  "backendValidation": {
+    "cleanHeadOnlyApprovedJavaOverlay": true,
+    "java": "17",
+    "pureTests": 5,
+    "realDatabaseM3Tests": 24,
+    "total": 29,
+    "failed": 0,
+    "skipped": 0,
+    "actualExitCode": 0,
+    "dbRunId": "20261115T224448+0800-5e7c4c2a",
+    "dbPort": 2902,
+    "dbVersion": "8.4.13",
+    "dedicatedTestSchema": true,
+    "main3307UsedForTests": false,
+    "jarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+    "suites": [
+      {
+        "name": "cn.fujian.tourism.booking.HotelStaySearchTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xmlSha256": "b60f75ec6b89eef3caf5fcad68517f1658136bb237e46adff97edc260089522f",
+        "cases": [
+          "fullRoomRequiredAndOneBatchQuery",
+          "cutoffAndStayBounds",
+          "missingClosedShortAndNoPriceCannotQuote",
+          "legacyListAndSqlVisibility",
+          "cheapestCompleteTotalIncludesQuantityAndTieUsesId"
+        ]
+      },
+      {
+        "name": "cn.fujian.tourism.M3HotelTest",
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xmlSha256": "9cf0bdcd2f232765a3481d55c79a03f6ece94b600026377ac1a7d7fee2f42914",
+        "cases": [
+          "concurrentOverlappingThreeNightBookingsNeverPartiallyOversell",
+          "wrongImagePurposeAndOwnerCannotBindHotelOrRoom",
+          "concurrentSameKeyDifferentStayHasOneWinner",
+          "allThirteenHotelHttpRoutesExecuteWithAuthenticationFirst",
+          "hotelIdempotencyIncludesEveryDateAndReplaysTerminalSnapshot",
+          "calendarBatchVersionConflictAndMixedHoldSoldFloorAreAtomic",
+          "publicVisibilityScenicFilterAndVersionedHotelEditing",
+          "eventFailureRollsBackAllNightsAndAllowsSameKeyRetry",
+          "hiddenAndDisabledProductsBlockNewButKeepSnapshotsProcessable",
+          "multiNightExpiryCommitsBeforeErrorAndIsReentrant",
+          "missingAndClosedNightsAreUnbookableWithoutFakePrice",
+          "changedNightReturnsCompleteNewPriceWithoutConsumingRequest",
+          "disabledUserCannotCreateAfterSharedLockSerializes",
+          "hotelOrderHttpHasHotelDatesStrictFieldsAndCrossUserIsolation",
+          "tc25AvailabilityAndCreateIdentifyMiddleNightWithoutPartialHolds",
+          "tc27ConfirmedCancellationBeforeAtAndAfterDeadline",
+          "hotelAndRoomMediaHonorVisibilityAndRetainPrivateReferences",
+          "tc26NightsQuantityAndLastNightWindowHaveExactBoundaries",
+          "fourteenNightsFiveRoomsCreateFourteenAtomicLines",
+          "laterStockAndAdminAuditFailuresRollbackEarlierNights",
+          "tc24ThreeDifferentNightsTwoRoomsLeaveCheckoutUntouched",
+          "roomPointLockUsesCompositeUniqueIndex",
+          "completeOnlyAtCheckoutNoonKeepsAllSoldAndAuditsOnce",
+          "tc27CreateDeadlineAndHoldClipAtCheckInFourteen"
+        ]
+      }
+    ]
+  },
+  "http": {
+    "at": "2026-11-15T22:53:22.344832+08:00",
+    "runId": "20261115T224448+0800-5e7c4c2a",
+    "jarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+    "checks": [
+      {
+        "name": "legacy list remains date-free",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "new all-date list",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "list total matches fresh room quote 5",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "list total matches fresh room quote 4",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "list total matches fresh room quote 3",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "list total matches fresh room quote 2",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "list total matches fresh room quote 1",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 7",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 8",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 9",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 10",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 11",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 12",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "invalid or partial parameter 13",
+        "status": 400,
+        "code": "INVALID_ARGUMENT",
+        "passed": true
+      },
+      {
+        "name": "empty page keeps original total",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "keyword filtering still works",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "two-room total scales at full stay",
+        "status": 200,
+        "code": "OK",
+        "passed": true
+      }
+    ],
+    "availableQuotes": [
+      {
+        "hotelId": "5",
+        "checkIn": "2026-11-17",
+        "checkOut": "2026-11-19",
+        "quantity": 1,
+        "nightCount": 2,
+        "status": "AVAILABLE",
+        "roomTypeId": "9",
+        "amountCents": 4800,
+        "bookableRoomTypeCount": 2
+      },
+      {
+        "hotelId": "4",
+        "checkIn": "2026-11-17",
+        "checkOut": "2026-11-19",
+        "quantity": 1,
+        "nightCount": 2,
+        "status": "AVAILABLE",
+        "roomTypeId": "7",
+        "amountCents": 4800,
+        "bookableRoomTypeCount": 2
+      },
+      {
+        "hotelId": "3",
+        "checkIn": "2026-11-17",
+        "checkOut": "2026-11-19",
+        "quantity": 1,
+        "nightCount": 2,
+        "status": "AVAILABLE",
+        "roomTypeId": "5",
+        "amountCents": 4800,
+        "bookableRoomTypeCount": 2
+      },
+      {
+        "hotelId": "2",
+        "checkIn": "2026-11-17",
+        "checkOut": "2026-11-19",
+        "quantity": 1,
+        "nightCount": 2,
+        "status": "AVAILABLE",
+        "roomTypeId": "3",
+        "amountCents": 4800,
+        "bookableRoomTypeCount": 2
+      },
+      {
+        "hotelId": "1",
+        "checkIn": "2026-11-17",
+        "checkOut": "2026-11-19",
+        "quantity": 1,
+        "nightCount": 2,
+        "status": "AVAILABLE",
+        "roomTypeId": "1",
+        "amountCents": 4800,
+        "bookableRoomTypeCount": 2
+      }
+    ],
+    "complete": true,
+    "businessWrites": false
+  },
+  "native": {
+    "mechanism": "Official registered WeChat automator element tap/input/picker change and simulator screenshots",
+    "physicalPickerWheelOrMouseClaimed": false,
+    "phoneClaimed": false,
+    "responseMocked": false,
+    "setDataUsed": false,
+    "orderOrNoteSubmitted": false,
+    "images": [
+      {
+        "file": "验收记录/UX_酒店列表_两晚合计起价_20261115.jpg",
+        "sha256": "5062ba05046cb60826874557b64dd8e1a1b054555be5620e301e4b42d06128f1",
+        "role": "native-process",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_关键词空结果_20261115.jpg",
+        "sha256": "2edcb84575c096c823ada0046f713c5f2c24846725e2299bd988172526835275",
+        "role": "before",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_当天截止明确提示_20261115.jpg",
+        "sha256": "dae404a15ac2d39405b207155592b7b7399b1b987adf39ba03cbc17ea032cb8e",
+        "role": "native-process",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_日期选择首屏_20261115.jpg",
+        "sha256": "c2583afde0c4756efc6cad6a708605c7ce492166e0c11e46cd79ca5b3751964f",
+        "role": "before",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_最终搜索文字完整_20261115.jpg",
+        "sha256": "09729f31164400c334cc10157704f43530dcda860e173a17a06a218f73d8049f",
+        "role": "final",
+        "sourceRun": "20261115T232558+0800-e2e10840"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_最终日期与合计_20261115.jpg",
+        "sha256": "4964ef85c2ab288ea2a723fa703c907e7b249cf9eac7f9ded6ae1fa38c5586d5",
+        "role": "final",
+        "sourceRun": "20261115T232558+0800-e2e10840"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_每晚两间合计_20261115.jpg",
+        "sha256": "4fb21d3fdd368d4e1f1c717af7fe62486d626ea3bae86ae6ea744b7dfeaecbaf",
+        "role": "native-process",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_缺房不显示虚假起价_20261115.jpg",
+        "sha256": "d50209e3f5e0b191e3198cba1d24e1f0033804f16de8b168a60e2e1c69962cd5",
+        "role": "native-process",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      },
+      {
+        "file": "验收记录/UX_酒店列表_详情继承日期房型间数_20261115.jpg",
+        "sha256": "4f6ca8631954a88358d24975229c0f6985dff2dc93133ea76e62d8229322f3a6",
+        "role": "native-process",
+        "sourceRun": "20261115T224448+0800-5e7c4c2a"
+      }
+    ],
+    "observed": {
+      "twoNightsOneRoomTotal": "48.00",
+      "twoNightsTwoRoomsTotal": "96.00",
+      "checkIn": "2026-11-17",
+      "checkOut": "2026-11-19",
+      "preferredRoomId": "9",
+      "detailFreshTotal": "96.00",
+      "backToListRetainedAndRequoted": true,
+      "shortageNoFakePrice": true,
+      "cutoffExplained": true,
+      "emptyKeywordExplained": true,
+      "finalInputTextNotClipped": true
+    },
+    "authorizedVisualChanges": [
+      {
+        "file": "miniprogram/pages/hotel/list.wxss",
+        "before": "15ece2c7211caa81ba3d01c4640612e3fda9e173479c026f62ca1f5cfdefaaeb",
+        "after": "d534ad1dbf0556bafc802c60c18ca7b02ed6d22dfa94f5b567a289c38da2cde4",
+        "reason": "First actual 460x994 screenshot left initial quote beneath visible area; reduce card cover from300rpx to220rpx"
+      },
+      {
+        "file": "miniprogram/pages/hotel/list.wxss",
+        "before": "d534ad1dbf0556bafc802c60c18ca7b02ed6d22dfa94f5b567a289c38da2cde4",
+        "after": "ce310fad7431d0bf72d7336f63a9d8bb1a2f912453b87b7f210a2a15eb27f1c8",
+        "reason": "Actual typed native input clipped vertically; set explicit76rpx height and horizontal-only padding, matching query button"
+      }
+    ],
+    "stableSelectorIds": {
+      "file": "miniprogram/pages/hotel/list.wxml",
+      "before": "8b79fb74d6779d7ef3d6b625a22908c6ddeffcd645836e8129c98e5f3fdd5cd3",
+      "after": "4e17432ff6ce4736c5d144151c7787c5933995a88fd08965e43baa772c85e367",
+      "reason": "Stable selector ids for two date controls; SDK nth-child selector resolved both pickers"
+    }
+  },
+  "advancedReview": {
+    "model": "gpt-6-astra",
+    "status": "PASS_WITH_SCOPE_LIMITATIONS",
+    "openP1": 0,
+    "openP2": 0,
+    "openP3": 0,
+    "all9ImagesIndependentlyViewed": true,
+    "all12And49HashesMatched": true,
+    "privateReportSha256": "970fa33843776f535257c539971e669d89deb780c2559d1cec1cf34f0d7730df",
+    "independentOperationalReadOnlyChecks": {
+      "at": "2026-11-15T23:37:45.5089356+08:00",
+      "http": [
+        {
+          "url": "http://127.0.0.1:8081/actuator/health",
+          "status": 200,
+          "code": null,
+          "health": null,
+          "hotelTotal": null,
+          "legacyQuotesAbsent": null,
+          "quotes": null
+        },
+        {
+          "url": "http://127.0.0.1:5173/",
+          "status": 200,
+          "code": null,
+          "health": null,
+          "hotelTotal": null,
+          "legacyQuotesAbsent": null,
+          "quotes": null
+        },
+        {
+          "url": "http://127.0.0.1:8081/api/v1/hotels",
+          "status": 200,
+          "code": "OK",
+          "health": null,
+          "hotelTotal": 3,
+          "legacyQuotesAbsent": true,
+          "quotes": null
+        },
+        {
+          "url": "http://127.0.0.1:8081/api/v1/hotels?checkIn=2026-11-17&checkOut=2026-11-19&quantity=2",
+          "status": 200,
+          "code": "OK",
+          "health": null,
+          "hotelTotal": 3,
+          "legacyQuotesAbsent": null,
+          "quotes": [
+            {
+              "hotelId": "3",
+              "status": "AVAILABLE",
+              "checkIn": "2026-11-17",
+              "checkOut": "2026-11-19",
+              "quantity": 2,
+              "nightCount": 2,
+              "amountCents": 232000,
+              "roomTypeId": "5"
+            },
+            {
+              "hotelId": "2",
+              "status": "AVAILABLE",
+              "checkIn": "2026-11-17",
+              "checkOut": "2026-11-19",
+              "quantity": 2,
+              "nightCount": 2,
+              "amountCents": 224000,
+              "roomTypeId": "3"
+            },
+            {
+              "hotelId": "1",
+              "status": "AVAILABLE",
+              "checkIn": "2026-11-17",
+              "checkOut": "2026-11-19",
+              "quantity": 2,
+              "nightCount": 2,
+              "amountCents": 192000,
+              "roomTypeId": "1"
+            }
+          ]
+        },
+        {
+          "url": "http://127.0.0.1:8081/api/v1/hotels?checkIn=",
+          "status": 400,
+          "code": "INVALID_ARGUMENT",
+          "health": null,
+          "hotelTotal": null,
+          "legacyQuotesAbsent": null,
+          "quotes": null
+        }
+      ],
+      "mainJarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+      "oldBackupSha256": "9106b1ad97f1cfe6168fc04f5d28949767e8e32ad80bbb569be579325062f47d",
+      "privatePromotionBeforeAfterJsonEqual": true,
+      "ranFull106Or255Suite": false,
+      "freshRoomQuotes": [
+        {
+          "hotelId": "3",
+          "roomTypeId": "5",
+          "status": 200,
+          "bookable": true,
+          "amountCents": 232000,
+          "matchesList": true
+        },
+        {
+          "hotelId": "2",
+          "roomTypeId": "3",
+          "status": 200,
+          "bookable": true,
+          "amountCents": 224000,
+          "matchesList": true
+        },
+        {
+          "hotelId": "1",
+          "roomTypeId": "1",
+          "status": 200,
+          "bookable": true,
+          "amountCents": 192000,
+          "matchesList": true
+        }
+      ],
+      "finalSource12Matched": true,
+      "finalUnrelated49Matched": true
+    }
+  },
+  "finalBusinessReadOnly": {
+    "at": "2026-11-15T23:32:00.665443+08:00",
+    "runId": "20261115T232558+0800-e2e10840",
+    "summary": {
+      "notes": 1,
+      "events": 0,
+      "orders": 0,
+      "roomHeld": 0,
+      "roomRows": 70,
+      "roomSold": 0,
+      "publicNotes": 0,
+      "pendingNotes": 1,
+      "orderInventory": 0,
+      "roomMaxVersion": 1,
+      "roomMinVersion": 1
+    },
+    "headersAndOptionalAuthChecks": [
+      {
+        "invalidSyntheticToken": false,
+        "status": 200,
+        "code": "OK",
+        "json": true,
+        "cacheControlObserved": null
+      },
+      {
+        "invalidSyntheticToken": true,
+        "status": 401,
+        "code": "UNAUTHENTICATED",
+        "json": true,
+        "cacheControlObserved": null
+      }
+    ],
+    "businessWritesDuringUi": false,
+    "inventoryBoundary": "Seed versions v1/held0/sold0 and zero order rows; not a full before-after row hash",
+    "excludedValidationAssumption": "First supplemental script assumed all JSON APIs send no-store; observed existing public API has no Cache-Control header. This extra assumption is not an existing acceptance requirement, was not counted as passed and did not cause business changes."
+  },
+  "cleanup": {
+    "runId": "20261115T232558+0800-e2e10840",
+    "stopRequested": true,
+    "status": "stopped",
+    "cleanupErrors": [],
+    "mainFingerprintUnchanged": true,
+    "source12Unchanged": true,
+    "unrelated49Unchanged": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "backendExitCode": 1,
+    "mysqlLauncherExitCode": 0,
+    "runnerActualExitCode": 0,
+    "runnerWaitChunk": "9e3c87",
+    "allIsolatedPortsReleased": true,
+    "backendExit1WasRequestedTermination": true
+  },
+  "runtimePromotion": {
+    "at": "2026-11-15T23:36:23.512103+08:00",
+    "newJarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+    "oldJarBackupVerified": true,
+    "mainStartCommandActualExitCode": 0,
+    "mainStartWaitEvidenceChunk": "929f6c",
+    "checks": [
+      {
+        "port": 8081,
+        "path": "/actuator/health",
+        "status": 200
+      },
+      {
+        "port": 5173,
+        "path": "/",
+        "status": 200
+      },
+      {
+        "port": 8081,
+        "path": "/api/v1/hotels",
+        "status": 200
+      },
+      {
+        "port": 8081,
+        "path": "/api/v1/hotels?checkIn=2026-11-17&checkOut=2026-11-19&quantity=2",
+        "status": 200
+      },
+      {
+        "port": 8081,
+        "path": "/api/v1/hotels?checkIn=",
+        "status": 400
+      }
+    ],
+    "mainHotelCount": 3,
+    "mainFingerprintUnchanged": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "source12Matched": true,
+    "unrelated49Matched": true,
+    "runtimeScope": "Clean HEAD backend with only approved two Java files and new tests; no cloud-preparation source included",
+    "complete": true
+  },
+  "preservedFailures": {
+    "formerRun": "20261115T224448+0800-5e7c4c2a",
+    "formerRunnerActualExitCode": null,
+    "formerNormalStopProven": false,
+    "formerState": "abandoned",
+    "oldReadyPreserved": true,
+    "old29And17ResultsRetained": true,
+    "computerUseKernelAssetErrorAndResetFailed": true,
+    "coldAutomatorTimeoutAndStaleCompiledPageRetained": true,
+    "invalidSelectorAndCloseOpenAsyncRaceRetained": true,
+    "supplementalNoStoreAssumptionNotCountedAsPass": true
+  },
+  "scopeNotes": {
+    "relatedHotelTestPreexistingAppendIntentionallyIncluded": true,
+    "all49OriginalUnrelatedEntriesPreserved": true,
+    "tasksComplete": 36,
+    "tcDirect": 38,
+    "tcPartial": 6,
+    "m6Complete": false,
+    "phoneLast": true,
+    "paperDeferred": true,
+    "licensedImagesPending": true,
+    "all106Or255RerunClaimed": false
+  },
+  "completeWithinBatchScope": true
+}

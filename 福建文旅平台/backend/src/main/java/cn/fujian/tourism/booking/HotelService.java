@@ -59,6 +59,32 @@ public class HotelService {
         long total=db.queryForObject("SELECT COUNT(*) FROM hotel"+where,Long.class,args.toArray());args.add(size);args.add((page-1)*size);
         return Map.of("items",db.queryForList("SELECT * FROM hotel"+where+" ORDER BY id DESC LIMIT ? OFFSET ?",args.toArray()).stream().map(r->hotelView(r,admin,false)).toList(),"total",total,"page",page,"size",size);
     }
+    /** A display snapshot only; availability and order submission recheck inventory. */
+    @SuppressWarnings("unchecked")
+    public Map<String,Object> listForStay(int page,int size,String keyword,String city,String scenicId,LocalDate in,LocalDate out,int quantity){
+        stay(in,out,quantity);
+        var result=list(page,size,keyword,city,scenicId,"",null);
+        var items=(List<Map<String,Object>>)result.get("items");
+        if(items.isEmpty())return result;
+        var args=new ArrayList<Object>();args.add(in);args.add(out);
+        for(var hotel:items)args.add(Long.parseLong(hotel.get("id").toString()));
+        String marks=String.join(",",Collections.nCopies(items.size(),"?"));
+        var rows=db.queryForList("SELECT r.id AS room_id,r.hotel_id,i.stay_date,i.price_cents,i.total_count,i.held_count,i.sold_count,i.sale_status FROM room_type r LEFT JOIN room_inventory i ON i.room_type_id=r.id AND i.stay_date>=? AND i.stay_date<? WHERE r.status='ENABLED' AND r.hotel_id IN ("+marks+") ORDER BY r.hotel_id,r.id,i.stay_date",args.toArray());
+        var rooms=new HashMap<Long,Map<Long,Map<LocalDate,Map<String,Object>>>>();
+        for(var row:rows){long hotel=number(row,"hotel_id"),room=number(row,"room_id");var nights=rooms.computeIfAbsent(hotel,k->new TreeMap<>()).computeIfAbsent(room,k->new HashMap<>());if(row.get("stay_date")!=null)nights.put(day(row.get("stay_date")),row);}
+        boolean cutoff=!clock.now().isBefore(in.atTime(14,0));
+        for(var hotel:items){
+            var candidates=rooms.getOrDefault(Long.parseLong(hotel.get("id").toString()),Map.of());
+            long bestId=0,bestAmount=Long.MAX_VALUE;int count=0;
+            for(var entry:candidates.entrySet()){
+                var evaluated=evaluateStay(stayDays(entry.getValue(),in,out),quantity);
+                if(evaluated.unavailableDates().isEmpty()&&!cutoff){count++;long amount=evaluated.amount();if(amount<bestAmount||(amount==bestAmount&&entry.getKey()<bestId)){bestAmount=amount;bestId=entry.getKey();}}
+            }
+            var quote=new LinkedHashMap<String,Object>();quote.put("checkIn",in.toString());quote.put("checkOut",out.toString());quote.put("quantity",quantity);quote.put("nightCount",ChronoUnit.DAYS.between(in,out));
+            quote.put("status",candidates.isEmpty()?"NO_ROOMS":cutoff?"CUTOFF":count>0?"AVAILABLE":"UNAVAILABLE");quote.put("roomTypeId",count>0?Long.toString(bestId):null);quote.put("amountCents",count>0?bestAmount:null);quote.put("bookableRoomTypeCount",count);hotel.put("stayQuote",quote);
+        }
+        return result;
+    }
     public Map<String,Object> saveHotel(String id,HotelWrite in,long admin){return tx.run(()->{
         long key=id==null?0:CatalogService.id(id);var before=id==null?null:one(db.queryForList("SELECT * FROM hotel WHERE id=? FOR UPDATE",key));
         if(before!=null)version(before,in.version());else if(in.version()!=null)throw Problem.invalid("新建不接受version");
@@ -87,10 +113,17 @@ public class HotelService {
     public List<Map<String,Object>> calendar(long id,LocalDate start,LocalDate end,boolean admin){
         if(start==null||end==null||end.isBefore(start)||ChronoUnit.DAYS.between(start,end)>89)throw Problem.invalid("请提供最多90天的有效日历范围");if(!admin){tickets.window(start);tickets.window(end);}else if(!end.isBefore(clock.now().toLocalDate()))tickets.window(end);
         var room=room(id);var parent=hotel(number(room,"hotel_id"),false);if(!admin&&(!"ENABLED".equals(room.get("status"))||!"PUBLISHED".equals(parent.get("status"))))throw Problem.missing();
-        var rows=new HashMap<LocalDate,Map<String,Object>>();for(var r:db.queryForList("SELECT * FROM room_inventory WHERE room_type_id=? AND stay_date BETWEEN ? AND ? ORDER BY stay_date",id,start,end))rows.put(day(r.get("stay_date")),r);var days=new ArrayList<Map<String,Object>>();
-        for(var d=start;!d.isAfter(end);d=d.plusDays(1)){var r=rows.get(d);var item=new LinkedHashMap<String,Object>();item.put("date",d.toString());item.put("priceCents",r==null?null:r.get("price_cents"));item.put("availableCount",r==null?0:number(r,"total_count")-number(r,"held_count")-number(r,"sold_count"));item.put("saleStatus",r==null?"UNCONFIGURED":r.get("sale_status"));if(admin){item.put("totalCount",r==null?0:r.get("total_count"));item.put("heldCount",r==null?0:r.get("held_count"));item.put("soldCount",r==null?0:r.get("sold_count"));item.put("version",r==null?null:r.get("version"));}days.add(item);}return days;
+        var rows=new HashMap<LocalDate,Map<String,Object>>();for(var r:db.queryForList("SELECT * FROM room_inventory WHERE room_type_id=? AND stay_date BETWEEN ? AND ? ORDER BY stay_date",id,start,end))rows.put(day(r.get("stay_date")),r);
+        var days=stayDays(rows,start,end.plusDays(1));
+        if(admin)for(var item:days){var r=rows.get(LocalDate.parse(item.get("date").toString()));item.put("totalCount",r==null?0:r.get("total_count"));item.put("heldCount",r==null?0:r.get("held_count"));item.put("soldCount",r==null?0:r.get("sold_count"));item.put("version",r==null?null:r.get("version"));}
+        return days;
     }
-    public Map<String,Object> availability(long id,LocalDate in,LocalDate out,int quantity){stay(in,out,quantity);var days=calendar(id,in,out.minusDays(1),false);var missing=new ArrayList<String>();long amount=0;for(var d:days){if(!"OPEN".equals(d.get("saleStatus"))||((Number)d.get("availableCount")).longValue()<quantity)missing.add(d.get("date").toString());if(d.get("priceCents")!=null)amount=Math.addExact(amount,Math.multiplyExact(((Number)d.get("priceCents")).longValue(),quantity));}var result=new LinkedHashMap<String,Object>();result.put("roomTypeId",Long.toString(id));result.put("checkIn",in.toString());result.put("checkOut",out.toString());result.put("quantity",quantity);result.put("nightCount",days.size());result.put("bookable",missing.isEmpty()&&clock.now().isBefore(in.atTime(14,0)));result.put("amountCents",missing.isEmpty()?amount:null);result.put("unavailableDates",missing);result.put("days",days);return result;}
+    private List<Map<String,Object>> stayDays(Map<LocalDate,Map<String,Object>> rows,LocalDate in,LocalDate out){
+        var days=new ArrayList<Map<String,Object>>();for(var d=in;d.isBefore(out);d=d.plusDays(1)){var r=rows.get(d);var item=new LinkedHashMap<String,Object>();item.put("date",d.toString());item.put("priceCents",r==null?null:r.get("price_cents"));item.put("availableCount",r==null?0:number(r,"total_count")-number(r,"held_count")-number(r,"sold_count"));item.put("saleStatus",r==null?"UNCONFIGURED":r.get("sale_status"));days.add(item);}return days;
+    }
+    private record StayEvaluation(List<String> unavailableDates,long amount) {}
+    private StayEvaluation evaluateStay(List<Map<String,Object>> days,int quantity){var missing=new ArrayList<String>();long amount=0;for(var d:days){if(!"OPEN".equals(d.get("saleStatus"))||((Number)d.get("availableCount")).longValue()<quantity||d.get("priceCents")==null)missing.add(d.get("date").toString());if(d.get("priceCents")!=null)amount=Math.addExact(amount,Math.multiplyExact(((Number)d.get("priceCents")).longValue(),quantity));}return new StayEvaluation(missing,amount);}
+    public Map<String,Object> availability(long id,LocalDate in,LocalDate out,int quantity){stay(in,out,quantity);var days=calendar(id,in,out.minusDays(1),false);var evaluation=evaluateStay(days,quantity);var result=new LinkedHashMap<String,Object>();result.put("roomTypeId",Long.toString(id));result.put("checkIn",in.toString());result.put("checkOut",out.toString());result.put("quantity",quantity);result.put("nightCount",days.size());result.put("bookable",evaluation.unavailableDates().isEmpty()&&clock.now().isBefore(in.atTime(14,0)));result.put("amountCents",evaluation.unavailableDates().isEmpty()?evaluation.amount():null);result.put("unavailableDates",evaluation.unavailableDates());result.put("days",days);return result;}
     public List<Map<String,Object>> writeCalendar(long id,CalendarWrite in,long admin){
         if(in.days().stream().map(DayWrite::date).distinct().count()!=in.days().size())throw Problem.invalid("日期不能重复");var days=in.days().stream().sorted(Comparator.comparing(DayWrite::date)).toList();
         try{return tx.run(()->{var observed=room(id);hotel(number(observed,"hotel_id"),true);lockRoom(id,number(observed,"hotel_id"));var current=new HashMap<LocalDate,Map<String,Object>>();var conflicts=new ArrayList<String>();int currentVersion=0;

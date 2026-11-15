@@ -3,6 +3,21 @@ function decodeQuery(value) { if (typeof value !== 'string') return ''; try { re
 function validDate(value) { if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false; const time = Date.parse(value + 'T00:00:00+08:00'); return Number.isFinite(time) && new Date(time + 8 * 3600000).toISOString().slice(0,10) === value }
 function addDays(value, days) { return new Date(Date.parse(value + 'T00:00:00+08:00') + (days * 24 + 8) * 3600000).toISOString().slice(0,10) }
 function nights(checkIn, checkOut) { return validDate(checkIn) && validDate(checkOut) ? (Date.parse(checkOut + 'T00:00:00+08:00') - Date.parse(checkIn + 'T00:00:00+08:00')) / 86400000 : NaN }
+function staySelection(options, today) {
+  const count = nights(options.checkIn, options.checkOut), quantity = String(options.quantity || '')
+  if (!validDate(today) || !Number.isFinite(count) || count < 1 || count > 14 || !/^[1-5]$/.test(quantity) || options.checkIn < today || options.checkOut > addDays(today, 90)) return null
+  return { checkIn: options.checkIn, checkOut: options.checkOut, quantity: Number(quantity), nightCount: count }
+}
+function stayQuoteView(quote, selection, money) {
+  const unknown = { available: false, amountText: '', roomTypeId: '', statusText: '报价暂不可用，进入详情重新查询' }
+  if (!quote || quote.checkIn !== selection.checkIn || quote.checkOut !== selection.checkOut || quote.quantity !== selection.quantity || quote.nightCount !== selection.nightCount) return unknown
+  if (quote.status === 'AVAILABLE') {
+    if (!validId(quote.roomTypeId) || !Number.isSafeInteger(quote.amountCents) || quote.amountCents < 0) return unknown
+    return { available: true, amountText: money(quote.amountCents), roomTypeId: quote.roomTypeId, statusText: '' }
+  }
+  const labels = { NO_ROOMS: '暂无可预订房型', CUTOFF: '所选入住日已过14:00预订截止', UNAVAILABLE: '所选日期或间数暂无可订房型' }
+  return Object.assign({}, unknown, { statusText: labels[quote.status] || unknown.statusText })
+}
 function bookingTarget(options) {
   const quantity = String(options.quantity || ''), count = nights(options.checkIn, options.checkOut)
   if (!validId(options.hotelId) || !validId(options.roomTypeId) || !/^[1-5]$/.test(quantity) || count < 1 || count > 14 || !Number.isFinite(count)) return null
@@ -29,4 +44,4 @@ function availabilityView(data, money) {
     amountText: data.amountCents != null ? money(data.amountCents) : ''
   })
 }
-module.exports = { validId, validDate, addDays, nights, bookingTarget, decodeQuery, availabilityView }
+module.exports = { validId, validDate, addDays, nights, staySelection, stayQuoteView, bookingTarget, decodeQuery, availabilityView }

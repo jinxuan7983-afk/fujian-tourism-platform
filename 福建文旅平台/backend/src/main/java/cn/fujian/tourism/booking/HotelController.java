@@ -3,6 +3,7 @@ package cn.fujian.tourism.booking;
 import cn.fujian.tourism.auth.AuthService;
 import cn.fujian.tourism.catalog.CatalogService;
 import cn.fujian.tourism.common.Api;
+import cn.fujian.tourism.common.Problem;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
@@ -14,7 +15,13 @@ import org.springframework.web.bind.annotation.*;
 public class HotelController {
     private final HotelService hotels;private final AuthService auth;
     public HotelController(HotelService hotels,AuthService auth){this.hotels=hotels;this.auth=auth;}
-    @GetMapping("/hotels") Api list(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String keyword,@RequestParam(defaultValue="") String city,@RequestParam(defaultValue="") String scenicId){auth.validateOptional(r);return Api.ok(hotels.list(page,size,keyword,city,scenicId,"",null));}
+    @GetMapping("/hotels") Api list(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String keyword,@RequestParam(defaultValue="") String city,@RequestParam(defaultValue="") String scenicId,@RequestParam(required=false) LocalDate checkIn,@RequestParam(required=false) LocalDate checkOut,@RequestParam(required=false) Integer quantity){
+        auth.validateOptional(r);
+        boolean supplied=r.getParameter("checkIn")!=null||r.getParameter("checkOut")!=null||r.getParameter("quantity")!=null;
+        if(!supplied&&checkIn==null&&checkOut==null&&quantity==null)return Api.ok(hotels.list(page,size,keyword,city,scenicId,"",null));
+        if(checkIn==null||checkOut==null||quantity==null)throw Problem.invalid("入住日期、离店日期和房间数须同时提供");
+        return Api.ok(hotels.listForStay(page,size,keyword,city,scenicId,checkIn,checkOut,quantity));
+    }
     @GetMapping("/hotels/{id}") Api detail(@PathVariable String id,HttpServletRequest r){auth.validateOptional(r);return Api.ok(hotels.detail(CatalogService.id(id),null));}
     @GetMapping("/room-types/{id}/availability") Api availability(@PathVariable String id,@RequestParam LocalDate checkIn,@RequestParam LocalDate checkOut,@RequestParam(defaultValue="1") int quantity,HttpServletRequest r){auth.validateOptional(r);return Api.ok(hotels.availability(CatalogService.id(id),checkIn,checkOut,quantity));}
     @GetMapping("/admin/hotels") Api adminList(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String keyword,@RequestParam(defaultValue="") String city,@RequestParam(defaultValue="") String status){return Api.ok(hotels.list(page,size,keyword,city,"",status,AuthService.id(auth.admin(r))));}
