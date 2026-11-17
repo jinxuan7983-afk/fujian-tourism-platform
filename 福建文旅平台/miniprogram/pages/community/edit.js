@@ -6,7 +6,8 @@ const idle = { selecting: false, uploading: false, saving: false, submitting: fa
 Page({
   data: {
     id: '', version: 0, status: 'DRAFT', title: '', content: '', scenicId: '', scenicIndex: 0,
-    spotNames: ['不关联景点'], spots: [], images: [], loading: true, loadFailed: false, reloadAvailable: false,
+    spotNames: ['不关联景点'], spots: [], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, scenicNotice: '', scenicChecking: false,
+    images: [], loading: true, loadFailed: false, reloadAvailable: false,
     ...idle, error: '', requestId: '', dirty: false, unavailable: false, needsLogin: false,
     published: false, notice: ''
   },
@@ -16,6 +17,11 @@ Page({
     this._epoch = 0
     this._revision = 0
     this._loadSerial = 0
+    this._spotSequence = 0
+    this._spotMatches = []
+    this._spotQuery = ''
+    this._selectedSpot = null
+    this._scenicSequence = 0
     this._ready = false
     this._id = options.id || ''
     // Keep the original route so re-login can return to this editor even after a new draft acquires an ID.
@@ -60,13 +66,14 @@ Page({
     const current = session.get(), id = current && current.profile ? String(current.profile.id) : ''
     if (this._logoutVersion !== this.logoutVersion() || (current && id !== this._ownerId)) {
       this._invalidated = true; this._epoch++; this._operation = null; this._receipt = null; this.cancelRedirect()
-      this.paint({ ...idle, title: '', content: '', images: [], scenicId: '', scenicIndex: 0, spots: [], spotNames: ['不关联景点'], dirty: false, loading: false, needsLogin: false, unavailable: true, notice: '', requestId: '', error: '登录身份已变化，请从我的游记重新打开' })
+      this._spotSequence++; this._scenicSequence++; this._spotMatches = []; this._spotQuery = ''; this._selectedSpot = null
+      this.paint({ ...idle, title: '', content: '', images: [], scenicId: '', scenicIndex: 0, scenicNotice: '', scenicChecking: false, spots: [], spotNames: ['不关联景点'], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, dirty: false, loading: false, needsLogin: false, unavailable: true, notice: '', requestId: '', error: '登录身份已变化，请从我的游记重新打开' })
       return false
     }
     if (!current) {
       if (!this.data.needsLogin) {
         this._epoch++; this._operation = null; this.cancelRedirect()
-        this.paint({ ...idle, settling: !!this._pendingWrite, loading: false, needsLogin: true, error: error ? error.message : '登录已过期，未提交内容已保留，请重新登录后继续', requestId: error && error.requestId || '' })
+        this.paint({ ...idle, settling: !!this._pendingWrite, loading: false, spotLoading: false, scenicChecking: false, needsLogin: true, error: error ? error.message : '登录已过期，未提交内容已保留，请重新登录后继续', requestId: error && error.requestId || '' })
       }
       return false
     }
@@ -82,7 +89,7 @@ Page({
   current(context) { return this.sameContext(context) && this.syncSession() && this.sameContext(context) },
   onShow() { this._visible = true; this.syncSession(); this.syncLeaveGuard() },
   onHide() { this._visible = false; this.disableLeaveGuard() },
-  onUnload() { this._unloaded = true; this._epoch++; this._operation = null; this.cancelRedirect(); this.disableLeaveGuard() },
+  onUnload() { this._unloaded = true; this._epoch++; this._spotSequence++; this._operation = null; this.cancelRedirect(); this.disableLeaveGuard() },
   login() { loginFlow.open(this._returnTo) },
   async bootstrap() {
     const context = { ...this.context(), loadSerial: ++this._loadSerial, revision: this._revision }
@@ -93,13 +100,49 @@ Page({
     else { this._ready = true; this.paint({ loading: false }) }
   },
   retryLoad() { if (this.data.loadFailed && !this.data.loading && !this._operation && this.syncSession() && !this.data.unavailable) this.bootstrap() },
-  async loadSpots(context) {
+  spotOption(item) { return { id: String(item.id), name: item.name + (item.city ? ` · ${item.city}` : ''), state: 'READY' } },
+  scenicMessage(spot) {
+    if (spot?.state === 'UNAVAILABLE') return '原关联景点暂不可展示，已保留原关联；提交前请更换景点或选择“不关联景点”。'
+    if (spot?.state === 'UNKNOWN') return '暂时无法读取原关联景点，已保留原关联。可重试读取，或更换景点。'
+    return ''
+  },
+  spotOptions(id = this.data.scenicId) {
+    const spots = this._spotMatches.slice()
+    if (id && !spots.some(spot => spot.id === id) && this._selectedSpot?.id === id) spots.unshift(this._selectedSpot)
+    const index = spots.findIndex(spot => spot.id === id)
+    return { spots, spotNames: ['不关联景点'].concat(spots.map(spot => spot.name)), scenicIndex: index >= 0 ? index + 1 : 0, scenicNotice: this.scenicMessage(this._selectedSpot) }
+  },
+  async fetchScenic(id) {
+    try { return this.spotOption(await api.request('/spots/' + id)) }
+    catch (error) { return { id, name: error.code === 'NOT_FOUND' ? '保留原关联（暂不可展示）' : '保留原关联（名称暂未读取）', state: error.code === 'NOT_FOUND' ? 'UNAVAILABLE' : 'UNKNOWN' } }
+  },
+  async retryScenic() {
+    if (!this.syncSession() || !this._ready || this.data.scenicChecking || !this.data.scenicId) return
+    const context = this.context(), id = this.data.scenicId, serial = ++this._scenicSequence
+    this.paint({ scenicChecking: true })
     try {
-      const data = await api.request('/spots?page=1&size=50&sort=NAME')
-      if (!this.current(context) || context.revision !== this._revision) return
-      const spots = data.items.map(item => ({ id: String(item.id), name: `${item.name} · ${item.city}` }))
-      this.paint({ spots, spotNames: ['不关联景点'].concat(spots.map(item => item.name)) })
-    } catch (_) { if (this.current(context)) this.paint({ notice: '景点列表加载失败，可先保存草稿，稍后再关联景点' }) }
+      const spot = await this.fetchScenic(id)
+      if (!this.current(context) || serial !== this._scenicSequence || this.data.scenicId !== id) return
+      this._selectedSpot = spot; this.paint(this.spotOptions())
+    } finally { if (this.sameContext(context) && serial === this._scenicSequence) this.paint({ scenicChecking: false }) }
+  },
+  spotKeywordInput(event) { if (this.syncSession() && this._ready && !this.data.unavailable && !this.data.confirming && !this.data.deleting) this.paint({ spotKeyword: event.detail.value.slice(0, 50) }) },
+  searchSpots() { if (this.syncSession() && this._ready && !this.data.unavailable && !this.data.confirming && !this.data.deleting) return this.loadSpots(this.context()) },
+  loadMoreSpots() { if (this.syncSession() && this._ready && !this.data.unavailable && !this.data.confirming && !this.data.deleting && this.data.spotHasMore && !this.data.spotLoading) return this.loadSpots(this.context(), false) },
+  async loadSpots(context, reset = true) {
+    if (!this.current(context)) return
+    const serial = ++this._spotSequence, page = reset ? 1 : this.data.spotPage + 1
+    if (reset) { this._spotQuery = this.data.spotKeyword.trim().slice(0, 50); this._spotMatches = []; this.paint({ ...this.spotOptions(), spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false }) }
+    this.paint({ spotLoading: true, spotError: '' })
+    try {
+      const data = await api.request(`/spots?page=${page}&size=50&sort=NAME&keyword=${encodeURIComponent(this._spotQuery)}`)
+      if (!this.current(context) || serial !== this._spotSequence) return
+      this._spotMatches = [...new Map(this._spotMatches.concat(data.items.map(item => this.spotOption(item))).map(spot => [spot.id, spot])).values()]
+      const selected = this._spotMatches.find(spot => spot.id === this.data.scenicId)
+      if (selected) { this._selectedSpot = selected; this._scenicSequence++ }
+      this.paint({ ...this.spotOptions(), ...(selected ? { scenicChecking: false } : {}), spotPage: page, spotTotal: data.total, spotLoadedCount: this._spotMatches.length, spotHasMore: data.items.length > 0 && page * 50 < data.total })
+    } catch (error) { if (this.current(context) && serial === this._spotSequence) this.paint({ spotError: error.message || '景点列表加载失败，可先保存草稿，稍后重试' }) }
+    finally { if (this.sameContext(context) && serial === this._spotSequence) this.paint({ spotLoading: false }) }
   },
   async loadNote(context) {
     try {
@@ -109,15 +152,17 @@ Page({
       if (note.status === 'DELETED') {
         this.paint({ loading: false, unavailable: true, error: '这篇游记已删除，不能继续编辑' }); return
       }
-      const spotIndex = note.scenicId ? this.data.spots.findIndex(item => item.id === String(note.scenicId)) : -1
+      const scenicId = note.scenicId ? String(note.scenicId) : ''
+      const selected = scenicId ? this._spotMatches.find(spot => spot.id === scenicId) || await this.fetchScenic(scenicId) : null
+      if (!this.current(context) || context.revision !== this._revision) { if (this.sameContext(context)) this.paint({ loading: false }); return }
+      this._selectedSpot = selected; this._scenicSequence++
       const reason = note.status === 'HIDDEN' ? '游记已下架：' + (note.reviewReason || '请修改内容') + '。保存为草稿后可重新提交审核。' : ''
-      const scenicNotice = note.scenicId && spotIndex < 0 ? '原关联景点暂不可展示，已清空，请重新选择' : ''
       this._ready = true
       this.paint({
         id: String(note.id), loading: false, loadFailed: false, reloadAvailable: false, version: note.version, status: note.status, title: note.title, content: note.content,
-        scenicId: spotIndex >= 0 ? String(note.scenicId) : '', scenicIndex: spotIndex >= 0 ? spotIndex + 1 : 0,
+        scenicId, ...this.spotOptions(scenicId), scenicChecking: false,
         images: this.noteImages(note), published: note.status === 'PUBLISHED', dirty: false,
-        notice: [reason, scenicNotice, this.data.notice].filter(Boolean).join(' ')
+        notice: [reason, this.data.notice].filter(Boolean).join(' ')
       })
       wx.setNavigationBarTitle({ title: note.status === 'PUBLISHED' ? '编辑已发布游记' : '编辑游记' })
     } catch (error) {
@@ -135,10 +180,14 @@ Page({
   titleInput(event) { this.change({ title: event.detail.value }) },
   contentInput(event) { this.change({ content: event.detail.value }) },
   scenicChange(event) {
+    if (!this.syncSession() || !this._ready || this.data.unavailable || this.data.deleting || this.data.confirming) return
     const index = Number(event.detail.value)
     if (!Number.isInteger(index) || index < 0 || index > this.data.spots.length) return
     const spot = index > 0 ? this.data.spots[index - 1] : null
-    this.change({ scenicIndex: index, scenicId: spot ? spot.id : '' })
+    if ((spot?.id || '') === this.data.scenicId) return
+    this._scenicSequence++
+    this._selectedSpot = spot
+    this.change({ scenicIndex: index, scenicId: spot ? spot.id : '', scenicNotice: this.scenicMessage(spot), scenicChecking: false })
   },
   begin(kind) {
     if (!this.syncSession() || !this._ready || this.data.unavailable || this._operation || this._pendingWrite || this.data.loading || this.data.loadFailed) return null

@@ -6,7 +6,7 @@
     <view class="service-row"><button bindtap="favorites">我的收藏 ↗</button><button bindtap="comments">我的评论 ↗</button></view>
     <view class="hint">订单用于演示，模拟支付不扣款。游记和评论审核通过后公开。</view>
   </view>
-  <view wx:if="{{!loggedIn}}" class="panel welcome"><image class="brand" src="/assets/brand/shanhai-minxing-icon.png"/><view class="panel-title">与福建，再近一点</view><view class="hint">登录后可以设置头像和昵称。<text>无需登录也可以继续探索福建风景。</text></view><button class="primary" bindtap="login" loading="{{busy}}" disabled="{{busy}}">微信登录</button></view>
+  <view wx:if="{{!loggedIn}}" class="panel welcome"><image class="brand" src="/assets/brand/shanhai-minxing-icon.png"/><view class="panel-title">与福建，再近一点</view><view class="hint">登录后可查看和管理订单、收藏景点、保存和管理游记，也可以设置头像和昵称。<text>无需登录也可以继续探索福建风景。</text></view><button class="primary" bindtap="login" loading="{{busy}}" disabled="{{busy}}">微信登录</button></view>
   <view wx:else class="panel">
     <view class="panel-title">编辑个人资料</view>
     <view wx:if="{{loading}}" class="hint">正在刷新资料…</view>

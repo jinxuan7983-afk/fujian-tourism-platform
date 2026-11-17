@@ -1,2 +1,3 @@
 @import "../../styles/booking.wxss";
+.booking-card input{height:76rpx;min-height:76rpx;padding:0 20rpx;line-height:76rpx}
 .stock-info{color:#718861;font-size:23rpx;margin-top:14rpx}.quantity-row{display:flex;justify-content:space-between;align-items:center;margin-top:30rpx;font-size:27rpx}.quantity-row>view{display:flex;align-items:center;gap:24rpx}.quantity-row button{margin:0;width:64rpx;height:64rpx;min-height:0;padding:0;font-size:28rpx;line-height:64rpx;background:#edf1e5;color:#3e6749}.booking-total{display:flex;align-items:center;justify-content:space-between;margin:36rpx 0;font-size:27rpx}.booking-total .amount{font-size:39rpx;color:#2d6044}.booking-notice{white-space:pre-wrap;word-break:break-all}

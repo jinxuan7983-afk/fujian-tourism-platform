@@ -12,7 +12,15 @@
     <view wx:if="{{published}}" class="editor-tip">这是已发布的游记。保存后会自动转为草稿并取消公开，需要重新提交审核。</view>
     <view class="editor-field"><view class="editor-label"><text>标题</text><text>{{title.length}} / 60</text></view><input class="editor-input" value="{{title}}" maxlength="60" disabled="{{confirming || deleting}}" placeholder="给这段旅程起一个标题（提交时必填）" bindinput="titleInput"/></view>
     <view class="editor-field"><view class="editor-label"><text>正文</text><text>{{content.length}} / 10000</text></view><textarea class="editor-textarea" value="{{content}}" maxlength="10000" disabled="{{confirming || deleting}}" auto-height placeholder="记录真实行程、见闻与建议。提交审核时正文至少20个字。" bindinput="contentInput"/></view>
-    <view class="editor-field"><view class="editor-label"><text>关联景点（选填）</text></view><picker range="{{spotNames}}" value="{{scenicIndex}}" disabled="{{confirming || deleting}}" bindchange="scenicChange"><view class="editor-scenic"><text>{{spotNames[scenicIndex]}}</text><text>⌄</text></view></picker></view>
+    <view class="editor-field"><view class="editor-label"><text>关联景点（选填）</text></view>
+      <view class="scenic-search"><input id="note-spot-keyword" value="{{spotKeyword}}" maxlength="50" placeholder="搜索景点名称或简介" disabled="{{confirming || deleting}}" bindinput="spotKeywordInput" bindconfirm="searchSpots" confirm-type="search"/><button id="search-note-spots" bindtap="searchSpots" disabled="{{confirming || deleting}}">查找景点</button></view>
+      <picker id="note-scenic-picker" range="{{spotNames}}" value="{{scenicIndex}}" disabled="{{spotLoading || scenicChecking || confirming || deleting}}" bindchange="scenicChange"><view class="editor-scenic"><text>{{spotNames[scenicIndex]}}</text><text>⌄</text></view></picker>
+      <view wx:if="{{spotLoading}}" class="scenic-search-hint">正在查询景点…</view>
+      <view wx:elif="{{!spotError}}" class="scenic-search-hint">已加载{{spotLoadedCount}}个匹配项，共{{spotTotal}}个；搜索不会修改已选关联。</view>
+      <button wx:if="{{spotHasMore}}" id="more-note-spots" class="scenic-more" bindtap="loadMoreSpots" disabled="{{spotLoading || confirming || deleting}}">加载更多景点</button>
+      <view wx:if="{{spotError}}" class="scenic-search-error"><text>{{spotError}}</text><button class="scenic-more" bindtap="searchSpots" disabled="{{confirming || deleting}}">重新查询景点</button></view>
+      <view wx:if="{{scenicNotice}}" class="editor-tip"><text>{{scenicNotice}}</text><button class="scenic-more" bindtap="retryScenic" loading="{{scenicChecking}}" disabled="{{scenicChecking || confirming || deleting}}">重试读取原关联</button></view>
+    </view>
     <view class="editor-field"><view class="editor-label"><text>旅途照片（最多9张）</text><text>{{images.length}} / 9</text></view>
       <view class="editor-images">
         <view wx:for="{{images}}" wx:key="id" class="editor-image"><image src="{{item.url}}" mode="aspectFill" data-url="{{item.url}}" bindtap="previewImage"/><text class="remove" data-index="{{index}}" bindtap="removeImage">×</text></view>

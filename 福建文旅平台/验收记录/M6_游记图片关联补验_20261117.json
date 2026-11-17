@@ -1,0 +1,933 @@
+{
+  "scope": "UX64游记真实选图、图片引用、关联景点分页/搜索与发布撤回桌面补验",
+  "date": "2026-11-17",
+  "sourceHead": "21600be615244d7f7bd71613be60d6635b8918cb",
+  "sourceOverlay": {
+    "miniprogram/pages/community/edit.js": "fae890a2c6a40c81889975cb6af27f367c0ca4873f636ac2af67df008f186ad9",
+    "miniprogram/pages/community/edit.wxml": "fe2158f4f10d760523274e03fb67a1ca5994402861f0884094c525a1c297886b",
+    "miniprogram/styles/community.wxss": "52f854e1b4142a9f2dc8df23ffbd25d837eb2c496453b12aa8eac356df8f3aa6",
+    "tests/mini-note-scenic-selection.test.cjs": "ff2b01c9079168b384fe4a0f612a62c6f74adc84ac0404d7ea39ed6dae08a974",
+    "tests/package.json": "3d8e567b442316dc933b6be4b6145b3b0d2442c0377ff0690c2b305eb34779a2"
+  },
+  "nativeRuntimeSources": {
+    "pages/community/edit.js": "fae890a2c6a40c81889975cb6af27f367c0ca4873f636ac2af67df008f186ad9",
+    "pages/community/edit.wxml": "fe2158f4f10d760523274e03fb67a1ca5994402861f0884094c525a1c297886b",
+    "styles/community.wxss": "52f854e1b4142a9f2dc8df23ffbd25d837eb2c496453b12aa8eac356df8f3aa6",
+    "utils/api.js": "e654c5099a00b9cddeabef3f7506d01b5edcf03799b6dd03e6913c3b94b09352",
+    "utils/session.js": "52122994b807f470cb96822bf628063c621f533e2c9c463552c34cc5287d51db",
+    "utils/local-images.js": "f33a7c97499a937509c0232d2fb7aaf81869bec60a2c8aa219121f656e62144a",
+    "utils/login-flow.js": "d76de16420e856ebab2572b510575726f67a8f6b1c4247c1f98a534f47927da9",
+    "app.js": "f09616ed759d8540c36e82fd453fae7bb69ad8316eef5943f320c2820373c4b2",
+    "app.json": "82c300c8eae879e8dc6c5c1f4535ee9f1215880f89ebf31e22f9883878c4a128"
+  },
+  "nativeRuntimeBoundary": "隔离副本来自工作树，并注入合成身份/本机API；冻结的三个页面/样式文件逐字节一致。不是整个干净HEAD的原生构建；干净客户端回归另行验证HEAD加五文件。",
+  "sourceBugEvidence": {
+    "oldEditSha256": "ff6cd72f2d2a240dee3b65a77fb3ecd53bfb166d90dbc412f03ddd4107b234c8",
+    "reproduction": "旧代码VM：总51项仅加载首50，原关联51打开后清空且dirty=false，标题保存将空关联发送；控制关联3仍保留",
+    "method": "independent advanced-model pure in-memory execution; not native HTTP"
+  },
+  "fixtures": [
+    {
+      "path": "验收记录/测试素材/UX64_20261117/fixture-a-green.png",
+      "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+      "bytes": 359,
+      "dimensions": [
+        160,
+        120
+      ],
+      "origin": "original generated solid-color synthetic PNG, not travel photograph"
+    },
+    {
+      "path": "验收记录/测试素材/UX64_20261117/fixture-b-orange.png",
+      "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+      "bytes": 359,
+      "dimensions": [
+        160,
+        120
+      ],
+      "origin": "original generated solid-color synthetic PNG, not travel photograph"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "验收记录/UX_游记图片关联_下架关联提交提示_20261117.jpg",
+      "sha256": "6bccc8d53c22d40cb73dd8471b7f2a672092fa3cfd720622d03e975d14b27086",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_两图上传与关联_20261117.jpg",
+      "sha256": "fc41bade75eb6af7c9d24ee4e750a8fe69736561c37d7df245d0ef028dfbaf03",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_两图重开保留首50外关联_20261117.jpg",
+      "sha256": "3242cd0e2ce6528abda51f45a2db014ec3a0747428999aa0a58c68b4ec8d89da",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_公开关联跳转正确景点_20261117.jpg",
+      "sha256": "7ca0e42a4ef380f7fd9c17d1610c44c3683fff23caf5b57ffa99d41c32e3a897",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_公开图片原生预览_20261117.jpg",
+      "sha256": "f60270fff00038a807b3df6810bbf28a4411f9534d06dd90a7eea13d4cd908e2",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_原关联下架仍保留_20261117.jpg",
+      "sha256": "7f31811152b78b92f87d911c09a16bff9fb767708717543ef344554139b8e810",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_取消选图与保留关联_20261117.jpg",
+      "sha256": "d60b47a319e17dec2e3a86e5f527d392e585d62c7bc5d57344f2728444ebf757",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_审核后公开图片与关联_20261117.jpg",
+      "sha256": "4c7a7665bce030d03e69707eb590dfb24af5f309bd9bc28ca16c012489b7916d",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_已发布保存确认框_20261117.jpg",
+      "sha256": "233332ab86a630f1ef134cdb3d6699d46ff501dd42bfff594cc0793698337b51",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_提交后待审核_20261117.jpg",
+      "sha256": "f463135bcc8da0439716ab92ea42bc8fa9853a5b04ba4b97cc334da991ed18d8",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_撤回后作者仍可编辑图片_20261117.jpg",
+      "sha256": "e74139f68ea48342887906303f7ea6542a8d5fcb7e4f91b69fcb924dc0f241b6",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_撤回后重新打开公开页_20261117.jpg",
+      "sha256": "fba595d6cb5c158841d717fe94d819491329088de050f4554057d3678dab772d",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_移除保存后重开_20261117.jpg",
+      "sha256": "ee66b194b5124a5bb9ccdf1b7704ab43dff3085621fed054401efbb2e2f2d357",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_游记图片关联_空搜索保留已选关联_20261117.jpg",
+      "sha256": "c845f9acc1fdf43df5b84e855930fdfa8a4e6d6b8dd8ac1e47bc35161cf8ffc8",
+      "dimensions": [
+        479,
+        1035
+      ]
+    }
+  ],
+  "nativeActions": {
+    "login": "physical click synthetic demo visitor A; not real WeChat login",
+    "scenicInitial": "actual 50 -> 75 load-more, keyword055; physical native picker scroll and confirm selects id77 beyond original first50",
+    "images": "actual wx.chooseMedia Windows Open dialog; cancel with Escape, reopen and enter two exact fixture paths through UIA set_value, click Open; real wx.uploadFile; no API mocks",
+    "laterUnassociateAndReassociate": "official selector trigger change events index0/index1; declared component event injection, not physical popup scrolling",
+    "publishedConfirmation": "physical cancel then physical confirm on actual wx.showModal",
+    "imagePreview": "tap actual public image, observed native 1/1 orange preview, physical click closes"
+  },
+  "apiBoundary": "仅隔离管理员HTTP设置景点下架/恢复与审核通过；用户的保存、移除、提交和撤回均走小程序页面；SQL只读核对，无作者写入绕过UI",
+  "checks": [
+    {
+      "at": "2026-11-17T00:42:59.282813+08:00",
+      "case": "save-two-and-fresh-reopen",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 1,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "7",
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "7",
+            "sortOrder": 0
+          },
+          {
+            "assetId": "8",
+            "sortOrder": 1
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2"
+          },
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:43:19.566482+08:00",
+      "case": "remove-local-before-save",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 1,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "7",
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "7",
+            "sortOrder": 0
+          },
+          {
+            "assetId": "8",
+            "sortOrder": 1
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2"
+          },
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:43:31.401474+08:00",
+      "case": "saved-removal-before-reopen",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 2,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:44:40.875060+08:00",
+      "case": "diagnostic-admin-hide-missing-reason",
+      "evidence": {
+        "responseStatus": 400,
+        "code": "INVALID_ARGUMENT",
+        "spotStillPublished": true,
+        "spotVersionUnchanged": 2,
+        "cause": "test setup omitted required reason; corrected below",
+        "toolChunk": "17eb5b"
+      }
+    },
+    {
+      "at": "2026-11-17T00:44:40.903967+08:00",
+      "case": "isolate-admin-hides-scenic",
+      "evidence": {
+        "id": "77",
+        "status": "HIDDEN",
+        "version": 3,
+        "method": "real isolated admin HTTP setup; not UI"
+      }
+    },
+    {
+      "at": "2026-11-17T00:44:56.517417+08:00",
+      "case": "native-hidden-scenic-retained",
+      "evidence": {
+        "id": "2",
+        "scenicId": "77",
+        "scenicIndex": 1,
+        "label": "保留原关联（暂不可展示）",
+        "notice": "原关联景点暂不可展示，已保留原关联；提交前请更换景点或选择“不关联景点”。",
+        "dirty": false
+      }
+    },
+    {
+      "at": "2026-11-17T00:45:16.948280+08:00",
+      "case": "hidden-scenic-title-only-save",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 3,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:45:32.200642+08:00",
+      "case": "hidden-scenic-submit-rejected",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 3,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:45:32.209916+08:00",
+      "case": "native-hidden-submit-feedback",
+      "evidence": {
+        "error": "关联景点暂不可展示，请移除后再提交",
+        "status": "DRAFT",
+        "scenicId": "77",
+        "version": 3
+      }
+    },
+    {
+      "at": "2026-11-17T00:45:55.921840+08:00",
+      "case": "explicitly-unassociated-save",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 4,
+        "scenicId": null,
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:45:56.058244+08:00",
+      "case": "isolate-admin-restores-scenic",
+      "evidence": {
+        "id": "77",
+        "status": "PUBLISHED",
+        "version": 4,
+        "method": "isolated admin HTTP setup"
+      }
+    },
+    {
+      "at": "2026-11-17T00:46:16.935318+08:00",
+      "case": "native-explicit-unassociate-reopen",
+      "evidence": {
+        "scenicId": "",
+        "scenicIndex": 0,
+        "imageIds": [
+          "8"
+        ],
+        "version": 4
+      }
+    },
+    {
+      "at": "2026-11-17T00:46:51.242828+08:00",
+      "case": "reassociated-save-and-zero-search",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 5,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:46:51.252422+08:00",
+      "case": "native-zero-results-preserves-association",
+      "evidence": {
+        "scenicId": "77",
+        "label": "UX64合成测试景点055 · 福州",
+        "matchCount": 0,
+        "total": 0,
+        "dirty": false
+      }
+    },
+    {
+      "at": "2026-11-17T00:47:16.983937+08:00",
+      "case": "submitted-pending",
+      "evidence": {
+        "id": "2",
+        "status": "PENDING",
+        "version": 6,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:47:17.020297+08:00",
+      "case": "private-note-not-public-or-other-user",
+      "evidence": {
+        "publicStatus": 404,
+        "publicCode": "NOT_FOUND",
+        "otherOwnerStatus": 404,
+        "otherOwnerCode": "NOT_FOUND"
+      }
+    },
+    {
+      "at": "2026-11-17T00:47:20.642759+08:00",
+      "case": "admin-approval",
+      "evidence": {
+        "noteId": "2",
+        "beforeStatus": "PENDING",
+        "afterStatus": "PUBLISHED",
+        "version": 7,
+        "method": "real isolated admin HTTP, not admin GUI"
+      }
+    },
+    {
+      "at": "2026-11-17T00:47:20.682950+08:00",
+      "case": "anonymous-public-image",
+      "evidence": {
+        "noteId": "2",
+        "scenicId": "77",
+        "images": 1,
+        "image": {
+          "status": 200,
+          "bytes": 359,
+          "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+        },
+        "cover": {
+          "status": 200,
+          "bytes": 359,
+          "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+        }
+      }
+    },
+    {
+      "at": "2026-11-17T00:48:07.571181+08:00",
+      "case": "native-public-note-associated-navigation",
+      "evidence": {
+        "path": "pages/spot/detail",
+        "queryId": "77"
+      }
+    },
+    {
+      "at": "2026-11-17T00:48:44.900113+08:00",
+      "case": "native-image-preview-observed",
+      "evidence": {
+        "count": "1 / 1",
+        "image": "orange fixture B",
+        "method": "tap actual public image; Sky observed full-screen simulator preview"
+      }
+    },
+    {
+      "at": "2026-11-17T00:50:30.416159+08:00",
+      "case": "published-save-cancelled",
+      "evidence": {
+        "id": "2",
+        "status": "PUBLISHED",
+        "version": 7,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:50:31.788968+08:00",
+      "case": "native-published-save-cancel",
+      "evidence": {
+        "versionUnchanged": 7,
+        "stillPublished": true,
+        "localDirtyPreserved": true,
+        "publicImage": {
+          "status": 200,
+          "bytes": 359,
+          "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+        },
+        "remainingLinkSeconds": 408
+      }
+    },
+    {
+      "at": "2026-11-17T00:51:10.606464+08:00",
+      "case": "published-save-confirmed-withdrawal",
+      "evidence": {
+        "id": "2",
+        "status": "DRAFT",
+        "version": 8,
+        "scenicId": "77",
+        "imageAssetIds": [
+          "8"
+        ],
+        "relations": [
+          {
+            "assetId": "8",
+            "sortOrder": 0
+          }
+        ],
+        "assets": [
+          {
+            "id": "7",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "e6493669fe28da16a1144333bd2cf62379984ab9137d581f2e16683c2c5c86d2",
+            "status": "DELETED",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          },
+          {
+            "id": "8",
+            "bytes": 359,
+            "width": 160,
+            "height": 120,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845",
+            "status": "ACTIVE",
+            "purpose": "NOTE_IMAGE",
+            "ownerUserId": "1"
+          }
+        ],
+        "privateImages": [
+          {
+            "status": 200,
+            "bytes": 359,
+            "sha256": "4f5e9f2ef64fdabb01866e2a46cb60db85e9ee9f5e11cfa8fff0ffce2d20b845"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-17T00:51:10.683891+08:00",
+      "case": "withdrawn-public-links-and-private-access",
+      "evidence": {
+        "publicNoteStatus": 404,
+        "oldPublicImage": {
+          "status": 404,
+          "bytes": 195,
+          "sha256": "c4c68c7f4b36018d0864ed7454fc13da7226968f3af4c6ad1be00f3062bb9916"
+        },
+        "oldPublicCover": {
+          "status": 404,
+          "bytes": 195,
+          "sha256": "c7c7602f58b41777b09683ee0713d929617568ebf8e9d825c2cece27bdf1f290"
+        },
+        "remainingLinkSeconds": 369,
+        "ownerAssetAccessStatus": 200,
+        "otherAssetAccessStatus": 404,
+        "anonymousAssetAccessStatus": 404,
+        "retainedAssetStatus": "ACTIVE"
+      }
+    },
+    {
+      "at": "2026-11-17T00:51:42.620159+08:00",
+      "case": "native-owner-after-withdrawal",
+      "evidence": {
+        "status": "DRAFT",
+        "version": 8,
+        "scenicId": "77",
+        "imageIds": [
+          "8"
+        ],
+        "dirty": false
+      }
+    }
+  ],
+  "clientValidation": {
+    "sourceHead": "21600be615244d7f7bd71613be60d6635b8918cb",
+    "overlay": {
+      "miniprogram/pages/community/edit.js": "fae890a2c6a40c81889975cb6af27f367c0ca4873f636ac2af67df008f186ad9",
+      "miniprogram/pages/community/edit.wxml": "fe2158f4f10d760523274e03fb67a1ca5994402861f0884094c525a1c297886b",
+      "miniprogram/styles/community.wxss": "52f854e1b4142a9f2dc8df23ffbd25d837eb2c496453b12aa8eac356df8f3aa6",
+      "tests/mini-note-scenic-selection.test.cjs": "ff2b01c9079168b384fe4a0f612a62c6f74adc84ac0404d7ea39ed6dae08a974",
+      "tests/package.json": "3d8e567b442316dc933b6be4b6145b3b0d2442c0377ff0690c2b305eb34779a2"
+    },
+    "archiveFileCount": 1559,
+    "postOverlayFileCount": 1560,
+    "onlyFiveFilesDiffer": true,
+    "actualExitCode": 0,
+    "counts": {
+      "tests": 352,
+      "suites": 0,
+      "pass": 352,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "rawOutput": "验收记录/UX_游记图片关联_干净客户端352项_20261117.txt",
+    "rawSha256": "d83902fc7c61d9cbabe4701fd163551265cb998bf748322fa09ddce285e655f7",
+    "workingTreePriorPass": 352,
+    "diagnostic": "Windows tar.exe failed on Chinese paths; Python tarfile UTF-8 extracted a separate complete copy before the one default test execution"
+  },
+  "advancedCodeReview": {
+    "model": "gpt-6-astra",
+    "verdict": "PASS, no new P1/P2",
+    "newScenicTests": 23,
+    "additionalInMemoryCases": 4,
+    "uiAndEvidenceReview": "PASS; independent review of complete JSON, all 14 native screenshots, 2 original PNG fixtures and 352-test raw output; all image and log digests match",
+    "scopeLimits": [
+      "actual dialog actions/IDs/versions/SQL are supported by field records, not screenshot alone",
+      "admin setup/review is isolated HTTP; later picker changes are event injection",
+      "native working-tree copy and clean HEAD+five test copy are distinct",
+      "old PUBLIC_NOTE link returned404 while369seconds remained; withdrawal ACL, not natural expiration"
+    ]
+  },
+  "cleanup": {
+    "runId": "20261117T003341+0800-c39b7310",
+    "stopRequested": true,
+    "status": "stopped",
+    "cleanupErrors": [],
+    "mainFingerprintUnchanged": true,
+    "source5Unchanged": true,
+    "unrelated49Unchanged": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "backendExitCode": 1,
+    "mysqlLauncherExitCode": 0,
+    "runnerActualExitCode": 0,
+    "completionChunk": "cebcea"
+  },
+  "protectedMain": {
+    "jarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+    "tables": 27,
+    "configs": 4,
+    "mediaFiles": 106,
+    "fingerprintUnchangedDuringRun": true,
+    "unrelated49Preserved": true
+  },
+  "limits": [
+    "synthetic identity and commercial fixtures, not real login/travel photos",
+    "desktop Windows DevTools, no phone album/GPS/background behavior",
+    ">5MB,9-image cap and upload midway failures not newly exercised natively in this round",
+    "former November16 native run interrupted; no normal-exit claim for that run",
+    "no global TC/task completion-count increase, paper deferred"
+  ]
+}

@@ -9,11 +9,12 @@ function harness() {
     '../../utils/api': { request: async (url, options) => { requests.push({ url, body: structuredClone(options?.data) }); return responder(url, options) } },
     '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open: () => true },
     '../../utils/behavior': { uuid: () => 'request-' + ++nextId },
+    '../../utils/ticket-availability': require('../miniprogram/utils/ticket-availability'),
     '../../utils/booking': { confirm: (...args) => confirm(...args), money: value => '¥' + (value / 100).toFixed(2), day: () => '2026-10-19' }
   }
   vm.runInNewContext(source, { require: name => dependencies[name], Page: value => { definition = value }, getApp: () => app, wx: { redirectTo: value => navigation.push(value), navigateTo() {} }, console })
   const page = { ...definition, data: structuredClone(definition.data), _alive: true, _scenicId: '1', _userId: '7', _logoutVersion: 0, setData(value) { Object.assign(this.data, value) } }
-  Object.assign(page.data, { loading: false, tickets: [{ id: '2', name: '演示票种' }], selected: { date: '2026-10-21', priceCents: 1200, bookable: true, availableCount: 10 }, quantity: 2, amountText: '¥24.00', contactName: ' 测试联系人 ', contactPhone: '13800001234' })
+  Object.assign(page.data, { loading: false, calendarStatus: 'ready', tickets: [{ id: '2', name: '演示票种' }], selected: { date: '2026-10-21', priceCents: 1200, bookable: true, availableCount: 10 }, quantity: 2, amountText: '¥24.00', contactName: ' 测试联系人 ', contactPhone: '13800001234' })
   return { page, requests, navigation, app, identity, respond: value => { responder = value }, confirm: value => { confirm = value } }
 }
 test('订单响应丢失后锁定表单，重试复用完全相同的请求号与内容', async () => { const h = harness(); let n = 0; h.respond(async () => { if (++n === 1) throw new Error('模拟网络响应丢失'); return { orderNo: 'T' + '1'.repeat(32) } }); await h.page.submit(); assert.equal(h.page.data.uncertain, true); h.page.nameChanged({ detail: { value: '改动' } }); assert.equal(h.page.data.contactName, ' 测试联系人 '); await h.page.submit(); assert.deepEqual(h.requests[0].body, h.requests[1].body); assert.equal(h.requests[0].body.contactName, '测试联系人'); assert.equal(h.navigation.length, 1) })

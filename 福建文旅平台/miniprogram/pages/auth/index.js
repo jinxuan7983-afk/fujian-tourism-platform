@@ -1,8 +1,12 @@
 const api = require('../../utils/api')
 const flow = require('../../utils/login-flow')
+const purpose = require('../../utils/login-purpose')
 Page({
-  data: { busy: false, error: '', requestId: '' },
-  onLoad(options) { this._target = flow.safeReturn(options.returnTo); this._gone = false },
+  data: { busy: false, error: '', requestId: '', loginPurpose: purpose.forTarget() },
+  onLoad(options = {}) {
+    this._target = flow.safeReturn(options.returnTo); this._gone = false
+    this.setData({ loginPurpose: purpose.forTarget(this._target) })
+  },
   onUnload() { this._gone = true },
   async login() {
     if (this.data.busy) return

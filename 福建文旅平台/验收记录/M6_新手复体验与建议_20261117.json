@@ -1,0 +1,181 @@
+{
+  "scope": "模拟新手视角的桌面复体验与修改意见；非真人实验、非真机验收",
+  "dates": [
+    "2026-11-16",
+    "2026-11-17"
+  ],
+  "sourceHead": "ed26679e0b9d7f16e992ce2dab28af1781daded4",
+  "workingTreeOverlay": {
+    "purpose": "已有UX64游记关联景点修复，非本轮新增修改；尚未提交/收尾",
+    "files": {
+      "miniprogram/pages/community/edit.js": "fae890a2c6a40c81889975cb6af27f367c0ca4873f636ac2af67df008f186ad9",
+      "miniprogram/pages/community/edit.wxml": "fe2158f4f10d760523274e03fb67a1ca5994402861f0884094c525a1c297886b",
+      "miniprogram/styles/community.wxss": "52f854e1b4142a9f2dc8df23ffbd25d837eb2c496453b12aa8eac356df8f3aa6",
+      "tests/mini-note-scenic-selection.test.cjs": "ff2b01c9079168b384fe4a0f612a62c6f74adc84ac0404d7ea39ed6dae08a974",
+      "tests/package.json": "3d8e567b442316dc933b6be4b6145b3b0d2442c0377ff0690c2b305eb34779a2"
+    }
+  },
+  "productionJarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+  "screenshots": [
+    {
+      "path": "验收记录/UX_首次复体验_首页稳定_20261116.jpg",
+      "sha256": "31a817ec3c347e5ee6fa153d0f210377926bc6426c95aab1c7efbf1ec2a10cf8",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_景点稳定_20261116.jpg",
+      "sha256": "ea704b3bbddc09a4ace3ab0f6d3fd1855828a990a42f611d14205d613ed45f7d",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_门票入口_20261116.jpg",
+      "sha256": "c11096915a619e7888cd209e9dac3858b9e8f4530b6e6900bc82891148435890",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_导览初始_20261116.jpg",
+      "sha256": "65ca5e0e569b0bfe4855614f385bc99f0dda9d968e52edb80c9e9727cef5cbd6",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_门票默认日期_20261117.jpg",
+      "sha256": "95cd61654560ed97954588d38578ce8d5149095d5c28c59816fd7348e32103d6",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_门票无报价_20261117.jpg",
+      "sha256": "7bb9892419b1e26692ceeaef9fb4b6b462c36c6178bc0430e16fdb4afe57010a",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_住宿日期入口_20261117.jpg",
+      "sha256": "670a902ee4935f92ae0ec4f214c4431b387673fd3872891330cbd98a4481fd51",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_匿名个人页_20261117.jpg",
+      "sha256": "28894944cf8fff7510af8a3b10fd892d059984f062e0d9c28a19fa244647df99",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_登录页稳定_20261117.jpg",
+      "sha256": "518fc81feb0601d52ba5282f39b2e20f791842a055c30527ad784060bc7d430b",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_社区匿名入口_20261117.jpg",
+      "sha256": "507d7919a8082fcbe23b75e90a82b42cabbe49f621a8ec4539f23414bc56422e",
+      "dimensions": [
+        479,
+        1035
+      ]
+    },
+    {
+      "path": "验收记录/UX_首次复体验_搜索结果定位_20261117.jpg",
+      "sha256": "a2fc425bd9d31f5a53bbeb1d42758162fbc242ddf7c2eec47f2e994ff7e6b11c",
+      "dimensions": [
+        479,
+        1035
+      ]
+    }
+  ],
+  "observations": {
+    "mainAnonymousConfirmed": true,
+    "search": {
+      "keyword": "鼓浪屿",
+      "total": 1,
+      "resultAndClearControlVisible": true
+    },
+    "ticket": {
+      "environment": "isolated synthetic commercial fixture",
+      "defaultDate": "2026-11-19",
+      "defaultPriceCents": 1200,
+      "physicallySelectedDate": "2026-11-17",
+      "saleStatus": "UNCONFIGURED",
+      "bookable": false,
+      "amountText": "未配置"
+    },
+    "login": {
+      "path": "anonymous me -> orders -> auth",
+      "returnTo": "/pages/orders/index",
+      "realWechatLoginPerformed": false
+    },
+    "map": {
+      "targetBroughtFromDetail": "鼓浪屿",
+      "routePlanningPerformedThisRound": false,
+      "wxOpenLocationPerformedThisRound": false
+    },
+    "hotel": "仅查看日期、间数与关联景点筛选入口，不新增报价/提交闭环结论",
+    "community": "仅查看匿名入口与公开区空态，不新增作者、上传、发布或审核结论"
+  },
+  "codeOnlyFindings": [
+    "门票日历失败缺少显式重试按钮，仍支持下拉刷新",
+    "地图打开位置调用仅传终点，没有传当前起点和模式",
+    "游记版本号和订单库存技术状态"
+  ],
+  "excluded": [
+    "首次自动化连接后的空白过渡画面",
+    "订单跳转登录前的列表过渡画面",
+    "隔离环境替换的合成身份登录页"
+  ],
+  "advancedReview": {
+    "model": "gpt-6-astra",
+    "scope": "只读源码和六张原图独立复核",
+    "result": "建议与证据一致，无新增P1；未实测项目明确为代码核实"
+  },
+  "cleanup": {
+    "runId": "20261117T001929+0800-265d29ba",
+    "stopRequested": true,
+    "status": "stopped",
+    "cleanupErrors": [],
+    "mainFingerprintUnchanged": true,
+    "source5Unchanged": true,
+    "unrelated49Unchanged": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "backendExitCode": 1,
+    "mysqlLauncherExitCode": 0
+  },
+  "boundaries": [
+    "无独立真人实验",
+    "未操作真实微信登录",
+    "本轮未提交订单或游记",
+    "真机与严格自然音频等原有门槛保持",
+    "11月16日上一UX64运行中断，原进程句柄已不存在，未将其记为正常收尾；此处cleanup仅适用于本轮UX65"
+  ],
+  "runnerCompletion": {
+    "unifiedSession": 11822,
+    "completionChunk": "8cd9be",
+    "actualExitCode": 0
+  }
+}

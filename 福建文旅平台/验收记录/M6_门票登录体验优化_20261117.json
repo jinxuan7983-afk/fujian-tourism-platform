@@ -1,0 +1,649 @@
+{
+  "scope": "UX66 门票可订状态、报价失败重试、登录用途说明及联系人显示修复",
+  "date": "2026-11-17",
+  "sourceHead": "2b8bf6b40b9d2298582443ac7126673eb27d1196",
+  "final12Sha256": {
+    "miniprogram/pages/auth/index.js": "94320d5d29b6103f47e6d6107cf8f2859637cf856fd7ddbbe2294ee5bcd18341",
+    "miniprogram/pages/auth/index.wxml": "926310de372a9d5e54669a125a6ceb5c380e612b537cdb042d86f2ad2bb0521d",
+    "miniprogram/pages/booking/index.js": "2b86435c26d9dd73a729b7f6f63bca84e8a2fc03b6cdb00c589cf51993ed490d",
+    "miniprogram/pages/booking/index.wxml": "74211ebea6fa54ac4680d497a86956f1740503a97cf1e148ba05f008852bfc55",
+    "miniprogram/pages/me/index.wxml": "3e81129fc2300343150fcfd5e6b6de083b8d23fe224b6ae8124c5cfdf24a21c8",
+    "miniprogram/utils/login-purpose.js": "776734656da5648fb4b3c335b79d3ab881258516834d0323468c1d07160dca80",
+    "miniprogram/utils/ticket-availability.js": "3be3aa49b6a51034efb8449bd8fe615deaf0303698144f5a2bc180f3c6081424",
+    "tests/mini-booking.test.cjs": "2818516375167d484bc7009f9203b02092742331c5512032218b23474b0e3a7a",
+    "tests/mini-login-purpose.test.cjs": "d55f7f5772ae77cdb7314dd43001817b57d42843641d93ba5ebbbd898066308e",
+    "tests/mini-ticket-availability.test.cjs": "8f75fe4d1258358a416e4185d17b1324c45e3aec1f3da40ecaac32a207fff61a",
+    "tests/package.json": "1eecca4b27b89e8f64fd9520096dbfa3ef02bf6850a318c13d3fa3c0a85906ad",
+    "miniprogram/pages/booking/index.wxss": "fd4b78c4864fb2210373919c2c519fbcb5c33946e7991dbbd9988c3cbbc841dd"
+  },
+  "screenshots": [
+    {
+      "path": "验收记录/UX_门票登录优化_个人页通用登录说明_20261117.jpg",
+      "sha256": "b7f5c40f2d08083e6a2e349c54c4cf8fc021102ff8f5ecdca6d36cc5ff7602b9",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "context-UI unchanged by final local ticket CSS"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_门票入口登录用途_20261117.jpg",
+      "sha256": "c0340e19351d9545637954bd823f8df9e2387681119ac1f83af27b8f881bdd77",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "context-UI unchanged by final local ticket CSS"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_订单入口登录用途_20261117.jpg",
+      "sha256": "8d2b754e7eb0aa7477ef0da424ecd0950a60b77dc05d2df56908f207060372bb",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "context-UI unchanged by final local ticket CSS"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_收藏入口登录用途_20261117.jpg",
+      "sha256": "ef4b708f4612a77a0bdc36d3fab30745caa3541ce087fb2af6f4089785b5425a",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "context-UI unchanged by final local ticket CSS"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_最终输入完整与两份报价_20261117.jpg",
+      "sha256": "aa14f8e5643c7480fcbf0fea360637cac2dcbb9453a31c7259822c087dd7af23",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "final12"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_最终失败保留输入与重试入口_20261117.jpg",
+      "sha256": "7011d2663b1a1e8021e4bc968fe16aea07071b0cb4aeb4ee30d279c62299e8bf",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "final12"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_最终重试恢复真实合计_20261117.jpg",
+      "sha256": "fce4d50da984a8884d8a3449b0a62f101cf3fb4d9c9df1b52633d331cf41f70e",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "final12"
+    },
+    {
+      "path": "验收记录/UX_门票登录优化_最终未开放日期与禁用提交_20261117.jpg",
+      "sha256": "92102d4db158ff7b96720ce20acee2c8c4dd2123407d3a5bf6c0f7592010b644",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "phase": "final12"
+    }
+  ],
+  "tests": {
+    "cleanHead": "2b8bf6b40b9d2298582443ac7126673eb27d1196",
+    "only12OverlayFiles": true,
+    "testExitCode": 0,
+    "counts": {
+      "tests": 393,
+      "suites": 0,
+      "pass": 393,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "testCreatedOrChangedFiles": [],
+    "rawOutput": "验收记录/UX_门票登录优化_干净客户端393项_20261117.txt",
+    "rawSha256": "44733f14ae03975d895097fcc1e8d27f6f60202e9b0f7502af4c89b6d72f941b",
+    "newTicketTests": 23,
+    "newLoginTests": 18
+  },
+  "cases": [
+    {
+      "at": "2026-11-17T20:29:54.273505+08:00",
+      "case": "ready-two-ticket-quote",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "¥24.00",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:30:13.598423+08:00",
+      "case": "tool-diagnostic",
+      "data": {
+        "failedCall": "automation callMethod onPullDownRefresh",
+        "error": "lifecycle method not exposed by automator",
+        "sourceChunk": "db141c",
+        "recovery": "invoke the same production load handler directly"
+      }
+    },
+    {
+      "at": "2026-11-17T20:30:39.456589+08:00",
+      "case": "tool-diagnostic-followup",
+      "data": {
+        "failedCall": "automation callMethod load",
+        "error": "page method not exposed by this runtime",
+        "sourceChunk": "365df4",
+        "recovery": "official wx.startPullDownRefresh API, no mock"
+      }
+    },
+    {
+      "at": "2026-11-17T20:30:53.034236+08:00",
+      "case": "refresh-failure-clears-quote-keeps-form",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "error",
+        "quantity": 2,
+        "amountText": "暂无报价",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:31:39.622214+08:00",
+      "case": "dedicated-retry-restores-same-date-amount",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "¥24.00",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:31:54.670829+08:00",
+      "case": "ticket-login-purpose",
+      "data": {
+        "purpose": "登录后可继续门票预订。",
+        "realWechatLogin": false
+      }
+    },
+    {
+      "at": "2026-11-17T20:32:08.189793+08:00",
+      "case": "cancel-login-keeps-booking-input",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "¥24.00",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:32:24.374527+08:00",
+      "case": "synthetic-login-success-returns-same-booking",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "¥24.00",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:32:41.716879+08:00",
+      "case": "unconfigured-real-backend-date",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "暂无报价",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-17",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:33:54.920158+08:00",
+      "case": "orders-login-purpose",
+      "data": {
+        "purpose": "登录后可查看和管理你的订单。"
+      }
+    },
+    {
+      "at": "2026-11-17T20:34:33.249255+08:00",
+      "case": "favorite-login-purpose",
+      "data": {
+        "purpose": "登录后可收藏这个景点，方便下次查看。"
+      }
+    },
+    {
+      "at": "2026-11-17T20:36:24.335343+08:00",
+      "case": "final12-failed-quote-keeps-input",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "error",
+        "quantity": 2,
+        "amountText": "暂无报价",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:36:39.554384+08:00",
+      "case": "final12-retry-restores-quote",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "¥24.00",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-20",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:36:58.912912+08:00",
+      "case": "no-order-submitted",
+      "data": {
+        "orders": 0,
+        "dbPort": 6056,
+        "sql": "read-only count"
+      }
+    },
+    {
+      "at": "2026-11-17T20:37:00.040987+08:00",
+      "case": "final12-unconfigured-date",
+      "data": {
+        "ticketIndex": 0,
+        "calendarStatus": "ready",
+        "quantity": 2,
+        "amountText": "暂无报价",
+        "uncertain": false,
+        "submitting": false,
+        "date": "2026-11-17",
+        "contactNamePreserved": true,
+        "syntheticPhonePreserved": true
+      }
+    }
+  ],
+  "controlledNetwork": {
+    "listen": "127.0.0.1:18096",
+    "backend": "127.0.0.1:18095",
+    "mechanism": "transparent local HTTP proxy injects selected calendar503; all other requests forwarded to actual isolated Java backend",
+    "wxRequestMocked": false,
+    "proxyEvents": [
+      {
+        "at": 1794918466.5764241,
+        "method": "GET",
+        "path": "/actuator/health",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918520.7015574,
+        "method": "GET",
+        "path": "/api/v1/spots/1",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918520.722564,
+        "method": "POST",
+        "path": "/api/v1/behaviors",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918520.7440455,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918520.7563236,
+        "method": "GET",
+        "path": "/api/v1/spots/1/audios",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918520.7703786,
+        "method": "GET",
+        "path": "/api/v1/media/4",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918522.1492395,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918522.163694,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": true,
+        "status": 503
+      },
+      {
+        "at": 1794918549.1703286,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918640.5854945,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918640.5989482,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": true,
+        "status": 503
+      },
+      {
+        "at": 1794918655.973283,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918764.804039,
+        "method": "GET",
+        "path": "/api/v1/me",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918766.1569135,
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918847.843352,
+        "method": "GET",
+        "path": "/api/v1/spots/1",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918847.864066,
+        "method": "POST",
+        "path": "/api/v1/behaviors",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918847.8738203,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918847.8981645,
+        "method": "GET",
+        "path": "/api/v1/spots/1/audios",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918847.9041646,
+        "method": "GET",
+        "path": "/api/v1/media/4",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918937.48035,
+        "method": "GET",
+        "path": "/api/v1/categories",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918937.48835,
+        "method": "GET",
+        "path": "/api/v1/spots",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918937.5163405,
+        "method": "GET",
+        "path": "/api/v1/recommendations",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918937.623145,
+        "method": "GET",
+        "path": "/api/v1/media/2",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918937.630809,
+        "method": "GET",
+        "path": "/api/v1/media/4",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918937.6388202,
+        "method": "GET",
+        "path": "/api/v1/media/4",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918939.0232978,
+        "method": "GET",
+        "path": "/api/v1/spots/1",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918939.0349095,
+        "method": "POST",
+        "path": "/api/v1/behaviors",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918939.0628767,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918939.0750647,
+        "method": "GET",
+        "path": "/api/v1/spots/1/audios",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918939.0995991,
+        "method": "GET",
+        "path": "/api/v1/media/4",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918940.5622206,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918940.5957556,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918970.21467,
+        "method": "GET",
+        "path": "/api/v1/spots/1/tickets",
+        "calendar": false,
+        "injected": false,
+        "status": 200
+      },
+      {
+        "at": 1794918970.2312758,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": true,
+        "status": 503
+      },
+      {
+        "at": 1794918988.160722,
+        "method": "GET",
+        "path": "/api/v1/tickets/1/calendar",
+        "calendar": true,
+        "injected": false,
+        "status": 200
+      }
+    ],
+    "proxySourceSha256": "65cc5fe464e1a3ad20455361dc1c3d7fd0f6e8267e7b6cdc8cd76164b471b72c"
+  },
+  "nativeBoundary": {
+    "authFilesMatchFrozenProduction": true,
+    "apiLogin": "only isolated api.login replaced with preseeded synthetic identity A; production auth page flow/finish/cancel unchanged; NOT real wx.login/code authentication",
+    "dateChanges": "official native component change events, not physical wheel scrolling",
+    "refresh": "official wx.startPullDownRefresh API, not physical swipe; failed callMethod diagnostics retained",
+    "runtimeSources": {
+      "app.js": "594d1961d8db19f7c0d15026a42ae28a66930ffd9437ba953baa266a52171009",
+      "utils/api.js": "6ffd90966807c2293f62c5282d68aa4370d4c1ffb75d9eb98e96ebba0295a6bb",
+      "pages/booking/index.wxss": "fd4b78c4864fb2210373919c2c519fbcb5c33946e7991dbbd9988c3cbbc841dd",
+      "pages/auth/index.js": "94320d5d29b6103f47e6d6107cf8f2859637cf856fd7ddbbe2294ee5bcd18341",
+      "pages/auth/index.wxml": "926310de372a9d5e54669a125a6ceb5c380e612b537cdb042d86f2ad2bb0521d"
+    }
+  },
+  "stages": {
+    "initialLogicFreezeFiles": 11,
+    "finalFiles": 12,
+    "logic11UnchangedThroughStyleFix": true,
+    "finalStyleReason": "filled native input value clipped with inherited vertical padding; local ticket CSS sets height76rpx and horizontal-only padding",
+    "earlierClippedTicketScreenshots": "retained locally as diagnosis, excluded from final8 image set"
+  },
+  "advancedReview": {
+    "model": "gpt-6-astra",
+    "codeGate": "PASS final12; initial independent49 related tests passed",
+    "finalGate": "PASS, all12 source hashes, all8 original images and raw393 output independently verified; no new blocker",
+    "boundaries": "synthetic api.login, component date events, official wx refresh, no real WeChat authentication or order submission"
+  },
+  "cleanup": {
+    "runId": "20261117T202727+0800-d2f227a0",
+    "stopRequested": true,
+    "status": "stopped",
+    "cleanupErrors": [],
+    "mainFingerprintUnchanged": true,
+    "source11Unchanged": true,
+    "unrelated69Unchanged": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "proxyExitCode": 0,
+    "backendExitCode": 1,
+    "mysqlLauncherExitCode": 0,
+    "runnerActualExitCode": 0,
+    "completionChunk": "a263c8",
+    "final12SeparatelyVerified": true
+  },
+  "main": {
+    "unrelatedCurrentPathsPreserved": 69,
+    "tables": 27,
+    "configs": 4,
+    "mediaFiles": 106,
+    "jarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08"
+  },
+  "limits": [
+    "synthetic contacts/identity; no real WeChat login",
+    "no ticket order submitted; isolated booking_order count0",
+    "sale closed/soldout/cutoff, concurrency, price-changed and uncertain branches covered in VM tests, not newly repeated native orders",
+    "no phone GPS/background/audio acceptance or independent human experiment",
+    "all pre-existing task/TC completion counts unchanged"
+  ]
+}
