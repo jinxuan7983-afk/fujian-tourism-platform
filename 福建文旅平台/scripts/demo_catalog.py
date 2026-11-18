@@ -4,6 +4,7 @@ There is deliberately no URL, database override, or standalone import command.
 The existing demo runner owns all HTTP connections and process lifetimes.
 """
 import datetime as dt
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -13,6 +14,14 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'data/demo_catalog'
 MANIFEST = DIRECTORY / 'catalog.json'
+PHOTO_MANIFEST = DIRECTORY / 'photos.json'
+PHOTO_LICENSES = {
+    f'CC {name} {version}': f'https://creativecommons.org/licenses/{code}/{version}/'
+    for name, code in [('BY', 'by'), ('BY-SA', 'by-sa')]
+    for version in ('2.0', '2.5', '3.0', '4.0')
+}
+PHOTO_LICENSES['CC0 1.0'] = 'https://creativecommons.org/publicdomain/zero/1.0/'
+PHOTO_SIGNATURES = {'.jpg': b'\xff\xd8\xff', '.jpeg': b'\xff\xd8\xff', '.png': b'\x89PNG\r\n\x1a\n'}
 
 
 def require(ok, message):
@@ -20,8 +29,41 @@ def require(ok, message):
         raise RuntimeError('演示资料包：' + message)
 
 
+def load_photos(path, spot_slugs):
+    if not path.exists() and not path.is_symlink():
+        return {}
+    require(path.resolve() == path and path.is_file(), '实景照片清单须为资料包内的文件')
+    value = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(value, dict) and value.get('version') == 1 and isinstance(value.get('photos'), dict), '实景照片清单格式不符')
+    photos = value['photos']
+    seen_files = set()
+    seen_hashes = set()
+    for slug, photo in photos.items():
+        require(slug in spot_slugs, '实景照片对应未知景点：' + slug)
+        require(isinstance(photo, dict), '实景照片条目格式不符：' + slug)
+        fields = ('file', 'title', 'author', 'sourceUrl', 'license', 'licenseUrl', 'changes', 'sha256')
+        for field in fields:
+            entry = photo.get(field)
+            require(isinstance(entry, str) and entry.strip() and entry.strip() == entry and '\n' not in entry and '\r' not in entry, '实景照片资料无效：' + slug + '/' + field)
+        require(re.fullmatch(r'photos/[a-z0-9][a-z0-9_-]*\.(?:jpg|jpeg|png)', photo['file']) is not None, '实景照片文件名不符：' + slug)
+        image = path.parent / photo['file']
+        require(image.resolve() == image and image.is_file(), '实景照片须为资料包 photos 目录内的文件：' + slug)
+        require(image.stat().st_size <= 5 * 1024 * 1024, '实景照片超过上传大小限制：' + slug)
+        source = urlsplit(photo['sourceUrl'])
+        require(source.scheme == 'https' and source.hostname and source.username is None and source.password is None and not any(char.isspace() for char in photo['sourceUrl']), '实景照片来源链接不符：' + slug)
+        require(PHOTO_LICENSES.get(photo['license']) == photo['licenseUrl'], '实景照片许可或许可链接不符：' + slug)
+        contents = image.read_bytes()
+        require(contents.startswith(PHOTO_SIGNATURES[image.suffix]), '实景照片格式与文件后缀不符：' + slug)
+        require(hashlib.sha256(contents).hexdigest() == photo['sha256'], '实景照片校验值不符：' + slug)
+        require(image not in seen_files and photo['sha256'] not in seen_hashes, '多个景点引用同一实景照片：' + slug)
+        seen_files.add(image)
+        seen_hashes.add(photo['sha256'])
+    return photos
+
+
 def load(path=MANIFEST):
-    value = json.loads(Path(path).read_text(encoding='utf-8'))
+    path = Path(path)
+    value = json.loads(path.read_text(encoding='utf-8'))
     require(value.get('version') == 1 and value.get('coordinateSystem') == 'GCJ02', '版本或坐标系不符')
     require(value.get('illustrations') == ['landscape.png', 'coast.png', 'heritage.png'], '示意图清单不符')
     spots, hotels = value['spots'], value['hotels']
@@ -54,6 +96,7 @@ def load(path=MANIFEST):
         require(all(r['name'].startswith('DEMO·') and type(r['priceCents']) is int and r['priceCents'] > 0 for r in h['rooms']), '房型须明确为演示配置')
     for filename in value['illustrations']:
         require((DIRECTORY / filename).is_file(), '缺少可移植的自制示意图')
+    value['photos'] = load_photos(PHOTO_MANIFEST, by_slug) if path.resolve() == MANIFEST else {}
     return value
 
 
@@ -64,16 +107,31 @@ def seed(demo, admin, day):
     require(demo.data.resolve() == Path(demo.profile['mysqlDataRoot']).resolve(), '物理目录不符')
     require(demo.db.sql('SELECT (SELECT COUNT(*) FROM scenic_spot)+(SELECT COUNT(*) FROM hotel)+(SELECT COUNT(*) FROM room_type)+(SELECT COUNT(*) FROM booking_order)+(SELECT COUNT(*) FROM app_user)+(SELECT COUNT(*) FROM travel_note)') == '0', '目标已有资料或业务，拒绝重复导入')
     value, api = demo.catalog, demo.api
-    covers = {name: demo.upload(DIRECTORY / name, 'RESOURCE_IMAGE', admin) for name in value['illustrations']}
+    photos = value['photos']
+    illustrations = {s['illustration'] for s in value['spots'] if s['slug'] not in photos}
+    illustrations.update(h['illustration'] for h in value['hotels'])
+    covers = {name: demo.upload(DIRECTORY / name, 'RESOURCE_IMAGE', admin) for name in value['illustrations'] if name in illustrations}
     spots, hotels, rooms = {}, {}, []
     for s in value['spots']:
+        photo = photos.get(s['slug'])
+        description = s['description'] + ' 本条用于本机演示；地图点位仅作参考，非测绘入口。'
+        if photo:
+            cover = demo.upload(DIRECTORY / photo['file'], 'RESOURCE_IMAGE', admin)
+            summary = '演示资料·实景照片。' + s['summary']
+            description += (
+                f'\n\n封面摄影《{photo["title"]}》｜作者 {photo["author"]}｜{photo["license"]}'
+                f'\n原图 {photo["sourceUrl"]}\n许可条款 {photo["licenseUrl"]}\n本地处理 {photo["changes"]}'
+            )
+        else:
+            cover = covers[s['illustration']]
+            summary = '演示资料·自制示意图。' + s['summary']
+            description += ' 封面为自制示意图。'
         spot = api('/admin/spots', 'POST', dict(
             categoryId=s['categoryId'], name=s['name'], city=s['city'], address=s['address'],
             latitude=s['latitude'], longitude=s['longitude'],
-            summary='演示资料·自制示意图。' + s['summary'],
-            description=s['description'] + ' 本条用于本机演示；封面为自制示意图，地图点位仅作参考，非测绘入口。',
+            summary=summary, description=description,
             openHours='开放、预约及临时调整请以管理方公告为准。',
-            coverAssetId=covers[s['illustration']], galleryAssetIds=[], tagIds=s['tagIds']), admin)
+            coverAssetId=cover, galleryAssetIds=[], tagIds=s['tagIds']), admin)
         api('/admin/spots/' + spot['id'] + '/status', 'PATCH', dict(version=spot['version'], status='PUBLISHED'), admin)
         spots[s['slug']] = spot['id']
     for h in value['hotels']:

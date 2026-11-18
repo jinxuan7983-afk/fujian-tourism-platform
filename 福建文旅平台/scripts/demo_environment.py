@@ -109,6 +109,9 @@ class Demo:
         self.public = dict(runId=self.run_id, status='starting', identity='synthetic only; NOT real WeChat login', apiPort=API_PORT, adminPort=ADMIN_PORT, sourceSha256=bundle.sha(__file__), jarSha256=bundle.sha(ROOT / 'backend/target/tourism-0.1.0.jar'))
         if self.catalog:
             self.public.update(catalogSha256=bundle.sha(demo_catalog.MANIFEST), catalogImporterSha256=bundle.sha(demo_catalog.__file__), catalogMode='20 places / 5 hotels / synthetic commercial configuration')
+            self.public['catalogPhotoCount'] = len(self.catalog['photos'])
+            if demo_catalog.PHOTO_MANIFEST.is_file():
+                self.public['catalogPhotosSha256'] = bundle.sha(demo_catalog.PHOTO_MANIFEST)
 
     def save(self, status=None):
         if status:
@@ -154,7 +157,8 @@ class Demo:
 
     def upload(self, file, purpose, token):
         boundary = 'demo' + uuid.uuid4().hex
-        mime = 'audio/mpeg' if file.suffix == '.mp3' else 'image/png'
+        mime = {'.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}.get(file.suffix.lower())
+        bundle.require(mime is not None, '演示素材格式不支持：' + file.suffix)
         body = (f'--{boundary}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\n{purpose}\r\n--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{file.name}"\r\nContent-Type: {mime}\r\n\r\n').encode() + file.read_bytes() + f'\r\n--{boundary}--\r\n'.encode()
         conn = http.client.HTTPConnection('127.0.0.1', API_PORT, timeout=20)
         try:

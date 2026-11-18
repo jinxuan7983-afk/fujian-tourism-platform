@@ -9,11 +9,21 @@ function dateTime(value) {
   const china = new Date(instant + 8 * 3600000).toISOString()
   return `${china.slice(0, 4)}年${china.slice(5, 7)}月${china.slice(8, 10)}日 ${china.slice(11, 16)}`
 }
+function inventoryText(state, status) {
+  const messages = {
+    'HELD/PENDING_PAYMENT': '待付款，暂为你保留',
+    'SOLD/CONFIRMED': '预订已确认',
+    'SOLD/COMPLETED': '订单已完成',
+    'RELEASED/CANCELLED': '订单已取消，不再保留',
+    'RELEASED/EXPIRED': '付款超时，不再保留'
+  }
+  return messages[state + '/' + status] || '请以上方订单状态为准'
+}
 function order(row) {
   const timestamps = {}
   const timeFields = ['expiresAt', 'createdAt', 'cancelDeadline', 'confirmedAt', 'cancelledAt', 'expiredAt', 'completedAt']
   timeFields.forEach(key => { timestamps[key] = dateTime(row[key]) })
-  return Object.assign({}, row, { timestamps, statusText: labels[row.status] || row.status, dateText: row.orderType === 'HOTEL' ? `${row.checkIn}入住至${row.checkOut}离店（${row.nightCount}晚）` : row.useDate, quantityText: `${row.quantity}${row.orderType === 'HOTEL' ? '间' : '份'}`, unitLabel: row.orderType === 'HOTEL' ? '间' : '份', amountText: money(row.amountCents), coverUrl: api.media(row.coverUrl), inventoryLines: (row.inventoryLines || []).map(line => Object.assign({}, line, { unitText: money(line.unitPriceCents), subtotalText: money(line.subtotalCents), stateText: { HELD: '待支付占用', SOLD: '已售', RELEASED: '已释放' }[line.state] })) }) }
+  return Object.assign({}, row, { timestamps, statusText: labels[row.status] || row.status, dateText: row.orderType === 'HOTEL' ? `${row.checkIn}入住至${row.checkOut}离店（${row.nightCount}晚）` : row.useDate, quantityText: `${row.quantity}${row.orderType === 'HOTEL' ? '间' : '份'}`, unitLabel: row.orderType === 'HOTEL' ? '间' : '份', amountText: money(row.amountCents), coverUrl: api.media(row.coverUrl), inventoryLines: (row.inventoryLines || []).map(line => Object.assign({}, line, { unitText: money(line.unitPriceCents), subtotalText: money(line.subtotalCents), stateText: inventoryText(line.state, row.status) })) }) }
 function confirm(options) { return new Promise(resolve => wx.showModal(Object.assign({}, options, { success: result => resolve(result.confirm), fail: () => resolve(false) }))) }
 function actionPrompt(row, action) {
   const dates = row.orderType === 'HOTEL' ? `${row.checkIn}入住至${row.checkOut}离店，共${row.nightCount}晚，每晚${row.quantity}间` : `${row.useDate} · ${row.quantity}份`

@@ -17,14 +17,15 @@
       <view><text>01</text>点“地图选起点”、“按景点选”或“使用当前位置”，确认出发点。</view>
       <view><text>02</text>点击景点标记，或在下方搜索、选择目的地。</view>
       <view><text>03</text>选步行或驾车后规划；“查看全程”可找回完整路线。</view>
-      <view class="help-note">浏览和手动选点无需授权定位。微信导航将打开目标景点的位置。</view>
+      <view class="help-note">浏览和手动选点无需授权定位。在微信地图查看目的地后，可重新选择出发地和出行方式。</view>
     </view>
 
     <view wx:if="{{routeText}}" class="result">
       <view class="result-head"><text class="result-mode">{{route.mode === 'WALKING' ? '步行路线' : '驾车路线'}}</text><text class="route-ready">路线已更新</text></view>
       <view class="route-metrics"><text class="route-distance">{{routeText.distanceText}}</text><text class="route-duration">约 {{routeText.durationText}}</text></view>
       <view class="result-target" bindtap="openSpot">前往 {{target.name}} <text>景点详情 ›</text></view>
-      <view class="route-actions"><button bindtap="fitRoute">查看全程</button><button class="navigation-button" bindtap="openInMap">导航到景点 ↗</button></view>
+      <view class="route-actions"><button bindtap="fitRoute">查看全程</button><button class="navigation-button" bindtap="openInMap">在微信地图查看 ↗</button></view>
+      <view class="result-note">在微信地图查看目的地位置后，可重新选择出发地和出行方式。</view>
       <view wx:if="{{routeNotice}}" class="result-note">{{routeNotice}}</view>
       <view wx:if="{{route.steps.length}}" class="steps">
         <view wx:for="{{visibleSteps}}" wx:key="index" class="step"><text class="step-index">{{index + 1}}</text><text class="step-text">{{item.instruction}}</text><text class="step-distance">{{item.distanceMeters}} 米</text></view>
@@ -32,8 +33,8 @@
       </view>
     </view>
     <view wx:if="{{routeError}}" class="error">
-      <view>{{routeError}}</view><view class="note">起点和目标已保留，可调整后重试，或打开微信导航。</view>
-      <view class="error-actions"><text bindtap="plan">重新规划</text><text bindtap="backToSpot">回到景点</text><text bindtap="openInMap">微信导航</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+      <view>{{routeError}}</view><view class="note">起点和目标已保留，可调整后重试，或在微信地图查看目的地位置。</view>
+      <view class="error-actions"><text bindtap="plan">重新规划</text><text bindtap="backToSpot">回到景点</text><text bindtap="openInMap">在微信地图查看</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
     </view>
 
     <view id="journey-form" class="journey-card">

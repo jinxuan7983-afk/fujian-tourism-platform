@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "photos": {
+    "gulangyu": {
+      "file": "photos/gulangyu.jpg",
+      "title": "Gulangyu",
+      "author": "Jakob Montrasio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulangyu.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "f033e6d2461c5eeea8d3f17994cd0b213e3acbf7502141582ced944c740da5a3"
+    },
+    "sanfang": {
+      "file": "photos/sanfang.jpg",
+      "title": "Fuzhou sanfangqixiang Aerial 2017",
+      "author": "之乎",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuzhou_sanfangqixiang_Aerial_2017.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "da942693c82df70e4ebb2334d58f2511c2b345e0c7a5490997f4721d803908c8"
+    },
+    "xihu": {
+      "file": "photos/xihu.jpg",
+      "title": "福州西湖公園 福建省博物館前拱橋",
+      "author": "ting wei chun",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B7%9E%E8%A5%BF%E6%B9%96%E5%85%AC%E5%9C%92_%E7%A6%8F%E5%BB%BA%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%89%8D%E6%8B%B1%E6%A9%8B.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "0f5ffb06c603db8a9c48d9a061572e5360abc96ec6e02e04fecdda367cb2ab7f"
+    },
+    "tianluokeng": {
+      "file": "photos/tianluokeng.jpg",
+      "title": "南靖”四菜一汤“土楼群 - panoramio",
+      "author": "gdczjkk",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E9%9D%96%E2%80%9D%E5%9B%9B%E8%8F%9C%E4%B8%80%E6%B1%A4%E2%80%9C%E5%9C%9F%E6%A5%BC%E7%BE%A4_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "967415abc632f405f10f7fecdd1b88612a4571ffe2c5e94fef4faa23b315f9a0"
+    },
+    "wuyishan": {
+      "file": "photos/wuyishan.jpg",
+      "title": "水月亭与天游峰 - Shuiyue Pavilion and Tianyou Peak - 2015.11 - panoramio",
+      "author": "rheins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4%E6%9C%88%E4%BA%AD%E4%B8%8E%E5%A4%A9%E6%B8%B8%E5%B3%B0_-_Shuiyue_Pavilion_and_Tianyou_Peak_-_2015.11_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "162b2544a0c40df8d66bb280eec197d0bc0babc30cd153d3c774496b462c73d5"
+    }
+  }
+}

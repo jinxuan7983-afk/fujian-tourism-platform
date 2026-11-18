@@ -1,0 +1,143 @@
+{
+  "at": "2026-11-18T18:46:17.795202+08:00",
+  "runId": "20261118T184617+0800-114ccfce",
+  "scope": "actual BAT, fresh owned database and real HTTP; UI is recorded separately; NOT first-human or phone acceptance",
+  "sourceSha256": {
+    "scripts/demo_environment.py": "392c35b77545613bfc473edfc5b70ba7a11422dd9bd6463b121972bc028e1167",
+    "scripts/demo_catalog.py": "b3c6be69b6a336db430d7e3a5ee46a28644e45da7c15128ac7080304be158d37",
+    "scripts/Run-Demo.ps1": "b1e64fc8ff57f651f2e51678a40f60019f97a1d85555c02e4dfa18d50448a4d7",
+    "tests/demo_catalog_acceptance.py": "1a942da71d83d58477eac2542d296b0202ef716f934cca10b33ef74a6f8aa828",
+    "data/demo_catalog/catalog.json": "9839504e58a169cbb8976eb99878ed3996153076124826527fab23ee86d82652",
+    "data/demo_catalog/landscape.png": "e9d613a35914c486bcad0b2752a77405d98fd4c3308af587fc24cd0ed1e74da6",
+    "data/demo_catalog/coast.png": "3582f4d18c6cc36a4d922c1ef63174f2c02af74e3031b8bde442231026cd4c29",
+    "data/demo_catalog/heritage.png": "17d51111eabf05ec0280c17053b627f2de5563759e7b3e3031125603726af1c9",
+    "data/demo_catalog/photos.json": "f705567bdae2ce8d8333c9a562955c90a6aa89ae77ae91f5a4c59f4d96c8cc72",
+    "data/demo_catalog/photos/gulangyu.jpg": "f033e6d2461c5eeea8d3f17994cd0b213e3acbf7502141582ced944c740da5a3",
+    "data/demo_catalog/photos/sanfang.jpg": "da942693c82df70e4ebb2334d58f2511c2b345e0c7a5490997f4721d803908c8",
+    "data/demo_catalog/photos/xihu.jpg": "0f5ffb06c603db8a9c48d9a061572e5360abc96ec6e02e04fecdda367cb2ab7f",
+    "data/demo_catalog/photos/tianluokeng.jpg": "967415abc632f405f10f7fecdd1b88612a4571ffe2c5e94fef4faa23b315f9a0",
+    "data/demo_catalog/photos/wuyishan.jpg": "162b2544a0c40df8d66bb280eec197d0bc0babc30cd153d3c774496b462c73d5"
+  },
+  "checks": [
+    {
+      "name": "未传Catalog时原小演示保持2景点/1酒店/1房型和零订单",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原小演示首两晚报价仍为4900分",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "原小演示BAT正常退出且监听释放",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "完整资料包20公开景点/5酒店/10房型/9城市/零订单",
+      "passed": true,
+      "evidence": "20\t5\t10\t9\t0"
+    },
+    {
+      "name": "另含1草稿、1下架和1待审核游记，不计入20个公开景点",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "每家酒店分别有2种启用房型",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "公开接口两页各10且无重复或非公开景点",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "公开景点和酒店封面匹配本地文件，实景封面带完整署名",
+      "passed": true,
+      "evidence": {
+        "photoCount": 5,
+        "failedSlugs": []
+      }
+    },
+    {
+      "name": "未发布草稿公开详情返回404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "下架样本公开详情返回404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "正常两晚房价4800分；缺房日不可订且金额为空",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "实际缺房下单返回409/STOCK_INSUFFICIENT且订单仍为零",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "门票日历同时有可订20份和售罄0份样本",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "重复导入在写入前拒绝且资源数未变",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "启动记录绑定当前资料包和导入器摘要",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "启动记录绑定实景照片清单和数量",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "主27表/四配置/媒体树保持",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Catalog重置另建MySQL与密钥和会话键",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "重置后20公开景点/5酒店/10房型且订单与占用归零",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "旧媒体和凭证原样保留",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "重置轮BAT正常退出且全部监听释放",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "完整操作与重置后主27表/四配置/媒体全树保持",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "complete": true,
+  "demoRunId": "20261118T184646+0800-1020e9ff",
+  "minimalRunId": "20261118T184622+0800-7d5628bd",
+  "keptForUI": false,
+  "prepared": true,
+  "resetRunId": "20261118T184720+0800-ec2de88e",
+  "finishedAt": "2026-11-18T18:47:44.242481+08:00"
+}

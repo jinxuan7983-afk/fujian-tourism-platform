@@ -1,0 +1,312 @@
+{
+  "scope": "UX67地图位置打开提示、订单价格状态与游记版本号显示优化",
+  "date": "2026-11-17",
+  "sourceHead": "ad22c9b077f20937f4f3c7aff66e5b1b358aafce",
+  "source4Sha256": {
+    "miniprogram/pages/map/index.wxml": "c21a4174df5518cd15207f7e04e2c029cbf307f91a0f2c406db5af62366e79bc",
+    "miniprogram/pages/community/mine.wxml": "713bc49b3f963ed69b2998976bfb2f7f4c7ddf6ac69604cf66bff0b8ae46861f",
+    "miniprogram/pages/orders/detail.wxml": "8a0098136545616e8e354172555f6d375e6e628307254f4e69cd46292e6bb123",
+    "miniprogram/utils/booking.js": "b4a5a72e065d43e9e289ec10536e53672617bd8b7e5d62714e9fe6483bee6223"
+  },
+  "unchangedRoutingAndActionFiles": {
+    "miniprogram/pages/map/index.js": "075177e68d7cfcb1db22b67fc9c42a952348eb3d",
+    "miniprogram/pages/community/mine.js": "2db56e2e6b778325bd87f9138dc2d0ad206acc19",
+    "miniprogram/pages/orders/detail.js": "fb77ada4f912fadbf770f1a5dd3601998bcdaa53"
+  },
+  "screenshots": [
+    {
+      "path": "验收记录/UX_地图订单用语_取消原因不与过期混淆_20261117.jpg",
+      "sha256": "57ec5f11d258248a6c19d5ecd47e460fc31d867549c922bcd028d04e1715aaa3",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "controlledDisplayOnly": false
+    },
+    {
+      "path": "验收记录/UX_地图订单用语_已确认价格明细_20261117.jpg",
+      "sha256": "7a7e1649d2325cae85450b6adc116bcf3e0678d952a60ebfc1ea2148c2d46934",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "controlledDisplayOnly": false
+    },
+    {
+      "path": "验收记录/UX_地图订单用语_待付款价格明细_20261117.jpg",
+      "sha256": "e972675d0a9d80a076e54e9bf34303400268c3a84bdb1657bc535ec70723a7b1",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "controlledDisplayOnly": false
+    },
+    {
+      "path": "验收记录/UX_地图订单用语_游记列表保留状态隐藏版本号_20261117.jpg",
+      "sha256": "38cda41859a4d179f92ad66dac89408e2b0db29c593e27161e522fedcf8f25c3",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "controlledDisplayOnly": false
+    },
+    {
+      "path": "验收记录/UX_地图订单用语_点击后显示正确目的地位置_20261117.jpg",
+      "sha256": "9916f144c160dfa6dc2a0889573f3925feaad1cbaf79e9cd2f1459952728b401",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "controlledDisplayOnly": false
+    },
+    {
+      "path": "验收记录/UX_地图订单用语_真实路线后的位置打开提示_20261117.jpg",
+      "sha256": "b0a09a1a180add26a140ff647d50cad7d7218c2ec1ff8c2ea629c7b4f9795bc3",
+      "dimensions": [
+        479,
+        1035
+      ],
+      "controlledDisplayOnly": false
+    }
+  ],
+  "test": {
+    "cleanSource": "ad22c9b077f20937f4f3c7aff66e5b1b358aafce",
+    "only4OverlayFiles": true,
+    "actualExitCode": 0,
+    "counts": {
+      "tests": 393,
+      "suites": 0,
+      "pass": 393,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "rawOutput": "验收记录/UX_地图订单用语_干净客户端393项_20261117.txt",
+    "rawSha256": "de9a0fbdee2b3fc69ab0cf61e397dfa513c9f6cbe8ee7b6c4d8e447ecfcb1077",
+    "newTests": 0,
+    "testCreatedOrChangedFiles": []
+  },
+  "cases": [
+    {
+      "at": "2026-11-17T20:50:34.720618+08:00",
+      "case": "http-created-synthetic-pending-order",
+      "evidence": {
+        "status": "PENDING_PAYMENT",
+        "inventoryState": "HELD",
+        "amountCents": 1200,
+        "method": "isolated HTTP fixture setup, not UI order creation"
+      }
+    },
+    {
+      "at": "2026-11-17T20:51:18.541328+08:00",
+      "case": "native-note-version-kept-as-data",
+      "evidence": {
+        "count": 1,
+        "versions": [
+          2
+        ],
+        "visibleVersionRemoved": true,
+        "twoDataVersionBindingsPreserved": true
+      }
+    },
+    {
+      "at": "2026-11-17T20:51:36.879272+08:00",
+      "case": "native-pending-caption",
+      "evidence": {
+        "status": "PENDING_PAYMENT",
+        "lineState": "HELD",
+        "caption": "待付款，暂为你保留",
+        "amountText": "¥12.00"
+      }
+    },
+    {
+      "at": "2026-11-17T20:51:39.887580+08:00",
+      "case": "http-confirms-synthetic-order",
+      "evidence": {
+        "status": "CONFIRMED",
+        "lineState": "SOLD",
+        "method": "actual isolated HTTP fixture transition"
+      }
+    },
+    {
+      "at": "2026-11-17T20:51:56.541814+08:00",
+      "case": "native-confirmed-caption",
+      "evidence": {
+        "status": "CONFIRMED",
+        "lineState": "SOLD",
+        "caption": "预订已确认",
+        "amountText": "¥12.00"
+      }
+    },
+    {
+      "at": "2026-11-17T20:51:59.333407+08:00",
+      "case": "http-cancels-synthetic-order",
+      "evidence": {
+        "status": "CANCELLED",
+        "lineState": "RELEASED",
+        "method": "actual isolated HTTP fixture transition, no real refund"
+      }
+    },
+    {
+      "at": "2026-11-17T20:52:18.557536+08:00",
+      "case": "native-cancelled-caption",
+      "evidence": {
+        "status": "CANCELLED",
+        "lineState": "RELEASED",
+        "caption": "订单已取消，不再保留",
+        "amountText": "¥12.00"
+      }
+    },
+    {
+      "at": "2026-11-17T20:53:48.814728+08:00",
+      "case": "native-live-route-result",
+      "evidence": {
+        "planning": false,
+        "routeError": "",
+        "routePresent": true,
+        "routeText": {
+          "distanceText": "1.5 公里",
+          "durationText": "20 分钟",
+          "mode": "WALKING"
+        },
+        "provider": "OSRM"
+      }
+    },
+    {
+      "at": "2026-11-17T20:55:02.087535+08:00",
+      "case": "native-open-location-observed",
+      "evidence": {
+        "name": "福州西湖公园",
+        "view": "built-in location map with destination pin and separate 去这里 action",
+        "method": "actual openInMap handler and wx.openLocation; no mock",
+        "phoneNavigationTested": false
+      }
+    },
+    {
+      "at": "2026-11-17T20:56:04.985945+08:00",
+      "case": "historical-error-view-attempt",
+      "evidence": {
+        "method": "explicit page data injection for text/layout only",
+        "actualNetworkFailure": false,
+        "originAndTargetPreserved": true,
+        "visualEvidenceAccepted": false,
+        "reason": "capture showed the location preview"
+      }
+    }
+  ],
+  "boundaries": [
+    "synthetic visitor B, not real WeChat login",
+    "one actual isolated HTTP order created, simulated confirmation and cancellation set up via HTTP; native screens only observe those real states",
+    "map origin set through native map tap event injection using public scenic coordinates; actual backend route provider OSRM, 1.5km/20min",
+    "actual new button and wx.openLocation opened destination position view; no phone navigation or GPS claim",
+    "error branch verified through bundled WeChat compiler and generated template rendering. Simulator visual layout and interaction await a fresh capture.",
+    "EXPIRED/COMPLETED and unknown-combination words independently checked against backend semantics, not newly executed native lifecycle transitions"
+  ],
+  "diagnostics": [
+    {
+      "stage": "cold automation",
+      "error": "page metadata rawPath not ready",
+      "chunk": "8f29ad",
+      "recovery": "observed currentPage pages/demo/index then successfully tapped same selector in same window; no restart"
+    },
+    {
+      "stage": "documentation lookup",
+      "result": "official online page unavailable; used installed location API reference, unchanged call source and actual simulator location preview"
+    },
+    {
+      "stage": "error screenshot",
+      "originalSha256": "575ab87e95e582ecd1c25f6ddfb85d61919f462783c7a255c554dbc4ad8d9b67",
+      "result": "rejected by independent review: location preview still visible. Image preserved privately. DevTools loginExpired=true on resumption."
+    }
+  ],
+  "advancedReview": {
+    "model": "gpt-6.2-astra",
+    "backendSemantics": "PASS, HELD/PENDING_PAYMENT; SOLD/CONFIRMED or COMPLETED; RELEASED/CANCELLED or EXPIRED; neutral fallback",
+    "finalReview": "PASS for UX67 copy, six simulator observations and compiled error branch. Independently checked all six images, hashes and client results, and executed the generated WXML error branch. Simulator error layout and interaction remain pending."
+  },
+  "cleanup": {
+    "runId": "20261117T204843+0800-bfe47325",
+    "stopRequested": true,
+    "status": "stopped",
+    "cleanupErrors": [],
+    "mainFingerprintUnchanged": true,
+    "source4Unchanged": true,
+    "unrelated75Unchanged": true,
+    "mainCounts": {
+      "tables": 27,
+      "configs": 4,
+      "mediaFiles": 106
+    },
+    "backendExitCode": 1,
+    "mysqlLauncherExitCode": 0,
+    "runnerActualExitCode": 0,
+    "completionChunk": "ceee09"
+  },
+  "main": {
+    "unrelatedPathsPreserved": 75,
+    "tables": 27,
+    "configs": 4,
+    "mediaFiles": 106,
+    "jarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08"
+  },
+  "remaining": [
+    "licensed destination photographs",
+    "phone GPS/background/audio and strict stream expiration",
+    "independent first-time human experiment",
+    "paper deferred; task/TC counts unchanged"
+  ],
+  "compiledErrorBranch": {
+    "date": "2026-11-18",
+    "compilerExit": 0,
+    "compilerSha256": "2ec832ea823c5f53e264230960637290a8cc7694773016b4c232a439193c9179",
+    "inputs": [
+      ".\\pages\\map\\index.wxml",
+      ".\\pages\\orders\\detail.wxml",
+      ".\\pages\\community\\mine.wxml"
+    ],
+    "compiledSha256": "1e7efe6ab76fd62c0f2260ee31f2e10c35b0315fe007c8c16576792ab94df95a",
+    "rendererExit": 0,
+    "outputSha256": "4cac5814fc1655df8c0832331c751145f6e26fff669360312acbe1f096d18f4a",
+    "output": {
+      "method": "bundled WeChat WXML compiler and generated map template in Node.js VM",
+      "errorText": "受控路线错误",
+      "locationAction": {
+        "label": "在微信地图查看",
+        "bindtap": "openInMap"
+      },
+      "replanAction": {
+        "label": "重新规划",
+        "bindtap": "plan"
+      },
+      "preservedOriginTargetMessage": true,
+      "successPanelAbsent": true
+    },
+    "visualDeviceEvidence": false,
+    "finalCompile": {
+      "compilerExit": 0,
+      "rendererExit": 0,
+      "compiledSha256": "1e7efe6ab76fd62c0f2260ee31f2e10c35b0315fe007c8c16576792ab94df95a",
+      "renderOutputIdentical": true,
+      "compiledBytesIdentical": true
+    }
+  },
+  "lineEndingRestoration": {
+    "miniprogram/pages/map/index.wxml": {
+      "testedRawSha256": "c21a4174df5518cd15207f7e04e2c029cbf307f91a0f2c406db5af62366e79bc",
+      "commitRawSha256": "add31a8358c6616611dd1121d3bce2e7bebab2d0b44c1a926f616bda27582405",
+      "sameAfterNormalizingLineEndings": true
+    },
+    "miniprogram/pages/community/mine.wxml": {
+      "testedRawSha256": "713bc49b3f963ed69b2998976bfb2f7f4c7ddf6ac69604cf66bff0b8ae46861f",
+      "commitRawSha256": "7ab1ad426d32e4af0d163281d54fd884fd85c111bc97b719ede8092b3648be84",
+      "sameAfterNormalizingLineEndings": true
+    }
+  },
+  "finalSource4Sha256": {
+    "miniprogram/pages/map/index.wxml": "add31a8358c6616611dd1121d3bce2e7bebab2d0b44c1a926f616bda27582405",
+    "miniprogram/pages/community/mine.wxml": "7ab1ad426d32e4af0d163281d54fd884fd85c111bc97b719ede8092b3648be84",
+    "miniprogram/pages/orders/detail.wxml": "8a0098136545616e8e354172555f6d375e6e628307254f4e69cd46292e6bb123",
+    "miniprogram/utils/booking.js": "b4a5a72e065d43e9e289ec10536e53672617bd8b7e5d62714e9fe6483bee6223"
+  }
+}

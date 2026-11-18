@@ -9,7 +9,7 @@
       <view class="note-body">
         <view class="note-title">{{item.title || '（无标题草稿）'}}</view>
         <view class="note-excerpt">{{item.excerptText}}</view>
-        <view class="note-meta"><text class="pill-status {{item.status}}">{{item.statusText}}</text><text>更新于 {{item.updatedText}}</text><text class="spacer"></text><text>v{{item.version}}</text></view>
+        <view class="note-meta"><text class="pill-status {{item.status}}">{{item.statusText}}</text><text>更新于 {{item.updatedText}}</text></view>
         <view wx:if="{{item.reviewReason}}" class="editor-tip">处理原因：{{item.reviewReason}}</view>
         <view class="note-actions">
           <button data-id="{{item.id}}" bindtap="edit">{{item.status === 'HIDDEN' ? '修改后重提' : '编辑'}}</button>

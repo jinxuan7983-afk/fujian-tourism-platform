@@ -5,6 +5,7 @@ All credentials, raw responses and main fingerprints stay in ignored .local.
 """
 import argparse
 import datetime as dt
+import hashlib
 import http.client
 import json
 import os
@@ -82,6 +83,38 @@ def request(path, method='GET', body=None, token=None):
         connection.close()
 
 
+def cover_fingerprint(path):
+    bundle.require(path.startswith('/api/v1/media/'), '封面须通过本地媒体接口提供')
+    connection = http.client.HTTPConnection('127.0.0.1', demo.API_PORT, timeout=20)
+    try:
+        connection.request('GET', path)
+        response = connection.getresponse()
+        return response.status, response.getheader('Content-Type'), hashlib.sha256(response.read()).hexdigest()
+    finally:
+        connection.close()
+
+
+def cover_failures(app, fixture, value):
+    failures = []
+    illustrations = {name: bundle.sha(catalog.DIRECTORY / name) for name in value['illustrations']}
+    for collection in ('spots', 'hotels'):
+        for record in value[collection]:
+            slug = record['slug']
+            detail = app.api(f'/{collection}/' + fixture['catalog'][collection][slug])
+            photo = value['photos'].get(slug) if collection == 'spots' else None
+            if photo:
+                mime = 'image/png' if photo['file'].endswith('.png') else 'image/jpeg'
+                expected = (200, mime, photo['sha256'])
+                terms = ('title', 'author', 'sourceUrl', 'license', 'licenseUrl', 'changes')
+                labelled = detail['summary'].startswith('演示资料·实景照片。') and all(photo[key] in detail['description'] for key in terms)
+            else:
+                expected = (200, 'image/png', illustrations[record['illustration']])
+                labelled = '封面为自制示意图' in detail['description']
+            if not labelled or cover_fingerprint(detail['coverUrl']) != expected:
+                failures.append(slug)
+    return failures
+
+
 def prepare(keep):
     for port in [demo.API_PORT, demo.ADMIN_PORT]:
         demo.port_free(port)
@@ -90,7 +123,11 @@ def prepare(keep):
     private = ROOT / '.local' / ('catalog-acceptance-' + stamp)
     private.mkdir()
     output = ROOT / '验收记录' / ('演示资料包_生命周期与HTTP_' + stamp + '.json')
-    source_files = ['scripts/demo_environment.py', 'scripts/demo_catalog.py', 'scripts/Run-Demo.ps1', 'tests/demo_catalog_acceptance.py', 'data/demo_catalog/catalog.json'] + ['data/demo_catalog/' + n for n in catalog.load()['illustrations']]
+    value = catalog.load()
+    source_files = ['scripts/demo_environment.py', 'scripts/demo_catalog.py', 'scripts/Run-Demo.ps1', 'tests/demo_catalog_acceptance.py', 'data/demo_catalog/catalog.json'] + ['data/demo_catalog/' + n for n in value['illustrations']]
+    if catalog.PHOTO_MANIFEST.is_file():
+        source_files.append('data/demo_catalog/photos.json')
+        source_files.extend('data/demo_catalog/' + photo['file'] for photo in value['photos'].values())
     report = dict(at=dt.datetime.now().astimezone().isoformat(), runId=stamp,
                   scope='actual BAT, fresh owned database and real HTTP; UI is recorded separately; NOT first-human or phone acceptance',
                   sourceSha256={n: bundle.sha(ROOT / n) for n in source_files}, checks=[], complete=False)
@@ -122,7 +159,10 @@ def prepare(keep):
         check(report, output, '每家酒店分别有2种启用房型', db.sql("SELECT GROUP_CONCAT(n ORDER BY hotel_id) FROM (SELECT hotel_id,COUNT(*) n FROM room_type WHERE status='ENABLED' GROUP BY hotel_id) x") == '2,2,2,2,2')
         first, second = app.api('/spots?page=1&size=10'), app.api('/spots?page=2&size=10')
         listed = first['items'] + second['items']
-        check(report, output, '公开接口两页各10且无重复或非公开景点', first['total'] == 20 and second['total'] == 20 and len(first['items']) == 10 and len(second['items']) == 10 and len({x['id'] for x in listed}) == 20 and {x['name'] for x in listed} == {x['name'] for x in catalog.load()['spots']})
+        check(report, output, '公开接口两页各10且无重复或非公开景点', first['total'] == 20 and second['total'] == 20 and len(first['items']) == 10 and len(second['items']) == 10 and len({x['id'] for x in listed}) == 20 and {x['name'] for x in listed} == {x['name'] for x in value['spots']})
+        failures = cover_failures(app, fixture, value)
+        check(report, output, '公开景点和酒店封面匹配本地文件，实景封面带完整署名', not failures,
+              dict(photoCount=len(value['photos']), failedSlugs=failures))
         for key in ['hiddenSpotId']:
             code, _ = request('/spots/' + fixture[key])
             check(report, output, '未发布草稿公开详情返回404', code == 404)
@@ -144,6 +184,7 @@ def prepare(keep):
             rejected = '目标已有资料或业务' in str(error)
         check(report, output, '重复导入在写入前拒绝且资源数未变', rejected and db.sql('SELECT COUNT(*) FROM scenic_spot') == '22')
         check(report, output, '启动记录绑定当前资料包和导入器摘要', status['catalogSha256'] == bundle.sha(catalog.MANIFEST) and status['catalogImporterSha256'] == bundle.sha(catalog.__file__))
+        check(report, output, '启动记录绑定实景照片清单和数量', status['catalogPhotoCount'] == len(value['photos']) and status.get('catalogPhotosSha256') == report['sourceSha256'].get('data/demo_catalog/photos.json'))
         check(report, output, '主27表/四配置/媒体树保持', main_state() == before)
         report.update(demoRunId=two, minimalRunId=one, keptForUI=keep, prepared=True)
         save(STATE, dict(report=str(output), private=str(private), runId=two))
