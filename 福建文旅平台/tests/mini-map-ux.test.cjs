@@ -125,6 +125,32 @@ function buttonView(page, handler) {
   return { visible: condition === undefined || Boolean(condition), disabled: Boolean(binding('disabled')), text }
 }
 
+test('同一景点作起终点时不请求路线，重选起点后保留目的地并恢复规划', async () => {
+  const h = await ready()
+  h.page.focusSpot('102')
+  h.page.toggleOriginSearch()
+  h.page.pickOriginSpot({ currentTarget: { dataset: { id: '102' } } })
+  assert.equal(h.page.data.originText, spots[1].name)
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(buttonView(h.page, 'plan').disabled, true)
+  assert.match(buttonView(h.page, 'plan').text, /请选择不同的出发点/)
+
+  const requestCount = h.requests.length
+  await h.page.plan()
+  assert.equal(h.requests.length, requestCount)
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(h.page.data.originText, spots[1].name)
+
+  h.page.toggleOriginSearch()
+  h.page.pickOriginSpot({ currentTarget: { dataset: { id: '101' } } })
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(h.page.data.originText, spots[0].name)
+  assert.equal(buttonView(h.page, 'plan').disabled, false)
+  await h.page.plan()
+  assert.match(h.requests.at(-1), /^\/routes\?.*&toSpotId=102&mode=WALKING$/)
+  assert.ok(h.page.data.route)
+})
+
 test('地图渲染边界在初次选点、清除和路线重置时不收到空适配命令', async () => {
   const h = await ready()
   chooseEndpoints(h.page)

@@ -98,7 +98,10 @@ Page({
     finally { this.finishAction(action) }
   },
   avatarError() { if (this.data.profile) this.setData({ 'profile.avatarUrl': '' }) },
-  orders() { wx.navigateTo({ url: '/pages/orders/index' }) },
+  orders() {
+    const target = '/pages/orders/index'
+    if (loginFlow.open(target)) wx.navigateTo({ url: target })
+  },
   notes() { wx.navigateTo({ url: '/pages/community/mine' }) },
   comments() { wx.navigateTo({ url: '/pages/community/comments' }) },
   favorites() { wx.navigateTo({ url: '/pages/community/favorites' }) },

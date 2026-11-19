@@ -3,20 +3,39 @@ const loginFlow = require('../../utils/login-flow')
 const session = require('../../utils/session')
 const booking = require('../../utils/booking')
 Page({
-  data: { loading: false, items: [], page: 1, hasMore: false, type: '', status: '', statusIndex: 0, statusOptions: ['全部状态', ...Object.values(booking.labels)], error: '', requestId: '', actingOrderNo: '' },
+  data: { loggedIn: false, loading: false, items: [], page: 1, hasMore: false, type: '', status: '', statusIndex: 0, statusOptions: ['全部状态', ...Object.values(booking.labels)], error: '', requestId: '', actingOrderNo: '' },
   onLoad() { this._alive = true; this._sequence = 0 },
-  onShow() { this._visible = true; if (loginFlow.open('/pages/orders/index')) this.load(true); else this.setData({ items: [], error: '' }) },
-  onHide() { this._visible = false; ++this._sequence; this.setData({ items: [] }) },
+  onShow() { this._visible = true; return this.load(true) },
+  onHide() { this._visible = false; ++this._sequence; this.setData({ items: [], loading: false }) },
   onUnload() { this._alive = false; ++this._sequence },
   onPullDownRefresh() { this.load(true).finally(() => wx.stopPullDownRefresh()) },
   onReachBottom() { if (this.data.hasMore && !this.data.loading) this.load(false) },
+  showSignedOut() {
+    this.setData({ loggedIn: false, loading: false, items: [], page: 1, hasMore: false, error: '', requestId: '' })
+  },
+  login() { if (loginFlow.open('/pages/orders/index')) return this.load(true) },
   async load(reset = true) {
     if (!this._alive || !this._visible) return
-    if (!session.get()) { this.setData({ items: [], loading: false }); return }
-    const current = ++this._sequence, page = reset ? 1 : this.data.page + 1; this.setData({ loading: true, error: '', requestId: '' })
-    try { const data = await api.request(`/me/orders?page=${page}&size=10&type=${this.data.type}&status=${this.data.status}`); if (this._alive && current === this._sequence) { const items = (reset ? [] : this.data.items).concat(data.items.map(booking.order)); this.setData({ items, page, hasMore: items.length < data.total }) } }
-    catch (error) { if (this._alive && current === this._sequence) this.setData({ error: error.message, requestId: error.requestId || '' }) }
-    finally { if (this._alive && current === this._sequence) this.setData({ loading: false }) }
+    const current = ++this._sequence, owner = session.get()?.profile.id
+    if (!owner) { this.showSignedOut(); return }
+    const page = reset ? 1 : this.data.page + 1
+    const isCurrent = () => this._alive && this._visible && current === this._sequence
+    this.setData({ loggedIn: true, loading: true, error: '', requestId: '' })
+    try {
+      const data = await api.request(`/me/orders?page=${page}&size=10&type=${this.data.type}&status=${this.data.status}`)
+      if (isCurrent() && owner === session.get()?.profile.id) {
+        const items = (reset ? [] : this.data.items).concat(data.items.map(booking.order))
+        this.setData({ items, page, hasMore: items.length < data.total })
+        return items
+      }
+    } catch (error) {
+      if (isCurrent() && owner === session.get()?.profile.id) this.setData({ error: error.message, requestId: error.requestId || '' })
+    } finally {
+      if (isCurrent()) {
+        if (!session.get()) this.showSignedOut()
+        else this.setData({ loading: false })
+      }
+    }
   },
   filter(event) { const index = Number(event.detail.value); this.setData({ statusIndex: index, status: index ? Object.keys(booking.labels)[index - 1] : '' }); this.load(true) },
   typeChanged(event) { this.setData({ type: event.currentTarget.dataset.type }); this.load(true) },
@@ -37,14 +56,32 @@ Page({
         if (active()) await this.load(true)
       } catch (error) {
         if (!active()) return
-        await this.load(true)
-        if (active()) {
-          const latest = this.data.items.find(item => item.orderNo === number)
-          const applied = action === 'demo-pay' ? ['CONFIRMED', 'COMPLETED'].includes(latest?.status) : latest?.status === 'CANCELLED'
-          this.setData({ error: applied ? '' : error.message, requestId: applied ? '' : error.requestId || '' })
+        const refresh = this.load(true), current = this._sequence
+        const isCurrent = () => active() && current === this._sequence
+        const items = await refresh
+        if (!isCurrent()) return
+        // A status change or pagination can move this order off the refreshed page.
+        const latest = items?.find(item => item.orderNo === number) || await api.request(`/me/orders/${number}`).catch(() => null)
+        if (!isCurrent()) return
+        const matchesOrder = latest?.orderNo === number
+        if (!items && matchesOrder) {
+          const { status, allowedActions, orderType } = latest
+          const matchesFilter = (!this.data.status || this.data.status === status) && (!this.data.type || this.data.type === orderType)
+          const recoveredItems = matchesFilter
+            ? this.data.items.map(item => item.orderNo === number ? { ...item, status, statusText: booking.labels[status] || status, allowedActions } : item)
+            : this.data.items.filter(item => item.orderNo !== number)
+          this.setData({ items: recoveredItems })
         }
+        const applied = matchesOrder && (action === 'demo-pay'
+          ? ['CONFIRMED', 'COMPLETED'].includes(latest.status)
+          : latest.status === 'CANCELLED')
+        if (!applied) this.setData({ error: error.message, requestId: error.requestId || '' })
       }
-    } finally { this._confirming = false; if (this._alive) this.setData({ actingOrderNo: '' }) }
+    } finally {
+      this._confirming = false
+      if (this._alive) this.setData({ actingOrderNo: '' })
+      if (this._alive && this._visible && !session.get()) this.showSignedOut()
+    }
   },
   retry() { this.load(true) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }

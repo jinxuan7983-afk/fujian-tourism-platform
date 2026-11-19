@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-19",
+  "environment": "微信开发者工具稳定版 2.02.2609250，iPhone 12/13 模拟器，匿名小程序游客，本机项目 API",
+  "independentClientRegression": {
+    "base": "d6a3515e8e14fc476449e61abdd26ac64a3596df",
+    "isolatedOverlayFiles": 19,
+    "archiveFiles": 1607,
+    "exitCode": 0,
+    "passed": 400,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "workspaceUnchanged": true,
+    "rawOutput": "验收记录/UX_首次使用修复_干净客户端400项_20261119.txt",
+    "rawOutputSha256": "545cd0f09048421511df10af5bdec46ec08612d07613b69d5fccbf23a651c8d9",
+    "sourceOverlay": {
+      "miniprogram/pages/community/list.wxml": {
+        "archive_sha256": "5ad9e254cf0c9ce4895449aec04e36288f773c2006a408d962d3b4925e450e55",
+        "source_sha256": "5f86a7964a33818a6e5f3043d865f742b133e83bbde2765f91aa5fa708854e2b"
+      },
+      "miniprogram/pages/hotel/detail.js": {
+        "archive_sha256": "0a49da4c5979e0eba06e1f817473b3eaf8eaa01df070c10da46a9dba1fd4b2a6",
+        "source_sha256": "5ce03bce30f846de22eaab82318c8b72857cf7f52668416bc7f105f47d0bfa7d"
+      },
+      "miniprogram/pages/hotel/detail.wxml": {
+        "archive_sha256": "7b341ac491d5be4f4d5d5c2f8a980fb1aaab30df6b2726418ee19910108ce201",
+        "source_sha256": "d610c1e269a763dfac590a78fb1d4fa382c5869b5fcb4ecccc9267d2457395c1"
+      },
+      "miniprogram/pages/hotel/list.js": {
+        "archive_sha256": "44fceb42fe1ed9454dec4f91d4524c7eb57ee721964ce20f77d45608254e2920",
+        "source_sha256": "4a3aeb741f4f47e10a88413d8c3248d27a9a2f97695c5ed49a42d64a6668778c"
+      },
+      "miniprogram/pages/hotel/list.wxml": {
+        "archive_sha256": "ad81dec1cc3c02b3df64989587f2f2a43e1d1aef539ddf770739daa4553cf0df",
+        "source_sha256": "79a8a7890c37dda2da976f377fbc6ed3cb870fae927aca17bc1f5a6709a59e88"
+      },
+      "miniprogram/pages/index/index.wxml": {
+        "archive_sha256": "04339ce22be342e6ed3adb91a600f77298cb570ac2b4df7d30ffcf31bfa2d455",
+        "source_sha256": "0d2a01562bb88d9a1d0b681569ac376a86367adea2bed9f50f2d41752f39da12"
+      },
+      "miniprogram/pages/map/index.js": {
+        "archive_sha256": "6b924957efdc34dd15b59851562b8487c3608b5b8e234ee539a56ecab98f28a3",
+        "source_sha256": "4d7eb98c90193c56b8e962344d8354f16b69ee9720b4db26d5fd2442359ee3b1"
+      },
+      "miniprogram/pages/map/index.wxml": {
+        "archive_sha256": "add31a8358c6616611dd1121d3bce2e7bebab2d0b44c1a926f616bda27582405",
+        "source_sha256": "fdf010af0d6f1c5468959f80b4b784d996768a1fddad22bfb7efc889afba6cba"
+      },
+      "miniprogram/pages/me/index.js": {
+        "archive_sha256": "fb1d6b3d5ba538c28be24d56eda926a25558d8399c76fd80fcbc315a9d4c25db",
+        "source_sha256": "74ab44c08ba5611bfe40770bd74174f3a7943c13d5af2e9cdde4eafff9f5a4ce"
+      },
+      "miniprogram/pages/orders/detail.js": {
+        "archive_sha256": "549b2b356cd868a047c442d73d871eb27c3d940afc43812563ee668139ae7f23",
+        "source_sha256": "8943b055450e64b82a3f0aee36803a158ec279725587e3016a2b6c74d63d6079"
+      },
+      "miniprogram/pages/orders/detail.wxml": {
+        "archive_sha256": "bc77030fe4928e533a3ee2a02aa1f628d503b8d39fc91a3fd2c48b561a2c1c8f",
+        "source_sha256": "cef31b135df8d6c883ed3b3d4be155a9371634136961e6e332ac552ed525f6ec"
+      },
+      "miniprogram/pages/orders/index.js": {
+        "archive_sha256": "6c3773454f74ee3000bd9f3c2901268e9d8ba862c6df94d3630bd09e9e507b83",
+        "source_sha256": "f458399cab2156abe69a6001b799f362a674fc23e3ba1d590b5e96da20d4054c"
+      },
+      "miniprogram/pages/orders/index.wxml": {
+        "archive_sha256": "5f7db836c4f1ccc851b7cdda02ae1d6d376d96e12a019a3d0aedbf201f7e8bd3",
+        "source_sha256": "6fc7ec67d81b8f9c370e9fd8833b4f166b1e26d0b214bd965f7f409fa6cb6c0a"
+      },
+      "miniprogram/utils/hotel.js": {
+        "archive_sha256": "a5590bdb6723f75462f70543b2ebf7cac7191d4cf04cf1b3f647918f15e151f6",
+        "source_sha256": "a9a1fdb85e3162bdfc8e482d074d4e05930650b74d4dba61b7d823aca26fcaab"
+      },
+      "tests/mini-hotel-search.test.cjs": {
+        "archive_sha256": "96c57a9383326faf73fbd41dd88b343c1269d3437eb5ecc7d435d75291963fbd",
+        "source_sha256": "98931598d613908d3e2fae0d2362275423a3321b7a966f4951a59662e64fa190"
+      },
+      "tests/mini-map-ux.test.cjs": {
+        "archive_sha256": "04f5f012bdff7439f32b34c343877c89d901ed449f92e9a8ea04c63f8edf74cc",
+        "source_sha256": "fc7b19c8df2b0088d9706f28f0c028e6c3acd8397804c3549517ca2e7a157095"
+      },
+      "tests/mini-order-detail.test.cjs": {
+        "archive_sha256": "efe6b914d99719b9fa65c06a2d3ca3f9e3d9e7ed6b4a62e85d01abc88713541b",
+        "source_sha256": "530a3bdbc6a43d3554f549d4f77007670b160d8a22498f0c2ae6309d5232e680"
+      },
+      "tests/mini-order-list.test.cjs": {
+        "archive_sha256": "7368e067d140b8b609fcd2bee5747552a0e2af3063e5690f67e1e118e6de7f37",
+        "source_sha256": "c14e4df6678464cc7418dac96300be90ae3b4710ca8ff673459a68e56dcd42b6"
+      },
+      "tests/mini-profile-session.test.cjs": {
+        "archive_sha256": "b3eb892f87eacf67e062f5499f38c0a3d8e81f3f79c34d0facd125fd9d41eed5",
+        "source_sha256": "617daa0f378ccdb24d819aefd9c0a48e548039ab4076900a2290af0c6a193506"
+      }
+    }
+  },
+  "nativeAutomationChecks": [
+    {
+      "check": "我的订单从匿名个人页直接打开独立登录页",
+      "passed": true
+    },
+    {
+      "check": "取消登录回我的并保留匿名身份",
+      "passed": true,
+      "screenshotSha256": "f2186c3dad5d069164208ab24a6ec2ef1b72c6d706169294664b02cf42ab2e48"
+    },
+    {
+      "check": "主动再次点订单才提示登录，第二次取消仍回我的",
+      "passed": true
+    },
+    {
+      "check": "直接打开匿名订单列表显示登录入口而非自动弹出",
+      "passed": true,
+      "screenshotSha256": "1134a52b7481ee182109c87764b413cace16fbd170f571d4ce930ed74caed099"
+    },
+    {
+      "check": "直接订单页主动登录后取消，仅返回订单登录提示",
+      "passed": true
+    },
+    {
+      "check": "直接打开匿名订单详情只显示登录入口",
+      "passed": true
+    },
+    {
+      "check": "社区明确标为收藏的景点",
+      "passed": true
+    },
+    {
+      "check": "首页推荐明确全省范围",
+      "passed": true
+    }
+  ],
+  "nativeManualChecks": [
+    "地图：选择鼓浪屿为起点和终点，提示、保留、不允许规划，官方元素属性 disabled=true。选择厦门大学为起点，保留鼓浪屿，实际得到步行路线13.4公里约2小时18分钟。",
+    "住宿列表：鼓浪屿详情点住宿。入住11月20日，离店滚轮向入住日滚动后停在11月21日，确认后1间及实际酒店仍显示。读取可选离店范围11月21日到12月4日。",
+    "住宿详情：列表改2间，取消景点筛选，日期和间数保持。点酒店详情，日期与间数继承。原生离店轮尝试往同日拨未成功，详情演示报价1160元保持。",
+    "首页：由全省切换厦门，列表标题厦门景点共2处，推荐框标为全省景点推荐并注明城市筛选用于下方。"
+  ],
+  "screenshots": [
+    {
+      "path": "验收记录/UX_首次使用修复_取消登录返回我的_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "f2186c3dad5d069164208ab24a6ec2ef1b72c6d706169294664b02cf42ab2e48",
+      "observation": "两轮点击取消后均恢复匿名个人页"
+    },
+    {
+      "path": "验收记录/UX_首次使用修复_匿名直达订单列表_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "1134a52b7481ee182109c87764b413cace16fbd170f571d4ce930ed74caed099",
+      "observation": "只有手动登录入口，没有订单数据"
+    },
+    {
+      "path": "验收记录/UX_首次使用修复_相同起终点停在表单_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "726f2e2d77b2e42020e63c4409aa563bb0146c3df4e3e2727e53f71f05c99726",
+      "observation": "鼓浪屿两个选择均保留，禁用规划"
+    },
+    {
+      "path": "验收记录/UX_首次使用修复_更换起点规划成功_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "c0a58615cc39aa70e2b6e1d1721badc847aa80759ed33f633815cf50ad88753c",
+      "observation": "保留鼓浪屿，厦门大学出发的实际步行结果"
+    },
+    {
+      "path": "验收记录/UX_首次使用修复_住宿列表禁止同日离店_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "e22e4626d91cbe92dbbc0e591fb2bd8c7aec9d35bc91c5cded13381833dc5d6a",
+      "observation": "尝试同日后保留11月20日至21日，关联景点标为鼓浪屿"
+    },
+    {
+      "path": "验收记录/UX_首次使用修复_住宿详情禁止同日离店_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "5294e7edb955ddf60ce7d8587fb0ffe7b287dc42d87ef7a84417d280dd355b77",
+      "observation": "原日期、每晚两间和报价仍显示"
+    },
+    {
+      "path": "验收记录/UX_首次使用修复_全省推荐和厦门筛选_20261119.jpg",
+      "width": 460,
+      "height": 994,
+      "sha256": "09ce2b95e80ea62d6e714a1783e92e84422c365d51e0c1ad0b54406de84bfb0d",
+      "observation": "显示全省推荐、城市作用提示及厦门景点共2处"
+    }
+  ],
+  "scopeLimits": [
+    "手机、真实微信登录、支付操作、订单取消响应恢复和首次使用者实验本轮未执行。",
+    "路线失败动作标签经官方 WXML 编译、模板渲染与行为对照核对；本轮成功路线来自远端服务，未强制触发失败。",
+    "首次调用时工具在冷启动等待选择器超时。部分自动化的末位按钮选择器点到路线；此后住宿与导览继续用坐标操作确认。"
+  ]
+}

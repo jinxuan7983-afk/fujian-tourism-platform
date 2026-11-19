@@ -10,7 +10,7 @@ Page({
     spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false,
     cityIndex: 0, cities: maps.CITIES, modes: maps.MODES, mode: 'WALKING',
     origin: null, originText: '请选择起点', originCoords: '', locating: false, pickingOrigin: false, locationError: '',
-    target: null, route: null, routeText: null, routeNotice: '', routeError: '', requestId: '',
+    target: null, sameEndpoints: false, route: null, routeText: null, routeNotice: '', routeError: '', requestId: '',
     stepsExpanded: false, visibleSteps: [], plannerExpanded: true, helpExpanded: false,
     loading: false, planning: false, error: '', listRequestId: ''
   },
@@ -28,6 +28,10 @@ Page({
     this.setData({ pickingOrigin: false, originSearchOpen: false, originKeyword: '', originResults: [] })
   },
   onUnload() { this.onHide(); this._alive = false; this._mapReady = false },
+  setEndpoints(patch) {
+    const { origin = this.data.origin, target = this.data.target } = patch
+    this.setData({ ...patch, sameEndpoints: samePoint(origin, target) })
+  },
   resetRoute() {
     this._routeSequence = (this._routeSequence || 0) + 1
     this._viewportSequence = (this._viewportSequence || 0) + 1
@@ -43,7 +47,7 @@ Page({
     this._pendingTargetId = pending
     if (this.data.cityIndex) {
       this.stopLocationWatch()
-      this.setData({ ...this.resetRoute(), cityIndex: 0, target: null, spots: [], markers: [], total: 0,
+      this.setEndpoints({ ...this.resetRoute(), cityIndex: 0, target: null, spots: [], markers: [], total: 0,
         spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false })
       this.drawMarkers(); this.load(true); return
     }
@@ -57,7 +61,7 @@ Page({
     this._pendingTargetId = ''
     if (this.data.spots.some(item => String(item.id) === String(id))) this.focusSpot(id, true)
     else {
-      this.setData({ ...this.resetRoute(), target: null, routeError: '目标景点暂未开放地图浏览，请重新选择' })
+      this.setEndpoints({ ...this.resetRoute(), target: null, routeError: '目标景点暂未开放地图浏览，请重新选择' })
       this.drawMarkers()
     }
   },
@@ -76,7 +80,7 @@ Page({
         if (!updated || !samePoint(updated, this.data.target)) Object.assign(patch, this.resetRoute())
         patch.target = updated || null
       }
-      this.setData(patch)
+      this.setEndpoints(patch)
       this.refreshSpots(); this.refreshOriginResults(); this.drawMarkers()
       if (this._pendingTargetId) this.applyPendingTarget()
       else if (!this.data.target && !this.data.route && viewportSequence === this._viewportSequence) this.fitSpots(false)
@@ -90,7 +94,7 @@ Page({
     if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length || cityIndex === this.data.cityIndex) return
     this._pendingTargetId = ''
     this.stopLocationWatch()
-    this.setData({ ...this.resetRoute(), cityIndex, target: null, spots: [], markers: [], total: 0, truncated: false,
+    this.setEndpoints({ ...this.resetRoute(), cityIndex, target: null, spots: [], markers: [], total: 0, truncated: false,
       spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false, locationError: '' })
     this.drawMarkers()
     return this.load(false)
@@ -174,7 +178,7 @@ Page({
     if (!point || !maps.validCoordinate(point.latitude, point.longitude)) return
     this.stopLocationWatch()
     const origin = { latitude: Number(point.latitude), longitude: Number(point.longitude) }
-    this.setData({ ...this.resetRoute(), origin, originText: label || '地图选点', originCoords: maps.coordinateText(origin), pickingOrigin: false, locationError: '' })
+    this.setEndpoints({ ...this.resetRoute(), origin, originText: label || '地图选点', originCoords: maps.coordinateText(origin), pickingOrigin: false, locationError: '' })
     this.drawMarkers()
     this.focusView(origin, 14)
   },
@@ -212,7 +216,7 @@ Page({
   },
   clearOrigin() {
     this.stopLocationWatch()
-    this.setData({ ...this.resetRoute(), origin: null, originText: '请选择起点', originCoords: '', pickingOrigin: false, locationError: '' })
+    this.setEndpoints({ ...this.resetRoute(), origin: null, originText: '请选择起点', originCoords: '', pickingOrigin: false, locationError: '' })
     this.drawMarkers()
   },
   backToSpot() {
@@ -240,14 +244,14 @@ Page({
     if (!spot) return
     this._pendingTargetId = ''
     const unchanged = this.data.target && String(this.data.target.id) === String(spot.id) && samePoint(this.data.target, spot)
-    this.setData({ ...(unchanged ? {} : this.resetRoute()), target: spot, pickingOrigin: false })
+    this.setEndpoints({ ...(unchanged ? {} : this.resetRoute()), target: spot, pickingOrigin: false })
     this.drawMarkers()
     this.focusView(spot, 14)
     this.scrollMap()
   },
   clearTarget() {
     this._pendingTargetId = ''
-    this.setData({ ...this.resetRoute(), target: null })
+    this.setEndpoints({ ...this.resetRoute(), target: null })
     this.drawMarkers()
   },
   focusView(point, scale) {
@@ -305,6 +309,7 @@ Page({
     if (this.data.pickingOrigin) { wx.showToast({ title: '请完成或取消起点选择', icon: 'none' }); return }
     if (this.data.originSearchOpen) { wx.showToast({ title: '请先选择起点或收起搜索', icon: 'none' }); return }
     if (!this.data.target) { wx.showToast({ title: '请选择目标景点', icon: 'none' }); return }
+    if (samePoint(this.data.origin, this.data.target)) { wx.showToast({ title: '请选择不同的出发点', icon: 'none' }); return }
     const query = maps.routeQuery(this.data.origin, this.data.target, this.data.mode)
     if (!query) { wx.showToast({ title: '起点或目标不正确', icon: 'none' }); return }
     const straight = maps.distanceKm(this.data.origin, this.data.target)

@@ -8,6 +8,32 @@ function staySelection(options, today) {
   if (!validDate(today) || !Number.isFinite(count) || count < 1 || count > 14 || !/^[1-5]$/.test(quantity) || options.checkIn < today || options.checkOut > addDays(today, 90)) return null
   return { checkIn: options.checkIn, checkOut: options.checkOut, quantity: Number(quantity), nightCount: count }
 }
+function stayDates(checkIn, checkOut, today) {
+  const maxDate = addDays(today, 89)
+  const arrival = validDate(checkIn) && checkIn >= today && checkIn <= maxDate ? checkIn : addDays(today, 1)
+  const minCheckout = addDays(arrival, 1)
+  const lastNightLimit = addDays(arrival, 14)
+  const bookingLimit = addDays(today, 90)
+  const maxCheckout = lastNightLimit < bookingLimit ? lastNightLimit : bookingLimit
+  const departure = validDate(checkOut) && checkOut >= minCheckout && checkOut <= maxCheckout ? checkOut : minCheckout
+  const dates = { checkIn: arrival, checkOut: departure, minDate: today, maxDate, minCheckout, maxCheckout }
+  if ((checkIn || checkOut) && (arrival !== checkIn || departure !== checkOut)) {
+    dates.dateNotice = '原日期已不在当前可选范围，已更新日期，请核对。'
+  }
+  return dates
+}
+function stayDateChange(field, value, selection, today) {
+  const checkIn = field === 'checkIn' ? value : selection.checkIn
+  const checkOut = field === 'checkOut' ? value : selection.checkOut
+  const dates = stayDates(checkIn, checkOut, today)
+  if (dates.checkIn !== checkIn) return { dateNotice: '请选择预订窗口内的入住日期。' }
+  if (field === 'checkOut' && dates.checkOut !== checkOut) {
+    if (!validDate(checkOut)) return { dateNotice: '请选择有效的离店日期。' }
+    if (checkOut < dates.minCheckout) return { dateNotice: '离店至少比入住晚一天。' }
+    return { dateNotice: `离店最晚可选${dates.maxCheckout}。` }
+  }
+  return { ...dates, dateNotice: '' }
+}
 function stayQuoteView(quote, selection, money) {
   const unknown = { available: false, amountText: '', roomTypeId: '', statusText: '报价暂不可用，进入详情重新查询' }
   if (!quote || quote.checkIn !== selection.checkIn || quote.checkOut !== selection.checkOut || quote.quantity !== selection.quantity || quote.nightCount !== selection.nightCount) return unknown
@@ -44,4 +70,4 @@ function availabilityView(data, money) {
     amountText: data.amountCents != null ? money(data.amountCents) : ''
   })
 }
-module.exports = { validId, validDate, addDays, nights, staySelection, stayQuoteView, bookingTarget, decodeQuery, availabilityView }
+module.exports = { validId, validDate, addDays, nights, staySelection, stayDates, stayDateChange, stayQuoteView, bookingTarget, decodeQuery, availabilityView }

@@ -1,7 +1,7 @@
 <view class="community-page">
   <view class="community-head"><view><text class="eyebrow">TRAVEL NOTES · FUJIAN</text><view class="community-title">旅途分享</view></view></view>
   <view class="community-sub">记录的每一段山海，都来自真实的行程与见闻。</view>
-  <view class="community-links"><text bindtap="write">写游记 +</text><text bindtap="mine">我的游记</text><text bindtap="comments">我的评论</text><text bindtap="favorites">我的收藏</text></view>
+  <view class="community-links"><text bindtap="write">写游记 +</text><text bindtap="mine">我的游记</text><text bindtap="comments">我的评论</text><text bindtap="favorites">收藏的景点</text></view>
   <view wx:for="{{items}}" wx:key="id" class="note-card" data-id="{{item.id}}" bindtap="open">
     <image wx:if="{{item.coverUrl && !item.coverFailed}}" class="note-cover" src="{{item.coverUrl}}" mode="aspectFill" data-index="{{index}}" binderror="imageError"/>
     <view wx:else class="note-cover-fallback">山海闽行</view>

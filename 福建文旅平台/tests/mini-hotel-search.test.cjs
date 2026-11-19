@@ -14,7 +14,7 @@ function setup(file = 'list') {
   let definition
   const pending = [], navigation = []
   const booking = { ...realBooking, day: (offset = 0) => ranges.addDays(today, offset) }
-  const api = { request: url => new Promise((resolve, reject) => pending.push({ url, resolve, reject })), hotel: item => item }
+  const api = { request: (url, options) => new Promise((resolve, reject) => pending.push({ url, options, resolve, reject })), hotel: item => item }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, `../miniprogram/pages/hotel/${file}.js`), 'utf8'), {
     require: name => ({ '../../utils/api': api, '../../utils/booking': booking, '../../utils/hotel': ranges })[name],
     Page: value => { definition = value },
@@ -55,8 +55,21 @@ test('列表查询携带选择日期、间数及既有城市景点条件', async
   page.onLoad({ ...selection, city: encodeURIComponent('福州'), scenicId: '7', keyword: encodeURIComponent('山海') })
   assert.equal(page.data.quantity, 2); assert.equal(page.data.nightCount, 2)
   assert.match(pending[0].url, /city=%E7%A6%8F%E5%B7%9E&scenicId=7&checkIn=2026-11-17&checkOut=2026-11-19&quantity=2$/)
+  assert.equal(pending[1].url, '/spots/7')
+  assert.equal(pending[1].options.auth, false)
+  pending[1].resolve({ id: '7', name: '真实景点名' })
   pending[0].resolve(response()); await tick()
-  assert.equal(page.data.items[0].quoteView.amountText, '¥96.00')
+  assert.equal(page.data.items[0].quoteView.amountText, '¥96.00'); assert.equal(page.data.scenicName, '真实景点名')
+})
+
+test('清除景点条件保留住宿和搜索条件，迟到的景点名称不能重新显示', async () => {
+  const { page, pending } = setup()
+  page.onLoad({ ...selection, city: '福州', keyword: '山海', scenicId: '7' })
+  page.allHotels()
+  assert.equal(page.data.scenicId, ''); assert.equal(page.data.scenicName, '')
+  assert.match(pending[2].url, /keyword=%E5%B1%B1%E6%B5%B7&city=%E7%A6%8F%E5%B7%9E&scenicId=&checkIn=2026-11-17&checkOut=2026-11-19&quantity=2$/)
+  pending[1].resolve({ id: '7', name: '原景点' }); await tick()
+  assert.equal(page.data.scenicName, '')
 })
 
 test('日期变化立即清除旧价格，迟到旧结果和错误不能覆盖新选择', async () => {
@@ -95,14 +108,56 @@ test('翻页保留已提交关键词，失败重试不混入未提交的新筛�
   assert.equal(page.data.items.length, 2); assert.equal(page.data.activeKeyword, '海')
 })
 
-test('无效区间不请求、不保留旧价格，可改回合法日期恢复', async () => {
-  const { page, pending } = setup(); page.onLoad(selection)
-  pending[0].resolve(response()); await tick()
-  page.checkOutChanged({ detail: { value: selection.checkIn } })
-  assert.equal(pending.length, 1); assert.equal(page.data.items.length, 0); assert.equal(page.data.hasMore, false)
-  assert.match(page.data.error, /1至14晚/)
-  page.checkOutChanged({ detail: { value: selection.checkOut } })
-  assert.equal(pending.length, 2)
+test('列表和详情拒绝同日离店或超过14晚的事件，保留有效日期与报价', async () => {
+  for (const file of ['list', 'detail']) {
+    const { page, pending } = setup(file)
+    page.onLoad({ id: '21', ...selection })
+    if (file === 'detail') {
+      pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }] }); await tick()
+      pending[1].resolve({ ...selection, days: [], unavailableDates: [], bookable: true, amountCents: 9600 })
+    } else pending[0].resolve(response())
+    await tick()
+
+    const requestCount = pending.length
+    const wxml = fs.readFileSync(path.join(__dirname, `../miniprogram/pages/hotel/${file}.wxml`), 'utf8')
+    assert.match(wxml, /start="{{minCheckout}}" end="{{maxCheckout}}"[^>]*bindchange="checkOutChanged"/)
+    assert.equal(page.data.minCheckout, '2026-11-18')
+    assert.equal(page.data.maxCheckout, '2026-12-01')
+    page.checkOutChanged({ detail: { value: selection.checkIn } })
+    assert.equal(page.data.checkOut, selection.checkOut)
+    assert.match(page.data.dateNotice, /离店至少比入住晚一天/)
+    page.checkOutChanged({ detail: { value: '2026-12-02' } })
+    assert.equal(page.data.checkOut, selection.checkOut)
+    assert.match(page.data.dateNotice, /2026-12-01/)
+    assert.equal(page.data.error, '')
+    assert.equal(pending.length, requestCount)
+    if (file === 'detail') assert.equal(page.data.availability.amountText, '¥96.00')
+    else assert.equal(page.data.items[0].quoteView.amountText, '¥96.00')
+
+    page.checkOutChanged({ detail: { value: '2026-12-01' } })
+    assert.equal(page.data.dateNotice, '')
+    assert.equal(page.data.nightCount, 14)
+    assert.match(pending[requestCount].url, /checkIn=2026-11-17&checkOut=2026-12-01&quantity=2/)
+  }
+})
+
+test('改入住日后更新离店范围，90天窗口最后一天仍可住一晚', () => {
+  for (const file of ['list', 'detail']) {
+    const { page } = setup(file)
+    page.onLoad({ id: '21', ...selection })
+    page.checkInChanged({ detail: { value: '2026-11-18' } })
+    assert.equal(page.data.minCheckout, '2026-11-19')
+    assert.equal(page.data.checkOut, selection.checkOut)
+    const lastArrival = ranges.addDays(today, 89), lastDeparture = ranges.addDays(today, 90)
+    page.checkInChanged({ detail: { value: lastArrival } })
+    assert.equal(page.data.checkIn, lastArrival)
+    assert.equal(page.data.minCheckout, lastDeparture)
+    assert.equal(page.data.maxCheckout, lastDeparture)
+    assert.equal(page.data.checkOut, lastDeparture)
+    page.checkInChanged({ detail: { value: lastDeparture } })
+    assert.equal(page.data.checkIn, lastArrival)
+    assert.match(page.data.dateNotice, /预订窗口内的入住日期/)
+  }
 })
 
 for (const lifecycle of ['onHide', 'onUnload']) test(`${lifecycle}拒绝迟到列表，返回可见页面重新读取报价`, async () => {
@@ -163,7 +218,8 @@ test('跨午夜重新查询或显示页面会更新整个日期选择窗口', ()
     else page.onShow()
     assert.equal(page.data.minDate, tomorrow)
     assert.equal(page.data.maxDate, ranges.addDays(tomorrow, 89))
-    assert.equal(page.data.maxCheckout, ranges.addDays(tomorrow, 90))
+    assert.equal(page.data.maxCheckout, ranges.addDays(selection.checkIn, 14))
+    assert.equal(page.data.checkOut, selection.checkOut)
   }
 })
 

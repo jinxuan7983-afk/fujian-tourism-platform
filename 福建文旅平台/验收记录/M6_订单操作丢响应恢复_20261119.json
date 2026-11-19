@@ -1,0 +1,102 @@
+{
+  "runId": "20261119T180852+0800-61c29562",
+  "environment": "Isolated loopback Spring Boot/MySQL, real TCP response loss, Node VM with current mini program JS modules and controlled WeChat bindings",
+  "transport": {
+    "result": "passed",
+    "port": 18095,
+    "checks": 31,
+    "cases": [
+      {
+        "name": "detail",
+        "trace": [
+          {
+            "kind": "cancel",
+            "status": 200,
+            "code": "OK",
+            "orderMatches": true,
+            "orderState": "CANCELLED",
+            "downstreamBytes": 0
+          },
+          {
+            "kind": "exact-detail",
+            "status": 200,
+            "code": "OK",
+            "orderMatches": true,
+            "orderState": "CANCELLED"
+          }
+        ]
+      },
+      {
+        "name": "filtered-list",
+        "trace": [
+          {
+            "kind": "cancel",
+            "status": 200,
+            "code": "OK",
+            "orderMatches": true,
+            "orderState": "CANCELLED",
+            "downstreamBytes": 0
+          },
+          {
+            "kind": "filtered-list",
+            "status": 200,
+            "code": "OK",
+            "orderVisible": false
+          },
+          {
+            "kind": "exact-detail",
+            "status": 200,
+            "code": "OK",
+            "orderMatches": true,
+            "orderState": "CANCELLED"
+          }
+        ]
+      },
+      {
+        "name": "list-refresh-failure",
+        "trace": [
+          {
+            "kind": "cancel",
+            "status": 200,
+            "code": "OK",
+            "orderMatches": true,
+            "orderState": "CANCELLED",
+            "downstreamBytes": 0
+          },
+          {
+            "kind": "filtered-list",
+            "status": 200,
+            "code": "OK",
+            "orderVisible": false,
+            "downstreamBytes": 0
+          },
+          {
+            "kind": "exact-detail",
+            "status": 200,
+            "code": "OK",
+            "orderMatches": true,
+            "orderState": "CANCELLED"
+          }
+        ]
+      }
+    ]
+  },
+  "runtimePrivateDriverSha256": "bf953139e322248ae43fcd058b255db0db4304380cd82ee05ac8304e0613bc6b",
+  "isolatedRunnerExit": 0,
+  "independentRegression": {
+    "baseline": "8f156ea",
+    "overlaySha256": {
+      "miniprogram/pages/orders/index.js": "bdab01c1b846702e979e9c6674446cf1c8387c43301c9729b21abc153d5ae116",
+      "miniprogram/pages/orders/detail.js": "f51614a38442201becf3d9e2079ff88d83b6afb2c9951eb89a0e4e493402718f",
+      "tests/mini-order-list.test.cjs": "47b71ac4fcccda8528f3da94f6e070ac3965a8212e69692515288058d12cb114",
+      "tests/mini-order-detail.test.cjs": "c5c1e10389645f05d0508f1b5588e958dbce17ad9949165f7ff3338e3223a352"
+    },
+    "fullPassed": 416,
+    "orderPassed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "fullLogOriginalSha256": "dc9d21923c9e0fe61a1e3868ff92da8310588175ccddab18a3642b919ffca25f",
+    "fullLogGitLfSha256": "7a2c17c82536d790475195ea40a36e160af2750ed6192e3a5b697c1dc468f688"
+  },
+  "scopeLimit": "Real TCP fixtures exercise cancellation. Demo payment error recovery is exercised in Node controller regressions. No phone or native WeChat interface acceptance."
+}

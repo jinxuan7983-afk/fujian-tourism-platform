@@ -1,0 +1,127 @@
+{
+  "runId": "20261119T180852+0800-61c29562",
+  "scope": "Windows WeChat DevTools actual audio capability at 3.17.6 with a faster startup prefix, no device playback or natural expiry acceptance",
+  "nativeDriverExit": 1,
+  "isolatedRunnerExit": 0,
+  "guiProjectClosed": true,
+  "sdkVersion": "3.17.6",
+  "nativeChecksPassed": 9,
+  "complete": false,
+  "capabilityPassed": false,
+  "failure": {
+    "type": "Error",
+    "message": "自然到期前原生加载错误，流式前置不成立"
+  },
+  "media": {
+    "durationSeconds": 1200,
+    "bytes": 15376246,
+    "encodedSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+    "boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "size": 28
+      },
+      {
+        "type": "moov",
+        "offset": 28,
+        "size": 113471
+      },
+      {
+        "type": "free",
+        "offset": 113499,
+        "size": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 113507,
+        "size": 15262739
+      }
+    ],
+    "encodeExitCode": 0,
+    "fullDecodeExitCode": 0
+  },
+  "prefix": {
+    "maximumInitialCreditBytes": 2097152,
+    "phase": "SHAPED",
+    "afterCredit": "existing fixed shared rate",
+    "signatureTTLChanged": false,
+    "callbacksSubstituted": false
+  },
+  "sharedTailRateBytesPerSecond": 15377,
+  "nativeErrorAfterRequestSeconds": 60.000961,
+  "ttlRemainingAtNativeErrorSeconds": 536.086,
+  "shapedNativeSamples": 193,
+  "samplesAllPausedWithZeroProgressAndBuffer": true,
+  "fastNativeEvidence": {
+    "first": {
+      "currentTime": 2.2186666666666666,
+      "duration": 1200,
+      "paused": false,
+      "buffered": 1200
+    },
+    "second": {
+      "currentTime": 5.72,
+      "duration": 1200,
+      "paused": false,
+      "buffered": 1200
+    }
+  },
+  "mediaRequests": [
+    {
+      "case": "FAST",
+      "requestAtEpoch": 1795083061.84979,
+      "expiresAtEpoch": 1795083658,
+      "upstreamStatus": 200,
+      "range": null,
+      "contentType": "audio/mp4",
+      "bytesSent": 15376246,
+      "completeBodyHandedToSocket": true,
+      "stopRequested": false
+    },
+    {
+      "case": "SHAPED",
+      "requestAtEpoch": 1795083076.9130392,
+      "expiresAtEpoch": 1795083673,
+      "upstreamStatus": 200,
+      "range": null,
+      "contentType": "audio/mp4",
+      "bytesSent": 3018752,
+      "completeBodyHandedToSocket": false,
+      "stopRequested": false
+    },
+    {
+      "case": "SHAPED",
+      "requestAtEpoch": 1795083136.9399474,
+      "expiresAtEpoch": 1795083736,
+      "upstreamStatus": 200,
+      "range": null,
+      "contentType": "audio/mp4",
+      "bytesSent": 921600,
+      "completeBodyHandedToSocket": false,
+      "stopRequested": false
+    }
+  ],
+  "isolation": {
+    "instanceStatus": "stopped",
+    "cleanupErrors": [],
+    "primaryFingerprintChecks": [
+      {
+        "name": "主27表/四配置/媒体全树摘要不变",
+        "passed": true
+      }
+    ],
+    "toolExecutableResourcesUnchanged": true,
+    "compiledProjectFilesVerified": 116,
+    "audioComponentSha256": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5"
+  },
+  "privateRawDigests": {
+    "desktop-prefix-probe.json": "823bbb656957dd0ac133624cdda131ab1dd46d5bec83f2983e360a55faf07c06",
+    "network.json": "569028b0c318ea043b0e8e06dbeb6d5133adaa1de4a45f2a74b16306e7c11f30",
+    "gui-execution-manifest.json": "2cf0c277c5281a963119a598d625152003deb43653ff01508ff8c98ce1d83d07"
+  },
+  "privateDriverDigests": {
+    "prefix-runtime.py": "20021ed08387a1e2ea2191e82963bf52312bd6d63d344ad2372f9f5893656f9b",
+    "prefix-probe.cjs": "2b848b760ed0399163aa038b27600235df1eebf22d45a6ae7e451de3f3143782"
+  }
+}
