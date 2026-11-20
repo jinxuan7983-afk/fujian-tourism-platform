@@ -1,1 +1,54 @@
-<view class="booking-page"><text class="eyebrow">PLAN A FUJIAN JOURNEY</text><view class="booking-title">预订一段山海之旅</view><view class="demo-banner">演示预订 · 平台测试票价与库存，不产生真实门票或扣款</view><view wx:if="{{loading}}" class="state-box">正在加载可预订门票…</view><view wx:elif="{{!tickets.length}}" class="state-box">当前景点暂无可预订票种<button bindtap="load">重新加载</button></view><block wx:else><view class="booking-card"><view class="field-label">选择票种</view><picker id="ticket-product" range="{{tickets}}" range-key="name" value="{{ticketIndex}}" bindchange="ticketChanged" disabled="{{submitting || uncertain}}"><view class="picker-value">{{tickets[ticketIndex].name}} <text>⌄</text></view></picker><view class="booking-notice">{{tickets[ticketIndex].bookingNotice}}</view><view class="field-label">使用日期</view><picker id="ticket-use-date" mode="date" start="{{minDate}}" end="{{maxDate}}" value="{{selected ? selected.date : minDate}}" bindchange="dateChanged" disabled="{{submitting || uncertain || calendarStatus !== 'ready'}}"><view class="picker-value">{{selected ? selected.date : '请选择日期'}} <text>⌄</text></view></picker><view wx:if="{{calendarStatus === 'loading'}}" class="stock-info">正在加载日期与票价…</view><view wx:elif="{{calendarStatus === 'error'}}" class="stock-info">日期与票价加载失败，请重新加载。</view><view wx:elif="{{selected}}" class="stock-info">{{selected.statusText}} · 单价 {{selected.priceText}}</view><view wx:else class="stock-info">暂无可预订日期，请选择日期或重新加载。</view><button id="retry-ticket-calendar" wx:if="{{calendarStatus === 'error' || (calendarStatus === 'ready' && !calendar.length)}}" class="booking-secondary" bindtap="retryCalendar" disabled="{{submitting || uncertain}}">重新加载日期与票价</button><view wx:if="{{calendarStatus === 'ready' && selected.bookable && selected.availableCount < quantity}}" class="stock-info">当前余票不足{{quantity}}份，请减少份数或更换日期。</view><view class="quantity-row"><text>预订份数</text><view><button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1 || submitting || uncertain}}">−</button><text>{{quantity}}</text><button id="ticket-quantity-increase" data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5 || submitting || uncertain}}">＋</button></view></view></view><view class="booking-card"><view class="field-label">联系人</view><input id="ticket-contact-name" value="{{contactName}}" bindinput="nameChanged" maxlength="32" placeholder="填写联系人姓名" disabled="{{submitting || uncertain}}"/><view class="field-label">联系电话</view><input id="ticket-contact-phone" value="{{contactPhone}}" bindinput="phoneChanged" type="number" maxlength="11" placeholder="11位大陆手机号" disabled="{{submitting || uncertain}}"/><view class="booking-notice">联系信息仅用于本次演示订单，使用日00:00前可取消演示订单。</view></view><view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view><view wx:if="{{uncertain}}" class="price-notice">提交结果尚未确认。表单已暂时锁定；重试将复用原请求号，也可以先到“我的订单”查询。</view><view class="booking-total"><text>演示总金额</text><text class="amount">{{amountText}}</text></view><button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting || (!uncertain && (calendarStatus !== 'ready' || !selected.bookable || selected.availableCount < quantity))}}">{{uncertain ? '重试原预订请求' : '提交演示预订'}}</button><button class="booking-secondary" bindtap="viewOrders">查看我的订单</button></block><view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view><view class="page-footer">山海有约 · 闽地相逢</view></view>
+<view class="booking-page">
+  <view class="booking-title">{{scenicName ? scenicName + ' · 演示门票' : '演示门票预订'}}</view>
+  <view class="demo-banner">演示预订 · 平台测试票价与库存，不产生真实门票或扣款</view>
+  <view wx:if="{{loading}}" class="state-box">正在加载可预订门票…</view>
+  <view wx:elif="{{ticketListFailed}}" class="state-box">
+    <view>门票信息加载失败</view>
+    <button bindtap="load">重新加载</button>
+  </view>
+  <view wx:elif="{{!tickets.length && !error}}" class="state-box">
+    <view>当前景点暂无可预订票种</view>
+    <button bindtap="load">重新加载</button>
+  </view>
+  <block wx:elif="{{tickets.length}}">
+    <view class="booking-card">
+      <view class="field-label">选择票种</view>
+      <picker id="ticket-product" range="{{tickets}}" range-key="name" value="{{ticketIndex}}" bindchange="ticketChanged" disabled="{{submitting || uncertain}}">
+        <view class="picker-value">{{tickets[ticketIndex].name}} <text>⌄</text></view>
+      </picker>
+      <view class="booking-notice">{{tickets[ticketIndex].bookingNotice}}</view>
+      <view class="field-label">使用日期</view>
+      <picker id="ticket-use-date" mode="date" start="{{minDate}}" end="{{maxDate}}" value="{{selected ? selected.date : minDate}}" bindchange="dateChanged" disabled="{{submitting || uncertain || calendarStatus !== 'ready'}}">
+        <view class="picker-value">{{selected ? selected.date : '请选择日期'}} <text>⌄</text></view>
+      </picker>
+      <view wx:if="{{calendarStatus === 'loading'}}" class="stock-info">正在加载日期与票价…</view>
+      <view wx:elif="{{calendarStatus === 'error'}}" class="stock-info">日期与票价加载失败，请重新加载。</view>
+      <view wx:elif="{{selected}}" class="stock-info">{{selected.statusText}} · 单价 {{selected.priceText}}</view>
+      <view wx:else class="stock-info">暂无可预订日期，请选择日期或重新加载。</view>
+      <button id="retry-ticket-calendar" wx:if="{{calendarStatus === 'error' || (calendarStatus === 'ready' && !calendar.length)}}" class="booking-secondary" bindtap="retryCalendar" disabled="{{submitting || uncertain}}">重新加载日期与票价</button>
+      <view wx:if="{{calendarStatus === 'ready' && selected && selected.bookable && selected.availableCount < quantity}}" class="stock-info">当前余票不足{{quantity}}份，请减少份数或更换日期。</view>
+      <view class="quantity-row">
+        <text>预订份数</text>
+        <view>
+          <button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1 || submitting || uncertain}}">−</button>
+          <text>{{quantity}}</text>
+          <button id="ticket-quantity-increase" data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5 || submitting || uncertain}}">＋</button>
+        </view>
+      </view>
+    </view>
+    <view class="booking-card">
+      <view class="field-label">联系人</view>
+      <input id="ticket-contact-name" value="{{contactName}}" bindinput="nameChanged" maxlength="32" placeholder="填写联系人姓名" disabled="{{submitting || uncertain}}"/>
+      <view class="field-label">联系电话</view>
+      <input id="ticket-contact-phone" value="{{contactPhone}}" bindinput="phoneChanged" type="number" maxlength="11" placeholder="11位大陆手机号" disabled="{{submitting || uncertain}}"/>
+      <view class="booking-notice">联系信息仅用于本次演示订单，使用日00:00前可取消演示订单。</view>
+    </view>
+    <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>
+    <view wx:if="{{uncertain}}" class="price-notice">提交结果尚未确认。表单已暂时锁定；重试将复用原请求号，也可以先到“我的订单”查询。</view>
+    <view class="booking-total"><text>演示总金额</text><text class="amount">{{amountText}}</text></view>
+    <button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting || (!uncertain && (calendarStatus !== 'ready' || !selected || !selected.bookable || selected.availableCount < quantity))}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原预订请求' : '提交演示预订'}}</button>
+    <button class="booking-secondary" bindtap="viewOrders">查看我的订单</button>
+  </block>
+  <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+  <view class="page-footer">山海有约 · 闽地相逢</view>
+</view>

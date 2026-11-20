@@ -5,13 +5,14 @@ const loginFlow = require('../../utils/login-flow')
 const behavior = require('../../utils/behavior')
 Page({
   data: {
-    note: null, loading: true, error: '', unavailable: false, requestId: '',
+    note: null, scenicName: '', scenicUnavailable: false, loading: true, error: '', unavailable: false, requestId: '',
     comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false,
-    commentText: '', commentError: '', liking: false, sending: false
+    commentLoggedIn: false, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false
   },
   onLoad(options) {
     this._unloaded = false; this._visible = true
     this._viewer = community.identityKey(session.get())
+    this.setData({ commentLoggedIn: !!this._viewer })
     this._id = options.id
     if (!/^[1-9]\d{0,18}$/.test(this._id || '')) { this.setData({ loading: false, unavailable: true, error: '游记编号不正确' }); return }
     this.load()
@@ -19,19 +20,29 @@ Page({
   onShow() {
     this._visible = true
     const changed = this.syncViewer()
+    const resumeComment = this._commentLoginPending && this.data.commentLoggedIn
+    this._commentLoginPending = false
     if (this._loaded || this._reloadOnShow || changed) { this._reloadOnShow = false; this.refresh() }
+    if (resumeComment && this.data.note) {
+      const viewer = this._viewer
+      this.setData({ commentFocused: true }, () => {
+        if (this.active() && this.sameViewer(viewer) && this.data.note) {
+          wx.pageScrollTo({ selector: '#note-comment-editor', duration: 240 })
+        }
+      })
+    }
   },
-  onHide() { this._visible = false; this._reloadOnShow = true; this._pullSerial = (this._pullSerial || 0) + 1; this.invalidateReads(); this.setData({ loading: false, commentsLoading: false }) },
+  onHide() { this._visible = false; this._reloadOnShow = true; this._pullSerial = (this._pullSerial || 0) + 1; this.invalidateReads(); this.setData({ loading: false, commentsLoading: false, commentFocused: false }) },
   onUnload() { this._unloaded = true; this._visible = false; this._pullSerial = (this._pullSerial || 0) + 1; this.invalidateReads(); this._likeSerial = (this._likeSerial || 0) + 1; this._sendSerial = (this._sendSerial || 0) + 1 },
   active() { return !this._unloaded && this._visible !== false },
   invalidateReads() { this._noteSerial = (this._noteSerial || 0) + 1; this._commentsSerial = (this._commentsSerial || 0) + 1 },
   syncViewer() {
     const viewer = community.identityKey(session.get())
-    if (this._viewer === undefined) { this._viewer = viewer; return false }
+    if (this._viewer === undefined) { this._viewer = viewer; this.setData({ commentLoggedIn: !!viewer }); return false }
     if (viewer === this._viewer) return false
     this._viewer = viewer; this.invalidateReads()
     this._likeSerial = (this._likeSerial || 0) + 1; this._sendSerial = (this._sendSerial || 0) + 1
-    this.setData({ commentText: '', commentError: '', liking: false, sending: false, loading: false, commentsLoading: false })
+    this.setData({ commentLoggedIn: !!viewer, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false, loading: false, commentsLoading: false })
     if (this.data.note) this.setData({ 'note.liked': false })
     return true
   },
@@ -57,10 +68,17 @@ Page({
         return
       }
       if (likeRevision !== (this._likeRevision || 0) && this.data.note) { note.liked = this.data.note.liked; note.likeCount = this.data.note.likeCount }
-      this.setData({ note: Object.assign(note, { publishedText: community.dateText(note.publishedAt) }), loading: false, unavailable: false, commentError: '' })
+      const sameScenic = note.scenicId && note.scenicId === this.data.note?.scenicId
+      this.setData({
+        note: Object.assign(note, { publishedText: community.dateText(note.publishedAt) }),
+        scenicName: sameScenic ? this.data.scenicName : '',
+        scenicUnavailable: !!sameScenic && this.data.scenicUnavailable,
+        loading: false, unavailable: false, commentError: ''
+      })
       this._loaded = true
       behavior.recordPage(this, 'NOTE', this._id)
       wx.setNavigationBarTitle({ title: note.title.slice(0, 16) || '游记详情' })
+      if (note.scenicId) this.loadScenicName(note.scenicId, serial, viewer)
       await this.loadComments(true)
     } catch (error) {
       if (!this.currentRead(serial, viewer, true)) return
@@ -68,9 +86,18 @@ Page({
       if (showLoading || error.code === 'NOT_FOUND') {
         this._commentsSerial = (this._commentsSerial || 0) + 1
         this._likeSerial = (this._likeSerial || 0) + 1; this._sendSerial = (this._sendSerial || 0) + 1
-        this.setData({ note: null, comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false, liking: false, sending: false, unavailable: error.code === 'NOT_FOUND' })
+        this.setData({ note: null, scenicName: '', scenicUnavailable: false, comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false, liking: false, sending: false, unavailable: error.code === 'NOT_FOUND' })
       }
       this.setData({ loading: false, error: error.message, requestId: error.requestId || '' })
+    }
+  },
+  async loadScenicName(id, serial, viewer) {
+    const current = () => this.currentRead(serial, viewer) && this.data.note?.scenicId === id
+    try {
+      const scenic = await api.request('/spots/' + id, { auth: false })
+      if (current()) this.setData({ scenicName: scenic?.name || '', scenicUnavailable: false })
+    } catch (error) {
+      if (current() && error.code === 'NOT_FOUND') this.setData({ scenicName: '', scenicUnavailable: true })
     }
   },
   async loadComments(reset) {
@@ -108,12 +135,31 @@ Page({
     } catch (error) { this.actionError('_likeSerial', serial, viewer, error) }
     finally { if (this.currentAction('_likeSerial', serial, viewer, true)) this.setData({ liking: false }) }
   },
-  commentInput(event) { this.setData({ commentText: event.detail.value }) },
+  loginToComment() {
+    if (!this.active() || !this.data.note || this._commentLoginPending) return
+    this.syncViewer()
+    if (!this.data.commentLoggedIn) {
+      this._commentLoginPending = true
+      loginFlow.open('/pages/community/detail?id=' + this._id, () => {
+        this._commentLoginPending = false
+        if (this.active()) wx.showToast({ title: '暂时无法打开登录页，请重试', icon: 'none' })
+      })
+    }
+  },
+  commentInput(event) {
+    const wasLoggedIn = this.data.commentLoggedIn
+    if (this.syncViewer()) {
+      if (wasLoggedIn && !this.data.commentLoggedIn) wx.showToast({ title: '登录已过期，请重新登录后写评论', icon: 'none' })
+      return
+    }
+    if (this.data.commentLoggedIn) this.setData({ commentText: event.detail.value })
+  },
+  commentBlur() { if (this.data.commentFocused) this.setData({ commentFocused: false }) },
   async submitComment() {
     if (!this.active()) return
     this.syncViewer()
     if (this.data.sending) return
-    if (!session.get()) { loginFlow.open('/pages/community/detail?id=' + this._id); return }
+    if (!session.get()) { this.loginToComment(); return }
     const viewer = community.identityKey(session.get())
     const submitted = this.data.commentText, content = submitted.trim()
     if (!content) { this.setData({ commentError: '请先写下评论内容' }); return }
@@ -129,7 +175,7 @@ Page({
     finally { if (this.currentAction('_sendSerial', serial, viewer, true)) this.setData({ sending: false }) }
   },
   preview(event) { wx.previewImage({ current: event.currentTarget.dataset.url, urls: this.data.note.imageUrls }) },
-  openScenic() { if (this.data.note.scenicId) wx.navigateTo({ url: '/pages/spot/detail?id=' + this.data.note.scenicId }) },
+  openScenic() { if (this.data.note?.scenicId && !this.data.scenicUnavailable) wx.navigateTo({ url: '/pages/spot/detail?id=' + this.data.note.scenicId }) },
   retry() { this.load() },
   backList() { wx.switchTab({ url: '/pages/community/list' }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },

@@ -78,7 +78,7 @@ function harness() {
   }
   renderMap(page.data)
   return {
-    page, requests, toasts, locationJobs, fitCalls, contexts, nativeFitCalls,
+    page, app, requests, toasts, locationJobs, fitCalls, contexts, nativeFitCalls,
     respond: value => { responder = value },
     runTicks() { while (ticks.length) ticks.shift()() }
   }
@@ -125,6 +125,89 @@ function buttonView(page, handler) {
   return { visible: condition === undefined || Boolean(condition), disabled: Boolean(binding('disabled')), text }
 }
 
+function nextStepText(page) {
+  const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
+  const hint = template.match(/<view id="map-next-step"[^>]*>([\s\S]*?)<\/view>/)
+  assert.ok(hint, '导览应显示下一步提示')
+  const evaluate = expression => vm.runInNewContext(expression, plain(page.data))
+  for (const branch of hint[1].matchAll(/<block wx:(?:if|elif|else)(?:="\{\{(.+?)\}\}")?>(.*?)<\/block>/g)) {
+    if (!branch[1] || evaluate(branch[1])) {
+      return branch[2].replace(/\{\{(.*?)\}\}/g, (_, expression) => evaluate(expression))
+    }
+  }
+  assert.fail('应有一条对应当前状态的提示')
+}
+
+test('导览根据景点带入的终点和出发点状态提示下一步', async () => {
+  const h = await ready()
+  assert.match(nextStepText(h.page), /选择出发点和目的地/)
+
+  h.app.globalData.mapTargetId = '102'
+  h.page.onShow()
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(nextStepText(h.page), '已选福州西湖公园为终点，请选择出发点')
+
+  h.page.startPickOrigin()
+  assert.match(nextStepText(h.page), /点地图空白处或景点标记/)
+  h.page.cancelPickOrigin()
+  h.page.toggleOriginSearch()
+  assert.match(nextStepText(h.page), /搜索结果中选择出发点/)
+  h.page.changeOriginKeyword({ detail: { value: '没有这个景点' } })
+  assert.match(nextStepText(h.page), /没有匹配景点.*换个关键词/)
+  h.page.toggleOriginSearch()
+  h.page.useCurrent()
+  assert.match(nextStepText(h.page), /正在获取当前位置/)
+  h.locationJobs[0].success(origin)
+  h.locationJobs[0].complete()
+  assert.match(nextStepText(h.page), /选择步行或驾车/)
+
+  const pending = h.page.plan()
+  assert.match(nextStepText(h.page), /正在规划路线/)
+  await pending
+  assert.match(nextStepText(h.page), /路线已规划.*查看全程/)
+  h.page.changeMode(modeEvent('DRIVING'))
+  assert.match(nextStepText(h.page), /选择步行或驾车/)
+  h.page.clearTarget()
+  assert.match(nextStepText(h.page), /起点已选.*选择终点/)
+})
+
+test('地图下方只提供一组出行方式和规划，选点期间不可提交', async () => {
+  const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
+  const controls = template.match(/<\/map>\s*<view class="map-panel">\s*<view wx:if="\{\{(.+?)\}\}" class="route-controls">([\s\S]*?)<view class="map-toolbar">/)
+  assert.ok(controls, '出行方式和规划按钮应紧接地图')
+  assert.match(controls[2], /<button[^>]+bindtap="changeMode"/)
+  assert.match(controls[2], /<button[^>]+bindtap="plan"/)
+  assert.equal(Array.from(template.matchAll(/bindtap="plan"/g)).length, 1)
+  const h = await ready()
+  const visible = () => Boolean(vm.runInNewContext(controls[1], plain(h.page.data)))
+  assert.equal(visible(), false)
+  chooseEndpoints(h.page)
+  assert.equal(visible(), true)
+  assert.equal(buttonView(h.page, 'plan').disabled, false)
+  h.page.startPickOrigin()
+  assert.equal(buttonView(h.page, 'plan').disabled, true)
+  h.page.cancelPickOrigin()
+  h.page.toggleOriginSearch()
+  assert.equal(buttonView(h.page, 'plan').disabled, true)
+  h.page.toggleOriginSearch()
+  assert.equal(buttonView(h.page, 'plan').disabled, false)
+})
+
+test('结果在出行步骤前提示核对可能需要的船班，并保留备用来源说明', async () => {
+  const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
+  const note = template.match(/<view class="result-note route-travel-note">([\s\S]+?)<\/view>/)
+  assert.ok(note)
+  assert.ok(note.index < template.indexOf('class="steps"'))
+  const h = await ready()
+  chooseEndpoints(h.page)
+  const text = () => note[1].replace(/\{\{(.+?)\}\}/g, (_, expr) => vm.runInNewContext(expr, plain(h.page.data)))
+  await h.page.plan()
+  assert.match(text(), /路线和耗时为地图估算。如需乘船，请先核对码头、班次和购票要求。/)
+  h.respond(async () => route({ provider: 'OSRM' }))
+  await h.page.plan()
+  assert.match(text(), /OpenStreetMap[\s\S]*如需乘船/)
+})
+
 test('同一景点作起终点时不请求路线，重选起点后保留目的地并恢复规划', async () => {
   const h = await ready()
   h.page.focusSpot('102')
@@ -132,6 +215,7 @@ test('同一景点作起终点时不请求路线，重选起点后保留目的�
   h.page.pickOriginSpot({ currentTarget: { dataset: { id: '102' } } })
   assert.equal(h.page.data.originText, spots[1].name)
   assert.equal(h.page.data.target.id, '102')
+  assert.match(nextStepText(h.page), /起点和终点相同/)
   assert.equal(buttonView(h.page, 'plan').disabled, true)
   assert.match(buttonView(h.page, 'plan').text, /请选择不同的出发点/)
 

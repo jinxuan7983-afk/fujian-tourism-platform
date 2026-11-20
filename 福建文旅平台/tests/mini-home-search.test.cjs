@@ -69,6 +69,30 @@ test('pagination keeps submitted search and stale errors cannot replace newer re
   assert.equal(page.data.items[0].id, 'new')
 })
 
+test('edit keyword returns to the search input while keeping the query and filters', () => {
+  const { page, pending, scrolls } = setup()
+  page.data.cityIndex = 2
+  page.data.categoryId = '7'
+  page.keywordInput({ detail: { value: '鼓浪屿' } })
+  page.search()
+  page.editKeyword()
+  assert.equal(scrolls[1].scrollTop, 0)
+  scrolls[1].success()
+  assert.equal(page.data.searchFocused, true)
+  assert.equal(page.data.keyword, '鼓浪屿')
+  assert.equal(page.data.searchKeyword, '鼓浪屿')
+  assert.equal(page.data.cityIndex, 2)
+  assert.equal(page.data.categoryId, '7')
+  assert.equal(pending.length, 1)
+
+  page.blurSearch()
+  assert.equal(page.data.searchFocused, false)
+  page.editKeyword()
+  page.search()
+  scrolls[2].success()
+  assert.equal(page.data.searchFocused, false)
+  assert.equal(scrolls[3].selector, '#search-results')
+})
 
 test('delayed search callback after clear cannot issue a request or scroll', () => {
   const { page, pending, scrolls, callbacks } = setup(true)
@@ -103,5 +127,13 @@ for (const lifecycle of ['onHide', 'onUnload']) {
       page.onShow()
       assert.equal(pending.length, 3)
     }
+  })
+
+  test(`${lifecycle} cancels deferred focus when editing a keyword`, () => {
+    const { page, scrolls } = setup()
+    page.editKeyword()
+    page[lifecycle]()
+    scrolls[0].success()
+    assert.equal(page.data.searchFocused, false)
   })
 }

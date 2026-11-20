@@ -1,10 +1,22 @@
 const api = require('../../utils/api')
 const booking = require('../../utils/booking')
 const ranges = require('../../utils/hotel')
+
+const COMPARISON_CONCURRENCY = 3
+
+function comparisonPrice(availability) {
+  if (availability.bookable) return { amountText: availability.amountText }
+  if (availability.cutoffReached) return { statusText: '已过入住日预订截止' }
+  if (availability.affectedDays.some(day => day.saleStatus === 'UNCONFIGURED')) return { statusText: '部分日期暂无报价' }
+  if (availability.affectedDays.some(day => day.saleStatus !== 'OPEN')) return { statusText: '部分日期暂未开放预订' }
+  return { statusText: '所选日期或间数暂无房' }
+}
+
 Page({
-  data: { hotel: null, room: null, roomIndex: 0, availability: null, loading: true, quoteLoading: false, error: '', requestId: '', selectionNotice: '', dateNotice: '', checkIn: '', checkOut: '', quantity: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', nightCount: 1 },
+  data: { hotel: null, room: null, roomIndex: 0, roomQuotes: {}, quoteFailed: false, availability: null, loading: true, quoteLoading: false, error: '', requestId: '', selectionNotice: '', dateNotice: '', checkIn: '', checkOut: '', quantity: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', nightCount: 1 },
   onLoad(options) {
     this._alive = true; this._visible = true; this._scrollIntent = 0; this._sequence = 0; this._quoteSequence = 0
+    this._roomQuotes = new Map()
     this._id = options.id; this._focusDates = options.edit === '1'
     this._preferredRoom = ranges.validId(options.roomTypeId) ? options.roomTypeId : ''
     const today = booking.day(), selected = ranges.staySelection(options, today)
@@ -15,7 +27,7 @@ Page({
   },
   onShow() {
     this._visible = true
-    if (this.data.hotel && this.data.room) {
+    if (!this.data.loading && this.data.hotel && this.data.room) {
       const intent = this._focusDates ? ++this._scrollIntent : null
       this._focusDates = false
       this.quote().then(() => { if (intent !== null) this.scrollToDates(intent) })
@@ -23,39 +35,110 @@ Page({
       this.setData(ranges.stayDates(this.data.checkIn, this.data.checkOut, booking.day()))
     }
   },
-  onHide() { this._visible = false; this._focusDates = false; ++this._scrollIntent },
+  onHide() { this._visible = false; this._focusDates = false; ++this._scrollIntent; ++this._quoteSequence },
   onPageScroll() { ++this._scrollIntent },
   onUnload() { this._alive = false; this._visible = false; this._focusDates = false; ++this._scrollIntent; ++this._sequence; ++this._quoteSequence },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   async load() {
     if (!ranges.validId(this._id)) { this.setData({ loading: false, error: '酒店编号不正确' }); return }
-    const current = ++this._sequence, intent = ++this._scrollIntent, focus = this._focusDates; this._focusDates = false; ++this._quoteSequence; this.setData({ loading: true, quoteLoading: false, availability: null, error: '', requestId: '' })
-    try { const hotel = api.hotel(await api.request('/hotels/' + this._id)); if (!this._alive || current !== this._sequence) return; const wanted = this._preferredRoom || this.data.room?.id; const found = hotel.roomTypes.findIndex(room => room.id === wanted); const index = Math.max(0, found); const notice = wanted && found < 0 ? (this._preferredRoom ? '列表中的起价房型已不可用，请重新选择房型并核对报价。' : '原先选择的房型已不可用，请重新选择房型并核对报价。') : this.data.selectionNotice; this._preferredRoom = ''; this.setData({ hotel, roomIndex: index, room: hotel.roomTypes[index] || null, selectionNotice: notice }); if (hotel.roomTypes.length) { await this.quote(); if (focus && current === this._sequence) this.scrollToDates(intent) } }
-    catch (error) { if (this._alive && current === this._sequence) this.setData({ hotel: null, error: error.message, requestId: error.requestId || '' }) }
-    finally { if (this._alive && current === this._sequence) this.setData({ loading: false }) }
+    const current = ++this._sequence, intent = ++this._scrollIntent, focus = this._focusDates
+    this._focusDates = false
+    ++this._quoteSequence
+    this._roomQuotes.clear()
+    this.setData({ loading: true, quoteLoading: false, roomQuotes: {}, quoteFailed: false, availability: null, error: '', requestId: '' })
+    try {
+      const hotel = api.hotel(await api.request('/hotels/' + this._id))
+      if (!this._alive || current !== this._sequence) return
+      const wanted = this._preferredRoom || this.data.room?.id
+      const found = hotel.roomTypes.findIndex(room => room.id === wanted)
+      const index = Math.max(0, found)
+      const notice = wanted && found < 0
+        ? (this._preferredRoom ? '列表中的起价房型已不可用，请重新选择房型并核对报价。' : '原先选择的房型已不可用，请重新选择房型并核对报价。')
+        : this.data.selectionNotice
+      this._preferredRoom = ''
+      this.setData({ hotel, roomIndex: index, room: hotel.roomTypes[index] || null, selectionNotice: notice, loading: false })
+      if (hotel.roomTypes.length) {
+        await this.quote()
+        if (focus && current === this._sequence) this.scrollToDates(intent)
+      }
+    } catch (error) {
+      if (this._alive && current === this._sequence) this.setData({ hotel: null, room: null, loading: false, error: error.message, requestId: error.requestId || '' })
+    }
   },
   async quote() {
-    if (!this.data.room) return
-    const today = booking.day(), dates = ranges.stayDates(this.data.checkIn, this.data.checkOut, today)
-    const stay = ranges.staySelection({ ...dates, quantity: this.data.quantity }, today)
+    const { hotel, room, checkIn, checkOut, quantity } = this.data
+    if (!room || !this._visible) return
+    const today = booking.day(), dates = ranges.stayDates(checkIn, checkOut, today)
+    const stay = ranges.staySelection({ ...dates, quantity }, today)
     const current = ++this._quoteSequence
-    if (!stay) { this.setData({ ...dates, availability: null, error: '请选择1至14晚及1至5间，全部住宿日期须在90天预订窗口内', quoteLoading: false }); return }
-    this.setData({ ...dates, quoteLoading: true, availability: null, error: '', requestId: '', nightCount: stay.nightCount })
-    try { const data = await api.request(`/room-types/${this.data.room.id}/availability?checkIn=${this.data.checkIn}&checkOut=${this.data.checkOut}&quantity=${this.data.quantity}`); if (this._alive && current === this._quoteSequence) this.setData({ availability: ranges.availabilityView(data, booking.money) }) }
-    catch (error) { if (this._alive && current === this._quoteSequence) this.setData({ error: error.message, requestId: error.requestId || '' }) }
-    finally { if (this._alive && current === this._quoteSequence) this.setData({ quoteLoading: false }) }
+    this._roomQuotes.clear()
+    const reset = { ...dates, roomQuotes: {}, quoteFailed: false, availability: null, error: '', requestId: '' }
+    if (!stay) {
+      this.setData({ ...reset, error: '请选择1至14晚及1至5间，全部住宿日期须在90天预订窗口内', quoteLoading: false })
+      return
+    }
+    this.setData({ ...reset, quoteLoading: true, nightCount: stay.nightCount })
+    const active = () => this._alive && this._visible && current === this._quoteSequence
+    const selectedQuote = this.fetchRoomQuote(room.id, stay, active)
+    const comparisons = hotel.roomTypes.filter(option => option.id !== room.id)
+    this.fetchComparisonQuotes(comparisons, stay, active)
+    await selectedQuote
+  },
+  async fetchComparisonQuotes(rooms, stay, active) {
+    for (let offset = 0; offset < rooms.length && active(); offset += COMPARISON_CONCURRENCY) {
+      const batch = rooms.slice(offset, offset + COMPARISON_CONCURRENCY)
+      await Promise.all(batch.map(room => this.fetchRoomQuote(room.id, stay, active)))
+    }
+  },
+  async fetchRoomQuote(roomId, stay, active) {
+    const { checkIn, checkOut, quantity, nightCount } = stay
+    let result, price
+    try {
+      const data = await api.request(`/room-types/${roomId}/availability?checkIn=${checkIn}&checkOut=${checkOut}&quantity=${quantity}`, { auth: false })
+      if (!active()) return
+      if (!data || !Array.isArray(data.days) || !Array.isArray(data.unavailableDates) ||
+          data.roomTypeId !== roomId || data.checkIn !== checkIn || data.checkOut !== checkOut || data.quantity !== quantity ||
+          data.nightCount !== nightCount || typeof data.bookable !== 'boolean' ||
+          (data.bookable && (!Number.isSafeInteger(data.amountCents) || data.amountCents < 0))) {
+        throw new Error('房价数据暂不可用，请重新查询')
+      }
+      result = { availability: ranges.availabilityView(data, booking.money) }
+      price = comparisonPrice(result.availability)
+    } catch (error) {
+      if (!active()) return
+      result = { error: error.message, requestId: error.requestId || '' }
+      price = { statusText: '报价加载失败' }
+    }
+    this._roomQuotes.set(roomId, result)
+    const update = { roomQuotes: { ...this.data.roomQuotes, [roomId]: price }, quoteFailed: this.data.quoteFailed || !!result.error }
+    if (this.data.room?.id === roomId) Object.assign(update, this.selectedQuoteData(roomId))
+    this.setData(update)
+  },
+  selectedQuoteData(roomId) {
+    const quote = this._roomQuotes.get(roomId)
+    return { availability: quote?.availability || null, quoteLoading: !quote, error: quote?.error || '', requestId: quote?.requestId || '' }
   },
   scrollToDates(intent) { if (!this._alive || !this._visible || intent !== this._scrollIntent) return; this.setData({}, () => { if (this._alive && this._visible && intent === this._scrollIntent) wx.pageScrollTo({ selector: '#stay-options', duration: 300 }) }) },
   focusDates() { this.scrollToDates(++this._scrollIntent) },
-  roomChanged(event) { const index = Number(event.currentTarget.dataset.index); this.setData({ roomIndex: index, room: this.data.hotel.roomTypes[index], selectionNotice: '' }); this.quote() },
+  roomChanged(event) {
+    const index = Number(event.currentTarget.dataset.index)
+    const room = this.data.hotel?.roomTypes[index]
+    if (!room || index === this.data.roomIndex) return
+    this.setData({ roomIndex: index, room, selectionNotice: '', ...this.selectedQuoteData(room.id) })
+  },
   checkInChanged(event) { return this.changeDate('checkIn', event.detail.value) },
   checkOutChanged(event) { return this.changeDate('checkOut', event.detail.value) },
   changeDate(field, value) {
     const dates = ranges.stayDateChange(field, value, this.data, booking.day())
     this.setData(dates)
-    if (!dates.dateNotice) return this.quote()
+    if (dates.checkIn) return this.quote()
   },
-  quantityChanged(event) { const quantity = Math.max(1,Math.min(5,Number(event.currentTarget.dataset.value))); this.setData({ quantity }); this.quote() },
+  quantityChanged(event) {
+    const quantity = Number(event.currentTarget.dataset.value)
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 5 || quantity === this.data.quantity) return
+    this.setData({ quantity })
+    return this.quote()
+  },
   book() { if (this.data.loading || !this.data.room || !this.data.availability?.bookable || this.data.quoteLoading) return; const target = ranges.bookingTarget({ hotelId: this._id, roomTypeId: this.data.room.id, checkIn: this.data.checkIn, checkOut: this.data.checkOut, quantity: this.data.quantity }); if (target) wx.navigateTo({ url: target }) },
   /** 交互借鉴：地址信息旁提供不依赖行程规划的查看位置入口。 */
   openLocation() {

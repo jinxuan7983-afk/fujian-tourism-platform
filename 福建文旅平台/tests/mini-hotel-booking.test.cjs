@@ -19,17 +19,38 @@ test('住宿入口正确还原URL编码的中文城市和关键词，错误编�
 })
 function harness() {
   let definition, nextId = 0, confirm = async () => true, responder = async (url) => url.startsWith('/room-types/') ? structuredClone(quote) : { orderNo: 'H' + '1'.repeat(32) }
-  const requests = [], navigation = [], prompts = [], app = { globalData: {} }, identity = { profile: { id: '7' } }
+  let signedIn = true
+  const requests = [], navigation = [], prompts = [], loginTargets = [], app = { globalData: {} }, identity = { profile: { id: '7' } }
   const dependencies = {
     '../../utils/api': { hotel: value => value, request: async (url,options) => { requests.push({ url, method: options?.method || 'GET', body: structuredClone(options?.data) }); return responder(url,options) } },
-    '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open: () => true }, '../../utils/hotel': ranges,
+    '../../utils/session': { get: () => signedIn ? identity : null }, '../../utils/login-flow': { open: url => { if (!signedIn) loginTargets.push(url); return signedIn } }, '../../utils/hotel': ranges,
     '../../utils/behavior': { uuid: () => 'request-' + ++nextId }, '../../utils/booking': { money: booking.money, confirm: value => { prompts.push(value); return confirm(value) } }
   }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/hotel/booking.js'),'utf8'),{ require: name => dependencies[name], Page: value => { definition = value }, getApp: () => app, wx: { redirectTo: value => navigation.push(value), navigateTo() {} }, console })
   const page = { ...definition, data: structuredClone(definition.data), _alive: true, _visible: true, _options: route, _target: ranges.bookingTarget(route), _userId: '7', _logoutVersion: 0, setData(value) { Object.assign(this.data,value) } }
   Object.assign(page.data,{ loading: false, hotel: { id: '21', name: '虚构演示酒店' }, room: { id: '31', name: '演示双床房' }, checkIn: route.checkIn, checkOut: route.checkOut, quantity: 2, availability: structuredClone(quote), amountText: '¥120.00', contactName: ' 测试住宿联系人 ', contactPhone: '13800001234' })
-  return { page, requests, navigation, prompts, app, identity, post: () => requests.filter(row => row.method === 'POST'), respond: value => { responder = value }, confirm: value => { confirm = value } }
+  page.onShow()
+  return { page, requests, navigation, prompts, loginTargets, app, identity, setSignedIn: value => { signedIn = value }, post: () => requests.filter(row => row.method === 'POST'), respond: value => { responder = value }, confirm: value => { confirm = value } }
 }
+test('游客住宿入口提示先登录，登录回页时保留联系人且等待用户确认', async () => {
+  const h = harness()
+  h.setSignedIn(false)
+  h.page._userId = undefined
+  h.page.onShow()
+  assert.equal(h.page.data.loggedIn, false)
+  await h.page.submit()
+  assert.deepEqual(h.loginTargets, [ranges.bookingTarget(route)])
+  assert.equal(h.prompts.length, 0)
+  h.page.onHide()
+  h.setSignedIn(true)
+  h.page.onShow()
+  assert.equal(h.page.data.loggedIn, true)
+  assert.equal(h.page.data.contactName, ' 测试住宿联系人 ')
+  assert.equal(h.page.data.contactPhone, '13800001234')
+  assert.equal(h.post().length, 0)
+  const wxml = fs.readFileSync(path.join(__dirname, '../miniprogram/pages/hotel/booking.wxml'), 'utf8')
+  assert.match(wxml, /!loggedIn \? '登录后继续预订' : uncertain \? '重试原住宿请求' : '提交演示住宿预订'/)
+})
 test('酒店日期支持1至14晚与最后住宿日，拒绝虚假日期和越界返回参数',() => {
   assert.equal(ranges.nights('2027-01-15','2027-01-16'),1)
   assert.equal(ranges.validDate('2026-02-30'),false)

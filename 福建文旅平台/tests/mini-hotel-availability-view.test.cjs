@@ -37,13 +37,13 @@ test('详情异步报价和渲染回调不会在离开或主动滚动后触发�
     const deps = { '../../utils/api': { hotel: x => x, request: url => url.startsWith('/hotels/') ? Promise.resolve({ roomTypes: [{ id: '31' }] }) : new Promise(resolve => { resolveQuote = resolve }) }, '../../utils/booking': booking, '../../utils/hotel': hotel }
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/hotel/detail.js'), 'utf8'), { require: name => deps[name], Page: value => { definition = value }, wx: { pageScrollTo() { scrolls++ } } })
     const page = { ...definition, data: structuredClone(definition.data), setData(value, callback) { Object.assign(this.data, value); if (callback) callbacks.push(callback) } }
-    page._alive = true; page._visible = true; page._scrollIntent = 0; page._sequence = 0; page._quoteSequence = 0; page._id = '21'; page._focusDates = true
-    Object.assign(page.data, { checkIn: booking.day(1), checkOut: booking.day(2), quantity: 2 })
-    const pending = page.load(); await new Promise(resolve => setImmediate(resolve))
+    const checkIn = booking.day(1), checkOut = booking.day(2)
+    page.onLoad({ id: '21', edit: '1', checkIn, checkOut, quantity: 2 })
+    await new Promise(resolve => setImmediate(resolve))
     assert.equal(typeof resolveQuote, 'function')
     if (mode === 'hide') page.onHide(); if (mode === 'unload') page.onUnload(); if (mode === 'user-scroll') page.onPageScroll()
-    resolveQuote({ ...base, days: [base.days[0]], unavailableDates: [], bookable: true, amountCents: 2000 })
-    await pending
+    resolveQuote({ ...base, roomTypeId: '31', checkIn, checkOut, nightCount: 1, days: [base.days[0]], unavailableDates: [], bookable: true, amountCents: 2000 })
+    await new Promise(resolve => setImmediate(resolve))
     if (mode === 'render-hide') page.onHide()
     callbacks.forEach(callback => callback())
     assert.equal(scrolls, mode === 'success' ? 1 : 0, mode)

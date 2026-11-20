@@ -27,7 +27,10 @@ function normalize(value) {
   if (['/pages/community/mine', '/pages/community/comments', '/pages/community/favorites'].includes(route)) return Object.keys(query).length ? null : route
   if (route === '/pages/orders/index') return Object.keys(query).length ? null : route
   if (route === '/pages/orders/detail') return Object.keys(query).length === 1 && /^[TH][a-f0-9]{32}$/.test(query.orderNo || '') ? route + '?orderNo=' + query.orderNo : null
-  if (route === '/pages/booking/index') return Object.keys(query).length === 2 && validId(query.scenicId) && validId(query.ticketProductId) ? route + '?scenicId=' + query.scenicId + '&ticketProductId=' + query.ticketProductId : null
+  if (route === '/pages/booking/index') {
+    if (!validId(query.scenicId) || !Object.keys(query).every(key => ['scenicId','ticketProductId'].includes(key)) || ('ticketProductId' in query && !validId(query.ticketProductId))) return null
+    return route + '?scenicId=' + query.scenicId + (query.ticketProductId ? '&ticketProductId=' + query.ticketProductId : '')
+  }
   const id = query.id
   if (route.endsWith('/detail') && (!/^[1-9]\d{0,18}$/.test(id || '') || (id.length === 19 && id > '9223372036854775807'))) return null
   if (route === '/pages/spot/detail') return Object.keys(query).every(k => k === 'id') ? route + '?id=' + id : null
@@ -48,9 +51,11 @@ function pageUrl(page) {
   const keys = path === '/pages/hotel/booking' ? ['hotelId','roomTypeId','checkIn','checkOut','quantity'] : path === '/pages/hotel/list' ? ['scenicId','city','keyword'] : ['/pages/hotel/detail','/pages/spot/detail','/pages/community/detail','/pages/community/edit'].includes(path) ? ['id'] : path === '/pages/booking/index' ? ['scenicId','ticketProductId'] : path === '/pages/orders/detail' ? ['orderNo'] : path === '/pages/content/detail' ? ['type','id'] : ['type','category','phase','city']
   return normalize(path + '?' + keys.filter(key => options[key]).map(key => key + '=' + encodeURIComponent(options[key])).join('&'))
 }
-function open(target) {
+function open(target, onNavigationFailure) {
   if (session.get()) return true
-  wx.navigateTo({ url: '/pages/auth/index?returnTo=' + encodeURIComponent(safeReturn(target)) })
+  const options = { url: '/pages/auth/index?returnTo=' + encodeURIComponent(safeReturn(target)) }
+  if (onNavigationFailure) options.fail = onNavigationFailure
+  wx.navigateTo(options)
   return false
 }
 function finish(target) {

@@ -5,9 +5,21 @@ const booking = require('../../utils/booking')
 const ranges = require('../../utils/hotel')
 const { uuid } = require('../../utils/behavior')
 Page({
-  data: { hotel: null, room: null, availability: null, loading: true, submitting: false, uncertain: false, checkIn: '', checkOut: '', quantity: 1, contactName: '', contactPhone: '', amountText: '', priceNotice: '', error: '', requestId: '' },
+  data: { hotel: null, room: null, availability: null, loading: true, submitting: false, uncertain: false, loggedIn: false, checkIn: '', checkOut: '', quantity: 1, contactName: '', contactPhone: '', amountText: '', priceNotice: '', error: '', requestId: '' },
   onLoad(options) { this._target = ranges.bookingTarget(options); this._options = options; this._alive = true; this._visible = true; this._sequence = 0; this._userId = session.get()?.profile.id; this._logoutVersion = getApp().globalData.logoutVersion || 0; if (!this._target) { this.setData({ loading: false, error: '住宿预订参数不正确' }); return } this.setData({ checkIn: options.checkIn, checkOut: options.checkOut, quantity: Number(options.quantity) }); this.load() },
-  onShow() { this._visible = true; const current = session.get(), version = getApp().globalData.logoutVersion || 0; if (version !== this._logoutVersion || current && this._userId && current.profile.id !== this._userId) { this._request = null; this.setData({ contactName: '', contactPhone: '', uncertain: false }) } this._logoutVersion = version; if (current) this._userId = current.profile.id },
+  onShow() {
+    this._visible = true
+    const current = session.get(), version = getApp().globalData.logoutVersion || 0
+    const loggedIn = Boolean(current)
+    if (version !== this._logoutVersion || current && this._userId && current.profile.id !== this._userId) {
+      this._request = null
+      this.setData({ loggedIn, contactName: '', contactPhone: '', uncertain: false })
+    } else if (this.data.loggedIn !== loggedIn) {
+      this.setData({ loggedIn })
+    }
+    this._logoutVersion = version
+    if (current) this._userId = current.profile.id
+  },
   onHide() { this._visible = false },
   onUnload() { this._alive = false; ++this._sequence; this._request = null },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },

@@ -67,3 +67,13 @@ test('M5社区登录返回保留编辑目标与详情编号，拒绝额外参数
   flow.finish('/pages/community/detail?id=12'); assert.deepEqual(calls, [['navigateBack',{delta:1}]])
   for (const url of ['/pages/community/detail?id=0', '/pages/community/edit?token=secret', '/pages/community/mine?userId=9', '/pages/community/detail?id=1&id=2']) assert.equal(flow.safeReturn(url), '/pages/index/index')
 })
+test('未指定票种的门票链接登录后回到原表单，仍拒绝无效与额外参数', () => {
+  const target = '/pages/booking/index?scenicId=28'
+  pages = [{ route: 'pages/booking/index', options: { scenicId: '28' } }, { route: 'pages/auth/index' }]
+  assert.equal(flow.safeReturn(target), target)
+  flow.finish(target)
+  assert.deepEqual(calls, [['navigateBack', { delta: 1 }]])
+  for (const suffix of ['&ticketProductId=', '&ticketProductId=0', '&name=example', '&scenicId=29']) {
+    assert.equal(flow.safeReturn(target + suffix), '/pages/index/index')
+  }
+})

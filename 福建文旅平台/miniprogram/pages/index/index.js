@@ -1,10 +1,13 @@
 const api = require('../../utils/api')
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list' }) },
-  data: { recommendations: [], recommendationsLoading: true, recommendationsError: '', cities: ['全部城市','福州','厦门','泉州','漳州','莆田','三明','南平','龙岩','宁德'], cityIndex: 0, categories: [], categoryId: '', keyword: '', searched: false, searchKeyword: '', items: [], page: 1, total: 0, loading: true, error: '', requestId: '', hasMore: false },
+  data: { recommendations: [], recommendationsLoading: true, recommendationsError: '', cities: ['全部城市','福州','厦门','泉州','漳州','莆田','三明','南平','龙岩','宁德'], cityIndex: 0, categories: [], categoryId: '', keyword: '', searchFocused: false, searched: false, searchKeyword: '', items: [], page: 1, total: 0, loading: true, error: '', requestId: '', hasMore: false },
   onLoad() { this.loadCategories() },
   onShow() { this.load(true); this.loadRecommendations() },
-  onHide() { this._scrollIntent = (this._scrollIntent || 0) + 1 },
+  onHide() {
+    this._scrollIntent = (this._scrollIntent || 0) + 1
+    this.blurSearch()
+  },
   onUnload() { this._scrollIntent = (this._scrollIntent || 0) + 1 },
   onPullDownRefresh() { Promise.all([this.loadCategories(), this.load(true), this.loadRecommendations()]).finally(() => wx.stopPullDownRefresh()) },
   onReachBottom() { if (this.data.hasMore && !this.data.loading) this.load(false) },
@@ -25,6 +28,9 @@ Page({
     finally { if (serial === this._serial) this.setData({ loading: false }) }
   },
   keywordInput(event) { this.setData({ keyword: event.detail.value }) },
+  blurSearch() {
+    if (this.data.searchFocused) this.setData({ searchFocused: false })
+  },
   async loadRecommendations() {
     const serial = (this._recommendSerial || 0) + 1; this._recommendSerial = serial
     this.setData({ recommendationsLoading: true, recommendationsError: '' })
@@ -37,16 +43,27 @@ Page({
   recommendationImageError(event) { this.setData({ [`recommendations[${event.currentTarget.dataset.index}].imageFailed`]: true }) },
   search() {
     const intent = (this._scrollIntent || 0) + 1; this._scrollIntent = intent
-    this.setData({ searched: true, searchKeyword: this.data.keyword.trim() }, () => {
+    this.setData({ searched: true, searchKeyword: this.data.keyword.trim(), searchFocused: false }, () => {
       if (intent === this._scrollIntent) wx.pageScrollTo({ selector: '#search-results', duration: 300 })
     })
     this.load(true)
+  },
+  editKeyword() {
+    const intent = (this._scrollIntent || 0) + 1
+    this._scrollIntent = intent
+    wx.pageScrollTo({
+      scrollTop: 0,
+      duration: 0,
+      success: () => {
+        if (intent === this._scrollIntent) this.setData({ searchFocused: true })
+      }
+    })
   },
   retry() { this.load(true) },
   loadMore() { if (this.data.hasMore && !this.data.loading) this.load(false) },
   selectCity(event) { this.setData({ cityIndex: Number(event.detail.value) }); this.load(true) },
   selectCategory(event) { this.setData({ categoryId: event.currentTarget.dataset.id }); this.load(true) },
-  clear() { this._scrollIntent = (this._scrollIntent || 0) + 1; this.setData({ keyword: '', searched: false, searchKeyword: '', cityIndex: 0, categoryId: '' }); this.load(true) },
+  clear() { this._scrollIntent = (this._scrollIntent || 0) + 1; this.setData({ keyword: '', searchFocused: false, searched: false, searchKeyword: '', cityIndex: 0, categoryId: '' }); this.load(true) },
   openContent(event) { wx.navigateTo({ url: '/pages/content/list?type=' + event.currentTarget.dataset.type }) },
   open(event) { wx.navigateTo({ url: `/pages/spot/detail?id=${event.currentTarget.dataset.id}` }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },

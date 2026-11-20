@@ -1,0 +1,54 @@
+{
+  "recordedOn": "2026-11-20",
+  "sourceCommit": "5f2978e25a929888d1c5c95d48ff208783f14329",
+  "archiveSha256": "2c6ba7a2a176a044fa26fd81a63b94d362f0f2469eda77e6366d76b166f3fe1a",
+  "archiveSizeBytes": 39713065,
+  "files": 1740,
+  "gitBlobExactMatches": 1739,
+  "preservedHistoryRedactions": 1,
+  "extractedFilesVerifiedBefore": 1740,
+  "extractedFilesVerifiedAfter": 1740,
+  "backendDefaultVerify": {
+    "exitCode": 0,
+    "passed": 11,
+    "skipped": 144
+  },
+  "adminBuildExit": 0,
+  "clientTestsPassed": 439,
+  "nativeCompile": {
+    "pages": 19,
+    "wxml": 20,
+    "wxss": 23,
+    "exitCodes": [0, 0]
+  },
+  "tc31Preparation": {
+    "adbChecksPassed": 43,
+    "launcherChecksPassed": 14,
+    "bandwidthChecksPassed": 14,
+    "evidenceChecksPassed": 12,
+    "androidDeviceDetected": false
+  },
+  "isolatedDemo": {
+    "runId": "20261120T184225+0800-94bc3cae",
+    "backendHttp": 200,
+    "adminHttp": 200,
+    "spots": 20,
+    "cities": 9,
+    "hotels": 5,
+    "roomTypes": 10,
+    "covers": 25,
+    "licensedPhotos": 5,
+    "ticketCatalog": true,
+    "startExit": 0,
+    "stopExit": 0,
+    "releasedPorts": [18095, 15179, 3782]
+  },
+  "primaryProject": {
+    "backendHealth": "UP",
+    "adminHttp": 200,
+    "tableCount": 27,
+    "configCount": 4,
+    "mediaCount": 106,
+    "fingerprintsUnchanged": true
+  }
+}

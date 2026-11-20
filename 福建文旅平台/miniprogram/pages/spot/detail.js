@@ -5,18 +5,50 @@ const loginFlow = require('../../utils/login-flow')
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list?scenicId=' + this._id }) },
   showAudio() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-audio', duration: 250 }) },
-  showTickets() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-tickets', duration: 250 }) },
-  data: { spot: null, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketError: '', favoriteBusy: false },
-  onLoad(options) { this._id = options.id; this._eventId = behavior.uuid(); this.load() },
+  showTickets() {
+    if (!this.data.spot) return
+    wx.pageScrollTo({ selector: '#spot-tickets', duration: 250 })
+    if (this.data.ticketStatus === 'error') this.loadTickets()
+  },
+  data: { spot: null, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false },
+  onLoad(options) {
+    this._id = options.id
+    this._eventId = behavior.uuid()
+    this._detailSequence = 0
+    this._ticketSequence = 0
+    this.load()
+  },
+  onUnload() { ++this._detailSequence; ++this._ticketSequence },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   async load() {
     if (!this._id || !/^\d+$/.test(this._id)) { this.setData({ loading: false, error: '景点编号不正确', unavailable: true }); return }
-    this.setData({ loading: true, error: '', requestId: '', unavailable: false })
-    try { const item = api.spot(await api.request(`/spots/${this._id}`)); this.setData({ spot: item, coverFailed: false }); wx.setNavigationBarTitle({ title: item.name }); behavior.recordPage(this, 'SPOT', this._id); await this.loadTickets() }
-    catch (error) { this.setData({ spot: null, error: error.message, unavailable: error.code === 'NOT_FOUND', requestId: error.requestId || '' }) }
-    finally { this.setData({ loading: false }) }
+    const current = ++this._detailSequence
+    ++this._ticketSequence
+    this.setData({ loading: true, error: '', requestId: '', unavailable: false, tickets: [], ticketStatus: 'loading', ticketError: '' })
+    try {
+      const item = api.spot(await api.request(`/spots/${this._id}`))
+      if (current !== this._detailSequence) return
+      this.setData({ spot: item, loading: false, coverFailed: false })
+      wx.setNavigationBarTitle({ title: item.name })
+      behavior.recordPage(this, 'SPOT', this._id)
+      await this.loadTickets()
+    } catch (error) {
+      if (current !== this._detailSequence) return
+      this.setData({ spot: null, loading: false, error: error.message, unavailable: error.code === 'NOT_FOUND', requestId: error.requestId || '' })
+    }
   },
-  async loadTickets() { this.setData({ ticketError: '' }); try { const tickets = await api.request(`/spots/${this._id}/tickets`); this.setData({ tickets }) } catch (error) { this.setData({ tickets: [], ticketError: error.message }) } },
+  async loadTickets() {
+    if (this.data.loading || !this.data.spot) return
+    const current = ++this._ticketSequence
+    this.setData({ tickets: [], ticketStatus: 'loading', ticketError: '' })
+    try {
+      const tickets = await api.request(`/spots/${this._id}/tickets`)
+      if (!Array.isArray(tickets)) throw new Error('暂时无法取得门票信息')
+      if (current === this._ticketSequence) this.setData({ tickets, ticketStatus: 'ready' })
+    } catch (error) {
+      if (current === this._ticketSequence) this.setData({ ticketStatus: 'error', ticketError: error.message })
+    }
+  },
   book(event) { wx.navigateTo({ url: `/pages/booking/index?scenicId=${this._id}&ticketProductId=${event.currentTarget.dataset.id}` }) },
   preview(event) { const urls = [this.data.spot.coverUrl].concat(this.data.spot.galleryUrls); wx.previewImage({ current: event.currentTarget.dataset.url, urls }) },
   copyAddress() { wx.setClipboardData({ data: this.data.spot.address }) },

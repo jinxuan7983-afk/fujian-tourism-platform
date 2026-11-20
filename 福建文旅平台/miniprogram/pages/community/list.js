@@ -21,6 +21,7 @@ Page({
   },
   retry() { this.load(true) },
   write() { if (!loginFlow.open('/pages/community/edit')) return; wx.navigateTo({ url: '/pages/community/edit' }) },
+  browseSpots() { wx.switchTab({ url: '/pages/index/index' }) },
   mine() { if (loginFlow.open('/pages/community/mine')) wx.navigateTo({ url: '/pages/community/mine' }) },
   comments() { if (loginFlow.open('/pages/community/comments')) wx.navigateTo({ url: '/pages/community/comments' }) },
   favorites() { if (loginFlow.open('/pages/community/favorites')) wx.navigateTo({ url: '/pages/community/favorites' }) },

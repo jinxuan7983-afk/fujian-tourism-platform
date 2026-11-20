@@ -1,0 +1,301 @@
+{
+  "at": "2026-11-20T12:44:50.470294+08:00",
+  "startedAt": "2026-11-20T12:42:23.442069+08:00",
+  "sourceCommit": "e4598a67dcdaa84fd0b74d7033ed3398f8b94252",
+  "archiveSha256": "1feee230f87c63e0779d6b74e2e7d47a196051ad67b7064a6023eecc35e360ba",
+  "jdbcPort": 12215,
+  "testJava": [
+    "21.0.12"
+  ],
+  "defaultJava": [
+    "21.0.5"
+  ],
+  "junit": {
+    "tests": 260,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "databaseCasesPassed": 249,
+  "defaultSkippedReportItems": 144,
+  "classes": [
+    {
+      "name": "cn.fujian.tourism.AdminUserTest",
+      "default": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 10
+      },
+      "isolated": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.BehaviorTest",
+      "default": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 6
+      },
+      "isolated": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.ContentTest",
+      "default": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 9
+      },
+      "isolated": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.DatabaseTransactionTest",
+      "default": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 4
+      },
+      "isolated": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M1ContractTest",
+      "default": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 7
+      },
+      "isolated": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M2BookingTest",
+      "default": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 27
+      },
+      "isolated": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M3HotelTest",
+      "default": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 24
+      },
+      "isolated": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M4MediaMapTest",
+      "default": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 11
+      },
+      "isolated": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M5AnalyticsTest",
+      "default": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 12
+      },
+      "isolated": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M5CommunityTest",
+      "default": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 11
+      },
+      "isolated": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.M6ContractMatrixTest",
+      "default": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "isolated": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.MediaCleanupTest",
+      "default": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 7
+      },
+      "isolated": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.MediaScheduleTest",
+      "default": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "isolated": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.UserMediaCleanupTest",
+      "default": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      "isolated": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.WechatUserTest",
+      "default": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 11
+      },
+      "isolated": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.auth.WechatClientTest",
+      "default": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolated": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "cn.fujian.tourism.booking.HotelStaySearchTest",
+      "default": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolated": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "contract": {
+    "endpoints": 106,
+    "requests": 1012,
+    "failedChecks": 0,
+    "designSha256": "9b2eba37ebf7739b5225bc2efea761009103e63690a15843bf6ed4b106578769",
+    "matrixSha256": "215884dde827072983cdb68c6dac750d8d404ad51a1f29078498651b2bfd5dde",
+    "axes": [
+      "authentication",
+      "normal",
+      "ownership",
+      "registration",
+      "role",
+      "validation"
+    ]
+  },
+  "driver": {
+    "sourceSha256": "7ca78adfc2af96c99053c8b884276047ca3f1cdf60260d6eb46459cb3f402ab9",
+    "checksPassed": 6,
+    "reportSha256": "7eb275208737f480eb6b4ffd2c656eaf09284c7db25f7b15d7dc4a30a254acd2"
+  },
+  "isolatedProcessStopped": true,
+  "mainBackend": "UP",
+  "mainAdminHttp": 200
+}

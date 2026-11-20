@@ -17,8 +17,8 @@ async function harness(initialTracks = tracks(), DateType = Date) {
     Date: DateType,
     require: () => ({ media: value => value, request: url => { requests.push(url); return response() } }),
     wx: { createInnerAudioContext() {
-      const handlers = {}, context = { src: '', currentTime: 0, duration: 120, seeks: [], playCalls: 0,
-        play() { this.playCalls++ }, pause() {}, stop() {}, destroy() { this.destroyed = true }, seek(value) { this.seeks.push(value) }
+      const handlers = {}, context = { src: '', currentTime: 0, duration: 120, seeks: [], playCalls: 0, stopCalls: 0,
+        play() { this.playCalls++ }, pause() {}, stop() { this.stopCalls++ }, destroy() { this.destroyed = true }, seek(value) { this.seeks.push(value) }
       }
       for (const name of ['Canplay', 'Seeked', 'Play', 'Pause', 'Stop', 'TimeUpdate', 'Ended', 'Error']) context['on' + name] = fn => { handlers[name] = fn }
       context.handlers = handlers; contexts.push(context); return context
@@ -27,7 +27,12 @@ async function harness(initialTracks = tracks(), DateType = Date) {
   const component = { ...definition.methods, data: { ...structuredClone(definition.data), spotId: 'fixture' }, setData(patch) { Object.assign(this.data, patch) } }
   definition.lifetimes.attached.call(component); await flush()
   const start = id => { component.play(id); const context = contexts.at(-1); context.handlers.Play(); return context }
-  return { component, contexts, requests, start, respond: fn => { response = fn }, detach: () => definition.lifetimes.detached.call(component) }
+  return {
+    component, contexts, requests, start, respond: fn => { response = fn },
+    hide: () => definition.pageLifetimes?.hide?.call(component),
+    show: () => definition.pageLifetimes?.show?.call(component),
+    detach: () => definition.lifetimes.detached.call(component)
+  }
 }
 function state(component) { return structuredClone(component.data) }
 
@@ -89,6 +94,47 @@ test('离开组件后迟到恢复不能重建实例或改写数据', async () =>
   assert.equal(h.contexts.length, 1)
   assert.equal(current.destroyed, true)
   assert.deepEqual(state(h.component), before)
+})
+
+test('页面隐藏停止并释放播放，返回后可主动重播并保留文字稿', async () => {
+  const h = await harness([{ ...tracks()[0], transcript: '景点讲解文字稿' }])
+  const audio = h.start('a')
+  audio.currentTime = 15
+  audio.handlers.TimeUpdate()
+  h.component.toggleTranscript({ currentTarget: { dataset: { id: 'a' } } })
+  h.hide()
+  assert.equal(h.component._context, null)
+  assert.equal(audio.stopCalls, 1)
+  assert.equal(audio.destroyed, true)
+  assert.equal(h.component.data.currentId, '')
+  assert.equal(h.component.data.playing, false)
+  assert.equal(h.component.data.currentTime, 0)
+  assert.equal(h.component.data.transcriptId, 'a')
+  assert.equal(h.component.data.transcript, '景点讲解文字稿')
+  h.show()
+  assert.equal(h.contexts.length, 1)
+  h.start('a')
+  assert.equal(h.contexts.length, 2)
+  assert.equal(h.component.data.currentTime, 0)
+})
+
+test('隐藏页面时仍在换链，旧响应和迟到回调不能重新开启播放', async () => {
+  const h = await harness(), audio = h.start('a'), pending = deferred()
+  h.respond(() => pending.promise)
+  audio.handlers.Error()
+  await flush()
+  assert.equal(h.component.data.recovering, true)
+  h.hide()
+  assert.equal(h.component.data.recovering, false)
+  const hidden = state(h.component)
+  pending.resolve(tracks('old-response'))
+  audio.handlers.Play()
+  audio.handlers.Error()
+  await flush()
+  assert.equal(audio.playCalls, 1)
+  assert.equal(h.requests.length, 2)
+  assert.equal(h.contexts.length, 1)
+  assert.deepEqual(state(h.component), hidden)
 })
 
 test('当前实例仍可恢复一次，等待真实播放事件并保留进度', async () => {

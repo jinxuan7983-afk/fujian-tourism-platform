@@ -5,6 +5,12 @@
   </view>
   <map id="tour-map" class="tour-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" enable-zoom="{{true}}" enable-scroll="{{true}}" bindtap="pickOrigin" bindmarkertap="pickMarker"></map>
   <view class="map-panel">
+    <view wx:if="{{origin && target}}" class="route-controls">
+      <view class="modes">
+        <button wx:for="{{modes}}" wx:key="value" class="mode {{mode === item.value ? 'mode-active' : ''}}" data-mode="{{item.value}}" bindtap="changeMode" disabled="{{locating || pickingOrigin || originSearchOpen}}">{{item.label}}</button>
+      </view>
+      <button class="primary" bindtap="plan" loading="{{planning}}" disabled="{{loading || planning || locating || pickingOrigin || originSearchOpen || !origin || !target || sameEndpoints}}">{{locating ? '正在定位…' : planning ? '正在规划…' : pickingOrigin ? '请在地图确认起点' : originSearchOpen ? '请先选起点或收起搜索' : sameEndpoints ? '请选择不同的出发点' : route || routeError ? '重新规划路线' : '规划路线'}}</button>
+    </view>
     <view class="map-toolbar">
       <button wx:if="{{pickingOrigin}}" class="tool-button picking" bindtap="cancelPickOrigin">取消选点</button>
       <button wx:else class="tool-button" bindtap="startPickOrigin">{{origin ? '重选起点' : '地图选起点'}}</button>
@@ -12,7 +18,24 @@
       <button wx:else class="tool-button" bindtap="fitSpots">全部景点</button>
       <button class="help-button" bindtap="toggleHelp">{{helpExpanded ? '收起说明' : '使用说明'}}</button>
     </view>
-    <view class="map-tip {{pickingOrigin || sameEndpoints ? 'map-tip-active' : ''}}">{{pickingOrigin ? '点地图空白处或景点标记，设为出发点' : sameEndpoints ? '起点和终点相同，请换一个出发点' : origin ? '起点已选好，可拖动、缩放地图查看风景' : '先选出发点，再选一个想去的景点'}}</view>
+    <view id="map-next-step" class="map-tip {{pickingOrigin || originSearchOpen || sameEndpoints ? 'map-tip-active' : ''}}">
+      <block wx:if="{{pickingOrigin}}">点地图空白处或景点标记，设为出发点</block>
+      <block wx:elif="{{originSearchOpen && loading}}">正在加载可选起点…</block>
+      <block wx:elif="{{originSearchOpen && error}}">景点暂未加载，可先在地图上选择出发点</block>
+      <block wx:elif="{{originSearchOpen && !originResults.length}}">没有匹配景点，可换个关键词或在地图上选点</block>
+      <block wx:elif="{{originSearchOpen}}">从下方搜索结果中选择出发点</block>
+      <block wx:elif="{{locating}}">正在获取当前位置…</block>
+      <block wx:elif="{{planning}}">正在规划路线…</block>
+      <block wx:elif="{{loading}}">正在加载地图景点…</block>
+      <block wx:elif="{{sameEndpoints}}">起点和终点相同，请换一个出发点</block>
+      <block wx:elif="{{route}}">路线已规划，可点“查看全程”</block>
+      <block wx:elif="{{origin && target && routeError}}">可调整起点或出行方式，再试一次</block>
+      <block wx:elif="{{origin && target}}">选择步行或驾车，开始规划路线</block>
+      <block wx:elif="{{target}}">已选{{target.name || '景点'}}为终点，请选择出发点</block>
+      <block wx:elif="{{error}}">景点暂未加载，请在下方重新加载</block>
+      <block wx:elif="{{origin}}">起点已选，点击地图标记或下方景点选择终点</block>
+      <block wx:else>选择出发点和目的地，即可规划路线</block>
+    </view>
     <view wx:if="{{helpExpanded}}" class="help-box">
       <view><text>01</text>点“地图选起点”、“按景点选”或“使用当前位置”，确认出发点。</view>
       <view><text>02</text>点击景点标记，或在下方搜索、选择目的地。</view>
@@ -23,10 +46,10 @@
     <view wx:if="{{routeText}}" class="result">
       <view class="result-head"><text class="result-mode">{{route.mode === 'WALKING' ? '步行路线' : '驾车路线'}}</text><text class="route-ready">路线已更新</text></view>
       <view class="route-metrics"><text class="route-distance">{{routeText.distanceText}}</text><text class="route-duration">约 {{routeText.durationText}}</text></view>
+      <view class="result-note route-travel-note">{{routeNotice ? routeNotice + '。' : '路线和耗时为地图估算。'}}如需乘船，请先核对码头、班次和购票要求。</view>
       <view class="result-target" bindtap="openSpot">前往 {{target.name}} <text>景点详情 ›</text></view>
       <view class="route-actions"><button bindtap="fitRoute">查看全程</button><button class="navigation-button" bindtap="openInMap">在微信地图查看 ↗</button></view>
       <view class="result-note">在微信地图查看目的地位置后，可重新选择出发地和出行方式。</view>
-      <view wx:if="{{routeNotice}}" class="result-note">{{routeNotice}}</view>
       <view wx:if="{{route.steps.length}}" class="steps">
         <view wx:for="{{visibleSteps}}" wx:key="index" class="step"><text class="step-index">{{index + 1}}</text><text class="step-text">{{item.instruction}}</text><text class="step-distance">{{item.distanceMeters}} 米</text></view>
         <button wx:if="{{route.steps.length > 3}}" class="expand-steps" bindtap="toggleSteps">{{stepsExpanded ? '收起步骤 ↑' : '展开全部 ' + route.steps.length + ' 步 ↓'}}</button>
@@ -34,7 +57,7 @@
     </view>
     <view wx:if="{{routeError}}" class="error">
       <view>{{routeError}}</view><view wx:if="{{target}}" class="note">起点和目标已保留，可调整后重试，或在微信地图查看目的地位置。</view>
-      <view wx:if="{{target || requestId}}" class="error-actions"><block wx:if="{{target}}"><text bindtap="plan">重新规划</text><text bindtap="backToSpot">在地图上查看终点</text><text bindtap="openInMap">在微信地图查看</text></block><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+      <view wx:if="{{target || requestId}}" class="error-actions"><block wx:if="{{target}}"><text bindtap="backToSpot">在地图上查看终点</text><text bindtap="openInMap">在微信地图查看</text></block><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
     </view>
 
     <view id="journey-form" class="journey-card">
@@ -47,8 +70,6 @@
       </view>
       <view wx:else class="journey-summary"><view><text class="summary-dot start-dot"></text>{{origin ? originText : '未选起点'}}</view><view><text class="summary-dot end-dot"></text>{{target ? target.name : '未选目的地'}}</view></view>
       <view wx:if="{{locationError}}" class="location-message">{{locationError}}</view>
-      <view class="modes"><view wx:for="{{modes}}" wx:key="value" class="mode {{mode === item.value ? 'mode-active' : ''}}" data-mode="{{item.value}}" bindtap="changeMode">{{item.label}}</view></view>
-      <button class="primary" bindtap="plan" loading="{{planning}}" disabled="{{loading || planning || locating || pickingOrigin || originSearchOpen || !origin || !target || sameEndpoints}}">{{locating ? '正在定位…' : planning ? '正在规划…' : pickingOrigin ? '请在地图确认起点' : originSearchOpen ? '选择起点或收起搜索后规划' : !origin ? '请先选择起点' : !target ? '请选择目标景点' : sameEndpoints ? '请选择不同的出发点' : route ? '重新规划路线' : '规划路线'}}</button>
     </view>
 
     <view class="spots">

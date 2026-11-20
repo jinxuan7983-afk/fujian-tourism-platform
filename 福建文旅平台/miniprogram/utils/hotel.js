@@ -32,6 +32,21 @@ function stayDateChange(field, value, selection, today) {
     if (checkOut < dates.minCheckout) return { dateNotice: '离店至少比入住晚一天。' }
     return { dateNotice: `离店最晚可选${dates.maxCheckout}。` }
   }
+  if (field === 'checkIn') {
+    const previousNights = nights(selection.checkIn, selection.checkOut)
+    if (dates.checkOut !== checkOut) {
+      const stayLength = previousNights >= 1 && previousNights <= 14 ? previousNights : 1
+      const preferredDeparture = addDays(checkIn, stayLength)
+      dates.checkOut = preferredDeparture <= dates.maxCheckout ? preferredDeparture : dates.maxCheckout
+      const updatedNights = nights(checkIn, dates.checkOut)
+      const reason = updatedNights < stayLength ? '受预订窗口限制，' : ''
+      return { ...dates, dateNotice: `${reason}离店日已调整为${dates.checkOut}，共${updatedNights}晚。报价将按新日期重新计算。` }
+    }
+    const updatedNights = nights(checkIn, checkOut)
+    if (checkIn !== selection.checkIn) {
+      return { ...dates, dateNotice: `离店日仍为${checkOut}，当前共${updatedNights}晚。报价将按新日期重新计算。` }
+    }
+  }
   return { ...dates, dateNotice: '' }
 }
 function stayQuoteView(quote, selection, money) {

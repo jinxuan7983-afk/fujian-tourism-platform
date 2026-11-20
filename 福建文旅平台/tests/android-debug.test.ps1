@@ -224,6 +224,130 @@ foreach ($badPort in @(1023,65536)) {
     }
 }
 
+function Add-TrackedDevices([string[]]$Rows=@('phoneA device product:fixture transport_id:17')) {
+    Add-AdbResponse -Arguments @('devices','-l') -Output (@('List of devices attached')+$Rows)
+}
+function Add-TrackedList([string[]]$Rows=@(), [int]$ExitCode=0) {
+    Add-AdbResponse -Arguments @('-t','17','reverse','--list') -Output $Rows -ExitCode $ExitCode
+}
+function Add-TrackedBind([int]$ExitCode=0) {
+    Add-AdbResponse -Arguments @('-t','17','reverse','--no-rebind','tcp:18098','tcp:18098') -ExitCode $ExitCode
+}
+function Add-TrackedRemove([int]$ExitCode=0) {
+    Add-AdbResponse -Arguments @('-t','17','reverse','--remove','tcp:18098') -ExitCode $ExitCode
+}
+function New-TrackedConnection {
+    Add-TrackedDevices
+    Add-TrackedList
+    Add-TrackedBind
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    Connect-AndroidDebugBackend -Adb $fakeAdb -Serial phoneA -Port 18098 -TrackOwnership -ExpectedTransportId '17'
+}
+
+Check-Case '带所有权的预检可在多台设备中读取指定手机的连接标识' {
+    Add-TrackedDevices @('phoneB unauthorized transport_id:19','phoneA device model:fixture transport_id:17')
+    $selected=Select-AndroidDebugDevice -Adb $fakeAdb -Serial phoneA -TrackOwnership
+    Assert-True ($selected.Serial -ceq 'phoneA' -and $selected.State -ceq 'device' -and $selected.TransportId -ceq '17') 'Wrong selected transport'
+}
+foreach ($row in @('phoneA device model:x','phoneA device transport_id:17 transport_id:23','phoneA device transport_id:x')) {
+    Check-Case ("无法唯一读取所选手机 transport_id 则不创建转发 " + $row) {
+        Add-TrackedDevices @($row)
+        Assert-Failure { Connect-AndroidDebugBackend -Adb $fakeAdb -Port 18098 -TrackOwnership } '无法唯一确认'
+        Assert-NoBind
+    }
+}
+Check-Case '连接标识指向多台设备时不选择任何一个' {
+    Add-TrackedDevices @('phoneA device transport_id:17','phoneB device transport_id:17')
+    Assert-Failure { Connect-AndroidDebugBackend -Adb $fakeAdb -Serial phoneA -Port 18098 -TrackOwnership } '无法唯一确认'
+    Assert-NoBind
+}
+Check-Case '隔离服务启动期间同序号手机重连时不向新连接建立转发' {
+    Add-TrackedDevices @('phoneA device transport_id:18')
+    Assert-Failure { Connect-AndroidDebugBackend -Adb $fakeAdb -Serial phoneA -Port 18098 -TrackOwnership -ExpectedTransportId '17' } '原 ADB 连接已更换'
+    Assert-NoBind
+}
+Check-Case '创建时读回映射，收尾仅移除原连接上本轮建立的18098' {
+    $connection=New-TrackedConnection
+    Assert-True ($connection.Serial -ceq 'phoneA' -and $connection.TransportId -ceq '17' -and $connection.Port -eq 18098 -and !$connection.Reused) 'Missing ownership'
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:8081 tcp:8081','UsbFfs tcp:18098 tcp:18098')
+    Add-TrackedRemove
+    Add-TrackedList @('UsbFfs tcp:8081 tcp:8081')
+    $result=Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection
+    Assert-True ($result.Status -ceq 'removed' -and $result.Removed) 'Removal did not verify'
+    $again=Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection
+    Assert-True (!$again.Removed) 'Repeated release acted twice'
+}
+Check-Case '正确的既有映射仅复用，清理不会发出删除命令' {
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    $connection=Connect-AndroidDebugBackend -Adb $fakeAdb -Port 18098 -TrackOwnership
+    $result=Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection
+    Assert-True ($connection.Reused -and $result.Status -ceq 'reused' -and !$result.Removed) 'Reused mapping touched'
+}
+Check-Case '连接消失、同序号重连时不会向旧设备或替代设备发送删除命令' {
+    $connection=New-TrackedConnection
+    Add-TrackedDevices @()
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '未找到指定'
+    Add-TrackedDevices @('phoneA device transport_id:18')
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '原 ADB 连接已更换'
+}
+Check-Case '同一连接上的映射已改向时保留新映射并放弃旧所有权' {
+    $connection=New-TrackedConnection
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:9090')
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '已转发给其他服务'
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '已放弃'
+}
+Check-Case '原映射已经消失时清理幂等，其他端口不会受到影响' {
+    $connection=New-TrackedConnection
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18099 tcp:18098')
+    $result=Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection
+    Assert-True ($result.Status -ceq 'already-absent' -and !$result.Removed) 'Missing mapping must be left alone'
+}
+Check-Case '绑定后第一次读回失败时，重新确认原连接和目标后撤销本轮映射' {
+    Add-TrackedDevices
+    Add-TrackedList
+    Add-TrackedBind
+    Add-TrackedList -ExitCode 1
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    Add-TrackedRemove
+    Add-TrackedList
+    Assert-Failure { Connect-AndroidDebugBackend -Adb $fakeAdb -Port 18098 -TrackOwnership } '无法读取手机端口转发'
+}
+Check-Case '绑定后明确查到替换目标时直接失败并保留替换后的映射' {
+    Add-TrackedDevices
+    Add-TrackedList
+    Add-TrackedBind
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:9090')
+    Assert-Failure { Connect-AndroidDebugBackend -Adb $fakeAdb -Port 18098 -TrackOwnership } '未能确认 USB'
+}
+Check-Case '移除后的读取失败可重新只读核对，不能二次删除' {
+    $connection=New-TrackedConnection
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    Add-TrackedRemove
+    Add-TrackedList -ExitCode 1
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '无法读取手机端口转发'
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '此前已执行移除'
+}
+Check-Case '移除命令返回失败时重新清理只能核对，已消失则确认无需操作' {
+    $connection=New-TrackedConnection
+    Add-TrackedDevices
+    Add-TrackedList @('UsbFfs tcp:18098 tcp:18098')
+    Add-TrackedRemove -ExitCode 1
+    Assert-Failure { Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection } '端口转发失败'
+    Add-TrackedDevices
+    Add-TrackedList
+    $result=Disconnect-AndroidDebugBackend -Adb $fakeAdb -Connection $connection
+    Assert-True ($result.Status -ceq 'already-absent' -and !$result.Removed) 'Failed removal should only be rechecked'
+}
+
 $report=@{at=[DateTimeOffset]::Now.ToString('O');scope='ADB boundary substitutes only; no real devices, mappings, servers or business requests';sourceSha256=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant();testSha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant();checks=$checks.ToArray()}
 $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $ReportPath -Encoding utf8
 @{passed=@($checks | Where-Object passed).Count;total=$checks.Count;report=[IO.Path]::GetFileName($ReportPath)} | ConvertTo-Json -Compress

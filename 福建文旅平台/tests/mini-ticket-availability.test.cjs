@@ -15,7 +15,10 @@ function harness({ selected = day() } = {}) {
   let responder = async url => url === '/orders' ? { orderNo: 'T' + '1'.repeat(32) } : []
   const requests = [], writes = [], navigation = []
   const dependencies = {
-    '../../utils/api': { request: (url, options) => { requests.push({ url, body: options?.data && structuredClone(options.data) }); return responder(url, options) } },
+    '../../utils/api': { request: (url, options) => {
+      requests.push({ url, body: options?.data && structuredClone(options.data) })
+      return url === '/spots/1' ? Promise.resolve({ name: '三坊七巷' }) : responder(url, options)
+    } },
     '../../utils/session': { get: () => ({ profile: { id: '7' } }) },
     '../../utils/login-flow': { open: () => true },
     '../../utils/behavior': { uuid: () => 'request-' + ++serial },

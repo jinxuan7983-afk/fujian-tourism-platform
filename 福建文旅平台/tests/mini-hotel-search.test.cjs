@@ -6,6 +6,7 @@ const realBooking = require('../miniprogram/utils/booking')
 const today = '2026-11-15'
 const selection = { checkIn: '2026-11-17', checkOut: '2026-11-19', quantity: 2, nightCount: 2 }
 const quote = (extra = {}) => ({ ...selection, status: 'AVAILABLE', roomTypeId: '31', amountCents: 9600, bookableRoomTypeCount: 1, ...extra })
+const roomAvailability = (roomTypeId, extra = {}) => ({ ...selection, roomTypeId, days: [], unavailableDates: [], bookable: true, amountCents: 9600, ...extra })
 const card = (id = '21', extra = {}) => ({ id, name: '合成演示酒店', roomTypes: [], stayQuote: quote(extra) })
 const response = (items = [card()], total = items.length) => ({ items, total })
 const tick = () => new Promise(setImmediate)
@@ -77,13 +78,32 @@ test('日期变化立即清除旧价格，迟到旧结果和错误不能覆盖�
     const { page, pending } = setup()
     page.onLoad(selection)
     page.checkInChanged({ detail: { value: '2026-11-20' } })
-    assert.equal(page.data.items.length, 0); assert.equal(page.data.checkOut, '2026-11-21')
-    pending[1].resolve(response([card('22', { checkIn: '2026-11-20', checkOut: '2026-11-21', nightCount: 1 })])); await tick()
+    assert.equal(page.data.items.length, 0); assert.equal(page.data.checkOut, '2026-11-22')
+    assert.match(page.data.dateNotice, /离店日已调整为2026-11-22，共2晚。报价将按新日期重新计算/)
+    pending[1].resolve(response([card('22', { checkIn: '2026-11-20', checkOut: '2026-11-22' })])); await tick()
     if (oldOutcome === 'resolve') pending[0].resolve(response())
     else pending[0].reject(new Error('迟到错误'))
     await tick()
     assert.equal(page.data.items[0].id, '22'); assert.equal(page.data.error, ''); assert.equal(page.data.loading, false)
   }
+})
+
+test('详情移动入住后保留晚数，窗口不足时提示调整并以新日期更新报价', async () => {
+  const { page, pending } = setup('detail')
+  page.onLoad({ id: '21', ...selection, checkOut: '2026-11-20' })
+  pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }] }); await tick()
+  const departure = ranges.addDays(today, 90), arrival = ranges.addDays(today, 88)
+  page.checkInChanged({ detail: { value: arrival } })
+  assert.equal(page.data.nightCount, 2)
+  assert.equal(page.data.checkOut, departure)
+  assert.equal(page.data.availability, null)
+  assert.match(page.data.dateNotice, new RegExp(`受预订窗口限制，离店日已调整为${departure}，共2晚`))
+  assert.match(pending[2].url, new RegExp(`checkIn=${arrival}&checkOut=${departure}&quantity=2`))
+  pending[2].resolve(roomAvailability('31', { checkIn: arrival, checkOut: departure, amountCents: 8100 }))
+  pending[1].resolve(roomAvailability('31', { checkOut: '2026-11-20', nightCount: 3 }))
+  await tick()
+  assert.equal(page.data.availability.amountText, '¥81.00')
+  assert.match(page.data.dateNotice, /报价将按新日期重新计算/)
 })
 
 test('间数改变重置分页并在新报价前移除旧卡片', async () => {
@@ -114,7 +134,7 @@ test('列表和详情拒绝同日离店或超过14晚的事件，保留有效日
     page.onLoad({ id: '21', ...selection })
     if (file === 'detail') {
       pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }] }); await tick()
-      pending[1].resolve({ ...selection, days: [], unavailableDates: [], bookable: true, amountCents: 9600 })
+      pending[1].resolve(roomAvailability('31'))
     } else pending[0].resolve(response())
     await tick()
 
@@ -148,6 +168,7 @@ test('改入住日后更新离店范围，90天窗口最后一天仍可住一晚
     page.checkInChanged({ detail: { value: '2026-11-18' } })
     assert.equal(page.data.minCheckout, '2026-11-19')
     assert.equal(page.data.checkOut, selection.checkOut)
+    assert.match(page.data.dateNotice, /离店日仍为2026-11-19，当前共1晚。报价将按新日期重新计算/)
     const lastArrival = ranges.addDays(today, 89), lastDeparture = ranges.addDays(today, 90)
     page.checkInChanged({ detail: { value: lastArrival } })
     assert.equal(page.data.checkIn, lastArrival)
@@ -195,16 +216,17 @@ test('起价房型失效明确告知并对替代房型重新报价，非法日�
 
 test('当前已选房型在后续刷新时消失也会提示，不能静默换价', async () => {
   const { page, pending } = setup('detail')
-  const available = { days: [], unavailableDates: [], bookable: true, amountCents: 9600, ...selection }
   page.onLoad({ id: '21', roomTypeId: '32', ...selection })
   pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }, { id: '32' }] }); await tick()
-  pending[1].resolve(available); await tick()
+  pending[1].resolve(roomAvailability('32')); await tick()
   assert.equal(page._preferredRoom, ''); assert.equal(page.data.room.id, '32')
   const reloading = page.load()
-  pending[2].resolve({ id: '21', roomTypes: [{ id: '31' }] }); await tick()
-  pending[3].resolve({ ...available, amountCents: 12000 }); await reloading
+  pending[3].resolve({ id: '21', roomTypes: [{ id: '31' }] }); await tick()
+  pending[4].resolve(roomAvailability('31', { amountCents: 12000 })); await reloading
+  pending[2].resolve(roomAvailability('31')); await tick()
   assert.equal(page.data.room.id, '31'); assert.match(page.data.selectionNotice, /原先选择的房型已不可用/)
   assert.equal(page.data.availability.amountText, '¥120.00')
+  assert.equal(page.data.roomQuotes['31'].amountText, '¥120.00')
 })
 
 test('跨午夜重新查询或显示页面会更新整个日期选择窗口', () => {
@@ -229,10 +251,102 @@ test('详情刷新废弃尚未返回的旧报价，空房型结果不能恢复�
   pending[0].resolve({ id: '21', roomTypes: [{ id: '32' }] }); await tick()
   const refresh = page.load()
   assert.equal(page.data.availability, null); assert.equal(page.data.loading, true)
-  pending[1].resolve({ days: [], unavailableDates: [], bookable: true, amountCents: 9600, ...selection }); await tick()
+  pending[1].resolve(roomAvailability('32')); await tick()
   assert.equal(page.data.availability, null)
   page.book(); assert.equal(navigation.length, 0)
   pending[2].resolve({ id: '21', roomTypes: [] }); await refresh
   assert.equal(page.data.room, null); assert.equal(page.data.availability, null)
   page.book(); assert.equal(navigation.length, 0)
+})
+
+test('各房型用同一住宿区间与间数报价，点击另一房型复用完整报价', async () => {
+  const { page, pending, navigation } = setup('detail')
+  page.onLoad({ id: '21', roomTypeId: '32', ...selection })
+  pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }, { id: '32' }] }); await tick()
+  assert.equal(page.data.quoteLoading, true)
+  assert.deepEqual(pending.slice(1).map(item => item.url), [
+    '/room-types/32/availability?checkIn=2026-11-17&checkOut=2026-11-19&quantity=2',
+    '/room-types/31/availability?checkIn=2026-11-17&checkOut=2026-11-19&quantity=2'
+  ])
+  pending[2].resolve(roomAvailability('31', { amountCents: 0 })); await tick()
+  assert.equal(page.data.roomQuotes['31'].amountText, '¥0.00')
+  assert.equal(page.data.availability, null)
+  page.roomChanged({ currentTarget: { dataset: { index: 0 } } })
+  assert.equal(page.data.quoteLoading, false); assert.equal(page.data.availability.amountText, '¥0.00')
+  page.book()
+  assert.match(navigation[0], /roomTypeId=31&checkIn=2026-11-17&checkOut=2026-11-19&quantity=2$/)
+  pending[1].resolve(roomAvailability('32', { amountCents: 12000 })); await tick()
+  assert.equal(page.data.roomQuotes['32'].amountText, '¥120.00')
+  assert.equal(page.data.availability.amountText, '¥0.00')
+  assert.equal(pending.length, 3)
+})
+
+test('改日期和间数即清除全部旧价，迟到的成功或失败不会覆盖新报价', async () => {
+  const { page, pending } = setup('detail')
+  page.onLoad({ id: '21', ...selection })
+  pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }, { id: '32' }] }); await tick()
+  pending[1].resolve(roomAvailability('31')); await tick()
+  assert.equal(page.data.roomQuotes['31'].amountText, '¥96.00')
+  page.quantityChanged({ currentTarget: { dataset: { value: 3 } } })
+  assert.equal(Object.keys(page.data.roomQuotes).length, 0)
+  page.checkOutChanged({ detail: { value: '2026-11-20' } })
+  assert.equal(page.data.availability, null)
+  const updated = { quantity: 3, nightCount: 3, checkOut: '2026-11-20' }
+  assert.match(pending[5].url, /checkIn=2026-11-17&checkOut=2026-11-20&quantity=3$/)
+  pending[5].resolve(roomAvailability('31', { ...updated, amountCents: 14400 }))
+  pending[6].resolve(roomAvailability('32', { ...updated, amountCents: 18000 }))
+  await tick()
+  pending[2].reject(new Error('迟到网络异常'))
+  pending[3].resolve(roomAvailability('31', { amountCents: 500 }))
+  pending[4].resolve(roomAvailability('32', { amountCents: 600 }))
+  await tick()
+  assert.equal(page.data.roomQuotes['31'].amountText, '¥144.00')
+  assert.equal(page.data.roomQuotes['32'].amountText, '¥180.00')
+  assert.equal(page.data.quoteFailed, false); assert.equal(page.data.error, '')
+})
+
+test('报价失败、尚未报价、截止和房量不足分别显示，可单独选择其他可订房型', async () => {
+  const { page, pending } = setup('detail')
+  page.onLoad({ id: '21', ...selection })
+  pending[0].resolve({ id: '21', roomTypes: ['31', '32', '33', '34'].map(id => ({ id })) }); await tick()
+  const day = { date: selection.checkIn, availableCount: 1, priceCents: null }
+  const blocked = { bookable: false, unavailableDates: [day.date] }
+  pending[1].resolve(roomAvailability('31', { ...blocked, days: [{ ...day, saleStatus: 'UNCONFIGURED' }], amountCents: null }))
+  pending[2].resolve(roomAvailability('32', { bookable: false }))
+  pending[3].resolve(roomAvailability('33', { ...blocked, days: [{ ...day, saleStatus: 'OPEN' }], amountCents: null }))
+  pending[4].resolve(roomAvailability('99'))
+  await tick()
+  assert.equal(page.data.roomQuotes['31'].statusText, '部分日期暂无报价')
+  assert.equal(page.data.roomQuotes['32'].statusText, '已过入住日预订截止')
+  assert.equal(page.data.roomQuotes['33'].statusText, '所选日期或间数暂无房')
+  assert.equal(page.data.roomQuotes['34'].statusText, '报价加载失败')
+  assert.equal(page.data.quoteFailed, true); assert.equal(page.data.error, '')
+  page.roomChanged({ currentTarget: { dataset: { index: 3 } } })
+  assert.equal(page.data.availability, null); assert.match(page.data.error, /暂不可用/)
+  const retry = page.quote()
+  assert.equal(page.data.quoteFailed, false)
+  pending[5].resolve(roomAvailability('34', { amountCents: 12345 }))
+  await retry
+  assert.equal(page.data.availability.amountText, '¥123.45')
+})
+
+test('较多房型分批取价，离开不会继续加载已失效的批次', async () => {
+  const { page, pending } = setup('detail')
+  page.onLoad({ id: '21', ...selection })
+  pending[0].resolve({ id: '21', roomTypes: ['31', '32', '33', '34', '35', '36'].map(id => ({ id })) }); await tick()
+  assert.equal(pending.length, 5)
+  page.onHide()
+  for (const id of [31, 32, 33, 34]) pending[id - 30].resolve(roomAvailability(String(id)))
+  await tick()
+  assert.equal(pending.length, 5)
+  assert.equal(Object.keys(page.data.roomQuotes).length, 0)
+  page.onShow()
+  assert.equal(pending.length, 9)
+  for (const id of [31, 32, 33, 34]) pending[id - 26].resolve(roomAvailability(String(id)))
+  await tick()
+  assert.equal(pending.length, 11)
+  pending[9].resolve(roomAvailability('35'))
+  pending[10].resolve(roomAvailability('36'))
+  await tick()
+  assert.equal(Object.keys(page.data.roomQuotes).length, 6)
 })

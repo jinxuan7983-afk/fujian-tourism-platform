@@ -30,6 +30,16 @@ function oldPrefix() {
   return [request, chunk('prefix', 0, 81), ended('prefix')]
 }
 
+test('A前置拖动位于B的19分钟目标之后，并为原生推进观察留出片尾', () => {
+  const percent = vm.runInContext('seekPercent', context)
+  const duration = 1200
+  const aTarget = Math.round(duration * percent.A / 100), bTarget = Math.round(duration * percent.B / 100)
+  assert.equal(bTarget, 1140)
+  // Each accepted observation can be up to 10 s past or 2 s before its target.
+  assert.ok(aTarget - 2 > bTarget + 10)
+  assert.ok(aTarget + 10 + 3.5 < duration)
+})
+
 test('跨拖动快照新增同编码请求的已交付字节不能被漏算', () => {
   const before = network(...oldPrefix(), target)
   assert.equal(context.uncachedOffsetProof(before, target).passed, true)

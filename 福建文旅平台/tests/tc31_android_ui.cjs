@@ -124,6 +124,9 @@ async function drainedEvidence(target, milliseconds = 45000) {
     return !!prior && prior.requests.every(request => requestEnd(network, request))
   }, milliseconds)
 }
+// A/B share encoded bytes. Seek A beyond B so forward read-ahead on A's
+// tail is less likely to cover B's target. Actual byte receipts decide this.
+const seekPercent = { A: 98, B: 95 }
 function boundedTarget(s, purpose, target) {
   return s && s.case === purpose && s.sameContext && s.alive && String(s.currentId) === String(configuredCases[purpose].audioId)
     && s.native.paused === false && Number.isFinite(s.native.currentTime) && s.native.currentTime >= target - 2 && s.native.currentTime <= target + 10
@@ -334,6 +337,7 @@ async function main() {
 
   check('A与B之前无任何媒体请求，包括HEAD', mediaAll(await trace(), 'A').length === 0 && mediaAll(await trace(), 'B').length === 0)
   const a = await mount('A', cases), initialA = await play('A', cases), aPlayWall = Date.now()
+  const aTarget = Math.round(cases.A.durationSeconds * seekPercent.A / 100)
   await sleep(25000); const laterA = healthy(await sample(), 'A'), aNetwork = await trace()
   const aRequest = media(aNetwork, 'A')[0], aWallSeconds = (Date.now() - aPlayWall) / 1000
   const recordedABytes = aNetwork.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').flatMap(e => e.handoffs).reduce((sum, h) => sum + h.bytes, 0)
@@ -346,8 +350,8 @@ async function main() {
     && recordedABytes + aUnrecordedAllowance < cases.A.fileBytes,
     { first: initialA.native, second: laterA.native, recordedABytes, aUnrecordedAllowance, aWallSeconds })
   const aSeekIssuedAtEpoch = Date.now() / 1000
-  await (await component.$('slider')).trigger('change', { value: 90 })
-  const aFar = await until(sample, s => healthy(s, 'A') && boundedTarget(s, 'A', 1080))
+  await (await component.$('slider')).trigger('change', { value: seekPercent.A })
+  const aFar = await until(sample, s => healthy(s, 'A') && boundedTarget(s, 'A', aTarget))
   const aFarWall = Date.now()
   await sleep(3500); const aFarLater = healthy(await sample(), 'A'), afterA = await trace()
   const farA = media(afterA, 'A').find(e => e.requestAtEpoch >= aSeekIssuedAtEpoch && e.upstreamStatus === 206
@@ -356,7 +360,7 @@ async function main() {
     && deliveredOffset(afterA, e, rangeStart(e.range)))
   check('有效期拖动原生206实际交付请求偏移并在目标附近推进', farA && aFarLater.native.currentTime > aFar.native.currentTime + 2
     && aFarLater.native.currentTime <= aFar.native.currentTime + (Date.now() - aFarWall) / 1000 + 2
-    && boundedTarget(aFarLater, 'A', 1080) && Math.abs(aFarLater.displayed - aFarLater.native.currentTime) <= 2,
+    && boundedTarget(aFarLater, 'A', aTarget) && Math.abs(aFarLater.displayed - aFarLater.native.currentTime) <= 2,
     { request: farA, aSeekIssuedAtEpoch, first: aFar.native, second: aFarLater.native })
   await shot('有效期内Range拖动'); await leaveOwned()
   const aDrained = await drainedEvidence(farA), aProof = uncachedOffsetProof(aDrained, farA)
@@ -374,6 +378,7 @@ async function main() {
 
   check('B自然轮尚无媒体请求，包括HEAD', mediaAll(await trace(), 'B').length === 0)
   const b = await mount('B', cases), started = await play('B', cases)
+  const bTarget = Math.round(cases.B.durationSeconds * seekPercent.B / 100)
   const firstB = await until(async () => media(await trace(), 'B')[0], Boolean)
   check('B首次请求逐字对应本次实时原描述符', firstB.signedPathSha256 === b.descriptor.signedPathSha256
     && firstB.expiresAtEpoch === b.descriptor.expiresAtEpoch && firstB.requestAtEpoch < firstB.expiresAtEpoch && [200, 206].includes(firstB.upstreamStatus)
@@ -405,8 +410,8 @@ async function main() {
   check('截图之后仍未缓冲到目标，记录真实拖动发出时间', Number.isFinite(immediatelyBeforeSeek.native.buffered)
     && immediatelyBeforeSeek.native.buffered >= immediatelyBeforeSeek.native.currentTime && immediatelyBeforeSeek.native.buffered < 1130)
   report.seekIssuedAtEpoch = seekIssuedAtEpoch; report.nativeBeforeSeek = immediatelyBeforeSeek.native; save()
-  await (await component.$('slider')).trigger('change', { value: 95 })
-  const restored = await until(sample, s => boundedTarget(s, 'B', 1140) && s.recovered && s.notice === '已恢复播放', 90000)
+  await (await component.$('slider')).trigger('change', { value: seekPercent.B })
+  const restored = await until(sample, s => boundedTarget(s, 'B', bTarget) && s.recovered && s.notice === '已恢复播放', 90000)
   const restoredAt = Date.now()
   await sleep(3500); const later = await sample(), after = await trace()
   const old = media(after, 'B').slice(beforeBCount).find(e => e.upstreamStatus === 401 && e.code === 'MEDIA_LINK_EXPIRED'
@@ -426,7 +431,7 @@ async function main() {
     { request: old, completedResponse: requestEnd(after, old), nativeBufferedBeforeSeek: immediatelyBeforeSeek.native.buffered })
   check('一次实时取链后新Range206同原生context恢复19分钟目标并推进', fresh && freshBytesObserved && completeHttp(after, freshList, 200) && freshList.mode === 'live' && !freshList.injected && lists(after).length === beforeLists + 1 && lists(after).at(-1).mode === 'live'
     && lists(after).at(-1).upstreamStatus === 200 && later.sameContext && later.alive && !later.native.paused
-    && later.native.currentTime > restored.native.currentTime + 2 && boundedTarget(later, 'B', 1140) && later.native.currentTime <= restored.native.currentTime + (Date.now() - restoredAt) / 1000 + 2
+    && later.native.currentTime > restored.native.currentTime + 2 && boundedTarget(later, 'B', bTarget) && later.native.currentTime <= restored.native.currentTime + (Date.now() - restoredAt) / 1000 + 2
     && Math.abs(later.displayed - later.native.currentTime) <= 2 && later.events.some(e => e.type === 'error')
     && (later.eventCounts.seeked || 0) <= 32, { freshRequest: fresh, first: restored.native, second: later.native, eventCounts: later.eventCounts })
   await shot('自然过期Range恢复目标')

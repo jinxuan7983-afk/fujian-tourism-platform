@@ -1,0 +1,92 @@
+{
+  "evaluatedAt": "2026-11-20T01:11:45.0257893+08:00",
+  "sourceCommit": "e4598a67dcdaa84fd0b74d7033ed3398f8b94252",
+  "scope": "Local source package build, demo BAT and private backup validation",
+  "archive": {
+    "name": "福建文旅平台_源码与开发文档_e4598a6_20261120.zip",
+    "sha256": "1feee230f87c63e0779d6b74e2e7d47a196051ad67b7064a6023eecc35e360ba",
+    "bytes": 39240070,
+    "files": 1719,
+    "manifestSha256": "80f1cbf6cdba2172eeac8f39e06de3ec69ff8fc2a44ec90a78e494f97eda2bca",
+    "identicalGitFiles": 1718,
+    "redactedHistoricalFiles": 1,
+    "independentAuditPassed": true,
+    "matchedAfterExtract": 1719,
+    "matchedAfterBuildAndRun": 1719
+  },
+  "builds": {
+    "mavenExit": 0,
+    "mavenPassed": 11,
+    "mavenSkippedByDefault": 144,
+    "mavenFailed": 0,
+    "adminInstallExit": 0,
+    "adminBuildExit": 0,
+    "adminBuildFiles": 3,
+    "clientExit": 0,
+    "clientPassed": 430,
+    "clientFailed": 0,
+    "registeredPages": 19,
+    "wxmlCompiled": 20,
+    "wxssCompiled": 23
+  },
+  "demo": {
+    "runId": "20261120T010623+0800-a88e35e6",
+    "backendHttp": 200,
+    "adminHttp": 200,
+    "health": "UP",
+    "apiPort": 18095,
+    "adminPort": 15179,
+    "dbPort": 3694,
+    "jarSha256": "2726b3bd55e7e93c4032329a1c70b0d1c5252565ed081c0661414b767705749c",
+    "spots": 20,
+    "cities": 9,
+    "hotels": 5,
+    "roomTypes": 10,
+    "coverFiles": 25,
+    "licensedPhotos": 5,
+    "ticketCatalog": true
+  },
+  "native": {
+    "environment": "WeChat DevTools 2.02.2609250 desktop",
+    "anonymousHome": "查酒店和房价",
+    "scenic": "三坊七巷",
+    "ticketTitle": "三坊七巷 · 演示门票",
+    "cta": "登录后继续预订",
+    "screenshots": [
+      {
+        "name": "UX_源码交付复验_独立演示首页_20261120.jpg",
+        "sha256": "ff09427cc254398a3236ee9f0224a986ba3c4cd3517cb326e4313c211aba9b32"
+      },
+      {
+        "name": "UX_源码交付复验_独立演示门票_20261120.jpg",
+        "sha256": "d213e6df3888bcfd96c59009b88db6c7d1c811b1ad28631040fb9c7c513abad0"
+      }
+    ]
+  },
+  "stop": {
+    "Run": "20261120T010623+0800-a88e35e6",
+    "Status": "stopped",
+    "CleanupErrors": [],
+    "DemoPortsReleased": true,
+    "PrimaryListenersMatched": true,
+    "PrimaryBackend": "UP",
+    "PrimaryAdminHttp": 200
+  },
+  "mainReentry": {
+    "batExit": 0,
+    "backend": "UP",
+    "adminHttp": 200,
+    "listenersMatched": true
+  },
+  "backup": {
+    "run": "20261120T010150+0800-0aed61df",
+    "manifestSha256": "d05e64eee5b5972487af6f2410a0b6980cdba1dbc7ac48f43bea3de28fbbc25a",
+    "tables": 27,
+    "mediaFiles": 106,
+    "configs": 4,
+    "payloadFiles": 111,
+    "independentVerifyExit": 0,
+    "report": "M6_本机交付_同批备份_20261120T010150+0800-0aed61df.json"
+  },
+  "connectedAndroidDevices": 0
+}

@@ -3,22 +3,23 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const flush = () => new Promise(resolve => setImmediate(resolve))
 const note = (title = '受控公开游记', liked = false) => ({ id: '7', title, content: '自撰受控正文，用于页面时序测试。', imageUrls: [], likeCount: liked ? 1 : 0, liked })
 function harness() {
-  const storage = new Map(), calls = [], writes = [], toasts = [], navigation = [], pulls = [], app = { globalData: { apiBase: 'http://fixture.invalid/api/v1' } }
+  const storage = new Map(), calls = [], writes = [], toasts = [], navigation = [], pulls = [], scrolls = [], app = { globalData: { apiBase: 'http://fixture.invalid/api/v1' } }
   const done = new WeakSet(); let autoComments = true
   const respond = (job, data, statusCode = 200, code = 'OK') => { assert.ok(job && !done.has(job)); done.add(job); job.success({ statusCode, data: { code, data, message: code === 'OK' ? '成功' : '受控请求失败', requestId: 'controlled-' + code, serverTime: new Date().toISOString() } }) }
   const wx = {
     getStorageSync: k => structuredClone(storage.get(k)), setStorageSync: (k,v) => storage.set(k,structuredClone(v)), removeStorageSync: k => storage.delete(k),
     request(job) { calls.push(job); if (job.url.endsWith('/behaviors')) queueMicrotask(() => respond(job, {})); else if (autoComments && job.method === 'GET' && job.url.includes('/comments?')) queueMicrotask(() => respond(job, { items: [{ id: '51', content: '受控公开评论' }], total: 1 })) },
-    showToast: value => toasts.push(value), setNavigationBarTitle: value => navigation.push(value), stopPullDownRefresh: () => pulls.push('stop')
+    showToast: value => toasts.push(value), setNavigationBarTitle: value => navigation.push(value),
+    stopPullDownRefresh: () => pulls.push('stop'), pageScrollTo: value => scrolls.push(value.selector)
   }
   const modules = {}
   function load(file) { if (modules[file]) return modules[file]; const target = { exports: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/utils',file+'.js'),'utf8'), { module: target, require: name => name === './wechat-login' ? { getWechatCode() { throw Error('No real login in VM') } } : load(name.slice(2)), wx, getApp: () => app, queueMicrotask }); return modules[file] = target.exports }
   const session = load('session'), api = load('api'); let definition
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/community/detail.js'),'utf8'), { Page: v => { definition=v }, require: name => name === '../../utils/login-flow' ? { open: target => navigation.push({ login: target }) } : load(name.split('/').at(-1)), wx, getApp: () => app })
-  const page = { ...definition, data: structuredClone(definition.data), setData(values) { writes.push(structuredClone(values)); for (const [key,value] of Object.entries(values)) { const parts=key.split('.');let obj=this.data; for (const p of parts.slice(0,-1)) obj=obj[p]; obj[parts.at(-1)]=value } } }
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/community/detail.js'),'utf8'), { Page: v => { definition=v }, require: name => name === '../../utils/login-flow' ? { open: (target, fail) => navigation.push({ login: target, fail }) } : load(name.split('/').at(-1)), wx, getApp: () => app })
+  const page = { ...definition, data: structuredClone(definition.data), setData(values, callback) { writes.push(structuredClone(values)); for (const [key,value] of Object.entries(values)) { const parts=key.split('.');let obj=this.data; for (const p of parts.slice(0,-1)) obj=obj[p]; obj[parts.at(-1)]=value } callback?.() } }
   function identity(role, token = role) { if (!role) session.clear(); else session.save({ subjectType: 'USER', token: 'fixture-'+token, expiresAt: new Date(Date.now()+900000).toISOString(), profile: { id: role } }) }
   identity('a'); page.onLoad({ id: '7' }); page.onShow()
-  return { page,calls,writes,toasts,navigation,pulls,session,api,identity,respond,comments: value => { autoComments=value }, latest: (method='GET',suffix='/notes/7') => calls.findLast(r => r.method===method && r.url.endsWith(suffix)) }
+  return { page,calls,writes,toasts,navigation,pulls,scrolls,session,api,identity,respond,comments: value => { autoComments=value }, latest: (method='GET',suffix='/notes/7') => calls.findLast(r => r.method===method && r.url.endsWith(suffix)) }
 }
 async function boot() { const h=harness(); h.respond(h.latest(),note()); await flush(); await flush(); return h }
 async function showB(h) { h.page.onHide?.(); h.identity('b'); h.page.onShow(); h.respond(h.latest(),note('B会话读取的公开正文')); await flush(); await flush() }
@@ -125,6 +126,102 @@ test('旧详情结束不提前清新详情loading', async () => {
 test('游客点赞与评论均原路登录，不发业务变更', async () => {
   const h=await boot();h.identity(null);h.page.onShow();h.respond(h.latest(),note());await flush();const count=h.calls.length
   await h.page.toggleLike();await h.page.submitComment();assert.equal(h.calls.length,count);assert.equal(h.navigation.filter(v=>v.login==='/pages/community/detail?id=7').length,2)
+})
+
+test('游客从评论入口登录后打开编辑框，不自动发送', async () => {
+  const h = await boot()
+  h.identity(null)
+  h.page.onShow()
+  h.respond(h.latest(), note())
+  await flush()
+  assert.equal(h.page.data.commentLoggedIn, false)
+  h.page.commentInput({ detail: { value: '游客输入不会写入编辑器' } })
+  assert.equal(h.page.data.commentText, '')
+  h.page.loginToComment()
+  h.page.onHide()
+  h.identity('b')
+  h.page.onShow()
+  h.respond(h.latest(), note())
+  await flush()
+  assert.equal(h.page.data.commentLoggedIn, true)
+  assert.equal(h.page.data.commentFocused, true)
+  assert.deepEqual(h.scrolls, ['#note-comment-editor'])
+  assert.equal(h.latest('POST', '/notes/7/comments'), undefined)
+  h.page.commentBlur()
+  assert.equal(h.page.data.commentFocused, false)
+})
+
+test('游客取消评论登录后保持浏览，后续从点赞登录不会定位评论框', async () => {
+  const h = await boot()
+  h.identity(null)
+  h.page.onShow()
+  h.respond(h.latest(), note())
+  await flush()
+  h.page.loginToComment()
+  h.page.onHide()
+  h.page.onShow()
+  h.respond(h.latest(), note())
+  await flush()
+  assert.equal(h.page.data.commentLoggedIn, false)
+  await h.page.toggleLike()
+  await showB(h)
+  assert.equal(h.page.data.commentLoggedIn, true)
+  assert.equal(h.page.data.commentFocused, false)
+  assert.deepEqual(h.scrolls, [])
+})
+
+test('游客连续点击评论只打开一次登录页，打开失败后可以重试', async () => {
+  const h = await boot()
+  h.identity(null)
+  h.page.onShow()
+  h.respond(h.latest(), note())
+  await flush()
+  h.page.loginToComment()
+  h.page.loginToComment()
+  const requests = () => h.navigation.filter(item => item.login)
+  assert.equal(requests().length, 1)
+  requests()[0].fail()
+  assert.match(h.toasts.at(-1).title, /重试/)
+  h.page.loginToComment()
+  assert.equal(requests().length, 2)
+})
+
+test('评论输入时会话已过期，立即恢复登录入口并提示', async () => {
+  const h = await boot()
+  h.page.commentInput({ detail: { value: '当前账号的草稿' } })
+  const expired = h.session.get()
+  expired.expiresAt = '2000-01-01T00:00:00Z'
+  h.session.save(expired)
+  h.page.setData({ commentFocused: true })
+  h.page.commentInput({ detail: { value: '旧输入事件' } })
+  assert.equal(h.page.data.commentLoggedIn, false)
+  assert.equal(h.page.data.commentFocused, false)
+  assert.equal(h.page.data.commentText, '')
+  assert.match(h.toasts.at(-1).title, /登录已过期/)
+})
+
+test('关联景点显示当前公开名称，旧景点响应和下架名称不保留', async () => {
+  const h = await boot()
+  const first = h.page.refresh()
+  h.respond(h.latest(), { ...note(), scenicId: '42' })
+  await first
+  const old = h.latest('GET', '/spots/42')
+  assert.equal(old.header.Authorization, undefined)
+  const second = h.page.refresh()
+  h.respond(h.latest(), { ...note(), scenicId: '43' })
+  await second
+  h.respond(old, { name: '原关联景点' })
+  h.respond(h.latest('GET', '/spots/43'), { name: '三坊七巷' })
+  await flush()
+  assert.equal(h.page.data.scenicName, '三坊七巷')
+  const third = h.page.refresh()
+  h.respond(h.latest(), { ...note(), scenicId: '43' })
+  await third
+  h.respond(h.latest('GET', '/spots/43'), null, 404, 'NOT_FOUND')
+  await flush()
+  assert.equal(h.page.data.scenicName, '')
+  assert.equal(h.page.data.scenicUnavailable, true)
+  assert.ok(h.page.data.note)
 })
 test('评论空白及超500字符不发请求，重复发送受抑制', async () => {
   const h=await boot(),count=h.calls.length;h.page.commentInput({detail:{value:'   '}});await h.page.submitComment();h.page.commentInput({detail:{value:'字'.repeat(501)}});await h.page.submitComment();assert.equal(h.calls.length,count)

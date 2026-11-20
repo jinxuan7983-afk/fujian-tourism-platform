@@ -17,6 +17,17 @@ Component({
     attached() { this._alive = true; this._position = 0; this._recovered = false; this.load() },
     detached() { this._alive = false; this.release() }
   },
+  pageLifetimes: {
+    hide() {
+      if (!this._context) return
+      this.release()
+      this._position = 0
+      this.setData({
+        currentId: '', playing: false, recovering: false, currentTime: 0, duration: 0,
+        percent: 0, timeText: '0:00', durationText: '0:00', notice: ''
+      })
+    }
+  },
   methods: {
     async load() {
       if (!this.data.spotId) { this.setData({ loading: false, empty: true }); return }

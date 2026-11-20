@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-20",
+  "desktopTool": "WeChat DevTools 2.02.2609250",
+  "fixture": "Synthetic audio in isolated catalog",
+  "runId": "20261120T124802+0800-9cb844ca",
+  "beforeComponentSha256": "9cb37df610f9488d484714aa797567aa50a2d975e79851787a7907bf4034c1a5",
+  "afterComponentSha256": "341f2f90fa62c6a30482866716856d941ac7dabc91ffae8eb94580aa7c0564e2",
+  "nativeBefore": [
+    {
+      "phase": "before",
+      "from": "pages/spot/detail",
+      "playing": true,
+      "nativeSeconds": 3.672,
+      "paused": false,
+      "transcriptOpen": true
+    },
+    {
+      "phase": "hidden1",
+      "to": "pages/hotel/list",
+      "playing": true,
+      "nativeSeconds": 7.730666666666667,
+      "paused": false,
+      "mounted": true,
+      "oldContext": true
+    },
+    {
+      "phase": "hidden2",
+      "to": "pages/hotel/list",
+      "playing": true,
+      "nativeSeconds": 10.810666666666666,
+      "paused": false,
+      "mounted": true,
+      "oldContext": true
+    }
+  ],
+  "nativeAfter": [
+    {
+      "phase": "before",
+      "from": "pages/spot/detail",
+      "playing": true,
+      "nativeSeconds": 3.9013333333333335,
+      "paused": false,
+      "transcriptOpen": true
+    },
+    {
+      "phase": "hidden",
+      "to": "pages/hotel/list",
+      "playing": false,
+      "noContext": true,
+      "mounted": true,
+      "position": 0,
+      "transcriptOpen": true
+    },
+    {
+      "phase": "returned",
+      "path": "pages/spot/detail",
+      "playing": false,
+      "noContext": true,
+      "position": 0,
+      "transcriptOpen": true
+    },
+    {
+      "phase": "clicked",
+      "newContext": true,
+      "initialPosition": 0
+    },
+    {
+      "phase": "replayed",
+      "playing": true,
+      "nativeSeconds": 5.0213333333333345,
+      "paused": false
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "UX_讲解离页停止_返回详情_20261120.jpg",
+      "sha256": "c38bdd990d738f6da9c6012378a282b7307c105129f94c660b44eebfc9c34a00"
+    },
+    {
+      "name": "UX_讲解离页停止_主动重播_20261120.jpg",
+      "sha256": "1cc31749957000886ccfa27d2f39a354352613d2f098aff1208481e6fd3d0609"
+    }
+  ],
+  "isolatedCleanup": {
+    "Run": "20261120T124802+0800-9cb844ca",
+    "DemoStatus": "stopped",
+    "DemoPortsReleased": true,
+    "MainBackend": "UP"
+  },
+  "defaultClientCasesPassed": 432,
+  "offlineAndroidEvidenceCasesPassed": 12,
+  "androidStreamingPrecheck": {
+    "preflightSeekSeconds": 1176,
+    "naturalExpirySeekSeconds": 1140,
+    "bindingPredicateUnchanged": true
+  },
+  "physicalAndroidTested": false,
+  "strictNaturalRangeAccepted": false,
+  "mobileBackgroundAccepted": false
+}

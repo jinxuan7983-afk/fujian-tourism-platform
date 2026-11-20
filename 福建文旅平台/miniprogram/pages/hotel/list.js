@@ -65,7 +65,7 @@ Page({
   changeDate(field, value) {
     const dates = ranges.stayDateChange(field, value, this.data, booking.day())
     this.setData(dates)
-    if (!dates.dateNotice) return this.load(true)
+    if (dates.checkIn) return this.load(true)
   },
   quantityChanged(event) { const quantity = Number(event.currentTarget.dataset.value); if (!Number.isInteger(quantity) || quantity < 1 || quantity > 5) return; this.setData({ quantity }); this.load(true) },
   open(event) {

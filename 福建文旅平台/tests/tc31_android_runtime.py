@@ -6,10 +6,12 @@ Successful media bodies alone share one run-wide token bucket. No stale URLs,
 synthetic 401, deliberate connection cut, native callback or clock replacement.
 The existing desktop runner and its source files are not modified.
 """
+import argparse
 from collections import deque
 import hashlib
 import http.client
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -283,7 +285,7 @@ class AndroidStreamHandler(BASE_HANDLER):
                           uncertainPartialWriteMaxBytes=write_uncertain, errorType=error_type, **common)
 
 
-def prepare(instance, fixture):
+def prepare(instance, fixture, launcher_id=None):
     global BUDGET
     result = long.prepare(instance, fixture)
     rate = math.ceil(runtime.REPORT['media']['bytes'] / 1200 * 1.2)
@@ -291,7 +293,7 @@ def prepare(instance, fixture):
     runtime.REPORT.update(sourceFiles=SOURCES,
         androidEntrypointSha256=SOURCES[Path(__file__).relative_to(ROOT).as_posix()],
         longFixtureScope='Android explicit shared-bandwidth test; live unchanged backend signatures and media; not an automatic acceptance claim',
-        androidBandwidth=dict(phase=BUDGET.phase, rateBytesPerSecond=rate,
+        androidBandwidth=dict(phase=BUDGET.phase, runnerPid=os.getpid(), launcherId=launcher_id, rateBytesPerSecond=rate,
             burstBoundBytes=CHUNK_BYTES, rateFormula='ceil(encodedBytes/1200*1.2)',
             mode='fixed_per_run_shared_token_bucket', clock='monotonic_ns',
             listsAndErrorsShaped=False, nativeCallbacksModified=False,
@@ -312,8 +314,9 @@ def clone(*args):
     return value
 
 
-def main():
-    runtime.prepare_long, runtime.clone = prepare, clone
+def main(launcher_id=None):
+    runtime.prepare_long = lambda instance, fixture: prepare(instance, fixture, launcher_id)
+    runtime.clone = clone
     runtime.Handler, runtime.ThreadingHTTPServer = AndroidStreamHandler, DrainingServer
     runtime.main()
     bundle.require(all(bundle.sha(ROOT / p) == digest for p, digest in SOURCES.items()),
@@ -327,8 +330,13 @@ def main():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--launcher-id')
+    args = parser.parse_args()
+    if args.launcher_id is not None and not re.fullmatch(r'[0-9a-f]{32}', args.launcher_id):
+        parser.error('Invalid launcher id')
     try:
-        main()
+        main(args.launcher_id)
     except Exception as error:
         print('TC31 Android共享带宽隔离失败：' +
               (str(error) if isinstance(error, RuntimeError) else type(error).__name__), file=sys.stderr)

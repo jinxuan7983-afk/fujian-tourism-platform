@@ -1,1 +1,3 @@
 @import "../../styles/community.wxss";
+
+.empty-actions{max-width:560rpx;margin:26rpx auto 0}
