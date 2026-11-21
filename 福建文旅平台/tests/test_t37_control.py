@@ -1,0 +1,136 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+import t37_isolated as runner
+
+
+class Child:
+    def __init__(self):
+        self.returncode = None
+        self.terminations = 0
+
+    def poll(self):
+        return self.returncode
+
+    def terminate(self):
+        self.terminations += 1
+        self.returncode = 0
+
+    def wait(self, timeout):
+        return self.returncode
+
+
+class T37ControlTest(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.local = self.root / '.local'
+        self.local.mkdir()
+        (self.root / '验收记录').mkdir()
+        self.command = self.local / 't37-command.json'
+        self.ack = self.local / 't37-ack.json'
+        self.report = self.root / '验收记录' / ('T37_隔离环境_' + runner.STAMP + '.json')
+        patch = mock.patch.multiple(runner, ROOT=self.root, LOCAL=self.local,
+                                    REPORT={'runId': runner.RUN_ID}, PROCESSES=[], STREAMS=[])
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def put(self, action, ident, run_id=runner.RUN_ID):
+        if run_id is None:
+            runner.write_json(self.command, {'id': ident, 'action': action})
+        else:
+            runner.write_json(self.command, {'id': ident, 'action': action, 'runId': run_id})
+
+    def test_ignores_legacy_finish_wrong_run_and_invalid_commands(self):
+        examples = [
+            ('finish', 'historical-stop', None),
+            ('finish', 'previous', '0' * 32),
+            ('unrecognized', 'test', runner.RUN_ID),
+            ('finish', '', runner.RUN_ID),
+            ('finish', 12, runner.RUN_ID),
+        ]
+        for action, ident, run_id in examples:
+            with self.subTest(action=action, ident=ident, same_run=run_id == runner.RUN_ID):
+                self.put(action, ident, run_id)
+                self.assertIsNone(runner.read_control(self.command, runner.RUN_ID, set()))
+        self.command.write_text('{', encoding='utf-8')
+        self.assertIsNone(runner.read_control(self.command, runner.RUN_ID, set()))
+        self.command.write_text('[]', encoding='utf-8')
+        self.assertIsNone(runner.read_control(self.command, runner.RUN_ID, set()))
+        self.put('finish', 'current')
+        self.assertEqual(runner.read_control(self.command, runner.RUN_ID, set()), ('current', 'finish'))
+        self.assertIsNone(runner.read_control(self.command, runner.RUN_ID, {'current'}))
+
+    def test_processes_current_stop_start_and_finish_in_order(self):
+        first, second = Child(), Child()
+        motions = iter([('stop-backend', 'one', runner.RUN_ID),
+                        ('finish', 'one', runner.RUN_ID),
+                        ('start-backend', 'other', '0' * 32),
+                        ('start-backend', 'two', runner.RUN_ID),
+                        ('finish', 'three', runner.RUN_ID)])
+        receipts = []
+        self.put('finish', 'previous', None)
+
+        def update(_duration):
+            if self.ack.exists():
+                receipts.append(json.loads(self.ack.read_text(encoding='utf-8')))
+            self.put(*next(motions))
+
+        def restart(_label):
+            runner.BACKEND = second
+
+        with mock.patch.object(runner, 'BACKEND', first), mock.patch.object(runner.time, 'sleep', update):
+            with mock.patch.object(runner, 'start_backend', side_effect=restart) as start:
+                self.assertEqual(runner.watch_controls(Child(), Child()), 'three')
+                start.assert_called_once_with('backend-restart-2')
+        self.assertEqual(first.terminations, 1)
+        self.assertEqual(second.terminations, 0)
+        self.assertEqual(
+            {(item['runId'], item['id'], item['action'], item['backendRunning']) for item in receipts},
+            {(runner.RUN_ID, 'one', 'stop-backend', False), (runner.RUN_ID, 'two', 'start-backend', True)},
+        )
+
+    def test_startup_failure_returns_nonzero_and_runs_cleanup(self):
+        with mock.patch.object(runner, 'main', side_effect=RuntimeError('隔离服务提前退出')):
+            with mock.patch.object(runner, 'stop_owned', return_value=[]) as cleanup:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(runner.run(), 1)
+                cleanup.assert_called_once()
+        self.assertFalse(self.ack.exists())
+        result = json.loads(self.report.read_text(encoding='utf-8'))
+        self.assertFalse(result['complete'])
+        self.assertTrue(result['ownedProcessesStopped'])
+        self.assertEqual(result['failure'], '隔离服务提前退出')
+
+    def test_finish_acknowledges_only_after_clean_shutdown(self):
+        def cleanup():
+            self.assertFalse(self.ack.exists())
+            return []
+
+        with mock.patch.object(runner, 'main', return_value='finish-current'):
+            with mock.patch.object(runner, 'stop_owned', side_effect=cleanup):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(runner.run(), 0)
+        self.assertEqual(json.loads(self.ack.read_text(encoding='utf-8')),
+                         {'runId': runner.RUN_ID, 'id': 'finish-current', 'action': 'finish', 'backendRunning': False})
+        self.assertTrue(json.loads(self.report.read_text(encoding='utf-8'))['complete'])
+
+    def test_cleanup_failure_cannot_acknowledge_finish(self):
+        with mock.patch.object(runner, 'main', return_value='finish-current'):
+            with mock.patch.object(runner, 'stop_owned', return_value=['TimeoutExpired']):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(runner.run(), 1)
+        self.assertFalse(self.ack.exists())
+        result = json.loads(self.report.read_text(encoding='utf-8'))
+        self.assertFalse(result['complete'])
+        self.assertEqual(result['cleanupErrors'], ['TimeoutExpired'])
+
+
+if __name__ == '__main__':
+    unittest.main()

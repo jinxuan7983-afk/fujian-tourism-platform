@@ -50,14 +50,15 @@ function stayDateChange(field, value, selection, today) {
   return { ...dates, dateNotice: '' }
 }
 function stayQuoteView(quote, selection, money) {
-  const unknown = { available: false, amountText: '', roomTypeId: '', statusText: '报价暂不可用，进入详情重新查询' }
+  const unknown = { available: false, amountText: '', roomTypeId: '', status: null, statusText: '报价暂不可用，进入详情重新查询' }
   if (!quote || quote.checkIn !== selection.checkIn || quote.checkOut !== selection.checkOut || quote.quantity !== selection.quantity || quote.nightCount !== selection.nightCount) return unknown
   if (quote.status === 'AVAILABLE') {
     if (!validId(quote.roomTypeId) || !Number.isSafeInteger(quote.amountCents) || quote.amountCents < 0) return unknown
-    return { available: true, amountText: money(quote.amountCents), roomTypeId: quote.roomTypeId, statusText: '' }
+    return { available: true, amountText: money(quote.amountCents), roomTypeId: quote.roomTypeId, status: quote.status, statusText: '' }
   }
   const labels = { NO_ROOMS: '暂无可预订房型', CUTOFF: '所选入住日已过14:00预订截止', UNAVAILABLE: '所选日期或间数暂无可订房型' }
-  return Object.assign({}, unknown, { statusText: labels[quote.status] || unknown.statusText })
+  if (typeof quote.status !== 'string' || !Object.prototype.hasOwnProperty.call(labels, quote.status)) return unknown
+  return { ...unknown, status: quote.status, statusText: labels[quote.status] }
 }
 function bookingTarget(options) {
   const quantity = String(options.quantity || ''), count = nights(options.checkIn, options.checkOut)

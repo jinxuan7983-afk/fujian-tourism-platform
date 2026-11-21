@@ -1,10 +1,13 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
+const projectTools = require('./t37-project.cjs')
 
 function harness(platform = 'android') {
   let storage = { token: 'original-phone-session', profile: { id: '9' } }
   const calls = [], writes = []
+  const cfg = { schema: 't37_e2e', backendPort: 18087, dbPort: 43001, stamp: '20261120T181908Z', runId: 'a'.repeat(32) }
+  const runtime = { apiBase: projectTools.API_BASE }
   const mini = {
     async systemInfo() { calls.push('systemInfo'); return { platform, brand: 'test-brand', model: 'test-model', system: 'test-os', version: 'test-wechat', SDKVersion: 'test-sdk' } },
     async callWxMethod(method, key, value) {
@@ -14,8 +17,11 @@ function harness(platform = 'android') {
       if (method === 'removeStorageSync') storage = undefined
     },
     async reLaunch(route) { calls.push('reLaunch:' + route) },
-    async currentPage() { return { path: 'pages/t37-gateway/index' } },
-    async evaluate() { return 'http://127.0.0.1:18087/api/v1' },
+    async currentPage() { return { path: projectTools.GATEWAY } },
+    async evaluate(callback, ...args) {
+      calls.push('evaluate')
+      return vm.runInNewContext('(' + callback.toString() + ')(...args)', { args, getApp: () => ({ globalData: runtime }) })
+    },
     async disconnect() { calls.push('disconnect') }
   }
   const module = { exports: {} }
@@ -23,14 +29,15 @@ function harness(platform = 'android') {
     module, __dirname, __filename: path.join(__dirname, 't37_android.cjs'), Date, Set, Error,
     require(name) {
       if (name === 'node:fs') return {
-        readFileSync() { return JSON.stringify({ schema: 't37_e2e', backendPort: 18087, dbPort: 43001, stamp: 'test-only' }) },
         writeFileSync(file, value) { writes.push({ file, value }) }
       }
       if (name === 'miniprogram-automator') return { connect: async () => mini }
+      if (name === './t37-project.cjs') return { ...projectTools, loadRuntime: () => cfg }
       return require(name)
     }
   })
-  return { driver: module.exports, mini, calls, writes, replace: value => { storage = value }, current: () => storage }
+  runtime.t37Verification = { runId: cfg.runId, attemptId: module.exports.report.attemptId }
+  return { driver: module.exports, mini, runtime, calls, writes, replace: value => { storage = value }, current: () => storage }
 }
 
 test('模拟器不能进入真机测试，也不能读取或覆盖手机会话', async () => {
@@ -86,9 +93,67 @@ test('首次连接若不是gateway或指向正式后端则不读取会话', asyn
   const h = harness(); await h.driver.connect(); h.mini.currentPage = async () => ({ path: 'pages/index/index' })
   await assert.rejects(h.driver.beginDevice(), /无请求连接页/)
   assert.equal(h.calls.includes('getStorageSync'), false)
-  h.mini.currentPage = async () => ({ path: 'pages/t37-gateway/index' }); h.mini.evaluate = async () => 'http://127.0.0.1:8081/api/v1'
-  await assert.rejects(h.driver.beginDevice(), /不是本轮隔离后端/)
+  h.mini.currentPage = async () => ({ path: projectTools.GATEWAY })
+  h.runtime.apiBase = 'http://127.0.0.1:8081/api/v1'
+  await assert.rejects(h.driver.beginDevice())
   assert.equal(h.calls.includes('getStorageSync'), false)
+})
+
+for (const field of ['runId', 'attemptId']) {
+  test(`API地址相同但${field}不符时不读取会话`, async () => {
+    const h = harness(); await h.driver.connect()
+    h.runtime.t37Verification[field] = 'b'.repeat(32)
+    await assert.rejects(h.driver.beginDevice())
+    assert.equal(h.calls.includes('getStorageSync'), false)
+    assert.equal(h.driver.report.originalDebugSessionBackedUp, undefined)
+  })
+}
+
+test('首次备份后切换到同后端的另一尝试时不会读取或清除会话', async () => {
+  const h = harness(); await h.driver.connect(); await h.driver.beginDevice()
+  h.calls.length = 0
+  h.runtime.t37Verification.attemptId = 'b'.repeat(32)
+  await assert.rejects(h.driver.enterGuest())
+  assert.equal(h.calls.includes('getStorageSync'), false)
+  assert.equal(h.calls.includes('removeStorageSync'), false)
+  assert.equal(h.current().token, 'original-phone-session')
+})
+
+test('读到原会话后身份变化时重新核对并禁止删除', async () => {
+  const h = harness(); await h.driver.connect(); await h.driver.beginDevice()
+  const callWxMethod = h.mini.callWxMethod
+  h.mini.callWxMethod = async (...args) => {
+    const value = await callWxMethod(...args)
+    if (args[0] === 'getStorageSync') h.runtime.t37Verification.attemptId = 'b'.repeat(32)
+    return value
+  }
+  await assert.rejects(h.driver.enterGuest())
+  assert.equal(h.calls.includes('removeStorageSync'), false)
+  assert.equal(h.current().token, 'original-phone-session')
+})
+
+test('恢复时重进连接页后重新核对身份，其他尝试的会话保留', async () => {
+  const h = harness(); await h.driver.connect(); await h.driver.beginDevice(); await h.driver.enterGuest()
+  const before = h.calls.length
+  h.mini.reLaunch = async () => {
+    h.runtime.t37Verification.runId = 'b'.repeat(32)
+    h.replace({ token: 'other-attempt-session' })
+  }
+  await assert.rejects(h.driver.cleanup())
+  assert.equal(h.current().token, 'other-attempt-session')
+  const calls = h.calls.slice(before)
+  assert.ok(!calls.some(method => ['getStorageSync', 'setStorageSync', 'removeStorageSync'].includes(method)))
+  assert.equal(calls.at(-1), 'disconnect')
+  assert.equal(h.driver.report.cleanupStatus, 'PENDING_RESTORE')
+})
+
+test('空会话也生成私有备份并可完成恢复校验', async () => {
+  const h = harness(); h.replace(undefined); await h.driver.connect(); await h.driver.beginDevice()
+  const backup = h.writes.find(w => w.file.includes('android-original'))
+  assert.equal(backup?.value, 'null')
+  await h.driver.enterGuest(); await h.driver.cleanup()
+  assert.equal(h.current(), undefined)
+  assert.equal(h.driver.report.originalDebugSessionRestored, true)
 })
 
 test('恢复失败仍断开SDK，并保留待恢复状态', async () => {

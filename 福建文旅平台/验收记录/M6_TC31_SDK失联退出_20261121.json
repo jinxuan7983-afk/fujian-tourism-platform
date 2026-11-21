@@ -1,0 +1,10 @@
+{
+  "scope": "actual installed SDK, controlled loopback peer with no reply",
+  "method": "Tool.getInfo",
+  "requests": 1,
+  "driverExit": 1,
+  "timeSeconds": 30.593,
+  "failureCode": "TC31_SDK_DEADLINE",
+  "reportWritten": true,
+  "strictRangeScenarioPassed": false
+}

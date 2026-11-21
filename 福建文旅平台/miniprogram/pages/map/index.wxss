@@ -9,7 +9,7 @@
 .map-panel{padding:22rpx 28rpx 36rpx}.map-toolbar{display:flex;gap:12rpx;align-items:center}
 .tool-button{display:flex;align-items:center;justify-content:center;height:62rpx;background:#fffef8;border:1rpx solid #dce5d4!important;border-radius:30rpx;font-size:23rpx;color:#3d5d43}
 .tool-button.picking{color:#315f80;background:#e6eff5;border-color:#c5d8e6!important}.help-button{margin-left:auto!important;padding:0 4rpx!important;background:transparent;font-size:22rpx;color:#8d7956}
-.map-tip{font-size:22rpx;color:#87997a;line-height:1.7;margin:16rpx 4rpx 22rpx}.map-tip-active{background:#e5eef5;border-radius:12rpx;color:#376585;padding:16rpx 20rpx;margin-left:0;margin-right:0}
+.map-tip{font-size:24rpx;color:#506b47;line-height:1.7;margin:16rpx 4rpx 22rpx}.map-tip-active{background:#e5eef5;border-radius:12rpx;color:#376585;padding:16rpx 20rpx;margin-left:0;margin-right:0}
 .help-box{background:#fffef8;padding:22rpx;border:1rpx solid #e3e9da;border-radius:18rpx;font-size:23rpx;line-height:1.9;margin-bottom:22rpx;color:#5d7654}.help-box>view{margin-bottom:10rpx}.help-box text{color:#a58c5b;margin-right:14rpx}.help-note{font-size:21rpx;color:#8d9b80;padding-top:12rpx;border-top:1rpx solid #e6ebdf}
 .journey-card{background:#fffef8;border:1rpx solid #e0e7d7;border-radius:20rpx;padding:24rpx;margin-top:22rpx}.journey-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14rpx;font-size:28rpx;font-weight:600}.text-button{background:none;font-size:22rpx;color:#869775;padding:6rpx 0!important}
 .location-row{display:flex;align-items:center;gap:18rpx;padding:18rpx 0}.point-badge{width:42rpx;height:42rpx;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:22rpx;flex-shrink:0}.start-badge{color:#3d6f91;background:#e7eff5}.end-badge{color:#386046;background:#e8f0df}.location-value{display:flex;flex-direction:column;gap:6rpx;flex:1;min-width:0}.field-label{font-size:20rpx;color:#91a084}.field-value{font-size:25rpx;line-height:1.6;word-break:break-all;color:#35573c}.action{font-size:22rpx;color:#9b8052;flex-shrink:0;padding:12rpx 0 12rpx 10rpx}
@@ -30,3 +30,4 @@
 
 .origin-search{margin:0 0 18rpx 60rpx;padding:18rpx;background:#f2f5ed;border-radius:12rpx}.origin-scope{font-size:21rpx;color:#788c70;line-height:1.7}.origin-input{background:#fffef8;border-radius:10rpx;padding:12rpx;margin:10rpx 0;font-size:23rpx}.origin-results{max-height:300rpx}.origin-result{padding:16rpx 4rpx;border-bottom:1rpx solid #dfe7d8;font-size:23rpx;display:flex;justify-content:space-between;gap:12rpx}.origin-result text{color:#64845e;flex-shrink:0;font-size:21rpx}
 .route-travel-note{margin:0 0 16rpx;color:#745a33}
+.retained-target{color:#506b47}

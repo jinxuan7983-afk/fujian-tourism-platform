@@ -3,9 +3,11 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm')
 // Load only pure evidence helpers; never import/run the SDK driver or a phone.
 const source = fs.readFileSync(path.join(__dirname, 'tc31_android_ui.cjs'), 'utf8')
-const context = vm.createContext({ setTimeout, clearTimeout, rangeStart: value => {
+const context = vm.createContext({ setTimeout, clearTimeout, performance, sleep: ms => new Promise(resolve => setTimeout(resolve, ms)),
+  sdkTimeout: 30000, sdkDeadlineCode: 'TC31_SDK_DEADLINE', rangeStart: value => {
   const m = /^bytes=(\d+)-\d*$/.exec(value || ''); return m ? Number(m[1]) : null
 } })
+vm.runInContext(source.slice(source.indexOf('async function until('), source.indexOf('const mediaAll')), context)
 vm.runInContext(source.slice(source.indexOf('function contentGeometry('), source.indexOf('async function sample()')), context)
 vm.runInContext(source.slice(source.indexOf('function cleanupOwnership('), source.indexOf('async function leaveOwned(')), context)
 const total = 100000, target = { kind: 'androidStreamMediaRequest', requestId: 'target', method: 'GET',
@@ -92,6 +94,54 @@ test('有限deadline保留原始promise且不会重复发起操作', async () =>
   const original = new Promise(resolve => { called++; setTimeout(() => { finished = true; resolve() }, 40) })
   await assert.rejects(context.deadline(original, 5, 'probe'), /deadline/)
   assert.equal(called, 1); await original; assert.equal(finished, true)
+})
+test('单次真实状态读取卡住时不能超出轮询期限或重发', { timeout: 1000 }, async () => {
+  let reads = 0
+  const read = () => { reads++; return new Promise(() => {}) }
+  await assert.rejects(context.until(read, Boolean, 15), error => error.code === 'TC31_SDK_DEADLINE')
+  assert.equal(reads, 1)
+})
+test('轮询期限后才到达的可用样本不能通过', async () => {
+  let current = 0, accepted = false
+  context.performance = { now: () => current }
+  try {
+    await assert.rejects(context.until(() => { current = 100; return 'late value' }, () => { accepted = true; return true }, 50), /等待真实Android状态超时/)
+    assert.equal(accepted, false)
+  } finally { context.performance = performance }
+})
+
+test('Range 证据中的拖动时间标记以真正发出滑块事件为准', async () => {
+  const report = {}
+  const scope = { report, sdk: operation => operation, seekPercent: { B: 95 }, Date: { now: () => 123456 } }
+  vm.runInNewContext(source.slice(source.indexOf('async function seek('), source.indexOf('function cleanupOwnership(')), scope)
+  const sent = []
+  const slider = { trigger(name, options) { sent.push([name, options.value, report.seekIssuedAtEpoch]) } }
+  assert.equal(await scope.seek(slider, 'B'), 123.456)
+  assert.deepEqual(sent, [['change', 95, 123.456]])
+})
+
+test('SDK超时原件落盘且强制退出，有未确认操作时不重发离页命令', async () => {
+  const terminal = source.slice(source.indexOf('main().catch(error'))
+  const timeout = Object.assign(Error('official SDK deadline'), { code: 'TC31_SDK_DEADLINE' })
+  for (const scenario of ['connect', 'action', 'cleanup', 'disconnect']) {
+    const calls = [], report = { screenshots: [], screenshotFailures: [], complete: true }
+    const mini = scenario === 'connect' ? null : {
+      callWxMethod() { return 'fixture' },
+      disconnect() { calls.push('disconnect'); if (scenario === 'disconnect') return Promise.reject(timeout) }
+    }
+    await vm.runInNewContext(terminal, {
+      report, mini, verified: true, currentCase: 'B', sdkDeadlineCode: timeout.code,
+      async main() { if (['connect', 'action'].includes(scenario)) { report.complete = false; throw timeout } },
+      async leaveOwned() { calls.push('leave'); if (scenario === 'cleanup') throw timeout; return true },
+      fixtureFingerprint: '', fingerprint: () => '', cfg: { projects: { TC31: { storageKey: '' } } }, check: () => {},
+      sdk: operation => operation, safeError: error => ({ code: error.code, message: error.message }),
+      save() { calls.push('save') }, fs: { writeSync(fd, payload) { assert.equal(fd, 1); assert.equal(JSON.parse(payload).complete, false); calls.push('print') } },
+      path, output: 'report.json', process: { exit(code) { assert.equal(code, 1); calls.push('exit') } }
+    })
+    assert.deepEqual(calls.slice(-3), ['save', 'print', 'exit'], scenario)
+    if (scenario === 'action') assert.deepEqual(calls, ['disconnect', 'save', 'print', 'exit'])
+    if (scenario === 'disconnect') assert.equal(report.disconnectFailure?.code, timeout.code)
+  }
 })
 
 function boundCleanup(purpose = 'B', runId = 'isolated-run') {

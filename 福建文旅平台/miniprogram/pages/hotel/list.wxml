@@ -1,7 +1,7 @@
 <view class="booking-page hotel-list">
   <text class="eyebrow">A NIGHT IN FUJIAN</text><view class="booking-title">留宿山海之间</view>
   <view class="demo-banner">演示住宿 · 平台测试房价与房量，不产生真实入住凭证或扣款</view>
-  <view class="booking-card stay-search">
+  <view id="hotel-list-dates" class="booking-card stay-search">
     <view class="stay-search-title">先选入住日期，再看可订价格</view>
     <view class="stay-date-row">
       <picker mode="date" value="{{checkIn}}" start="{{minDate}}" end="{{maxDate}}" id="hotel-list-check-in" bindchange="checkInChanged"><view class="stay-field"><text class="field-label">入住</text><view>{{checkIn}} ⌄</view></view></picker>
@@ -13,7 +13,14 @@
   </view>
   <view class="hotel-search"><input value="{{keyword}}" maxlength="100" placeholder="搜索酒店名称" bindinput="keywordInput" bindconfirm="search" confirm-type="search"/><button bindtap="search">查询</button><picker range="{{cities}}" value="{{cityIndex}}" bindchange="selectCity"><view>{{cities[cityIndex]}} ⌄</view></picker></view>
   <view wx:if="{{scenicId}}" class="booking-notice">{{scenicName ? '与' + scenicName + '关联的住宿' : '当前仅查看该景点的关联住宿'}}<button class="booking-secondary" bindtap="allHotels">取消景点筛选</button></view>
-  <view wx:if="{{!loading && !error}}" class="hotel-result-count">{{activeKeyword ? '“' + activeKeyword + '” · ' : ''}}找到{{total}}家演示酒店</view>
+  <view wx:if="{{!loading && !error}}" class="hotel-result-count">
+    <view>{{activeKeyword ? '“' + activeKeyword + '” · ' : ''}}匹配 {{total}} 家演示酒店</view>
+    <view wx:if="{{items.length}}" class="hotel-availability-count">{{hasMore ? '已加载 ' + items.length + ' 家 · ' : ''}}当前可订 {{bookableCount}} 家<text wx:if="{{unknownQuoteCount}}"> · {{unknownQuoteCount}} 家报价待确认</text></view>
+  </view>
+  <view wx:if="{{!loading && !error && items.length && bookableCount === 0 && unknownQuoteCount === 0}}" class="hotel-no-rooms">
+    <text>{{hasMore ? '已加载的酒店所选日期暂无可订房型' : '所选日期和间数暂无可订房型'}}</text>
+    <button bindtap="adjustDates">调整日期</button>
+  </view>
   <view wx:for="{{items}}" wx:key="id" class="booking-card hotel-card" data-id="{{item.id}}" bindtap="open">
     <image wx:if="{{!item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" data-id="{{item.id}}" binderror="imageError"/>
     <view wx:else class="hotel-placeholder">留宿福建</view>

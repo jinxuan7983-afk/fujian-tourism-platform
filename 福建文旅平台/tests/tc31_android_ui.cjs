@@ -17,7 +17,10 @@ const report = { runId: cfg.runId, at: new Date().toISOString(), complete: false
 let mini, page, component, verified = false, owned = false, currentCase, fixtureFingerprint, configuredCases
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const fingerprint = value => sha(JSON.stringify(value) ?? 'undefined')
-const safeError = error => ({ type: error.name, message: String(error.message).replace(/(?:https?|wss?):\/\/\S+/g, '[private URL]') })
+const sdkDeadlineCode = 'TC31_SDK_DEADLINE'
+const sdkTimeout = 30000
+const safeError = error => ({ type: error.name, message: String(error.message).replace(/(?:https?|wss?):\/\/\S+/g, '[private URL]'),
+  ...(error.code === sdkDeadlineCode ? { code: error.code } : {}) })
 function save() { if (owned) atomicJson(output, report) }
 function check(name, passed, evidence) {
   report.checks.push({ name, passed: !!passed, ...(evidence === undefined ? {} : { evidence }) }); save()
@@ -30,8 +33,16 @@ async function trace() {
   }
 }
 async function until(read, accept, milliseconds = 60000) {
-  const deadline = Date.now() + milliseconds
-  while (Date.now() < deadline) { const value = await read(); if (accept(value)) return value; await sleep(250) }
+  const end = performance.now() + milliseconds
+  let remaining = milliseconds
+  while (remaining > 0) {
+    const value = await deadline(read(), Math.min(remaining, sdkTimeout), 'Android state read')
+    remaining = end - performance.now()
+    if (remaining <= 0) break
+    if (accept(value)) return value
+    await sleep(Math.min(250, remaining))
+    remaining = end - performance.now()
+  }
   throw Error('等待真实Android状态超时')
 }
 const mediaAll = (network, purpose) => network.events.filter(e => e.kind === 'androidStreamMediaRequest' && e.case === purpose)
@@ -133,11 +144,15 @@ function boundedTarget(s, purpose, target) {
 }
 async function deadline(promise, milliseconds, label) {
   let timer
-  try { return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(Error(label + ' deadline; original operation is not restarted')), milliseconds) })]) }
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(Error(label + ' deadline; original operation is not restarted'), { code: sdkDeadlineCode })), milliseconds)
+  })
+  try { return await Promise.race([promise, timeout]) }
   finally { clearTimeout(timer) }
 }
+const sdk = (operation, label) => deadline(operation, sdkTimeout, label)
 async function sample() {
-  const value = await mini.evaluate(() => {
+  const value = await sdk(mini.evaluate(() => {
     const m = getApp().globalData.__tc31Android
     if (!m) return null
     const c = m.component, x = m.context, native = {}
@@ -149,7 +164,7 @@ async function sample() {
       native, position: c._position, displayed: c.data.currentTime, playing: c.data.playing,
       recovered: c._recovered, recovering: c.data.recovering, notice: c.data.notice,
       events: m.events.slice(), eventCounts: { ...m.eventCounts } }
-  })
+  }), 'native audio sample')
   if (value) { report.samples.push(value); save() }
   return value
 }
@@ -164,7 +179,7 @@ async function observe(purpose, audioId) {
     const c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')
     return !!c?._context && String(c.data.currentId) === id
   }, String(audioId)), Boolean)
-  check('只附加被动原生观察器 ' + purpose, await mini.evaluate(({ purpose, audioId, runId }) => {
+  check('只附加被动原生观察器 ' + purpose, await sdk(mini.evaluate(({ purpose, audioId, runId }) => {
     const g = getApp().globalData, c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio'), x = c._context
     const o = g.__tc31AndroidOwnership
     if (!x || String(c.data.currentId) !== audioId || g.verificationRunId !== runId || !o || o.runId !== runId || o.case !== purpose || o.owner !== c) return false
@@ -181,14 +196,14 @@ async function observe(purpose, audioId) {
     x.onError(error => event('error', { errCode: error.errCode }))
     x.onTimeUpdate(() => { if (Date.now() - m.lastTime >= 10000) { m.lastTime = Date.now(); event('time', { currentTime: x.currentTime }) } })
     return true
-  }, { purpose, audioId: String(audioId), runId: cfg.runId }))
+  }, { purpose, audioId: String(audioId), runId: cfg.runId }), 'attach native audio observer'))
   currentCase = purpose
 }
 async function shot(label) {
   const filename = `M6_TC31_Android_${label}_${cfg.runId}.png`
   const temporary = path.join(cfg.privateDirectory, crypto.randomUUID() + '.png')
   try {
-    await mini.screenshot({ path: temporary })
+    await deadline(mini.screenshot({ path: temporary }), 15000, 'capture ' + label)
     const bytes = fs.readFileSync(temporary)
     fs.copyFileSync(temporary, path.join(root, '验收记录', filename), fs.constants.COPYFILE_EXCL)
     fs.unlinkSync(temporary)
@@ -201,15 +216,15 @@ async function shot(label) {
 }
 async function mount(purpose, cases) {
   const before = lists(await trace()).length
-  page = await mini.reLaunch('/pages/verification-audio/index')
+  page = await sdk(mini.reLaunch('/pages/verification-audio/index'), 'open isolated audio page')
   component = await until(() => page.$('#tc31-audio'), Boolean)
-  check('登记本次挂载组件所有权 ' + purpose, await mini.evaluate(({ purpose, runId }) => {
+  check('登记本次挂载组件所有权 ' + purpose, await sdk(mini.evaluate(({ purpose, runId }) => {
     const g = getApp().globalData, c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')
     if (!c || g.verificationRunId !== runId) return false
     g.__tc31AndroidCleanup = null; g.__tc31Android = null; g.__tc31AndroidOwner = c
     g.__tc31AndroidOwnership = { runId, case: purpose, owner: c, context: null, observerBound: false }
     return true
-  }, { purpose, runId: cfg.runId }))
+  }, { purpose, runId: cfg.runId }), 'register mounted audio component'))
   currentCase = purpose
   const data = await until(() => component.data(), d => !d.loading && d.audios?.length === 3)
   check('新挂载读取当轮三条真实20分钟音轨 ' + purpose, data.audios.every(a => a.durationSeconds === 1200)
@@ -223,9 +238,16 @@ async function mount(purpose, cases) {
   return { response, descriptor }
 }
 async function play(purpose, cases) {
-  await (await component.$$('.audio-head'))[['A', 'B', 'C'].indexOf(purpose)].tap()
+  const controls = await sdk(component.$$('.audio-head'), 'find audio play controls')
+  await sdk(controls[['A', 'B', 'C'].indexOf(purpose)].tap(), 'play audio ' + purpose)
   await observe(purpose, cases[purpose].audioId)
   return until(sample, s => healthy(s, purpose).native.currentTime > 2 && s.native.paused === false)
+}
+async function seek(slider, purpose) {
+  const issuedAt = Date.now() / 1000
+  if (purpose === 'B') report.seekIssuedAtEpoch = issuedAt
+  await sdk(slider.trigger('change', { value: seekPercent[purpose] }), 'seek audio ' + purpose)
+  return issuedAt
 }
 function cleanupOwnership(snapshot, ownership, observer, currentOwner, runId, purpose, allowUnobserved = false) {
   if (!snapshot || !ownership || !currentOwner || ownership.runId !== runId || ownership.case !== purpose
@@ -252,15 +274,15 @@ const readCleanupState = new Function('input', `
 async function leaveOwned({ failureCleanup = false } = {}) {
   const args = { runId: cfg.runId, purpose: currentCase, failureCleanup }
   const read = () => mini.evaluate(readCleanupState, args)
-  const current = await mini.currentPage()
+  const current = await sdk(mini.currentPage(), 'get cleanup page')
   if (current.path === 'pages/index/index') {
-    const stored = await read()
+    const stored = await sdk(read(), 'read cleanup snapshot')
     if (!stored.matching) {
       if (failureCleanup) { report.failureCleanup = { alreadyHome: true, acceptanceEvidence: false, ...stored }; save(); return false }
       check('已在首页仍须本轮同case同实例的离页快照', false, stored)
     }
   } else {
-    const captured = current.path === 'pages/verification-audio/index' && await mini.evaluate(input => {
+    const captured = current.path === 'pages/verification-audio/index' && await sdk(mini.evaluate(input => {
       const g = getApp().globalData, owner = g.__tc31AndroidOwner, o = g.__tc31AndroidOwnership, observer = g.__tc31Android
       if (g.verificationRunId !== input.runId || !owner || !o || o.owner !== owner || o.runId !== input.runId || o.case !== input.purpose
         || owner !== getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')) return false
@@ -278,14 +300,15 @@ async function leaveOwned({ failureCleanup = false } = {}) {
       g.__tc31AndroidCleanup = m
       if (m.context) m.context.onStop(() => { m.stops += 1 })
       return true
-    }, args)
+    }, args), 'capture cleanup ownership')
     if (!captured && failureCleanup) { report.failureCleanup = { acceptanceEvidence: false, reason: 'Current page/owner/context did not match; no blind navigation performed' }; save(); return false }
     check('收尾登记仍为本轮同case拥有的组件与context', captured)
-    await (await current.$('#leave-audio')).tap()
+    const leave = await sdk(current.$('#leave-audio'), 'find audio exit control')
+    await sdk(leave.tap(), 'leave audio page')
     await until(() => mini.currentPage(), p => p?.path === 'pages/index/index')
   }
   await until(read, s => s.matching && !s.alive && s.contextNull && s.nativeReadable && (!s.hadContext || s.paused))
-  await sleep(1500); const later = await read()
+  await sleep(1500); const later = await sdk(read(), 'verify final cleanup snapshot')
   report.cleanupSamples = report.cleanupSamples || []; report.cleanupSamples.push(later)
   const released = later.matching && !later.alive && later.contextNull && later.nativeReadable
     && (!later.hadContext || later.paused && later.currentTime === 0 && later.stops > 0)
@@ -307,31 +330,32 @@ async function main() {
     && n0.androidBandwidth.rateBytesPerSecond === Math.ceil(n0.media.bytes / 1200 * 1.2)
     && ['A', 'B', 'C'].every(k => cases[k]?.durationSeconds === 1200 && cases[k].fileBytes === n0.media.bytes))
   console.log(JSON.stringify({ phase: 'connecting-official-sdk', runId: cfg.runId, at: new Date().toISOString() }))
-  mini = await automator.connect({ wsEndpoint: 'ws://127.0.0.1:19449' })
+  mini = await sdk(automator.connect({ wsEndpoint: 'ws://127.0.0.1:19449' }), 'connect official SDK')
   const waitingSince = new Date().toISOString()
   let connectionPhase = 'checking-device-platform', info
   const heartbeat = setInterval(() => console.log(JSON.stringify({ phase: connectionPhase, runId: cfg.runId,
     waitingSince, at: new Date().toISOString() })), 15000)
   try {
-    info = await deadline(mini.systemInfo(), 30000, 'systemInfo')
+    info = await sdk(mini.systemInfo(), 'systemInfo')
     if (String(info.platform).toLowerCase() !== 'android') {
       connectionPhase = 'waiting-physical-android'
       console.log(JSON.stringify({ phase: connectionPhase, runId: cfg.runId, waitingSince, at: new Date().toISOString() }))
       await deadline(mini.remote(true), 120000, 'remote Android connection')
       connectionPhase = 'checking-connected-device-platform'
-      info = await deadline(mini.systemInfo(), 30000, 'systemInfo')
+      info = await sdk(mini.systemInfo(), 'systemInfo')
     }
   } finally { clearInterval(heartbeat) }
-  const actual = await mini.evaluate(() => ({ apiBase: getApp().globalData.apiBase, runId: getApp().globalData.verificationRunId }))
+  const actual = await sdk(mini.evaluate(() => ({ apiBase: getApp().globalData.apiBase, runId: getApp().globalData.verificationRunId })), 'verify Android fixture identity')
   check('实际Android平台API和编译运行号三门槛', String(info.platform).toLowerCase() === 'android'
     && actual.apiBase === 'http://127.0.0.1:18098/api/v1' && actual.runId === cfg.runId)
   verified = true
   report.device = Object.fromEntries(['platform', 'brand', 'model', 'system', 'version', 'SDKVersion'].map(k => [k, info[k]]))
   report.bandwidth = n0.androidBandwidth; save()
-  const gate = await mini.reLaunch('/pages/demo/index')
-  await (await gate.$('button[data-index="0"]')).tap()
+  const gate = await sdk(mini.reLaunch('/pages/demo/index'), 'open fixture identity page')
+  const chooseFixture = await sdk(gate.$('button[data-index="0"]'), 'find fixture identity control')
+  await sdk(chooseFixture.tap(), 'select isolated fixture identity')
   await until(() => mini.currentPage(), p => p?.path === 'pages/index/index')
-  const fixture = await mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey)
+  const fixture = await sdk(mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey), 'read isolated fixture session')
   check('仅本轮合成会话，没有冒充真实微信登录', fixture?.token === cfg.fixture.sessions[0].token)
   fixtureFingerprint = fingerprint(fixture)
 
@@ -349,8 +373,8 @@ async function main() {
     && aRequest?.signedPathSha256 === a.descriptor.signedPathSha256 && aRequest.requestAtEpoch < aRequest.expiresAtEpoch
     && recordedABytes + aUnrecordedAllowance < cases.A.fileBytes,
     { first: initialA.native, second: laterA.native, recordedABytes, aUnrecordedAllowance, aWallSeconds })
-  const aSeekIssuedAtEpoch = Date.now() / 1000
-  await (await component.$('slider')).trigger('change', { value: seekPercent.A })
+  const aSlider = await sdk(component.$('slider'), 'find audio slider A')
+  const aSeekIssuedAtEpoch = await seek(aSlider, 'A')
   const aFar = await until(sample, s => healthy(s, 'A') && boundedTarget(s, 'A', aTarget))
   const aFarWall = Date.now()
   await sleep(3500); const aFarLater = healthy(await sample(), 'A'), afterA = await trace()
@@ -385,32 +409,36 @@ async function main() {
     && contentGeometry(firstB, cases.B.fileBytes) !== null)
   await until(trace, n => n.events.some(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === firstB.requestId && e.handoffs.some(h => h.bytes > 0)))
   const wallStart = Date.now(), monotonicStart = process.hrtime.bigint(), baselineCounts = { ...started.eventCounts }
+  const naturalElapsed = () => Number(process.hrtime.bigint() - monotonicStart) / 1e9
   let previousNative = started.native.currentTime, previousElapsed = 0
   while (true) {
-    const s = healthy(await sample(), 'B'), elapsed = Number(process.hrtime.bigint() - monotonicStart) / 1e9
+    const remaining = (780 - naturalElapsed()) * 1000
+    if (remaining <= 0) throw Error('Android自然长播780秒内未达门槛')
+    const s = healthy(await deadline(sample(), remaining, 'natural Android audio sample'), 'B'), elapsed = naturalElapsed()
     if (s.native.paused || Math.abs(s.native.currentTime - started.native.currentTime - elapsed) > 5
       || s.native.currentTime - previousNative > elapsed - previousElapsed + 2
       || s.native.currentTime - previousNative < Math.max(0, (elapsed - previousElapsed) * .65 - 2)
       || ['pause', 'seeking', 'seeked', 'stop', 'ended', 'error'].some(k => (s.eventCounts[k] || 0) !== (baselineCounts[k] || 0))) throw Error('自然等待中的进度不连续或发生未授权跳转/暂停')
     previousNative = s.native.currentTime; previousElapsed = elapsed
     console.log(JSON.stringify({ phase: 'android-natural-wait', nativeSeconds: s.native.currentTime, elapsedSeconds: Math.round(elapsed), expiryInSeconds: Math.ceil(firstB.expiresAtEpoch - Date.now() / 1000) }))
-    if (s.native.currentTime > 603 && elapsed > 600 && Date.now() / 1000 > firstB.expiresAtEpoch + 2) break
     if (elapsed > 780) throw Error('Android自然长播780秒内未达门槛')
-    await sleep(10000)
+    if (s.native.currentTime > 603 && elapsed > 600 && Date.now() / 1000 > firstB.expiresAtEpoch + 2) break
+    await sleep(Math.min(10000, (780 - elapsed) * 1000))
   }
   const before = healthy(await sample(), 'B')
-  report.naturalWait = { wallStart, wallEnd: Date.now(), monotonicElapsedSeconds: Number(process.hrtime.bigint() - monotonicStart) / 1e9,
+  report.naturalWait = { wallStart, wallEnd: Date.now(), monotonicElapsedSeconds: naturalElapsed(),
     originalDescriptor: b.descriptor, firstRequest: firstB, initialNative: started.native, native: before.native }
   check('同一B实例原签名自然过期且未缓冲到19分钟', before.native.currentTime > 603 && report.naturalWait.monotonicElapsedSeconds > 600
     && Number.isFinite(before.native.buffered) && before.native.buffered >= before.native.currentTime && before.native.buffered < 1130
     && Date.now() / 1000 > b.descriptor.expiresAtEpoch)
   await shot('自然到期拖动前')
+  const bSlider = await sdk(component.$('slider'), 'find audio slider B')
   const immediatelyBeforeSeek = healthy(await sample(), 'B'), beforeNetwork = await trace()
-  const seekIssuedAtEpoch = Date.now() / 1000, beforeLists = lists(beforeNetwork).length, beforeBCount = media(beforeNetwork, 'B').length
+  const beforeLists = lists(beforeNetwork).length, beforeBCount = media(beforeNetwork, 'B').length
   check('截图之后仍未缓冲到目标，记录真实拖动发出时间', Number.isFinite(immediatelyBeforeSeek.native.buffered)
     && immediatelyBeforeSeek.native.buffered >= immediatelyBeforeSeek.native.currentTime && immediatelyBeforeSeek.native.buffered < 1130)
-  report.seekIssuedAtEpoch = seekIssuedAtEpoch; report.nativeBeforeSeek = immediatelyBeforeSeek.native; save()
-  await (await component.$('slider')).trigger('change', { value: seekPercent.B })
+  report.nativeBeforeSeek = immediatelyBeforeSeek.native
+  const seekIssuedAtEpoch = await seek(bSlider, 'B')
   const restored = await until(sample, s => boundedTarget(s, 'B', bTarget) && s.recovered && s.notice === '已恢复播放', 90000)
   const restoredAt = Date.now()
   await sleep(3500); const later = await sample(), after = await trace()
@@ -435,7 +463,7 @@ async function main() {
     && Math.abs(later.displayed - later.native.currentTime) <= 2 && later.events.some(e => e.type === 'error')
     && (later.eventCounts.seeked || 0) <= 32, { freshRequest: fresh, first: restored.native, second: later.native, eventCounts: later.eventCounts })
   await shot('自然过期Range恢复目标')
-  check('媒体401未清理本轮业务会话', fixtureFingerprint === fingerprint(await mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey)))
+  check('媒体401未清理本轮业务会话', fixtureFingerprint === fingerprint(await sdk(mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey), 'read isolated session after recovery')))
   await leaveOwned()
   await until(trace, n => !!requestEnd(n, fresh), 45000)
   const bDrained = await drainedEvidence(old), finalBProof = uncachedOffsetProof(bDrained, old)
@@ -452,16 +480,27 @@ main().catch(error => { report.failure = safeError(error) }).finally(async () =>
   if (mini) {
     try {
       if (verified && currentCase) {
-        const cleaned = await leaveOwned({ failureCleanup: !!report.failure })
-        if (!cleaned) { report.complete = false; report.strictRangeScenarioPassed = false }
-        check('结束时本轮合成会话保持', fixtureFingerprint === fingerprint(await mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey)))
+        if (report.failure?.code === sdkDeadlineCode) {
+          report.failureCleanup = { acceptanceEvidence: false, reason: 'SDK operation timed out with unknown result; no further page commands issued' }
+        } else {
+          const cleaned = await leaveOwned({ failureCleanup: !!report.failure })
+          if (!cleaned) { report.complete = false; report.strictRangeScenarioPassed = false }
+          check('结束时本轮合成会话保持', fixtureFingerprint === fingerprint(await sdk(mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey), 'read isolated session at cleanup')))
+        }
       }
     } catch (error) { report.finalizationFailure = safeError(error); report.complete = false; report.strictRangeScenarioPassed = false }
-    finally { try { await mini.disconnect(); report.sdkDisconnected = true } catch (error) { report.finalizationFailure = safeError(error); report.complete = false; report.strictRangeScenarioPassed = false } }
+    finally { try { await sdk(mini.disconnect(), 'disconnect SDK'); report.sdkDisconnected = true } catch (error) { report.disconnectFailure = safeError(error); report.complete = false; report.strictRangeScenarioPassed = false } }
   }
   report.visualEvidenceComplete = report.screenshots.length === 4 && report.screenshotFailures.length === 0
-  report.finishedAt = new Date().toISOString(); save()
-  console.log(JSON.stringify({ complete: report.complete, strictRangeScenarioPassed: report.strictRangeScenarioPassed,
-    backgroundAccepted: false, report: path.basename(output), failure: report.failure?.message }))
+  report.finishedAt = new Date().toISOString()
+  const summary = JSON.stringify({ complete: report.complete, strictRangeScenarioPassed: report.strictRangeScenarioPassed,
+    backgroundAccepted: false, report: path.basename(output), failure: (report.failure || report.finalizationFailure || report.disconnectFailure)?.message })
+  const timedOut = [report.failure, report.finalizationFailure, report.disconnectFailure].some(error => error?.code === sdkDeadlineCode)
+  if (timedOut) {
+    try { save(); fs.writeSync(1, summary + '\n') }
+    finally { process.exit(1) } // A pending handshake can own a live socket with no mini handle.
+    return
+  }
+  save(); console.log(summary)
   process.exitCode = report.complete ? 0 : 1
 })

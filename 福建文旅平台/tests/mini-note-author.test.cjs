@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const flush=()=>new Promise(r=>setImmediate(r))
 const own=(id='9',version=1,status='DRAFT')=>({id,version,status,title:'已保存标题',content:'这是一段用于作者流程测试的自撰正文，长度超过二十字。',scenicId:'',imageAssetIds:['11','12'],imageUrls:['/fixture/11','/fixture/12'],reviewReason:status==='HIDDEN'?'需要修改后重新审核':''})
-function harness(id='9'){
+function harness(id='9',previousRoute='pages/community/mine'){
   const clock={now:Date.now()};class ControlledDate extends Date{constructor(...args){super(...(args.length?args:[clock.now]))}static now(){return clock.now}}
   const storage=new Map(),calls=[],uploads=[],pickers=[],modals=[],writes=[],toasts=[],navigation=[],timers=new Map(),app={globalData:{apiBase:'http://fixture.invalid/api/v1',logoutVersion:0}};let nextTimer=0,definition
   const respond=(job,data,statusCode=200,code='OK')=>job.success({statusCode,data:{code,data,message:code==='OK'?'成功':'受控请求失败',requestId:'controlled-'+code,serverTime:new Date().toISOString()}})
@@ -9,11 +9,13 @@ function harness(id='9'){
   const actions=[],alerts=[];wx.showActionSheet=job=>actions.push(job);wx.enableAlertBeforeUnload=job=>alerts.push({enabled:true,message:job.message});wx.disableAlertBeforeUnload=()=>alerts.push({enabled:false});wx.navigateBack=()=>navigation.push('back')
   const modules={};function load(name){if(modules[name])return modules[name];const m={exports:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/utils',name+'.js'),'utf8'),{module:m,require:p=>p==='./wechat-login'?{getWechatCode(){throw Error('No real login in VM')}}:load(p.slice(2)),wx,getApp:()=>app,Date:ControlledDate});return modules[name]=m.exports}
   const session=load('session');function identity(role,nonce=role){if(!role)session.clear();else session.save({subjectType:'USER',token:'fixture-'+nonce,expiresAt:new Date(Date.now()+900000).toISOString(),profile:{id:role==='a'?'101':'102'}})}identity('a')
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/community/edit.js'),'utf8'),{Page:v=>{definition=v},require:p=>p==='../../utils/login-flow'?{open:target=>navigation.push('/fixture-login?returnTo='+target)}:load(p.split('/').at(-1)),wx,getApp:()=>app,getCurrentPages:()=>[{},{}],Date:ControlledDate,setTimeout:cb=>{const key=++nextTimer;timers.set(key,cb);return key},clearTimeout:key=>timers.delete(key)})
+  const pageStack=[{route:'pages/community/edit'}]
+  if(previousRoute)pageStack.unshift({route:previousRoute})
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/community/edit.js'),'utf8'),{Page:v=>{definition=v},require:p=>p==='../../utils/login-flow'?{open:target=>navigation.push('/fixture-login?returnTo='+target)}:load(p.split('/').at(-1)),wx,getApp:()=>app,getCurrentPages:()=>pageStack,Date:ControlledDate,setTimeout:cb=>{const key=++nextTimer;timers.set(key,cb);return key},clearTimeout:key=>timers.delete(key)})
   const page={...definition,options:id?{id}:{},data:structuredClone(definition.data),setData(values){writes.push(structuredClone(values));Object.assign(this.data,values)}};page.onLoad(page.options);page.onShow()
   return{page,session,calls,uploads,pickers,modals,writes,toasts,navigation,timers,app,respond,identity,actions,alerts,clock,runTimers(){const jobs=[...timers.values()];timers.clear();for(const cb of jobs)cb()},latest(method='PUT'){return calls.findLast(r=>r.method===method&&!r.url.includes('/spots?'))},confirm(value){modals.at(-1).success({confirm:value})},pick(files=[]){pickers.at(-1).success({tempFiles:files})},uploaded(id='13'){uploads.at(-1).success({statusCode:201,data:JSON.stringify({code:'OK',data:{id,previewUrl:'/fixture/'+id}})})}}
 }
-async function boot(status='DRAFT'){const h=harness();await flush();h.respond(h.latest('GET'),own('9',1,status));await flush();return h}
+async function boot(status='DRAFT',previousRoute){const h=harness('9',previousRoute);await flush();h.respond(h.latest('GET'),own('9',1,status));await flush();return h}
 const title=(h,v)=>h.page.titleInput({detail:{value:v}}),content=(h,v)=>h.page.contentInput({detail:{value:v}})
 const saved=(h,v=2,status='DRAFT')=>h.respond(h.latest(),own('9',v,status))
 
@@ -48,6 +50,28 @@ test('初次读取失败后连续重试只发一轮GET，不留迟到读取覆�
 test('原生退页提醒在有新稿时启用，保存完成或卸载后解除',async()=>{const h=await boot();title(h,'需要保护的新稿');assert.equal(h.alerts.at(-1).enabled,true);const p=h.page.save();saved(h);await p;assert.equal(h.alerts.at(-1).enabled,false);title(h,'再次修改');h.page.onUnload();assert.equal(h.alerts.at(-1).enabled,false)})
 test('已发布游记保存前必须确认，取消不撤公开也不丢输入',async()=>{const h=await boot('PUBLISHED');title(h,'准备撤公开的修改');let p=h.page.save();assert.equal(h.modals.length,1);assert.match(h.modals[0].content,/暂不公开/);assert.equal(h.calls.filter(x=>x.method==='PUT').length,0);h.confirm(false);await p;assert.equal(h.page.data.title,'准备撤公开的修改');assert.equal(h.page.data.dirty,true);assert.equal(h.page.data.published,true);p=h.page.save();h.confirm(true);await flush();saved(h);await p;assert.equal(h.page.data.published,false);assert.equal(h.page.data.status,'DRAFT')})
 test('已发布游记提交前也确认，取消不产生PUT或POST',async()=>{const h=await boot('PUBLISHED');const p=h.page.submit();assert.equal(h.modals.length,1);h.confirm(false);await p;assert.equal(h.calls.filter(x=>['PUT','POST'].includes(x.method)).length,0)})
+test('返回我的游记优先使用上一页列表，社区入口和直接进入均跳转到本人列表', async () => {
+  for (const [previousRoute, destination] of [
+    ['pages/community/mine', 'back'],
+    ['pages/community/list', '/pages/community/mine'],
+    [null, '/pages/community/mine']
+  ]) {
+    const h = await boot('DRAFT', previousRoute)
+    await h.page.back()
+    assert.deepEqual(h.navigation, [destination])
+    assert.equal(h.actions.length, 0)
+  }
+})
+test('从社区进入的未保存草稿需确认，放弃修改后进入我的游记', async () => {
+  const h = await boot('DRAFT', 'pages/community/list')
+  title(h, '未保存的草稿')
+  const leaving = h.page.back()
+  assert.equal(h.navigation.length, 0)
+  h.actions.at(-1).success({ tapIndex: 1 })
+  await leaving
+  assert.deepEqual(h.navigation, ['/pages/community/mine'])
+  assert.equal(h.alerts.at(-1).enabled, false)
+})
 test('离开菜单可继续编辑或放弃，继续编辑不丢未保存内容',async()=>{const h=await boot();title(h,'继续编辑保留');let p=h.page.back();assert.deepEqual(Array.from(h.actions[0].itemList),['保存草稿并离开','放弃修改并离开','继续编辑']);h.actions.at(-1).success({tapIndex:2});await p;assert.equal(h.navigation.length,0);assert.equal(h.page.data.title,'继续编辑保留');p=h.page.back();h.actions.at(-1).success({tapIndex:1});await p;assert.equal(h.navigation.at(-1),'back');assert.equal(h.alerts.at(-1).enabled,false)})
 test('保存并离开只在保存成功且无后续新输入时返回',async()=>{const h=await boot();title(h,'保存后离开');const p=h.page.back();h.actions.at(-1).success({tapIndex:0});await flush();saved(h);await p;assert.equal(h.navigation.at(-1),'back');assert.equal(h.page.data.dirty,false)})
 test('保存并离开期间输入新稿，保存旧快照后仍留在本页',async()=>{const h=await boot();title(h,'发送旧稿');const p=h.page.back();h.actions.at(-1).success({tapIndex:0});await flush();title(h,'后来新稿');saved(h);await p;assert.equal(h.navigation.length,0);assert.equal(h.page.data.title,'后来新稿');assert.equal(h.page.data.dirty,true)})

@@ -1,0 +1,92 @@
+{
+  "scope": "desktop progressive-playback prerequisite, DevTools 3.17.6; no physical or strict TC31 result",
+  "runId": "20261121T151639+0800-917acde6",
+  "deliveryBaseline": "5eb46dd59946c8c546134b87355ec146a52a2d15",
+  "platform": "devtools",
+  "SDKVersion": "3.17.6",
+  "media": {
+    "durationSeconds": 1200,
+    "bytes": 14400576,
+    "frames": 50002,
+    "sampleRateHz": 24000,
+    "bitsPerSecond": 96000,
+    "channels": 1,
+    "singleEncode": true,
+    "fullDecodePassed": true,
+    "format": "audio/mpeg",
+    "sourceSha256": "d7daeb0f0b939843858aea9454e84bab3a666d9df74177aa3fd0c10b2f0ca40e",
+    "encodedSha256": "43df3e9495d8031554348cfd6baf8e5ea72fe859d9e84a355d44c6a48eeada01",
+    "ffmpegSha256": "8bc19d4e2a4c30873ec1eb847a5fbbdf8feaf333c6a323795b4784a3d46ffc3e"
+  },
+  "originalComponentGitBlobsVerified": true,
+  "caseResults": {
+    "FAST": {
+      "capBytesPerSecond": 10000000,
+      "observedSamples": 72,
+      "requests": 1,
+      "confirmedSocketBytes": [
+        14400576
+      ],
+      "completeBodySeconds": 27.562,
+      "nativeSecondsAtFirstProgress": 2.069333333333333,
+      "nativeSecondsAtLastSample": 4.9786666666666655,
+      "nativePlayAfterFirstCompleteBodyMs": 1641,
+      "progressBeforeComplete": false,
+      "allSamplesAtZero": false,
+      "nativeErrorAfterFirstGetSeconds": null,
+      "remainingSignatureSecondsAtError": null
+    },
+    "SHAPED": {
+      "capBytesPerSecond": 14401,
+      "observedSamples": 135,
+      "requests": 2,
+      "confirmedSocketBytes": [
+        860160,
+        843776
+      ],
+      "completeBodySeconds": null,
+      "nativeSecondsAtFirstProgress": null,
+      "nativeSecondsAtLastSample": 0,
+      "nativePlayAfterFirstCompleteBodyMs": null,
+      "progressBeforeComplete": false,
+      "allSamplesAtZero": true,
+      "nativeErrorAfterFirstGetSeconds": 60.001,
+      "remainingSignatureSecondsAtError": 536.726
+    },
+    "BOUNDED": {
+      "capBytesPerSecond": 393216,
+      "observedSamples": 136,
+      "requests": 1,
+      "confirmedSocketBytes": [
+        14400576
+      ],
+      "completeBodySeconds": 55.828,
+      "nativeSecondsAtFirstProgress": 2.1706666666666763,
+      "nativeSecondsAtLastSample": 5.0800000000000125,
+      "nativePlayAfterFirstCompleteBodyMs": 1618,
+      "progressBeforeComplete": false,
+      "allSamplesAtZero": false,
+      "nativeErrorAfterFirstGetSeconds": null,
+      "remainingSignatureSecondsAtError": null
+    }
+  },
+  "totalMediaGet200": 4,
+  "mediaRangeRequests": 0,
+  "strictNaturalExpiryStarted": false,
+  "proxyStopped": true,
+  "demoStopped": true,
+  "portsReleased": [
+    18095,
+    15179,
+    18098,
+    19427,
+    2603
+  ],
+  "adbDeviceCount": 0,
+  "evidenceHashes": {
+    "probe.py": "27b118b1ee26925bdbb062b9d9cb344321c2f7f10c68079a799e1743d3be6f5f",
+    "desktop-driver.cjs": "43d6b44f3dee0960bee633c02912b68955dbbe3c116d9da7c7417275b60b707a",
+    "native-report.json": "94352a91d16a348fcff0233eb41fb376f1034b1914945128e7053a14f11bba59",
+    "network.json": "6398fb68e023165e409e528dbe32f27bd6a870efaa2d5c8e01ba8cb4535d477b"
+  }
+}

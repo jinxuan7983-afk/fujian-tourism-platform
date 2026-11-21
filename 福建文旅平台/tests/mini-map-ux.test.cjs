@@ -92,6 +92,7 @@ async function ready() {
   return h
 }
 function chooseEndpoints(page, target = '102') {
+  page.startPickOrigin()
   page.pickOrigin(tap(origin))
   page.pickSpot({ currentTarget: { dataset: { id: target } } })
 }
@@ -140,12 +141,12 @@ function nextStepText(page) {
 
 test('导览根据景点带入的终点和出发点状态提示下一步', async () => {
   const h = await ready()
-  assert.match(nextStepText(h.page), /选择出发点和目的地/)
+  assert.match(nextStepText(h.page), /地图选起点.*目的地/)
 
   h.app.globalData.mapTargetId = '102'
   h.page.onShow()
   assert.equal(h.page.data.target.id, '102')
-  assert.equal(nextStepText(h.page), '已选福州西湖公园为终点，请选择出发点')
+  assert.match(nextStepText(h.page), /已选福州西湖公园为终点.*地图选起点/)
 
   h.page.startPickOrigin()
   assert.match(nextStepText(h.page), /点地图空白处或景点标记/)
@@ -330,7 +331,30 @@ test('空或无效坐标不调用原生适配，单个有效坐标保持居中�
   assert.equal(h.page.data.scale, 14)
 })
 
-test('首次地图选点后普通点击保留路线，重选起点需明确进入并支持取消', async () => {
+test('还未选起点、取消选点或清除起点后，轻点地图空白处保留当前浏览状态', async () => {
+  const h = await ready()
+  const assertBrowseTap = () => {
+    const data = plain(h.page.data), fitCount = h.nativeFitCalls.length
+    assert.equal(data.origin, null)
+    assert.equal(data.pickingOrigin, false)
+    h.page.pickOrigin(tap(origin))
+    h.runTicks()
+    assert.deepEqual(plain(h.page.data), data)
+    assert.equal(h.nativeFitCalls.length, fitCount)
+  }
+
+  assertBrowseTap()
+  h.page.startPickOrigin()
+  h.page.cancelPickOrigin()
+  assertBrowseTap()
+  chooseEndpoints(h.page)
+  h.page.clearOrigin()
+  h.runTicks()
+  assert.equal(h.page.data.target.id, '102')
+  assertBrowseTap()
+})
+
+test('显式选点后普通点击保留路线，重新进入选点模式可取消或更新起点', async () => {
   const h = await ready()
   assert.equal(h.page.data.pickingOrigin, false)
   chooseEndpoints(h.page)
@@ -550,23 +574,54 @@ test('路线步骤默认预览三条，展开收起不请求并在路线改变�
   assert.equal(h.requests.length, requestCount)
 })
 
-test('切换城市立即撤销旧目标和景点列表，加载期间不能误规划旧目标', async () => {
+test('切换城市时只更换候选，原终点与已经生成的路线仍然可用', async () => {
   const h = await ready()
   chooseEndpoints(h.page)
+  await h.page.plan()
+  const completed = h.page.data.route, target = h.page.data.target
   let release
   h.respond(() => new Promise(resolve => { release = resolve }))
-  h.page.changeCity({ detail: { value: 2 } })
-  assert.equal(h.page.data.target, null)
+  const loading = h.page.changeCity({ detail: { value: 2 } })
+  assert.equal(h.page.data.target, target)
   assert.equal(h.page.data.spots.length, 0)
   assert.equal(h.page.data.visibleSpots.length, 0)
-  assert.ok(h.page.data.markers.every(marker => Number(marker.id) === 0))
+  assert.deepEqual(Array.from(h.page.data.markers, marker => marker.id), [102, 0])
   assert.equal(h.page.data.loading, true)
   const routeRequests = h.requests.filter(url => url.startsWith('/routes')).length
   await h.page.plan()
   assert.equal(h.requests.filter(url => url.startsWith('/routes')).length, routeRequests)
-  release({ items: [] }); await flush()
-  assert.equal(h.page.data.target, null)
+  release({ items: [spots[0]] }); await loading
+  assert.equal(h.page.data.target, target)
+  assert.equal(h.page.data.route, completed)
+  assert.equal(h.page.data.polyline.length, 1)
+  assert.deepEqual(plain(h.page.data.origin), origin)
+  assert.equal(h.page.data.targetOutsideList, true)
+  assert.deepEqual(Array.from(h.page.data.visibleSpots, item => item.id), ['101'])
+  assert.equal(h.page.data.markers.find(marker => marker.id === 102).callout.content, '终点 · 福州西湖公园')
   assert.equal(h.page.data.loading, false)
+
+  h.respond(async () => ({ items: [spots[1]] }))
+  await h.page.changeCity({ detail: { value: 1 } })
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(h.page.data.route, completed)
+  assert.equal(h.page.data.targetOutsideList, false)
+  assert.equal(h.page.data.markers.filter(marker => marker.id === 102).length, 1)
+})
+
+test('全省列表截断时保留已选终点，完整列表确认其不可用后才清除', async () => {
+  const h = await ready()
+  chooseEndpoints(h.page)
+  await h.page.plan()
+  const completed = h.page.data.route
+  h.respond(async () => ({ items: [spots[0]], truncated: true }))
+  await h.page.retry()
+  assert.equal(h.page.data.target.id, '102')
+  assert.equal(h.page.data.route, completed)
+  h.respond(async () => ({ items: [spots[0]], truncated: false }))
+  await h.page.retry()
+  assert.equal(h.page.data.target, null)
+  assert.equal(h.page.data.route, null)
+  assert.match(h.page.data.routeError, /原终点暂不可用/)
 })
 
 test('同城重新加载期间禁止规划，失败保留目标与已有路线供重试', async () => {

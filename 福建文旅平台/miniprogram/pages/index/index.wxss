@@ -9,3 +9,5 @@
 .search-result-actions{display:flex;flex-wrap:wrap;gap:12rpx;margin-top:14rpx}
 .search-result-actions button{width:auto;margin:0;padding:0 20rpx;min-height:56rpx;line-height:1.4;font-size:22rpx;color:#235c43;background:#fffef8;display:flex;align-items:center;justify-content:center}
 .search-result-actions .edit-keyword{color:#faf9ea;background:#235c43}
+.result-meta{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
+.reset-filters{margin:0;padding:8rpx 12rpx;min-height:52rpx;display:flex;align-items:center;font-size:22rpx;line-height:1.4;color:#235c43;background:#e7eee1;border-radius:8rpx}

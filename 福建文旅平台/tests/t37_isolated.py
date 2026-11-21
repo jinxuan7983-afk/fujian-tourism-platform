@@ -23,7 +23,8 @@ MYSQL=Path('D:/Program Files/MySQL/MySQL Server 26.7/bin')
 JAVA=Path('D:/Program Files/Java/jdk-21.0.12/bin/java.exe')
 NODE=Path('D:/Program Files/nodejs/node.exe')
 STAMP=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-RUNTIME=Path(os.environ['TEMP'])/'FujianTourismDev'/('t37-'+STAMP+'-'+uuid.uuid4().hex[:8])
+RUN_ID=uuid.uuid4().hex
+RUNTIME=Path(os.environ['TEMP'])/'FujianTourismDev'/('t37-'+STAMP+'-'+RUN_ID[:8])
 PASSWORD=secrets.token_hex(24)
 ADMIN_PASSWORD='E2eOnlyAa12_'+secrets.token_hex(12)
 PORT=0
@@ -31,7 +32,7 @@ PROCESSES=[]
 STREAMS=[]
 BACKEND=None
 ENV=None
-REPORT=dict(at=dt.datetime.now().astimezone().isoformat(),scope='isolated E2E, no business writes to main3307/8081',checks=[])
+REPORT=dict(runId=RUN_ID,at=dt.datetime.now().astimezone().isoformat(),scope='isolated E2E, no business writes to main3307/8081',checks=[])
 
 
 def check(name,ok,evidence=None):
@@ -90,6 +91,56 @@ def start_backend(label):
     wait_http('http://127.0.0.1:18087/actuator/health',BACKEND)
 
 
+def write_json(path, value):
+    temporary = path.with_name('.' + path.name + '.' + RUN_ID + '.tmp')
+    try:
+        temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def read_control(path, run_id, seen):
+    try:
+        command = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(command, dict) or command.get('runId') != run_id:
+        return None
+    ident = command.get('id')
+    action = command.get('action')
+    if not isinstance(ident, str) or not ident.strip() or ident in seen:
+        return None
+    if action not in ('stop-backend', 'start-backend', 'finish'):
+        return None
+    return ident, action
+
+
+def acknowledge(ident, action, backend_running):
+    write_json(LOCAL / 't37-ack.json', dict(runId=RUN_ID, id=ident, action=action, backendRunning=backend_running))
+
+
+def watch_controls(mysql, vite):
+    command_path = LOCAL / 't37-command.json'
+    seen = set()
+    while True:
+        if mysql.poll() is not None or vite.poll() is not None:
+            raise RuntimeError('隔离基础进程提前退出')
+        command = read_control(command_path, RUN_ID, seen)
+        if command:
+            ident, action = command
+            seen.add(ident)
+            if action == 'finish':
+                return ident
+            if action == 'stop-backend' and BACKEND.poll() is None:
+                BACKEND.terminate()
+                BACKEND.wait(timeout=20)
+            elif action == 'start-backend' and BACKEND.poll() is not None:
+                start_backend('backend-restart-' + str(len(seen)))
+            acknowledge(ident, action, BACKEND.poll() is None)
+        time.sleep(.3)
+
+
 def main():
     global PORT,ENV
     RUNTIME.mkdir(parents=True)
@@ -115,26 +166,11 @@ def main():
     fixture=prepare()
     vite=launch([str(NODE),str(ROOT/'admin/node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','15175','--strictPort'],'admin',ENV,ROOT/'admin')
     wait_http('http://127.0.0.1:15175/',vite)
-    fixture.update(stamp=STAMP,runtime=str(RUNTIME),schema='t37_e2e',dbPort=PORT,dbPassword=PASSWORD,adminUser='admin',adminPassword=ADMIN_PASSWORD,backendPort=18087,adminPort=15175)
-    (LOCAL/'t37-runtime.json').write_text(json.dumps(fixture,ensure_ascii=False,indent=2),encoding='utf-8')
+    fixture.update(runId=RUN_ID,stamp=STAMP,runtime=str(RUNTIME),schema='t37_e2e',dbPort=PORT,dbPassword=PASSWORD,adminUser='admin',adminPassword=ADMIN_PASSWORD,backendPort=18087,adminPort=15175)
+    write_json(LOCAL/'t37-runtime.json', fixture)
     REPORT.update(ready=True,runtime=str(RUNTIME),jarSha256=hashlib.sha256((ROOT/'backend/target/tourism-0.1.0.jar').read_bytes()).hexdigest())
-    print(json.dumps(dict(ready=True,backend=18087,admin=15175,report='T37_隔离环境_'+STAMP+'.json'),ensure_ascii=False),flush=True)
-    seen=set()
-    while True:
-        command_path=LOCAL/'t37-command.json'
-        if command_path.exists():
-            try:command=json.loads(command_path.read_text(encoding='utf-8'))
-            except ValueError:time.sleep(.2);continue
-            ident=command.get('id')
-            if ident and ident not in seen:
-                seen.add(ident);action=command.get('action')
-                if action=='stop-backend' and BACKEND.poll() is None:BACKEND.terminate();BACKEND.wait(timeout=20)
-                elif action=='start-backend' and BACKEND.poll() is not None:start_backend('backend-restart-'+str(len(seen)))
-                elif action=='finish':REPORT['complete']=True;break
-                elif action not in ['stop-backend','start-backend']:raise RuntimeError('未知控制动作')
-                (LOCAL/'t37-ack.json').write_text(json.dumps(dict(id=ident,action=action,backendRunning=BACKEND.poll() is None)),encoding='utf-8')
-        if mysql.poll() is not None or vite.poll() is not None:raise RuntimeError('隔离基础进程提前退出')
-        time.sleep(.3)
+    print(json.dumps(dict(ready=True,runId=RUN_ID,backend=18087,admin=15175,report='T37_隔离环境_'+STAMP+'.json'),ensure_ascii=False),flush=True)
+    return watch_controls(mysql, vite)
 
 
 def prepare():
@@ -169,17 +205,65 @@ def prepare():
     return dict(spotId=spot['id'],hiddenSpotId=hidden['id'],ticketId=ticket['id'],hotelId=hotel['id'],roomId=room['id'],articleId=article['id'],activityId=activity['id'],date=day.isoformat(),checkOut=(day+dt.timedelta(days=2)).isoformat(),sessions=sessions)
 
 
-if __name__=='__main__':
-    try:main()
-    except Exception as error:REPORT['failure']=str(error)[:200]
+def stop_owned():
+    errors = []
+    for child in reversed(PROCESSES[1:]):
+        try:
+            if child.poll() is None:
+                child.terminate()
+                child.wait(timeout=20)
+        except (OSError, subprocess.SubprocessError) as error:
+            errors.append(type(error).__name__)
+    if PROCESSES and PROCESSES[0].poll() is None:
+        mysql = PROCESSES[0]
+        env = os.environ.copy()
+        env['MYSQL_PWD'] = PASSWORD
+        try:
+            subprocess.run([str(MYSQL/'mysqladmin.exe'),'--no-defaults','--protocol=TCP',
+                            '-h127.0.0.1',f'--port={PORT}','-uroot','shutdown'],
+                           env=env, capture_output=True, timeout=25,
+                           creationflags=subprocess.CREATE_NO_WINDOW, check=True)
+            mysql.wait(timeout=25)
+        except (OSError, subprocess.SubprocessError) as error:
+            errors.append(type(error).__name__)
+            if mysql.poll() is None:
+                try:
+                    mysql.terminate()
+                    mysql.wait(timeout=10)
+                except (OSError, subprocess.SubprocessError) as fallback_error:
+                    errors.append(type(fallback_error).__name__)
+    for stream in STREAMS:
+        try:
+            stream.close()
+        except OSError as error:
+            errors.append(type(error).__name__)
+    return errors
+
+
+def run():
+    finish_id = None
+    try:
+        finish_id = main()
+    except Exception as error:
+        REPORT['failure'] = str(error)[:200] if isinstance(error, RuntimeError) else type(error).__name__
+    except KeyboardInterrupt:
+        REPORT['failure'] = '隔离验收启动器被中断'
     finally:
-        for child in reversed(PROCESSES[1:]):
-            if child.poll() is None:child.terminate();child.wait(timeout=20)
-        if PROCESSES and PROCESSES[0].poll() is None:
-            env=os.environ.copy();env['MYSQL_PWD']=PASSWORD
-            subprocess.run([str(MYSQL/'mysqladmin.exe'),'--no-defaults','--protocol=TCP','-h127.0.0.1',f'--port={PORT}','-uroot','shutdown'],env=env,capture_output=True,timeout=25,creationflags=subprocess.CREATE_NO_WINDOW)
-            PROCESSES[0].wait(timeout=25)
-        for stream in STREAMS:stream.close()
-        REPORT['ownedProcessesStopped']=all(p.poll() is not None for p in PROCESSES)
-        target=ROOT/'验收记录'/('T37_隔离环境_'+STAMP+'.json');target.write_text(json.dumps(REPORT,ensure_ascii=False,indent=2),encoding='utf-8')
-        print(json.dumps(dict(complete=REPORT.get('complete',False),failure=REPORT.get('failure'),report=target.name),ensure_ascii=False),flush=True)
+        cleanup_errors = stop_owned()
+        if cleanup_errors:
+            REPORT['cleanupErrors'] = cleanup_errors
+        REPORT['ownedProcessesStopped'] = all(p.poll() is not None for p in PROCESSES)
+        REPORT['complete'] = bool(finish_id and not cleanup_errors and REPORT['ownedProcessesStopped'])
+        if REPORT['complete']:
+            try:
+                acknowledge(finish_id, 'finish', False)
+            except OSError:
+                REPORT.update(complete=False, failure='隔离停机完成，收尾回执写入失败')
+        target = ROOT/'验收记录'/('T37_隔离环境_'+STAMP+'.json')
+        write_json(target, REPORT)
+        print(json.dumps(dict(runId=RUN_ID,complete=REPORT['complete'],failure=REPORT.get('failure'),report=target.name),ensure_ascii=False),flush=True)
+    return 0 if REPORT['complete'] else 1
+
+
+if __name__=='__main__':
+    raise SystemExit(run())

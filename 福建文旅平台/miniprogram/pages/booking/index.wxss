@@ -1,4 +1,12 @@
 @import "../../styles/booking.wxss";
 .booking-title{overflow-wrap:anywhere;word-break:break-word}
 .booking-card input{height:76rpx;min-height:76rpx;padding:0 20rpx;line-height:76rpx}
-.stock-info{color:#718861;font-size:23rpx;margin-top:14rpx}.quantity-row{display:flex;justify-content:space-between;align-items:center;margin-top:30rpx;font-size:27rpx}.quantity-row>view{display:flex;align-items:center;gap:24rpx}.quantity-row button{margin:0;width:64rpx;height:64rpx;min-height:0;padding:0;font-size:28rpx;line-height:64rpx;background:#edf1e5;color:#3e6749}.booking-total{display:flex;align-items:center;justify-content:space-between;margin:36rpx 0;font-size:27rpx}.booking-total .amount{font-size:39rpx;color:#2d6044}.booking-notice{white-space:pre-wrap;word-break:break-all}
+.ticket-login-tip{display:flex;align-items:center;justify-content:space-between;gap:16rpx;margin-bottom:22rpx;padding:16rpx;background:#eef3e8;border-radius:10rpx;color:#456045;font-size:25rpx;line-height:1.55}
+.ticket-login-tip>text{flex:1;min-width:0}
+.ticket-login-button{display:flex;flex:none;align-items:center;justify-content:center;width:176rpx;max-width:176rpx;min-width:0;min-height:84rpx;margin:0;padding:0 12rpx;background:#fffef8;border-radius:8rpx;color:#2d6044;font-size:25rpx;font-weight:500;line-height:1.4;white-space:nowrap}
+.date-suggestions{margin:0 0 16rpx}.date-suggestions-title,.date-suggestions-empty{color:#596f4e;font-size:23rpx;margin-bottom:12rpx}
+.date-suggestions-list{display:flex;flex-wrap:wrap;gap:12rpx}
+.date-shortcut{flex:1 1 180rpx;min-width:0;height:auto;margin:0;padding:12rpx 8rpx;box-sizing:border-box;background:#f6f8f0;border:1rpx solid #dfe7d7;border-radius:10rpx;font-size:22rpx;line-height:1.55;color:#355942}
+.date-shortcut::after{border:0}.date-shortcut text{display:block}.date-shortcut-day{font-weight:600}.date-shortcut-count{font-size:20rpx}
+.date-shortcut-selected{color:#284b36;background:#e6efdf;border-color:#688765}.date-shortcut[disabled]{opacity:.62}
+.stock-info{color:#506b47;font-size:23rpx;margin-top:14rpx}.quantity-row{display:flex;justify-content:space-between;align-items:center;margin-top:30rpx;font-size:27rpx}.quantity-row>view{display:flex;align-items:center;gap:24rpx}.quantity-row button{margin:0;width:64rpx;height:64rpx;min-height:0;padding:0;font-size:28rpx;line-height:64rpx;background:#edf1e5;color:#3e6749}.booking-total{display:flex;align-items:center;justify-content:space-between;margin:36rpx 0;font-size:27rpx}.booking-total .amount{font-size:39rpx;color:#2d6044}.booking-notice{white-space:pre-wrap;word-break:break-all}

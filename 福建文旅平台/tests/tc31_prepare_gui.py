@@ -77,15 +77,9 @@ def main(args):
     before = sha(vendor)
     # Preserve the original module filename so the official CLI uses the same
     # already-authorized IDE profile. No profile contents are copied or read here.
-    bootstrap = r'''const fs=require('fs'),Module=require('module'),path=require('path');
-const e=process.argv[1],args=process.argv.slice(2),fix=args.shift()==='1';
-let code=fs.readFileSync(e,'utf8');
-if(fix){const old='await r.auto({port:e["auto-port"]';
-if(code.split(old).length!==2)throw Error('Official CLI source mismatch');
-code=code.replace(old,'await r.auto({autoPort:e["auto-port"]');}
-process.argv=[process.execPath,'--ms-enable-electron-run-as-node',e,'--electron'].concat(args);
-const cli=new Module(e,module);cli.filename=e;cli.paths=Module._nodeModulePaths(path.dirname(e));cli._compile(code,e);'''
-    command = [str(executable), '-e', bootstrap, str(vendor),
+    bootstrap = ROOT / 'scripts/WechatDevToolsAuto.cjs'
+    bootstrap_before = sha(bootstrap)
+    command = [str(executable), '-e', 'require(process.argv[1])', str(bootstrap), str(vendor),
                '1' if args.auto_port_compat else '0', 'auto', '--project', str(target),
                '--auto-port', '19449', '--port', str(args.ide_port), '--lang', 'zh']
     process = subprocess.run(command, env=dict(os.environ, ELECTRON_RUN_AS_NODE='1'),
@@ -104,11 +98,12 @@ const cli=new Module(e,module);cli.filename=e;cli.paths=Module._nodeModulePaths(
                   configBeforeSha256=hashlib.sha256(originals).hexdigest(),
                   officialCliExitCode=process.returncode, tcpListenerReady=ready,
                   vendorSha256=before, vendorUnchanged=sha(vendor) == before,
+                  bootstrapSha256=bootstrap_before, bootstrapUnchanged=sha(bootstrap) == bootstrap_before,
                   memoryOnlyAutoPortCompatibility=args.auto_port_compat,
                   note='TCP readiness only; native driver must verify compiled run id and actual behavior')
     with manifest_path.open('x', encoding='utf-8') as output:
         json.dump(report, output, ensure_ascii=False, indent=2)
-    if process.returncode or not ready or not report['vendorUnchanged']:
+    if process.returncode or not ready or not report['vendorUnchanged'] or not report['bootstrapUnchanged']:
         raise RuntimeError('Official CLI automation is not ready; private diagnostics preserved')
     print(json.dumps(dict(ready=True, runId=args.run_id, filesVerified=len(hashes), vendorUnchanged=True)))
 

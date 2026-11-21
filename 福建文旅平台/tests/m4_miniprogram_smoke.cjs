@@ -39,15 +39,17 @@ async function settled(page, complete = () => true) {
     await locate.tap()
     await wait(1500)
     data = await map.data()
-    report.locationMode = data.origin ? '系统定位成功' : '定位被拒绝，改为地图手选'
+    report.locationMode = data.origin ? '系统定位成功' : '定位未返回可用起点，改为地图选点'
     check('定位失败不阻断地图与目标选择', !!data.target)
 
     if (!data.origin) {
-      // 点击地图中心选点，等价于用户在地图上手动指定起点。
+      const pickOriginButton = await map.$('.map-toolbar .tool-button')
+      await pickOriginButton.tap()
+      await settled(map, value => value.pickingOrigin)
       const mapView = await map.$('.tour-map')
-      await mapView.tap()
-      await wait(700)
-      data = await map.data()
+      await mapView.trigger('tap', { latitude: Number(data.target.latitude) + 0.002, longitude: Number(data.target.longitude) })
+      data = await settled(map, value => value.origin && !value.sameEndpoints && !value.pickingOrigin)
+      report.manualOriginInput = 'SDK 地图坐标点击事件'
     }
     check('手选起点后显示起点名称', data.originText === '地图选点' || data.originText === '当前位置', { originText: data.originText })
 

@@ -1,7 +1,7 @@
 <view class="map-page">
   <view class="map-intro">
     <view><text class="eyebrow">山海之间 · 自在出发</text><view class="panel-title">八闽导览</view></view>
-    <picker range="{{cities}}" value="{{cityIndex}}" bindchange="changeCity"><view class="city-picker">{{cities[cityIndex]}} ▾</view></picker>
+    <picker range="{{cities}}" value="{{cityIndex}}" bindchange="changeCity"><view class="city-picker">{{cityIndex ? '筛选 · ' + cities[cityIndex] : cities[cityIndex]}} ▾</view></picker>
   </view>
   <map id="tour-map" class="tour-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" enable-zoom="{{true}}" enable-scroll="{{true}}" bindtap="pickOrigin" bindmarkertap="pickMarker"></map>
   <view class="map-panel">
@@ -21,8 +21,8 @@
     <view id="map-next-step" class="map-tip {{pickingOrigin || originSearchOpen || sameEndpoints ? 'map-tip-active' : ''}}">
       <block wx:if="{{pickingOrigin}}">点地图空白处或景点标记，设为出发点</block>
       <block wx:elif="{{originSearchOpen && loading}}">正在加载可选起点…</block>
-      <block wx:elif="{{originSearchOpen && error}}">景点暂未加载，可先在地图上选择出发点</block>
-      <block wx:elif="{{originSearchOpen && !originResults.length}}">没有匹配景点，可换个关键词或在地图上选点</block>
+      <block wx:elif="{{originSearchOpen && error}}">景点暂未加载，可点“地图选起点”手动选择</block>
+      <block wx:elif="{{originSearchOpen && !originResults.length}}">没有匹配景点，可换个关键词或点“地图选起点”</block>
       <block wx:elif="{{originSearchOpen}}">从下方搜索结果中选择出发点</block>
       <block wx:elif="{{locating}}">正在获取当前位置…</block>
       <block wx:elif="{{planning}}">正在规划路线…</block>
@@ -31,10 +31,10 @@
       <block wx:elif="{{route}}">路线已规划，可点“查看全程”</block>
       <block wx:elif="{{origin && target && routeError}}">可调整起点或出行方式，再试一次</block>
       <block wx:elif="{{origin && target}}">选择步行或驾车，开始规划路线</block>
-      <block wx:elif="{{target}}">已选{{target.name || '景点'}}为终点，请选择出发点</block>
+      <block wx:elif="{{target}}">已选{{target.name || '景点'}}为终点，可点“地图选起点”选择出发点</block>
       <block wx:elif="{{error}}">景点暂未加载，请在下方重新加载</block>
       <block wx:elif="{{origin}}">起点已选，点击地图标记或下方景点选择终点</block>
-      <block wx:else>选择出发点和目的地，即可规划路线</block>
+      <block wx:else>点“地图选起点”设置出发点，点景点标记选择目的地</block>
     </view>
     <view wx:if="{{helpExpanded}}" class="help-box">
       <view><text>01</text>点“地图选起点”、“按景点选”或“使用当前位置”，确认出发点。</view>
@@ -64,7 +64,7 @@
       <view class="journey-heading"><text>我的行程</text><button class="text-button" bindtap="editJourney">{{plannerExpanded ? '收起设置 ↑' : '调整起终点 ↓'}}</button></view>
       <view wx:if="{{plannerExpanded}}" class="journey-fields">
         <view class="location-row"><text class="point-badge start-badge">起</text><view class="location-value"><text class="field-label">从哪里出发</text><text class="field-value">{{origin ? originText : '在地图选点，或使用当前位置'}}</text></view><text wx:if="{{origin}}" class="action" bindtap="clearOrigin">清除</text></view>
-        <view class="origin-actions"><button class="locate" bindtap="useCurrent" loading="{{locating}}" disabled="{{locating}}">使用当前位置</button><button class="choose-origin" bindtap="startPickOrigin">地图选点</button><button class="choose-origin" bindtap="toggleOriginSearch">{{originSearchOpen ? '收起搜索' : '按景点选'}}</button></view>
+        <view class="origin-actions"><button class="locate" bindtap="useCurrent" loading="{{locating}}" disabled="{{locating}}">使用当前位置</button><button class="choose-origin" bindtap="startPickOrigin">地图选起点</button><button class="choose-origin" bindtap="toggleOriginSearch">{{originSearchOpen ? '收起搜索' : '按景点选'}}</button></view>
         <view wx:if="{{originSearchOpen}}" class="origin-search"><view class="origin-scope">仅搜索当前范围已加载的景点，不能搜索所有地址</view><input class="origin-input" value="{{originKeyword}}" placeholder="输入景点名称" bindinput="changeOriginKeyword"/><view wx:if="{{truncated}}" class="origin-scope">当前范围仅加载前 200 个景点，可切换城市缩小范围。</view><view wx:if="{{loading}}" class="origin-scope">正在加载景点…</view><view wx:elif="{{error}}" class="origin-scope">景点加载失败，请刷新后重试。</view><view wx:elif="{{!originResults.length}}" class="origin-scope">已加载景点中没有匹配结果。</view><scroll-view wx:else scroll-y class="origin-results"><view wx:for="{{originResults}}" wx:key="id" class="origin-result" data-id="{{item.id}}" bindtap="pickOriginSpot">{{item.name}} <text>{{target && target.id === item.id ? '已是终点' : '设为起点 ›'}}</text></view></scroll-view></view>
         <view class="location-row target-row"><text class="point-badge end-badge">终</text><view class="location-value"><text class="field-label">想去哪里</text><text class="field-value">{{target ? target.name : '点选地图标记或下方景点'}}</text></view><text wx:if="{{target}}" class="action" bindtap="clearTarget">清除</text></view>
       </view>
@@ -75,6 +75,7 @@
     <view class="spots">
       <view class="spots-heading"><text class="spots-title">{{spotKeyword ? '搜索结果' : '选择目的地'}}</text><text class="spot-count">{{spotKeyword ? filteredSpots.length : total}} 个景点</text><button class="refresh-spots" bindtap="retry" disabled="{{loading}}">{{loading ? '加载中…' : '刷新'}}</button></view>
       <view class="spot-search"><text class="search-symbol">⌕</text><input class="spot-search-input" value="{{spotKeyword}}" placeholder="搜索已加载景点的名称或分类" bindinput="changeKeyword" confirm-type="search"/><button wx:if="{{spotKeyword}}" class="clear-search" bindtap="clearKeyword">清除</button></view>
+      <view wx:if="{{cityIndex && targetOutsideList && !loading && !error}}" class="hint retained-target">当前城市列表之外的终点已保留：{{target.name}}</view>
       <view wx:if="{{truncated}}" class="hint">仅显示当前范围前 200 个景点，选择城市后查找更准确。</view>
       <view wx:if="{{loading}}" class="hint">正在加载景点…</view>
       <view wx:if="{{error}}" class="error list-error"><view>{{error}}</view><view class="error-actions"><text bindtap="retry">重新加载</text><text wx:if="{{listRequestId}}" bindtap="copyListRequestId">复制追踪编号</text></view></view>

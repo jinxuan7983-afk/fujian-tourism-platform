@@ -83,9 +83,13 @@ try {
     $state = State; $bounds = Region
     Check 'native initial overview contains all spots' (Contains $bounds $state.spots) $bounds
     Shot '全部景点'
+    $overview = $state
     Point 26.081 119.294
     $state = State
-    Check 'first coordinate event sets origin and valid center' ($state.origin.latitude -eq 26.081 -and $state.latitude -eq 26.081 -and $state.longitude -eq 119.294 -and $state.scale -eq 14 -and !$state.pickingOrigin) $state.origin
+    Check 'ordinary coordinate event preserves overview and leaves origin empty' (!$state.origin -and !$state.pickingOrigin -and $state.latitude -eq $overview.latitude -and $state.longitude -eq $overview.longitude -and $state.scale -eq $overview.scale) $null
+    Tap '.map-toolbar .tool-button'; Point 26.081 119.294
+    $state = State
+    Check 'explicit first selection sets origin and valid center' ($state.origin.latitude -eq 26.081 -and $state.latitude -eq 26.081 -and $state.longitude -eq 119.294 -and $state.scale -eq 14 -and !$state.pickingOrigin) $state.origin
     Check 'native region remains readable after first point' (Contains (Region) @($state.origin)) $null
     Tap '.choose-origin'; Point 26.0806 119.2965
     $state = State

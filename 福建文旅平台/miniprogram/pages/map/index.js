@@ -10,11 +10,11 @@ Page({
     spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false,
     cityIndex: 0, cities: maps.CITIES, modes: maps.MODES, mode: 'WALKING',
     origin: null, originText: '请选择起点', originCoords: '', locating: false, pickingOrigin: false, locationError: '',
-    target: null, sameEndpoints: false, route: null, routeText: null, routeNotice: '', routeError: '', requestId: '',
+    target: null, targetOutsideList: false, sameEndpoints: false, route: null, routeText: null, routeNotice: '', routeError: '', requestId: '',
     stepsExpanded: false, visibleSteps: [], plannerExpanded: true, helpExpanded: false,
     loading: false, planning: false, error: '', listRequestId: ''
   },
-  onLoad() { this._alive = true; this._visible = true; this.load(false) },
+  onLoad() { this._alive = true; this._visible = true; this.load() },
   onReady() { this._mapReady = true; this.applyPendingFit() },
   onHide() {
     this._visible = false
@@ -49,11 +49,11 @@ Page({
       this.stopLocationWatch()
       this.setEndpoints({ ...this.resetRoute(), cityIndex: 0, target: null, spots: [], markers: [], total: 0,
         spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false })
-      this.drawMarkers(); this.load(true); return
+      this.drawMarkers(); this.load(); return
     }
     if (this.data.loading) return
     if (this.data.spots.some(item => String(item.id) === String(pending))) this.applyPendingTarget()
-    else this.load(true)
+    else this.load()
   },
   applyPendingTarget() {
     if (!this._pendingTargetId) return
@@ -65,7 +65,7 @@ Page({
       this.drawMarkers()
     }
   },
-  async load(keepTarget) {
+  async load() {
     const sequence = this._loadSequence = (this._loadSequence || 0) + 1
     const viewportSequence = this._viewportSequence
     this.setData({ loading: true, error: '', listRequestId: '' })
@@ -75,10 +75,16 @@ Page({
       if (!this._alive || sequence !== this._loadSequence) return
       const spots = (Array.isArray(data.items) ? data.items : []).filter(item => item && Number(item.id) > 0 && maps.validCoordinate(item.latitude, item.longitude))
       const patch = { spots, total: spots.length, truncated: !!data.truncated }
-      if (this.data.target) {
-        const updated = keepTarget ? spots.find(item => String(item.id) === String(this.data.target.id)) : null
-        if (!updated || !samePoint(updated, this.data.target)) Object.assign(patch, this.resetRoute())
-        patch.target = updated || null
+      const target = this.data.target
+      if (target) {
+        const updated = spots.find(item => String(item.id) === String(target.id))
+        if (updated) {
+          if (!samePoint(updated, target)) Object.assign(patch, this.resetRoute())
+          patch.target = updated
+        } else if (!city && !data.truncated) {
+          // Only a complete, unfiltered list can confirm an absent destination.
+          Object.assign(patch, this.resetRoute(), { target: null, routeError: '原终点暂不可用，请重新选择' })
+        }
       }
       this.setEndpoints(patch)
       this.refreshSpots(); this.refreshOriginResults(); this.drawMarkers()
@@ -88,16 +94,18 @@ Page({
       if (this._alive && sequence === this._loadSequence) this.setData({ error: error.message, listRequestId: error.requestId || '' })
     } finally { if (this._alive && sequence === this._loadSequence) this.setData({ loading: false }) }
   },
-  retry() { return this.load(true) },
+  retry() { return this.load() },
   changeCity(event) {
     const cityIndex = Number(event.detail.value)
     if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length || cityIndex === this.data.cityIndex) return
     this._pendingTargetId = ''
     this.stopLocationWatch()
-    this.setEndpoints({ ...this.resetRoute(), cityIndex, target: null, spots: [], markers: [], total: 0, truncated: false,
-      spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false, locationError: '' })
+    this._viewportSequence = (this._viewportSequence || 0) + 1
+    if (this.data.planning) this._routeSequence = (this._routeSequence || 0) + 1
+    this.setData({ cityIndex, spots: [], total: 0, truncated: false, planning: false, spotKeyword: '', filteredSpots: [], visibleSpots: [],
+      showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false, locationError: '' })
     this.drawMarkers()
-    return this.load(false)
+    return this.load()
   },
   changeMode(event) {
     const mode = event.currentTarget.dataset.mode
@@ -148,8 +156,11 @@ Page({
     this.setData({ stepsExpanded, visibleSteps: stepsExpanded ? steps : steps.slice(0, 3) })
   },
   drawMarkers() {
-    const markers = this.data.spots.map(item => {
-      const selected = this.data.target && String(this.data.target.id) === String(item.id)
+    const { spots, target } = this.data
+    const targetOutsideList = !!target && !spots.some(item => String(item.id) === String(target.id))
+    const markerSpots = targetOutsideList ? [...spots, target] : spots
+    const markers = markerSpots.map(item => {
+      const selected = target && String(target.id) === String(item.id)
       return { id: Number(item.id), latitude: Number(item.latitude), longitude: Number(item.longitude),
         width: selected ? 38 : 28, height: selected ? 47 : 35, iconPath: ICON, zIndex: selected ? 3 : 1,
         callout: { content: (selected ? '终点 · ' : '') + (item.name || '景点'), display: selected ? 'ALWAYS' : 'BYCLICK',
@@ -158,7 +169,7 @@ Page({
     if (this.data.origin) markers.push({ id: 0, latitude: Number(this.data.origin.latitude), longitude: Number(this.data.origin.longitude),
       width: 30, height: 38, iconPath: ICON, zIndex: 4,
       callout: { content: '起点', display: 'ALWAYS', padding: 7, borderRadius: 6, fontSize: 12, color: '#ffffff', bgColor: '#3d6f91' } })
-    this.setData({ markers })
+    this.setData({ markers, targetOutsideList })
   },
   startPickOrigin() {
     this.stopLocationWatch()
@@ -169,7 +180,7 @@ Page({
   },
   cancelPickOrigin() { this.setData({ pickingOrigin: false }) },
   pickOrigin(event) {
-    if (this.data.origin && !this.data.pickingOrigin) return
+    if (!this.data.pickingOrigin) return
     const detail = event.detail || {}
     if (!maps.validCoordinate(detail.latitude, detail.longitude)) return
     this.commitOrigin(detail, '地图选点')
@@ -194,7 +205,7 @@ Page({
       success: location => {
         if (!current()) return
         if (!maps.inFujian(location.latitude, location.longitude)) {
-          const message = '当前定位不在福建境内，请点地图选择起点'
+          const message = '当前定位不在福建境内，请点“地图选起点”'
           this.setData({ locationError: message, locating: false })
           wx.showToast({ title: message, icon: 'none', duration: 3000 }); return
         }
@@ -203,7 +214,7 @@ Page({
       fail: error => {
         if (!current()) return
         const denied = /auth|deny|permission/i.test(error && error.errMsg || '')
-        const message = denied ? '已拒绝定位，请点地图选择起点' : '暂时无法获取定位，请点地图选择起点'
+        const message = denied ? '已拒绝定位，请点“地图选起点”' : '暂时无法获取定位，请点“地图选起点”'
         this.setData({ locationError: message, locating: false })
         wx.showToast({ title: message, icon: 'none', duration: 2500 })
       },

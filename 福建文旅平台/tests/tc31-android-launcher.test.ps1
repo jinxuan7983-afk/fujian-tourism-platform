@@ -204,6 +204,37 @@ Check '未就绪的启动失败只结束本轮进程且不写旧 STOP' {
     }
 }
 
+Check '真机驱动正常退出，保留本轮私有日志' {
+    $project = New-Item -ItemType Directory -Path (Join-Path $fixture 'node runner')
+    $entries = New-Item -ItemType Directory -Path (Join-Path $project 'tests')
+    $script = Join-Path $entries 'tc31_android_ui.cjs'
+    Set-Content -LiteralPath $script -Value "console.log('tc31 controlled run')"
+    $node = (Get-Command node.exe).Source
+    Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000
+    Expect ((Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw).Trim() -eq 'tc31 controlled run') 'Driver log missing'
+    Set-Content -LiteralPath $script -Value 'process.exitCode = 7'
+    Expect-Failure { Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 } '退出码 7'
+}
+
+Check '驱动不返回时仅终止本轮启动的驱动进程' {
+    $project = New-Item -ItemType Directory -Path (Join-Path $fixture 'hung driver')
+    $entries = New-Item -ItemType Directory -Path (Join-Path $project 'tests')
+    Set-Content -LiteralPath (Join-Path $entries 'tc31_android_ui.cjs') -Value @'
+require('node:fs').writeFileSync('driver.pid', String(process.pid));
+setTimeout(() => {}, 30000);
+'@
+    $node = (Get-Command node.exe).Source
+    $other = Start-TestProcess 'Start-Sleep -Seconds 15'
+    try {
+        Expect-Failure { Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 3000 } '超过本轮的总等待上限'
+        $ownedPid = [int](Get-Content -LiteralPath (Join-Path $project 'driver.pid'))
+        Expect (!(Get-Process -Id $ownedPid -ErrorAction SilentlyContinue)) 'Owned driver remained alive'
+        Expect (!$other.HasExited) 'A different process was terminated'
+    } finally {
+        if (!$other.HasExited) { $other.Kill(); $other.WaitForExit() }
+    }
+}
+
 if ($ReportPath) { $cases | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $ReportPath }
 $cases | ForEach-Object {
     if ($_.passed) { Write-Host "PASS $($_.name)" }

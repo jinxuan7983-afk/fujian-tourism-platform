@@ -25,10 +25,16 @@
     </view>
     <view class="booking-card">
       <view wx:if="{{!loggedIn}}" class="booking-notice">登录后会返回此页核对。首次登录或重新登录原账号时，已填内容会保留。</view>
-      <view class="field-label">联系人</view>
-      <input value="{{contactName}}" bindinput="nameChanged" maxlength="32" placeholder="填写住宿联系人姓名" disabled="{{submitting || uncertain}}"/>
-      <view class="field-label">联系电话</view>
-      <input value="{{contactPhone}}" bindinput="phoneChanged" type="number" maxlength="11" placeholder="11位大陆手机号" disabled="{{submitting || uncertain}}"/>
+      <view id="hotel-contact-name-field" class="booking-contact-field">
+        <view class="field-label">联系人</view>
+        <input class="{{contactNameError ? 'contact-input-invalid' : ''}}" value="{{contactName}}" bindinput="nameChanged" maxlength="32" placeholder="填写住宿联系人姓名" disabled="{{submitting || uncertain}}"/>
+        <text wx:if="{{contactNameError}}" class="contact-field-error">{{contactNameError}}</text>
+      </view>
+      <view id="hotel-contact-phone-field" class="booking-contact-field">
+        <view class="field-label">联系电话</view>
+        <input class="{{contactPhoneError ? 'contact-input-invalid' : ''}}" value="{{contactPhone}}" bindinput="phoneChanged" type="number" maxlength="11" placeholder="11位大陆手机号" disabled="{{submitting || uncertain}}"/>
+        <text wx:if="{{contactPhoneError}}" class="contact-field-error">{{contactPhoneError}}</text>
+      </view>
       <view class="booking-notice">用于本次演示订单，手机号由本机后端加密保存。</view>
     </view>
     <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>

@@ -1,0 +1,156 @@
+{
+  "sourceCommit": "5eb46dd59946c8c546134b87355ec146a52a2d15",
+  "scope": "解压版独立演示，小程序桌面模拟器与 Edge 实际界面，使用合成账号",
+  "isolatedRun": "20261121T141557+0800-e1fdda4c",
+  "noteCheckpoints": [
+    {
+      "checkpoint": "draft",
+      "run": "20261121T141557+0800-e1fdda4c",
+      "noteId": 2,
+      "scenicId": 1,
+      "status": "DRAFT",
+      "version": 1,
+      "bodyLength": 52,
+      "reviewLog": [],
+      "unchangedSeed": [
+        2,
+        "PENDING",
+        2
+      ],
+      "usersAndOrders": [
+        2,
+        0
+      ]
+    },
+    {
+      "checkpoint": "pending",
+      "run": "20261121T141557+0800-e1fdda4c",
+      "noteId": 2,
+      "scenicId": 1,
+      "status": "PENDING",
+      "version": 2,
+      "bodyLength": 52,
+      "reviewLog": [],
+      "unchangedSeed": [
+        2,
+        "PENDING",
+        2
+      ],
+      "usersAndOrders": [
+        2,
+        0
+      ]
+    },
+    {
+      "checkpoint": "published",
+      "run": "20261121T141557+0800-e1fdda4c",
+      "noteId": 2,
+      "scenicId": 1,
+      "status": "PUBLISHED",
+      "version": 3,
+      "bodyLength": 52,
+      "reviewLog": [
+        [
+          "NOTE_REVIEW",
+          "TRAVEL_NOTE",
+          1,
+          "PENDING",
+          2,
+          "PUBLISHED",
+          3
+        ]
+      ],
+      "unchangedSeed": [
+        2,
+        "PENDING",
+        2
+      ],
+      "usersAndOrders": [
+        2,
+        0
+      ]
+    }
+  ],
+  "commentCheckpoints": [
+    {
+      "run": "20261121T141557+0800-e1fdda4c",
+      "phase": "pending",
+      "commentId": 1,
+      "state": "PENDING",
+      "version": 1,
+      "publicCount": 0,
+      "reviewLog": []
+    },
+    {
+      "run": "20261121T141557+0800-e1fdda4c",
+      "phase": "published",
+      "commentId": 1,
+      "state": "PUBLISHED",
+      "version": 2,
+      "publicCount": 1,
+      "reviewLog": [
+        [
+          "COMMENT_REVIEW",
+          1,
+          "PENDING",
+          1,
+          "PUBLISHED",
+          2
+        ]
+      ]
+    }
+  ],
+  "admin": {
+    "run": "20261121T141557+0800-e1fdda4c",
+    "noteId": "2",
+    "checks": [
+      "实际后台账号表单登录",
+      "浏览器读取同一待审游记正文、版本及关联景点",
+      "审核通过，抽屉持久显示已发布 v3",
+      "看板与无订单的隔离运行一致",
+      "正常退出后台，未收到页面异常"
+    ],
+    "pageErrors": [],
+    "edge": "158.0.4370.33",
+    "reviewStatus": 200,
+    "dashboard": {
+      "累计用户": "2",
+      "区间新增用户": "2",
+      "区间创建订单": "0",
+      "曾确认订单": "0",
+      "曾确认演示金额": "¥0.00",
+      "当前有效演示金额": "¥0.00"
+    }
+  },
+  "commentAdmin": {
+    "run": "20261121T141557+0800-e1fdda4c",
+    "commentId": "1",
+    "publishedStatusReadBack": true,
+    "logout": true
+  },
+  "anonymousPublic": {
+    "pendingNoteDetailStatus": 404,
+    "publishedNoteVisible": true,
+    "publishedNoteBodyMatches": true,
+    "publishedCommentCount": 1
+  },
+  "navigationCandidate": {
+    "fromCommunity": true,
+    "fromMine": true,
+    "direct": true,
+    "draftId": "3",
+    "draftStatus": "DRAFT",
+    "existingMineReused": true
+  },
+  "cleanClientTests": {
+    "passed": 453,
+    "failed": 0
+  },
+  "extractionManifestMatches": 1763,
+  "stoppedPorts": [
+    18095,
+    15179,
+    9082,
+    19427
+  ]
+}

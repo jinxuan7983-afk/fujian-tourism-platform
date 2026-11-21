@@ -21,7 +21,7 @@ function setup(deferCallbacks = false) {
 }
 const response = (name, total = 1) => ({ items: [{ id: name }], total })
 
-test('only an explicit search scrolls and records its submitted keyword', async () => {
+test('initial loading stays put and explicit search scrolls to the submitted result', async () => {
   const { page, pending, scrolls } = setup()
   const initial = page.load(true)
   pending.shift().resolve(response('initial'))
@@ -39,17 +39,83 @@ test('only an explicit search scrolls and records its submitted keyword', async 
 
 test('clear invalidates a pending search and returns to all filters', async () => {
   const { page, pending } = setup()
+  page.data.cityIndex = 1
+  page.data.categoryId = '7'
   page.keywordInput({ detail: { value: '鼓浪屿' } })
   page.search()
   page.clear()
   assert.equal(page.data.searched, false)
   assert.equal(page.data.keyword, '')
-  assert.match(pending[1].url, /keyword=$/)
+  assert.equal(page.data.cityIndex, 0)
+  assert.equal(page.data.categoryId, '')
+  assert.match(pending[1].url, /city=&categoryId=&keyword=$/)
   pending[1].resolve(response('all'))
   await new Promise(setImmediate)
   pending[0].resolve(response('stale'))
   await new Promise(setImmediate)
   assert.equal(page.data.items[0].id, 'all')
+})
+
+test('city selection loads its own list, scrolls to the results and ignores a repeated selection', async () => {
+  const { page, pending, scrolls, callbacks } = setup(true)
+  const event = { detail: { value: '1' } }
+  const load = page.selectCity(event)
+  page.selectCity(event)
+  assert.equal(page.data.cityIndex, 1)
+  assert.equal(pending.length, 1)
+  assert.equal(new URLSearchParams(pending[0].url.split('?')[1]).get('city'), '福州')
+  callbacks[0]()
+  assert.deepEqual(scrolls.map(scroll => scroll.selector), ['#search-results'])
+  pending.shift().resolve(response('福州景点'))
+  await load
+  assert.equal(page.data.items[0].id, '福州景点')
+})
+
+test('choosing a city preserves an unsubmitted draft without filtering by it', async () => {
+  const { page, pending } = setup()
+  page.keywordInput({ detail: { value: '西湖' } })
+  const cityLoad = page.selectCity({ detail: { value: '1' } })
+  const cityRequest = pending.shift()
+  const cityQuery = new URLSearchParams(cityRequest.url.split('?')[1])
+  assert.equal(cityQuery.get('city'), '福州')
+  assert.equal(cityQuery.get('keyword'), '')
+  assert.equal(page.data.keyword, '西湖')
+  assert.equal(page.data.searched, false)
+  cityRequest.resolve(response('福州景点'))
+  await cityLoad
+
+  const search = page.search()
+  const searchRequest = pending.shift()
+  assert.equal(new URLSearchParams(searchRequest.url.split('?')[1]).get('keyword'), '西湖')
+  assert.equal(page.data.searchKeyword, '西湖')
+  searchRequest.resolve(response('福州西湖公园'))
+  await search
+})
+
+test('clearing only the keyword keeps city and category and ignores an older search response', async () => {
+  const { page, pending, scrolls, callbacks } = setup(true)
+  page.data.cityIndex = 1
+  page.data.categoryId = '7'
+  page.keywordInput({ detail: { value: '西湖' } })
+  const search = page.search()
+  const clear = page.clearKeyword()
+  assert.equal(page.data.searched, false)
+  assert.equal(page.data.keyword, '')
+  assert.equal(page.data.searchKeyword, '')
+  assert.equal(page.data.cityIndex, 1)
+  assert.equal(page.data.categoryId, '7')
+  assert.equal(pending.length, 2)
+  const query = new URLSearchParams(pending[1].url.split('?')[1])
+  assert.equal(query.get('city'), '福州')
+  assert.equal(query.get('categoryId'), '7')
+  assert.equal(query.get('keyword'), '')
+  callbacks[0]()
+  assert.equal(scrolls.length, 0)
+  pending[1].resolve(response('福州自然风光'))
+  await clear
+  pending[0].resolve(response('旧搜索'))
+  await search
+  assert.equal(page.data.items[0].id, '福州自然风光')
 })
 
 test('pagination keeps submitted search and stale errors cannot replace newer results', async () => {

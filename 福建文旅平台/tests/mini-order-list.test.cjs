@@ -5,16 +5,16 @@ const fs = require('node:fs'), vm = require('node:vm'), path = require('node:pat
 const booking = require('../miniprogram/utils/booking')
 function harness() {
   let definition, identity = { profile: { id: '7' } }, confirmations = 0, confirm = async () => true
-  const calls = [], navigation = []
+  const calls = [], navigation = [], tabNavigation = []
   const row = { orderNo: 'T' + '2'.repeat(32), status: 'PENDING_PAYMENT', resourceName: '虚构景点', productName: '演示票', useDate: '2026-10-21', quantity: 2, amountCents: 2600, allowedActions: { demoPay: true, cancel: true } }
   let responder = async (url, options) => { if (options?.method === 'POST') { row.status = url.endsWith('cancel') ? 'CANCELLED' : 'CONFIRMED'; row.allowedActions = { demoPay: false, cancel: row.status === 'CONFIRMED' }; return {} } return { items: [structuredClone(row)], total: 1 } }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/orders/index.js'), 'utf8'), {
-    Page: value => { definition = value }, wx: { navigateTo: value => navigation.push(value) },
+    Page: value => { definition = value }, wx: { navigateTo: value => navigation.push(value), switchTab: value => tabNavigation.push(value) },
     require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) } }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) navigation.push(target); return Boolean(identity) } }, '../../utils/booking': { ...booking, order: value => value, confirm: options => { confirmations++; return confirm(options) } } })[name], console
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value) } }
   page.onLoad(); page._visible = true; page.data.items = [structuredClone(row)]
-  return { page, row, calls, navigation, confirmations: () => confirmations, identity: value => { identity = value }, confirm: fn => { confirm = fn }, respond: fn => { responder = fn }, event: action => ({ currentTarget: { dataset: { number: row.orderNo, action } } }) }
+  return { page, row, calls, navigation, tabNavigation, confirmations: () => confirmations, identity: value => { identity = value }, confirm: fn => { confirm = fn }, respond: fn => { responder = fn }, event: action => ({ currentTarget: { dataset: { number: row.orderNo, action } } }) }
 }
 
 test('未登录直接打开订单列表，只有手动点登录才跳转，回来时不重复要求登录', async () => {
@@ -44,6 +44,29 @@ test('订单查询发现旧会话过期时显示登录入口并清除旧订单',
   assert.equal(h.page.data.loading, false)
   assert.equal(h.page.data.items.length, 0)
   assert.equal(h.navigation.length, 0)
+})
+
+test('无订单时可以去首页找景点门票或打开住宿列表', () => {
+  const h = harness()
+  h.page.browseSpots()
+  h.page.browseHotels()
+  assert.deepEqual(h.tabNavigation.map(route => route.url), ['/pages/index/index'])
+  assert.deepEqual(h.navigation.map(route => route.url), ['/pages/hotel/list'])
+  assert.equal(h.calls.length, 0)
+})
+
+test('清除筛选会重置订单类型、状态及分页，并重新读取全部订单', async () => {
+  const h = harness()
+  h.page.setData({ type: 'HOTEL', status: 'CANCELLED', statusIndex: 3, page: 2, items: [] })
+
+  await h.page.clearFilters()
+
+  assert.equal(h.page.data.type, '')
+  assert.equal(h.page.data.status, '')
+  assert.equal(h.page.data.statusIndex, 0)
+  assert.equal(h.page.data.page, 1)
+  assert.equal(h.page.data.items.length, 1)
+  assert.deepEqual(h.calls, [['/me/orders?page=1&size=10&type=&status=']])
 })
 test('列表不允许服务端已禁止的动作或任意伪造动作', async () => { const h = harness(); h.page.data.items[0].allowedActions = { demoPay: false, cancel: false }; await h.page.act(h.event('demo-pay')); await h.page.act(h.event('cancel')); await h.page.act(h.event('complete')); assert.equal(h.calls.length, 0); assert.equal(h.confirmations(), 0) })
 test('取消系统确认不请求服务端，也不乐观修改列表状态', async () => { const h = harness(); h.confirm(async () => false); await h.page.act(h.event('cancel')); assert.equal(h.calls.length, 0); assert.equal(h.page.data.items[0].status, 'PENDING_PAYMENT') })

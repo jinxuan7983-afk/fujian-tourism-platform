@@ -1,0 +1,34 @@
+{
+  "recordedOn": "2026-11-21",
+  "runId": "5ea4efbe006d448f9f4a95964f171377",
+  "desktopAttemptId": "43a933a6a92d474eb1ff3ae9be81cf27",
+  "platform": "devtools",
+  "baseLibrary": "3.17.6",
+  "automationPort": 19427,
+  "desktop": {
+    "firstTcpReadyBeforeAppContext": true,
+    "compiledGatewayVerified": true,
+    "otherAttemptOnSameApiRejectedBeforeBackup": true,
+    "originalSessionBackedUp": true,
+    "isolatedGuestAndSyntheticSessionReadBack": true,
+    "originalSessionRestoredAndReadBack": true,
+    "sdkDisconnected": true,
+    "exitCode": 0
+  },
+  "verification": {
+    "currentClientTestsPassed": 445,
+    "sourceAndPrimaryChecksPassed": 10,
+    "sharedProjectChecksPassed": 5,
+    "desktopDriverChecksPassed": 10,
+    "androidDriverChecksPassed": 19
+  },
+  "cleanup": {
+    "finishAck": true,
+    "runnerExitCode": 0,
+    "releasedPorts": [18087, 15175, 19427, 9861],
+    "primaryDataFingerprintUnchanged": true,
+    "primaryApiHttp": 200,
+    "primaryAdminHttp": 200
+  },
+  "androidDeviceDetected": false
+}

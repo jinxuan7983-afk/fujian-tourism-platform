@@ -39,6 +39,12 @@ Page({
   },
   filter(event) { const index = Number(event.detail.value); this.setData({ statusIndex: index, status: index ? Object.keys(booking.labels)[index - 1] : '' }); this.load(true) },
   typeChanged(event) { this.setData({ type: event.currentTarget.dataset.type }); this.load(true) },
+  clearFilters() {
+    this.setData({ type: '', status: '', statusIndex: 0 })
+    return this.load(true)
+  },
+  browseSpots() { wx.switchTab({ url: '/pages/index/index' }) },
+  browseHotels() { wx.navigateTo({ url: '/pages/hotel/list' }) },
   open(event) { wx.navigateTo({ url: '/pages/orders/detail?orderNo=' + event.currentTarget.dataset.number }) },
   async act(event) {
     if (this.data.actingOrderNo || this._confirming || !this._visible) return

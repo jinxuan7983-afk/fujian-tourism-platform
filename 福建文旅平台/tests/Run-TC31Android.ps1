@@ -162,6 +162,31 @@ function Stop-OwnedTC31AndroidRunner {
     throw "本轮隔离进程已结束，未能确认正常收尾。$stopError"
 }
 
+function Invoke-OwnedTC31AndroidDriver {
+    param([string]$Node, [string]$ProjectRoot, [string]$LogDirectory, [ValidateRange(1, 1800000)][int]$TimeoutMilliseconds = 1800000)
+
+    $driver = Start-Process -FilePath $Node -ArgumentList 'tests/tc31_android_ui.cjs' -WorkingDirectory $ProjectRoot `
+        -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $LogDirectory 'driver.log') `
+        -RedirectStandardError (Join-Path $LogDirectory 'driver.err.log')
+    try {
+        if (!$driver.WaitForExit($TimeoutMilliseconds)) {
+            throw 'TC31 真机驱动超过本轮的总等待上限，请查看私有驱动日志。'
+        }
+        if ($driver.ExitCode -ne 0) {
+            throw "TC31 真机驱动退出码 $($driver.ExitCode)，请查看本轮验收记录与私有驱动日志。"
+        }
+    } finally {
+        try {
+            if (!$driver.HasExited) {
+                try { $driver.Kill() } catch { if (!$driver.HasExited) { throw } }
+                if (!$driver.WaitForExit(10000)) { throw '未能确认本轮真机驱动进程已退出。' }
+            }
+        } finally {
+            $driver.Dispose()
+        }
+    }
+}
+
 if ($MyInvocation.InvocationName -eq '.') { return }
 
 $ErrorActionPreference = 'Stop'
@@ -214,8 +239,7 @@ try {
     $connection = Connect-AndroidDebugBackend @sameDevice -Port 18098 -TrackOwnership
     $null = Select-TC31PhysicalDevice @sameDevice
     Write-Host '请保持 USB 连接，并在手机上进入微信开发者工具的真机调试会话。'
-    & $Node (Join-Path $PSScriptRoot 'tc31_android_ui.cjs')
-    if ($LASTEXITCODE -ne 0) { throw 'TC31 真机驱动未完成，请查看本轮验收记录。' }
+    Invoke-OwnedTC31AndroidDriver -Node $Node -ProjectRoot $projectRoot -LogDirectory $logDirectory
     $null = Select-TC31PhysicalDevice @sameDevice
 } catch {
     Write-Host "TC31 启动或验收失败。$($_.Exception.Message)" -ForegroundColor Red

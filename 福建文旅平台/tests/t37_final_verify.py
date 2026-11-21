@@ -1,47 +1,145 @@
-"""T37源码留痕、客户端回归与主库只读保护核对；不重启主项目。"""
+"""Record and verify T37's own desktop attempt and read-only main-project scope."""
+import argparse
 import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import urllib.request
-from m6_runtime_audit import fingerprint, sql
 
-ROOT=Path(__file__).resolve().parents[1]
-STAMP=json.loads((ROOT/'.local/t37-runtime.json').read_text(encoding='utf-8'))['stamp']
-report=dict(at=dt.datetime.now().astimezone().isoformat(),scope='client regression and read-only main protection',checks=[])
-def check(name,passed,evidence=None):
-    report['checks'].append(dict(name=name,passed=bool(passed),evidence=evidence))
-    if not passed:raise RuntimeError(name)
-def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
-try:
-    baseline=json.loads((ROOT/'验收记录/M6_主项目运行审计_20261021-153440.json').read_text(encoding='utf-8'))
-    current=fingerprint()
-    # 历史审计后T36正式部署曾正常登录admin，其last_login/version随登录更新。
-    # 资源表逐行对比；管理员另按T37启动时刻检查，避免把历史登录误判为本轮污染。
-    tables=[name for name in current if name!='admin_user']
-    check('主库12张资源表与历史基线摘要完全一致',all(baseline['resourceHashes'][name]==current[name] for name in tables))
-    start=dt.datetime.strptime(STAMP,'%Y%m%dT%H%M%SZ').replace(tzinfo=dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S')
-    check('T37开始后主库管理员记录未被更新',sql("SELECT COUNT(*) FROM admin_user WHERE updated_at >= '"+start+"' OR last_login_at >= '"+start+"'")=='0')
-    check('主库仍无合成用户订单社区收藏及浏览记录',sql('SELECT (SELECT COUNT(*) FROM app_user)+(SELECT COUNT(*) FROM booking_order)+(SELECT COUNT(*) FROM travel_note)+(SELECT COUNT(*) FROM note_comment)+(SELECT COUNT(*) FROM scenic_favorite)+(SELECT COUNT(*) FROM user_behavior)')=='0')
-    for port,path in [(8081,'/actuator/health'),(5173,'/')]:
-        with urllib.request.urlopen('http://127.0.0.1:'+str(port)+path,timeout=10) as response:check('主项目服务保持就绪 '+str(port),response.status==200)
-    previous=json.loads((ROOT/'验收记录/M6_T36_本机部署复核_20261021.json').read_text(encoding='utf-8'))
-    check('后端JAR保持T36已验收版本',sha(ROOT/'backend/target/tourism-0.1.0.jar')==previous['jarSha256'])
-    copy=ROOT/'.local'/('t37-mini-'+STAMP)
-    for file in ['app.json','pages/map/index.js']:
-        check('隔离小程序已包含最终源码 '+file,sha(ROOT/'miniprogram'/file)==sha(copy/file))
-    files=['miniprogram/app.json','miniprogram/pages/map/index.js','tests/mini-map-audio.test.cjs','tests/t37_isolated.py','tests/t37_miniprogram.cjs','tests/t37_database.py','tests/t37_final_verify.py','scripts/Open-T37-Verification.ps1']
-    report['sourceHashes']={name:sha(ROOT/name) for name in files}
-    package=json.loads((ROOT/'tests/package.json').read_text(encoding='utf-8'))
-    # 从项目清单取固定测试文件列表，直接调用Node，不经shell拼接。
-    args=package['scripts']['test'].split()
-    result=subprocess.run(['D:/Program Files/nodejs/node.exe',*args[1:]],cwd=ROOT/'tests',capture_output=True,encoding='utf-8',timeout=60)
-    (ROOT/'验收记录'/('T37_客户端回归_'+STAMP+'.txt')).write_text(result.stdout+result.stderr,encoding='utf-8')
-    check('客户端全量100项通过，无失败或跳过',result.returncode==0 and all(text in result.stdout for text in ['tests 100','pass 100','fail 0','skipped 0']),dict(exitCode=result.returncode))
-    report['complete']=True
-except Exception as error:report['failure']=str(error)[:200]
-target=ROOT/'验收记录'/('T37_最终源码与主项目保护_'+STAMP+'.json')
-target.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-print(json.dumps(dict(complete=report.get('complete',False),passed=sum(c['passed'] for c in report['checks']),total=len(report['checks']),failure=report.get('failure')),ensure_ascii=False))
-raise SystemExit(0 if report.get('complete') else 1)
+from t39_restore import main_state
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL = ROOT / '.local'
+RECORDS = ROOT / '验收记录'
+GATEWAY = 'pages/t37-gateway/index'
+NODE = Path('D:/Program Files/nodejs/node.exe')
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def write_new(path, value):
+    with path.open('x', encoding='utf-8', newline='\n') as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2)
+        stream.write('\n')
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def fingerprint():
+    state = main_state()
+    encoded = json.dumps(state, sort_keys=True, ensure_ascii=False).encode()
+    return {
+        'sha256': hashlib.sha256(encoded).hexdigest(),
+        'tableCount': len(state['tables']),
+        'configCount': len(state['configs']),
+        'mediaCount': len(state['media']),
+        'jarSha256': sha(ROOT / 'backend/target/tourism-0.1.0.jar'),
+    }
+
+
+def read_runtime():
+    cfg = read(LOCAL / 't37-runtime.json')
+    if (not re.fullmatch(r'[a-f0-9]{32}', cfg['runId'])
+            or not re.fullmatch(r'\d{8}T\d{6}Z', cfg['stamp'])
+            or cfg['schema'] != 't37_e2e' or cfg['backendPort'] != 18087):
+        raise RuntimeError('需要本轮 T37 隔离就绪记录')
+    return cfg
+
+
+def verify(cfg, attempt):
+    run_id, stamp = cfg['runId'], cfg['stamp']
+    suffix = stamp + '-' + attempt
+    audit = dict(at=dt.datetime.now().astimezone().isoformat(), runId=run_id,
+                 attemptId=attempt, scope='T37 desktop source and read-only main protection', checks=[])
+
+    def check(name, passed, evidence=None):
+        audit['checks'].append(dict(name=name, passed=bool(passed), evidence=evidence))
+        if not passed:
+            raise RuntimeError(name)
+
+    target = RECORDS / ('T37_最终源码与主项目保护_' + suffix + '.json')
+    if target.exists():
+        raise RuntimeError('本轮尝试已存在核对记录')
+    try:
+        before = read(LOCAL / ('t37-main-before-' + run_id + '.json'))
+        after = fingerprint()
+        check('主项目数据摘要及稳定运行包与本轮起点一致',
+              before['runId'] == run_id and before['fingerprint'] == after,
+              {k: after[k] for k in ('tableCount', 'configCount', 'mediaCount')})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        for address in ('http://127.0.0.1:8081/actuator/health', 'http://127.0.0.1:5173/'):
+            with opener.open(address, timeout=10) as response:
+                check('主项目服务保持就绪', response.status == 200,
+                      {'address': address, 'status': response.status})
+
+        desktop = read(RECORDS / ('T37_小程序桌面回归_' + suffix + '.json'))
+        check('桌面记录属于本轮尝试且会话已读回复核',
+              desktop['runId'] == run_id and desktop['attemptId'] == attempt
+              and desktop['contextVerified'] and desktop['sessionRestored'])
+        production = ROOT / 'miniprogram'
+        prepared = LOCAL / ('t37-mini-' + suffix)
+        manifest = read(prepared / 'app.json')
+        expected = read(production / 'app.json')
+        expected['pages'].insert(0, GATEWAY)
+        check('隔离清单与本次准备记录及当前项目一致',
+              manifest == expected and sha(prepared / 'app.json') == desktop['preparedManifestSha256'])
+        check('隔离入口与本次准备记录一致',
+              sha(prepared / 'app.js') == desktop['preparedAppSha256'])
+        compare = ['app.json', 'app.js', 'utils/api.js', 'pages/map/index.js']
+        check('准备时源码摘要与当前工作树一致',
+              all(desktop['sourceHashes'][name] == sha(production / name) for name in compare))
+        check('导览源码在隔离副本中一致',
+              sha(production / 'pages/map/index.js') == sha(prepared / 'pages/map/index.js'))
+        check('验证的桌面驱动与本次运行一致',
+              desktop['driverSha256'] == sha(ROOT / 'tests/t37_miniprogram.cjs'))
+
+        args = read(ROOT / 'tests/package.json')['scripts']['test'].split()
+        result = subprocess.run([str(NODE), *args[1:2], '--test-reporter=tap', *args[2:]],
+                                cwd=ROOT / 'tests', capture_output=True, encoding='utf-8', timeout=60)
+        with (RECORDS / ('T37_客户端回归_' + suffix + '.txt')).open('x', encoding='utf-8') as stream:
+            stream.write(result.stdout + result.stderr)
+        counts = {key: int(value) for key, value in re.findall(
+            r'^# (tests|pass|fail|cancelled|skipped) (\d+)$', result.stdout, re.M)}
+        check('当前清单客户端回归全部通过',
+              result.returncode == 0 and counts.get('tests', 0) > 0
+              and counts.get('pass') == counts['tests']
+              and all(counts.get(key) == 0 for key in ('fail', 'cancelled', 'skipped')),
+              {'exitCode': result.returncode, 'tests': counts})
+        audit['complete'] = True
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
+        audit['complete'] = False
+        audit['failure'] = str(error) if isinstance(error, RuntimeError) else type(error).__name__
+    write_new(target, audit)
+    print(json.dumps({'complete': audit['complete'], 'report': target.name,
+                      'passed': sum(check['passed'] for check in audit['checks']),
+                      'failure': audit.get('failure')}, ensure_ascii=False))
+    return 0 if audit['complete'] else 1
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--record-before', action='store_true')
+    group.add_argument('--attempt-id')
+    args = parser.parse_args()
+    cfg = read_runtime()
+    if args.record_before:
+        run_id = cfg['runId']
+        write_new(LOCAL / ('t37-main-before-' + run_id + '.json'),
+                  {'runId': run_id, 'fingerprint': fingerprint()})
+        print(json.dumps({'runId': run_id, 'mainBaselineRecorded': True}))
+        return 0
+    if not re.fullmatch(r'[a-f0-9]{32}', args.attempt_id):
+        parser.error('Invalid desktop attempt id')
+    return verify(cfg, args.attempt_id)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

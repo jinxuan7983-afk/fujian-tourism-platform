@@ -17,7 +17,7 @@ Page({
     const page = reset ? 1 : this.data.page + 1
     this.setData({ loading: true, error: '', requestId: '' })
     const city = this.data.cityIndex ? this.data.cities[this.data.cityIndex] : ''
-    const query = `?page=${page}&size=10&city=${encodeURIComponent(city)}&categoryId=${this.data.categoryId}&keyword=${encodeURIComponent(this.data.searched ? this.data.searchKeyword : this.data.keyword.trim())}`
+    const query = `?page=${page}&size=10&city=${encodeURIComponent(city)}&categoryId=${this.data.categoryId}&keyword=${encodeURIComponent(this.data.searchKeyword)}`
     try {
       const data = await api.request('/spots' + query)
       if (serial !== this._serial) return
@@ -41,13 +41,14 @@ Page({
     finally { if (serial === this._recommendSerial) this.setData({ recommendationsLoading: false }) }
   },
   recommendationImageError(event) { this.setData({ [`recommendations[${event.currentTarget.dataset.index}].imageFailed`]: true }) },
-  search() {
+  loadAndScrollResults(filters) {
     const intent = (this._scrollIntent || 0) + 1; this._scrollIntent = intent
-    this.setData({ searched: true, searchKeyword: this.data.keyword.trim(), searchFocused: false }, () => {
+    this.setData({ ...filters, searchFocused: false }, () => {
       if (intent === this._scrollIntent) wx.pageScrollTo({ selector: '#search-results', duration: 300 })
     })
-    this.load(true)
+    return this.load(true)
   },
+  search() { return this.loadAndScrollResults({ searched: true, searchKeyword: this.data.keyword.trim() }) },
   editKeyword() {
     const intent = (this._scrollIntent || 0) + 1
     this._scrollIntent = intent
@@ -61,9 +62,19 @@ Page({
   },
   retry() { this.load(true) },
   loadMore() { if (this.data.hasMore && !this.data.loading) this.load(false) },
-  selectCity(event) { this.setData({ cityIndex: Number(event.detail.value) }); this.load(true) },
+  selectCity(event) {
+    const cityIndex = Number(event.detail.value)
+    if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length || cityIndex === this.data.cityIndex) return
+    return this.loadAndScrollResults({ cityIndex })
+  },
   selectCategory(event) { this.setData({ categoryId: event.currentTarget.dataset.id }); this.load(true) },
-  clear() { this._scrollIntent = (this._scrollIntent || 0) + 1; this.setData({ keyword: '', searchFocused: false, searched: false, searchKeyword: '', cityIndex: 0, categoryId: '' }); this.load(true) },
+  clearKeyword() { return this.resetSearch({}) },
+  clear() { return this.resetSearch({ cityIndex: 0, categoryId: '' }) },
+  resetSearch(filters) {
+    this._scrollIntent = (this._scrollIntent || 0) + 1
+    this.setData({ ...filters, keyword: '', searchFocused: false, searched: false, searchKeyword: '' })
+    return this.load(true)
+  },
   openContent(event) { wx.navigateTo({ url: '/pages/content/list?type=' + event.currentTarget.dataset.type }) },
   open(event) { wx.navigateTo({ url: `/pages/spot/detail?id=${event.currentTarget.dataset.id}` }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },

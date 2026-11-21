@@ -13,16 +13,16 @@ const tick = () => new Promise(setImmediate)
 
 function setup(file = 'list') {
   let definition
-  const pending = [], navigation = []
+  const pending = [], navigation = [], scrolls = []
   const booking = { ...realBooking, day: (offset = 0) => ranges.addDays(today, offset) }
   const api = { request: (url, options) => new Promise((resolve, reject) => pending.push({ url, options, resolve, reject })), hotel: item => item }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, `../miniprogram/pages/hotel/${file}.js`), 'utf8'), {
     require: name => ({ '../../utils/api': api, '../../utils/booking': booking, '../../utils/hotel': ranges })[name],
     Page: value => { definition = value },
-    wx: { navigateTo: options => navigation.push(options.url), stopPullDownRefresh() {} }
+    wx: { navigateTo: options => navigation.push(options.url), pageScrollTo: options => scrolls.push(options), stopPullDownRefresh() {} }
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(values, callback) { Object.assign(this.data, values); if (callback) callback() } }
-  return { page, pending, navigation, booking }
+  return { page, pending, navigation, booking, scrolls }
 }
 
 test('入住选择覆盖完整90天窗口，拒绝半组、无效日期与超过晚数间数', () => {
@@ -39,16 +39,63 @@ test('入住选择覆盖完整90天窗口，拒绝半组、无效日期与超过
 
 test('起价视图仅使用匹配完整区间的服务端可订报价，合法零元保留', () => {
   assert.equal(ranges.stayQuoteView(quote(), selection, realBooking.money).amountText, '¥96.00')
+  assert.equal(ranges.stayQuoteView(quote(), selection, realBooking.money).status, 'AVAILABLE')
   assert.equal(ranges.stayQuoteView(quote({ amountCents: 0 }), selection, realBooking.money).amountText, '¥0.00')
-  for (const value of [null, quote({ amountCents: null }), quote({ amountCents: -1 }), quote({ quantity: 1 }), quote({ checkOut: '2026-11-18' }), quote({ roomTypeId: '' })]) {
+  for (const value of [null, quote({ amountCents: null }), quote({ amountCents: -1 }), quote({ quantity: 1 }), quote({ checkOut: '2026-11-18' }), quote({ roomTypeId: '' }), quote({ status: 'UNKNOWN' }), quote({ status: 'constructor' }), quote({ status: ['NO_ROOMS'] })]) {
     const result = ranges.stayQuoteView(value, selection, realBooking.money)
     assert.equal(result.available, false); assert.equal(result.amountText, ''); assert.equal(result.roomTypeId, '')
+    assert.equal(result.status, null)
   }
   for (const status of ['UNAVAILABLE', 'NO_ROOMS', 'CUTOFF']) {
     const result = ranges.stayQuoteView(quote({ status, amountCents: 123 }), selection, realBooking.money)
     assert.equal(result.available, false); assert.equal(result.amountText, '')
+    assert.equal(result.status, status)
     assert.doesNotMatch(result.statusText, /满房|¥/)
   }
+})
+
+test('住宿列表区分匹配、已验证可订和未知报价，翻页与改期不混入旧结果', async () => {
+  const { page, pending } = setup()
+  page.onLoad(selection)
+  pending[0].resolve(response([card('21', { status: 'UNAVAILABLE' }), card('22', { checkOut: '2026-11-18' }), card('23')], 5))
+  await tick()
+  assert.equal(page.data.total, 5)
+  assert.equal(page.data.bookableCount, 1)
+  assert.equal(page.data.unknownQuoteCount, 1)
+  assert.equal(page.data.hasMore, true)
+
+  page.onReachBottom()
+  pending[1].resolve(response([card('24', { amountCents: 0 })], 5))
+  await tick()
+  assert.equal(page.data.bookableCount, 2)
+  assert.equal(page.data.unknownQuoteCount, 1)
+
+  page.onReachBottom()
+  page.checkOutChanged({ detail: { value: '2026-11-20' } })
+  assert.equal(page.data.bookableCount, 0)
+  assert.equal(page.data.unknownQuoteCount, 0)
+  pending[3].resolve(response([card('25', { checkOut: '2026-11-20', nightCount: 3, status: 'NO_ROOMS' })]))
+  pending[2].resolve(response([card('25')], 5))
+  await tick()
+  assert.equal(page.data.total, 1)
+  assert.equal(page.data.bookableCount, 0)
+  assert.equal(page.data.unknownQuoteCount, 0)
+  assert.equal(page.data.hasMore, false)
+})
+
+test('无可订提示提供返到日期控件的入口，不发起新查询', () => {
+  const { page, pending, scrolls } = setup()
+  page.onLoad(selection)
+  page.adjustDates()
+  assert.equal(scrolls[0].selector, '#hotel-list-dates')
+  assert.equal(page.data.checkIn, selection.checkIn)
+  assert.equal(page.data.checkOut, selection.checkOut)
+  assert.equal(pending.length, 1)
+
+  const wxml = fs.readFileSync(path.join(__dirname, '../miniprogram/pages/hotel/list.wxml'), 'utf8')
+  assert.match(wxml, /id="hotel-list-dates"[^>]*>\s*<view class="stay-search-title">/)
+  assert.match(wxml, /items\.length && bookableCount === 0 && unknownQuoteCount === 0}}" class="hotel-no-rooms"/)
+  assert.match(wxml, /<button bindtap="adjustDates">调整日期<\/button>/)
 })
 
 test('列表查询携带选择日期、间数及既有城市景点条件', async () => {

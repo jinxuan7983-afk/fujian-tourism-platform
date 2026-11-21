@@ -1,0 +1,38 @@
+{
+  "recordedOn": "2026-11-21",
+  "runId": "c503e03806de4c6d8b5bffb449c9f422",
+  "legacyCommand": {
+    "action": "finish",
+    "ignoredByNewRun": true,
+    "originalBytesPreserved": true
+  },
+  "liveIsolation": {
+    "backendStoppedByCurrentCommand": true,
+    "adminWhileBackendStopped": 200,
+    "backendRestarted": true,
+    "fixtureRetained": true,
+    "finishAck": true,
+    "runnerExitCode": 0,
+    "releasedPorts": [18087, 15175, 13212]
+  },
+  "occupiedPort": {
+    "port": 18087,
+    "runnerExitCode": 1,
+    "existingListenerPreserved": true
+  },
+  "regression": {
+    "runnerControlChecksPassed": 5,
+    "t37SdkChecksPassed": 13,
+    "devToolsCompatibilityChecksPassed": 4,
+    "devToolsPowerShellFixturePassed": true
+  },
+  "primary": {
+    "databaseTableCount": 27,
+    "configurationCount": 4,
+    "mediaFileCount": 106,
+    "fingerprintsUnchanged": true,
+    "backendHealth": "UP",
+    "adminHttp": 200
+  },
+  "androidDeviceDetected": false
+}

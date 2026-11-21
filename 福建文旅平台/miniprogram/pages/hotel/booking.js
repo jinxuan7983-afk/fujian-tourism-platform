@@ -5,7 +5,7 @@ const booking = require('../../utils/booking')
 const ranges = require('../../utils/hotel')
 const { uuid } = require('../../utils/behavior')
 Page({
-  data: { hotel: null, room: null, availability: null, loading: true, submitting: false, uncertain: false, loggedIn: false, checkIn: '', checkOut: '', quantity: 1, contactName: '', contactPhone: '', amountText: '', priceNotice: '', error: '', requestId: '' },
+  data: { hotel: null, room: null, availability: null, loading: true, submitting: false, uncertain: false, loggedIn: false, checkIn: '', checkOut: '', quantity: 1, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', amountText: '', priceNotice: '', error: '', requestId: '' },
   onLoad(options) { this._target = ranges.bookingTarget(options); this._options = options; this._alive = true; this._visible = true; this._sequence = 0; this._userId = session.get()?.profile.id; this._logoutVersion = getApp().globalData.logoutVersion || 0; if (!this._target) { this.setData({ loading: false, error: '住宿预订参数不正确' }); return } this.setData({ checkIn: options.checkIn, checkOut: options.checkOut, quantity: Number(options.quantity) }); this.load() },
   onShow() {
     this._visible = true
@@ -13,7 +13,7 @@ Page({
     const loggedIn = Boolean(current)
     if (version !== this._logoutVersion || current && this._userId && current.profile.id !== this._userId) {
       this._request = null
-      this.setData({ loggedIn, contactName: '', contactPhone: '', uncertain: false })
+      this.setData({ loggedIn, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false })
     } else if (this.data.loggedIn !== loggedIn) {
       this.setData({ loggedIn })
     }
@@ -36,14 +36,32 @@ Page({
     const availability = ranges.availabilityView(data, booking.money)
     this.setData({ availability, amountText: availability.amountText })
   },
-  nameChanged(event) { if (!this.data.uncertain && !this.data.submitting) { this._request = null; this.setData({ contactName: event.detail.value }) } },
-  phoneChanged(event) { if (!this.data.uncertain && !this.data.submitting) { this._request = null; this.setData({ contactPhone: event.detail.value }) } },
+  nameChanged(event) {
+    if (this.data.uncertain || this.data.submitting || this._confirming) return
+    const contactName = event.detail.value
+    this._request = null
+    this.setData({ contactName, contactNameError: this.data.contactNameError ? booking.contactNameError(contactName) : '' })
+  },
+  phoneChanged(event) {
+    if (this.data.uncertain || this.data.submitting || this._confirming) return
+    const contactPhone = event.detail.value
+    this._request = null
+    this.setData({ contactPhone, contactPhoneError: this.data.contactPhoneError ? booking.contactPhoneError(contactPhone) : '' })
+  },
   async submit() {
     if (this.data.submitting || this._confirming || this.data.loading || !this._target) return
     if (!flow.open(this._target)) return
     if (!this.data.uncertain && !this.data.availability?.bookable) { this.setData({ error: '部分住宿日期不可预订，请返回调整日期或间数' }); return }
     const { contactName, contactPhone } = this.data
-    if (!contactName.trim() || contactName.trim().length > 32 || !/^1[3-9]\d{9}$/.test(contactPhone)) { this.setData({ error: '请填写联系人和有效的11位手机号' }); return }
+    const contactNameError = booking.contactNameError(contactName)
+    const contactPhoneError = booking.contactPhoneError(contactPhone)
+    if (contactNameError || contactPhoneError) {
+      const selector = contactNameError ? '#hotel-contact-name-field' : '#hotel-contact-phone-field'
+      this.setData({ contactNameError, contactPhoneError }, () => {
+        if (this._alive && this._visible) wx.pageScrollTo({ selector, duration: 250 })
+      })
+      return
+    }
     const owner = session.get()?.profile.id, active = () => this._alive && this._visible && owner === session.get()?.profile.id
     if (!this._request) {
       this._confirming = true
@@ -54,7 +72,7 @@ Page({
       this._request = { clientRequestId: uuid(), orderType: 'HOTEL', roomTypeId: this._options.roomTypeId, checkIn: this.data.checkIn, checkOut: this.data.checkOut, quantity: this.data.quantity, contactName: contactName.trim(), contactPhone, expectedAmountCents: this.data.availability.amountCents }
     }
     this.setData({ submitting: true, error: '', requestId: '' })
-    try { const order = await api.request('/orders', { method: 'POST', data: this._request }); if (!active()) { if (this._alive && owner === session.get()?.profile.id) this.setData({ uncertain: true, error: '订单结果已返回，请到我的订单核对；重试仍复用原预订请求。' }); return } this._request = null; this.setData({ contactName: '', contactPhone: '', uncertain: false }); wx.redirectTo({ url: '/pages/orders/detail?orderNo=' + order.orderNo }) }
+    try { const order = await api.request('/orders', { method: 'POST', data: this._request }); if (!active()) { if (this._alive && owner === session.get()?.profile.id) this.setData({ uncertain: true, error: '订单结果已返回，请到我的订单核对；重试仍复用原预订请求。' }); return } this._request = null; this.setData({ contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false }); wx.redirectTo({ url: '/pages/orders/detail?orderNo=' + order.orderNo }) }
     catch (error) {
       if (!active()) return
       const uncertain = !error.code || error.code === 'RETRY_LATER' || error.statusCode >= 500

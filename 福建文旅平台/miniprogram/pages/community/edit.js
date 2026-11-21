@@ -349,7 +349,13 @@ Page({
     } catch (error) { this.failed(operation, error) }
     finally { this.finish(operation) }
   },
-  leave() { this.disableLeaveGuard(); if (getCurrentPages().length > 1) wx.navigateBack({ delta: 1 }); else wx.switchTab({ url: '/pages/community/list' }) },
+  leave() {
+    this.disableLeaveGuard()
+    const pages = getCurrentPages()
+    const previous = pages[pages.length - 2]
+    if (previous?.route === 'pages/community/mine') wx.navigateBack({ delta: 1 })
+    else wx.redirectTo({ url: '/pages/community/mine' })
+  },
   async back() {
     if (this._operation || this._pendingWrite) { wx.showToast({ title: '操作尚未完成，请稍候', icon: 'none' }); return }
     if (!this.data.dirty || this.data.unavailable) { this.leave(); return }

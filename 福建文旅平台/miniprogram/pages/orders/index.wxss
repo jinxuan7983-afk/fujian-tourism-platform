@@ -8,3 +8,6 @@
 .order-type-filters button{width:auto;flex:0 0 auto;margin:0 16rpx 12rpx 0;box-sizing:border-box}
 .order-filters picker{display:block;margin:0;font-size:23rpx;color:#718b61}
 .order-status-value{display:flex;align-items:center;justify-content:space-between;min-height:72rpx;padding:0 18rpx;background:#edf1e5;border-radius:8rpx;box-sizing:border-box}
+
+.order-empty{text-align:center;color:#31583f;line-height:1.8}
+.order-empty button{width:100%}

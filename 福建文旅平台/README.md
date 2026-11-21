@@ -162,7 +162,7 @@ T38采用全新随机MySQL及18089后端，不写主库：10000景点、100000�
 
 T39本机非空成套恢复通过：源/恢复为两个MySQL进程与数据目录，六笔门票/三晚酒店订单、12明细、10事件、四媒体及独立key/config恢复一致；先核27表再启动恢复应用，关闭源MySQL后正常详情仍能解密完整联系人。最终70项、边界6项、CLI9项分别通过，高级模型独立复验，正式27表/四配置/106物理媒体树不变。工具入口`scripts/backup_bundle.py`支持`backup/verify/restore`，`verify`纯读，恢复只接受新隔离环境，不替换正式配置；私有连接由`pwsh -NoProfile -File scripts/New-BackupProfile.ps1`生成。依赖与停写备份/新实例恢复步骤见[25记录](../开发文档/25_T39非空订单成套备份与恢复验收记录.md)；完整演练`python -X utf8 tests/t39_restore.py`。当轮未执行域名/HTTPS或正式主库停机成套备份；实际主项目备份后由34补齐，当前本机交付范围见本文首节与38记录。
 
-本轮端到端环境入口为`python -X utf8 tests/t37_isolated.py`，独立随机MySQL、18087/15175；SDK驱动`tests/t37_miniprogram.cjs`与官方CLI脚本`Open-T37-Verification.ps1`只打开`.local`隔离副本。`tests/t37_database.py verify`复算订单和库存，`tests/t37_final_verify.py`执行100项客户端回归并只读检查主项目。私有会话/密码留在`.local/t37-runtime.json`；系统确认框直接点击，不替换业务接口。通过`.local/t37-command.json`写入新id及`finish`，只停止本轮持有的测试服务。
+本轮端到端环境入口为`python -X utf8 tests/t37_isolated.py`，独立随机MySQL、18087/15175；SDK驱动`tests/t37_miniprogram.cjs`与官方CLI脚本`Open-T37-Verification.ps1`只打开`.local`隔离副本。`tests/t37_database.py verify`复算订单和库存。桌面操作前用`tests/t37_final_verify.py --record-before`记录本轮主项目摘要，收尾后传入本次`--attempt-id`，执行当前客户端回归并核对主项目。私有会话/密码留在`.local/t37-runtime.json`；系统确认框直接点击，不替换业务接口。停机时向`.local/t37-command.json`写入本轮`runId`、新`id`和`finish`，等待匹配回执。[83隔离副本复验](../开发文档/83_T37隔离副本与会话保护复验.md)
 
 本轮测试入口为`python -X utf8 tests/m5_isolated.py --serve`，独立MySQL随机端口、后端18085、后台15173；小程序用`node tests/m5_miniprogram.cjs`打开`.local`内副本。隔离环境有明确标注的合成身份/验收内容，不会写入主项目公开列表。浏览器审核后按20记录继续原生流程，结束创建`.local/m5-verification-stop`正常停止自己的测试进程。
 

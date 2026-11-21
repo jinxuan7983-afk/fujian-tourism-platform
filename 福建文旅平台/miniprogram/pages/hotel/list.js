@@ -2,7 +2,7 @@ const api = require('../../utils/api')
 const booking = require('../../utils/booking')
 const ranges = require('../../utils/hotel')
 Page({
-  data: { items: [], page: 0, total: 0, loading: false, hasMore: false, error: '', requestId: '', keyword: '', activeKeyword: '', city: '', cityIndex: 0, cities: ['全部城市', '福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'], scenicId: '', scenicName: '', checkIn: '', checkOut: '', quantity: 1, nightCount: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', dateNotice: '' },
+  data: { items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, loading: false, hasMore: false, error: '', requestId: '', keyword: '', activeKeyword: '', city: '', cityIndex: 0, cities: ['全部城市', '福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'], scenicId: '', scenicName: '', checkIn: '', checkOut: '', quantity: 1, nightCount: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', dateNotice: '' },
   onLoad(options = {}) {
     this._alive = true; this._visible = true; this._sequence = 0
     const city = ranges.decodeQuery(options.city), keyword = ranges.decodeQuery(options.keyword)
@@ -39,17 +39,19 @@ Page({
     if (dates.dateNotice) reset = true
     const current = ++this._sequence
     const stay = ranges.staySelection(this.data, today)
-    if (!stay) { this._query = null; this.setData({ items: [], page: 0, total: 0, hasMore: false, loading: false, error: '请选择1至14晚、每晚1至5间，全部住宿日期须在90天预订窗口内', requestId: '' }); return }
+    if (!stay) { this._query = null; this.setData({ items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, hasMore: false, loading: false, error: '请选择1至14晚、每晚1至5间，全部住宿日期须在90天预订窗口内', requestId: '' }); return }
     const query = reset ? Object.assign({}, stay, { keyword: this.data.keyword.trim(), city: this.data.city, scenicId: this.data.scenicId }) : this._query
     const page = reset ? 1 : this.data.page + 1
     this._query = query
-    this.setData(Object.assign({ loading: true, error: '', requestId: '' }, reset ? { items: [], page: 0, total: 0, hasMore: false, nightCount: stay.nightCount, activeKeyword: query.keyword } : {}))
+    this.setData(Object.assign({ loading: true, error: '', requestId: '' }, reset ? { items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, hasMore: false, nightCount: stay.nightCount, activeKeyword: query.keyword } : {}))
     try {
       const data = await api.request(`/hotels?page=${page}&size=10&keyword=${encodeURIComponent(query.keyword)}&city=${encodeURIComponent(query.city)}&scenicId=${query.scenicId}&checkIn=${query.checkIn}&checkOut=${query.checkOut}&quantity=${query.quantity}`)
       if (!this._alive || !this._visible || current !== this._sequence) return
       const rows = data.items.map(item => Object.assign(api.hotel(item), { quoteView: ranges.stayQuoteView(item.stayQuote, query, booking.money) }))
       const items = (reset ? [] : this.data.items).concat(rows)
-      this.setData({ items, page, total: data.total, hasMore: items.length < data.total })
+      const bookableCount = items.filter(item => item.quoteView.available).length
+      const unknownQuoteCount = items.filter(item => !item.quoteView.status).length
+      this.setData({ items, page, total: data.total, bookableCount, unknownQuoteCount, hasMore: items.length < data.total })
     } catch (error) {
       if (this._alive && this._visible && current === this._sequence) this.setData({ error: error.message, requestId: error.requestId || '' })
     } finally {
@@ -60,6 +62,7 @@ Page({
   search() { return this.load(true) },
   selectCity(event) { const cityIndex = Number(event.detail.value); if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length) return; this.setData({ cityIndex, city: cityIndex ? this.data.cities[cityIndex] : '' }); this.load(true) },
   allHotels() { this.setData({ scenicId: '', scenicName: '' }); this.load(true) },
+  adjustDates() { wx.pageScrollTo({ selector: '#hotel-list-dates', duration: 250 }) },
   checkInChanged(event) { return this.changeDate('checkIn', event.detail.value) },
   checkOutChanged(event) { return this.changeDate('checkOut', event.detail.value) },
   changeDate(field, value) {
