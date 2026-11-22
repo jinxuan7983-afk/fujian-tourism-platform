@@ -1,0 +1,142 @@
+{
+  "run": "20261122T122708+0800-fd250896",
+  "source": "5336265",
+  "steps": [
+    {
+      "home": {
+        "initial": 20,
+        "city": 5,
+        "scrollTop": 656.7999877929688,
+        "search": [
+          "福州西湖公园"
+        ],
+        "keptCity": "福州",
+        "keptCategory": "自然风光",
+        "reset": 20,
+        "pickerInteraction": "SDK change event"
+      }
+    },
+    {
+      "map": {
+        "ordinaryTapSetOrigin": false,
+        "viewportUnchanged": true,
+        "explicitOrigin": true,
+        "cancelPreservedOrigin": true,
+        "mapInteraction": "SDK coordinates event"
+      }
+    },
+    {
+      "ticketForm": {
+        "phoneOnly": true,
+        "bookingErrorHidden": true,
+        "scrollTop": 225.60000610351562,
+        "errorCleared": true,
+        "date": "2026-11-24",
+        "amount": "¥12.00"
+      }
+    },
+    {
+      "ticketNative": {
+        "open": true,
+        "sdkCancelReturned": {},
+        "path": "pages/booking/index",
+        "confirming": true
+      }
+    },
+    {
+      "ticketConfirm": {
+        "called": true,
+        "returnValue": "{}",
+        "route": "pages/booking/index",
+        "confirming": true
+      }
+    },
+    {
+      "hotelForm": {
+        "phoneOnly": true,
+        "bookingErrorHidden": true,
+        "scrollTop": 228.8000030517578,
+        "errorCleared": true,
+        "checkIn": "2026-11-24",
+        "checkOut": "2026-11-26",
+        "amount": "¥48.00",
+        "pickerInteraction": "SDK change event"
+      }
+    },
+    {
+      "hotelNative": {
+        "called": true,
+        "sdkCancelReturnValue": "{}",
+        "route": "pages/hotel/booking",
+        "confirming": true
+      }
+    }
+  ],
+  "frozenDemoBase": "5eb46dd",
+  "clientFilesOverlaidAndHashVerified": 12,
+  "environment": "微信开发者工具 2.02.2609250 Windows iPhone 12/13 Pro 模拟器",
+  "independentReadOnlyDb": {
+    "port": 8674,
+    "launcherPid": 4816,
+    "identityVerified": true,
+    "before": {
+      "orders": 0,
+      "inventoryLines": 0,
+      "events": 0,
+      "ticketHeld": 0,
+      "ticketSold": 0,
+      "roomHeld": 0,
+      "roomSold": 0
+    },
+    "afterTicket": {
+      "orders": 0,
+      "inventoryLines": 0,
+      "events": 0,
+      "ticketHeld": 0,
+      "ticketSold": 0,
+      "roomHeld": 0,
+      "roomSold": 0
+    },
+    "afterHotel": {
+      "orders": 0,
+      "inventoryLines": 0,
+      "events": 0,
+      "ticketHeld": 0,
+      "ticketSold": 0,
+      "roomHeld": 0,
+      "roomSold": 0
+    }
+  },
+  "shutdown": {
+    "runnerExit": 0,
+    "demoPortsReleased": [
+      18095,
+      15179,
+      19427,
+      8674
+    ],
+    "remainingAdbEntries": 0
+  },
+  "screenshots": [
+    {
+      "file": "UX_首次使用三处复测_首页筛选_20261122.png",
+      "sha256": "aa117f5e1ce5c240b92c65e0b3476b50395e22a299c3134dcb19ce28d5e1a53a"
+    },
+    {
+      "file": "UX_首次使用三处复测_导览起点_20261122.png",
+      "sha256": "1cdda17104a1711597d14e36dd22bc359628f2210474b7242986a205632f4c8e"
+    },
+    {
+      "file": "UX_首次使用三处复测_门票联系人_20261122.png",
+      "sha256": "01322089d60058bf999c8363bbea4e84cc25e592b6db1d6abe10f1e9f5a1bddc"
+    },
+    {
+      "file": "UX_首次使用三处复测_住宿联系人_20261122.png",
+      "sha256": "20ee390e966bd29db3f246ed447c7024c88da01ed1e8cac3b9972ea90878a91e"
+    },
+    {
+      "file": "UX_首次使用三处复测_门票确认回调_20261122.png",
+      "sha256": "f6c3454bc7eebc64d36f3a7339f3733cf106c22732cde8835e861c4ffe3d197a"
+    }
+  ]
+}

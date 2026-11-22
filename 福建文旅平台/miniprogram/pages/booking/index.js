@@ -12,24 +12,33 @@ Page({
     this._userId = session.get()?.profile.id
     this._logoutVersion = getApp().globalData.logoutVersion || 0
     this._alive = true
+    this._visible = true
     this._sequence = 0
     this._calendarSequence = 0
     return this.load()
   },
   onShow() {
+    this._visible = true
     this._openingLogin = false
+    this.syncUser()
+    if (this.data.calendarStatus === 'ready' && !this.data.submitting && !this.data.uncertain && !this._confirming) this.recalculate()
+  },
+  syncUser() {
     const current = session.get()
     const logoutVersion = getApp().globalData.logoutVersion || 0
     const loggedIn = Boolean(current)
     if (logoutVersion !== this._logoutVersion || current && this._userId && current.profile.id !== this._userId) {
       this._request = null
-      this.setData({ loggedIn, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false })
+      this.setData({ loggedIn, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false, priceNotice: '' })
     } else if (this.data.loggedIn !== loggedIn) {
       this.setData({ loggedIn })
     }
     this._logoutVersion = logoutVersion
     if (current) this._userId = current.profile.id
-    if (this.data.calendarStatus === 'ready' && !this.data.submitting && !this.data.uncertain && !this._confirming) this.recalculate()
+  },
+  onHide() {
+    this._visible = false
+    this._visibilityVersion = (this._visibilityVersion || 0) + 1
   },
   onUnload() { this._alive = false; ++this._sequence; ++this._calendarSequence; this._request = null },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
@@ -63,7 +72,7 @@ Page({
       if (this._alive && current === this._sequence) this.setData({ loading: false, loggedIn: Boolean(session.get()) })
     }
   },
-  async loadCalendar() {
+  async loadCalendar(acceptQuote = null) {
     const ticket = this.data.tickets[this.data.ticketIndex]; if (!ticket) return
     const current = (this._calendarSequence || 0) + 1; this._calendarSequence = current
     const start = booking.day(), end = booking.day(89)
@@ -71,6 +80,7 @@ Page({
     try {
       const calendar = await api.request(`/tickets/${ticket.id}/calendar?startDate=${start}&endDate=${end}`)
       if (!this._alive || current !== this._calendarSequence) return
+      if (acceptQuote && !acceptQuote()) return this.loadCalendar()
       const today = booking.day()
       const formatted = calendar.map(item => ticketView.format(item, booking.money, today))
       const previousDate = this.data.selected?.date
@@ -80,6 +90,7 @@ Page({
       this.recalculate({ calendar: formatted, selected, calendarStatus: 'ready', error: '', requestId: '' })
     } catch (error) {
       if (!this._alive || current !== this._calendarSequence) return
+      if (acceptQuote && !acceptQuote()) return this.loadCalendar()
       this.setData({ calendarStatus: 'error', amountText: '暂无报价', error: error.message, requestId: error.requestId || '' })
       throw error
     }
@@ -141,6 +152,8 @@ Page({
     return loggedIn
   },
   async submit() {
+    if (!this._visible) return
+    this.syncUser()
     if (!this.openLogin()) return
     const { selected, quantity, contactName, contactPhone } = this.data
     if (!this.data.uncertain && (this.data.calendarStatus !== 'ready' || !ticketView.canBook(selected, quantity, booking.day()))) {
@@ -153,16 +166,26 @@ Page({
     if (contactNameError || contactPhoneError) {
       const selector = contactNameError ? '#ticket-contact-name-field' : '#ticket-contact-phone-field'
       this.setData({ contactNameError, contactPhoneError }, () => {
-        if (this._alive) wx.pageScrollTo({ selector, duration: 250 })
+        if (this._alive && this._visible) wx.pageScrollTo({ selector, duration: 250 })
       })
       return
     }
+    const owner = session.get()?.profile.id
+    if (!owner) return
+    const logoutVersion = getApp().globalData.logoutVersion || 0
+    const visibilityVersion = this._visibilityVersion
+    const sameUser = (allowSignedOut = false) => {
+      if (!this._alive || this._userId !== owner || logoutVersion !== (getApp().globalData.logoutVersion || 0)) return false
+      const current = session.get()?.profile.id
+      return current === owner || (allowSignedOut && !current)
+    }
+    const stillOnForm = () => this._visible && visibilityVersion === this._visibilityVersion && sameUser()
     if (!this._request) {
       this._confirming = true
       let accepted
       try { accepted = await booking.confirm({ title: '确认演示预订', content: `${this.data.scenicName} · ${this.data.tickets[this.data.ticketIndex].name} · ${selected.date} · ${quantity}份 · ${this.data.amountText}。这是演示数据，不产生真实门票或扣款。`, confirmText: '确认预订' }) }
       finally { this._confirming = false }
-      if (!accepted || !this._alive) return
+      if (!accepted || !stillOnForm()) return
       if (!ticketView.canBook(selected, quantity, booking.day())) {
         this.recalculate()
         this.setData({ error: '所选日期已过预订截止时间，请更换日期' })
@@ -171,14 +194,34 @@ Page({
       this._request = { clientRequestId: uuid(), orderType: 'TICKET', ticketProductId: this.data.tickets[this.data.ticketIndex].id, useDate: selected.date, quantity, contactName: contactName.trim(), contactPhone, expectedAmountCents: selected.priceCents * quantity }
     }
     this.setData({ submitting: true, error: '', requestId: '' })
-    try { const order = await api.request('/orders', { method: 'POST', data: this._request }); if (!this._alive) return; this._request = null; this.setData({ contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false }); wx.redirectTo({ url: '/pages/orders/detail?orderNo=' + order.orderNo }) }
+    try {
+      const order = await api.request('/orders', { method: 'POST', data: this._request })
+      if (!sameUser(true)) return
+      if (!stillOnForm()) {
+        this.setData({ uncertain: true, loggedIn: Boolean(session.get()) })
+        return
+      }
+      this._request = null
+      this.setData({ contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false })
+      wx.redirectTo({ url: '/pages/orders/detail?orderNo=' + order.orderNo })
+    }
     catch (error) {
-      if (!this._alive) return
-      const uncertain = !error.code || error.code === 'RETRY_LATER' || error.statusCode >= 500
+      if (!sameUser(true)) return
+      const rejectedAuth = ['UNAUTHENTICATED', 'ACCOUNT_DISABLED'].includes(error.code)
+      const uncertain = (rejectedAuth && this.data.uncertain) || !error.code || error.code === 'RETRY_LATER' || error.statusCode >= 500
       this.setData({ error: error.message, requestId: error.requestId || '', uncertain })
-      if (['UNAUTHENTICATED', 'ACCOUNT_DISABLED'].includes(error.code)) this.setData({ loggedIn: Boolean(session.get()) })
-      if (error.code === 'PRICE_CHANGED') { const old = this.data.amountText; this._request = null; try { await this.loadCalendar(); this.setData({ priceNotice: this.data.selected?.bookable && this.data.amountText !== '暂无报价' ? `价格发生变化：此前 ${old}，当前总价 ${this.data.amountText}。请查看新价格后再次确认。` : '价格发生变化，所选日期或数量不可预订，请调整后再次确认。' }) } catch (_) { this.setData({ priceNotice: '价格已变化，重新加载后核对价格再提交。' }) } }
-      else if (!uncertain && !['UNAUTHENTICATED', 'ACCOUNT_DISABLED'].includes(error.code)) { this._request = null; if (error.code === 'STOCK_INSUFFICIENT') try { await this.loadCalendar() } catch (_) {} }
+      if (rejectedAuth) this.setData({ loggedIn: Boolean(session.get()) })
+      if (error.code === 'PRICE_CHANGED') {
+        const old = this.data.amountText
+        this._request = null
+        try {
+          await this.loadCalendar(() => sameUser(true))
+          if (sameUser(true)) this.setData({ priceNotice: this.data.selected?.bookable && this.data.amountText !== '暂无报价' ? `价格发生变化：此前 ${old}，当前总价 ${this.data.amountText}。请查看新价格后再次确认。` : '价格发生变化，所选日期或数量不可预订，请调整后再次确认。' })
+        } catch (_) {
+          if (sameUser(true)) this.setData({ priceNotice: '价格已变化，重新加载后核对价格再提交。' })
+        }
+      }
+      else if (!uncertain && !rejectedAuth) { this._request = null; if (error.code === 'STOCK_INSUFFICIENT') try { await this.loadCalendar(() => sameUser(true)) } catch (_) {} }
     }
     finally { if (this._alive) this.setData({ submitting: false }) }
   },

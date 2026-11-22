@@ -38,7 +38,7 @@
       <view class="booking-notice">用于本次演示订单，手机号由本机后端加密保存。</view>
     </view>
     <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>
-    <view wx:if="{{uncertain}}" class="price-notice">提交结果尚未确认，表单已锁定。重试将复用原请求号，也可先在我的订单核对。</view>
+    <view wx:if="{{uncertain}}" class="price-notice">请先到“我的订单”核对预订结果。表单已暂时锁定，重试仍使用原预订请求。</view>
     <view wx:if="{{availability.hasAmount}}" class="hotel-total">演示总金额 <text>{{amountText}}</text></view>
     <view wx:elif="{{availability}}" class="booking-notice">所选日期暂无法计算总金额</view>
     <button class="booking-primary" bindtap="submit" disabled="{{loading || submitting || (!uncertain && !availability.bookable)}}" loading="{{submitting}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原住宿请求' : '提交演示住宿预订'}}</button>

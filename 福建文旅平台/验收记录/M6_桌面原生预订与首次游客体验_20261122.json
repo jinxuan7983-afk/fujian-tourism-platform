@@ -1,0 +1,425 @@
+{
+  "sourceCommit": "1be6039b8f24d77f8d314c87a1eec165b7a34cb7",
+  "toolVersion": "2.02.2609250",
+  "environment": "Windows WeChat DevTools iPhone 12/13 simulator with isolated full-catalog demo services",
+  "nativeBooking": {
+    "ui": {
+      "run": "20261122T180525+0800-887c3199",
+      "source": "1be6039",
+      "nativeConfirmation": "Windows desktop input; SDK for navigation, picker events and product state",
+      "steps": [
+        {
+          "ticketConfirmCancelled": {
+            "route": "pages/booking/index",
+            "confirming": false,
+            "submitting": false
+          }
+        },
+        {
+          "ticketCreation": {
+            "status": "PENDING_PAYMENT",
+            "amountCents": 1200
+          }
+        },
+        {
+          "ticketPayment": {
+            "status": "CONFIRMED",
+            "amountCents": 1200
+          }
+        },
+        {
+          "ticketCancelled": {
+            "status": "CANCELLED",
+            "amountCents": 1200
+          }
+        },
+        {
+          "ticketListed": true
+        },
+        {
+          "hotelQuote": {
+            "checkIn": "2026-11-24",
+            "checkOut": "2026-11-26",
+            "amount": "¥48.00",
+            "room": "DEMO·双床房",
+            "dateInput": "SDK picker change events"
+          }
+        },
+        {
+          "hotelCreation": {
+            "status": "PENDING_PAYMENT",
+            "amountCents": 4800,
+            "nightCount": 2
+          }
+        },
+        {
+          "hotelCancelled": {
+            "status": "CANCELLED",
+            "amountCents": 4800,
+            "inventoryCount": 2
+          }
+        },
+        {
+          "history": {
+            "cancelled": 2
+          }
+        }
+      ]
+    },
+    "databaseReadOnly": {
+      "columns": {
+        "orderTotals": [
+          "orders",
+          "totalCents",
+          "pending",
+          "confirmed",
+          "cancelled"
+        ],
+        "lineTotals": [
+          "lines",
+          "held",
+          "sold",
+          "released"
+        ],
+        "inventoryCounts": [
+          "ticketHeld",
+          "ticketSold",
+          "roomHeld",
+          "roomSold"
+        ],
+        "eventTotals": [
+          "events",
+          "create",
+          "demoPay",
+          "cancel"
+        ]
+      },
+      "stages": [
+        {
+          "stage": "dialog-cancel",
+          "at": "2026-11-22T18:48:24.30413+08:00",
+          "run": "20261122T180525+0800-887c3199",
+          "mysqlPort": 8021,
+          "orderTotals": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "lineTotals": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventoryCounts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eventTotals": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "details": ""
+        },
+        {
+          "stage": "ticket-pending",
+          "at": "2026-11-22T18:49:23.355467+08:00",
+          "run": "20261122T180525+0800-887c3199",
+          "mysqlPort": 8021,
+          "orderTotals": [
+            1,
+            1200,
+            1,
+            0,
+            0
+          ],
+          "lineTotals": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "inventoryCounts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "eventTotals": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "details": "TICKET:PENDING_PAYMENT:1200:1:0"
+        },
+        {
+          "stage": "ticket-paid",
+          "at": "2026-11-22T18:50:21.206303+08:00",
+          "run": "20261122T180525+0800-887c3199",
+          "mysqlPort": 8021,
+          "orderTotals": [
+            1,
+            1200,
+            0,
+            1,
+            0
+          ],
+          "lineTotals": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "inventoryCounts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "eventTotals": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "details": "TICKET:CONFIRMED:1200:1:0"
+        },
+        {
+          "stage": "ticket-cancelled",
+          "at": "2026-11-22T18:51:09.61121+08:00",
+          "run": "20261122T180525+0800-887c3199",
+          "mysqlPort": 8021,
+          "orderTotals": [
+            1,
+            1200,
+            0,
+            0,
+            1
+          ],
+          "lineTotals": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "inventoryCounts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eventTotals": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "details": "TICKET:CANCELLED:1200:1:0"
+        },
+        {
+          "stage": "hotel-pending",
+          "at": "2026-11-22T18:53:02.826518+08:00",
+          "run": "20261122T180525+0800-887c3199",
+          "mysqlPort": 8021,
+          "orderTotals": [
+            2,
+            6000,
+            1,
+            0,
+            1
+          ],
+          "lineTotals": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "inventoryCounts": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "eventTotals": [
+            4,
+            2,
+            1,
+            1
+          ],
+          "details": "HOTEL:PENDING_PAYMENT:4800:1:2|TICKET:CANCELLED:1200:1:0"
+        },
+        {
+          "stage": "hotel-cancelled",
+          "at": "2026-11-22T18:53:51.939315+08:00",
+          "run": "20261122T180525+0800-887c3199",
+          "mysqlPort": 8021,
+          "orderTotals": [
+            2,
+            6000,
+            0,
+            0,
+            2
+          ],
+          "lineTotals": [
+            3,
+            0,
+            0,
+            3
+          ],
+          "inventoryCounts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eventTotals": [
+            5,
+            2,
+            1,
+            2
+          ],
+          "details": "HOTEL:CANCELLED:4800:1:2|TICKET:CANCELLED:1200:1:0"
+        }
+      ]
+    },
+    "stoppedAt": "2026-11-22T18:54:15.242257+08:00",
+    "cleanupErrors": []
+  },
+  "firstVisit": {
+    "run": "20261122T185634+0800-58673632",
+    "interaction": "SDK in desktop simulator, anonymous visitor or isolated demo login screen, SDK change events for pickers",
+    "observations": [
+      {
+        "step": "匿名首次进入",
+        "total": 20,
+        "search": "探索",
+        "homeTitle": "一程山海，万般福建。"
+      },
+      {
+        "step": "搜索到景点详情",
+        "keyword": "三坊七巷",
+        "total": 1,
+        "title": "三坊七巷",
+        "visibleActions": [
+          "路线",
+          "讲解",
+          "演示门票",
+          "住宿"
+        ]
+      },
+      {
+        "step": "详情门票入口",
+        "page": "pages/spot/detail",
+        "reached": "↗演示门票预订",
+        "ticketCards": [
+          "DEMO·体验票查看日期与余票 ›"
+        ]
+      },
+      {
+        "step": "匿名看票和取消登录",
+        "availableDates": 3,
+        "date": "2026-11-24",
+        "price": "¥12.00",
+        "afterReturn": "2026-11-24",
+        "authSummary": "",
+        "cancelButtonUsed": false
+      },
+      {
+        "step": "通过景点底部链接继续探索",
+        "before": "三坊七巷",
+        "after": "",
+        "total": 20,
+        "scrolled": 0
+      },
+      {
+        "step": "首次进入路线",
+        "target": "三坊七巷",
+        "hasOrigin": false,
+        "next": "已选三坊七巷为终点，可点“地图选起点”选择出发点",
+        "toolbar": [
+          "地图选起点",
+          "全部景点",
+          "使用说明"
+        ],
+        "currentPosition": {
+          "left": 57.79999923706055,
+          "top": 559.5499877929688
+        },
+        "firstResultDetailLink": false
+      },
+      {
+        "step": "完成路线规划",
+        "mapOrigin": "福州西湖公园",
+        "target": "三坊七巷",
+        "result": {
+          "distanceText": "1.5 公里",
+          "durationText": "20 分钟",
+          "mode": "WALKING"
+        },
+        "routeProblem": "",
+        "detailLink": true
+      },
+      {
+        "step": "点登录页内返回按钮重新核对",
+        "spot": "三坊七巷",
+        "purpose": "以下为隔离库合成身份，不是微信登录。模拟支付不扣款。",
+        "dateBefore": "2026-11-24",
+        "dateAfter": "2026-11-24",
+        "loggedIn": false
+      },
+      {
+        "step": "首页选福州后查看列表",
+        "city": "福州",
+        "count": 1,
+        "scrollTop": 604.7999877929688,
+        "resultCityPicker": false,
+        "reset": "重置全部筛选"
+      },
+      {
+        "step": "首次打开酒店列表",
+        "buttons": [
+          "−",
+          "＋",
+          "查询",
+          "调整日期"
+        ],
+        "total": 5,
+        "currentCount": 0,
+        "checkIn": "2026-11-23",
+        "checkOut": "2026-11-24"
+      },
+      {
+        "step": "匿名浏览社区",
+        "buttons": [
+          "写第一篇游记",
+          "浏览景点"
+        ]
+      },
+      {
+        "step": "住宿改到次日",
+        "before": [
+          "2026-11-23",
+          "2026-11-24",
+          0
+        ],
+        "after": [
+          "2026-11-24",
+          "2026-11-25",
+          5
+        ],
+        "pickerMethod": "SDK change",
+        "notice": "离店日已调整为2026-11-25，共1晚。报价将按新日期重新计算。"
+      }
+    ],
+    "stoppedAt": "2026-11-22T19:03:01.790856+08:00",
+    "cleanupErrors": []
+  },
+  "demoPortsStillListening": []
+}

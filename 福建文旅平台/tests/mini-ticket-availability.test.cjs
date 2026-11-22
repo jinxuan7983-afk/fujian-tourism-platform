@@ -33,7 +33,7 @@ function harness({ selected = day() } = {}) {
     Page: value => { definition = value }, getApp: () => ({ globalData: {} }),
     wx: { redirectTo: value => navigation.push(value), stopPullDownRefresh: () => { stopped++ }, navigateTo() {} }, console
   })
-  const page = { ...definition, data: structuredClone(definition.data), _alive: true, _scenicId: '1', _sequence: 0, _calendarSequence: 0,
+  const page = { ...definition, data: structuredClone(definition.data), _alive: true, _visible: true, _scenicId: '1', _userId: '7', _logoutVersion: 0, _sequence: 0, _calendarSequence: 0,
     setData(value) { writes.push(structuredClone(value)); Object.assign(this.data, value) } }
   Object.assign(page.data, { loading: false, calendarStatus: 'ready', tickets: [{ id: '2', name: '成人票' }, { id: '3', name: '儿童票' }], selected: selected && availability.format(selected, money), quantity: 2, contactName: ' 测试联系人 ', contactPhone: '13800001234' })
   page.recalculate()

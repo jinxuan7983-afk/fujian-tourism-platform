@@ -65,7 +65,7 @@
       <view class="booking-notice">联系信息仅用于本次演示订单，使用日00:00前可取消演示订单。</view>
     </view>
     <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>
-    <view wx:if="{{uncertain}}" class="price-notice">提交结果尚未确认。表单已暂时锁定；重试将复用原请求号，也可以先到“我的订单”查询。</view>
+    <view wx:if="{{uncertain}}" class="price-notice">请先到“我的订单”核对预订结果。表单已暂时锁定，重试仍使用原预订请求。</view>
     <view class="booking-total"><text>演示总金额</text><text class="amount">{{amountText}}</text></view>
     <button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting || (!uncertain && !selectionBookable)}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原预订请求' : '提交演示预订'}}</button>
     <button class="booking-secondary" bindtap="viewOrders">查看我的订单</button>

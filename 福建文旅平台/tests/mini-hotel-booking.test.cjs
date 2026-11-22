@@ -20,7 +20,7 @@ test('住宿入口正确还原URL编码的中文城市和关键词，错误编�
 function harness() {
   let definition, nextId = 0, confirm = async () => true, responder = async (url) => url.startsWith('/room-types/') ? structuredClone(quote) : { orderNo: 'H' + '1'.repeat(32) }
   let signedIn = true
-  const requests = [], navigation = [], prompts = [], loginTargets = [], scrolls = [], app = { globalData: {} }, identity = { profile: { id: '7' } }
+  const requests = [], navigation = [], prompts = [], loginTargets = [], scrolls = [], app = { globalData: { logoutVersion: 0 } }, identity = { profile: { id: '7' } }
   const dependencies = {
     '../../utils/api': { hotel: value => value, request: async (url,options) => { requests.push({ url, method: options?.method || 'GET', body: structuredClone(options?.data) }); return responder(url,options) } },
     '../../utils/session': { get: () => signedIn ? identity : null }, '../../utils/login-flow': { open: url => { if (!signedIn) loginTargets.push(url); return signedIn } }, '../../utils/hotel': ranges,
@@ -101,8 +101,103 @@ test('住宿联系人错误分别定位和消除，完成后只提交有效资�
   assert.match(wxml, /id="hotel-contact-phone-field"[^>]*>[\s\S]*?<input[^>]*bindinput="phoneChanged"[^>]*\/>\s*<[^>]*>\{\{contactPhoneError\}\}/)
 })
 test('住宿响应丢失后锁定联系人和调整入口，重试复用原号与完全相同内容',async()=>{const h=harness();let n=0;h.respond(async()=>{if(++n===1)throw new Error('丢失响应');return{orderNo:'H'+'1'.repeat(32)}});await h.page.submit();h.page.nameChanged({detail:{value:'改动'}});assert.equal(h.page.data.contactName,' 测试住宿联系人 ');assert.equal(h.page.data.uncertain,true);await h.page.submit();assert.deepEqual(h.post()[0].body,h.post()[1].body);assert.equal(h.prompts.length,1);assert.equal(h.navigation.length,1);})
+
+test('住宿重试遇到登录失效后，同账号恢复仍锁定表单并复用原请求', async () => {
+  const h = harness()
+  const orderNo = 'H' + '1'.repeat(32)
+  h.respond(async () => {
+    if (h.post().length === 1) throw new Error('订单已创建，响应丢失')
+    if (h.post().length === 2) {
+      h.setSignedIn(false)
+      throw Object.assign(new Error('登录已失效'), { code: 'UNAUTHENTICATED', statusCode: 401 })
+    }
+    return { orderNo }
+  })
+
+  await h.page.submit()
+  assert.equal(h.page.data.uncertain, true)
+  const original = h.post()[0].body
+  h.confirm(async () => assert.fail('重试原预订无需再次确认'))
+  await h.page.submit()
+  assert.equal(h.page.data.loggedIn, false)
+  assert.equal(h.navigation.length, 0)
+
+  h.setSignedIn(true)
+  h.page.onShow()
+  assert.equal(h.page.data.uncertain, true)
+  h.page.nameChanged({ detail: { value: '另外的联系人' } })
+  h.page.phoneChanged({ detail: { value: '13900001234' } })
+  assert.equal(h.page.data.contactName, ' 测试住宿联系人 ')
+  assert.equal(h.page.data.contactPhone, '13800001234')
+  await h.page.submit()
+  assert.deepEqual(h.post().map(request => request.body), [original, original, original])
+  assert.equal(h.navigation.length, 1)
+  assert.equal(h.navigation[0].url, '/pages/orders/detail?orderNo=' + orderNo)
+})
+
+test('住宿待重试时直接换账号提交会清除旧联系人及请求', async () => {
+  const h = harness()
+  h.respond(async () => { throw new Error('响应丢失') })
+  await h.page.submit()
+  assert.equal(h.page.data.uncertain, true)
+  const original = h.post()[0].body
+
+  h.identity.profile.id = '8'
+  h.respond(async () => ({ orderNo: 'H' + '2'.repeat(32) }))
+  await h.page.submit()
+  assert.equal(h.post().length, 1)
+  assert.equal(h.page.data.contactName, '')
+  assert.equal(h.page.data.contactPhone, '')
+  assert.equal(h.page.data.uncertain, false)
+
+  h.page.nameChanged({ detail: { value: '新账号联系人' } })
+  h.page.phoneChanged({ detail: { value: '13900001234' } })
+  await h.page.submit()
+  assert.equal(h.post().length, 2)
+  assert.notEqual(h.post()[1].body.clientRequestId, original.clientRequestId)
+  assert.equal(h.post()[1].body.contactName, '新账号联系人')
+  assert.equal(h.post()[1].body.contactPhone, '13900001234')
+})
+
 test('住宿503重试保留原请求号，不生成第二个业务意图',async()=>{const h=harness();h.respond(async()=>{throw Object.assign(new Error('繁忙'),{code:'RETRY_LATER',statusCode:503})});await h.page.submit();await h.page.submit();assert.equal(h.post()[0].body.clientRequestId,h.post()[1].body.clientRequestId);assert.equal(h.page.data.uncertain,true);})
 test('单晚改价会重新读取完整报价、保留联系人并要求新的确认和请求号',async()=>{const h=harness();let sent=0;h.respond(async(url)=>{if(url.startsWith('/room-types/'))return{...structuredClone(quote),amountCents:12200,days:quote.days.map((day,i)=>({...day,priceCents:i===1?2100:day.priceCents}))};if(++sent===1)throw Object.assign(new Error('价格变化'),{code:'PRICE_CHANGED',details:{currentAmountCents:12200}});return{orderNo:'H'+'1'.repeat(32)}});await h.page.submit();assert.match(h.page.data.priceNotice,/120.00.*122.00/);assert.equal(h.page.data.contactPhone,'13800001234');assert.equal(h.page.data.availability.days[1].subtotalText,'¥42.00');await h.page.submit();assert.equal(h.prompts.length,2);assert.notEqual(h.post()[0].body.clientRequestId,h.post()[1].body.clientRequestId);assert.equal(h.post()[1].body.expectedAmountCents,12200);})
+
+test('住宿改价刷新期间换账号，旧报价请求失败后显示新报价', async () => {
+  const h = harness()
+  let rejectOldQuote, resolveCurrentQuote
+  const oldQuote = new Promise((_, reject) => { rejectOldQuote = reject })
+  const currentQuote = new Promise(resolve => { resolveCurrentQuote = resolve })
+  const quoteUsers = []
+  h.respond(async url => {
+    if (url === '/orders') throw Object.assign(new Error('旧账号订单价格变化'), { code: 'PRICE_CHANGED', requestId: 'old-price-post' })
+    assert.match(url, /^\/room-types\/31\/availability\?/)
+    const userId = h.identity.profile.id
+    quoteUsers.push(userId)
+    return userId === '7' ? oldQuote : currentQuote
+  })
+
+  const submission = h.page.submit()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(quoteUsers, ['7'])
+  h.identity.profile.id = '8'
+  h.page.onShow()
+  rejectOldQuote(Object.assign(new Error('旧账号报价加载失败'), { requestId: 'old-quote-get' }))
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(quoteUsers, ['7', '8'])
+  assert.notEqual(h.page.data.requestId, 'old-quote-get')
+  assert.equal(h.page.data.priceNotice, '')
+
+  const days = quote.days.map((day, index) => index === 0 ? { ...day, priceCents: 1100 } : day)
+  resolveCurrentQuote({ ...quote, amountCents: 12200, days })
+  await submission
+  assert.equal(h.post().length, 1)
+  assert.equal(h.page.data.availability.bookable, true)
+  assert.equal(h.page.data.amountText, '¥122.00')
+  assert.equal(h.page.data.error, '')
+  assert.equal(h.page.data.requestId, '')
+  assert.equal(h.page.data.priceNotice, '')
+})
+
 test('中间晚缺房后刷新全部夜晚、保留联系人，不再允许提交',async()=>{const h=harness();h.respond(async(url)=>{if(url.startsWith('/room-types/'))return{...structuredClone(quote),bookable:false,amountCents:null,unavailableDates:['2026-10-22']};throw Object.assign(new Error('无房'),{code:'STOCK_INSUFFICIENT'})});await h.page.submit();assert.equal(h.page._request,null);assert.equal(h.page.data.availability.bookable,false);assert.equal(h.page.data.contactPhone,'13800001234');await h.page.submit();assert.equal(h.post().length,1);})
 test('住宿确认期间锁定联系人，重复点击只弹出一个确认框并发起一个请求', async () => {
   const h = harness()
@@ -122,7 +217,27 @@ test('住宿确认期间锁定联系人，重复点击只弹出一个确认框�
   assert.equal(h.post()[0].body.contactName, '测试住宿联系人')
   assert.equal(h.post()[0].body.contactPhone, '13800001234')
 })
-test('取消住宿确认、隐藏页面或切换身份，迟到确认均不创建订单',async()=>{for(const mode of ['cancel','hide','identity']){const h=harness();h.confirm(async()=>{if(mode==='hide')h.page.onHide();if(mode==='identity')h.identity.profile.id='8';return mode!=='cancel'});await h.page.submit();assert.equal(h.post().length,0,mode)}})
+test('迟到的住宿确认在离开页面或更改登录身份后不会提交', async t => {
+  for (const [name, transition] of [
+    ['取消确认', () => false],
+    ['卸载页面', h => h.page.onUnload()],
+    ['隐藏页面', h => h.page.onHide()],
+    ['隐藏后返回', h => { h.page.onHide(); h.page.onShow() }],
+    ['明确退出后以同账号登录', h => { h.app.globalData.logoutVersion++ }],
+    ['切换账号', h => { h.identity.profile.id = '8' }]
+  ]) {
+    await t.test(name, async () => {
+      const h = harness()
+      let resolveConfirmation
+      h.confirm(() => new Promise(resolve => { resolveConfirmation = resolve }))
+      const first = h.page.submit()
+      assert.equal(h.post().length, 0)
+      resolveConfirmation(transition(h) !== false)
+      await first
+      assert.equal(h.post().length, 0)
+    })
+  }
+})
 test('住宿明确退出和换账号清除联系人字段错误及不确定请求', () => {
   const h = harness()
   h.page._request = { clientRequestId: 'old' }
@@ -138,7 +253,63 @@ test('住宿明确退出和换账号清除联系人字段错误及不确定请�
   assert.equal(h.page.data.contactName, '')
   assert.equal(h.page.data.contactNameError, '')
 })
-test('住宿提交后隐藏页面，返回重试仍复用已确认请求而不在隐藏页导航',async()=>{const h=harness();let release;h.respond(()=>new Promise(resolve=>{release=resolve}));const first=h.page.submit();for(let i=0;i<10&&h.post().length===0;i++)await Promise.resolve();assert.equal(typeof release,'function');h.page.onHide();release({orderNo:'H'+'1'.repeat(32)});await first;assert.equal(h.navigation.length,0);assert.equal(h.page.data.uncertain,true);h.page.onShow();h.respond(async()=>({orderNo:'H'+'1'.repeat(32)}));await h.page.submit();assert.deepEqual(h.post()[0].body,h.post()[1].body);assert.equal(h.navigation.length,1);})
+test('住宿已发送请求在离开页面后保留原内容并锁定表单', async t => {
+  for (const [name, finish] of [
+    ['隐藏时收到成功', (h, resolve) => resolve({ orderNo: 'H' + '1'.repeat(32) })],
+    ['返回后收到成功', (h, resolve) => { h.page.onShow(); resolve({ orderNo: 'H' + '1'.repeat(32) }) }],
+    ['隐藏时响应丢失', (h, resolve, reject) => reject(new Error('模拟网络响应丢失'))],
+    ['短暂失去会话时收到成功', (h, resolve) => { h.setSignedIn(false); resolve({ orderNo: 'H' + '1'.repeat(32) }) }]
+  ]) {
+    await t.test(name, async () => {
+      const h = harness()
+      let resolveOrder, rejectOrder
+      h.respond(() => new Promise((resolve, reject) => { resolveOrder = resolve; rejectOrder = reject }))
+      const first = h.page.submit()
+      await new Promise(resolve => setImmediate(resolve))
+      assert.equal(h.post().length, 1)
+      h.page.onHide()
+      finish(h, resolveOrder, rejectOrder)
+      await first
+      assert.equal(h.navigation.length, 0)
+      assert.equal(h.page.data.submitting, false)
+      assert.equal(h.page.data.uncertain, true)
+      h.page.nameChanged({ detail: { value: '改动' } })
+      assert.equal(h.page.data.contactName, ' 测试住宿联系人 ')
+      h.setSignedIn(true)
+      h.page.onShow()
+      h.confirm(async () => assert.fail('原请求重试无需再次确认'))
+      h.respond(async () => ({ orderNo: 'H' + '1'.repeat(32) }))
+      await h.page.submit()
+      assert.equal(h.post().length, 2)
+      assert.deepEqual(h.post()[1].body, h.post()[0].body)
+      assert.equal(h.navigation.length, 1)
+    })
+  }
+})
+
+test('明确退出或切换账号后旧住宿结果不会触发导航或恢复旧请求', async t => {
+  for (const [name, changeAccount] of [
+    ['明确退出后以同账号登录', h => { h.app.globalData.logoutVersion = 1 }],
+    ['切换账号', h => { h.identity.profile.id = '8' }]
+  ]) {
+    await t.test(name, async () => {
+      const h = harness()
+      let resolveOrder
+      h.respond(() => new Promise(resolve => { resolveOrder = resolve }))
+      const first = h.page.submit()
+      await new Promise(resolve => setImmediate(resolve))
+      assert.equal(h.post().length, 1)
+      changeAccount(h)
+      h.page.onShow()
+      resolveOrder({ orderNo: 'H' + '1'.repeat(32) })
+      await first
+      assert.equal(h.navigation.length, 0)
+      assert.equal(h.page.data.uncertain, false)
+      assert.equal(h.page._request, null)
+      assert.equal(h.page.data.submitting, false)
+    })
+  }
+})
 test('酒店订单列表与支付取消文本使用住宿日期和间数',()=>{const row={orderType:'HOTEL',resourceName:'演示酒店',productName:'双床房',checkIn:route.checkIn,checkOut:route.checkOut,nightCount:3,quantity:2,amountCents:12000,status:'CONFIRMED'};const view=booking.order(row);assert.match(view.dateText,/入住.*离店.*3晚/);assert.equal(view.quantityText,'2间');for(const action of ['demo-pay','cancel']){const prompt=booking.actionPrompt(row,action);assert.match(prompt.content,/3晚，每晚2间/);assert.doesNotMatch(prompt.content,/undefined|2份/)}})
 
 test('改价后日期不可订且无总额时提示调整，不展示空白总价',async()=>{const h=harness();h.respond(async(url)=>{if(url.startsWith('/room-types/'))return{...structuredClone(quote),bookable:false,amountCents:null,unavailableDates:['2026-10-22'],days:quote.days.map((day,i)=>i===1?{...day,saleStatus:'UNCONFIGURED',priceCents:null,availableCount:0}:day)};throw Object.assign(new Error('价格变化'),{code:'PRICE_CHANGED'})});await h.page.submit();assert.match(h.page.data.priceNotice,/不可预订.*调整/);assert.doesNotMatch(h.page.data.priceNotice,/当前总价\s*。/);assert.equal(h.page._request,null);await h.page.submit();assert.equal(h.post().length,1)})
