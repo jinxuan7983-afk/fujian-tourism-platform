@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const maps = require('../../utils/map')
+const searchReturn = require('../../utils/spot-search-return')
 const ICON = '/assets/brand/marker.png'
 const samePoint = (a, b) => !!a && !!b && Number(a.latitude) === Number(b.latitude) && Number(a.longitude) === Number(b.longitude)
 Page({
@@ -10,7 +11,8 @@ Page({
     spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false,
     cityIndex: 0, cities: maps.CITIES, modes: maps.MODES, mode: 'WALKING',
     origin: null, originText: '请选择起点', originCoords: '', locating: false, pickingOrigin: false, locationError: '',
-    target: null, targetOutsideList: false, sameEndpoints: false, route: null, routeText: null, routeNotice: '', routeError: '', requestId: '',
+    target: null, targetFromDetail: false, targetOutsideList: false, sameEndpoints: false, searchReturnLabel: '',
+    route: null, routeText: null, routeNotice: '', routeError: '', requestId: '',
     stepsExpanded: false, visibleSteps: [], plannerExpanded: true, helpExpanded: false,
     loading: false, planning: false, error: '', listRequestId: ''
   },
@@ -29,8 +31,11 @@ Page({
   },
   onUnload() { this.onHide(); this._alive = false; this._mapReady = false },
   setEndpoints(patch) {
-    const { origin = this.data.origin, target = this.data.target } = patch
-    this.setData({ ...patch, sameEndpoints: samePoint(origin, target) })
+    const { origin = this.data.origin, target = this.data.target, targetFromDetail = this.data.targetFromDetail } = patch
+    const returnTo = this.spotSearchFor(target?.id)
+    if (!returnTo) this._spotSearchReturn = null
+    this.setData({ ...patch, targetFromDetail: !!target && targetFromDetail, sameEndpoints: samePoint(origin, target),
+      searchReturnLabel: returnTo?.label || '' })
   },
   resetRoute() {
     this._routeSequence = (this._routeSequence || 0) + 1
@@ -42,8 +47,15 @@ Page({
     this._visible = true
     const app = getApp()
     const pending = app && app.globalData ? app.globalData.mapTargetId : ''
-    if (!pending) return
+    if (!pending) {
+      if (this.data.searchReturnLabel && !this.spotSearchFor(this.data.target?.id)) this.setData({ searchReturnLabel: '' })
+      return
+    }
     app.globalData.mapTargetId = ''
+    this._pendingSearchReturn = searchReturn.forSpot(app.globalData.mapTargetSearchReturn, pending)
+    delete app.globalData.mapTargetSearchReturn
+    this._spotSearchReturn = null
+    this.setData({ searchReturnLabel: '' })
     this._pendingTargetId = pending
     if (this.data.cityIndex) {
       this.stopLocationWatch()
@@ -61,6 +73,7 @@ Page({
     this._pendingTargetId = ''
     if (this.data.spots.some(item => String(item.id) === String(id))) this.focusSpot(id, true)
     else {
+      this._pendingSearchReturn = null
       this.setEndpoints({ ...this.resetRoute(), target: null, routeError: '目标景点暂未开放地图浏览，请重新选择' })
       this.drawMarkers()
     }
@@ -99,6 +112,7 @@ Page({
     const cityIndex = Number(event.detail.value)
     if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length || cityIndex === this.data.cityIndex) return
     this._pendingTargetId = ''
+    this._pendingSearchReturn = null
     this.stopLocationWatch()
     this._viewportSequence = (this._viewportSequence || 0) + 1
     if (this.data.planning) this._routeSequence = (this._routeSequence || 0) + 1
@@ -205,7 +219,7 @@ Page({
       success: location => {
         if (!current()) return
         if (!maps.inFujian(location.latitude, location.longitude)) {
-          const message = '当前定位不在福建境内，请点“地图选起点”'
+          const message = '当前定位不在福建境内，请点“手动选起点”'
           this.setData({ locationError: message, locating: false })
           wx.showToast({ title: message, icon: 'none', duration: 3000 }); return
         }
@@ -214,7 +228,7 @@ Page({
       fail: error => {
         if (!current()) return
         const denied = /auth|deny|permission/i.test(error && error.errMsg || '')
-        const message = denied ? '已拒绝定位，请点“地图选起点”' : '暂时无法获取定位，请点“地图选起点”'
+        const message = denied ? '已拒绝定位，请点“手动选起点”' : '暂时无法获取定位，请点“手动选起点”'
         this.setData({ locationError: message, locating: false })
         wx.showToast({ title: message, icon: 'none', duration: 2500 })
       },
@@ -254,14 +268,20 @@ Page({
     const spot = this.data.spots.find(item => String(item.id) === String(id))
     if (!spot) return
     this._pendingTargetId = ''
-    const unchanged = this.data.target && String(this.data.target.id) === String(spot.id) && samePoint(this.data.target, spot)
-    this.setEndpoints({ ...(unchanged ? {} : this.resetRoute()), target: spot, pickingOrigin: false })
+    const sameTarget = this.data.target && String(this.data.target.id) === String(spot.id)
+    if (fromPending) this._spotSearchReturn = this._pendingSearchReturn
+    else if (!sameTarget) this._spotSearchReturn = null
+    this._pendingSearchReturn = null
+    const unchanged = sameTarget && samePoint(this.data.target, spot)
+    const targetFromDetail = Boolean(fromPending || (sameTarget && this.data.targetFromDetail))
+    this.setEndpoints({ ...(unchanged ? {} : this.resetRoute()), target: spot, targetFromDetail, pickingOrigin: false })
     this.drawMarkers()
     this.focusView(spot, 14)
     this.scrollMap()
   },
   clearTarget() {
     this._pendingTargetId = ''
+    this._pendingSearchReturn = null
     this.setEndpoints({ ...this.resetRoute(), target: null })
     this.drawMarkers()
   },
@@ -347,6 +367,8 @@ Page({
     } finally { if (this._alive && sequence === this._routeSequence) this.setData({ planning: false }) }
   },
   openSpot() { if (this.data.target) wx.navigateTo({ url: '/pages/spot/detail?id=' + this.data.target.id }) },
+  spotSearchFor(id) { return searchReturn.forSpot(this._spotSearchReturn, id) },
+  backToSearch() { searchReturn.open(this.spotSearchFor(this.data.target?.id)) },
   openInMap() {
     const spot = this.data.target
     if (!spot) { wx.showToast({ title: '请先选择景点', icon: 'none' }); return }

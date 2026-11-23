@@ -74,6 +74,27 @@ class M3HotelTest {
     @Test void tc26NightsQuantityAndLastNightWindowHaveExactBoundaries(){LocalDate today=now.toLocalDate();for(int nights:List.of(0,15))code("INVALID_ARGUMENT",()->hotels.availability(room,date,date.plusDays(nights),1));for(int q:List.of(0,6))code("INVALID_ARGUMENT",()->hotels.availability(room,date,date.plusDays(1),q));assertDoesNotThrow(()->hotels.availability(room,date,date.plusDays(14),1));assertDoesNotThrow(()->hotels.availability(room,today.plusDays(89),today.plusDays(90),5));code("INVALID_ARGUMENT",()->hotels.availability(room,today.plusDays(89),today.plusDays(91),1));code("INVALID_ARGUMENT",()->hotels.availability(room,today.minusDays(1),today,1));hotels.writeCalendar(room,new TicketService.CalendarWrite(List.of(day(today.plusDays(89),0,5,null))),admin);String no=orders.create(input(UUID.randomUUID().toString(),today.plusDays(89),today.plusDays(90),5,0),user).orderNo();assertEquals(0L,((Number)orders.detail(no,AuthService.id(user)).get("amountCents")).longValue());}
     @Test void changedNightReturnsCompleteNewPriceWithoutConsumingRequest(){var in=input();db.update("UPDATE room_inventory SET price_cents=2100 WHERE room_type_id=? AND stay_date=?",room,date.plusDays(1));var p=code("PRICE_CHANGED",()->orders.create(in,user));assertEquals(12200L,((Number)((Map<?,?>)p.details).get("currentAmountCents")).longValue());assertEquals(3,((List<?>)((Map<?,?>)p.details).get("priceLines")).size());stock(0,0);assertTrue(orders.create(input(in.clientRequestId(),date,date.plusDays(3),2,12200),user).created());}
     @Test void hotelIdempotencyIncludesEveryDateAndReplaysTerminalSnapshot(){var in=input();var first=orders.create(in,user);assertFalse(orders.create(in,user).created());assertEquals(first.orderNo(),orders.create(in,user).orderNo());code("IDEMPOTENCY_CONFLICT",()->orders.create(input(in.clientRequestId(),date,date.plusDays(2),2,6000),user));orders.act(first.orderNo(),AuthService.id(user),null,"CANCEL",null);assertEquals(first.orderNo(),orders.create(in,user).orderNo());stock(0,0);}
+
+    @Test void nextStayCanStayWithinOneHotelAndRoom()throws Exception {
+        long otherRoom=Long.parseLong(hotels.saveRoom(null,roomWrite(hotel,"演示大床房",null),admin).get("id").toString());
+        hotels.writeCalendar(otherRoom,new TicketService.CalendarWrite(List.of(day(date.minusDays(1),500,5,null),day(date,500,5,null))),admin);
+        long otherHotel=newHotel("演示另一家酒店");
+        hotels.status(otherHotel,new HotelService.HotelStatus("PUBLISHED",1),admin);
+        String base="/hotels/next-stay?checkIn="+date.minusDays(1)+"&checkOut="+date.plusDays(1)+"&quantity=2";
+        assertEquals("CURRENT_AVAILABLE",call("GET",base+"&scenicId="+scenic,null,null,200).path("data").path("status").asText());
+        var result=call("GET",base+"&hotelId="+hotel+"&roomTypeId="+room,null,null,200).path("data");
+        assertEquals(Long.toString(hotel),result.path("hotelId").asText());
+        assertEquals(Long.toString(room),result.path("roomTypeId").asText());
+        assertEquals("SUGGESTED",result.path("status").asText());
+        var suggestion=result.path("suggestion");
+        assertEquals(date.toString(),suggestion.path("checkIn").asText());
+        assertEquals(date.plusDays(2).toString(),suggestion.path("checkOut").asText());
+        assertEquals(2,suggestion.path("quantity").asInt());
+        assertEquals(2,suggestion.path("nightCount").asInt());
+        assertEquals(6000,suggestion.path("amountCents").asInt());
+        assertEquals("UNAVAILABLE",call("GET",base+"&hotelId="+otherHotel+"&roomTypeId="+room,null,null,200).path("data").path("status").asText());
+        assertEquals("INVALID_ARGUMENT",call("GET",base+"&hotelId="+hotel,null,null,400).path("code").asText());
+    }
     @Test void tc27CreateDeadlineAndHoldClipAtCheckInFourteen(){LocalDate today=now.toLocalDate();hotels.writeCalendar(room,new TicketService.CalendarWrite(List.of(day(today,1000,20,null))),admin);doReturn(today.atTime(13,59,59)).when(clock).now();String no=orders.create(input(UUID.randomUUID().toString(),today,today.plusDays(1),1,1000),user).orderNo();assertEquals(Api.date(today.atTime(14,0)),orders.detail(no,AuthService.id(user)).get("expiresAt"));doReturn(today.atTime(14,0)).when(clock).now();code("DEADLINE_PASSED",()->orders.create(input(UUID.randomUUID().toString(),today,today.plusDays(1),1,1000),user));code("ORDER_EXPIRED",()->orders.act(no,AuthService.id(user),null,"DEMO_PAY",null));state(no,"EXPIRED");assertEquals(0,count("SELECT held_count FROM room_inventory WHERE room_type_id=? AND stay_date=?",room,today));assertEquals(false,hotels.availability(room,today,today.plusDays(1),1).get("bookable"));}
     @Test void tc27ConfirmedCancellationBeforeAtAndAfterDeadline(){for(int mode=0;mode<3;mode++){doReturn(now).when(clock).now();String no=create();orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);var deadline=date.atTime(14,0);doReturn(mode==0?deadline.minusNanos(1):mode==1?deadline:deadline.plusSeconds(1)).when(clock).now();if(mode==0){orders.act(no,AuthService.id(user),null,"CANCEL",null);orders.act(no,AuthService.id(user),null,"CANCEL",null);state(no,"CANCELLED");}else{code("DEADLINE_PASSED",()->orders.act(no,AuthService.id(user),null,"CANCEL",null));state(no,"CONFIRMED");}}stock(0,4);}
     @Test void completeOnlyAtCheckoutNoonKeepsAllSoldAndAuditsOnce(){String no=create();orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);doReturn(date.plusDays(3).atTime(12,0).minusNanos(1)).when(clock).now();code("DEADLINE_PASSED",()->orders.act(no,null,admin,"COMPLETE","演示离店核验"));doReturn(date.plusDays(3).atTime(12,0)).when(clock).now();orders.act(no,null,admin,"COMPLETE","演示离店核验");orders.act(no,null,admin,"COMPLETE","重放");state(no,"COMPLETED");stock(0,2);assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE admin_id=? AND action='ORDER_COMPLETE'",admin));}
@@ -88,6 +109,53 @@ class M3HotelTest {
     @Test void hotelAndRoomMediaHonorVisibilityAndRetainPrivateReferences()throws Exception{long roomAsset=upload();hotels.saveRoom(Long.toString(room),new HotelService.RoomWrite(Long.toString(hotel),"演示双床房","双床",2,"设施",Long.toString(roomAsset),"ENABLED",1),admin);var roomUrl=media.link(roomAsset,"PUBLIC_ROOM",0,room);mvc.perform(get(roomUrl)).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());MDC.put("requestId",prefix);hotels.status(hotel,new HotelService.HotelStatus("HIDDEN",2),admin);mvc.perform(get(roomUrl)).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());db.update("UPDATE file_asset SET created_at=DATE_SUB(NOW(),INTERVAL 25 HOUR) WHERE id=?",roomAsset);assertFalse(cleanup.cleanOne(roomAsset,Api.now().minusHours(24)));}
     @Test void disabledUserCannotCreateAfterSharedLockSerializes()throws Exception{var pool=Executors.newSingleThreadExecutor();try{final Future<?>[] future=new Future<?>[1];baseTx.execute(status->{db.queryForList("SELECT id FROM app_user WHERE id=? FOR UPDATE",AuthService.id(user));future[0]=pool.submit(()->code("ACCOUNT_DISABLED",()->orders.create(input(),user)));db.update("UPDATE app_user SET status='DISABLED' WHERE id=?",AuthService.id(user));return null;});future[0].get(10,TimeUnit.SECONDS);stock(0,0);}finally{pool.shutdownNow();}}
     @Test void roomPointLockUsesCompositeUniqueIndex(){var plan=db.queryForMap("EXPLAIN FORMAT=TRADITIONAL SELECT * FROM room_inventory WHERE room_type_id=? AND stay_date=? FOR UPDATE",room,date);assertEquals("uk_room_day",plan.get("key"),plan.toString());}
+    @Test void nextStayUsesMatchingPublishedHotelsAndCompleteConsecutiveNights()throws Exception{
+        long gap=Long.parseLong(hotels.saveRoom(null,roomWrite(hotel,"缺夜",null),admin).get("id").toString());
+        hotels.writeCalendar(gap,new TicketService.CalendarWrite(List.of(day(date.minusDays(1),0,5,null),day(date.plusDays(2),0,5,null))),admin);
+        long cheaper=Long.parseLong(hotels.saveRoom(null,roomWrite(hotel,"同日较低价",null),admin).get("id").toString());
+        hotels.writeCalendar(cheaper,new TicketService.CalendarWrite(List.of(day(date,500,5,null),day(date.plusDays(1),600,5,null))),admin);
+        long later=Long.parseLong(hotels.saveRoom(null,roomWrite(hotel,"更晚零元",null),admin).get("id").toString());
+        hotels.writeCalendar(later,new TicketService.CalendarWrite(List.of(day(date.plusDays(2),0,5,null),day(date.plusDays(3),0,5,null))),admin);
+        long draft=newHotel("演示草稿酒店"), otherCity=newHotel("演示外地酒店");
+        hotels.status(otherCity,new HotelService.HotelStatus("PUBLISHED",1),admin);
+        db.update("UPDATE hotel SET city='厦门' WHERE id=?",otherCity);
+        for(long parent:List.of(draft,otherCity)){
+            long earlier=Long.parseLong(hotels.saveRoom(null,roomWrite(parent,"较早房型",null),admin).get("id").toString());
+            hotels.writeCalendar(earlier,new TicketService.CalendarWrite(List.of(day(date.minusDays(1),0,5,null),day(date,0,5,null))),admin);
+        }
+        String filters="&quantity=2&city=福州&scenicId="+scenic+"&keyword=演示";
+        String base="/hotels/next-stay?checkIn=";
+        var result=call("GET",base+date.minusDays(1)+"&checkOut="+date.plusDays(1)+filters,null,null,200).path("data");
+        assertEquals("SUGGESTED",result.path("status").asText());
+        var suggested=result.path("suggestion");
+        assertEquals(date.toString(),suggested.path("checkIn").asText());
+        assertEquals(date.plusDays(2).toString(),suggested.path("checkOut").asText());
+        assertEquals(2,suggested.path("quantity").asInt());
+        assertEquals(2,suggested.path("nightCount").asInt());
+        assertEquals(2200,suggested.path("amountCents").asInt());
+        assertEquals("CURRENT_AVAILABLE",call("GET",base+date+"&checkOut="+date.plusDays(2)+filters,null,null,200).path("data").path("status").asText());
+        db.update("UPDATE room_inventory SET held_count=2,sold_count=2 WHERE room_type_id=? AND stay_date=?",cheaper,date);
+        assertEquals(6000,call("GET",base+date.minusDays(1)+"&checkOut="+date.plusDays(1)+filters,null,null,200).path("data").path("suggestion").path("amountCents").asInt());
+        assertEquals("UNAVAILABLE",call("GET",base+date.minusDays(1)+"&checkOut="+date.plusDays(1)+"&quantity=2&scenicId="+(scenic+1)+"&keyword=这个名称不匹配",null,null,200).path("data").path("status").asText());
+    }
+    @Test void nextStayRespectsCutoffAndTheOneNightWindowEnd()throws Exception{
+        var today=now.toLocalDate();
+        var last=today.plusDays(89);
+        hotels.writeCalendar(room,new TicketService.CalendarWrite(List.of(day(today,500,5,null),day(last,0,5,null))),admin);
+        doReturn(today.atTime(14,0)).when(clock).now();
+        String path="/hotels/next-stay?quantity=5&scenicId="+scenic+"&checkIn="+today;
+        var result=call("GET",path+"&checkOut="+today.plusDays(1),null,null,200).path("data");
+        // The first seeded day can be booked before the end of the booking window.
+        assertEquals(date.toString(),result.path("suggestion").path("checkIn").asText());
+        db.update("UPDATE room_inventory SET sale_status='CLOSED' WHERE room_type_id=? AND stay_date BETWEEN ? AND ?",room,date,date.plusDays(3));
+        result=call("GET",path+"&checkOut="+today.plusDays(1),null,null,200).path("data");
+        assertEquals("SUGGESTED",result.path("status").asText());
+        assertEquals(last.toString(),result.path("suggestion").path("checkIn").asText());
+        assertEquals(last.plusDays(1).toString(),result.path("suggestion").path("checkOut").asText());
+        assertEquals(0,result.path("suggestion").path("amountCents").asInt());
+        assertEquals("UNAVAILABLE",call("GET",path+"&checkOut="+today.plusDays(2),null,null,200).path("data").path("status").asText());
+        call("GET",path+"&checkOut="+today.plusDays(15),null,null,400);
+    }
     JsonNode call(String method,String path,Object body,String token,int expected)throws Exception{
         var builder=org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request(org.springframework.http.HttpMethod.valueOf(method),"/api/v1"+path);
         if(token!=null)builder.header("Authorization","Bearer "+token);if(body!=null)builder.contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body));

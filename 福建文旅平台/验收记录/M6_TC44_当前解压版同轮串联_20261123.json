@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-23",
+  "frozenSource": "1bc3054d901a92e1b4c6e6db6b56e14a0d2cb2cf",
+  "runId": "20261123T231235+0800-b79770a6",
+  "jarSha256": "60a878a16e33ea286f304cbb09982c1515547c3a15834c1ad9f8d84a9df7a18f",
+  "origin": "Catalog demo from verified extracted source",
+  "scope": "Desktop rehearsal by agent, actual local rendering and transactions, controlled booking confirmation callback",
+  "browsing": {
+    "anonymousRead": [
+      "DEMO·坊巷阅读指南",
+      "DEMO·文化展示"
+    ],
+    "audioPlaybackAndTranscript": true,
+    "firstRouteAttempt": "备用路线服务响应超时",
+    "secondRouteAttempt": {
+      "provider": "OSRM",
+      "distance": "1.5 公里",
+      "duration": "20 分钟"
+    }
+  },
+  "bookingConfirmation": {
+    "nativeTicketDialogRendered": true,
+    "nativeCancelReturned": false,
+    "controlledWxMethod": "showModal",
+    "httpResponsesMocked": false,
+    "afterControlledCancelOrders": 0
+  },
+  "note": {
+    "catalogAssociation": "三坊七巷",
+    "draftVersion": 1,
+    "pendingVersion": 2,
+    "publishedVersion": 3,
+    "publicBeforeReview": 404,
+    "publicAfterReview": 200
+  },
+  "administrator": {
+    "browser": "158.0.4370.33",
+    "checksPassed": 21,
+    "consolePageErrors": 0,
+    "dashboardBefore": {
+      "createdOrderCount": 2,
+      "confirmedOrderCount": 1,
+      "confirmedAmountCents": 1200,
+      "currentValidAmountCents": 1200
+    },
+    "dashboardAfter": {
+      "createdOrderCount": 2,
+      "confirmedOrderCount": 1,
+      "confirmedAmountCents": 1200,
+      "currentValidAmountCents": 0
+    },
+    "renderedAuditLookups": [
+      {
+        "action": "NOTE_REVIEW",
+        "records": 1,
+        "renderedDetails": 1
+      },
+      {
+        "action": "ORDER_CANCEL",
+        "records": 2,
+        "renderedDetails": 2
+      }
+    ]
+  },
+  "readOnlySql": {
+    "before": {
+      "orders": [
+        2,
+        6000,
+        1,
+        1,
+        0
+      ],
+      "inventoryLines": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "inventoryTotals": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "events": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "confirmationTotals": [
+        1,
+        1200,
+        1200
+      ],
+      "adminAudit": [
+        0,
+        0
+      ],
+      "notes": "1:PENDING:2|2:PENDING:2"
+    },
+    "after": {
+      "orders": [
+        2,
+        6000,
+        0,
+        0,
+        2
+      ],
+      "inventoryLines": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "inventoryTotals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        5,
+        2,
+        1,
+        2
+      ],
+      "confirmationTotals": [
+        1,
+        1200,
+        0
+      ],
+      "adminAudit": [
+        1,
+        2
+      ],
+      "notes": "1:PUBLISHED:3|2:PENDING:2"
+    }
+  },
+  "cleanup": {
+    "syntheticSessionsRevoked": 2,
+    "activeSessionsAfterCleanup": 0,
+    "stopped": true,
+    "ownedPortsReleased": true
+  },
+  "localEvidenceDirectory": ".local/delivery/tc44-same-run-20261123/",
+  "evidenceHashes": {
+    "mini-flow.json": "c2d899da99c217f91a91f03455aef4b958a610a18a7099ba3a9b03eca504d25b",
+    "admin-20261123T231235+0800-b79770a6.json": "9180ac5d06f21ff7e8e7233116077248441f971bb1dceebe75160f0830403506",
+    "logs.json": "196d129fe67e50eeb0f07683e335c45d708b9eca31f54a9b7c9bfcaa2e6cf611",
+    "sql-after-reject.json": "c6f44ffb50393e5618a4d23e0539fdf4d61b5dfd0802e931eec3dcf7bde3c2cd",
+    "sql-before.json": "2b25cd778cf2a0a1ecc2e6d0984581c32e9f582981d12abc4cdea6cc794b6422",
+    "sql-after.json": "4eba8d0f4ff509f7c8d614e6fbb5c3599774dec52ab20b881492cbab9c916564",
+    "ticket-confirm-native.png": "ed3ae61decf3635c11a363e43f0c3e64c6844088f4a39399705a5bfb1edf301a",
+    "note-public.png": "ef6d51c2e50d2c0ad4dfed60d836a451c4c85f42f5f1952b78c1b3e645b650d1"
+  },
+  "remaining": [
+    "independent first-time user",
+    "device-native booking confirmations for the current run",
+    "Android and iOS"
+  ]
+}

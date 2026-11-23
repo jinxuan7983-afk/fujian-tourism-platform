@@ -10,7 +10,9 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import socket
+import stat
 import subprocess
 import time
 import urllib.error
@@ -25,6 +27,7 @@ NODE=Path('D:/Program Files/nodejs/node.exe')
 STAMP=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 RUN_ID=uuid.uuid4().hex
 RUNTIME=Path(os.environ['TEMP'])/'FujianTourismDev'/('t37-'+STAMP+'-'+RUN_ID[:8])
+JAR_NAME='tourism-0.1.0.jar'
 PASSWORD=secrets.token_hex(24)
 ADMIN_PASSWORD='E2eOnlyAa12_'+secrets.token_hex(12)
 PORT=0
@@ -85,10 +88,51 @@ def wait_http(url,child):
     raise RuntimeError('隔离服务就绪超时')
 
 
+def jar_sha256(path):
+    try:
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or (
+                getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise RuntimeError('验收运行包必须是普通文件')
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(block)
+        return digest.hexdigest()
+    except OSError as error:
+        raise RuntimeError('验收所需运行包无法读取') from error
+
+
+def snapshot_backend_jar():
+    source = ROOT / 'backend' / 'target' / JAR_NAME
+    candidate = RUNTIME / JAR_NAME
+    digest = jar_sha256(source)
+    try:
+        with source.open('rb') as current, candidate.open('xb') as frozen:
+            shutil.copyfileobj(current, frozen)
+    except OSError as error:
+        raise RuntimeError('本轮隔离运行包复制失败') from error
+    if jar_sha256(candidate) != digest or jar_sha256(source) != digest:
+        raise RuntimeError('复制期间源运行包变化或本轮运行包摘要不符')
+    REPORT['jarSha256'] = digest
+
+
+def verified_backend_jar():
+    candidate = RUNTIME / JAR_NAME
+    if not REPORT.get('jarSha256') or jar_sha256(candidate) != REPORT['jarSha256']:
+        raise RuntimeError('本轮冻结运行包摘要不符')
+    return candidate
+
+
 def start_backend(label):
     global BACKEND
-    BACKEND=launch([str(JAVA),'-jar',str(ROOT/'backend/target/tourism-0.1.0.jar')],label,ENV)
+    candidate = verified_backend_jar()
+    BACKEND = launch([str(JAVA), '-jar', str(candidate)], label, ENV)
+    start = dict(label=label, jarSha256=REPORT['jarSha256'], ready=False)
+    REPORT.setdefault('backendStarts', []).append(start)
     wait_http('http://127.0.0.1:18087/actuator/health',BACKEND)
+    verified_backend_jar()
+    start['ready'] = True
 
 
 def write_json(path, value):
@@ -146,6 +190,7 @@ def main():
     RUNTIME.mkdir(parents=True)
     for port in [18087,15175]:
         with socket.socket() as probe:probe.bind(('127.0.0.1',port))
+    snapshot_backend_jar()
     with socket.socket() as probe:probe.bind(('127.0.0.1',0));PORT=probe.getsockname()[1]
     check('MySQL使用全新目录和独立端口',PORT not in (3306,3307),dict(port=PORT))
     data=RUNTIME/'data';data.mkdir()
@@ -166,11 +211,13 @@ def main():
     fixture=prepare()
     vite=launch([str(NODE),str(ROOT/'admin/node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','15175','--strictPort'],'admin',ENV,ROOT/'admin')
     wait_http('http://127.0.0.1:15175/',vite)
-    fixture.update(runId=RUN_ID,stamp=STAMP,runtime=str(RUNTIME),schema='t37_e2e',dbPort=PORT,dbPassword=PASSWORD,adminUser='admin',adminPassword=ADMIN_PASSWORD,backendPort=18087,adminPort=15175)
+    fixture.update(runId=RUN_ID,stamp=STAMP,runtime=str(RUNTIME),schema='t37_e2e',dbPort=PORT,dbPassword=PASSWORD,adminUser='admin',adminPassword=ADMIN_PASSWORD,backendPort=18087,adminPort=15175,jarSha256=REPORT['jarSha256'])
     write_json(LOCAL/'t37-runtime.json', fixture)
-    REPORT.update(ready=True,runtime=str(RUNTIME),jarSha256=hashlib.sha256((ROOT/'backend/target/tourism-0.1.0.jar').read_bytes()).hexdigest())
+    REPORT.update(ready=True,runtime=str(RUNTIME))
     print(json.dumps(dict(ready=True,runId=RUN_ID,backend=18087,admin=15175,report='T37_隔离环境_'+STAMP+'.json'),ensure_ascii=False),flush=True)
-    return watch_controls(mysql, vite)
+    finish_id = watch_controls(mysql, vite)
+    verified_backend_jar()
+    return finish_id
 
 
 def prepare():

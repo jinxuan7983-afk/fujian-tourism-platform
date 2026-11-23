@@ -24,18 +24,22 @@ import org.springframework.beans.factory.annotation.*;
 import org.springframework.boot.test.autoconfigure.web.servlet.*;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.*;
+import org.springframework.http.server.PathContainer;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.*;
 import org.springframework.test.context.bean.override.mockito.*;
 import org.springframework.test.web.servlet.*;
 import org.springframework.test.web.servlet.request.*;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.util.pattern.PathPattern;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
-/** T36：逐项读取设计的106接口，在全新隔离MySQL执行；报告不保存会话、code或媒体签名。 */
+/** T36：逐项读取接口设计，在全新隔离MySQL执行；报告不保存会话、code或媒体签名。 */
 @SpringBootTest(properties={"app.order-expiry-enabled=false","app.media-cleanup-enabled=false","app.demo-payment-enabled=true"})
 @AutoConfigureMockMvc(print=MockMvcPrint.NONE)
 @EnabledIfSystemProperty(named="database.tests",matches="true")
@@ -49,6 +53,7 @@ class M6ContractMatrixTest {
     @MockitoSpyBean BusinessClock clock;
     static HttpServer upstream;
     static final Path DESIGN=Path.of("../../开发文档/05_接口设计文档.md");
+    static final int ENDPOINT_COUNT=107;
     final List<Map<String,Object>> rows=new ArrayList<>();
     static final String PASSWORD="MatrixOnly_12345678";
     String prefix,adminToken,userToken,otherToken,expiredToken,revokedToken,orderNo,otherOrder;
@@ -56,6 +61,7 @@ class M6ContractMatrixTest {
     LocalDateTime now; LocalDate day;
     record Endpoint(String id,String method,String path){public String toString(){return id+" "+method+" "+path;}}
     record Plan(String method,String path,Object body,int status,String shape){}
+    record RouteMatch(PathPattern pattern, HandlerMethod handler){}
     interface Work {void run()throws Exception;}
     Map<String,Object> row,activeEvidence;
 
@@ -72,7 +78,7 @@ class M6ContractMatrixTest {
     Stream<Endpoint> endpoints()throws Exception {
         var found=new ArrayList<Endpoint>();var pattern=Pattern.compile("^\\| ([UAC]\\d{2}) \\| (GET|POST|PUT|PATCH|DELETE) ([^ |]+) \\|.*$");
         for(String line:Files.readAllLines(DESIGN)){var match=pattern.matcher(line);if(match.matches())found.add(new Endpoint(match.group(1),match.group(2),"/api/v1"+match.group(3)));}
-        assertEquals(106,found.size());assertEquals(106,found.stream().map(Endpoint::id).distinct().count());return found.stream();
+        assertEquals(ENDPOINT_COUNT,found.size());assertEquals(ENDPOINT_COUNT,found.stream().map(Endpoint::id).distinct().count());return found.stream();
     }
     @BeforeAll void isolate(){
         String schema=db.queryForObject("SELECT DATABASE()",String.class);int port=db.queryForObject("SELECT @@port",Integer.class);
@@ -145,6 +151,7 @@ class M6ContractMatrixTest {
         case "U29"->plan(method,"/me/notes/"+draft,null,200,"id");case "U30"->plan(method,"/me/notes/"+draft,noteBody(),200,"id");case "U31"->plan(method,"/me/notes/"+draft+"/submit",m("version",1),200,"id");case "U32"->plan(method,"/me/notes/"+draft+"?version=1",null,200,"ack");
         case "U33"->plan(method,"/notes/"+published+"/like",m("liked",true),200,"like");case "U34"->plan(method,"/notes/"+published+"/comments",null,200,"page");case "U35"->plan(method,"/notes/"+published+"/comments",m("content","隔离评论"),201,"id");case "U36"->plan(method,"/me/comments",null,200,"page");case "U37"->plan(method,"/me/comments/"+comment+"?version=1",null,200,"ack");
         case "U38"->plan(method,"/me/favorites/"+spot,m("favorite",true),200,"favorite");case "U39"->plan(method,"/me/favorites",null,200,"page");case "U40"->plan(method,"/recommendations",null,200,"array");case "U41"->plan(method,"/behaviors",m("eventId",UUID.randomUUID().toString(),"eventType","VIEW","targetType","SPOT","targetId",s(spot),"visitorKey",UUID.randomUUID().toString()),200,"behavior");
+        case "U42"->plan(method,"/hotels/next-stay?checkIn="+day.minusDays(1)+"&checkOut="+day+"&quantity=1&scenicId="+spot,null,200,"nextStay");
         case "C01"->plan(method,"/assets",null,201,"id");case "C02"->plan(method,"/assets/"+privateImage+"/access",null,200,"access");case "C03"->plan(method,media.link(privateImage,"PRIVATE_USER",user,0).substring(7),null,200,"media");
         case "A01"->plan(method,"/admin/auth/login",m("username",prefix,"password",PASSWORD),200,"session");case "A02"->plan(method,"/admin/me",null,200,"profile");case "A03"->plan(method,"/admin/auth/logout",null,200,"ack");case "A04"->plan(method,"/admin/me/password",m("oldPassword",PASSWORD,"newPassword","MatrixChanged_1234"),200,"ack");
         case "A05","A08","A11","A19","A24","A29","A34","A38","A41","A46","A51","A55","A62"->plan(method,e.path().substring(7),null,200,"page");
@@ -187,7 +194,7 @@ class M6ContractMatrixTest {
         if(id.equals("C03"))return new Plan("GET",base,null,400,"id");
         if(p.method().equals("DELETE"))return new Plan(p.method(),base+"?version=no",null,400,p.shape());
         if(!p.method().equals("GET") && !id.equals("U23"))return new Plan(p.method(),base,m("unknownField",true),400,p.shape());
-        if(Set.of("U18","A22","A32","U19","U13","A58","A59","A60").contains(id))return new Plan(p.method(),base,null,400,p.shape());
+        if(Set.of("U18","A22","A32","U19","U13","U42","A58","A59","A60").contains(id))return new Plan(p.method(),base,null,400,p.shape());
         if(id.equals("U12"))return new Plan("GET",base+"?south=26",null,400,p.shape());
         if(id.equals("U40"))return new Plan("GET",base+"?limit=21",null,400,p.shape());
         if(id.equals("A61"))return new Plan("GET",base+"?days=91",null,400,p.shape());
@@ -203,6 +210,15 @@ class M6ContractMatrixTest {
         case "map"->{assertTrue(data.path("items").isArray());assertTrue(data.path("truncated").isBoolean());}
         case "route"->{assertEquals(1200,data.path("distanceMeters").asInt());assertEquals(1080,data.path("durationSeconds").asInt());assertTrue(data.path("points").isArray());}
         case "availability"->{assertTrue(data.path("bookable").asBoolean());assertEquals(2400,data.path("amountCents").asInt());}
+        case "nextStay"->{
+            assertEquals("SUGGESTED",data.path("status").asText());
+            var suggestion=data.path("suggestion");
+            assertEquals(day.toString(),suggestion.path("checkIn").asText());
+            assertEquals(day.plusDays(1).toString(),suggestion.path("checkOut").asText());
+            assertEquals(1,suggestion.path("quantity").intValue());
+            assertEquals(1,suggestion.path("nightCount").intValue());
+            assertEquals(2400L,suggestion.path("amountCents").longValue());
+        }
         case "access"->{assertEquals(s(privateImage),data.path("assetId").asText());assertTrue(data.path("url").asText().contains("signature="));}
         case "like"->{assertTrue(data.path("liked").asBoolean());assertTrue(data.path("likeCount").asInt()>0);}
         case "favorite"->assertTrue(data.path("favorite").asBoolean());case "behavior"->assertTrue(data.path("recorded").asBoolean());
@@ -213,10 +229,28 @@ class M6ContractMatrixTest {
         if(p.status()==200 && p.shape().equals("id") && e.path().contains("{")){var match=Pattern.compile("/(\\d+)(?=/|$)").matcher(p.path().split("\\?")[0]);assertTrue(match.find());assertEquals(match.group(1),data.path("id").asText());}
         String status=switch(id){case "U20"->"PENDING_PAYMENT";case "U23"->"CONFIRMED";case "U24","A36"->"CANCELLED";case "A37"->"COMPLETED";case "U28","U30","A13","A26","A43","A48"->"DRAFT";case "U31","U35"->"PENDING";case "A15","A28","A45","A50","A54","A57"->"HIDDEN";case "A53","A56"->"PUBLISHED";default->null;};if(status!=null)assertEquals(status,data.path("status").asText());
     }
+    void assertRegistration(Endpoint endpoint, Plan plan) {
+        var path=PathContainer.parsePath(plan.path().split("\\?")[0]);
+        var method=RequestMethod.valueOf(endpoint.method());
+        var specificity=Comparator.comparing(RouteMatch::pattern,PathPattern.SPECIFICITY_COMPARATOR);
+        var matches=mappings.getHandlerMethods().entrySet().stream()
+            .filter(entry->entry.getKey().getMethodsCondition().getMethods().contains(method))
+            .filter(entry->entry.getKey().getPathPatternsCondition()!=null)
+            .flatMap(entry->entry.getKey().getPathPatternsCondition().getPatterns().stream()
+                .filter(pattern->pattern.matches(path))
+                .map(pattern->new RouteMatch(pattern,entry.getValue())))
+            .sorted(specificity).toList();
+        assertFalse(matches.isEmpty(),"设计路由未注册");
+        var best=matches.get(0);
+        assertTrue(matches.size()==1||specificity.compare(best,matches.get(1))<0,"设计路由没有唯一的最具体匹配");
+        if(endpoint.id().equals("U42"))assertEquals(endpoint.path(),best.pattern().getPatternString());
+        var handler=best.handler();
+        row.put("handler",handler.getBeanType().getSimpleName()+"#"+handler.getMethod().getName());
+    }
     @ParameterizedTest(name="{0}") @MethodSource("endpoints") void completeMatrix(Endpoint e)throws Exception {
         row=m("id",e.id(),"method",e.method(),"path",e.path(),"checks",new ArrayList<Map<String,Object>>());rows.add(row);Plan p=normal(e);String role=role(e);String token=role.equals("ADMIN")?adminToken:role.equals("USER")||role.equals("BOTH")||e.id().equals("C02")?userToken:null;
         row.put("role",role);row.put("responseShape",p.shape());
-        record("registration","设计路径唯一映射到业务控制器",()->{var path=org.springframework.http.server.PathContainer.parsePath(p.path().split("\\?")[0]);var found=mappings.getHandlerMethods().entrySet().stream().filter(entry->entry.getKey().getMethodsCondition().getMethods().contains(org.springframework.web.bind.annotation.RequestMethod.valueOf(e.method())) && entry.getKey().getPathPatternsCondition()!=null && entry.getKey().getPathPatternsCondition().getPatterns().stream().anyMatch(pattern->pattern.matches(path))).toList();assertEquals(1,found.size());var handler=found.get(0).getValue();row.put("handler",handler.getBeanType().getSimpleName()+"#"+handler.getMethod().getName());});
+        record("registration","设计路径唯一匹配最具体的业务控制器",()->assertRegistration(e,p));
         if(Set.of("ADMIN","USER","BOTH").contains(role)){
             record("authentication","未登录拒绝",()->request(p,null,401,"UNAUTHENTICATED"));
             if(!role.equals("BOTH"))record("role","另一主体类型拒绝",()->request(p,role.equals("ADMIN")?userToken:adminToken,403,"FORBIDDEN"));else record("role","管理员可传资源图，普通用户不可传管理资源图",()->{var resource=new Plan(p.method(),p.path(),"RESOURCE_IMAGE",201,p.shape());request(resource,adminToken,201,"OK");request(resource,userToken,403,"FORBIDDEN");});
@@ -227,6 +261,12 @@ class M6ContractMatrixTest {
             record("authentication","过期Token拒绝",()->request(p,expiredToken,401,"UNAUTHENTICATED"));
             record("authentication","撤销Token拒绝",()->request(p,revokedToken,401,"UNAUTHENTICATED"));
             record("authentication","停用主体拒绝",()->{db.update("UPDATE app_user SET status='DISABLED' WHERE id=?",other);try{request(p,otherToken,403,"ACCOUNT_DISABLED");}finally{db.update("UPDATE app_user SET status='ENABLED' WHERE id=?",other);}});
+        }
+        if(e.id().equals("U42")){
+            record("validation","房间数为零时拒绝",()->request(
+                new Plan(p.method(),p.path().replace("quantity=1","quantity=0"),null,400,p.shape()),token,400,"INVALID_ARGUMENT"));
+            record("validation","离店日期等于入住日期时拒绝",()->request(
+                new Plan(p.method(),p.path().replace("checkOut="+day,"checkOut="+day.minusDays(1)),null,400,p.shape()),token,400,"INVALID_ARGUMENT"));
         }
         if(Set.of("U22","U23","U24","U29","U30","U31","U32","U37").contains(e.id()) || e.id().equals("C02"))record("ownership","另一有效用户访问本人对象仍为404",()->request(p,otherToken,404,"NOT_FOUND"));
         else if(Set.of("U02","U03").contains(e.id()))record("ownership","身份从会话派生，另一用户只读取或修改自己",()->assertEquals(s(other),request(p,otherToken,200,"OK").path("id").asText()));
@@ -269,7 +309,7 @@ class M6ContractMatrixTest {
     @AfterAll void report()throws Exception {
         if(upstream!=null)upstream.stop(0);
         long failed=rows.stream().flatMap(r->((List<Map<String,Object>>)r.get("checks")).stream()).filter(c->c.get("result").equals("FAIL")).count();
-        var report=m("at",OffsetDateTime.now(ZoneOffset.ofHours(8)).toString(),"scope","Spring MockMvc + fresh isolated real MySQL; WeChatGateway stub and local Tencent HTTP stub; not live external services or real device", "designSha256",AuthService.sha(Files.readAllBytes(DESIGN)),"endpoints",rows.size(),"failedChecks",failed,"complete",rows.size()==106&&failed==0,"items",rows);
+        var report=m("at",OffsetDateTime.now(ZoneOffset.ofHours(8)).toString(),"scope","Spring MockMvc + fresh isolated real MySQL; WeChatGateway stub and local Tencent HTTP stub; not live external services or real device", "designSha256",AuthService.sha(Files.readAllBytes(DESIGN)),"endpoints",rows.size(),"failedChecks",failed,"complete",rows.size()==ENDPOINT_COUNT&&failed==0,"items",rows);
         Files.writeString(Path.of(System.getProperty("m6.contract.report","../验收记录/M6_T36_接口矩阵.json")),json.writerWithDefaultPrettyPrinter().writeValueAsString(report));
     }
 }

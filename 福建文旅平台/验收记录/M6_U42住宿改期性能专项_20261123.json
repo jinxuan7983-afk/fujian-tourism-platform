@@ -1,0 +1,203 @@
+{
+  "sourceCommit": "6881b4959a31fd66764ce94d04c4652d89d1bc9e",
+  "jarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+  "scope": "Same-host U42-only synthetic HTTP benchmark at 100 hotels / 400 room types / 35,200 nightly rows. Uses T38 per-scenario numerical thresholds for comparison. The original NFR01 mix and window, NFR02 write concurrency, public HTTPS, LAN and physical devices are outside this run.",
+  "finishedAt": "2026-11-23T13:59:33.154784+08:00",
+  "benchmarkScriptSha256": "b274be8dc214a4235ad30c6946d3228f112b097ac3c6a81192bf8bf995f53935",
+  "host": {
+    "logicalCpu": 16,
+    "java": "21.0.12",
+    "mysql": "26.7.0",
+    "jvmActiveProcessors": 4,
+    "jvmMaxHeapMiB": 1024,
+    "mysqlBufferPoolMiB": 512
+  },
+  "fixture": {
+    "hotels": 100,
+    "roomTypes": 400,
+    "nightlyInventoryRows": 35200,
+    "nights": 88
+  },
+  "load": {
+    "virtualUsers": 50,
+    "warmupSeconds": 15,
+    "measurementSeconds": 60,
+    "thinkSeconds": 1.0,
+    "requests": 2825,
+    "throughputRps": 47.083333333333336
+  },
+  "perScenario": {
+    "province_suggested": {
+      "count": 708,
+      "errorCount": 0,
+      "errorRate": 0.0,
+      "p50Ms": 111.45200000009936,
+      "p95Ms": 142.09010000013222,
+      "p99Ms": 151.4180999997734,
+      "maxMs": 177.73380000016914,
+      "httpStatuses": {
+        "200": 708
+      }
+    },
+    "city_current_available": {
+      "count": 704,
+      "errorCount": 0,
+      "errorRate": 0.0,
+      "p50Ms": 27.599699999882432,
+      "p95Ms": 40.79939999974158,
+      "p99Ms": 47.416700000212586,
+      "maxMs": 57.754299999942305,
+      "httpStatuses": {
+        "200": 704
+      }
+    },
+    "window_unavailable": {
+      "count": 705,
+      "errorCount": 0,
+      "errorRate": 0.0,
+      "p50Ms": 96.9969000002493,
+      "p95Ms": 128.96679999994376,
+      "p99Ms": 140.66060000004654,
+      "maxMs": 161.57950000024357,
+      "httpStatuses": {
+        "200": 705
+      }
+    },
+    "scenic_keyword_suggested": {
+      "count": 708,
+      "errorCount": 0,
+      "errorRate": 0.0,
+      "p50Ms": 24.62199999990844,
+      "p95Ms": 36.70990000000529,
+      "p99Ms": 43.386499999996886,
+      "maxMs": 54.69670000002225,
+      "httpStatuses": {
+        "200": 708
+      }
+    }
+  },
+  "requestSampleSha256": "7a44ff80833c1168ca235c8fbafc9291fdff99c0fa8fa689a49715962a5ff09e",
+  "checks": [
+    {
+      "name": "主项目数据库、后端与后台均已停止",
+      "passed": true
+    },
+    {
+      "name": "隔离执行的冻结 JAR 与指定构建逐字节一致",
+      "passed": true
+    },
+    {
+      "name": "专项端口与项目及系统服务隔离",
+      "passed": true
+    },
+    {
+      "name": "全新 MySQL 数据目录初始化成功",
+      "passed": true
+    },
+    {
+      "name": "隔离 HTTP 监听归属本轮后端",
+      "passed": true
+    },
+    {
+      "name": "实际 JVM21 与 MySQL26.7 版本确认",
+      "passed": true
+    },
+    {
+      "name": "当前 JAR 隔离库迁移 V1 至 V10 成功",
+      "passed": true
+    },
+    {
+      "name": "合成库存为 100 家酒店 × 4 房型 × 88 晚，含隐藏与停用诱饵",
+      "passed": true
+    },
+    {
+      "name": "预检 province_suggested",
+      "passed": true
+    },
+    {
+      "name": "预检 city_current_available",
+      "passed": true
+    },
+    {
+      "name": "预检 window_unavailable",
+      "passed": true
+    },
+    {
+      "name": "预检 scenic_keyword_suggested",
+      "passed": true
+    },
+    {
+      "name": "景点与关键词匹配而城市不同则无房",
+      "passed": true
+    },
+    {
+      "name": "无效间数仍返回 HTTP 400",
+      "passed": true
+    },
+    {
+      "name": "50 名虚拟用户均有测量样本，窗口完整且逐用户请求间保留 1 秒思考",
+      "passed": true
+    },
+    {
+      "name": "四类查询各自满足专项比较线 P95≤1000ms、非预期错误率<1%",
+      "passed": true
+    },
+    {
+      "name": "测量窗口四类查询全部命中精确状态与报价",
+      "passed": true
+    },
+    {
+      "name": "合成库存与订单在计量前后指纹一致",
+      "passed": true
+    },
+    {
+      "name": "计量后夹具的一晚仅剩一间",
+      "passed": true
+    },
+    {
+      "name": "实时重查改用同日次低价的完整房型",
+      "passed": true
+    },
+    {
+      "name": "隔离库存恢复后恢复原报价",
+      "passed": true
+    },
+    {
+      "name": "验证库存变化后恢复隔离数据指纹",
+      "passed": true
+    },
+    {
+      "name": "测量至收尾的 MySQL 实际监听归属一致",
+      "passed": true
+    },
+    {
+      "name": "本轮正常停机且没有清理错误",
+      "passed": true
+    },
+    {
+      "name": "独立端口释放 9102",
+      "passed": true
+    },
+    {
+      "name": "独立端口释放 9101",
+      "passed": true
+    },
+    {
+      "name": "主项目三个端口收尾时仍停止",
+      "passed": true
+    },
+    {
+      "name": "指定构建与冻结运行包的摘要均保持",
+      "passed": true
+    }
+  ],
+  "independentRecalculation": {
+    "requestsParsed": 2825,
+    "exactPayloadMatches": 2825,
+    "virtualUsersObserved": 50,
+    "intervals": 2775,
+    "minThinkSeconds": 1.0000393,
+    "minRequestStartOffsetSeconds": 0.01109,
+    "maxRequestStartOffsetSeconds": 59.99108
+  }
+}

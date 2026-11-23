@@ -4,16 +4,17 @@
     <view>{{error}}</view>
     <view class="audio-actions"><text bindtap="retry">重新加载</text><text wx:if="{{requestId}}" bindtap="copyRequestId">追踪编号</text></view>
   </view>
-  <view wx:elif="{{empty}}" class="audio-hint">这处景点暂无语音讲解，先看图文介绍吧。</view>
+  <view wx:elif="{{empty && !notice}}" class="audio-hint">这处景点暂无语音讲解，先看图文介绍吧。</view>
+  <view wx:if="{{notice && !currentId}}" class="audio-notice audio-notice-visible">{{notice}}</view>
 
   <view wx:for="{{audios}}" wx:key="id" class="audio-item {{currentId === item.id ? 'audio-active' : ''}}">
-    <view class="audio-head" data-id="{{item.id}}" bindtap="tap">
-      <view class="audio-play">{{currentId === item.id && playing ? '❚❚' : '▶'}}</view>
-      <view class="audio-title-wrap">
-        <text class="audio-title">{{item.title}}</text>
-        <text class="audio-meta">{{item.timeText}} · {{item.mimeType === 'audio/mp4' ? 'M4A' : 'MP3'}}</text>
-      </view>
-      <text class="audio-toggle" data-id="{{item.id}}" catchtap="toggleTranscript">{{transcriptId === item.id ? '收起文字' : '文字稿'}}</text>
+    <view class="audio-title-wrap">
+      <text class="audio-title">{{item.title}}</text>
+      <text class="audio-meta">{{item.timeText}}</text>
+    </view>
+    <view class="audio-controls">
+      <button class="audio-head" data-id="{{item.id}}" bindtap="tap" disabled="{{currentId === item.id && recovering}}">{{currentId === item.id && playing ? '暂停讲解' : '播放讲解'}}</button>
+      <button wx:if="{{item.transcript}}" class="audio-toggle" data-id="{{item.id}}" bindtap="toggleTranscript">{{transcriptId === item.id ? '收起文字稿' : '查看文字稿'}}</button>
     </view>
 
     <view wx:if="{{currentId === item.id}}" class="audio-player">

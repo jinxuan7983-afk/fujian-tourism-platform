@@ -15,3 +15,5 @@
 .detail-actions .ticket-action{font-size:23rpx;white-space:nowrap}
 .ticket-retry{width:fit-content;min-height:72rpx;margin:12rpx 0 0;padding:0 22rpx;background:#edf1e5;color:#315b3e;font-size:24rpx}
 .description{overflow-wrap:anywhere;word-break:break-word}
+.detail-back{width:fit-content;max-width:100%;min-height:72rpx;margin:20rpx auto 0;padding:12rpx 26rpx;line-height:1.5;color:#315b3e;background:transparent;font-size:24rpx}
+.detail-search-return{display:block;width:fit-content;min-height:64rpx;margin:12rpx 24rpx;padding:8rpx 18rpx;background:#e7eee1;border-radius:10rpx;color:#315f45;font-size:24rpx;line-height:1.8}

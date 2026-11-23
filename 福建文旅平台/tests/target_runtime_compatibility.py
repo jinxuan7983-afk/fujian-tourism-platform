@@ -132,7 +132,7 @@ def main():
         INSTANCE.db.sql('CREATE DATABASE ' + schema + ' CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci', False)
         env = INSTANCE.application_env.copy()
         env.update(JAVA_HOME=str(JAVA), PATH=str(JAVA / 'bin') + os.pathsep + os.environ.get('PATH', ''), DB_URL=f"jdbc:mysql://127.0.0.1:{identity['dbPort']}/{schema}?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8", MEDIA_DIR=str(PRIVATE / 'test-media'), ORDER_EXPIRY_ENABLED='false', MEDIA_CLEANUP_ENABLED='false')
-        reports = {key: ROOT / '验收记录' / (prefix + INSTANCE.run_id + '.json') for key, prefix in [('m6.contract.report', 'M6_基线环境_106接口矩阵_'), ('contract.report', 'M6_基线环境_M1注册_'), ('m2.contract.report', 'M6_基线环境_M2矩阵_')]}
+        reports = {key: ROOT / '验收记录' / (prefix + INSTANCE.run_id + '.json') for key, prefix in [('m6.contract.report', 'M6_基线环境_接口矩阵_'), ('contract.report', 'M6_基线环境_M1注册_'), ('m2.contract.report', 'M6_基线环境_M2矩阵_')]}
         args = [str(MAVEN), '-B', '-Ddatabase.tests=true'] + ['-D' + key + '=' + str(value) for key, value in reports.items()] + ['package']
         build = INSTANCE.launch(args, 'java17-full-build', env, backend)
         code = build.wait(timeout=900)
@@ -148,7 +148,7 @@ def main():
         demo.atomic(ROOT / '验收记录' / ('M6_基线环境_JUnit_' + INSTANCE.run_id + '.json'), dict(runId=INSTANCE.run_id, scope='sanitized actual Surefire XML results; raw logs/properties private', suites=suites, **REPORT['junit']))
         check('Java17完整编译打包及全部后端测试无失败跳过', code == 0 and totals['tests'] >= 253 and not any(totals[k] for k in ['failures', 'errors', 'skipped']) and versions and all(v.startswith('17.') for v in versions), REPORT['junit'])
         matrix = bundle.read_json(reports['m6.contract.report'])
-        check('8.4全106接口矩阵成功', matrix['complete'] and matrix['endpoints'] == 106 and matrix['failedChecks'] == 0)
+        check('8.4全107接口矩阵成功', matrix['complete'] and matrix['endpoints'] == 107 and matrix['failedChecks'] == 0)
         REPORT['matrix'] = dict(file=reports['m6.contract.report'].name, sha256=bundle.sha(reports['m6.contract.report']), requests=sum(len(c.get('requests', [])) for item in matrix['items'] for c in item['checks']))
         built = backend / 'target/tourism-0.1.0.jar'; REPORT['builtJarSha256'] = bundle.sha(built)
         INSTANCE.backend.terminate(); INSTANCE.backend.wait(timeout=25)

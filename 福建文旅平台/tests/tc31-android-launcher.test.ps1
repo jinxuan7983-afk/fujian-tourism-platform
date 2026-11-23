@@ -13,6 +13,7 @@ New-Item -ItemType Directory -Path $fixture | Out-Null
 $local = New-Item -ItemType Directory -Path (Join-Path $fixture 'private')
 $runId = '20261120T173000+0800-a1b2c3d4'
 $launcherId = '1234567890abcdef1234567890abcdef'
+$jarSha256 = 'a' * 64
 $activeFile = Join-Path $local 'resilience-active.json'
 $runDirectory = New-Item -ItemType Directory -Path (Join-Path $local ('resilience-' + $runId))
 $networkFile = Join-Path $runDirectory 'network.json'
@@ -58,19 +59,27 @@ function Check([string]$Name, [scriptblock]$Action) {
     }
 }
 
-function Write-Receipt([int]$RunnerPid=$PID, [string]$Owner=$launcherId, [switch]$NotReady, [switch]$Finished) {
+function Write-Receipt([int]$RunnerPid=$PID, [string]$Owner=$launcherId, [switch]$NotReady, [switch]$Finished,
+                       [string]$JarSha256=$script:jarSha256, [string]$PreparedSha256=$JarSha256) {
     @{ runId=$runId; directory=$runDirectory.FullName } | ConvertTo-Json | Set-Content -LiteralPath $activeFile
+    $bandwidth = @{ runnerPid=$RunnerPid; launcherId=$Owner; phase="ANDROID_SHARED_FIXED_$runId"; mode='fixed_per_run_shared_token_bucket';
+        backendPid=123; jarSha256=$JarSha256; expectedJarSha256=$script:jarSha256 }
+    $prepared = $bandwidth.Clone()
+    $prepared.kind = 'androidSharedBandwidthPrepared'
+    $prepared.jarSha256 = $PreparedSha256
     $receipt = @{
         runId=$runId
-        androidBandwidth=@{ runnerPid=$RunnerPid; launcherId=$Owner; phase="ANDROID_SHARED_FIXED_$runId"; mode='fixed_per_run_shared_token_bucket' }
-        events=@(@{ kind= $(if ($NotReady) { 'androidSharedBandwidthPrepared' } else { 'ready' }) })
+        jarSha256=$JarSha256
+        androidBandwidth=$bandwidth
+        events=@($prepared)
     }
+    if (!$NotReady) { $receipt.events += @{ kind='ready' } }
     if ($Finished) { $receipt.finishedAt = '2026-11-20T17:32:00+08:00' }
     $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $networkFile
 }
 
-function Read-Receipt([string]$RecordedRunId='') {
-    Get-OwnedTC31AndroidRun -LocalRoot $local.FullName -RunnerPid $PID -LauncherId $launcherId -RunId $RecordedRunId
+function Read-Receipt([string]$RecordedRunId='', [switch]$Finished) {
+    Get-OwnedTC31AndroidRun -LocalRoot $local.FullName -RunnerPid $PID -LauncherId $launcherId -RunId $RecordedRunId -Finished:$Finished
 }
 
 function Start-TestProcess([string]$Command) {
@@ -147,6 +156,17 @@ Check '拒绝未就绪、已停止、损坏和目录被改写的回执' {
     @{ runId=$runId; directory=$fixture } | ConvertTo-Json | Set-Content -LiteralPath $activeFile
     Expect ($null -eq (Read-Receipt)) 'Redirected active pointer must not be accepted'
     Expect ((Read-Receipt -RecordedRunId $runId).Id -ceq $runId) 'Known run id is independent of a changed active index'
+}
+Check '启动和收尾回执绑定同轮实际运行包及目标摘要' {
+    Write-Receipt
+    Assert-TC31AndroidJarReceipt -Run (Read-Receipt) -ExpectedJarSha256 $jarSha256
+    Expect ($null -eq (Read-Receipt -Finished)) 'A ready report cannot be a final receipt'
+    Write-Receipt -JarSha256 ('b' * 64)
+    Expect-Failure { Assert-TC31AndroidJarReceipt -Run (Read-Receipt) -ExpectedJarSha256 $jarSha256 } '与验收目标 SHA-256 不符'
+    Write-Receipt -Finished -PreparedSha256 ('b' * 64)
+    Expect-Failure { Assert-TC31AndroidJarReceipt -Run (Read-Receipt -Finished) -ExpectedJarSha256 $jarSha256 } '与验收目标 SHA-256 不符'
+    Write-Receipt -Finished
+    Assert-TC31AndroidJarReceipt -Run (Read-Receipt -Finished) -ExpectedJarSha256 $jarSha256
 }
 Check '私有项目目录禁止越界和链接' {
     $inside = New-Item -ItemType Directory -Path (Join-Path $local 'project')

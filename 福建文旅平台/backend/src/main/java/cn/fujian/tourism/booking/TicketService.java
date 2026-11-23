@@ -22,7 +22,8 @@ public class TicketService {
     public static long number(Map<String,Object> row,String field){return ((Number)row.get(field)).longValue();}
     public static LocalDate day(Object value){return value instanceof LocalDate d?d:((java.sql.Date)value).toLocalDate();}
     public static Map<String,Object> one(List<Map<String,Object>> rows){if(rows.isEmpty())throw Problem.missing();return rows.get(0);}
-    public void window(LocalDate date){LocalDate today=clock.now().toLocalDate();if(date.isBefore(today)||date.isAfter(today.plusDays(windowDays-1)))throw Problem.invalid("日期超出当前预订窗口");}
+    LocalDate windowEnd(LocalDate today){return today.plusDays(windowDays-1);}
+    public void window(LocalDate date){LocalDate today=clock.now().toLocalDate();if(date.isBefore(today)||date.isAfter(windowEnd(today)))throw Problem.invalid("日期超出当前预订窗口");}
     private void range(LocalDate start,LocalDate end,boolean admin){if(start==null||end==null||end.isBefore(start)||end.toEpochDay()-start.toEpochDay()>89)throw Problem.invalid("请提供最多90天的有效日历范围");if(!admin){window(start);window(end);}else if(end.isAfter(clock.now().toLocalDate().plusDays(windowDays-1)))throw Problem.invalid("日期超出当前预订窗口");}
     public Map<String,Object> product(long id){return one(db.queryForList("SELECT * FROM ticket_product WHERE id=?",id));}
     public Map<String,Object> parent(long scenic,boolean lock){return one(db.queryForList("SELECT * FROM scenic_spot WHERE id=?"+(lock?" FOR SHARE":""),scenic));}

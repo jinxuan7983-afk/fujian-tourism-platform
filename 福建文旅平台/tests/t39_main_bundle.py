@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import socket
 import subprocess
 import sys
@@ -25,6 +26,8 @@ import t39_restore as prior
 
 PWSH = Path('C:/Users/15987/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
 API_PORT = 18101
+MAIN_PORTS = (3307, 8081, 5173)
+MAIN_JAR = ROOT / 'backend/target/tourism-0.1.0.jar'
 
 
 def listening(port):
@@ -46,8 +49,15 @@ def worker(private, stamp):
     prior.RUNTIME.mkdir()
     prior.check = check
     demo.JOB = demo.job_guard()
+    runtime_jar = private / 'tourism-0.1.0.jar'
     class Target(prior.Instance):
         def launch(self, args, label, env=None):
+            if label.startswith('backend-'):
+                jar_arg = args.index('-jar') + 1
+                bundle.require(args[jar_arg] == str(MAIN_JAR) and bundle.sha(runtime_jar) == report['runtimeJarSha256'],
+                               '恢复运行包或启动参数有变化')
+                args = list(args)
+                args[jar_arg] = str(runtime_jar)
             child = super().launch(args, label, env)
             if label == 'mysql':
                 for _ in range(150):
@@ -68,7 +78,7 @@ def worker(private, stamp):
         message = bundle.read_json(private / 'backup-ready-private.json')
         backup = Path(message['bundle'])
         manifest = bundle.verify(backup)
-        check('真实源数据库及两个主应用均停止，无法回源', not any(listening(p) for p in (3307, 8081, 5173)))
+        check('真实源数据库及两个主应用均停止，无法回源', not any(map(listening, MAIN_PORTS)))
         destination = private / 'restored'
         status = bundle.restore(backup, target.profile, destination)
         check('恢复启动前27表行数数据结构与真实备份一致', status['status'] == 'VERIFIED'
@@ -81,8 +91,10 @@ def worker(private, stamp):
         report['restoreStatus'] = status
         report['environment'] = target.db.identity()
         connection = bundle.read_json(destination / 'recovery-connection.json')
+        report['runtimeJarSha256'] = bundle.sha(runtime_jar)
+        check('恢复使用与备份同批的运行包', report['runtimeJarSha256'] == message['runtimeJarSha256'])
         target.start(connection)
-        check('恢复应用就绪时源三个端口仍关闭', not any(listening(p) for p in (3307, 8081, 5173)))
+        check('恢复应用就绪时源三个端口仍关闭', not any(map(listening, MAIN_PORTS)))
         for endpoint, table in [('spots', 'scenic_spot'), ('hotels', 'hotel'), ('articles', 'article'), ('activities', 'activity')]:
             expected_ids = target.db.sql("SELECT id FROM " + table + " WHERE status='PUBLISHED' ORDER BY id").splitlines()
             first = target.api('/' + endpoint + '?size=50')
@@ -103,7 +115,14 @@ def worker(private, stamp):
         token = target.api('/admin/auth/login', 'POST', dict(username=cfg['adminUser'], password=cfg['adminPassword']))['token']
         check('恢复的管理员原凭据可登录并退出', bool(token))
         target.api('/admin/auth/logout', 'POST', token=token)
-        check('恢复验证结束源仍完全停止', not any(listening(p) for p in (3307, 8081, 5173)))
+        day = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
+        stay = f'/hotels/next-stay?checkIn={day}&checkOut={day + dt.timedelta(days=1)}'
+        availability = target.api(stay + '&quantity=1')
+        reply = availability['status']
+        check('恢复应用可查询新版住宿改期接口', reply in {'CURRENT_AVAILABLE', 'SUGGESTED', 'UNAVAILABLE'}
+              and bool(availability['suggestion']) == (reply == 'SUGGESTED'), dict(status=reply))
+        check('恢复应用拒绝零间房', target.api(stay + '&quantity=0', expected=400).get('code') == 'INVALID_ARGUMENT')
+        check('恢复验证结束源仍完全停止', not any(map(listening, MAIN_PORTS)))
         report['bodyPassed'] = True
     except Exception as error:
         report['failure'] = dict(type=type(error).__name__, code=bundle.reason(error))
@@ -127,7 +146,7 @@ def main():
     output = ROOT / '验收记录' / ('T39_实际主项目_成套备份_' + stamp + '.json')
     report = dict(at=dt.datetime.now().astimezone().isoformat(), runId=stamp, checks=[], complete=False,
         sourceSha256=bundle.sha(__file__), scope='actual stopped main project; new isolated restore; no source business writes',
-        jarSha256=bundle.sha(ROOT / 'backend/target/tourism-0.1.0.jar'),
+        jarSha256=bundle.sha(MAIN_JAR),
         dependencies={p.relative_to(ROOT).as_posix(): bundle.sha(p) for p in [ROOT / 'scripts/backup_bundle.py',
             ROOT / 'scripts/demo_environment.py', ROOT / 'tests/t39_restore.py', ROOT / 'tests/t38_mysql_metrics.py']
             + sorted((ROOT / 'scripts').glob('*.ps1'))})
@@ -142,12 +161,21 @@ def main():
                 stdout=stream, stderr=subprocess.STDOUT, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW)
         report.setdefault('controlLogs', []).append(dict(name=path.name, sha256=bundle.sha(path), exitCode=done.returncode))
         save(); bundle.require(done.returncode == 0, '主项目控制命令失败：' + script)
-    before = None; child = None; touched_main = False; log = None
+    before = None; child = None; touched_main = False; log = None; started_idle = False
     import msvcrt
     lock = (ROOT / '.local/main-backup.lock').open('a+b'); lock.seek(0)
     msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
     try:
-        check('实际主三个服务运行且恢复端口空闲', all(listening(p) for p in (3307, 8081, 5173)) and not listening(API_PORT))
+        ports = [listening(p) for p in MAIN_PORTS]
+        check('主项目为完整运行或完整停止，恢复端口空闲', (all(ports) or not any(ports)) and not listening(API_PORT))
+        started_idle = not any(ports)
+        report['initialState'] = 'stopped' if started_idle else 'running'
+        runtime_jar = private / 'tourism-0.1.0.jar'
+        shutil.copyfile(MAIN_JAR, runtime_jar)
+        check('同批运行包逐字节保存', bundle.sha(runtime_jar) == report['jarSha256'] == bundle.sha(MAIN_JAR))
+        if started_idle:
+            touched_main = True
+            control('Start-Database.ps1')
         before = prior.main_state(); demo.atomic(private / 'main-before-private.json', before)
         report['sourceCounts'] = {name: row['rowCount'] for name, row in before['tables'].items()}
         log = (private / 'worker-output-private.log').open('wb')
@@ -157,9 +185,10 @@ def main():
         while not (private / 'worker-ready-private.json').exists():
             bundle.require(child.poll() is None and time.monotonic() < deadline, '恢复环境未就绪，主项目尚未停止')
             time.sleep(.2)
-        touched_main = True
-        control('Stop-Project.ps1')
-        control('Start-Database.ps1')
+        if not started_idle:
+            touched_main = True
+            control('Stop-Project.ps1')
+            control('Start-Database.ps1')
         script_path = str(ROOT / 'scripts/New-BackupProfile.ps1').replace("'", "''")
         command = "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); & '" + script_path + "'; if (!$?) { exit 1 }"
         done = subprocess.run([str(PWSH), '-NoProfile', '-Command', command],
@@ -175,8 +204,8 @@ def main():
         report['backup'] = dict(manifestSha256=bundle.sha(backup / 'manifest.json'), fileCount=len(manifest['files']),
             pathRelativeToProject=backup.relative_to(ROOT).as_posix(), **result)
         control('Stop-Database.ps1')
-        check('恢复前主数据库及两个主应用已完全停止', not any(listening(p) for p in (3307, 8081, 5173)))
-        demo.atomic(private / 'backup-ready-private.json', dict(bundle=str(backup)))
+        check('恢复前主数据库及两个主应用已完全停止', not any(map(listening, MAIN_PORTS)))
+        demo.atomic(private / 'backup-ready-private.json', dict(bundle=str(backup), runtimeJarSha256=report['jarSha256']))
         code = child.wait(timeout=300)
         worker_path = ROOT / '验收记录' / ('T39_实际主项目_隔离恢复_' + stamp + '.json')
         restored = bundle.read_json(worker_path)
@@ -196,20 +225,28 @@ def main():
         if log:
             try: log.close()
             except OSError: report['workerLogCloseFailure'] = True
-        if touched_main:
+        if touched_main and not started_idle:
             try:
                 control('Start-Project.ps1', ['-NoBrowser', '-JavaHome', 'D:/Program Files/Java/jdk-21.0.12'])
-                check('源主项目已恢复三个监听', all(listening(p) for p in (3307, 8081, 5173)))
+                check('源主项目已恢复三个监听', all(map(listening, MAIN_PORTS)))
             except Exception as error: report['mainRestartFailure'] = type(error).__name__
         if before is not None:
             try:
+                if started_idle and not listening(3307):
+                    control('Start-Database.ps1')
                 after = prior.main_state(); demo.atomic(private / 'main-after-private.json', after)
                 check('主27表结构数据四配置106媒体全树保持', before == after,
                       dict(tables=len(after['tables']), configs=len(after['configs']), media=len(after['media'])))
-                check('原运行JAR及本轮执行源码依赖未改动', report['jarSha256'] == bundle.sha(ROOT / 'backend/target/tourism-0.1.0.jar')
+                check('原运行JAR及本轮执行源码依赖未改动', report['jarSha256'] == bundle.sha(MAIN_JAR)
                       and report['sourceSha256'] == bundle.sha(__file__)
                       and all(bundle.sha(ROOT / path) == digest for path, digest in report['dependencies'].items()))
             except Exception as error: report['mainProtectionFailure'] = type(error).__name__
+        if touched_main and started_idle:
+            try:
+                if listening(3307):
+                    control('Stop-Database.ps1')
+                check('源主项目已恢复开始时的停止状态', not any(map(listening, MAIN_PORTS)))
+            except Exception as error: report['mainRestartFailure'] = type(error).__name__
         report['complete'] = bool(report.get('bodyPassed') and not any(report.get(k) for k in
             ['failure', 'mainRestartFailure', 'mainProtectionFailure', 'workerCleanupFailure', 'workerLogCloseFailure'])
             and all(c['passed'] for c in report['checks']))

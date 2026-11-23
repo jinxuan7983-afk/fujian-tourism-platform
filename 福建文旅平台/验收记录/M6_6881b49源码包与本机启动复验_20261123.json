@@ -1,0 +1,180 @@
+{
+  "sourceCommit": "6881b4959a31fd66764ce94d04c4652d89d1bc9e",
+  "sourcePackage": {
+    "archive": "福建文旅平台_源码与开发文档_6881b49_20261123.zip",
+    "sha256": "95bd91d89013425aa26952487e7646ece0ebd0b112bd2630873e9d3690a75f28",
+    "bytes": 41314225,
+    "files": 1779,
+    "redactions": 1,
+    "blocklistExclusions": 6,
+    "matchedAfterExtractionAndTests": 1779
+  },
+  "freshBackend": {
+    "javaBuild": 17,
+    "jar": {
+      "oldSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+      "newSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+      "matchedClasses": 93,
+      "sameSqlMigrations": 10,
+      "byteIdenticalMigrations": 0,
+      "route": "/hotels/next-stay"
+    },
+    "flywayChecksums": 10,
+    "tests": {
+      "tests": 263,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "matrixEndpoints": 107,
+    "matrixRequests": 1022,
+    "matrixSha256": "0396758e76f3ef2b5cef747b96bf8ead70fd8f281e0cb77f3bdf11d8a760bdef",
+    "closedIsolatedDatabasePort": 14566
+  },
+  "clients": {
+    "tests": 502,
+    "deviceDriverUnitTests": 54,
+    "wxml": 20,
+    "wxss": 23,
+    "adminBuild": "passed, Vite chunk size notice"
+  },
+  "isolatedDemonstration": {
+    "catalog": {
+      "runId": "20261123T022133+0800-c7c65185",
+      "backendHttp": 200,
+      "adminHttp": 200,
+      "health": "UP",
+      "apiPort": 18095,
+      "adminPort": 15179,
+      "dbPort": 10574,
+      "jarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+      "spots": 20,
+      "cities": 9,
+      "hotels": 5,
+      "roomTypes": 10,
+      "coverFiles": 25,
+      "licensedPhotos": 5,
+      "ticketCatalog": true
+    },
+    "availabilityEndpoint": {
+      "runId": "20261123T022133+0800-c7c65185",
+      "original": [
+        "2026-11-24",
+        "2026-11-25"
+      ],
+      "availableBefore": 0,
+      "recommendation": {
+        "checkIn": "2026-11-25",
+        "checkOut": "2026-11-26",
+        "quantity": 1,
+        "nightCount": 1,
+        "amountCents": 2400
+      },
+      "availableAfter": 5,
+      "rechecked": "CURRENT_AVAILABLE"
+    },
+    "home": [
+      {
+        "step": "搜索结果原位返回",
+        "city": "福州",
+        "keyword": "西湖",
+        "category": "自然风光",
+        "resultCount": 1,
+        "beforeScroll": 625.5999755859375,
+        "afterScroll": 625.5999755859375
+      },
+      {
+        "step": "结果区换城市",
+        "city": "厦门",
+        "keyword": "西湖",
+        "category": "自然风光",
+        "resultCount": 0
+      },
+      {
+        "step": "直达详情返回首页",
+        "button": "浏览首页",
+        "route": "pages/index/index"
+      }
+    ],
+    "map": [
+      {
+        "step": "规划前可以返回景点，取消手动选点保留行程",
+        "target": "三坊七巷",
+        "controls": [
+          "用当前位置",
+          "手动选起点",
+          "按景点选"
+        ]
+      },
+      {
+        "step": "选择景点作为起点并规划成功",
+        "origin": "福州西湖公园",
+        "target": "三坊七巷",
+        "summary": {
+          "distanceText": "1.5 公里",
+          "durationText": "20 分钟",
+          "mode": "WALKING"
+        },
+        "planButtonTop": 517.5250244140625,
+        "windowHeight": 753
+      }
+    ],
+    "hotel": [
+      {
+        "step": "查询建议时保留原日期",
+        "initial": [
+          "2026-11-24",
+          "2026-11-25",
+          0
+        ],
+        "suggested": {
+          "checkIn": "2026-11-25",
+          "checkOut": "2026-11-26",
+          "quantity": 1,
+          "nightCount": 1,
+          "amountText": "¥24.00"
+        }
+      },
+      {
+        "step": "用户确认后改期并重新核价",
+        "applied": [
+          "2026-11-25",
+          "2026-11-26",
+          5
+        ],
+        "totals": [
+          "¥24.00",
+          "¥24.00",
+          "¥24.00",
+          "¥24.00",
+          "¥24.00"
+        ]
+      }
+    ],
+    "stoppedAt": "2026-11-23T02:24:40.298595+08:00"
+  },
+  "localRuntime": {
+    "sourceCommit": "6881b4959a31fd66764ce94d04c4652d89d1bc9e",
+    "previousJarSha256": "66e6dc54ecd2a6d896b8ec5efa35904ca2193ea9118431aee9b268a40afb7e08",
+    "candidateJarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+    "main": {
+      "health": "UP",
+      "adminHttp": 200,
+      "nextStayReply": "CURRENT_AVAILABLE",
+      "invalidQuantityHttp": 400,
+      "tables": 27,
+      "configFiles": 4,
+      "mediaFiles": 106,
+      "snapshotUnchanged": true
+    },
+    "projectStopped": true,
+    "systemMySqlListenerUnchanged": true,
+    "activeJarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+    "verified": true
+  },
+  "remaining": [
+    "physical Android and iOS",
+    "TC31 native streaming expiry and background",
+    "TC44 independent first-time visitor"
+  ]
+}

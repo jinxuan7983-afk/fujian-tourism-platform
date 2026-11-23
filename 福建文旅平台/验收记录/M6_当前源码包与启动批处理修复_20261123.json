@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-23",
+  "sourceCommit": "1bc3054d901a92e1b4c6e6db6b56e14a0d2cb2cf",
+  "archive": {
+    "name": "福建文旅平台_源码与开发文档_1bc3054_20261123.zip",
+    "sha256": "459ab945c26031eed5868095a57d7d18395a904b95abc6adbcaff0ee2145e02f",
+    "bytes": 41342335,
+    "files": 1785,
+    "filesVerifiedAfterRuntime": 1785,
+    "knownRedactedHistoricalFiles": 1,
+    "changedFilesScannedForCredentialPatterns": 50
+  },
+  "windowsLaunchers": {
+    "initialArchiveFailure": "Git stored the normal BAT entry points with LF. Direct execution from the extracted archive misparsed commands.",
+    "crlfConfirmedInGitAndArchive": ["启动项目.bat", "启动小程序.bat", "停止项目.bat"],
+    "startExit": 0,
+    "startMiniprogramExit": 0,
+    "stopExit": 0,
+    "backendHealth": "UP",
+    "adminHttpStatus": 200,
+    "incompleteRoomScopeHttpStatus": 400,
+    "independentDataRoot": true
+  },
+  "buildAndTests": {
+    "clientPassed": 560,
+    "backendPassed": 264,
+    "backendFailed": 0,
+    "backendSkipped": 0,
+    "contractEndpoints": 107,
+    "contractFailedChecks": 0,
+    "backendRegressionSource": "20e7419016a0cbba19f84ac3f8b10933871267dc",
+    "backendPayloadMatchesRegressionBuild": true,
+    "finalJarSha256": "60a878a16e33ea286f304cbb09982c1515547c3a15834c1ad9f8d84a9df7a18f",
+    "adminBuild": "passed",
+    "nativeWxmlPassed": 20,
+    "nativeWxssPassed": 23
+  },
+  "extractedDemo": {
+    "runId": "20261123T224605+0800-10a9c7f1",
+    "backendHealth": "UP",
+    "adminHttpStatus": 200,
+    "publicSpots": 20,
+    "hotels": 5,
+    "routeReturn": { "keyword": "西湖", "scrollBeforePixels": 604.8, "scrollAfterPixels": 604.8, "wholeScriptTimeouts": 2, "confirmedByStagedUiInteraction": true },
+    "audio": { "transcriptAndPlaybackVerified": true, "elapsedAtPauseSeconds": 1 },
+    "roomSuggestion": { "room": "DEMO·双床房", "nights": 2, "roomsPerNight": 2, "freshQuoteCents": 9600 },
+    "community": { "cancelledTo": "pages/community/list", "signedInTo": "pages/community/edit" },
+    "stopped": true,
+    "portsReleased": true
+  }
+}

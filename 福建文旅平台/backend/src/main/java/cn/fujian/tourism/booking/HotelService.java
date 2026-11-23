@@ -53,11 +53,19 @@ public class HotelService {
     }
     public Map<String,Object> detail(long id,Long admin){var row=hotel(id,false);if(admin==null&&!"PUBLISHED".equals(row.get("status")))throw Problem.missing();return hotelView(row,admin,true);}
     public Map<String,Object> list(int page,int size,String keyword,String city,String scenicId,String status,Long admin){
-        if(page<1||page>100000||size<1||size>50||keyword.length()>100||city.length()>32||!status.isEmpty()&&!Set.of("DRAFT","PUBLISHED","HIDDEN").contains(status))throw Problem.invalid("酒店查询条件不正确");
+        if(page<1||page>100000||size<1||size>50||!status.isEmpty()&&!Set.of("DRAFT","PUBLISHED","HIDDEN").contains(status))throw Problem.invalid("酒店查询条件不正确");
         String where=" WHERE 1=1";var args=new ArrayList<Object>();if(admin==null)where+=" AND status='PUBLISHED'";else if(!status.isEmpty()){where+=" AND status=?";args.add(status);}
-        if(!keyword.isBlank()){where+=" AND name LIKE ?";args.add("%"+keyword.trim()+"%");}if(!city.isEmpty()){where+=" AND city=?";args.add(city);}if(!scenicId.isEmpty()){where+=" AND scenic_id=?";args.add(CatalogService.id(scenicId));}
+        where+=searchFilters(keyword,city,scenicId,args);
         long total=db.queryForObject("SELECT COUNT(*) FROM hotel"+where,Long.class,args.toArray());args.add(size);args.add((page-1)*size);
         return Map.of("items",db.queryForList("SELECT * FROM hotel"+where+" ORDER BY id DESC LIMIT ? OFFSET ?",args.toArray()).stream().map(r->hotelView(r,admin,false)).toList(),"total",total,"page",page,"size",size);
+    }
+    private static String searchFilters(String keyword,String city,String scenicId,List<Object> args){
+        if(keyword.length()>100||city.length()>32)throw Problem.invalid("酒店查询条件不正确");
+        var filters=new StringBuilder();
+        if(!keyword.isBlank()){filters.append(" AND hotel.name LIKE ?");args.add("%"+keyword.trim()+"%");}
+        if(!city.isEmpty()){filters.append(" AND hotel.city=?");args.add(city);}
+        if(!scenicId.isEmpty()){filters.append(" AND hotel.scenic_id=?");args.add(CatalogService.id(scenicId));}
+        return filters.toString();
     }
     /** A display snapshot only; availability and order submission recheck inventory. */
     @SuppressWarnings("unchecked")
@@ -84,6 +92,54 @@ public class HotelService {
             quote.put("status",candidates.isEmpty()?"NO_ROOMS":cutoff?"CUTOFF":count>0?"AVAILABLE":"UNAVAILABLE");quote.put("roomTypeId",count>0?Long.toString(bestId):null);quote.put("amountCents",count>0?bestAmount:null);quote.put("bookableRoomTypeCount",count);hotel.put("stayQuote",quote);
         }
         return result;
+    }
+    public record StaySuggestion(LocalDate checkIn, LocalDate checkOut, int quantity, int nightCount, long amountCents) {}
+    public record NextStay(String status, StaySuggestion suggestion) {}
+
+    /** Rechecks the selected stay and searches later arrivals in the same inventory snapshot. */
+    public NextStay nextStay(String keyword,String city,String scenicId,Long hotelId,Long roomTypeId,LocalDate in,LocalDate out,int quantity){
+        stay(in,out,quantity);
+        int nightCount=(int)ChronoUnit.DAYS.between(in,out), followingNights=nightCount-1;
+        var now=clock.now();
+        var firstArrival=now.isBefore(in.atTime(14,0))?in:in.plusDays(1);
+        var lastNight=tickets.windowEnd(now.toLocalDate());
+        var args=new ArrayList<Object>(List.of(firstArrival,lastNight,quantity));
+        String filters=searchFilters(keyword,city,scenicId,args);
+        if(roomTypeId!=null){
+            filters+=" AND hotel.id=? AND r.id=?";
+            args.add(hotelId);
+            args.add(roomTypeId);
+        }
+        if(firstArrival.plusDays(followingNights).isAfter(lastNight))return new NextStay("UNAVAILABLE",null);
+
+        // One window per room type. Count and date span together reject gaps in the nightly inventory.
+        String sql="""
+            WITH stay_windows AS (
+                SELECT i.stay_date AS check_in, COUNT(*) OVER stay_nights AS night_count,
+                       MAX(i.stay_date) OVER stay_nights AS last_night,
+                       SUM(i.price_cents) OVER stay_nights AS subtotal
+                FROM hotel
+                JOIN room_type r ON r.hotel_id=hotel.id AND r.status='ENABLED'
+                JOIN room_inventory i ON i.room_type_id=r.id
+                WHERE hotel.status='PUBLISHED' AND i.stay_date BETWEEN ? AND ?
+                    AND i.sale_status='OPEN' AND i.total_count>=i.held_count+i.sold_count+?%s
+                WINDOW stay_nights AS (PARTITION BY r.id ORDER BY i.stay_date
+                    ROWS BETWEEN CURRENT ROW AND %d FOLLOWING)
+            )
+            SELECT check_in, MIN(subtotal) AS subtotal FROM stay_windows
+            WHERE night_count=? AND DATEDIFF(last_night,check_in)=?
+            GROUP BY check_in ORDER BY check_in LIMIT 1
+            """.formatted(filters,followingNights);
+        args.add(nightCount);
+        args.add(followingNights);
+        var rows=db.queryForList(sql,args.toArray());
+        if(rows.isEmpty())return new NextStay("UNAVAILABLE",null);
+        var earliest=rows.get(0);
+        var date=day(earliest.get("check_in"));
+        if(date.equals(in))return new NextStay("CURRENT_AVAILABLE",null);
+        var suggestion=new StaySuggestion(date,date.plusDays(nightCount),quantity,nightCount,
+            Math.multiplyExact(number(earliest,"subtotal"),quantity));
+        return new NextStay("SUGGESTED",suggestion);
     }
     public Map<String,Object> saveHotel(String id,HotelWrite in,long admin){return tx.run(()->{
         long key=id==null?0:CatalogService.id(id);var before=id==null?null:one(db.queryForList("SELECT * FROM hotel WHERE id=? FOR UPDATE",key));

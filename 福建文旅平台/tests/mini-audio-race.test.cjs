@@ -3,13 +3,13 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm')
 
 const flush = () => new Promise(resolve => setImmediate(resolve))
-const tracks = (suffix = 'original') => ['a', 'b'].map(id => ({ id, title: `受控讲解${id}`, durationSeconds: 120, url: `${id}-${suffix}.mp3` }))
+const tracks = (suffix = 'original') => ['a', 'b'].map(id => ({ id, title: `受控讲解${id}`, durationSeconds: 120, url: `${id}-${suffix}.mp3`, transcript: `讲解文字${id}` }))
 function deferred() {
   let resolve, reject
   const promise = new Promise((yes, no) => { resolve = yes; reject = no })
   return { promise, resolve, reject }
 }
-async function harness(initialTracks = tracks(), DateType = Date) {
+async function harness(initialTracks = tracks(), DateType = Date, supported = true) {
   let definition, response = async () => initialTracks
   const contexts = [], requests = []
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/components/audio-panel/index.js'), 'utf8'), {
@@ -17,6 +17,7 @@ async function harness(initialTracks = tracks(), DateType = Date) {
     Date: DateType,
     require: () => ({ media: value => value, request: url => { requests.push(url); return response() } }),
     wx: { createInnerAudioContext() {
+      if (!supported) return null
       const handlers = {}, context = { src: '', currentTime: 0, duration: 120, seeks: [], playCalls: 0, stopCalls: 0,
         play() { this.playCalls++ }, pause() {}, stop() { this.stopCalls++ }, destroy() { this.destroyed = true }, seek(value) { this.seeks.push(value) }
       }
@@ -155,6 +156,8 @@ test('当前实例仍可恢复一次，等待真实播放事件并保留进度',
 
 for (const result of ['removed', 'not-found']) test(`当前讲解${result}时释放实例并结束恢复等待`, async () => {
   const h = await harness(), current = h.start('a')
+  h.component.toggleTranscript({ currentTarget: { dataset: { id: 'a' } } })
+  assert.equal(h.component.data.transcriptId, 'a')
   h.respond(async () => {
     if (result === 'not-found') throw Object.assign(new Error('讲解已下架'), { code: 'NOT_FOUND' })
     return tracks().filter(row => row.id !== 'a')
@@ -166,6 +169,21 @@ for (const result of ['removed', 'not-found']) test(`当前讲解${result}时释
   assert.equal(h.component.data.playing, false)
   assert.equal(h.component.data.recovering, false)
   assert.match(h.component.data.notice, /停止提供/)
+  assert.deepEqual(Array.from(h.component.data.audios, item => item.id), result === 'removed' ? ['b'] : [])
+  assert.equal(h.component.data.transcriptId, '')
+  assert.equal(h.component.data.transcript, '')
+})
+
+test('不可播放的环境显示反馈并仍可独立查看文字稿', async () => {
+  const h = await harness(tracks(), Date, false)
+  h.component.play('a')
+  assert.equal(h.component.data.currentId, '')
+  assert.match(h.component.data.notice, /不支持音频播放/)
+  h.component.toggleTranscript({ currentTarget: { dataset: { id: 'a' } } })
+  assert.equal(h.component.data.transcript, '讲解文字a')
+  assert.equal(h.contexts.length, 0)
+  const wxml = fs.readFileSync(path.join(__dirname, '../miniprogram/components/audio-panel/index.wxml'), 'utf8')
+  assert.match(wxml, /wx:if="\{\{notice && !currentId\}\}"[^>]*>\{\{notice\}\}/)
 })
 
 const longTracks = suffix => tracks(suffix).map(row => ({ ...row, durationSeconds: 1200 }))

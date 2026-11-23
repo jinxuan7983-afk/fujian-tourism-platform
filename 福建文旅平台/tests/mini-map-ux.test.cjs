@@ -2,6 +2,7 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
 const maps = require('../miniprogram/utils/map')
+const searchReturn = require('../miniprogram/utils/spot-search-return')
 
 const spots = [
   { id: '101', name: '三坊七巷', latitude: 26.0806, longitude: 119.2965, categoryName: '历史人文' },
@@ -36,7 +37,7 @@ const plain = value => JSON.parse(JSON.stringify(value))
 function harness() {
   let definition
   let responder = async url => url.startsWith('/map/spots') ? { items: structuredClone(spots) } : route()
-  const requests = [], toasts = [], locationJobs = [], fitCalls = [], contexts = [], ticks = [], nativeFitCalls = []
+  const requests = [], toasts = [], locationJobs = [], fitCalls = [], contexts = [], ticks = [], nativeFitCalls = [], navigations = []
   const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
   const mapTag = template.match(/<map\b(?:[^>"']|"[^"]*"|'[^']*')*>/)[0]
   const includeBinding = mapTag.match(/\binclude-points="([^"]*)"/)
@@ -55,7 +56,7 @@ function harness() {
   }
   const app = { globalData: { mapTargetId: '' } }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.js'), 'utf8'), {
-    require: name => name.endsWith('/map') ? maps : {
+    require: name => name.endsWith('/spot-search-return') ? searchReturn : name.endsWith('/map') ? maps : {
       request: async url => { requests.push(url); return responder(url) }, media: value => value
     },
     Page: value => { definition = value }, getApp: () => app, console,
@@ -69,7 +70,7 @@ function harness() {
           nativeFitCalls.push({ source: 'context', ...plain(value) })
         } }
       },
-      navigateTo() {}, openLocation() {}, setClipboardData() {}
+      navigateTo: value => navigations.push(value.url), openLocation() {}, setClipboardData() {}
     }
   })
   const page = {
@@ -78,7 +79,7 @@ function harness() {
   }
   renderMap(page.data)
   return {
-    page, app, requests, toasts, locationJobs, fitCalls, contexts, nativeFitCalls,
+    page, app, requests, toasts, locationJobs, fitCalls, contexts, nativeFitCalls, navigations,
     respond: value => { responder = value },
     runTicks() { while (ticks.length) ticks.shift()() }
   }
@@ -139,14 +140,43 @@ function nextStepText(page) {
   assert.fail('应有一条对应当前状态的提示')
 }
 
+test('search return follows only the originating target and cannot revive after another target', async () => {
+  const { page, app } = await ready()
+  const context = { active: true, spotId: '102', scrollTop: 480, label: '返回搜索结果' }
+  app.globalData.mapTargetId = '102'
+  app.globalData.mapTargetSearchReturn = context
+  page.onShow()
+  assert.equal(page.spotSearchFor('102'), context)
+  assert.equal(page.spotSearchFor('101'), null)
+  assert.match(buttonView(page, 'backToSearch').text, /返回搜索结果/)
+  assert.equal(buttonView(page, 'backToSearch').visible, true)
+  page.focusSpot('101')
+  page.focusSpot('102')
+  assert.equal(page.spotSearchFor('102'), null)
+  assert.equal(buttonView(page, 'backToSearch').visible, false)
+})
+
+test('the map hides a consumed search return when it becomes visible again', async () => {
+  const { page, app } = await ready()
+  const context = { active: true, spotId: '102', label: '返回景点列表' }
+  app.globalData.mapTargetId = '102'
+  app.globalData.mapTargetSearchReturn = context
+  page.onShow()
+  assert.equal(buttonView(page, 'backToSearch').visible, true)
+  page.onHide()
+  context.active = false
+  page.onShow()
+  assert.equal(buttonView(page, 'backToSearch').visible, false)
+})
+
 test('导览根据景点带入的终点和出发点状态提示下一步', async () => {
   const h = await ready()
-  assert.match(nextStepText(h.page), /地图选起点.*目的地/)
+  assert.match(nextStepText(h.page), /选择出发地.*选择目的地/)
 
   h.app.globalData.mapTargetId = '102'
   h.page.onShow()
   assert.equal(h.page.data.target.id, '102')
-  assert.match(nextStepText(h.page), /已选福州西湖公园为终点.*地图选起点/)
+  assert.match(nextStepText(h.page), /已选福州西湖公园为终点.*选择出发地/)
 
   h.page.startPickOrigin()
   assert.match(nextStepText(h.page), /点地图空白处或景点标记/)
@@ -170,6 +200,60 @@ test('导览根据景点带入的终点和出发点状态提示下一步', async
   assert.match(nextStepText(h.page), /选择步行或驾车/)
   h.page.clearTarget()
   assert.match(nextStepText(h.page), /起点已选.*选择终点/)
+})
+
+test('地图上方并列展示三种起点选法，手动选点时原位提供取消入口', async () => {
+  const h = await ready()
+  const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
+  const actions = template.match(/<view [^>]*class="origin-actions">([\s\S]*?)<\/view>/)
+  assert.ok(actions && actions.index < template.indexOf('<map id="tour-map"'))
+  for (const handler of ['useCurrent', 'startPickOrigin', 'toggleOriginSearch', 'cancelPickOrigin']) {
+    assert.equal(Array.from(template.matchAll(new RegExp('bindtap="' + handler + '"', 'g'))).length, 1)
+    assert.match(actions[1], new RegExp('bindtap="' + handler + '"'))
+  }
+  assert.equal(buttonView(h.page, 'useCurrent').text, '用当前位置')
+  assert.equal(buttonView(h.page, 'startPickOrigin').text, '手动选起点')
+  assert.equal(buttonView(h.page, 'toggleOriginSearch').text, '按景点选')
+  assert.equal(buttonView(h.page, 'cancelPickOrigin').visible, false)
+  h.page.startPickOrigin()
+  assert.equal(buttonView(h.page, 'cancelPickOrigin').visible, true)
+  h.page.cancelPickOrigin()
+  assert.equal(buttonView(h.page, 'cancelPickOrigin').visible, false)
+})
+
+test('地图上方的景点详情入口在规划前、规划成功和规划失败时均可用', async () => {
+  const h = await ready()
+  const detail = () => buttonView(h.page, 'openSpot')
+  assert.equal(detail().visible, false)
+  h.page.openSpot()
+  assert.deepEqual(h.navigations, [])
+
+  h.app.globalData.mapTargetId = '102'
+  h.page.onShow()
+  assert.deepEqual(detail(), { visible: true, disabled: false, text: '返回景点详情' })
+  h.page.openSpot()
+  assert.equal(h.navigations.at(-1), '/pages/spot/detail?id=102')
+
+  chooseEndpoints(h.page)
+  await h.page.plan()
+  assert.equal(h.page.data.plannerExpanded, false)
+  assert.equal(detail().text, '返回景点详情')
+  h.page.openSpot()
+  assert.equal(h.navigations.at(-1), '/pages/spot/detail?id=102')
+  h.respond(async () => { throw new Error('暂无可行路线') })
+  await h.page.plan()
+  assert.equal(h.page.data.routeError, '暂无可行路线')
+  assert.equal(detail().visible, true)
+  h.page.openSpot()
+  assert.equal(h.navigations.at(-1), '/pages/spot/detail?id=102')
+
+  h.page.focusSpot('101')
+  assert.equal(detail().text, '查看景点详情')
+  h.page.openSpot()
+  assert.equal(h.navigations.at(-1), '/pages/spot/detail?id=101')
+  h.page.clearTarget()
+  assert.equal(detail().visible, false)
+  assert.equal(h.page.data.targetFromDetail, false)
 })
 
 test('地图下方只提供一组出行方式和规划，选点期间不可提交', async () => {

@@ -3,7 +3,7 @@
     <view class="hero-top"><text class="eyebrow">FUJIAN · CULTURE · TRAVEL</text><picker mode="selector" range="{{cities}}" value="{{cityIndex}}" bindchange="selectCity"><view class="city-picker">{{cityIndex ? cities[cityIndex] : '福建全省'}}⌄</view></picker></view>
     <view class="hero-title">一程山海，<text>万般福建。</text></view>
     <view class="hero-note">走进山海之间，寻见闽地人文</view>
-    <view class="search-box"><text class="search-symbol">⌕</text><input value="{{keyword}}" focus="{{searchFocused}}" bindinput="keywordInput" bindblur="blurSearch" bindconfirm="search" confirm-type="search" maxlength="50" placeholder="搜索一处想去的风景" placeholder-class="search-placeholder"/><button bindtap="search">探索</button></view>
+    <view class="search-box"><text class="search-symbol">⌕</text><input value="{{keyword}}" focus="{{searchFocused}}" bindinput="keywordInput" bindblur="blurSearch" bindconfirm="search" confirm-type="search" maxlength="50" placeholder="搜索一处想去的风景" placeholder-class="search-placeholder"/><button bindtap="search">搜景点</button></view>
     <view class="hero-decoration"></view>
   </view>
   <view class="content-entrances"><view bindtap="openContent" data-type="articles"><text class="entrance-mark">阅</text><view><text class="entrance-title">文旅资讯</text><text class="entrance-note">读懂福建的美</text></view><text class="entrance-arrow">↗</text></view><view bindtap="openContent" data-type="activities"><text class="entrance-mark">赴</text><view><text class="entrance-title">文旅活动</text><text class="entrance-note">赴一场山海之约</text></view><text class="entrance-arrow">↗</text></view></view>
@@ -19,9 +19,19 @@
     <view>搜索：{{searchKeyword || '全部风景'}}<text wx:if="{{loading}}"> · 正在搜索</text><text wx:elif="{{!error}}"> · 共 {{total}} 处</text></view>
     <view class="search-result-actions"><button class="edit-keyword" bindtap="editKeyword">修改关键词</button><button wx:if="{{searchKeyword}}" bindtap="clearKeyword">清除关键词</button></view>
   </view>
-  <view class="section-title"><view><text class="eyebrow">DISCOVER FUJIAN</text><view class="section-name">{{cityIndex ? cities[cityIndex] + '景点' : '福建全省景点'}}<text>·</text></view></view><view class="result-meta"><text class="result-count" wx:if="{{!loading && !error}}">共 {{total}} 处</text><button wx:if="{{(cityIndex || categoryId) && (loading || error || items.length)}}" class="reset-filters" bindtap="clear">重置全部筛选</button></view></view>
+  <view class="section-title">
+    <view><text class="eyebrow">DISCOVER FUJIAN</text><view class="section-name">景点列表</view></view>
+    <view class="result-meta">
+      <picker id="result-city-picker" mode="selector" range="{{cities}}" value="{{cityIndex}}" bindchange="selectCity">
+        <view class="result-city">{{cityIndex ? cities[cityIndex] : '福建全省'}} <text>▾</text></view>
+      </picker>
+      <text class="result-count" wx:if="{{refreshingResults}}">正在查找…</text>
+      <text class="result-count" wx:elif="{{!error}}">共 {{total}} 处</text>
+      <button wx:if="{{(cityIndex || categoryId) && (loading || error || items.length)}}" class="reset-filters" bindtap="clear">重置全部筛选</button>
+    </view>
+  </view>
   <view wx:if="{{error}}" class="state-box"><view>{{error}}</view><button bindtap="retry">重新加载</button><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
   <view wx:elif="{{!loading && items.length === 0}}" class="state-box"><view>暂时没有符合条件的景点</view><view wx:if="{{searchKeyword}}" class="muted">可在上方清除关键词，继续浏览当前范围</view><button bindtap="clear">重置全部筛选</button></view>
-  <view class="spot-list" wx:if="{{!error}}"><view class="spot-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="open"><view class="card-cover"><view class="image-placeholder"><text>山海闽行</text><text class="placeholder-en">FUJIAN</text></view><image wx:if="{{!item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="imageError"/><text class="city-label">{{item.city}} · 福建</text></view><view class="card-content"><view class="card-top"><text class="card-name">{{item.name}}</text><text class="card-arrow">↗</text></view><view class="summary">{{item.summary}}</view><view class="card-bottom"><text class="pill">{{item.categoryName}}</text><text>走近这片风景 →</text></view></view></view></view>
+  <view class="spot-list {{refreshingResults ? 'spot-list-refreshing' : ''}}" wx:if="{{!error}}"><view class="spot-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" data-from-results="{{true}}" aria-disabled="{{refreshingResults}}" bindtap="open"><view class="card-cover"><view class="image-placeholder"><text>山海闽行</text><text class="placeholder-en">FUJIAN</text></view><image wx:if="{{!item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="imageError"/><text class="city-label">{{item.city}} · 福建</text></view><view class="card-content"><view class="card-top"><text class="card-name">{{item.name}}</text><text class="card-arrow">↗</text></view><view class="summary">{{item.summary}}</view><view class="card-bottom"><text class="pill">{{item.categoryName}}</text><text>走近这片风景 →</text></view></view></view></view>
   <view wx:if="{{loading}}" class="state-box">正在寻找福建好风景…</view><view wx:elif="{{hasMore && !error}}" class="load-more" bindtap="loadMore">继续向下探索</view><view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

@@ -3,6 +3,7 @@ const booking = require('../../utils/booking')
 const ranges = require('../../utils/hotel')
 
 const COMPARISON_CONCURRENCY = 3
+const EMPTY_SUGGESTION = { suggestion: null, suggestionLoading: false, suggestionNotice: '' }
 
 function comparisonPrice(availability) {
   if (availability.bookable) return { amountText: availability.amountText }
@@ -13,9 +14,10 @@ function comparisonPrice(availability) {
 }
 
 Page({
-  data: { hotel: null, room: null, roomIndex: 0, roomQuotes: {}, quoteFailed: false, availability: null, loading: true, quoteLoading: false, error: '', requestId: '', selectionNotice: '', dateNotice: '', checkIn: '', checkOut: '', quantity: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', nightCount: 1 },
+  data: { hotel: null, room: null, roomIndex: 0, roomQuotes: {}, quoteFailed: false, availability: null, loading: true, quoteLoading: false, error: '', requestId: '', selectionNotice: '', dateNotice: '', checkIn: '', checkOut: '', quantity: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', nightCount: 1, ...EMPTY_SUGGESTION },
   onLoad(options) {
     this._alive = true; this._visible = true; this._scrollIntent = 0; this._sequence = 0; this._quoteSequence = 0
+    this._suggestionSequence = 0
     this._roomQuotes = new Map()
     this._id = options.id; this._focusDates = options.edit === '1'
     this._preferredRoom = ranges.validId(options.roomTypeId) ? options.roomTypeId : ''
@@ -35,17 +37,18 @@ Page({
       this.setData(ranges.stayDates(this.data.checkIn, this.data.checkOut, booking.day()))
     }
   },
-  onHide() { this._visible = false; this._focusDates = false; ++this._scrollIntent; ++this._quoteSequence },
+  onHide() { this._visible = false; this._focusDates = false; ++this._scrollIntent; ++this._quoteSequence; ++this._suggestionSequence },
   onPageScroll() { ++this._scrollIntent },
-  onUnload() { this._alive = false; this._visible = false; this._focusDates = false; ++this._scrollIntent; ++this._sequence; ++this._quoteSequence },
+  onUnload() { this._alive = false; this._visible = false; this._focusDates = false; ++this._scrollIntent; ++this._sequence; ++this._quoteSequence; ++this._suggestionSequence },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   async load() {
     if (!ranges.validId(this._id)) { this.setData({ loading: false, error: '酒店编号不正确' }); return }
     const current = ++this._sequence, intent = ++this._scrollIntent, focus = this._focusDates
     this._focusDates = false
     ++this._quoteSequence
+    ++this._suggestionSequence
     this._roomQuotes.clear()
-    this.setData({ loading: true, quoteLoading: false, roomQuotes: {}, quoteFailed: false, availability: null, error: '', requestId: '' })
+    this.setData({ loading: true, quoteLoading: false, roomQuotes: {}, quoteFailed: false, availability: null, error: '', requestId: '', ...EMPTY_SUGGESTION })
     try {
       const hotel = api.hotel(await api.request('/hotels/' + this._id))
       if (!this._alive || current !== this._sequence) return
@@ -71,8 +74,9 @@ Page({
     const today = booking.day(), dates = ranges.stayDates(checkIn, checkOut, today)
     const stay = ranges.staySelection({ ...dates, quantity }, today)
     const current = ++this._quoteSequence
+    ++this._suggestionSequence
     this._roomQuotes.clear()
-    const reset = { ...dates, roomQuotes: {}, quoteFailed: false, availability: null, error: '', requestId: '' }
+    const reset = { ...dates, roomQuotes: {}, quoteFailed: false, availability: null, error: '', requestId: '', ...EMPTY_SUGGESTION }
     if (!stay) {
       this.setData({ ...reset, error: '请选择1至14晚及1至5间，全部住宿日期须在90天预订窗口内', quoteLoading: false })
       return
@@ -118,13 +122,54 @@ Page({
     const quote = this._roomQuotes.get(roomId)
     return { availability: quote?.availability || null, quoteLoading: !quote, error: quote?.error || '', requestId: quote?.requestId || '' }
   },
+  async findSuggestedStay() {
+    const { room, availability, loading, quoteLoading, suggestionLoading, suggestion } = this.data
+    if (!this._alive || !this._visible || !room || availability?.bookable !== false || loading || quoteLoading || suggestionLoading || suggestion) return
+    const hotelId = this._id, roomTypeId = room.id
+    const { checkIn, checkOut, quantity, nightCount } = availability
+    const current = this._suggestionSequence
+    const active = () => this._alive && this._visible && current === this._suggestionSequence
+    this.setData({ suggestionLoading: true, suggestionNotice: '' })
+    try {
+      const result = await api.request(`/hotels/next-stay?hotelId=${hotelId}&roomTypeId=${roomTypeId}&checkIn=${checkIn}&checkOut=${checkOut}&quantity=${quantity}`, { auth: false })
+      if (!active()) return
+      if (result?.hotelId !== hotelId || result.roomTypeId !== roomTypeId) throw new Error('建议房型不匹配')
+      if (result.status === 'CURRENT_AVAILABLE') return this.quote()
+      if (result.status === 'UNAVAILABLE') {
+        this.setData({ suggestionNotice: '预订窗口内暂无符合条件的其他日期，可调整间数或选择其他房型。' })
+        return
+      }
+      const value = result.suggestion, stay = value && ranges.staySelection(value, booking.day())
+      if (result.status !== 'SUGGESTED' || !stay || stay.checkIn <= checkIn || stay.nightCount !== nightCount ||
+          value.nightCount !== nightCount || stay.quantity !== quantity || !Number.isSafeInteger(value.amountCents) || value.amountCents < 0) {
+        throw new Error('建议报价无效')
+      }
+      this.setData({ suggestion: { ...stay, amountText: booking.money(value.amountCents) } })
+    } catch (_) {
+      if (active()) this.setData({ suggestionNotice: '暂时无法查询其他日期，可重试或手动调整。' })
+    } finally {
+      if (active()) this.setData({ suggestionLoading: false })
+    }
+  },
+  applySuggestedStay() {
+    const { suggestion, loading, quoteLoading, suggestionLoading, availability } = this.data
+    if (!this._alive || !this._visible || !suggestion || loading || quoteLoading || suggestionLoading || availability?.bookable !== false) return
+    const today = booking.day()
+    if (!ranges.staySelection(suggestion, today)) {
+      this.setData({ suggestion: null, suggestionNotice: '建议日期已失效，请重新查询。' })
+      return
+    }
+    this.setData({ ...ranges.stayDates(suggestion.checkIn, suggestion.checkOut, today), dateNotice: '已换到建议日期，报价按新日期重新核对。' })
+    return this.quote()
+  },
   scrollToDates(intent) { if (!this._alive || !this._visible || intent !== this._scrollIntent) return; this.setData({}, () => { if (this._alive && this._visible && intent === this._scrollIntent) wx.pageScrollTo({ selector: '#stay-options', duration: 300 }) }) },
   focusDates() { this.scrollToDates(++this._scrollIntent) },
   roomChanged(event) {
     const index = Number(event.currentTarget.dataset.index)
     const room = this.data.hotel?.roomTypes[index]
     if (!room || index === this.data.roomIndex) return
-    this.setData({ roomIndex: index, room, selectionNotice: '', ...this.selectedQuoteData(room.id) })
+    ++this._suggestionSequence
+    this.setData({ roomIndex: index, room, selectionNotice: '', ...this.selectedQuoteData(room.id), ...EMPTY_SUGGESTION })
   },
   checkInChanged(event) { return this.changeDate('checkIn', event.detail.value) },
   checkOutChanged(event) { return this.changeDate('checkOut', event.detail.value) },

@@ -2,6 +2,7 @@ const api = require('../../utils/api')
 const behavior = require('../../utils/behavior')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
+const searchReturn = require('../../utils/spot-search-return')
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list?scenicId=' + this._id }) },
   showAudio() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-audio', duration: 250 }) },
@@ -10,8 +11,22 @@ Page({
     wx.pageScrollTo({ selector: '#spot-tickets', duration: 250 })
     if (this.data.ticketStatus === 'error') this.loadTickets()
   },
-  data: { spot: null, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false },
+  data: { spot: null, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false, returnLabel: '浏览首页', searchReturnLabel: '' },
   onLoad(options) {
+    const pages = getCurrentPages()
+    const previous = pages[pages.length - 2]
+    if (previous?.route === 'pages/index/index') {
+      if (options.from === 'results') this._spotSearchReturn = previous.spotSearchFor?.(options.id)
+      const returnLabel = options.from === 'results'
+        ? (this._spotSearchReturn?.label || (previous.data.searched ? '返回搜索结果' : '返回景点列表'))
+        : '返回首页'
+      this.setData({ returnLabel })
+    } else if (previous?.route === 'pages/map/index') {
+      this._spotSearchReturn = previous.spotSearchFor?.(options.id)
+      this.setData({ returnLabel: '返回导览', searchReturnLabel: this._spotSearchReturn?.label || '' })
+    } else if (previous) {
+      this.setData({ returnLabel: '返回上一页' })
+    }
     this._id = options.id
     this._eventId = behavior.uuid()
     this._detailSequence = 0
@@ -52,7 +67,23 @@ Page({
   book(event) { wx.navigateTo({ url: `/pages/booking/index?scenicId=${this._id}&ticketProductId=${event.currentTarget.dataset.id}` }) },
   preview(event) { const urls = [this.data.spot.coverUrl].concat(this.data.spot.galleryUrls); wx.previewImage({ current: event.currentTarget.dataset.url, urls }) },
   copyAddress() { wx.setClipboardData({ data: this.data.spot.address }) },
-  openRoute() { const app = getApp(); if (app && app.globalData) app.globalData.mapTargetId = this._id; wx.switchTab({ url: '/pages/map/index' }) },
+  openRoute() {
+    const globalData = getApp()?.globalData
+    if (globalData) {
+      globalData.mapTargetId = this._id
+      globalData.mapTargetSearchReturn = searchReturn.forSpot(this._spotSearchReturn, this._id)
+    }
+    wx.switchTab({
+      url: '/pages/map/index',
+      fail: () => {
+        if (globalData?.mapTargetId === this._id) {
+          globalData.mapTargetId = ''
+          delete globalData.mapTargetSearchReturn
+        }
+      }
+    })
+  },
+  backToSearch() { searchReturn.open(searchReturn.forSpot(this._spotSearchReturn, this._id)) },
   /** 交互借鉴：给“到这儿去”留一条不依赖路线服务的通道。 */
   openLocation() {
     const spot = this.data.spot
@@ -73,6 +104,9 @@ Page({
   },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },
   coverError() { this.setData({ coverFailed: true }) },
-  backHome() { wx.reLaunch({ url: '/pages/index/index' }) },
+  goBack() {
+    if (getCurrentPages().length > 1) wx.navigateBack({ delta: 1 })
+    else wx.switchTab({ url: '/pages/index/index' })
+  },
   onShareAppMessage() { return { title: this.data.spot ? `${this.data.spot.name} · 山海闽行` : '山海闽行', path: `/pages/spot/detail?id=${this._id}` } }
 })

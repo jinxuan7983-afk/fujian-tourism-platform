@@ -277,16 +277,81 @@ class Demo:
         session.write_text(session_source.replace('fujian-tourism-user-session', fixture['storageKey']), encoding='utf-8')
         pc = bundle.read_json(mini / 'project.config.json'); pc['projectname'] = 'DEMO-isolated-' + self.run_id; atomic(mini / 'project.config.json', pc)
         appcfg = bundle.read_json(mini / 'app.json'); appcfg['pages'].insert(0,'pages/demo/index'); appcfg['window']['navigationBarTitleText']='独立演示·山海闽行'; atomic(mini / 'app.json', appcfg)
+        # Match the sign-in prompts to the synthetic identity picker in this copy only.
+        for template in (mini / 'pages').rglob('*.wxml'):
+            source = template.read_text(encoding='utf-8')
+            if '微信登录' in source:
+                template.write_text(source.replace('微信登录', '演示登录'), encoding='utf-8')
         gateway = mini / 'pages/demo'; gateway.mkdir()
         (mini / 'utils/demo-sessions.js').write_text('module.exports = ' + json.dumps(fixture['sessions'], ensure_ascii=False), encoding='utf-8')
         (gateway / 'index.json').write_text('{"navigationBarTitleText":"独立演示·合成身份"}', encoding='utf-8')
-        (gateway / 'index.wxml').write_text('<view class="demo"><view>独立演示环境</view><text>合成身份与数据，非真实微信登录；模拟支付不扣款。重置后旧数据保留，新环境为空订单。</text><button bindtap="guest">匿名浏览</button><button bindtap="choose" data-index="0">演示游客A</button><button bindtap="choose" data-index="1">演示游客B</button></view>', encoding='utf-8')
-        (gateway / 'index.wxss').write_text('.demo{padding:48rpx;line-height:1.8}.demo text{display:block;margin:32rpx 0}.demo button{margin:24rpx 0;font-size:30rpx;line-height:2.8}', encoding='utf-8')
-        (gateway / 'index.js').write_text("const session=require('../../utils/session');const sessions=require('../../utils/demo-sessions');Page({guest(){session.clear();wx.switchTab({url:'/pages/index/index'})},choose(e){session.save(sessions[Number(e.currentTarget.dataset.index)]);wx.switchTab({url:'/pages/index/index'})}})", encoding='utf-8')
+        (gateway / 'index.wxml').write_text('''<view class="demo">
+  <view class="demo-title">独立演示环境</view>
+  <text class="demo-hint">使用合成身份与数据体验。模拟支付不扣款。</text>
+  <button class="demo-primary" bindtap="guest">匿名浏览</button>
+  <text class="demo-hint">可查看景点、导览、讲解和社区。</text>
+  <button bindtap="choose" data-index="0">演示游客A</button>
+  <text class="demo-hint">体验下单、写游记或收藏。</text>
+  <button bindtap="choose" data-index="1">演示游客B</button>
+  <text class="demo-hint">切换身份，查看另一位游客自己的记录。</text>
+</view>
+''', encoding='utf-8')
+        (gateway / 'index.wxss').write_text('''
+.demo{padding:48rpx;line-height:1.6}
+.demo-title{font-size:36rpx;font-weight:600}
+.demo .demo-hint{display:block;color:#4f674d;font-size:24rpx;margin:12rpx 0 26rpx}
+.demo button{margin:0;font-size:28rpx;line-height:2.8;background:#edf1e5;color:#2b6045}
+.demo .demo-primary{background:#2b6045;color:#fffef9}
+''', encoding='utf-8')
+        (gateway / 'index.js').write_text('''const session = require('../../utils/session')
+const sessions = require('../../utils/demo-sessions')
+Page({
+  guest() { session.clear(); wx.switchTab({ url: '/pages/index/index' }) },
+  choose(event) {
+    const identity = sessions[Number(event.currentTarget.dataset.index)]
+    if (!identity) return
+    session.save(identity)
+    wx.switchTab({ url: '/pages/index/index' })
+  }
+})
+''', encoding='utf-8')
         # Explicit demo auth page: no wx.login patch, no upstream fake response.
         auth = mini / 'pages/auth'
-        (auth / 'index.wxml').write_text('<view class="login-page"><view class="login-title">独立演示登录</view><view class="login-intro">以下为隔离库合成身份，不是微信登录。模拟支付不扣款。</view><button class="primary" data-index="0" bindtap="choose">演示游客A</button><button class="primary" data-index="1" bindtap="choose">演示游客B</button><button bindtap="cancel">返回浏览</button></view>', encoding='utf-8')
-        (auth / 'index.js').write_text("const session=require('../../utils/session');const sessions=require('../../utils/demo-sessions');const flow=require('../../utils/login-flow');Page({onLoad(o){this.target=flow.safeReturn(o.returnTo)},choose(e){session.save(sessions[Number(e.currentTarget.dataset.index)]);flow.finish(this.target)},cancel(){flow.cancel()}})", encoding='utf-8')
+        (auth / 'index.wxml').write_text('''<view class="login-page demo-login">
+  <view class="login-title">演示登录</view>
+  <view id="demo-login-purpose" class="login-intro">{{loginPurpose}}</view>
+  <view class="login-card">
+    <view class="login-card-title">选择演示游客</view>
+    <view class="login-hint">使用合成身份体验。模拟支付不扣款。</view>
+    <button class="primary" data-index="0" bindtap="choose">演示游客A</button>
+    <view class="login-hint">用于下单、写游记等常用操作。</view>
+    <button class="cancel" data-index="1" bindtap="choose">演示游客B</button>
+    <view class="login-hint">切换身份，查看另一位游客自己的记录。</view>
+    <button id="demo-login-cancel" class="cancel" bindtap="cancel">返回浏览</button>
+  </view>
+</view>
+''', encoding='utf-8')
+        with (auth / 'index.wxss').open('a', encoding='utf-8') as style:
+            style.write('\n.demo-login .login-intro,.demo-login .login-hint,.demo-login .cancel{color:#4f674d}\n')
+        (auth / 'index.js').write_text('''const session = require('../../utils/session')
+const sessions = require('../../utils/demo-sessions')
+const flow = require('../../utils/login-flow')
+const purpose = require('../../utils/login-purpose')
+Page({
+  data: { loginPurpose: purpose.forTarget() },
+  onLoad(options = {}) {
+    this._target = flow.safeReturn(options.returnTo)
+    this.setData({ loginPurpose: purpose.forTarget(this._target) })
+  },
+  choose(event) {
+    const identity = sessions[Number(event.currentTarget.dataset.index)]
+    if (!identity) return
+    session.save(identity)
+    flow.finish(this._target)
+  },
+  cancel() { flow.cancel() }
+})
+''', encoding='utf-8')
         admin = self.private / 'admin'
         shutil.copytree(ROOT / 'admin', admin, ignore=shutil.ignore_patterns('node_modules', 'dist'))
         # Only this explicit dependency junction is allowed; data/media paths are plain.

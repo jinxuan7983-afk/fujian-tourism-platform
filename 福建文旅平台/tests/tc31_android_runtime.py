@@ -24,6 +24,7 @@ import tc31_long_runtime as long
 
 runtime, bundle, demo, ROOT = long.runtime, long.bundle, long.demo, long.ROOT
 BASE_HANDLER, BASE_SERVER = runtime.Handler, runtime.ThreadingHTTPServer
+BACKEND_JAR = ROOT / 'backend/target/tourism-0.1.0.jar'
 CHUNK_BYTES = 8192
 BUDGET = None
 SERVERS = []
@@ -285,15 +286,25 @@ class AndroidStreamHandler(BASE_HANDLER):
                           uncertainPartialWriteMaxBytes=write_uncertain, errorType=error_type, **common)
 
 
-def prepare(instance, fixture, launcher_id=None):
+def prepare(instance, fixture, expected_jar_sha256, launcher_id=None):
     global BUDGET
+    status = bundle.read_json(instance.private / 'status.json')
+    bundle.require(status.get('runId') == instance.run_id and status.get('status') == 'ready' and
+                   instance.backend.poll() is None and status.get('backendPid') == instance.backend.pid,
+                   '隔离 Demo 状态与本轮后端不符')
+    jar_sha256 = status.get('jarSha256')
+    bundle.require(jar_sha256 == expected_jar_sha256 == bundle.sha(BACKEND_JAR),
+                   '隔离 Demo 运行包与验收目标 SHA-256 不符')
+    runtime.REPORT['jarSha256'] = jar_sha256
     result = long.prepare(instance, fixture)
     rate = math.ceil(runtime.REPORT['media']['bytes'] / 1200 * 1.2)
     BUDGET = SharedBandwidth(rate, 'ANDROID_SHARED_FIXED_' + instance.run_id)
     runtime.REPORT.update(sourceFiles=SOURCES,
         androidEntrypointSha256=SOURCES[Path(__file__).relative_to(ROOT).as_posix()],
         longFixtureScope='Android explicit shared-bandwidth test; live unchanged backend signatures and media; not an automatic acceptance claim',
-        androidBandwidth=dict(phase=BUDGET.phase, runnerPid=os.getpid(), launcherId=launcher_id, rateBytesPerSecond=rate,
+        androidBandwidth=dict(phase=BUDGET.phase, runnerPid=os.getpid(), launcherId=launcher_id,
+            backendPid=status['backendPid'], jarSha256=jar_sha256, expectedJarSha256=expected_jar_sha256,
+            rateBytesPerSecond=rate,
             burstBoundBytes=CHUNK_BYTES, rateFormula='ceil(encodedBytes/1200*1.2)',
             mode='fixed_per_run_shared_token_bucket', clock='monotonic_ns',
             listsAndErrorsShaped=False, nativeCallbacksModified=False,
@@ -314,8 +325,11 @@ def clone(*args):
     return value
 
 
-def main(launcher_id=None):
-    runtime.prepare_long = lambda instance, fixture: prepare(instance, fixture, launcher_id)
+def main(launcher_id=None, expected_jar_sha256=None):
+    jar_sha256 = bundle.sha(BACKEND_JAR)
+    expected_jar_sha256 = expected_jar_sha256 or jar_sha256
+    bundle.require(jar_sha256 == expected_jar_sha256, '本机运行包与验收目标 SHA-256 不符')
+    runtime.prepare_long = lambda instance, fixture: prepare(instance, fixture, expected_jar_sha256, launcher_id)
     runtime.clone = clone
     runtime.Handler, runtime.ThreadingHTTPServer = AndroidStreamHandler, DrainingServer
     runtime.main()
@@ -324,19 +338,28 @@ def main(launcher_id=None):
     bundle.require(all(not server.drain_failed for server in SERVERS), '请求线程未正常排空')
     bundle.require(runtime.INSTANCE.public['status'] == 'stopped' and
                    not runtime.INSTANCE.public['cleanupErrors'], '隔离服务未正常停止')
+    stopped = bundle.read_json(runtime.INSTANCE.private / 'status.json')
+    bundle.require(stopped.get('runId') == runtime.INSTANCE.run_id and stopped.get('status') == 'stopped' and
+                   stopped.get('backendPid') == runtime.REPORT['androidBandwidth']['backendPid'] and
+                   stopped.get('jarSha256') == runtime.REPORT['jarSha256'] == expected_jar_sha256 ==
+                   bundle.sha(BACKEND_JAR), '收尾时隔离 Demo 运行包取证不符')
     bundle.require(all(c['passed'] for c in runtime.REPORT['checks']), '主环境保护失败')
     print(runtime.json.dumps(dict(stopped=True, runId=runtime.INSTANCE.run_id,
-                                 sourceFilesUnchanged=True, requestThreadsDrained=True)), flush=True)
+                                 jarSha256=runtime.REPORT['jarSha256'], sourceFilesUnchanged=True,
+                                 requestThreadsDrained=True)), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--launcher-id')
+    parser.add_argument('--expected-jar-sha256', type=str.lower)
     args = parser.parse_args()
     if args.launcher_id is not None and not re.fullmatch(r'[0-9a-f]{32}', args.launcher_id):
         parser.error('Invalid launcher id')
+    if args.expected_jar_sha256 is not None and not re.fullmatch(r'[0-9a-f]{64}', args.expected_jar_sha256):
+        parser.error('Invalid expected JAR SHA-256')
     try:
-        main(args.launcher_id)
+        main(args.launcher_id, args.expected_jar_sha256)
     except Exception as error:
         print('TC31 Android共享带宽隔离失败：' +
               (str(error) if isinstance(error, RuntimeError) else type(error).__name__), file=sys.stderr)

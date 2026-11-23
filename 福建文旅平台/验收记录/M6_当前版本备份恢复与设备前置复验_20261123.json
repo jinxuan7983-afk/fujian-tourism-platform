@@ -1,0 +1,72 @@
+{
+  "verifiedAt": "2026-11-23T02:39:55.3510140+08:00",
+  "applicationSource": "6881b4959a31fd66764ce94d04c4652d89d1bc9e",
+  "jarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+  "backup": {
+    "runId": "20261123T023410+0800-75c95ece",
+    "manifestSha256": "2503af2352994d4ea2bd3fcc50ee4add612c5f78d0fb73b6e3e1ba314b18ab12",
+    "logicalTables": 27,
+    "mediaFiles": 106,
+    "configFiles": 4,
+    "payloadFiles": 111,
+    "contactsInSource": 0,
+    "sourceInitially": "stopped",
+    "sourceStoppedAfterward": true,
+    "sourceFingerprintMatched": true,
+    "workerChecks": 19,
+    "parentChecks": 8,
+    "restoreBackendPort": 18101,
+    "isolatedDbPort": 9881,
+    "newHotelEndpoint": {
+      "status": "CURRENT_AVAILABLE"
+    },
+    "rawReports": {
+      "backup": "e444fc4b5cedf64f9b2a8716993210a1b5bd6b7e48ab080675aeff64c6f166c5",
+      "restore": "2f976e0884e0622ca7c955be65ae2012908ddb22d003caddfb411818e63d9dd4"
+    }
+  },
+  "t37": {
+    "isolationRun": "ef3285dc050d4af580bd1f9e4c8567a0",
+    "launches": [
+      {
+        "label": "backend",
+        "jarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+        "ready": true
+      },
+      {
+        "label": "backend-restart-2",
+        "jarSha256": "95f6c73e6b7158cb42240b34830f1c1cf81a89d20f90a756801fea1ad0f1b0f8",
+        "ready": true
+      }
+    ],
+    "control": [
+      {
+        "action": "stop-backend",
+        "backendRunning": false
+      },
+      {
+        "action": "start-backend",
+        "backendRunning": true
+      },
+      {
+        "action": "finish",
+        "backendRunning": false
+      }
+    ],
+    "adminWhileBackendDown": 200,
+    "releasedPorts": true,
+    "unitChecks": 9,
+    "deviceScenariosExecuted": 0
+  },
+  "tc31": {
+    "isolationRun": "20261123T023757+0800-05e1b12b",
+    "durationSeconds": 1200,
+    "proxyHealth": "UP",
+    "preparedAndStoppedWithSameJar": true,
+    "sourceFingerprintMatched": true,
+    "pythonChecks": 15,
+    "launcherChecks": 17,
+    "physicalDevicesDetected": 0,
+    "deviceScenariosExecuted": 0
+  }
+}

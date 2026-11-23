@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -36,7 +37,12 @@ class T37ControlTest(unittest.TestCase):
         self.command = self.local / 't37-command.json'
         self.ack = self.local / 't37-ack.json'
         self.report = self.root / '验收记录' / ('T37_隔离环境_' + runner.STAMP + '.json')
-        patch = mock.patch.multiple(runner, ROOT=self.root, LOCAL=self.local,
+        self.runtime = self.root / 'runtime'
+        self.runtime.mkdir()
+        self.source_jar = self.root / 'backend' / 'target' / runner.JAR_NAME
+        self.source_jar.parent.mkdir(parents=True)
+        self.candidate_jar = self.runtime / runner.JAR_NAME
+        patch = mock.patch.multiple(runner, ROOT=self.root, LOCAL=self.local, RUNTIME=self.runtime,
                                     REPORT={'runId': runner.RUN_ID}, PROCESSES=[], STREAMS=[])
         patch.start()
         self.addCleanup(patch.stop)
@@ -95,6 +101,58 @@ class T37ControlTest(unittest.TestCase):
             {(item['runId'], item['id'], item['action'], item['backendRunning']) for item in receipts},
             {(runner.RUN_ID, 'one', 'stop-backend', False), (runner.RUN_ID, 'two', 'start-backend', True)},
         )
+
+    def test_backend_start_and_recovery_use_one_snapshot_after_source_replacement(self):
+        original = b'initial backend artifact'
+        self.source_jar.write_bytes(original)
+        runner.snapshot_backend_jar()
+        digest = hashlib.sha256(original).hexdigest()
+        with mock.patch.object(runner, 'BACKEND', None):
+            with mock.patch.object(runner, 'launch', side_effect=[Child(), Child()]) as launch:
+                with mock.patch.object(runner, 'wait_http') as wait:
+                    runner.start_backend('backend')
+                    self.source_jar.write_bytes(b'rebuilt backend artifact')
+                    runner.start_backend('backend-restart-2')
+        self.assertEqual(wait.call_count, 2)
+        self.assertEqual(self.candidate_jar.read_bytes(), original)
+        self.assertEqual(runner.REPORT['jarSha256'], digest)
+        self.assertEqual([call.args[0][2] for call in launch.call_args_list],
+                         [str(self.candidate_jar)] * 2)
+        self.assertEqual(runner.REPORT['backendStarts'], [
+            {'label': 'backend', 'jarSha256': digest, 'ready': True},
+            {'label': 'backend-restart-2', 'jarSha256': digest, 'ready': True},
+        ])
+
+    def test_changed_candidate_cannot_start_backend(self):
+        self.source_jar.write_bytes(b'initial backend artifact')
+        runner.snapshot_backend_jar()
+        self.candidate_jar.write_bytes(b'changed private artifact')
+        with mock.patch.object(runner, 'launch') as launch:
+            with self.assertRaisesRegex(RuntimeError, '冻结运行包摘要不符'):
+                runner.start_backend('backend-restart-2')
+        launch.assert_not_called()
+        self.assertNotIn('backendStarts', runner.REPORT)
+
+    def test_snapshot_rejects_source_change_while_copying(self):
+        self.source_jar.write_bytes(b'initial backend artifact')
+        copy = runner.shutil.copyfileobj
+
+        def replace_source(source, target):
+            copy(source, target)
+            self.source_jar.write_bytes(b'new backend artifact')
+
+        with mock.patch.object(runner.shutil, 'copyfileobj', side_effect=replace_source):
+            with self.assertRaisesRegex(RuntimeError, '复制期间源运行包变化'):
+                runner.snapshot_backend_jar()
+        self.assertNotIn('jarSha256', runner.REPORT)
+
+    def test_snapshot_does_not_overwrite_existing_candidate(self):
+        self.source_jar.write_bytes(b'initial backend artifact')
+        self.candidate_jar.write_bytes(b'unrelated existing artifact')
+        with self.assertRaisesRegex(RuntimeError, '隔离运行包复制失败'):
+            runner.snapshot_backend_jar()
+        self.assertEqual(self.candidate_jar.read_bytes(), b'unrelated existing artifact')
+        self.assertNotIn('jarSha256', runner.REPORT)
 
     def test_startup_failure_returns_nonzero_and_runs_cleanup(self):
         with mock.patch.object(runner, 'main', side_effect=RuntimeError('隔离服务提前退出')):

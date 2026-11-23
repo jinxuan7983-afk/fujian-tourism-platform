@@ -8,7 +8,7 @@ const b = { id: 2, name: '鼓山', latitude: 26.06, longitude: 119.38 }
 function setup() {
   let def, location, resolveRoute
   const api = { request: url => url.startsWith('/map/spots') ? Promise.resolve({ items: [a, b] }) : new Promise(resolve => { resolveRoute = resolve }) }
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/map/index.js'), 'utf8'), { require: n => n.endsWith('/map') ? maps : api, Page: x => { def = x }, getApp: () => ({ globalData: {} }), wx: { getLocation: x => { location = x }, showToast() {}, pageScrollTo() {} } })
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/map/index.js'), 'utf8'), { require: n => n.endsWith('/spot-search-return') ? require('../miniprogram/utils/spot-search-return') : n.endsWith('/map') ? maps : api, Page: x => { def = x }, getApp: () => ({ globalData: {} }), wx: { getLocation: x => { location = x }, showToast() {}, pageScrollTo() {} } })
   const page = { ...def, data: structuredClone(def.data), setData(p) { Object.assign(this.data, p) } }
   page.onLoad()
   return { page, location: () => location, resolveRoute: x => resolveRoute(x) }

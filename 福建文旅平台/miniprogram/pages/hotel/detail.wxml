@@ -18,4 +18,29 @@
   <button wx:if="{{quoteFailed}}" class="room-quote-action" bindtap="quote">重新查询房价</button>
   <view wx:if="{{!hotel.roomTypes.length}}" class="booking-notice">当前暂无启用的演示房型</view>
 </view>
-<view wx:if="{{room}}" id="stay-options" class="booking-card"><view class="field-label">入住日期</view><picker mode="date" value="{{checkIn}}" start="{{minDate}}" end="{{maxDate}}" bindchange="checkInChanged"><view class="picker-value">{{checkIn}} 入住 <text>⌄</text></view></picker><view class="field-label">离店日期（离店日不占房）</view><picker mode="date" value="{{checkOut}}" start="{{minCheckout}}" end="{{maxCheckout}}" bindchange="checkOutChanged"><view class="picker-value">{{checkOut}} 离店 <text>⌄</text></view></picker><view wx:if="{{dateNotice}}" class="price-notice">{{dateNotice}}</view><view class="hotel-quantity"><text>每晚房间数</text><button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1}}">−</button><text>{{quantity}}</text><button data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5}}">＋</button></view><view class="booking-notice">共{{nightCount}}晚，每晚{{quantity}}间。入住日14:00截止预订和取消。</view><view wx:if="{{quoteLoading}}" class="booking-notice">正在核对逐晚房价和房量…</view><block wx:if="{{availability}}"><view wx:for="{{availability.days}}" wx:key="date" class="night-line"><view>{{item.date}} · {{item.statusText}}</view><view wx:if="{{item.hasPrice}}">每间 {{item.priceText}} × {{quantity}}间 = {{item.subtotalText}}</view><view wx:else>该晚尚无报价</view></view><view wx:if="{{!availability.bookable}}" class="price-notice"><view wx:if="{{availability.cutoffReached}}">入住日已过14:00预订截止，请修改日期。</view><block wx:else><view>以下日期暂不可订，请修改日期或调整间数：</view><view wx:for="{{availability.affectedDays}}" wx:key="date">{{item.date}} · {{item.statusText}}</view></block><button class="booking-secondary" bindtap="focusDates">修改日期或调整间数</button></view><view wx:if="{{availability.hasAmount}}" class="hotel-total">演示总金额 <text>{{availability.amountText}}</text></view><view wx:else class="booking-notice">所选日期暂无法计算总金额</view></block></view><button wx:if="{{room}}" class="booking-primary" disabled="{{loading || quoteLoading || !availability.bookable}}" bindtap="book">核对并预订演示住宿</button></block><view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="load">重新加载酒店</button></view><view class="page-footer">山海有约 · 闽地相逢</view></view>
+<view wx:if="{{room}}" id="stay-options" class="booking-card">
+  <view class="field-label">入住日期</view><picker mode="date" value="{{checkIn}}" start="{{minDate}}" end="{{maxDate}}" bindchange="checkInChanged"><view class="picker-value">{{checkIn}} 入住 <text>⌄</text></view></picker>
+  <view class="field-label">离店日期（离店日不占房）</view><picker mode="date" value="{{checkOut}}" start="{{minCheckout}}" end="{{maxCheckout}}" bindchange="checkOutChanged"><view class="picker-value">{{checkOut}} 离店 <text>⌄</text></view></picker>
+  <view wx:if="{{dateNotice}}" class="price-notice">{{dateNotice}}</view>
+  <view class="hotel-quantity"><text>每晚房间数</text><button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1}}">−</button><text>{{quantity}}</text><button data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5}}">＋</button></view>
+  <view class="booking-notice">共{{nightCount}}晚，每晚{{quantity}}间。入住日14:00截止预订和取消。</view>
+  <view wx:if="{{quoteLoading}}" class="booking-notice">正在核对逐晚房价和房量…</view>
+  <block wx:if="{{availability}}">
+    <view wx:for="{{availability.days}}" wx:key="date" class="night-line"><view>{{item.date}} · {{item.statusText}}</view><view wx:if="{{item.hasPrice}}">每间 {{item.priceText}} × {{quantity}}间 = {{item.subtotalText}}</view><view wx:else>该晚尚无报价</view></view>
+    <view wx:if="{{!availability.bookable}}" class="price-notice">
+      <view wx:if="{{availability.cutoffReached}}">入住日已过14:00预订截止，请修改日期。</view>
+      <block wx:else><view>以下日期暂不可订，请修改日期或调整间数：</view><view wx:for="{{availability.affectedDays}}" wx:key="date">{{item.date}} · {{item.statusText}}</view></block>
+      <view wx:if="{{suggestion}}" class="room-stay-suggestion">
+        <view>建议 {{suggestion.checkIn}} 入住 · {{suggestion.checkOut}} 离店</view>
+        <view>共 {{suggestion.nightCount}} 晚，每晚 {{suggestion.quantity}} 间，合计 {{suggestion.amountText}}</view>
+        <view>应用后重新核对房价和房量。</view>
+      </view>
+      <view wx:elif="{{suggestionNotice}}" class="room-stay-suggestion">{{suggestionNotice}}</view>
+      <button wx:if="{{suggestion}}" id="hotel-detail-apply-stay" class="booking-primary" bindtap="applySuggestedStay">使用建议日期</button>
+      <button wx:else id="hotel-detail-suggest-stay" class="booking-primary" bindtap="findSuggestedStay" loading="{{suggestionLoading}}" disabled="{{suggestionLoading}}">查看该房型最早可订日期</button>
+      <button class="booking-secondary" bindtap="focusDates">修改日期或调整间数</button>
+    </view>
+    <view wx:if="{{availability.hasAmount}}" class="hotel-total">演示总金额 <text>{{availability.amountText}}</text></view><view wx:else class="booking-notice">所选日期暂无法计算总金额</view>
+  </block>
+</view>
+<button wx:if="{{room}}" class="booking-primary" disabled="{{loading || quoteLoading || !availability.bookable}}" bindtap="book">核对并预订演示住宿</button></block><view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="load">重新加载酒店</button></view><view class="page-footer">山海有约 · 闽地相逢</view></view>

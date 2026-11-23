@@ -8,7 +8,8 @@ param(
     [ValidateRange(1024,65535)][int]$IdePort = 27669,
     [switch]$AutoPortCompat,
     [string]$Python = '',
-    [string]$Node = ''
+    [string]$Node = '',
+    [ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$ExpectedJarSha256
 )
 
 function Select-TC31PhysicalDevice {
@@ -70,7 +71,7 @@ function Get-TC31TrustedProject {
 }
 
 function Get-OwnedTC31AndroidRun {
-    param([string]$LocalRoot, [int]$RunnerPid, [string]$LauncherId, [string]$RunId = '')
+    param([string]$LocalRoot, [int]$RunnerPid, [string]$LauncherId, [string]$RunId = '', [switch]$Finished)
     try {
         if ($LauncherId -cnotmatch '^[0-9a-f]{32}$' -or !(Test-TC31NoReparsePoint -Path $LocalRoot)) { return }
         $active = $null
@@ -86,16 +87,31 @@ function Get-OwnedTC31AndroidRun {
         $networkFile = Join-Path $directory 'network.json'
         if (!(Test-TC31NoReparsePoint -Path $directory) -or !(Test-TC31NoReparsePoint -Path $networkFile)) { return }
         $network = Get-Content -Raw -LiteralPath $networkFile -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
-        if ($network.runId -cne $RunId -or $network.finishedAt -or
+        if ($network.runId -cne $RunId -or [bool]$network.finishedAt -ne [bool]$Finished -or
             $network.androidBandwidth.runnerPid -ne $RunnerPid -or
             $network.androidBandwidth.launcherId -cne $LauncherId -or
             $network.androidBandwidth.phase -cne ('ANDROID_SHARED_FIXED_' + $RunId) -or
             $network.androidBandwidth.mode -cne 'fixed_per_run_shared_token_bucket' -or
             !($network.events | Where-Object kind -eq 'ready' | Select-Object -First 1)) { return }
-        [pscustomobject]@{ Id = $RunId; Directory = $directory }
+        [pscustomobject]@{ Id = $RunId; Directory = $directory; Network = $network }
     } catch {
         # The runner publishes these files atomically. A transient or malformed read is not readiness.
         return
+    }
+}
+
+function Assert-TC31AndroidJarReceipt {
+    param([pscustomobject]$Run, [string]$ExpectedJarSha256)
+    if (!$Run) { throw '未找到本轮隔离代理的运行包回执。' }
+    $bandwidth = $Run.Network.androidBandwidth
+    $prepared = @($Run.Network.events | Where-Object kind -ceq 'androidSharedBandwidthPrepared')
+    if ($Run.Network.jarSha256 -cne $ExpectedJarSha256 -or
+        $bandwidth.jarSha256 -cne $ExpectedJarSha256 -or $bandwidth.expectedJarSha256 -cne $ExpectedJarSha256 -or
+        $bandwidth.backendPid -le 0 -or $prepared.Count -ne 1 -or
+        $prepared[0].jarSha256 -cne $ExpectedJarSha256 -or $prepared[0].expectedJarSha256 -cne $ExpectedJarSha256 -or
+        $prepared[0].backendPid -ne $bandwidth.backendPid -or $prepared[0].phase -cne $bandwidth.phase -or
+        $prepared[0].launcherId -cne $bandwidth.launcherId -or $prepared[0].runnerPid -ne $bandwidth.runnerPid) {
+        throw '本轮隔离代理的运行包回执与验收目标 SHA-256 不符。'
     }
 }
 
@@ -108,7 +124,7 @@ function Assert-TC31LoopbackPortFree {
 }
 
 function Wait-TC31AndroidProxy {
-    param([string]$LocalRoot, [Diagnostics.Process]$Runner, [string]$LauncherId)
+    param([string]$LocalRoot, [Diagnostics.Process]$Runner, [string]$LauncherId, [string]$ExpectedJarSha256)
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $healthError = ''
     while ($clock.Elapsed.TotalSeconds -lt 180) {
@@ -127,6 +143,7 @@ function Wait-TC31AndroidProxy {
                 continue
             }
             if ($health.status -ne 'UP') { throw '隔离代理的后端健康检查未通过。' }
+            Assert-TC31AndroidJarReceipt -Run $run -ExpectedJarSha256 $ExpectedJarSha256
             return $run
         }
         Start-Sleep -Milliseconds 400
@@ -196,6 +213,7 @@ $localRoot = Join-Path $projectRoot '.local'
 $runner = $null
 $run = $null
 $connection = $null
+$jarStream = $null
 $exitCode = 0
 try {
     $device = Select-TC31PhysicalDevice -Adb $Adb -Serial $AndroidSerial
@@ -222,12 +240,21 @@ try {
     if ($main.status -ne 'UP') { throw '主项目需要保持运行，供独立测试核对数据库和配置摘要。' }
     foreach ($port in 18095, 15179, 18097, 18098, 19449) { Assert-TC31LoopbackPortFree -Port $port }
 
+    # Keep the bytes behind the Demo status hash fixed while Java uses this JAR.
+    $jarPath = Join-Path $projectRoot 'backend/target/tourism-0.1.0.jar'
+    $jarStream = [IO.File]::Open($jarPath, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    $localJarSha256 = (Get-FileHash -Algorithm SHA256 -InputStream $jarStream).Hash.ToLowerInvariant()
+    $ExpectedJarSha256 = if ($ExpectedJarSha256) { $ExpectedJarSha256.ToLowerInvariant() } else { $localJarSha256 }
+    if ($localJarSha256 -cne $ExpectedJarSha256) { throw '本机运行包与验收目标 SHA-256 不符。' }
+
     $launcherId = [guid]::NewGuid().ToString('N')
     $logDirectory = Join-Path $localRoot ('tc31-android-' + $launcherId)
     New-Item -Path $logDirectory -ItemType Directory | Out-Null
     Write-Host "启动 TC31 隔离环境，运行日志位于 $logDirectory"
-    $runner = Start-Process -FilePath $Python -ArgumentList @('-X','utf8','tests/tc31_android_runtime.py','--launcher-id',$launcherId) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDirectory 'runtime.log') -RedirectStandardError (Join-Path $logDirectory 'runtime.err.log')
-    $run = Wait-TC31AndroidProxy -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId
+    $runtimeArguments = @('-X','utf8','tests/tc31_android_runtime.py','--launcher-id',$launcherId,
+        '--expected-jar-sha256',$ExpectedJarSha256)
+    $runner = Start-Process -FilePath $Python -ArgumentList $runtimeArguments -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDirectory 'runtime.log') -RedirectStandardError (Join-Path $logDirectory 'runtime.err.log')
+    $run = Wait-TC31AndroidProxy -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -ExpectedJarSha256 $ExpectedJarSha256
 
     $prepare = @('-X','utf8',(Join-Path $PSScriptRoot 'tc31_prepare_gui.py'),'--run-id',$run.Id,'--trusted-project',$TrustedProject,'--cli-root',$CliRoot,'--ide-port',"$IdePort")
     if ($AutoPortCompat) { $prepare += '--auto-port-compat' }
@@ -252,10 +279,18 @@ try {
         $exitCode = 1
     }
     try {
-        if ($runner) { Stop-OwnedTC31AndroidRunner -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -RunId $run.Id }
+        if ($runner) {
+            Stop-OwnedTC31AndroidRunner -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -RunId $run.Id
+            if ($run) {
+                $finished = Get-OwnedTC31AndroidRun -LocalRoot $localRoot -RunnerPid $runner.Id -LauncherId $launcherId -RunId $run.Id -Finished
+                Assert-TC31AndroidJarReceipt -Run $finished -ExpectedJarSha256 $ExpectedJarSha256
+            }
+        }
     } catch {
         Write-Warning $_.Exception.Message
         $exitCode = 1
+    } finally {
+        if ($jarStream) { $jarStream.Dispose() }
     }
 }
 exit $exitCode

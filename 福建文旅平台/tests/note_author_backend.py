@@ -82,7 +82,7 @@ try:
     check('隔离真实Spring数据库测试通过且无跳过',test_exit==0 and totals['tests']>0 and totals['failures']==totals['errors']==totals['skipped']==0,totals)
     if PHASE!='修复前':
         matrix=json.loads((work/'验收记录/m6-private.json').read_text(encoding='utf-8'));REPORT['contractMatrix']=matrix;save()
-        check('106接口矩阵完整通过且设计原文摘要一致',matrix['complete'] and matrix['endpoints']==106 and matrix['failedChecks']==0 and matrix['designSha256']==B.sha(DESIGN))
+        check('107接口矩阵完整通过且设计原文摘要一致',matrix['complete'] and matrix['endpoints']==107 and matrix['failedChecks']==0 and matrix['designSha256']==B.sha(DESIGN))
         check('私有源码构建新JAR',command([maven,'-B','-DskipTests','package'],'package',work/'backend',env)==0)
         jar=work/'backend/target/tourism-0.1.0.jar';REPORT['newJarSha256']=B.sha(jar);save()
         instance.profile['schema']='note_author_http';instance.db=B.Database(instance.profile);instance.db.sql('CREATE DATABASE note_author_http CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',False)

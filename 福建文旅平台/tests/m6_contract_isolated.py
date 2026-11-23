@@ -1,4 +1,4 @@
-"""T36专用全新MySQL实例；默认106项接口矩阵，--full执行全部后端回归。
+"""T36专用全新MySQL实例，默认107项接口矩阵，--full执行全部后端回归。
 
 不读取本机runtime/wechat/order密钥；不连接3306/3307，临时目录与私有日志保留。
 """
@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 MYSQL=Path('D:/Program Files/MySQL/MySQL Server 26.7/bin')
 JAVA=Path('D:/Program Files/Java/jdk-21.0.12')
 MAVEN='D:/Program Files/IntelliJ IDEA 2026.1.4/plugins/maven/lib/maven3/bin/mvn.cmd'
+ENDPOINT_COUNT=107
 STAMP=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 RUNTIME=Path(os.environ['TEMP'])/'FujianTourismDev'/('m6-contract-'+STAMP+'-'+uuid.uuid4().hex[:8])
 PASSWORD=secrets.token_hex(24)
@@ -76,9 +77,9 @@ def main(full):
         node=ET.parse(path).getroot()
         for key in totals:totals[key]+=int(node.attrib.get(key,0))
     report.update(backend=totals,runtime=str(RUNTIME),matrix=matrix,fullRegression=full)
-    check('后端矩阵/回归全部通过且无跳过',test.returncode==0 and totals['tests']>=106 and not any(totals[k] for k in ['failures','errors','skipped']),totals)
+    check('后端矩阵/回归全部通过且无跳过',test.returncode==0 and totals['tests']>=ENDPOINT_COUNT and not any(totals[k] for k in ['failures','errors','skipped']),totals)
     result=json.loads((ROOT/'验收记录'/matrix).read_text(encoding='utf-8'))
-    check('106接口均有结果且无失败',result['complete'] and result['endpoints']==106 and result['failedChecks']==0)
+    check(f'{ENDPOINT_COUNT}接口均有结果且无失败',result['complete'] and result['endpoints']==ENDPOINT_COUNT and result['failedChecks']==0)
     axes={'registration','normal','validation','authentication','role','ownership'}
     check('每接口六个维度均执行或明确不适用',all(axes=={c['axis'] for c in item['checks']} for item in result['items']))
     check('运行期间源码与设计摘要未变化',source_hashes=={p.relative_to(ROOT.parent).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths})

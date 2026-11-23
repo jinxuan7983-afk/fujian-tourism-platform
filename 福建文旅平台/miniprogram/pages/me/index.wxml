@@ -1,13 +1,20 @@
 <view class="account-page">
-  <text class="eyebrow">MY FUJIAN JOURNEY</text><view class="title">我的山海之旅</view><view class="intro">让每一次出发，都有迹可循。</view>
+  <text class="eyebrow">MY FUJIAN JOURNEY</text><view class="title">我的山海之旅</view>
+  <view wx:if="{{!loggedIn}}" id="me-guest-panel" class="panel guest-panel">
+    <view class="panel-title">当前为游客</view>
+    <view class="hint">登录后可查看订单、游记、收藏和评论，也可编辑头像和昵称。浏览景点无需登录。</view>
+    <view class="guest-actions">
+      <button id="me-guest-login" class="primary" bindtap="login" loading="{{busy}}" disabled="{{busy}}">微信登录</button>
+      <button id="me-guest-browse" class="secondary" bindtap="browseSpots">继续浏览景点</button>
+    </view>
+  </view>
   <view class="panel service-panel">
     <view class="panel-title">我的旅程</view>
     <view class="service-row"><button bindtap="orders">我的订单 ↗</button><button bindtap="notes">我的游记 ↗</button></view>
     <view class="service-row"><button bindtap="favorites">我的收藏 ↗</button><button bindtap="comments">我的评论 ↗</button></view>
     <view class="hint">订单用于演示，模拟支付不扣款。游记和评论审核通过后公开。</view>
   </view>
-  <view wx:if="{{!loggedIn}}" class="panel welcome"><image class="brand" src="/assets/brand/shanhai-minxing-icon.png"/><view class="panel-title">与福建，再近一点</view><view class="hint">登录后可查看和管理订单、收藏景点、保存和管理游记，也可以设置头像和昵称。<text>无需登录也可以继续探索福建风景。</text></view><button class="primary" bindtap="login" loading="{{busy}}" disabled="{{busy}}">微信登录</button></view>
-  <view wx:else class="panel">
+  <view wx:if="{{loggedIn}}" class="panel">
     <view class="panel-title">编辑个人资料</view>
     <view wx:if="{{loading}}" class="hint">正在刷新资料…</view>
     <form bindsubmit="save">

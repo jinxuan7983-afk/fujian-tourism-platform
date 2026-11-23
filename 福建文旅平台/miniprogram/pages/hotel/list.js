@@ -1,8 +1,14 @@
 const api = require('../../utils/api')
 const booking = require('../../utils/booking')
 const ranges = require('../../utils/hotel')
+const emptySuggestion = { suggestion: null, suggestionLoading: false, suggestionNotice: '' }
+
+function stayQuery(query) {
+  return `keyword=${encodeURIComponent(query.keyword)}&city=${encodeURIComponent(query.city)}&scenicId=${query.scenicId}&checkIn=${query.checkIn}&checkOut=${query.checkOut}&quantity=${query.quantity}`
+}
+
 Page({
-  data: { items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, loading: false, hasMore: false, error: '', requestId: '', keyword: '', activeKeyword: '', city: '', cityIndex: 0, cities: ['全部城市', '福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'], scenicId: '', scenicName: '', checkIn: '', checkOut: '', quantity: 1, nightCount: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', dateNotice: '' },
+  data: { items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, loading: false, hasMore: false, error: '', requestId: '', keyword: '', activeKeyword: '', city: '', cityIndex: 0, cities: ['全部城市', '福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德'], scenicId: '', scenicName: '', checkIn: '', checkOut: '', quantity: 1, nightCount: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', dateNotice: '', ...emptySuggestion },
   onLoad(options = {}) {
     this._alive = true; this._visible = true; this._sequence = 0
     const city = ranges.decodeQuery(options.city), keyword = ranges.decodeQuery(options.keyword)
@@ -18,7 +24,7 @@ Page({
     this._visible = true
     if (this._needsRefresh) { this._needsRefresh = false; this.load(true) }
   },
-  onHide() { this._visible = false; this._needsRefresh = true; ++this._sequence; this.setData({ loading: false }) },
+  onHide() { this._visible = false; this._needsRefresh = true; ++this._sequence; this.setData({ loading: false, ...emptySuggestion }) },
   onUnload() { this._alive = false; this._visible = false; ++this._sequence },
   onPullDownRefresh() { this.load(true).finally(() => wx.stopPullDownRefresh()) },
   onReachBottom() { if (this.data.hasMore && !this.data.loading) this.load(false) },
@@ -32,30 +38,31 @@ Page({
       // The hotel filter remains usable even if the public spot lookup fails.
     }
   },
-  async load(reset) {
+  isCurrent(sequence) { return this._alive && this._visible && sequence === this._sequence },
+  async load(reset, keyword = this.data.keyword.trim()) {
     if (!this._alive || !this._visible || (!reset && (this.data.loading || !this.data.hasMore || !this._query))) return
     const today = booking.day(), dates = ranges.stayDates(this.data.checkIn, this.data.checkOut, today)
     this.setData(dates)
     if (dates.dateNotice) reset = true
     const current = ++this._sequence
     const stay = ranges.staySelection(this.data, today)
-    if (!stay) { this._query = null; this.setData({ items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, hasMore: false, loading: false, error: '请选择1至14晚、每晚1至5间，全部住宿日期须在90天预订窗口内', requestId: '' }); return }
-    const query = reset ? Object.assign({}, stay, { keyword: this.data.keyword.trim(), city: this.data.city, scenicId: this.data.scenicId }) : this._query
+    if (!stay) { this._query = null; this.setData({ items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, hasMore: false, loading: false, error: '请选择1至14晚、每晚1至5间，全部住宿日期须在90天预订窗口内', requestId: '', ...emptySuggestion }); return }
+    const query = reset ? Object.assign({}, stay, { keyword, city: this.data.city, scenicId: this.data.scenicId }) : this._query
     const page = reset ? 1 : this.data.page + 1
     this._query = query
-    this.setData(Object.assign({ loading: true, error: '', requestId: '' }, reset ? { items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, hasMore: false, nightCount: stay.nightCount, activeKeyword: query.keyword } : {}))
+    this.setData(Object.assign({ loading: true, error: '', requestId: '', ...emptySuggestion }, reset ? { items: [], page: 0, total: 0, bookableCount: 0, unknownQuoteCount: 0, hasMore: false, nightCount: stay.nightCount, activeKeyword: query.keyword } : {}))
     try {
-      const data = await api.request(`/hotels?page=${page}&size=10&keyword=${encodeURIComponent(query.keyword)}&city=${encodeURIComponent(query.city)}&scenicId=${query.scenicId}&checkIn=${query.checkIn}&checkOut=${query.checkOut}&quantity=${query.quantity}`)
-      if (!this._alive || !this._visible || current !== this._sequence) return
+      const data = await api.request(`/hotels?page=${page}&size=10&${stayQuery(query)}`)
+      if (!this.isCurrent(current)) return
       const rows = data.items.map(item => Object.assign(api.hotel(item), { quoteView: ranges.stayQuoteView(item.stayQuote, query, booking.money) }))
       const items = (reset ? [] : this.data.items).concat(rows)
       const bookableCount = items.filter(item => item.quoteView.available).length
       const unknownQuoteCount = items.filter(item => !item.quoteView.status).length
       this.setData({ items, page, total: data.total, bookableCount, unknownQuoteCount, hasMore: items.length < data.total })
     } catch (error) {
-      if (this._alive && this._visible && current === this._sequence) this.setData({ error: error.message, requestId: error.requestId || '' })
+      if (this.isCurrent(current)) this.setData({ error: error.message, requestId: error.requestId || '' })
     } finally {
-      if (this._alive && this._visible && current === this._sequence) this.setData({ loading: false })
+      if (this.isCurrent(current)) this.setData({ loading: false })
     }
   },
   keywordInput(event) { this.setData({ keyword: event.detail.value }) },
@@ -63,6 +70,51 @@ Page({
   selectCity(event) { const cityIndex = Number(event.detail.value); if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length) return; this.setData({ cityIndex, city: cityIndex ? this.data.cities[cityIndex] : '' }); this.load(true) },
   allHotels() { this.setData({ scenicId: '', scenicName: '' }); this.load(true) },
   adjustDates() { wx.pageScrollTo({ selector: '#hotel-list-dates', duration: 250 }) },
+  async findSuggestedStay() {
+    const { items, bookableCount, unknownQuoteCount, loading, error, suggestionLoading, suggestion } = this.data
+    if (!this._query || !this._alive || !this._visible || !items.length || bookableCount || unknownQuoteCount || loading || error || suggestionLoading || suggestion) return
+    const query = this._query, current = this._sequence
+    this.setData({ suggestionLoading: true, suggestionNotice: '' })
+    try {
+      const result = await api.request(`/hotels/next-stay?${stayQuery(query)}`, { auth: false })
+      if (!this.isCurrent(current)) return
+      if (result?.status === 'CURRENT_AVAILABLE') {
+        const refresh = this.load(true, query.keyword)
+        const refreshed = this._sequence
+        await refresh
+        if (this.isCurrent(refreshed) && !this.data.error && !this.data.bookableCount && this.data.hasMore) {
+          this.setData({ suggestionNotice: '原日期可能在其他酒店有房，可继续查看。' })
+        }
+        return
+      }
+      if (result?.status === 'UNAVAILABLE') {
+        this.setData({ suggestionNotice: '当前预订窗口内未找到符合条件的其他日期，可调整日期或间数。' })
+        return
+      }
+      const value = result?.suggestion, stay = value && ranges.staySelection(value, booking.day())
+      if (result?.status !== 'SUGGESTED' || !stay || stay.checkIn <= query.checkIn || stay.nightCount !== query.nightCount ||
+        value.nightCount !== stay.nightCount || stay.quantity !== query.quantity || !Number.isSafeInteger(value.amountCents) || value.amountCents < 0) {
+        throw new Error('建议报价无效')
+      }
+      this.setData({ suggestion: { ...stay, amountText: booking.money(value.amountCents) } })
+    } catch (_) {
+      if (this.isCurrent(current)) this.setData({ suggestionNotice: '暂时无法查询其他日期，可重试或手动调整。' })
+    } finally {
+      if (this.isCurrent(current)) this.setData({ suggestionLoading: false })
+    }
+  },
+  applySuggestedStay() {
+    const { suggestion, loading, suggestionLoading } = this.data
+    if (!suggestion || !this._query || !this._alive || !this._visible || loading || suggestionLoading) return
+    const today = booking.day()
+    if (!ranges.staySelection(suggestion, today)) {
+      this.setData({ suggestion: null, suggestionNotice: '建议日期已失效，请重新查询。' })
+      return
+    }
+    const dates = ranges.stayDates(suggestion.checkIn, suggestion.checkOut, today)
+    this.setData({ ...dates, dateNotice: '已换到建议日期，报价将按新日期重新计算。' })
+    return this.load(true, this._query.keyword)
+  },
   checkInChanged(event) { return this.changeDate('checkIn', event.detail.value) },
   checkOutChanged(event) { return this.changeDate('checkOut', event.detail.value) },
   changeDate(field, value) {

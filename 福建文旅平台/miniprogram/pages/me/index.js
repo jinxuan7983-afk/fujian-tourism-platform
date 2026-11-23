@@ -59,6 +59,7 @@ Page({
     if (this.data.busy) return
     loginFlow.open('/pages/me/index')
   },
+  browseSpots() { wx.switchTab({ url: '/pages/index/index' }) },
   nicknameInput(event) { this._dirty = true; this.setData({ nickname: event.detail.value }) },
   chooseAvatar(event) {
     if (this.data.busy || !event.detail.avatarUrl) return

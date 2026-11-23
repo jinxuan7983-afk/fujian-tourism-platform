@@ -6,6 +6,10 @@ function clock(seconds) {
   return minute + ':' + (second < 10 ? '0' + second : second)
 }
 
+function displayAudios(items) {
+  return (items || []).map(item => ({ ...item, url: api.media(item.url), timeText: clock(item.durationSeconds) }))
+}
+
 Component({
   properties: { spotId: { type: String, value: '' } },
   data: {
@@ -35,7 +39,7 @@ Component({
       try {
         const audios = await api.request('/spots/' + this.data.spotId + '/audios')
         if (!this._alive) return
-        const items = (audios || []).map(item => Object.assign({}, item, { url: api.media(item.url), timeText: clock(item.durationSeconds) }))
+        const items = displayAudios(audios)
         this.setData({ audios: items, empty: !items.length })
       } catch (error) {
         if (this._alive) this.setData({ error: error.message, requestId: error.requestId || '', empty: false })
@@ -71,7 +75,11 @@ Component({
       this._awaitingFreshCanplay = false
       this._position = 0
       const context = wx.createInnerAudioContext ? wx.createInnerAudioContext() : null
-      if (!context) { this.setData({ notice: '当前环境不支持音频播放' }); return }
+      if (!context) {
+        this.setData({ currentId: '', playing: false, recovering: false,
+          notice: audio.transcript ? '当前环境不支持音频播放，可查看文字稿。' : '当前环境不支持音频播放。' })
+        return
+      }
       this._context = context
       const active = () => this._alive && this._context === context
       const settled = () => {
@@ -145,17 +153,25 @@ Component({
         const audios = await api.request('/spots/' + this.data.spotId + '/audios')
         if (!active()) return
         const fresh = (audios || []).find(item => String(item.id) === String(audio.id))
-        if (!fresh) { this.setData({ currentId: '', recovering: false, notice: '这条讲解已停止提供' }); this.release(); return }
+        if (!fresh) { this.stopUnavailable(audios); return }
         const url = api.media(fresh.url)
         context.src = url
         this.setData({ notice: '正在恢复播放…', audios: this.data.audios.map(item => String(item.id) === String(audio.id) ? Object.assign({}, item, { url }) : item) })
         context.play()
       } catch (error) {
         if (!active()) return
-        this._retryNeeded = error.code !== 'NOT_FOUND'
-        this.setData({ recovering: false, notice: error.code === 'NOT_FOUND' ? '这条讲解已停止提供' : '音频暂时无法播放，请稍后重试', currentId: error.code === 'NOT_FOUND' ? '' : this.data.currentId })
-        if (error.code === 'NOT_FOUND') this.release()
+        if (error.code === 'NOT_FOUND') { this.stopUnavailable([]); return }
+        this._retryNeeded = true
+        this.setData({ recovering: false, notice: '音频暂时无法播放，请稍后重试' })
       } finally { if (active()) this.setData({ recovering: false }) }
+    },
+    stopUnavailable(available) {
+      this.release()
+      const audios = displayAudios(available)
+      const transcript = audios.find(item => item.id === this.data.transcriptId)
+      this.setData({ audios, empty: !audios.length, currentId: '', playing: false, recovering: false,
+        currentTime: 0, duration: 0, percent: 0, timeText: '0:00', durationText: '0:00',
+        transcriptId: transcript?.id || '', transcript: transcript?.transcript || '', notice: '这条讲解已停止提供' })
     },
     seek(event) {
       const percent = Number(event.detail.value)
@@ -176,7 +192,9 @@ Component({
     toggleTranscript(event) {
       const id = String(event.currentTarget.dataset.id)
       const audio = this.data.audios.find(item => String(item.id) === id)
-      this.setData({ transcriptId: this.data.transcriptId === id ? '' : id, transcript: audio ? audio.transcript : '' })
+      if (!audio?.transcript) return
+      const opening = this.data.transcriptId !== id
+      this.setData({ transcriptId: opening ? id : '', transcript: opening ? audio.transcript : '' })
     },
     release() { const context = this._context; this._context = null; if (context) { try { context.stop() } catch (error) {} try { context.destroy() } catch (error) {} } }
   }

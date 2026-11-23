@@ -52,7 +52,7 @@ function mapHarness(options = {}) {
     ], truncated: false }
     : { mode: 'WALKING', distanceMeters: 1523, durationSeconds: 1110, points: [{ latitude: 26.0806, longitude: 119.2965 }, { latitude: 26.086, longitude: 119.294 }], steps: [{ instruction: '沿南后街向北步行', distanceMeters: 300 }] })
   vm.runInNewContext(read('pages/map/index.js'), {
-    require: name => name.endsWith('/map') ? maps : { request: async (url) => { requests.push(url); return responder(url) }, media: value => value },
+    require: name => name.endsWith('/spot-search-return') ? require('../miniprogram/utils/spot-search-return') : name.endsWith('/map') ? maps : { request: async (url) => { requests.push(url); return responder(url) }, media: value => value },
     Page: value => { definition = value },
     getApp: () => app,
     wx: {
@@ -92,7 +92,7 @@ test('拒绝定位后仍可在地图手选起点，未选起点不发起路线�
   h.page.plan(); await flush()
   assert.match(h.toasts.pop(), /请先选择起点/)
   assert.equal(h.requests.filter(url => url.startsWith('/routes')).length, 0)
-  assert.match(h.page.data.locationError, /地图选起点/)
+  assert.match(h.page.data.locationError, /手动选起点/)
   h.page.startPickOrigin()
   h.page.pickOrigin({ detail: { latitude: 26.081, longitude: 119.297 } })
   assert.equal(h.page.data.originText, '地图选点')
@@ -430,7 +430,7 @@ test('模拟器定位落在省外时不采用该点，提示手动选点', async
   h.page.onLoad(); await flush()
   h.page.useCurrent(); await flush()
   assert.match(h.toasts.pop(), /不在福建境内/)
-  assert.match(h.page.data.locationError, /地图选起点/)
+  assert.match(h.page.data.locationError, /手动选起点/)
   assert.equal(h.page.data.origin, null)
   assert.equal(h.page.data.originCoords, '')
 })

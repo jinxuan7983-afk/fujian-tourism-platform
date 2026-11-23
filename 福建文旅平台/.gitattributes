@@ -1,6 +1,10 @@
 # BAT hashes are part of T40 evidence; preserve the tested UTF-8 bytes.
 *独立演示.bat -text whitespace=cr-at-eol
 启动真机调试.bat -text whitespace=cr-at-eol
+# Direct source archives must retain CRLF for the normal Windows entry points.
+启动项目.bat -text whitespace=cr-at-eol
+停止项目.bat -text whitespace=cr-at-eol
+启动小程序.bat -text whitespace=cr-at-eol
 # Native playback evidence binds the exact executed component bytes.
 miniprogram/components/audio-panel/index.js -text whitespace=cr-at-eol
 README.md -text whitespace=cr-at-eol

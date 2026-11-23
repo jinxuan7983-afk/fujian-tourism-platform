@@ -22,6 +22,19 @@ public class HotelController {
         if(checkIn==null||checkOut==null||quantity==null)throw Problem.invalid("入住日期、离店日期和房间数须同时提供");
         return Api.ok(hotels.listForStay(page,size,keyword,city,scenicId,checkIn,checkOut,quantity));
     }
+    @GetMapping("/hotels/next-stay")
+    Api nextStay(HttpServletRequest r,@RequestParam(defaultValue="") String keyword,@RequestParam(defaultValue="") String city,
+        @RequestParam(defaultValue="") String scenicId,@RequestParam(required=false) String hotelId,
+        @RequestParam(required=false) String roomTypeId,@RequestParam LocalDate checkIn,@RequestParam LocalDate checkOut,@RequestParam int quantity){
+        auth.validateOptional(r);
+        if((hotelId==null)!=(roomTypeId==null))throw Problem.invalid("酒店和房型须同时提供");
+        Long hotel=hotelId==null?null:CatalogService.id(hotelId);
+        Long room=roomTypeId==null?null:CatalogService.id(roomTypeId);
+        var result=hotels.nextStay(keyword,city,scenicId,hotel,room,checkIn,checkOut,quantity);
+        if(room==null)return Api.ok(result);
+        return Api.ok(new RoomNextStay(Long.toString(hotel),Long.toString(room),result.status(),result.suggestion()));
+    }
+    private record RoomNextStay(String hotelId,String roomTypeId,String status,HotelService.StaySuggestion suggestion) {}
     @GetMapping("/hotels/{id}") Api detail(@PathVariable String id,HttpServletRequest r){auth.validateOptional(r);return Api.ok(hotels.detail(CatalogService.id(id),null));}
     @GetMapping("/room-types/{id}/availability") Api availability(@PathVariable String id,@RequestParam LocalDate checkIn,@RequestParam LocalDate checkOut,@RequestParam(defaultValue="1") int quantity,HttpServletRequest r){auth.validateOptional(r);return Api.ok(hotels.availability(CatalogService.id(id),checkIn,checkOut,quantity));}
     @GetMapping("/admin/hotels") Api adminList(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String keyword,@RequestParam(defaultValue="") String city,@RequestParam(defaultValue="") String status){return Api.ok(hotels.list(page,size,keyword,city,"",status,AuthService.id(auth.admin(r))));}

@@ -17,9 +17,19 @@
     <view>{{activeKeyword ? '“' + activeKeyword + '” · ' : ''}}匹配 {{total}} 家演示酒店</view>
     <view wx:if="{{items.length}}" class="hotel-availability-count">{{hasMore ? '已加载 ' + items.length + ' 家 · ' : ''}}当前可订 {{bookableCount}} 家<text wx:if="{{unknownQuoteCount}}"> · {{unknownQuoteCount}} 家报价待确认</text></view>
   </view>
-  <view wx:if="{{!loading && !error && items.length && bookableCount === 0 && unknownQuoteCount === 0}}" class="hotel-no-rooms">
-    <text>{{hasMore ? '已加载的酒店所选日期暂无可订房型' : '所选日期和间数暂无可订房型'}}</text>
-    <button bindtap="adjustDates">调整日期</button>
+  <view wx:if="{{!loading && !error && items.length && bookableCount === 0}}" class="hotel-no-rooms">
+    <view>{{unknownQuoteCount ? '部分酒店报价待确认，可调整日期或重新查询' : hasMore ? '已加载的酒店所选日期暂无可订房型' : '所选日期和间数暂无可订房型'}}</view>
+    <view wx:if="{{suggestion}}" class="hotel-suggestion">
+      <view>建议 {{suggestion.checkIn}} 入住 · {{suggestion.checkOut}} 离店</view>
+      <view>共 {{suggestion.nightCount}} 晚，每晚 {{suggestion.quantity}} 间，合计 {{suggestion.amountText}} 起</view>
+      <view class="hotel-suggestion-note">这是查询时的演示价格，换日期后将重新核价。</view>
+    </view>
+    <view wx:elif="{{suggestionNotice}}" class="hotel-suggestion-note">{{suggestionNotice}}</view>
+    <view class="hotel-no-room-actions">
+      <button wx:if="{{suggestion}}" bindtap="applySuggestedStay">使用建议日期</button>
+      <button wx:elif="{{unknownQuoteCount === 0}}" bindtap="findSuggestedStay" loading="{{suggestionLoading}}" disabled="{{suggestionLoading}}">查看最早可订日期</button>
+      <button bindtap="adjustDates">调整日期</button>
+    </view>
   </view>
   <view wx:for="{{items}}" wx:key="id" class="booking-card hotel-card" data-id="{{item.id}}" bindtap="open">
     <image wx:if="{{!item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" data-id="{{item.id}}" binderror="imageError"/>

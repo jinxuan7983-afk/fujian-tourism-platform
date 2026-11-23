@@ -1,0 +1,166 @@
+{
+  "date": "2026-11-23",
+  "baselineCommit": "9a02ad9",
+  "demo": {
+    "runId": "20261123T020613+0800-a026c311",
+    "scope": "WeChat DevTools desktop iPhone 12/13 simulator, separate local dataset, SDK picker changes",
+    "home": [
+      {
+        "step": "搜索结果原位返回",
+        "city": "福州",
+        "keyword": "西湖",
+        "category": "自然风光",
+        "resultCount": 1,
+        "beforeScroll": 625.5999755859375,
+        "afterScroll": 625.5999755859375
+      },
+      {
+        "step": "结果区换城市",
+        "city": "厦门",
+        "keyword": "西湖",
+        "category": "自然风光",
+        "resultCount": 0
+      },
+      {
+        "step": "直达详情返回首页",
+        "button": "浏览首页",
+        "route": "pages/index/index"
+      }
+    ],
+    "map": [
+      {
+        "step": "规划前可以返回景点，取消手动选点保留行程",
+        "target": "三坊七巷",
+        "controls": [
+          "用当前位置",
+          "手动选起点",
+          "按景点选"
+        ]
+      },
+      {
+        "step": "选择景点作为起点并规划成功",
+        "origin": "福州西湖公园",
+        "target": "三坊七巷",
+        "summary": {
+          "distanceText": "1.5 公里",
+          "durationText": "20 分钟",
+          "mode": "WALKING"
+        },
+        "planButtonTop": 517.5250244140625,
+        "windowHeight": 753
+      }
+    ],
+    "hotels": [
+      {
+        "step": "查询建议时保留原日期",
+        "initial": [
+          "2026-11-24",
+          "2026-11-25",
+          0
+        ],
+        "suggested": {
+          "checkIn": "2026-11-25",
+          "checkOut": "2026-11-26",
+          "quantity": 1,
+          "nightCount": 1,
+          "amountText": "¥24.00"
+        }
+      },
+      {
+        "step": "用户确认后改期并重新核价",
+        "applied": [
+          "2026-11-25",
+          "2026-11-26",
+          5
+        ],
+        "totals": [
+          "¥24.00",
+          "¥24.00",
+          "¥24.00",
+          "¥24.00",
+          "¥24.00"
+        ]
+      }
+    ],
+    "stoppedAt": "2026-11-23T02:10:25.348027+08:00",
+    "cleanupErrors": []
+  },
+  "client": {
+    "tests": 502,
+    "passed": 502,
+    "failed": 0,
+    "wxml": 21,
+    "wxss": 24
+  },
+  "backend": {
+    "totals": {
+      "tests": 263,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "matrix": "M6_T36_接口矩阵_20261122T181302Z.json",
+    "matrixSha256": "ae31eba811b5db85846606e16480236cfc0e24ca592b670bfc5f439031dc3a25",
+    "endpoints": 107,
+    "requests": 1022,
+    "handler": "HotelController#nextStay",
+    "addedEndpointChecks": [
+      {
+        "axis": "registration",
+        "scenario": "设计路径唯一匹配最具体的业务控制器",
+        "result": "PASS"
+      },
+      {
+        "axis": "role",
+        "scenario": "公开接口接受有效用户和管理员会话",
+        "result": "PASS"
+      },
+      {
+        "axis": "authentication",
+        "scenario": "伪造Token拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "authentication",
+        "scenario": "过期Token拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "authentication",
+        "scenario": "撤销Token拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "authentication",
+        "scenario": "停用主体拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "validation",
+        "scenario": "房间数为零时拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "validation",
+        "scenario": "离店日期等于入住日期时拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "ownership",
+        "scenario": null,
+        "result": "N/A"
+      },
+      {
+        "axis": "validation",
+        "scenario": "缺字段、非法编号/分页/日期或未知JSON字段拒绝",
+        "result": "PASS"
+      },
+      {
+        "axis": "normal",
+        "scenario": "正确主体请求、真实业务效果、DTO与响应包装",
+        "result": "PASS"
+      }
+    ],
+    "closedPort": 7707
+  }
+}

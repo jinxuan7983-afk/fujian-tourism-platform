@@ -7,14 +7,53 @@ import hashlib
 import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import threading
 import time
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
 import tc31_android_runtime as fixture
 from tc31_android_runtime import SharedBandwidth
+
+
+class RunJarReceiptTests(unittest.TestCase):
+    def test_preparation_uses_jar_digest_from_ready_demo_status(self):
+        with TemporaryDirectory() as directory:
+            private = Path(directory)
+            jar = private / 'backend.jar'
+            jar.write_bytes(b'fixture for run provenance')
+            digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+            backend = SimpleNamespace(pid=321, poll=lambda: None)
+            instance = SimpleNamespace(private=private, run_id='this-run', backend=backend)
+            status = dict(runId=instance.run_id, status='ready', backendPid=backend.pid, jarSha256=digest)
+            status_path = private / 'status.json'
+            report = dict(media=dict(bytes=12000000))
+            with (mock.patch.object(fixture, 'BACKEND_JAR', jar),
+                  mock.patch.object(fixture, 'BUDGET', None),
+                  mock.patch.object(fixture.runtime, 'REPORT', report),
+                  mock.patch.object(fixture.runtime, 'event') as event,
+                  mock.patch.object(fixture.long, 'prepare', return_value={'assetId': 'A'}) as prepare_media):
+                for invalid in [dict(runId='old-run'), dict(status='starting'),
+                                dict(backendPid=999), dict(jarSha256='0' * 64)]:
+                    with self.subTest(invalid=invalid):
+                        status_path.write_text(json.dumps({**status, **invalid}), encoding='utf-8')
+                        with self.assertRaises(RuntimeError):
+                            fixture.prepare(instance, {}, digest, 'launcher')
+                prepare_media.assert_not_called()
+                event.assert_not_called()
+                self.assertNotIn('jarSha256', report)
+
+                status_path.write_text(json.dumps(status), encoding='utf-8')
+                self.assertEqual(fixture.prepare(instance, {}, digest, 'launcher'), {'assetId': 'A'})
+                self.assertEqual(report['jarSha256'], digest)
+                self.assertEqual(report['androidBandwidth']['jarSha256'], digest)
+                self.assertEqual(report['androidBandwidth']['expectedJarSha256'], digest)
+                self.assertEqual(report['androidBandwidth']['backendPid'], backend.pid)
+                event.assert_called_once_with('androidSharedBandwidthPrepared', **report['androidBandwidth'])
 
 
 class SharedBandwidthTests(unittest.TestCase):

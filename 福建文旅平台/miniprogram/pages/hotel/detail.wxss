@@ -31,3 +31,8 @@
   font-weight: 600;
   color: #31583f;
 }
+.room-stay-suggestion {
+  margin-top: 14rpx;
+  color: #425e43;
+  line-height: 1.65;
+}

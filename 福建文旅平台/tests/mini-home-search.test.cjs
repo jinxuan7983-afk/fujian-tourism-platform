@@ -4,7 +4,8 @@ const Module = require('node:module')
 const path = require('node:path')
 
 function setup(deferCallbacks = false) {
-  const pending = [], scrolls = [], callbacks = []
+  const pending = [], scrolls = [], callbacks = [], navigation = []
+  const app = { globalData: {} }
   let definition
   const original = Module._load
   Module._load = function (name, ...args) {
@@ -12,14 +13,41 @@ function setup(deferCallbacks = false) {
     return original.call(this, name, ...args)
   }
   global.Page = value => { definition = value }
-  global.wx = { pageScrollTo: options => scrolls.push(options) }
+  global.getApp = () => app
+  global.wx = { pageScrollTo: options => scrolls.push(options), navigateTo: options => navigation.push(options) }
   const file = path.resolve(__dirname, '../miniprogram/pages/index/index.js')
   delete require.cache[file]
   try { require(file) } finally { Module._load = original }
   const page = { ...definition, data: structuredClone(definition.data), setData(values, callback) { Object.assign(this.data, values); if (callback) { if (deferCallbacks) callbacks.push(callback); else callback() } } }
-  return { page, pending, scrolls, callbacks }
+  return { page, pending, scrolls, callbacks, navigation, app }
 }
 const response = (name, total = 1) => ({ items: [{ id: name }], total })
+
+test('return from the route retains the loaded search and restores its original scroll once', () => {
+  const { page, pending, scrolls, navigation, app } = setup()
+  Object.assign(page.data, { searched: true, searchKeyword: '西湖', cityIndex: 1, categoryId: '7', page: 2,
+    items: [{ id: '92' }, { id: '93' }] })
+  page.onPageScroll({ scrollTop: 638 })
+  page.open({ currentTarget: { dataset: { id: '93', fromResults: true } } })
+  const context = page.spotSearchFor('93')
+  assert.equal(context.label, '返回搜索结果')
+  assert.equal(page.spotSearchFor('92'), null)
+  navigation[0].success()
+  page.onHide()
+  app.globalData.spotSearchReturn = context
+  page.onShow()
+  assert.deepEqual(scrolls, [{ scrollTop: 638, duration: 0 }])
+  assert.equal(pending.length, 0)
+  assert.deepEqual(page.data.items.map(item => item.id), ['92', '93'])
+  assert.equal(page.data.page, 2)
+  assert.equal(page.data.cityIndex, 1)
+  assert.equal(page.data.categoryId, '7')
+  assert.equal(page.data.searchKeyword, '西湖')
+  assert.equal(context.active, false)
+  assert.equal(app.globalData.spotSearchReturn, undefined)
+  page.onShow()
+  assert.equal(scrolls.length, 1)
+})
 
 test('initial loading stays put and explicit search scrolls to the submitted result', async () => {
   const { page, pending, scrolls } = setup()
@@ -90,6 +118,53 @@ test('choosing a city preserves an unsubmitted draft without filtering by it', a
   assert.equal(page.data.searchKeyword, '西湖')
   searchRequest.resolve(response('福州西湖公园'))
   await search
+})
+
+test('city selector beside the results keeps the submitted query, category and viewport', async () => {
+  const { page, pending, scrolls } = setup()
+  Object.assign(page.data, { cityIndex: 1, categoryId: '7', keyword: '西湖', searchKeyword: '西湖', searched: true })
+  const load = page.selectCity({ currentTarget: { id: 'result-city-picker' }, detail: { value: '2' } })
+  const request = pending.shift()
+  const query = new URLSearchParams(request.url.split('?')[1])
+  assert.equal(query.get('city'), '厦门')
+  assert.equal(query.get('categoryId'), '7')
+  assert.equal(query.get('keyword'), '西湖')
+  assert.equal(page.data.keyword, '西湖')
+  assert.equal(scrolls.length, 0)
+  request.resolve({ items: [], total: 0 })
+  await load
+})
+
+test('return from a result preserves loaded pages and keeps future refreshes available', () => {
+  const { page, pending, scrolls, navigation } = setup()
+  const items = [{ id: '92' }, { id: '97' }]
+  Object.assign(page.data, { cityIndex: 1, categoryId: '7', keyword: '西湖', searchKeyword: '西湖', searched: true, items, page: 2 })
+  page.open({ currentTarget: { dataset: { id: '97', fromResults: true } } })
+  assert.equal(navigation[0].url, '/pages/spot/detail?id=97&from=results')
+  navigation[0].success()
+  page.onHide()
+  page.onShow()
+  assert.equal(pending.length, 0)
+  assert.equal(page.data.items, items)
+  assert.equal(page.data.page, 2)
+  assert.equal(page.data.searchKeyword, '西湖')
+  assert.equal(scrolls.length, 0)
+  page.onShow()
+  assert.equal(pending.length, 2)
+})
+
+test('an old result cannot open while its filters are changing', async () => {
+  const { page, pending, navigation } = setup()
+  const entry = { currentTarget: { dataset: { id: '92', fromResults: true } } }
+  page.data.items = [{ id: '92' }]
+  const changed = page.selectCity({ currentTarget: { id: 'result-city-picker' }, detail: { value: '2' } })
+  page.open(entry)
+  assert.equal(navigation.length, 0)
+  pending.shift().resolve(response('93', 11))
+  await changed
+  page.loadMore()
+  page.open({ currentTarget: { dataset: { id: '93', fromResults: true } } })
+  assert.equal(navigation.length, 1)
 })
 
 test('clearing only the keyword keeps city and category and ignores an older search response', async () => {

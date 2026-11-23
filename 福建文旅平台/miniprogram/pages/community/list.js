@@ -1,15 +1,16 @@
 const api = require('../../utils/api')
 const community = require('../../utils/community')
 const loginFlow = require('../../utils/login-flow')
+const session = require('../../utils/session')
 Page({
-  data: { items: [], page: 1, total: 0, loading: true, error: '', requestId: '', hasMore: false },
+  data: { items: [], page: 1, total: 0, loading: true, error: '', requestId: '', hasMore: false, loggedIn: false },
   onShow() { this.load(true) },
   onPullDownRefresh() { this.load(true).finally(() => wx.stopPullDownRefresh()) },
   onReachBottom() { if (this.data.hasMore && !this.data.loading) this.load(false) },
   async load(reset) {
     const serial = (this._serial || 0) + 1; this._serial = serial
     const page = reset ? 1 : this.data.page + 1
-    this.setData({ loading: true, error: '', requestId: '' })
+    this.setData({ loading: true, error: '', requestId: '', loggedIn: !!session.get() })
     try {
       const data = await api.request(`/notes?page=${page}&size=10`)
       if (serial !== this._serial) return

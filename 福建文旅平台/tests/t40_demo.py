@@ -96,7 +96,14 @@ def prepare(keep):
         check(report, '两轮密钥及客户端会话键分别独立', cfg1['phoneKey'] != cfg2['phoneKey'] and fixture1['storageKey'] != fixture2['storageKey'])
         mini = two_dir / 'miniprogram'
         check(report, '演示小程序只请求18095且会话不使用正式键', '127.0.0.1:18095' in (mini / 'app.js').read_text(encoding='utf-8') and 'fujian-tourism-user-session' not in (mini / 'utils/session.js').read_text(encoding='utf-8') and fixture2['storageKey'] in (mini / 'utils/session.js').read_text(encoding='utf-8'))
-        check(report, '演示登录明确标识合成且原微信登录源码未修改', '独立演示登录' in (mini / 'pages/auth/index.wxml').read_text(encoding='utf-8') and 'await api.login' in (ROOT / 'miniprogram/pages/auth/index.js').read_text(encoding='utf-8'))
+        demo_auth = (mini / 'pages/auth/index.wxml').read_text(encoding='utf-8')
+        demo_account = (mini / 'pages/me/index.wxml').read_text(encoding='utf-8')
+        regular_auth = (ROOT / 'miniprogram/pages/auth/index.js').read_text(encoding='utf-8')
+        regular_account = (ROOT / 'miniprogram/pages/me/index.wxml').read_text(encoding='utf-8')
+        check(report, '演示登录显示用途和合成身份，正式入口仍为微信登录',
+              all(label in demo_auth for label in ('演示登录', '合成身份', '{{loginPurpose}}', '返回浏览'))
+              and '演示登录' in demo_account and '微信登录' not in demo_account
+              and 'await api.login' in regular_auth and '微信登录' in regular_account)
         admin_sources = '\n'.join(file.read_text(encoding='utf-8') for file in (two_dir / 'admin/src').rglob('*') if file.suffix in ('.js','.vue'))
         check(report, '后台演示标识及会话键隔离', '独立演示' in admin_sources and 'fujian.admin.token' not in admin_sources)
         check(report, '小程序预览提示明确指向独立副本和18095', str(mini).replace('\\','\\\\') in admin_sources and '后端127.0.0.1:18095' in admin_sources and '导入 miniprogram 目录' not in admin_sources)

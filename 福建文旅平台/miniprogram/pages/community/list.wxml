@@ -1,7 +1,19 @@
 <view class="community-page">
   <view class="community-head"><view><text class="eyebrow">TRAVEL NOTES · FUJIAN</text><view class="community-title">旅途分享</view></view></view>
   <view class="community-sub">分享旅途见闻，发现下一站风景。</view>
-  <view class="community-links"><text bindtap="write">写游记 +</text><text bindtap="mine">我的游记</text><text bindtap="comments">我的评论</text><text bindtap="favorites">收藏的景点</text></view>
+  <view wx:if="{{loggedIn}}" class="community-links">
+    <text wx:if="{{items.length || loading || error}}" bindtap="write">写游记 +</text>
+    <text bindtap="mine">我的游记</text><text bindtap="comments">我的评论</text><text bindtap="favorites">收藏的景点</text>
+  </view>
+  <view wx:if="{{!loading && !error && !items.length}}" class="public-empty">
+    <view class="public-empty-title">还没有公开游记</view>
+    <view>游记通过审核后会在这里公开。</view>
+  </view>
+  <view wx:if="{{!loggedIn || (!loading && !error && !items.length)}}" class="note-actions community-actions">
+    <button wx:if="{{loggedIn}}" class="primary" bindtap="write">写第一篇游记</button>
+    <button wx:if="{{!loading && !error && !items.length}}" id="community-browse-spots" class="{{loggedIn ? '' : 'primary'}}" bindtap="browseSpots">浏览景点</button>
+    <button wx:if="{{!loggedIn}}" id="community-guest-write" bindtap="write">登录后写游记</button>
+  </view>
   <view wx:for="{{items}}" wx:key="id" class="note-card" data-id="{{item.id}}" bindtap="open">
     <image wx:if="{{item.coverUrl && !item.coverFailed}}" class="note-cover" src="{{item.coverUrl}}" mode="aspectFill" data-index="{{index}}" binderror="imageError"/>
     <view wx:else class="note-cover-fallback">山海闽行</view>
@@ -13,14 +25,6 @@
   </view>
   <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新加载</button></view>
   <view wx:if="{{loading}}" class="state-box">正在加载旅途分享…</view>
-  <view wx:elif="{{!items.length && !error}}" class="empty-community">
-    <view>还没有公开游记</view>
-    <view>游记通过审核后会在这里公开。</view>
-    <view class="note-actions empty-actions">
-      <button class="primary" bindtap="write">写第一篇游记</button>
-      <button bindtap="browseSpots">浏览景点</button>
-    </view>
-  </view>
-  <view wx:elif="{{hasMore}}" class="state-box" bindtap="onReachBottom">继续加载更多分享</view>
+  <view wx:elif="{{!error && hasMore}}" class="state-box" bindtap="onReachBottom">继续加载更多分享</view>
   <view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

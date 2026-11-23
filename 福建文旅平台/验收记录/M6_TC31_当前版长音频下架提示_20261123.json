@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-23",
+  "sourceCommit": "1bc3054d901a92e1b4c6e6db6b56e14a0d2cb2cf",
+  "runId": "20261123T225644+0800-e5c164e3",
+  "scope": "Windows WeChat DevTools, real isolated catalog disable and native player error",
+  "executedComponentSha256": {
+    "index.js": "4e6f39da4749d713e333634f9696a3c3b13947e3cffb44a65fb0a24d14f3e6a8",
+    "index.wxml": "27fd052c2eb4b41ec449ee280a53d93319beb425754bebdf4f574b1a34be40e2",
+    "index.wxss": "5c62905f243df7b160865f5e8924182bf4ff7f890feda005c6b7fe9a17a03978"
+  },
+  "fixture": {
+    "audioSeconds": 1200,
+    "sourceType": "synthetic AAC/M4A",
+    "sha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739"
+  },
+  "observedClientRequests": [
+    {
+      "resource": "audio-list",
+      "method": "GET",
+      "httpStatus": 200
+    },
+    {
+      "resource": "signed-media",
+      "method": "GET",
+      "httpStatus": 404
+    },
+    {
+      "resource": "audio-list",
+      "method": "GET",
+      "httpStatus": 200
+    }
+  ],
+  "checks": {
+    "mediaSignatureStillInDateAtDisable": true,
+    "removedAudioAndTranscriptNotRendered": true,
+    "playerReleased": true,
+    "noticeText": "这条讲解已停止提供",
+    "isolatedSessionReaderStillSucceeds": true,
+    "isolationStopped": true,
+    "portsReleased": true
+  },
+  "localScreenshots": {
+    "directory": ".local/delivery/tc31-final-notice-20261123/",
+    "beforeSha256": "b0c58fb2af6e4c84d62b4b8b66c4f182e1e7aafaf82ff0404cb8d37ec64c3281",
+    "noticeSha256": "bfa3906b483ec2bc6d2c8df095ccdccf4ff1c5771896c836a3935f617eca4771"
+  },
+  "unverified": [
+    "natural same-stream expiry and uncached Range recovery",
+    "phone background playback"
+  ]
+}

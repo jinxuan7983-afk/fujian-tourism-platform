@@ -34,7 +34,7 @@ async function settled(page, complete = () => true) {
     let data = await map.data()
     check('选择目标景点后地图定位到该点', !!data.target && data.scale === 14, { target: data.target && data.target.name })
 
-    // 真实点击“使用当前位置”：模拟器可能拒绝授权，两种情况都必须保持可浏览状态。
+    // 真实点击“用当前位置”：模拟器可能拒绝授权，两种情况都必须保持可浏览状态。
     const locate = await map.$('.locate')
     await locate.tap()
     await wait(1500)
@@ -43,7 +43,7 @@ async function settled(page, complete = () => true) {
     check('定位失败不阻断地图与目标选择', !!data.target)
 
     if (!data.origin) {
-      const pickOriginButton = await map.$('.map-toolbar .tool-button')
+      const pickOriginButton = await map.$('#map-pick-origin')
       await pickOriginButton.tap()
       await settled(map, value => value.pickingOrigin)
       const mapView = await map.$('.tour-map')

@@ -94,8 +94,121 @@ test('无可订提示提供返到日期控件的入口，不发起新查询', ()
 
   const wxml = fs.readFileSync(path.join(__dirname, '../miniprogram/pages/hotel/list.wxml'), 'utf8')
   assert.match(wxml, /id="hotel-list-dates"[^>]*>\s*<view class="stay-search-title">/)
-  assert.match(wxml, /items\.length && bookableCount === 0 && unknownQuoteCount === 0}}" class="hotel-no-rooms"/)
+  assert.match(wxml, /items\.length && bookableCount === 0}}" class="hotel-no-rooms"/)
+  assert.match(wxml, /wx:elif="{{unknownQuoteCount === 0}}" bindtap="findSuggestedStay"/)
   assert.match(wxml, /<button bindtap="adjustDates">调整日期<\/button>/)
+})
+
+test('主动查询后展示同筛选条件的建议，点应用才换日期并复查报价', async () => {
+  const { page, pending } = setup()
+  page.onLoad({ ...selection, city: '福州', keyword: '山海', scenicId: '7' })
+  pending[0].resolve(response([card('21', { status: 'UNAVAILABLE' })]))
+  pending[1].resolve({ id: '7', name: '演示景点' })
+  await tick()
+  assert.equal(pending.length, 2)
+  page.keywordInput({ detail: { value: '未提交的词' } })
+  const finding = page.findSuggestedStay()
+  await page.findSuggestedStay()
+  assert.equal(pending.length, 3)
+  assert.match(pending[2].url, /^\/hotels\/next-stay\?keyword=%E5%B1%B1%E6%B5%B7&city=%E7%A6%8F%E5%B7%9E&scenicId=7&checkIn=2026-11-17&checkOut=2026-11-19&quantity=2$/)
+  const suggestion = { checkIn: '2026-11-18', checkOut: '2026-11-20', quantity: 2, nightCount: 2, amountCents: 0 }
+  pending[2].resolve({ status: 'SUGGESTED', suggestion })
+  await finding
+  assert.equal(page.data.checkIn, '2026-11-17')
+  assert.equal(page.data.suggestion.amountText, '¥0.00')
+  assert.equal(page.data.suggestionLoading, false)
+  const applying = page.applySuggestedStay()
+  await page.applySuggestedStay()
+  assert.equal(page.data.suggestion, null)
+  assert.equal(page.data.checkIn, suggestion.checkIn)
+  assert.equal(page.data.checkOut, suggestion.checkOut)
+  assert.equal(page.data.quantity, selection.quantity)
+  assert.equal(pending.length, 4)
+  assert.match(pending[3].url, /^\/hotels\?page=1&size=10&keyword=%E5%B1%B1%E6%B5%B7&city=%E7%A6%8F%E5%B7%9E&scenicId=7&checkIn=2026-11-18&checkOut=2026-11-20&quantity=2$/)
+  pending[3].resolve(response([card('21', { ...suggestion, amountCents: 5200 })]))
+  await applying
+  assert.equal(page.data.items[0].quoteView.amountText, '¥52.00')
+  assert.equal(page.data.activeKeyword, '山海')
+})
+
+test('仅有部分酒店无房时，全量查询可提示原日期有房且不跳日期', async () => {
+  const { page, pending } = setup()
+  page.onLoad(selection)
+  pending[0].resolve(response([card('21', { status: 'UNAVAILABLE' })], 2))
+  await tick()
+  const finding = page.findSuggestedStay()
+  pending[1].resolve({ status: 'CURRENT_AVAILABLE', suggestion: null })
+  await tick()
+  assert.match(pending[2].url, /\/hotels\?page=1/)
+  pending[2].resolve(response([card('21', { status: 'UNAVAILABLE' })], 2))
+  await finding
+  assert.equal(page.data.checkIn, selection.checkIn)
+  assert.equal(page.data.suggestion, null)
+  assert.match(page.data.suggestionNotice, /原日期可能在其他酒店有房/)
+  page.onReachBottom()
+  pending[3].resolve(response([card('22')], 2))
+  await tick()
+  assert.equal(page.data.bookableCount, 1)
+  assert.equal(page.data.suggestionNotice, '')
+  await page.findSuggestedStay()
+  assert.equal(pending.length, 4)
+})
+
+test('发现原日期可订时重新核对当前页的房量，即使还有未加载的页', async () => {
+  const { page, pending } = setup()
+  page.onLoad(selection)
+  pending[0].resolve(response([card('21', { status: 'UNAVAILABLE' })], 2))
+  await tick()
+  const finding = page.findSuggestedStay()
+  pending[1].resolve({ status: 'CURRENT_AVAILABLE', suggestion: null })
+  await tick()
+  pending[2].resolve(response([card('21')], 2))
+  await finding
+  assert.equal(page.data.checkIn, selection.checkIn)
+  assert.equal(page.data.bookableCount, 1)
+  assert.equal(page.data.suggestionNotice, '')
+})
+
+test('找不到建议或接口异常时保留改日期，作废的建议回执不会污染新查询', async () => {
+  const { page, pending, scrolls } = setup()
+  page.onLoad(selection)
+  pending[0].resolve(response([card('21', { status: 'UNAVAILABLE' })]))
+  await tick()
+  const empty = page.findSuggestedStay()
+  pending[1].resolve({ status: 'UNAVAILABLE', suggestion: null })
+  await empty
+  assert.match(page.data.suggestionNotice, /未找到符合条件/)
+  const failed = page.findSuggestedStay()
+  pending[2].reject(new Error('网络波动'))
+  await failed
+  assert.match(page.data.suggestionNotice, /暂时无法查询/)
+  page.adjustDates()
+  assert.equal(scrolls.length, 1)
+  const stale = page.findSuggestedStay()
+  page.selectCity({ detail: { value: 1 } })
+  pending[4].resolve(response([card('22')]))
+  await tick()
+  pending[3].resolve({ status: 'SUGGESTED', suggestion: { checkIn: '2026-11-19', checkOut: '2026-11-21', quantity: 2, nightCount: 2, amountCents: 4500 } })
+  await stale
+  await page.applySuggestedStay()
+  assert.equal(page.data.suggestion, null)
+  assert.equal(page.data.suggestionLoading, false)
+  assert.equal(page.data.suggestionNotice, '')
+  assert.equal(page.data.checkIn, selection.checkIn)
+  assert.equal(page.data.items[0].id, '22')
+  assert.equal(pending.length, 5)
+})
+
+test('无法验证当前报价时只保留调整日期入口', async () => {
+  const { page, pending, scrolls } = setup()
+  page.onLoad(selection)
+  pending[0].resolve(response([card('21', { amountCents: null })]))
+  await tick()
+  assert.equal(page.data.unknownQuoteCount, 1)
+  await page.findSuggestedStay()
+  assert.equal(pending.length, 1)
+  page.adjustDates()
+  assert.equal(scrolls[0].selector, '#hotel-list-dates')
 })
 
 test('列表查询携带选择日期、间数及既有城市景点条件', async () => {
@@ -151,6 +264,59 @@ test('详情移动入住后保留晚数，窗口不足时提示调整并以新�
   await tick()
   assert.equal(page.data.availability.amountText, '¥81.00')
   assert.match(page.data.dateNotice, /报价将按新日期重新计算/)
+})
+
+test('详情仅建议所选酒店和房型，采用后保留晚数及间数并重新核价', async () => {
+  const { page, pending } = setup('detail')
+  page.onLoad({ id: '21', ...selection })
+  pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }] }); await tick()
+  pending[1].resolve(roomAvailability('31', { bookable: false, amountCents: null, unavailableDates: [selection.checkIn] })); await tick()
+
+  const finding = page.findSuggestedStay()
+  await page.findSuggestedStay()
+  assert.equal(pending.length, 3)
+  assert.equal(pending[2].url, '/hotels/next-stay?hotelId=21&roomTypeId=31&checkIn=2026-11-17&checkOut=2026-11-19&quantity=2')
+  const suggestion = { ...selection, checkIn: '2026-11-18', checkOut: '2026-11-20', amountCents: 4800 }
+  pending[2].resolve({ hotelId: '21', roomTypeId: '31', status: 'SUGGESTED', suggestion }); await finding
+  assert.equal(page.data.checkIn, selection.checkIn)
+  assert.equal(page.data.suggestion.amountText, '¥48.00')
+
+  const applying = page.applySuggestedStay()
+  assert.equal(page.data.suggestion, null)
+  assert.equal(page.data.quoteLoading, true)
+  assert.equal(page.data.availability, null)
+  assert.equal(page.data.nightCount, 2)
+  assert.equal(page.data.quantity, 2)
+  assert.equal(pending[3].url, '/room-types/31/availability?checkIn=2026-11-18&checkOut=2026-11-20&quantity=2')
+  pending[3].resolve(roomAvailability('31', { ...suggestion, amountCents: 5400 })); await applying
+  assert.equal(page.data.availability.amountText, '¥54.00')
+  assert.equal(page.data.availability.bookable, true)
+})
+
+test('详情拒收缺少房型范围的建议和切换房型前的迟到建议', async () => {
+  const { page, pending } = setup('detail')
+  page.onLoad({ id: '21', ...selection })
+  pending[0].resolve({ id: '21', roomTypes: [{ id: '31' }, { id: '32' }] }); await tick()
+  for (const [index, id] of [[1, '31'], [2, '32']]) {
+    pending[index].resolve(roomAvailability(id, { bookable: false, amountCents: null, unavailableDates: [selection.checkIn] }))
+  }
+  await tick()
+  const suggestion = { ...selection, checkIn: '2026-11-18', checkOut: '2026-11-20', amountCents: 4800 }
+  const unscoped = page.findSuggestedStay()
+  pending[3].resolve({ status: 'SUGGESTED', suggestion }); await unscoped
+  assert.equal(page.data.suggestion, null)
+  assert.match(page.data.suggestionNotice, /暂时无法查询/)
+
+  const previous = page.findSuggestedStay()
+  page.roomChanged({ currentTarget: { dataset: { index: 1 } } })
+  const later = page.findSuggestedStay()
+  pending[4].resolve({ hotelId: '21', roomTypeId: '31', status: 'SUGGESTED', suggestion }); await previous
+  assert.equal(page.data.suggestion, null)
+  assert.equal(page.data.suggestionLoading, true)
+  pending[5].resolve({ hotelId: '21', roomTypeId: '32', status: 'UNAVAILABLE', suggestion: null }); await later
+  assert.equal(page.data.suggestionLoading, false)
+  assert.match(page.data.suggestionNotice, /暂无符合条件/)
+  assert.equal(page.data.checkIn, selection.checkIn)
 })
 
 test('间数改变重置分页并在新报价前移除旧卡片', async () => {
