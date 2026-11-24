@@ -3,8 +3,19 @@ const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const booking = require('../../utils/booking')
 Page({
-  data: { loggedIn: false, order: null, loading: true, busy: false, error: '', requestId: '', remaining: '', payEnabled: false },
-  onLoad(options) { this._number = options.orderNo; this._alive = true; this._visible = false; this._sequence = 0 },
+  data: { loggedIn: false, order: null, loading: true, busy: false, error: '', requestId: '', remaining: '', payEnabled: false, returnToList: false },
+  onLoad(options) {
+    this._number = options.orderNo
+    this._alive = true
+    this._visible = false
+    this._sequence = 0
+    this.setData({ returnToList: this.hasOriginalList() })
+  },
+  hasOriginalList() {
+    const pages = getCurrentPages()
+    const previous = pages[pages.length - 2]
+    return !!this._number && previous?.route === 'pages/orders/index' && previous._openedOrder === this._number
+  },
   onShow() { this._visible = true; return this.load() },
   onHide() { this._visible = false; clearInterval(this._timer); ++this._sequence; this.setData({ order: null, remaining: '', payEnabled: false }) },
   onUnload() { this._alive = false; ++this._sequence; clearInterval(this._timer) },
@@ -102,7 +113,10 @@ Page({
       if (wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 200 })
     } finally { if (this._alive) this.setData({ busy: false }) }
   },
-  allOrders() { wx.navigateTo({ url: '/pages/orders/index' }) },
+  allOrders() {
+    if (this.hasOriginalList()) wx.navigateBack({ delta: 1 })
+    else wx.navigateTo({ url: '/pages/orders/index' })
+  },
   copyOrderNo() { wx.setClipboardData({ data: this._number }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })

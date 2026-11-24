@@ -99,12 +99,12 @@ Page({
     finally { this.finishAction(action) }
   },
   avatarError() { if (this.data.profile) this.setData({ 'profile.avatarUrl': '' }) },
-  orders() {
-    const target = '/pages/orders/index'
+  openPrivatePage(target) {
     if (loginFlow.open(target)) wx.navigateTo({ url: target })
   },
-  notes() { wx.navigateTo({ url: '/pages/community/mine' }) },
-  comments() { wx.navigateTo({ url: '/pages/community/comments' }) },
-  favorites() { wx.navigateTo({ url: '/pages/community/favorites' }) },
+  orders() { this.openPrivatePage('/pages/orders/index') },
+  notes() { this.openPrivatePage('/pages/community/mine') },
+  comments() { this.openPrivatePage('/pages/community/comments') },
+  favorites() { this.openPrivatePage('/pages/community/favorites') },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })

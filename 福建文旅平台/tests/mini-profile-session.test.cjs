@@ -5,9 +5,14 @@ const flush = () => new Promise(resolve => setImmediate(resolve))
 const profile = id => ({ id, nickname: '受控用户' + id, avatarUrl: '' })
 const identity = id => ({ token: 'fixture-session-' + id, subjectType: 'USER', expiresAt: new Date(Date.now() + 900000).toISOString(), profile: profile(id) })
 function harness() {
-  const storage = new Map(), requests = [], uploads = [], toasts = [], navigation = [], app = { globalData: { apiBase: 'http://fixture.invalid/api/v1', logoutVersion: 0 } }
-  const wx = { getStorageSync: key => structuredClone(storage.get(key)), setStorageSync: (key, value) => storage.set(key, structuredClone(value)), removeStorageSync: key => storage.delete(key), request: job => requests.push(job), uploadFile: job => uploads.push(job), showToast: value => toasts.push(value), stopPullDownRefresh() {}, navigateTo: ({ url }) => navigation.push(url) }
-  function module(file, require) { const exports = { exports: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram', file), 'utf8'), { module: exports, require, wx, getApp: () => app }); return exports.exports }
+  const storage = new Map(), requests = [], uploads = [], toasts = [], navigation = [], redirects = [], backs = [], app = { globalData: { apiBase: 'http://fixture.invalid/api/v1', logoutVersion: 0 } }
+  const loginStack = [{ route: 'pages/me/index' }, { route: 'pages/auth/index' }]
+  const wx = {
+    getStorageSync: key => structuredClone(storage.get(key)), setStorageSync: (key, value) => storage.set(key, structuredClone(value)), removeStorageSync: key => storage.delete(key),
+    request: job => requests.push(job), uploadFile: job => uploads.push(job), showToast: value => toasts.push(value), stopPullDownRefresh() {},
+    navigateTo: ({ url }) => navigation.push(url), redirectTo: ({ url }) => redirects.push(url), navigateBack: ({ delta }) => backs.push(delta)
+  }
+  function module(file, require) { const exports = { exports: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram', file), 'utf8'), { module: exports, require, wx, getApp: () => app, getCurrentPages: () => loginStack }); return exports.exports }
   const session = module('utils/session.js'), localImages = module('utils/local-images.js')
   const api = module('utils/api.js', name => ({ './session': session, './local-images': localImages, './wechat-login': { getWechatCode() { throw Error('Fixture must not call wx.login') } } })[name])
   const loginFlow = module('utils/login-flow.js', name => ({ './session': session, './hotel': require('../miniprogram/utils/hotel') })[name])
@@ -17,19 +22,32 @@ function harness() {
   session.save(identity('a')); page.onLoad?.(); page._visible = true
   const respond = (job, data, statusCode = 200, code = 'OK') => job.success({ statusCode, data: { code, data, message: code === 'OK' ? '成功' : '受控旧身份错误', requestId: 'fixture-trace-' + code, serverTime: new Date().toISOString() } })
   const respondUpload = asset => uploads.at(-1).success({ statusCode: 200, data: JSON.stringify({ code: 'OK', data: { id: asset } }) })
-  return { page, session, requests, uploads, toasts, navigation, app, respond, respondUpload }
+  return { page, session, requests, uploads, toasts, navigation, redirects, backs, loginFlow, app, respond, respondUpload }
 }
 
-test('游客从我的页点订单直接进入登录，已登录游客仍直接查看订单', () => {
-  const h = harness()
-  h.session.clear()
-  h.page.orders()
-  assert.deepEqual(h.navigation, ['/pages/auth/index?returnTo=%2Fpages%2Forders%2Findex'])
-  h.session.save(identity('a'))
-  h.page.orders()
-  assert.equal(h.navigation.at(-1), '/pages/orders/index')
-  assert.equal(h.requests.length, 0)
-})
+for (const [entry, target] of [
+  ['orders', '/pages/orders/index'],
+  ['notes', '/pages/community/mine'],
+  ['comments', '/pages/community/comments'],
+  ['favorites', '/pages/community/favorites']
+]) {
+  test(`${entry}游客入口一次到登录，取消回我的，登录完成后进入原目标`, () => {
+    const h = harness()
+    h.session.clear()
+    h.page[entry]()
+    const returnTo = h.navigation[0].split('returnTo=')[1]
+    assert.deepEqual(h.navigation, ['/pages/auth/index?returnTo=' + encodeURIComponent(target)])
+    h.loginFlow.cancel()
+    assert.deepEqual(h.backs, [1])
+    assert.deepEqual(h.redirects, [])
+    h.session.save(identity('a'))
+    h.loginFlow.finish(returnTo)
+    assert.deepEqual(h.redirects, [target])
+    h.page[entry]()
+    assert.equal(h.navigation.at(-1), target)
+    assert.equal(h.requests.length, 0)
+  })
+}
 async function showB(h) {
   h.page.onHide?.(); h.session.save(identity('b')); h.page.onShow(); await flush()
   const job = h.requests.findLast(row => row.method === 'GET' && row.header.Authorization === 'Bearer fixture-session-b')

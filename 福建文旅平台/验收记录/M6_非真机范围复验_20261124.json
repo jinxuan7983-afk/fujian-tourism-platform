@@ -1,0 +1,215 @@
+{
+  "date": "2026-11-24",
+  "runId": "20261124T214651+0800-8e6a5aae",
+  "source": {
+    "commit": "9fb1be671efe8e7a8b211d7717c133c39199930f",
+    "componentSha256": "ace86d650ba289ec2963828a926a1a0ccfd16adacccb6d7f183c841c75b8b422",
+    "archive": "d7009e4"
+  },
+  "scope": "Local desktop coverage with synthetic data. Physical end-to-end flows left pending.",
+  "tc28": {
+    "controlledLocationDenial": true,
+    "manualOrigin": true,
+    "walking": {
+      "mode": "WALKING",
+      "provider": "OSRM",
+      "meters": 1478,
+      "seconds": 1182,
+      "rendered": {
+        "distanceText": "1.5 公里",
+        "durationText": "20 分钟",
+        "mode": "WALKING"
+      }
+    },
+    "driving": {
+      "mode": "DRIVING",
+      "provider": "OSRM",
+      "meters": 2314,
+      "seconds": 220,
+      "rendered": "2.3 公里约 4 分钟"
+    },
+    "physicalGpsVerified": false
+  },
+  "tc29": {
+    "actualUpstreamTimeoutRetainedEndpoints": true,
+    "emptyStatePassed": true,
+    "invalidInputHttpStatuses": [
+      400,
+      400,
+      400
+    ],
+    "directRouteAttempts": [
+      {
+        "mode": "WALKING",
+        "status": 504,
+        "code": "UPSTREAM_TIMEOUT"
+      },
+      {
+        "mode": "WALKING",
+        "status": 504,
+        "code": "UPSTREAM_TIMEOUT"
+      },
+      {
+        "mode": "WALKING",
+        "status": 200,
+        "code": "OK",
+        "provider": "OSRM",
+        "distanceMeters": 1478,
+        "durationSeconds": 1182
+      },
+      {
+        "mode": "DRIVING",
+        "status": 200,
+        "code": "OK",
+        "provider": "OSRM",
+        "distanceMeters": 2314,
+        "durationSeconds": 220
+      }
+    ]
+  },
+  "tc30": {
+    "desktopChecksPassed": 7,
+    "nativeAudioActions": [
+      {
+        "label": "同轮隔离后端与生产讲解组件",
+        "passed": true,
+        "spotId": "1",
+        "spotName": "三坊七巷"
+      },
+      {
+        "label": "伪装 MP3 被拒绝，未返回资产且景点绑定无变化",
+        "passed": true,
+        "status": 415,
+        "code": "UNSUPPORTED_MEDIA_TYPE"
+      },
+      {
+        "label": "真实 M4A 时长校验、上传绑定和两段公开讲解",
+        "passed": true,
+        "createdHere": false,
+        "newDurationSeconds": 1200,
+        "trackCount": 2
+      },
+      {
+        "label": "首段文字稿实际渲染且原生播放器推进",
+        "passed": true,
+        "playing": true,
+        "timeSeconds": 0.6186666666667406
+      },
+      {
+        "label": "双音轨切换后首段停止，第二段文字稿与原生进度正常",
+        "passed": true,
+        "firstStopped": true,
+        "firstStopEvents": 1,
+        "oldAndNewContextsDiffer": true,
+        "secondNativeTimeSeconds": 1.509333333333302
+      },
+      {
+        "label": "真实离页后组件仍挂载但播放器释放，原生停止",
+        "passed": true,
+        "componentMounted": true,
+        "contextReleased": true,
+        "secondStopEvents": 1,
+        "oldContextPaused": true,
+        "positionReset": true
+      },
+      {
+        "label": "返回景点详情不自动播放，保留第二段文字稿",
+        "passed": true
+      }
+    ],
+    "physicalBackgroundVerified": false
+  },
+  "tc31": {
+    "controlledDesktopResumeEvidence": "M6_TC31_恢复提示与原生进度_20261124.json",
+    "strictUncachedRangeAfterNaturalExpiryVerified": false
+  },
+  "tc42": {
+    "currentClientRegressionPassed": 586,
+    "priorBackendRegressionPassed": 264,
+    "contractEndpoints": 107,
+    "unchangedBackendAndAdminTreeSincePriorDelivery": true,
+    "local600SecondPerformance": "38_本机交付范围与实际版本性能验收.md",
+    "fullPhysicalFlowsVerified": false
+  },
+  "tc44": {
+    "manualScenarioReplayedOnDesktop": true,
+    "independentFirstTimeParticipant": false,
+    "initialRealModalRendered": true,
+    "currentBookingConfirmationSource": "controlled SDK callbacks following failed native cancel",
+    "priorNativeModalEvidence": "M6_d7009e4源码包与原生预订复验_20261124.json",
+    "before": {
+      "orders": [
+        2,
+        6000,
+        1,
+        1,
+        0
+      ],
+      "lines": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "confirmed": [
+        1,
+        1200,
+        1200
+      ]
+    },
+    "after": {
+      "orders": [
+        2,
+        6000,
+        0,
+        0,
+        2
+      ],
+      "lines": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "confirmed": [
+        1,
+        1200,
+        0
+      ]
+    },
+    "adminBrowserChecksPassed": 27,
+    "noteHttpStatuses": [
+      404,
+      200
+    ],
+    "readBackCancelledOrdersInVisitorApp": true,
+    "adminAuditCounts": [
+      1,
+      2
+    ]
+  },
+  "cleanup": {
+    "status": "stopped",
+    "cleanupErrors": [],
+    "portsReleased": true,
+    "syntheticSessionsRevoked": 2
+  },
+  "evidenceSha256": {
+    "source.json": "28cebc2d7d7e9175f7345e26592664faed047dec9cd5229a6adf5338e071febc",
+    "desktop-map-1795528898428.json": "2f53cc97ca8afe642863e5929b4e0a6b63e706aff77646a9294bbb4458f54551",
+    "walking-ui.json": "14ad3a5e17ff5b39aa7a5134b6cb15ae4a12cc0ba4707363f257b0056f57193b",
+    "route-direct.json": "21afb99e593a642a00228bf4cafde476ad3c72ade901f912d66dc30d6401efff",
+    "desktop-audio-1795529127966.json": "26f5f3c4a6ef6c596ec79b024eab88db2234405661710a5bbab115bca4b858ae",
+    "note-draft.json": "c1de78bd9dcc90b8e0e0fe145921f635e9d9ec608d6a6dff8121147090c653f8",
+    "note-public.json": "2f6ac1f404880a978275a5c08b4158df9842273b4e5bbf728d318f2723da37db",
+    "admin-20261124T214651+0800-8e6a5aae.json": "cb9e1af54e4d591243a656ce60798760adfa8e739d21c451f7bce22712943364",
+    "mini-flow.json": "dd50e8d1181d3da2e809f99353a1d975c69d96dec6c8d46e5e7555b345974a0e",
+    "sql-before.json": "74a37a8d196f8048fdff26dce808baa0da1eee6008b052e51577c5cbe83167cc",
+    "sql-after.json": "fa9859d85123f25d7d92cd2acd7aee95dba564dd662b344f90b768911d747db5",
+    "sql-after-reject.json": "4a4370197e9ab712856c60b5d0ee6e72bd758f86b2fda0f29f764e3a27022d9e",
+    "cleanup.json": "6fc5ce340e743ee716f0f4abe255a400afc17570bbd7cfb2e2f63f6af32105b3",
+    "orders-after-admin.png": "a44976c87796ef44d05d01b51a71d835daa9afe6a211f67c518b658ba0505691",
+    "walking-ui-success.png": "1b98e1efc5d2f1ea15f4045ba13abd6d688b96099faee02cb5f1dabede9c9f4e",
+    "note-anonymous-published-detail.png": "4d65dd393d6fa152dc54e859af5b477019a8c4e14a6327781c48d3f83071c757"
+  }
+}

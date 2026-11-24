@@ -13,11 +13,11 @@
   </view>
   <view class="hotel-search"><input value="{{keyword}}" maxlength="100" placeholder="搜索酒店名称" bindinput="keywordInput" bindconfirm="search" confirm-type="search"/><button bindtap="search">查询</button><picker range="{{cities}}" value="{{cityIndex}}" bindchange="selectCity"><view>{{cities[cityIndex]}} ⌄</view></picker></view>
   <view wx:if="{{scenicId}}" class="booking-notice">{{scenicName ? '与' + scenicName + '关联的住宿' : '当前仅查看该景点的关联住宿'}}<button class="booking-secondary" bindtap="allHotels">取消景点筛选</button></view>
-  <view wx:if="{{!loading && !error}}" class="hotel-result-count">
+  <view wx:if="{{items.length || (!loading && !error)}}" class="hotel-result-count">
     <view>{{activeKeyword ? '“' + activeKeyword + '” · ' : ''}}匹配 {{total}} 家演示酒店</view>
-    <view wx:if="{{items.length}}" class="hotel-availability-count">{{hasMore ? '已加载 ' + items.length + ' 家 · ' : ''}}当前可订 {{bookableCount}} 家<text wx:if="{{unknownQuoteCount}}"> · {{unknownQuoteCount}} 家报价待确认</text></view>
+    <view wx:if="{{items.length}}" class="hotel-availability-count"><block wx:if="{{error}}">查询失败 · 保留上次结果</block><block wx:elif="{{loading}}">正在更新房量与报价…</block><block wx:else>{{hasMore ? '已加载 ' + items.length + ' 家 · ' : ''}}当前可订 {{bookableCount}} 家<text wx:if="{{unknownQuoteCount}}"> · {{unknownQuoteCount}} 家报价待确认</text></block></view>
   </view>
-  <view wx:if="{{!loading && !error && items.length && bookableCount === 0}}" class="hotel-no-rooms">
+  <view wx:if="{{items.length && bookableCount === 0}}" class="hotel-no-rooms">
     <view>{{unknownQuoteCount ? '部分酒店报价待确认，可调整日期或重新查询' : hasMore ? '已加载的酒店所选日期暂无可订房型' : '所选日期和间数暂无可订房型'}}</view>
     <view wx:if="{{suggestion}}" class="hotel-suggestion">
       <view>建议 {{suggestion.checkIn}} 入住 · {{suggestion.checkOut}} 离店</view>
@@ -26,8 +26,8 @@
     </view>
     <view wx:elif="{{suggestionNotice}}" class="hotel-suggestion-note">{{suggestionNotice}}</view>
     <view class="hotel-no-room-actions">
-      <button wx:if="{{suggestion}}" bindtap="applySuggestedStay">使用建议日期</button>
-      <button wx:elif="{{unknownQuoteCount === 0}}" bindtap="findSuggestedStay" loading="{{suggestionLoading}}" disabled="{{suggestionLoading}}">查看最早可订日期</button>
+      <button wx:if="{{suggestion}}" bindtap="applySuggestedStay" disabled="{{loading || !!error}}">使用建议日期</button>
+      <button wx:elif="{{unknownQuoteCount === 0}}" bindtap="findSuggestedStay" loading="{{suggestionLoading}}" disabled="{{loading || suggestionLoading || !!error}}">查看最早可订日期</button>
       <button bindtap="adjustDates">调整日期</button>
     </view>
   </view>
@@ -42,7 +42,7 @@
       <text class="hotel-open">查看房型与逐晚价格 ↗</text>
     </view>
   </view>
-  <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="search">重新查询</button></view>
+  <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新查询</button></view>
   <view wx:if="{{loading}}" class="state-box">正在查询所选日期的演示住宿…</view><view wx:elif="{{!items.length && !error}}" class="state-box">{{scenicId ? '暂无符合条件的关联住宿，可以取消景点筛选或调整城市和关键词' : '暂无符合条件的演示酒店，可调整城市或关键词'}}</view><view wx:elif="{{hasMore}}" class="load-more" bindtap="onReachBottom">继续查看酒店</view>
   <view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

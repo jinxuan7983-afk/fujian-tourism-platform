@@ -329,7 +329,7 @@ test('播放时间更新进度，拖动与结束回到起点', async () => {
   assert.equal(h.instance.data.playing, false)
 })
 
-test('重新取到链接和canplay均不提前宣称恢复，真实play事件后才显示成功', async () => {
+test('播放事件和原生进度都到达新地址的恢复位置后才显示成功', async () => {
   const h = audioHarness({ deferPlayEvent: true }); await flush()
   h.instance.tap({ currentTarget: { dataset: { id: '1' } } })
   const context = h.contexts[0]
@@ -342,6 +342,8 @@ test('重新取到链接和canplay均不提前宣称恢复，真实play事件后
   assert.equal(h.instance.data.notice, '正在恢复播放…')
   context.handlers.play()
   assert.equal(h.instance.data.playing, true)
+  assert.equal(h.instance.data.notice, '正在恢复播放…')
+  context.handlers.timeupdate()
   assert.equal(h.instance.data.notice, '已恢复播放')
 })
 
@@ -353,6 +355,8 @@ test('链接过期时重新取链并恢复进度，一次播放只自动恢复�
   context.handlers.error()
   await flush()
   assert.equal(h.requests.filter(url => url.includes('/spots/493/audios')).length, 2)
+  context.handlers.canplay()
+  context.handlers.timeupdate()
   assert.equal(h.instance.data.notice, '已恢复播放')
   assert.match(context.src, /media\/1/)
   assert.equal(context.playing, true)

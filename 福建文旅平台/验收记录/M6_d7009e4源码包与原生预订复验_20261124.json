@@ -1,0 +1,273 @@
+{
+  "date": "2026-11-24",
+  "sourceCommit": "d7009e4eb2a531a83d0508a2944f322a0c99d6f9",
+  "archive": {
+    "archive": "福建文旅平台_源码与开发文档_d7009e4_20261124.zip",
+    "archiveSha256": "331f1c7f352f03ad6af31596543976636eef03966768232a74dbbcd83768f8c9",
+    "archiveSizeBytes": 41357323,
+    "fileCount": 1790,
+    "fileCountByRoot": {
+      "开发文档/": 96,
+      "福建文旅平台/": 1694
+    },
+    "credentialPatternCheckedChangedFiles": 25
+  },
+  "archiveFilesVerifiedAfterRuntime": 1790,
+  "archiveRedactedHistoricalFiles": 1,
+  "build": {
+    "sourceCommit": "d7009e4eb2a531a83d0508a2944f322a0c99d6f9",
+    "archiveSha256": "331f1c7f352f03ad6af31596543976636eef03966768232a74dbbcd83768f8c9",
+    "archiveEntriesVerifiedAgainstArchiveAndExtraction": 1790,
+    "archiveChangedOrAddedEntries": 25,
+    "archiveRemovedEntries": 0,
+    "rawCrlfLaunchers": 3,
+    "runtimeJar": {
+      "path": "福建文旅平台/backend/target/tourism-0.1.0.jar",
+      "sha256": "14df9fa04971b78da97596a71559f838e909f0e27b8771f15effda445b68d6c1",
+      "sizeBytes": 33982795,
+      "compareTo": "1bc3054d901a92e1b4c6e6db6b56e14a0d2cb2cf",
+      "runtimeEntriesEqual": 171,
+      "classesBuiltForJava17": 94,
+      "changedNonRuntimeJarEntries": [],
+      "packageExit": 0,
+      "testExecution": "skipped for package"
+    },
+    "adminIndexHtmlSha256": "192657054ab34cdec6448a3ceff5c4c9338c28e5b42a5a9749be1bcfcc7e123d",
+    "nodeDefaultPassed": 527,
+    "nodeExpandedPassed": 585,
+    "nodeExpandedFiles": 36
+  },
+  "nativeTemplates": {
+    "wxml": 20,
+    "wxss": 23,
+    "exit": 0
+  },
+  "normalLaunch": {
+    "backend": "UP",
+    "admin": 200,
+    "invalidStay": 400,
+    "differentDataRoot": true,
+    "dbPort": 3307,
+    "jarSha256": "14df9fa04971b78da97596a71559f838e909f0e27b8771f15effda445b68d6c1",
+    "path": "pages/index/index",
+    "title": "山海闽行",
+    "startExit": 0,
+    "startMiniExit": 0,
+    "stopExit": 0,
+    "portsReleased": true,
+    "demoPortsReleased": true
+  },
+  "demo": {
+    "runId": "20261124T135426+0800-b9445eb9",
+    "initialOrders": 0,
+    "stopped": true,
+    "cleanupErrors": [],
+    "nativeModalInput": "Windows WeChat Developer Tools accessibility controls",
+    "realNativeModalActions": [
+      "ticket confirmation cancel",
+      "ticket confirmation confirm",
+      "demo pay confirm",
+      "ticket cancel confirm",
+      "hotel confirmation confirm",
+      "hotel cancel confirm"
+    ],
+    "modalMocksUsed": false,
+    "dateChooserInput": "SDK picker change",
+    "sqlStages": [
+      {
+        "stage": "dialog-cancel",
+        "orderTotals": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lineTotals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventoryCounts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "eventTotals": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "stage": "ticket-pending",
+        "orderTotals": [
+          1,
+          1200,
+          1,
+          0,
+          0
+        ],
+        "lineTotals": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "inventoryCounts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "eventTotals": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "stage": "ticket-paid",
+        "orderTotals": [
+          1,
+          1200,
+          0,
+          1,
+          0
+        ],
+        "lineTotals": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "inventoryCounts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "eventTotals": [
+          2,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "ticket-cancelled",
+        "orderTotals": [
+          1,
+          1200,
+          0,
+          0,
+          1
+        ],
+        "lineTotals": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "inventoryCounts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "eventTotals": [
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "hotel-pending",
+        "orderTotals": [
+          2,
+          6000,
+          1,
+          0,
+          1
+        ],
+        "lineTotals": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "inventoryCounts": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "eventTotals": [
+          4,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "hotel-cancelled",
+        "orderTotals": [
+          2,
+          6000,
+          0,
+          0,
+          2
+        ],
+        "lineTotals": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "inventoryCounts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "eventTotals": [
+          5,
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "visibleCancelledOrders": 2
+  },
+  "scope": {
+    "isolatedSyntheticIdentity": true,
+    "realFinancialTransaction": false,
+    "independentFirstTimeParticipant": false,
+    "physicalDevice": false,
+    "completeTc44": false
+  },
+  "evidenceSha256": {
+    "build-verification.json": "9118c207acc873228ea2ed3517a269d387cb9211302fee8638848b8a6c2a736a",
+    "independent-native-verification/independent-native-verification.json": "16dc85cfdf3c2997462ae17fd3ed9d6a08c278ce503940e369f4ddc9ef4bc68e",
+    "mini-flow.json": "a063f9bddb4d8dc294d2a07425358ca72925a1881ed5f00a490a047fa45cadad",
+    "normal-health.json": "d32823cb34589192895dc151a69c2329e869f96b6e9d65b2adadab0eabb83c04",
+    "normal-miniprogram.json": "e0b66f58cc78f3b05871c58ad1df1918172e02bea6a9b682dd71216e9695bc09",
+    "normal-shutdown.json": "e6e46168cbb76238d3c1bbd5789ffa70c75215605d43485dc793af84526923fa",
+    "01-ticket-confirm-native.png": "5e28f48c67d1dd1500e2a04d80ff10f15950b56f7d01c21cec4b01d190fc08a7",
+    "05-ticket-pay-native.png": "5ef5f87380c1acd9fda04f14f2d7b5ba315d7a0cf3db671adb999fb37e94a49e",
+    "08-hotel-confirm-native.png": "a78f40466c0a2e493b4aa1a1479cdd6720134ac8a5935da4a8cac6d74d28c5ae",
+    "11-both-orders-cancelled.png": "e1d3a8c53112d07f3c8abb4cf8f8745d8e03ffa8cd59bbfe9272f692501dee82",
+    "dialog-cancel.json": "fb9ab190db1b6226b56ccc1fd243a03e2420649d85cff609b85a2c81cc0508b0",
+    "ticket-pending.json": "55878e3ab4bff9dc184dbd60a615a993afd45a5ce366ffaab2754649659c9594",
+    "ticket-paid.json": "cf80e796122e3505beaf4875c2d85125a6089edae32f3876198e8957ebc841b5",
+    "ticket-cancelled.json": "aa2b51f2a60cc72a4302f1c644a03ea2299f914095c31864663aed30e59c74f2",
+    "hotel-pending.json": "a75b3f4017fdd4ebc3286cae05efaa4f127dba0740f6611e08be2f9c53f9f3c9",
+    "hotel-cancelled.json": "a29aac0add57e56e7223b065ec2a2b80f228284421fb540b22bb4eccd1deb00f"
+  }
+}

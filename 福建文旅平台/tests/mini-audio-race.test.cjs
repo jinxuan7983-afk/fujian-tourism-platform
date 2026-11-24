@@ -138,7 +138,7 @@ test('隐藏页面时仍在换链，旧响应和迟到回调不能重新开启�
   assert.deepEqual(state(h.component), hidden)
 })
 
-test('当前实例仍可恢复一次，等待真实播放事件并保留进度', async () => {
+test('旧进度和早到的播放事件不能在新源到达目标前宣布恢复', async () => {
   const h = await harness(), current = h.start('a')
   current.currentTime = 23; current.handlers.TimeUpdate(); h.respond(async () => tracks('fresh'))
   current.handlers.Error(); await flush()
@@ -148,10 +148,37 @@ test('当前实例仍可恢复一次，等待真实播放事件并保留进度',
   assert.equal(h.component.data.notice, '正在恢复播放…')
   current.handlers.Canplay(); assert.equal(current.seeks.at(-1), 23)
   assert.equal(h.component.data.notice, '正在恢复播放…')
-  current.handlers.Play(); assert.equal(h.component.data.notice, '已恢复播放')
+  current.handlers.Play()
+  assert.equal(h.component.data.notice, '正在恢复播放…')
+  current.currentTime = 0
+  current.handlers.Seeked(); current.handlers.TimeUpdate()
+  assert.equal(h.component.data.notice, '正在恢复播放…')
+  assert.equal(h.component.data.currentTime, 23)
+  current.currentTime = 24; current.handlers.TimeUpdate()
+  assert.equal(h.component.data.notice, '已恢复播放')
+  assert.equal(h.component.data.currentTime, 24)
   current.handlers.Error(); await flush()
   assert.equal(h.requests.length, 2)
   assert.match(h.component.data.notice, /手动重试/)
+})
+
+test('暂停期间到达恢复位置，等原生再次播放后才提示恢复', async () => {
+  const h = await harness(longTracks()), current = h.start('a')
+  current.currentTime = 615; current.handlers.TimeUpdate()
+  h.respond(async () => longTracks('fresh'))
+  current.handlers.Error(); await flush()
+  current.currentTime = 0
+  current.handlers.Canplay(); current.handlers.Play()
+  h.component.toggle()
+  current.handlers.Pause()
+  current.currentTime = 615; current.handlers.Seeked()
+  assert.equal(h.component.data.notice, '正在恢复播放…')
+  h.component.toggle()
+  assert.equal(h.component.data.notice, '正在恢复播放…')
+  assert.equal(h.component.data.playing, false)
+  current.handlers.Play()
+  assert.equal(h.component.data.notice, '已恢复播放')
+  assert.equal(h.component.data.playing, true)
 })
 
 for (const result of ['removed', 'not-found']) test(`当前讲解${result}时释放实例并结束恢复等待`, async () => {
@@ -204,6 +231,9 @@ test('长音频取新链接失败后，手动重试重新查询链接并保留61
   assert.equal(h.component.data.notice, '正在恢复播放…')
   current.handlers.Canplay()
   assert.equal(current.seeks.at(-1), 615)
+  current.currentTime = 615
+  current.handlers.Seeked()
+  assert.equal(h.component.data.notice, '正在恢复播放…')
   current.handlers.Play()
   assert.equal(h.component.data.notice, '已恢复播放')
 })

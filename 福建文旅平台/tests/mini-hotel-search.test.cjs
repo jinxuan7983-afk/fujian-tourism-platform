@@ -97,6 +97,7 @@ test('无可订提示提供返到日期控件的入口，不发起新查询', ()
   assert.match(wxml, /items\.length && bookableCount === 0}}" class="hotel-no-rooms"/)
   assert.match(wxml, /wx:elif="{{unknownQuoteCount === 0}}" bindtap="findSuggestedStay"/)
   assert.match(wxml, /<button bindtap="adjustDates">调整日期<\/button>/)
+  assert.match(wxml, /bindtap="retry">重新查询/)
 })
 
 test('主动查询后展示同筛选条件的建议，点应用才换日期并复查报价', async () => {
@@ -339,6 +340,81 @@ test('翻页保留已提交关键词，失败重试不混入未提交的新筛�
   page.onReachBottom(); assert.match(pending[2].url, /page=2.*keyword=%E6%B5%B7/)
   pending[2].resolve(response([card('22')], 3)); await tick()
   assert.equal(page.data.items.length, 2); assert.equal(page.data.activeKeyword, '海')
+})
+
+test('从酒店详情返回时保留查询草稿、筛选与已加载页，原位更新同一条件的报价', async () => {
+  const { page, pending, navigation, scrolls } = setup()
+  page.onLoad({ ...selection, keyword: '山海', city: '福州', scenicId: '7' })
+  pending[0].resolve(response([card('21')], 3))
+  pending[1].resolve({ id: '7', name: '演示景点' })
+  await tick()
+  const next = page.onReachBottom()
+  pending[2].resolve(response([card('22')], 3))
+  await next
+
+  page.keywordInput({ detail: { value: '没点查询' } })
+  page.open({ currentTarget: { dataset: { id: '22' } } })
+  assert.match(navigation[0], /^\/pages\/hotel\/detail\?id=22&/)
+  page.onHide()
+  const refreshing = page.onShow()
+  assert.equal(page.data.keyword, '没点查询')
+  assert.equal(page.data.activeKeyword, '山海')
+  assert.equal(page.data.page, 2)
+  assert.equal(page.data.items[1].id, '22')
+  assert.equal(page.data.loading, true)
+  assert.equal(pending[3].url, pending[0].url)
+  pending[3].resolve(response([card('21', { amountCents: 10500 })], 3))
+  await tick()
+  assert.equal(page.data.items[0].quoteView.amountText, '¥96.00')
+  assert.equal(pending[4].url, pending[2].url)
+  pending[4].resolve(response([card('22', { status: 'UNAVAILABLE' })], 3))
+  await refreshing
+
+  assert.equal(page.data.items[0].quoteView.amountText, '¥105.00')
+  assert.equal(page.data.items[1].quoteView.status, 'UNAVAILABLE')
+  assert.equal(page.data.page, 2)
+  assert.equal(page.data.hasMore, true)
+  assert.equal(page.data.bookableCount, 1)
+  assert.equal(scrolls.length, 0)
+  const search = page.search()
+  assert.equal(page.data.activeKeyword, '没点查询')
+  assert.match(pending[5].url, /page=1&size=10&keyword=%E6%B2%A1%E7%82%B9%E6%9F%A5%E8%AF%A2&/)
+  pending[5].resolve(response([]))
+  await search
+})
+
+test('返回刷价失败仍保留原列表，重试请求不能覆盖随后提交的查询', async () => {
+  const { page, pending } = setup()
+  page.onLoad({ ...selection, keyword: '原关键词' })
+  pending[0].resolve(response([card('21')], 2))
+  await tick()
+  const next = page.onReachBottom()
+  pending[1].resolve(response([card('22')], 2))
+  await next
+  page.keywordInput({ detail: { value: '新关键词' } })
+  page.onHide()
+  const refresh = page.onShow()
+  pending[2].resolve(response([card('23')], 2))
+  await tick()
+  pending[3].reject(new Error('网络中断'))
+  await refresh
+  assert.equal(page.data.error, '网络中断')
+  assert.equal(page.data.items[0].id, '21')
+  assert.equal(page.data.items[1].id, '22')
+  assert.equal(page.data.page, 2)
+
+  const retry = page.retry()
+  assert.equal(pending[4].url, pending[0].url)
+  const search = page.search()
+  pending[5].resolve(response([card('31')]))
+  await search
+  pending[4].resolve(response([card('23')], 2))
+  await retry
+  assert.equal(pending.length, 6)
+  assert.equal(page.data.activeKeyword, '新关键词')
+  assert.equal(page.data.items[0].id, '31')
+  assert.equal(page.data.page, 1)
+  assert.equal(page.data.error, '')
 })
 
 test('列表和详情拒绝同日离店或超过14晚的事件，保留有效日期与报价', async () => {

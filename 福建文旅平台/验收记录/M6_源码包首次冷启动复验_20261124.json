@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-24",
+  "sourceCommit": "d7009e4eb2a531a83d0508a2944f322a0c99d6f9",
+  "archiveSha256": "331f1c7f352f03ad6af31596543976636eef03966768232a74dbbcd83768f8c9",
+  "archiveEntriesVerifiedAfterRuntime": 1790,
+  "absentBeforeStart": [
+    "backend/target",
+    "admin/node_modules",
+    "tests/node_modules",
+    ".local"
+  ],
+  "launch": {
+    "startExit": 0,
+    "startMiniExit": 0,
+    "startProjectNoBrowser": true,
+    "stopExit": 0,
+    "portsReleased": true,
+    "system3306Same": true,
+    "backend": "UP",
+    "admin": 200,
+    "invalidStay": 400,
+    "publicScenicTotal": 0,
+    "independentDataRoot": true,
+    "mysqlPort": 3307,
+    "installedAdminDeps": true,
+    "hasFreshJar": true
+  },
+  "firstMavenVerify": {
+    "tests": 158,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 147,
+    "passed": 11
+  },
+  "databaseMigration": {
+    "applied": 10,
+    "schemaVersion": 10
+  },
+  "sameRuntimeJarEntriesAsVerifiedArchive": 171,
+  "simulator": {
+    "path": "pages/index/index",
+    "title": "山海闽行",
+    "emptyEvidence": "暂时没有符合条件的景点重置全部筛选"
+  },
+  "reuseBackupVerifiedReadOnly": {
+    "date": "2026-11-23",
+    "tables": 27,
+    "contacts": 0
+  },
+  "evidenceSha256": {
+    "before-start.json": "bb343893259c5482234b506bef9cf5add1db62570f18c4f18ac91a9384112a96",
+    "ports-before.json": "ce7c02aa3a7a710939541f3c9a0604bb0ae6a57ef4ac6b85b152e234f0838f58",
+    "launch.out.log": "1391e18c8c0deb25467fa14bf7702ac156c0a82d9233c188d0a29ddfebf61b50",
+    "launch.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "runtime.json": "130885928bed4aecd30ed14a269f515a2ce0116c904d517428f528e67543eb76",
+    "launcher-miniprogram.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "launcher-miniprogram.out.log": "69388a925f8017154b19af5844297de137dfda8236690d25e8f9bd924d900a9a",
+    "sim-home.json": "e37a5b95009d213a3a99c8e956c069eced04f46698539fa38dd67046980da3bb",
+    "shutdown.json": "4bf20e0025fb385d4de4a17f3269d6d001080ece01c2b1d09054a19bc6bb8557",
+    "stop.out.log": "69da42b4a6e8c66627f85b277a1df17007c0282d74bc4925076d3758e6abf71a"
+  }
+}

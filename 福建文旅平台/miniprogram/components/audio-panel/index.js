@@ -1,4 +1,5 @@
 const api = require('../../utils/api')
+const RESUMING_NOTICE = '正在恢复播放…'
 
 function clock(seconds) {
   const value = Math.max(0, Math.round(Number(seconds) || 0))
@@ -61,7 +62,11 @@ Component({
         return
       }
       if (this.data.playing) { this._context.pause(); this.setData({ playing: false }) }
-      else { this._context.play(); this.setData({ playing: true, notice: '' }) }
+      else {
+        const resuming = this.data.notice === RESUMING_NOTICE
+        this._context.play()
+        if (!resuming) this.setData({ playing: true, notice: '' })
+      }
     },
     play(id) {
       const audio = this.data.audios.find(item => String(item.id) === String(id))
@@ -81,6 +86,7 @@ Component({
         return
       }
       this._context = context
+      let nativePlaying = false
       const active = () => this._alive && this._context === context
       const settled = () => {
         if (this._resumePosition === null) return true
@@ -91,6 +97,16 @@ Component({
         this._resumePosition = null
         this._resumeSeekIssued = false
         return true
+      }
+      const confirmRecovery = () => {
+        if (nativePlaying && this.data.playing && this._resumePosition === null && this.data.notice === RESUMING_NOTICE) {
+          this.setData({ notice: '已恢复播放' })
+        }
+      }
+      const pausePlayback = () => {
+        if (!active()) return
+        nativePlaying = false
+        this.setData({ playing: false })
       }
       context.autoplay = false
       context.obeyMuteSwitch = false
@@ -103,15 +119,15 @@ Component({
         if (this._resumeSeekIssued) this._resumeSeekIssuedAt = Date.now()
         if (position > 0 || this._resumeSeekIssued) context.seek(position)
       })
-      if (context.onSeeked) context.onSeeked(() => { if (active()) settled() })
+      if (context.onSeeked) context.onSeeked(() => { if (active() && settled()) confirmRecovery() })
       context.onPlay(() => {
-        if (!active()) return
-        const change = { playing: true }
-        if (this.data.notice === '正在恢复播放…') change.notice = '已恢复播放'
-        this.setData(change)
+        if (!active() || this.data.recovering || this._retryNeeded) return
+        nativePlaying = true
+        this.setData({ playing: true })
+        confirmRecovery()
       })
-      context.onPause(() => { if (active()) this.setData({ playing: false }) })
-      context.onStop(() => { if (active()) this.setData({ playing: false }) })
+      context.onPause(pausePlayback)
+      context.onStop(pausePlayback)
       context.onTimeUpdate(() => {
         if (!active()) return
         // canplay只表示可加载，seek仍异步；真正到达目标前不能被旧0秒事件覆盖。
@@ -120,6 +136,7 @@ Component({
         this._position = current
         const duration = this.data.duration || Math.round(context.duration || audio.durationSeconds || 0)
         this.setData({ currentTime: current, duration, timeText: clock(current), durationText: clock(duration), percent: duration ? Math.min(100, Math.round(current / duration * 100)) : 0 })
+        confirmRecovery()
       })
       context.onEnded(() => {
         if (!active()) return
@@ -128,10 +145,12 @@ Component({
         if (this.data.recovering || this._retryNeeded || this._awaitingFreshCanplay ||
           (this._resumePosition !== null && this._resumePosition < duration &&
             (Number(context.currentTime) < duration - 0.25 || !settled()))) return
+        nativePlaying = false
         this._position = 0; this._resumePosition = null; this._resumeSeekIssued = false
-        this.setData({ playing: false, currentTime: 0, percent: 0, timeText: '0:00' })
+        const notice = this.data.notice === RESUMING_NOTICE ? '' : this.data.notice
+        this.setData({ playing: false, currentTime: 0, percent: 0, timeText: '0:00', notice })
       })
-      context.onError(() => { this.recover(audio, context) })
+      context.onError(() => { if (active()) { nativePlaying = false; this.recover(audio, context) } })
       this.setData({ currentId: audio.id, playing: false, recovering: false, duration: audio.durationSeconds || 0, durationText: clock(audio.durationSeconds), currentTime: 0, timeText: '0:00', percent: 0, notice: '' })
       context.src = audio.url
       context.play()
@@ -155,15 +174,15 @@ Component({
         const fresh = (audios || []).find(item => String(item.id) === String(audio.id))
         if (!fresh) { this.stopUnavailable(audios); return }
         const url = api.media(fresh.url)
+        this.setData({ recovering: false, notice: RESUMING_NOTICE, audios: this.data.audios.map(item => String(item.id) === String(audio.id) ? Object.assign({}, item, { url }) : item) })
         context.src = url
-        this.setData({ notice: '正在恢复播放…', audios: this.data.audios.map(item => String(item.id) === String(audio.id) ? Object.assign({}, item, { url }) : item) })
-        context.play()
+        if (!this._retryNeeded) context.play()
       } catch (error) {
         if (!active()) return
         if (error.code === 'NOT_FOUND') { this.stopUnavailable([]); return }
         this._retryNeeded = true
         this.setData({ recovering: false, notice: '音频暂时无法播放，请稍后重试' })
-      } finally { if (active()) this.setData({ recovering: false }) }
+      }
     },
     stopUnavailable(available) {
       this.release()

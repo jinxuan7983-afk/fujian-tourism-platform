@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-24",
+  "runId": "20261124T213028+0800-f971b01d",
+  "componentSha256": "9cbe43c7e05952a0a021443310b47cc4ee73f3b25899de3ef5438e38211d0491",
+  "focusedPassed": 61,
+  "cleanClientPassed": 586,
+  "audioSeconds": 1200,
+  "audioSha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739",
+  "observedPendingSamples": 4,
+  "timeBeforeRecovery": 600.2213333333333,
+  "intendedPosition": 601,
+  "noticeConfirmedAt": 601.04,
+  "samePlayerAdvancedTo": 603.112,
+  "requests": [
+    [
+      "audioList",
+      200
+    ],
+    [
+      "media",
+      200
+    ],
+    [
+      "media",
+      401
+    ],
+    [
+      "audioList",
+      200
+    ],
+    [
+      "media",
+      200
+    ]
+  ],
+  "expiredCode": "MEDIA_LINK_EXPIRED",
+  "sessionStillUsable": true,
+  "isolationStopped": true,
+  "verificationMode": "Desktop simulator, controlled replacement by an expired link, real audio player, real backend response",
+  "strictNaturalUncachedRangeVerified": false,
+  "phoneBackgroundVerified": false,
+  "evidenceSha256": {
+    "resume-result.json": "658e52ccd688bdc4b0fb30fda299e937e8046e90a11fa9b0f2837204a8e5b33b",
+    "01-before-recovery.png": "55c94c34784a78b45dd2331976ab10ac1e1a3af2178918b453cb91eaeb391a9b",
+    "02-recovered.png": "ae502c1762f851eca417ff08fac1a7216ad14a4eaae3e5010366af6316c43682",
+    "client-clean.log": "9c9c032c9427b0a7eb0704fca2bf33c88120e6a1620d7e29ef4e230a139d1fdc",
+    "cleanup.json": "4af1e6d10c1a26cf27367979c91b2c4871a407270dce8c84cb86dc18633abfc5",
+    "tomcat/access_log.2026-11-24.log": "a6850233b53f6595b80534f9b60b95ee52750dff22af1646231155083c0eb8ea"
+  }
+}

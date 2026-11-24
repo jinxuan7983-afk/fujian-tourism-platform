@@ -2,20 +2,36 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
-function harness() {
+function harness(previous) {
   let definition, currentTime = Date.parse('2026-10-19T10:00:00+08:00'), resolveConfirm
   let responder = async () => structuredClone(order), identity = { profile: { id: '7' } }, confirmations = 0
-  const calls = [], intervals = new Set(), scrolls = [], logins = []
+  const calls = [], intervals = new Set(), scrolls = [], logins = [], navigation = []
   const order = { orderNo: 'T' + '1'.repeat(32), status: 'PENDING_PAYMENT', expiresAt: '2026-10-19T10:00:01+08:00', allowedActions: { demoPay: true, cancel: true }, contactPhone: '13800001234', amountText: '¥12.00' }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/orders/detail.js'), 'utf8'), {
     Page: value => { definition = value },
+    getCurrentPages: () => previous ? [previous, page] : [page],
     require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) }, serverNow: () => currentTime }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) logins.push(target); return Boolean(identity) } }, '../../utils/booking': { order: value => value, actionPrompt: () => ({}), confirm: () => { confirmations++; return new Promise(resolve => { resolveConfirm = resolve }) } } })[name],
-    wx: { pageScrollTo: value => scrolls.push(value) }, setInterval: fn => { intervals.add(fn); return fn }, clearInterval: fn => intervals.delete(fn), console
+    wx: { pageScrollTo: value => scrolls.push(value), navigateTo: value => navigation.push({ ...value }), navigateBack: value => navigation.push({ ...value }) }, setInterval: fn => { intervals.add(fn); return fn }, clearInterval: fn => intervals.delete(fn), console
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value) } }
   page.onLoad({ orderNo: order.orderNo }); page._visible = true
-  return { page, order, calls, intervals, scrolls, logins, time: value => { currentTime = value }, respond: fn => { responder = fn }, identity: value => { identity = value }, accept: () => resolveConfirm(true), confirmations: () => confirmations }
+  return { page, order, calls, intervals, scrolls, logins, navigation, time: value => { currentTime = value }, respond: fn => { responder = fn }, identity: value => { identity = value }, accept: () => resolveConfirm(true), confirmations: () => confirmations }
 }
+
+test('从订单列表点进来的详情关闭原页，其余来源继续可以打开全部订单', () => {
+  const opened = { route: 'pages/orders/index', _openedOrder: 'T' + '1'.repeat(32) }
+  const h = harness(opened)
+  assert.equal(h.page.data.returnToList, true)
+  h.page.allOrders()
+  assert.deepEqual(h.navigation, [{ delta: 1 }])
+
+  for (const previous of [undefined, { route: 'pages/hotel/booking' }, { ...opened, _openedOrder: 'H' + '2'.repeat(32) }]) {
+    const direct = harness(previous)
+    assert.equal(direct.page.data.returnToList, false)
+    direct.page.allOrders()
+    assert.deepEqual(direct.navigation, [{ url: '/pages/orders/index' }])
+  }
+})
 
 test('游客直接打开详情后可自主登录，返回并重显也没有第二次跳转', async () => {
   const h = harness()

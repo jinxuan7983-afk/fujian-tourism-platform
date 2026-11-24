@@ -3,15 +3,25 @@ const behavior = require('../../utils/behavior')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const searchReturn = require('../../utils/spot-search-return')
+const { splitPhotoCredit } = require('../../utils/spot-photo-credit')
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list?scenicId=' + this._id }) },
   showAudio() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-audio', duration: 250 }) },
+  togglePhotoCredit() { this.setData({ photoCreditOpen: !this.data.photoCreditOpen }) },
+  copyPhotoCredit(event) {
+    const credit = this.data.photoCredit
+    const link = event.currentTarget.dataset.link === 'license' ? credit?.licenseUrl : credit?.sourceUrl
+    if (link) wx.setClipboardData({
+      data: link,
+      fail: () => wx.showToast({ title: '复制失败，请再试一次', icon: 'none' })
+    })
+  },
   showTickets() {
     if (!this.data.spot) return
     wx.pageScrollTo({ selector: '#spot-tickets', duration: 250 })
     if (this.data.ticketStatus === 'error') this.loadTickets()
   },
-  data: { spot: null, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false, returnLabel: '浏览首页', searchReturnLabel: '' },
+  data: { spot: null, description: '', photoCredit: null, photoCreditOpen: false, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false, favoriteStatus: 'ready', favoriteNotice: '', returnLabel: '浏览首页', searchReturnLabel: '' },
   onLoad(options) {
     const pages = getCurrentPages()
     const previous = pages[pages.length - 2]
@@ -31,19 +41,42 @@ Page({
     this._eventId = behavior.uuid()
     this._detailSequence = 0
     this._ticketSequence = 0
-    this.load()
+    this._favoriteSequence = 0
+    this._visible = true
+    return this.load()
   },
-  onUnload() { ++this._detailSequence; ++this._ticketSequence },
+  onShow() {
+    const returning = !this._visible
+    this._visible = true
+    const token = this.syncFavoriteViewer()
+    if (this._favoriteLoginPending && token) this._resumeFavorite = true
+    this._favoriteLoginPending = false
+    if (returning) return this.refreshFavorite()
+  },
+  onHide() { this._visible = false; ++this._favoriteSequence },
+  onUnload() {
+    this.onHide()
+    ++this._detailSequence
+    ++this._ticketSequence
+    this._favoriteWrite = null
+  },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   async load() {
     if (!this._id || !/^\d+$/.test(this._id)) { this.setData({ loading: false, error: '景点编号不正确', unavailable: true }); return }
     const current = ++this._detailSequence
     ++this._ticketSequence
+    ++this._favoriteSequence
+    const token = this.syncFavoriteViewer(), writing = this._favoriteWrite
     this.setData({ loading: true, error: '', requestId: '', unavailable: false, tickets: [], ticketStatus: 'loading', ticketError: '' })
     try {
       const item = api.spot(await api.request(`/spots/${this._id}`))
       if (current !== this._detailSequence) return
-      this.setData({ spot: item, loading: false, coverFailed: false })
+      const viewer = this.syncFavoriteViewer()
+      const favoriteFresh = viewer === token && !writing && typeof item.favorite === 'boolean'
+      item.favorite = favoriteFresh ? Boolean(viewer && item.favorite) : Boolean(this.data.spot?.favorite)
+      this.setData({ spot: item, ...splitPhotoCredit(item.description), loading: false, coverFailed: false })
+      if (favoriteFresh) this.applyFavorite(item.favorite)
+      else if (viewer) this.refreshFavorite()
       wx.setNavigationBarTitle({ title: item.name })
       behavior.recordPage(this, 'SPOT', this._id)
       await this.loadTickets()
@@ -90,17 +123,72 @@ Page({
     if (!spot || !wx.openLocation) { wx.showToast({ title: '当前微信版本不支持地图导航', icon: 'none' }); return }
     wx.openLocation({ latitude: Number(spot.latitude), longitude: Number(spot.longitude), name: spot.name, address: spot.address || spot.city, scale: 16 })
   },
+  syncFavoriteViewer() {
+    const token = session.get()?.token || null
+    if (token === this._favoriteToken) return token
+    this._favoriteToken = token
+    ++this._favoriteSequence
+    this._favoriteWrite = null
+    this._resumeFavorite = false
+    const patch = { favoriteBusy: false, favoriteStatus: token ? 'checking' : 'ready', favoriteNotice: '' }
+    if (this.data.spot) patch['spot.favorite'] = false
+    this.setData(patch)
+    return token
+  },
+  applyFavorite(favorite) {
+    if (favorite) this._resumeFavorite = false
+    this.setData({
+      'spot.favorite': favorite,
+      favoriteStatus: 'ready',
+      favoriteNotice: this._resumeFavorite ? '登录成功，点「收藏景点」完成收藏。' : ''
+    })
+  },
+  async refreshFavorite() {
+    if (!this._visible || !this.data.spot || this.data.loading) return
+    const token = this.syncFavoriteViewer()
+    if (!token || this._favoriteWrite) return
+    const current = ++this._favoriteSequence
+    this.setData({ favoriteStatus: 'checking', favoriteNotice: '' })
+    let item
+    try { item = await api.request(`/spots/${this._id}`) } catch (_) {}
+    if (!this._visible || current !== this._favoriteSequence) return
+    if (this.syncFavoriteViewer() !== token) return this.refreshFavorite()
+    if (typeof item?.favorite === 'boolean') this.applyFavorite(item.favorite)
+    else this.setData({ favoriteStatus: 'error', favoriteNotice: '暂时无法确认收藏状态，请重试。' })
+  },
   async toggleFavorite() {
-    if (!this.data.spot || this.data.favoriteBusy) return
-    if (!session.get()) { loginFlow.open('/pages/spot/detail?id=' + this._id); return }
+    if (!this._visible || !this.data.spot || this.data.loading) return
+    const previous = this._favoriteToken, token = this.syncFavoriteViewer()
+    if (!token) {
+      if (this._favoriteLoginPending) return
+      this._favoriteLoginPending = true
+      loginFlow.open('/pages/spot/detail?id=' + this._id, () => {
+        this._favoriteLoginPending = false
+        if (this._visible) wx.showToast({ title: '暂时无法打开登录页，请重试', icon: 'none' })
+      })
+      return
+    }
+    if (previous !== token || this.data.favoriteStatus === 'error') return this.refreshFavorite()
+    if (this._favoriteWrite || this.data.favoriteStatus !== 'ready') return
     const favorite = !this.data.spot.favorite
+    const write = {}
+    this._favoriteWrite = write
     this.setData({ favoriteBusy: true })
+    let state, failure
     try {
-      const state = await api.request(`/me/favorites/${this._id}`, { method: 'PUT', data: { favorite } })
-      this.setData({ 'spot.favorite': state.favorite })
-      wx.showToast({ title: state.favorite ? '已收藏' : '已取消收藏', icon: 'none' })
-    } catch (error) { wx.showToast({ title: error.message, icon: 'none' }) }
-    finally { this.setData({ favoriteBusy: false }) }
+      state = await api.request(`/me/favorites/${this._id}`, { method: 'PUT', data: { favorite } })
+    } catch (error) { failure = error }
+    if (this._favoriteWrite !== write) return
+    this._favoriteWrite = null
+    if (this.syncFavoriteViewer() !== token) return this.refreshFavorite()
+    this.setData({ favoriteBusy: false })
+    if (this.data.spot && typeof state?.favorite === 'boolean') {
+      this._resumeFavorite = false
+      this.applyFavorite(state.favorite)
+      if (this._visible) wx.showToast({ title: state.favorite ? '已收藏' : '已取消收藏', icon: 'none' })
+    } else {
+      this.setData({ favoriteStatus: 'error', favoriteNotice: failure?.message || '暂时无法确认收藏状态，请重试。' })
+    }
   },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },
   coverError() { this.setData({ coverFailed: true }) },

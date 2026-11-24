@@ -68,6 +68,85 @@ test('清除筛选会重置订单类型、状态及分页，并重新读取全�
   assert.equal(h.page.data.items.length, 1)
   assert.deepEqual(h.calls, [['/me/orders?page=1&size=10&type=&status=']])
 })
+
+test('从详情返回保留住宿和状态筛选，原子刷新已经加载的两页', async () => {
+  const h = harness()
+  const rows = Array.from({ length: 13 }, (_, index) => ({ ...h.row, orderNo: 'H' + String(index + 1).padStart(32, '0'), orderType: 'HOTEL', status: 'CONFIRMED' }))
+  const selected = rows[10]
+  h.page.setData({ type: 'HOTEL', status: 'CONFIRMED', statusIndex: 2, items: rows, page: 2, hasMore: false })
+  const event = { currentTarget: { dataset: { number: selected.orderNo } } }
+  h.page.open(event)
+  h.page.open(event)
+  assert.equal(h.navigation.length, 1)
+  assert.equal(h.navigation[0].url, '/pages/orders/detail?orderNo=' + selected.orderNo)
+  assert.equal(h.page._openedOrder, selected.orderNo)
+  h.page.onHide()
+  assert.equal(h.page.data.items, rows)
+
+  const activeRows = rows.filter(row => row.orderNo !== selected.orderNo)
+  let finishSecond
+  let startSecond
+  const secondPage = new Promise(resolve => { startSecond = resolve })
+  h.respond(url => {
+    if (url.includes('page=1')) return { items: activeRows.slice(0, 10), total: activeRows.length }
+    return new Promise(resolve => { finishSecond = resolve; startSecond() })
+  })
+  const refresh = h.page.onShow()
+  await secondPage
+  assert.equal(h.page.data.items, rows)
+  finishSecond({ items: activeRows.slice(10), total: activeRows.length })
+  await refresh
+
+  assert.deepEqual(h.calls.map(([url]) => url), [1, 2].map(page => `/me/orders?page=${page}&size=10&type=HOTEL&status=CONFIRMED`))
+  assert.equal(h.page.data.items.length, 12)
+  assert.equal(h.page.data.items.some(row => row.orderNo === selected.orderNo), false)
+  assert.equal(h.page.data.statusIndex, 2)
+  assert.equal(h.page.data.page, 2)
+  assert.equal(h.page.data.hasMore, false)
+  assert.equal(h.page._openedOrder, null)
+})
+
+test('从详情返回时切换账号，先清除旧订单再查询新账号的第一页', async () => {
+  const h = harness()
+  h.page.setData({ type: 'TICKET', page: 2, hasMore: true })
+  h.page.open(h.event(''))
+  h.page.onHide()
+  h.identity({ profile: { id: '8' } })
+  let finish
+  h.respond(() => new Promise(resolve => { finish = resolve }))
+  const refresh = h.page.onShow()
+  assert.equal(h.page.data.items.length, 0)
+  assert.equal(h.page.data.page, 1)
+  assert.equal(h.page.data.hasMore, false)
+  assert.deepEqual(h.calls.map(([url]) => url), ['/me/orders?page=1&size=10&type=TICKET&status='])
+  finish({ items: [], total: 0 })
+  await refresh
+  assert.equal(h.page.data.items.length, 0)
+})
+
+test('详情返回刷新中断时保留原列表，重试仍刷新到原页数', async () => {
+  const h = harness()
+  const rows = Array.from({ length: 11 }, (_, index) => ({ ...h.row, orderNo: 'T' + String(index + 1).padStart(32, '0') }))
+  h.page.setData({ items: rows, page: 2 })
+  h.page.open({ currentTarget: { dataset: { number: rows[10].orderNo } } })
+  h.page.onHide()
+  let pageTwoUnavailable = true
+  h.respond(url => {
+    if (url.includes('page=1')) return { items: rows.slice(0, 10), total: rows.length }
+    if (pageTwoUnavailable) throw new Error('请求超时')
+    return { items: rows.slice(10), total: rows.length }
+  })
+  await h.page.onShow()
+  assert.equal(h.page.data.error, '请求超时')
+  assert.equal(h.page.data.items, rows)
+  assert.equal(h.page.data.page, 2)
+  pageTwoUnavailable = false
+  await h.page.retry()
+  assert.equal(h.calls.length, 4)
+  assert.equal(h.page.data.items.length, rows.length)
+  assert.equal(h.page.data.page, 2)
+  assert.equal(h.page.data.error, '')
+})
 test('列表不允许服务端已禁止的动作或任意伪造动作', async () => { const h = harness(); h.page.data.items[0].allowedActions = { demoPay: false, cancel: false }; await h.page.act(h.event('demo-pay')); await h.page.act(h.event('cancel')); await h.page.act(h.event('complete')); assert.equal(h.calls.length, 0); assert.equal(h.confirmations(), 0) })
 test('取消系统确认不请求服务端，也不乐观修改列表状态', async () => { const h = harness(); h.confirm(async () => false); await h.page.act(h.event('cancel')); assert.equal(h.calls.length, 0); assert.equal(h.page.data.items[0].status, 'PENDING_PAYMENT') })
 test('列表重复点击只确认及提交一次，支付后按真实查询刷新', async () => { const h = harness(); let finish; h.confirm(() => new Promise(resolve => { finish = resolve })); const first = h.page.act(h.event('demo-pay')); await h.page.act(h.event('demo-pay')); assert.equal(h.confirmations(), 1); finish(true); await first; assert.equal(h.calls.filter(c => c[1]?.method === 'POST').length, 1); assert.match(h.calls[0][0], /\/demo-pay$/); assert.equal(h.page.data.items[0].status, 'CONFIRMED'); assert.equal(h.page.data.actingOrderNo, ''); assert.equal(h.navigation.length, 0) })
