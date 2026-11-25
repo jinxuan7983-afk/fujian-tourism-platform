@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-25",
+  "runId": "20261125T223058+0800-d294e5b6",
+  "verificationPlatform": "Windows WeChat DevTools native audio runtime",
+  "baseLibrary": "3.17.6",
+  "source": {
+    "testedAudioComponentCommit": "9fb1be671efe8e7a8b211d7717c133c39199930f",
+    "audioComponentSha256": "ace86d650ba289ec2963828a926a1a0ccfd16adacccb6d7f183c841c75b8b422",
+    "archiveSourceCommit": "d7009e4eb2a531a83d0508a2944f322a0c99d6f9",
+    "sourceArchiveSha256": "331f1c7f352f03ad6af31596543976636eef03966768232a74dbbcd83768f8c9",
+    "releaseRuntimeJarSha256": "14df9fa04971b78da97596a71559f838e909f0e27b8771f15effda445b68d6c1"
+  },
+  "fixture": {
+    "durationSeconds": 1200,
+    "bytes": 15376246,
+    "sha256": "9bbd2a436436f5eddce0fdeb382a518b4e5c65ad95a9fab187f9d368a74af739"
+  },
+  "naturallyExpiredPlayback": {
+    "signatureLifetimeSeconds": 600,
+    "linkOpenedUtc": "2026-11-25T14:33:24.913Z",
+    "signedExpiryUtc": "2026-11-25T14:43:24.000Z",
+    "observedAfterExpiryUtc": "2026-11-25T14:43:27.609Z",
+    "wallPlaybackSeconds": 600.673,
+    "nativeSeconds": 601.171,
+    "bufferedSeconds": 1200,
+    "observationCount": 37,
+    "samePlayer": true
+  },
+  "postExpirySliderSeek": {
+    "targetSeconds": 960,
+    "nativeSeconds": 960.221,
+    "continuedToSeconds": 962.28,
+    "bufferedBeforeSeekSeconds": 1200,
+    "bufferCoverage": "target-in-native-buffer",
+    "originalRequests": [
+      {
+        "resource": "U14",
+        "status": 200,
+        "range": null
+      },
+      {
+        "resource": "audio",
+        "status": 200,
+        "range": null
+      }
+    ],
+    "afterSeekRequests": [],
+    "nativeRangeSequenceObserved": false,
+    "samePlayer": true
+  },
+  "signedUrlRecovery": {
+    "trigger": "controlled-reassignment-of-original-naturally-expired-url-with-cache-busting-query",
+    "completedInSamePlayer": true,
+    "currentSessionStillUsable": true,
+    "checkpointSeconds": 964,
+    "restoredNoticeAtSeconds": 964.04,
+    "continuedToSeconds": 966.091,
+    "requests": [
+      {
+        "resource": "audio",
+        "status": 401,
+        "range": null
+      },
+      {
+        "resource": "U14",
+        "status": 200,
+        "range": null
+      },
+      {
+        "resource": "audio",
+        "status": 200,
+        "range": null
+      }
+    ]
+  },
+  "separatelyMarkedSyntheticHttpRange": {
+    "expiredStatus": 401,
+    "expiredCode": "MEDIA_LINK_EXPIRED",
+    "freshStatus": 206,
+    "requestedRange": "bytes=12300996-12366531",
+    "contentRange": "bytes 12300996-12366531/15376246",
+    "byteCount": 65536,
+    "sameAsFixtureByteSlice": true,
+    "byteSliceSha256": "e3b5a8ebfa59fe73274451d175e3ed7b2ee07b0278120bb22bcb026f997bcb01"
+  },
+  "cleanup": {
+    "runnerStopped": true,
+    "ownedDevToolsClosed": true,
+    "portsReleased": true,
+    "checkedOwnedPorts": [
+      1156,
+      15179,
+      18095,
+      19447
+    ],
+    "syntheticSessionExplicitlyRevoked": true,
+    "isolatedDatabaseStopped": true
+  },
+  "visualEvidenceComplete": true,
+  "screenshotsRecorded": 3,
+  "strictNaturalUncachedRangeVerified": false,
+  "phoneBackgroundVerified": false,
+  "physicalDeviceVerifiedInThisRun": false,
+  "realWeChatLoginVerifiedInThisRun": false,
+  "evidenceSha256": {
+    "source.json": "28cebc2d7d7e9175f7345e26592664faed047dec9cd5229a6adf5338e071febc",
+    "natural-result.json": "871344f58e46e703fcf99b2092a90d64f36a4397f565ba60cf49267cc0e1e44a",
+    "progress.json": "60a0f89a2eaf3343392c98cf3bb358e243ace5b0a538536479f1b50ce0c9dd8c",
+    "cleanup.json": "d198611556256fdfa8656a8a802d3772a8f76294a64741b0eb37650165f16023",
+    "natural.cjs": "25c6f6bc20e45c7a23165fac901621ce1f191d548c7842730f7f12400eb00839",
+    "after-expiry.cjs": "5d831dea037612395d04e0d0d3b22a508fa39e6402b487a9335b328a8ad8eb32",
+    "runtime-status.json": "2800fe1388f89cb213289af6703b3bd9bdd96bf3ed43162d0bbd119ff6b72a1f",
+    "archive-source-manifest.json": "564a181c42d60a156e6b8c91dd6f247790692a5c4514ad82eaad5d4b82e7e503",
+    "archive-build-verification.json": "9118c207acc873228ea2ed3517a269d387cb9211302fee8638848b8a6c2a736a",
+    "tomcat/access_log.2026-11-25.log": "55c6435ad030fa61a5fe905a4f6165af09e7bde9e5e5fd65c12c4179fe0fb808",
+    "01-before-natural-seek.png": "23487fcaa4139605d6ea12a876cbf153295a3ca337c9f516353bd1583582dbe0",
+    "02-after-natural-seek.png": "f213bde0fd9546af512ef805a805fe8bfd71a37d25ff92bb437588ae7e9ce879",
+    "03-recovered.png": "f629f7fc317dcebab59d760b6e0fe1ee1beb3432af4af0952cfefae1e32c10fb"
+  }
+}

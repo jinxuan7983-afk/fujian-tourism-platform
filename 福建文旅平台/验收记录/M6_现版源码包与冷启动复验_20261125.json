@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-25",
+  "sourceCommit": "3d9eccc757fed459f6cb51fe83a16107cec4aefc",
+  "sourceArchiveSha256": "98056312f6e11865fb9c35df61a14a00f72f52dbda7963e4736931f46e47e6d5",
+  "sourceArchiveBytes": 41372284,
+  "archiveFilesVerifiedAfterRun": 1795,
+  "archiveCrcPassed": true,
+  "primaryLaunchersUtf8CrLf": true,
+  "latestTC31EvidenceIncluded": true,
+  "audioComponentSha256": "ace86d650ba289ec2963828a926a1a0ccfd16adacccb6d7f183c841c75b8b422",
+  "nodeTests": {
+    "tests": 586,
+    "pass": 586,
+    "fail": 0,
+    "skipped": 0
+  },
+  "mavenDefaultVerify": {
+    "tests": 158,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 147,
+    "passed": 11
+  },
+  "backendJarSha256": "eb63a24b4684c815d1b9ba05aad623fa63feea3bc589e3ec03ed0a595f20bf2a",
+  "sameBootRuntimeEntriesAsPreviouslyVerifiedJar": 171,
+  "coldStart": {
+    "batExit": 0,
+    "health": "UP",
+    "adminHttp": 200,
+    "scenicApiCode": "OK",
+    "scenicTotal": 0,
+    "invalidHotelHttp": 400,
+    "appliedMigrations": 10,
+    "schemaVersion": 10,
+    "isolatedDatabase": true,
+    "freshJarExists": true,
+    "adminDependenciesInstalled": true,
+    "repeatedStartBatExit": 0,
+    "stopBatExit": 0,
+    "ownedPortsReleased": true,
+    "system3306Unchanged": true
+  },
+  "executionNote": "The cold launcher completed and returned zero. Its output-redirecting wrapper only continued during shutdown, so its late HTTP probe and duplicate stop failed. Independent HTTP and migration probes ran while the cold services were healthy. A separate native BAT invocation confirmed repeat startup and clean shutdown.",
+  "nativeTemplateCompilationPerformedInThisRun": false,
+  "physicalDeviceTestPerformedInThisRun": false,
+  "newFirstTimeParticipantTestPerformedInThisRun": false,
+  "evidenceSha256": {
+    "source-manifest.json": "40c3a3b7e4daaa9da4cec20bdac21eb80143b911ff30625f97e108f3b86107ae",
+    "archive-independent-check.json": "1ea78c9e6552f03dc51b41ddee6dfaf89b3dfd53eddaad920b879e2c48b05064",
+    "client-all-node.log": "78f16e859f5051886cfbc56e92929ee124f3cd8b9811caf9bc54e3ea42c057bd",
+    "cold-start.log": "e70fb12bff2771b2b5b89c1c545dcb6505e9190a1921c5c12ccf39221fa4485d",
+    "cold-smoke.json": "5dde46960935607cf2945186eba67c03d5893567af6ad0d7f1eb411c2d7200f4",
+    "cold-http-verified.json": "c3e954e721ee2d21a478f6d55a8dfce3f6a0010dc05d2c09b3b441c6e3a3ec79",
+    "cold-cleanup-verified.json": "1f3b51d59bb0a1f85493caa281770bcfaf93b6ed4ba8b32b8c31e73577d3299e",
+    "isolated-stop-verified.log": "69da42b4a6e8c66627f85b277a1df17007c0282d74bc4925076d3758e6abf71a"
+  }
+}
