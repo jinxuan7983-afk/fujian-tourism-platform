@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $localRoot = Join-Path $projectRoot '.local'
 $pathHash = [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes($projectRoot))).Substring(0,12).ToLowerInvariant()
-# mysqld的Windows参数解析对中文datadir不可靠，独立实例使用当前用户的ASCII路径。
+# MySQL 的 PID、日志和用于启动的 ASCII 路径保存在本用户的独立运行目录。
 $mysqlRuntime = Join-Path $env:LOCALAPPDATA "FujianTourismDev/$pathHash"
 $dataRoot = Join-Path $mysqlRuntime 'mysql-data'
 $runtimeFile = Join-Path $localRoot 'runtime.json'
@@ -27,9 +27,16 @@ if (!(Test-Path -LiteralPath $runtimeFile)) {
 $config = Get-Content -LiteralPath $runtimeFile -Raw -Encoding utf8 | ConvertFrom-Json
 $wasRegistered=$hadRuntimeConfig -and !!$config.mysqlDataRoot
 . (Join-Path $PSScriptRoot 'Database-Location.ps1')
-$location=Resolve-ProjectDatabaseLocation -ProjectRoot $projectRoot -ConfiguredDataRoot $config.mysqlDataRoot
-$mysqlRuntime=$location.Runtime; $dataRoot=$location.DataRoot
+$location=Resolve-ProjectDatabaseLocation -ProjectRoot $projectRoot -ConfiguredDataRoot $config.mysqlDataRoot -ConfiguredRuntime $config.mysqlRuntime
+$mysqlRuntime=$location.Runtime; $dataRoot=$location.DataRoot; $launchDataRoot=$location.LaunchDataRoot
 New-Item -ItemType Directory -Force -Path $mysqlRuntime | Out-Null
+if ($launchDataRoot -ne $dataRoot) {
+    if (!(Test-Path -LiteralPath (Join-Path $dataRoot 'mysql') -PathType Container)) { throw '项目内的数据库目录缺少系统表，请先确认迁移结果。' }
+    if (!(Get-Item -LiteralPath $launchDataRoot -Force -ErrorAction SilentlyContinue)) {
+        New-Item -ItemType Junction -Path $launchDataRoot -Target $dataRoot | Out-Null
+    }
+    Assert-DatabaseLaunchPath $location
+}
 $config | Add-Member -NotePropertyName mysqlDataRoot -NotePropertyValue $dataRoot -Force
 $config | Add-Member -NotePropertyName mysqlRuntime -NotePropertyValue $mysqlRuntime -Force
 $config | Add-Member -NotePropertyName mysqlHome -NotePropertyValue $MySqlHome -Force
@@ -45,7 +52,7 @@ if ($listeners) {
         [int]::TryParse((Get-Content -LiteralPath $pidFile -Raw).Trim(),[ref]$ownedProcessId) | Out-Null
     }
     . (Join-Path $PSScriptRoot 'Database-Identity.ps1')
-    Assert-ProjectDatabaseIdentity -ListenerProcessId $listenerIds[0] -Port $port -MySqlHome $MySqlHome -DataRoot $dataRoot -PidFile $pidFile -DbPassword $config.dbPassword
+    Assert-ProjectDatabaseIdentity -ListenerProcessId $listenerIds[0] -Port $port -MySqlHome $MySqlHome -DataRoot $launchDataRoot -PhysicalDataRoot $dataRoot -PidFile $pidFile -DbPassword $config.dbPassword
     if ($ownedProcessId -ne $listenerIds[0]) {
         Set-Content -LiteralPath $pidFile -Value ([string]$listenerIds[0]) -Encoding ascii
         Write-Output '已核实数据库程序、独立数据目录与应用连接，更新过期的PID记录。'
@@ -58,11 +65,11 @@ $didInitialize=$false
 if (!(Test-Path -LiteralPath (Join-Path $dataRoot 'mysql'))) {
     if ($wasRegistered) { throw '已登记的数据目录缺少MySQL系统表，已停止以防误建空库。请先核对数据目录或备份。' }
     New-Item -ItemType Directory -Force -Path $dataRoot | Out-Null
-    & $mysqld --no-defaults --initialize-insecure "--basedir=$MySqlHome" "--datadir=$dataRoot" *> (Join-Path $mysqlRuntime 'mysql-init.log')
+    & $mysqld --no-defaults --initialize-insecure "--basedir=$MySqlHome" "--datadir=$launchDataRoot" *> (Join-Path $mysqlRuntime 'mysql-init.log')
     if ($LASTEXITCODE -ne 0) { throw "数据库初始化失败，请检查$mysqlRuntime/mysql-init.log。" }
     $didInitialize=$true
 }
-$argumentList = @('--no-defaults', "--basedir=`"$MySqlHome`"", "--datadir=`"$dataRoot`"", "--port=$port", '--bind-address=127.0.0.1', '--mysqlx=0', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci', "--log-error=`"$(Join-Path $mysqlRuntime 'mysql.log')`"", "--pid-file=`"$(Join-Path $mysqlRuntime 'mysql.pid')`"")
+$argumentList = @('--no-defaults', "--basedir=`"$MySqlHome`"", "--datadir=`"$launchDataRoot`"", "--port=$port", '--bind-address=127.0.0.1', '--mysqlx=0', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci', "--log-error=`"$(Join-Path $mysqlRuntime 'mysql.log')`"", "--pid-file=`"$(Join-Path $mysqlRuntime 'mysql.pid')`"")
 $process = Start-Process -FilePath $mysqld -ArgumentList $argumentList -WindowStyle Hidden -PassThru
 $ready = $false
 for ($attempt=0; $attempt -lt 40; $attempt++) {
@@ -90,14 +97,14 @@ function Assert-NewDatabaseProcessOwnership {
             ($listening.ParentProcessId -ne $process.Id -or $listening.CreationDate -lt $started.CreationDate))) {
         throw '数据库监听不属于本轮启动进程，已停止，未初始化账号。'
     }
-    Assert-ProjectDatabaseProcessIdentity -ListenerProcessId $process.Id -Port $port -MySqlHome $MySqlHome -DataRoot $dataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid')
-    Assert-ProjectDatabaseProcessIdentity -ListenerProcessId $databaseListenerId -Port $port -MySqlHome $MySqlHome -DataRoot $dataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid')
+    Assert-ProjectDatabaseProcessIdentity -ListenerProcessId $process.Id -Port $port -MySqlHome $MySqlHome -DataRoot $launchDataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid')
+    Assert-ProjectDatabaseProcessIdentity -ListenerProcessId $databaseListenerId -Port $port -MySqlHome $MySqlHome -DataRoot $launchDataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid')
 }
 # 进程归属失败不能被应用账号尚未创建的分支吞掉。
 Assert-NewDatabaseProcessOwnership
 $connectionReady=$false
 try {
-    Assert-ProjectDatabaseIdentity -ListenerProcessId $databaseListenerId -Port $port -MySqlHome $MySqlHome -DataRoot $dataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid') -DbPassword $config.dbPassword
+    Assert-ProjectDatabaseIdentity -ListenerProcessId $databaseListenerId -Port $port -MySqlHome $MySqlHome -DataRoot $launchDataRoot -PhysicalDataRoot $dataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid') -DbPassword $config.dbPassword
     $connectionReady=$true
 } catch {
     if (!$didInitialize) { throw '已有数据库的路径或账号验证失败，数据保留；请核对.local/runtime.json，不会自动初始化空库。' }
@@ -111,7 +118,7 @@ if (!$connectionReady) {
     $sql = "CREATE DATABASE IF NOT EXISTS fujian_tourism CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER IF NOT EXISTS 'fujian_app'@'127.0.0.1' IDENTIFIED BY '$($config.dbPassword)'; GRANT ALL PRIVILEGES ON fujian_tourism.* TO 'fujian_app'@'127.0.0.1'; ALTER USER 'root'@'localhost' IDENTIFIED BY '$($config.rootPassword)';"
     $sql | & $mysql --no-defaults --no-login-paths --protocol=TCP -h 127.0.0.1 "--port=$port" -u root --default-character-set=utf8mb4
     if ($LASTEXITCODE -ne 0) { throw '项目数据库账号初始化失败。' }
-    Assert-ProjectDatabaseIdentity -ListenerProcessId $databaseListenerId -Port $port -MySqlHome $MySqlHome -DataRoot $dataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid') -DbPassword $config.dbPassword
+    Assert-ProjectDatabaseIdentity -ListenerProcessId $databaseListenerId -Port $port -MySqlHome $MySqlHome -DataRoot $launchDataRoot -PhysicalDataRoot $dataRoot -PidFile (Join-Path $mysqlRuntime 'mysql.pid') -DbPassword $config.dbPassword
 }
 Set-Content -LiteralPath $initialized -Value 'verified' -Encoding ascii
 Write-Output "项目数据库已启动：127.0.0.1:$port；数据目录：$dataRoot；凭证位于项目.local/runtime.json；未改动3306服务。"

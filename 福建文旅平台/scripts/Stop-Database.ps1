@@ -7,8 +7,11 @@ if (!(Test-Path -LiteralPath $pidFile)) { Write-Output '项目数据库当前未
 $ownedProcessId=[int](Get-Content -LiteralPath $pidFile -Raw).Trim()
 $listeners=Get-NetTCPConnection -State Listen -LocalPort ([int]$config.dbPort) -ErrorAction SilentlyContinue
 if (!$listeners -or $listeners.OwningProcess -notcontains $ownedProcessId) { throw '未找到与项目PID匹配的监听进程，未执行停止。' }
+. (Join-Path $PSScriptRoot 'Database-Location.ps1')
+$location=Resolve-ProjectDatabaseLocation -ProjectRoot $projectRoot -ConfiguredDataRoot $config.mysqlDataRoot -ConfiguredRuntime $config.mysqlRuntime
+Assert-DatabaseLaunchPath $location
 . (Join-Path $PSScriptRoot 'Database-Identity.ps1')
-Assert-ProjectDatabaseIdentity -ListenerProcessId $ownedProcessId -Port ([int]$config.dbPort) -MySqlHome $config.mysqlHome -DataRoot $config.mysqlDataRoot -PidFile $pidFile -DbPassword $config.dbPassword
+Assert-ProjectDatabaseIdentity -ListenerProcessId $ownedProcessId -Port ([int]$config.dbPort) -MySqlHome $config.mysqlHome -DataRoot $location.LaunchDataRoot -PhysicalDataRoot $location.DataRoot -PidFile $pidFile -DbPassword $config.dbPassword
 $previousPassword=$env:MYSQL_PWD
 try {
     $env:MYSQL_PWD=$config.rootPassword

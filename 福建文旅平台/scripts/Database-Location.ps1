@@ -38,7 +38,7 @@ namespace FujianTourism {
 }
 
 function Resolve-ProjectDatabaseLocation {
-    param([string]$ProjectRoot,[string]$ConfiguredDataRoot,[string]$LocalApplicationData=$env:LOCALAPPDATA)
+    param([string]$ProjectRoot,[string]$ConfiguredDataRoot,[string]$LocalApplicationData=$env:LOCALAPPDATA,[string]$ConfiguredRuntime)
     $hash=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($ProjectRoot))).Substring(0,12).ToLowerInvariant()
     $standard=Join-Path $LocalApplicationData "FujianTourismDev/$hash"
     $roots=[Collections.Generic.List[string]]::new(); $roots.Add([IO.Path]::GetFullPath($standard))
@@ -50,6 +50,15 @@ function Resolve-ProjectDatabaseLocation {
         $roots.Add([IO.Path]::GetFullPath((Join-Path (Join-Path $packages $family) "LocalCache/Local/FujianTourismDev/$hash")))
     }
     $candidate=if ($ConfiguredDataRoot) { [IO.Path]::GetFullPath($ConfiguredDataRoot) } else { Join-Path $standard 'mysql-data' }
+    $projectData=Join-Path ([IO.Path]::GetFullPath($ProjectRoot)) 'database/mysql-data'
+    if ($candidate -eq $projectData) {
+        $physical=Resolve-DatabasePhysicalPath $candidate
+        $expected=Join-Path (Resolve-DatabasePhysicalPath $ProjectRoot) 'database/mysql-data'
+        if ($physical -ne $expected) { throw '项目数据库目录已被重定向，未启动。' }
+        $runtime=if ($ConfiguredRuntime) { Resolve-DatabasePhysicalPath $ConfiguredRuntime } else { Resolve-DatabasePhysicalPath $standard }
+        if ($runtime -notin $roots) { throw '数据库进程运行目录不在本用户的项目运行目录内。' }
+        return @{DataRoot=$physical; Runtime=$runtime; LaunchDataRoot=(Join-Path $runtime 'project-mysql-data'); Marker=(Join-Path $physical '.fujian-database-ready')}
+    }
     $inside={ param($value,$root) $value.StartsWith($root.TrimEnd('\','/')+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) }
     if (!@($roots | Where-Object { & $inside $candidate $_ }).Count) { throw 'mysqlDataRoot必须位于本项目独立MySQL运行目录内。' }
     $physical=Resolve-DatabasePhysicalPath $candidate
@@ -57,5 +66,13 @@ function Resolve-ProjectDatabaseLocation {
     if (!@($roots | Where-Object { & $inside $physical $_ }).Count) { throw '数据库物理路径已离开本用户项目目录，未启动。' }
     $runtime=@($physicalRoots | Where-Object { & $inside $physical $_ } | Select-Object -First 1)
     if (!$runtime.Count) { throw '数据库物理目录超出本项目允许范围，未启动或迁移数据。' }
-    return @{ DataRoot=$physical; Runtime=$runtime[0]; Marker=(Join-Path $physical '.fujian-database-ready') }
+    return @{DataRoot=$physical; Runtime=$runtime[0]; LaunchDataRoot=$physical; Marker=(Join-Path $physical '.fujian-database-ready')}
+}
+
+function Assert-DatabaseLaunchPath($Location) {
+    if ($Location.LaunchDataRoot -eq $Location.DataRoot) { return }
+    $entry=Get-Item -LiteralPath $Location.LaunchDataRoot -Force -ErrorAction SilentlyContinue
+    if (!$entry -or $entry.LinkType -ne 'Junction' -or (Resolve-DatabasePhysicalPath $Location.LaunchDataRoot) -ne $Location.DataRoot) {
+        throw 'MySQL 的路径连接与项目数据库物理目录不一致。'
+    }
 }

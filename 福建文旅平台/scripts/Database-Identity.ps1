@@ -40,7 +40,8 @@ function Assert-ProjectDatabaseIdentity {
         [string]$MySqlHome,
         [string]$DataRoot,
         [string]$PidFile,
-        [string]$DbPassword
+        [string]$DbPassword,
+        [string]$PhysicalDataRoot=$DataRoot
     )
     Assert-ProjectDatabaseProcessIdentity -ListenerProcessId $ListenerProcessId -Port $Port -MySqlHome $MySqlHome -DataRoot $DataRoot -PidFile $PidFile
     function Normalize-DatabasePath([string]$Value) {
@@ -53,7 +54,7 @@ function Assert-ProjectDatabaseIdentity {
         if ($LASTEXITCODE -ne 0 -or $identity.Count -ne 1) { throw '项目数据库账号或连接验证失败，未更新进程记录。' }
         $fields=([string]$identity[0]).Split("`t")
         if ($fields.Count -ne 3 -or $fields[0] -ne [string]$Port -or
-            (Normalize-DatabasePath $fields[1]) -ne (Normalize-DatabasePath $DataRoot) -or
+            (Normalize-DatabasePath $fields[1]) -notin @((Normalize-DatabasePath $DataRoot),(Normalize-DatabasePath $PhysicalDataRoot)) -or
             (Normalize-DatabasePath $fields[2]) -ne (Normalize-DatabasePath $PidFile)) {
             throw '数据库自报路径与项目配置不一致，未更新进程记录。'
         }

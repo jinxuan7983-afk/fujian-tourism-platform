@@ -13,7 +13,7 @@ $fixtureScript=Join-Path $fixtureRoot 'startup-block.ps1'
 $identity=Get-Content -LiteralPath (Join-Path $sourceRoot 'scripts/Database-Identity.ps1') -Raw -Encoding utf8
 $authenticationStub=@'
 function Assert-ProjectDatabaseIdentity {
-    param($ListenerProcessId,$Port,$MySqlHome,$DataRoot,$PidFile,$DbPassword)
+    param($ListenerProcessId,$Port,$MySqlHome,$DataRoot,$PidFile,$DbPassword,$PhysicalDataRoot)
     $global:FujianOwnershipAuthCalls++
     if ($global:FujianOwnershipAuthCalls -eq 1) { throw 'Fixture application account not available.' }
 }
@@ -23,7 +23,7 @@ $mysql=Join-Path $fixtureRoot 'mysql-fixture.ps1'
 [IO.File]::WriteAllText($mysql,'$input | Out-Null; Set-Content -LiteralPath $global:FujianOwnershipBootstrapFile -Value invoked; $global:LASTEXITCODE=0')
 $results=@()
 foreach ($case in @('foreign-pid','exited-child','wrong-executable','wrong-datadir','wrong-pidfile','wrong-port','wrong-bind','listener-changed','existing-auth-failure','reused-parent-pid','older-child','owned-child','owned-fresh')) {
-    $port=43987; $MySqlHome=$fixtureRoot; $mysqlRuntime=$fixtureRoot; $dataRoot=Join-Path $fixtureRoot 'data'
+    $port=43987; $MySqlHome=$fixtureRoot; $mysqlRuntime=$fixtureRoot; $dataRoot=Join-Path $fixtureRoot 'data'; $launchDataRoot=$dataRoot
     $location=[pscustomobject]@{Marker=(Join-Path $fixtureRoot ($case+'-marker'))}
     $config=[pscustomobject]@{dbPassword='fixture-only';rootPassword='fixture-only'}
     $didInitialize=$case -ne 'existing-auth-failure'

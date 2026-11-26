@@ -258,7 +258,7 @@ MySQL8.4.13已在隔离实例完成迁移与全后端回归、完整负载及非
 4. 登录账号与随机初始密码在项目`.local/runtime.json`的`adminUser`和`adminPassword`字段。该文件同时包含本地运行凭证，已由`.gitignore`排除；不将其提交或截图上传。初始化只在空库创建管理员，不会重置既有账号。
 5. 后端、前端终端使用Ctrl+C停止。最后执行`./scripts/Stop-Database.ps1`正常关闭项目3307实例，数据保留。
 
-Windows版mysqld对中文数据目录参数处理存在问题，脚本使用当前用户`LOCALAPPDATA/FujianTourismDev/<项目路径摘要>/mysql-data`保存本项目的独立数据；实际目录会显示在启动输出中，并登记在`.local/runtime.json`。若设置`mysqlDataRoot`则以该目录为准，否则使用`mysqlRuntime/mysql-data`；可选目录必须位于该项目的独立ASCII运行目录内。项目`.local`保存随机凭证和媒体。请保留两处数据；本项目脚本不删除数据库目录、不修改系统MySQL服务、不要求更改已有root密码。
+数据库的实际物理位置记录在 `.local/runtime.json` 的 `mysqlDataRoot`。已有项目可使用项目内的 `database/mysql-data/`，Windows 启动器会验证 ASCII 运行目录中的目录连接后再启动。已有 AppData 数据目录仍可使用，新环境沿用默认的独立 AppData 数据目录。`mysqlRuntime` 保存 MySQL 的 PID、日志和启动用的目录连接。项目 `.local` 保存本机凭证和媒体，数据库文件由 Git 忽略。
 
 初次排查时曾在项目`.local/mysql-data`生成一份未启用的数据目录，目前不使用也未删除；实际运行目录以`mysqlRuntime`字段为准。
 
