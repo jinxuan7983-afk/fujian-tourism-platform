@@ -7,8 +7,7 @@ param(
     [ValidateRange(1024,65535)][int]$AutomationPort=19420,
     [string]$Cli='D:/Program Files/微信web开发者工具/cli.bat'
 )
-$ErrorActionPreference='Stop'
-$projectRoot=Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'Project-Common.ps1')
 $miniRoot=Join-Path $projectRoot 'miniprogram'
 $transcriptStarted=$false
 try {
@@ -21,15 +20,37 @@ try {
 if (!(Test-Path -LiteralPath $Cli)) { throw '未找到微信开发者工具，请用-Cli指定cli.bat路径。' }
 if (!$SkipServices) {
     Write-Host '[1/2] 检查并启动项目服务……'
-    & (Join-Path $PSHOME 'pwsh.exe') -NoLogo -NoProfile -File (Join-Path $PSScriptRoot 'Start-Project.ps1') -NoBrowser
+    & $pwshPath -NoLogo -NoProfile -File (Join-Path $PSScriptRoot 'Start-Project.ps1') -NoBrowser
     if ($LASTEXITCODE -ne 0) { throw '项目服务启动失败，小程序需要后端服务；请检查上方提示及启动记录。' }
 }
+$script:projectState = Read-ProjectState
+$backendPort = 8081
+if (Test-ProjectProcess $script:projectState.backend) {
+    $backendPort = [int]$script:projectState.backend.port
+    Assert-ProjectPort 'backend' $backendPort
+}
+$backendOrigin = "http://127.0.0.1:$backendPort"
+if ($backendPort -ne 8081) {
+    $defaultApi = 'http://127.0.0.1:8081/api/v1'
+    $app = [IO.File]::ReadAllText((Join-Path $miniRoot 'app.js'))
+    if (!$app.Contains($defaultApi)) { throw '小程序源码中的本地接口地址无法识别，无法生成备用端口的调试副本。' }
+    $copyRoot = Join-Path $localRoot ("miniprogram-local-{0}-{1}" -f $backendPort, [guid]::NewGuid().ToString('N').Substring(0, 10))
+    New-Item -ItemType Directory -Path $copyRoot | Out-Null
+    foreach ($item in (Get-ChildItem -LiteralPath $miniRoot -Force)) {
+        if ($item.Name -ne 'project.private.config.json') {
+            Copy-Item -LiteralPath $item.FullName -Destination $copyRoot -Recurse
+        }
+    }
+    [IO.File]::WriteAllText((Join-Path $copyRoot 'app.js'), $app.Replace($defaultApi, "$backendOrigin/api/v1"))
+    $miniRoot = $copyRoot
+    Write-Host "本次小程序使用后端 $backendOrigin。开发者工具将打开本地调试副本：$miniRoot"
+}
 if ($Android) {
-    $health=Invoke-RestMethod -Uri 'http://127.0.0.1:8081/actuator/health' -TimeoutSec 5
+    $health=Invoke-RestMethod -Uri "$backendOrigin/actuator/health" -TimeoutSec 5 -NoProxy
     if ($health.status -ne 'UP') { throw '本地后端未就绪，请先启动项目。' }
     . (Join-Path $PSScriptRoot 'Android-Debug.ps1')
-    $connection=Connect-AndroidDebugBackend -Adb $Adb -Serial $AndroidSerial -Port 8081
-    Write-Host 'Android 端口转发已确认：手机 127.0.0.1:8081 → 电脑 127.0.0.1:8081。'
+    $connection=Connect-AndroidDebugBackend -Adb $Adb -Serial $AndroidSerial -Port $backendPort
+    Write-Host "Android 端口转发已确认：手机 127.0.0.1:$backendPort → 电脑 127.0.0.1:$backendPort。"
     Write-Host '请保持 USB 连接，在开发者工具点击“真机调试”，用手机微信扫码进入。'
 }
 Write-Host '[2/2] 打开微信开发者工具……'

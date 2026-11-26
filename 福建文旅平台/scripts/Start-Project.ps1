@@ -20,9 +20,13 @@ try {
     Write-Host "启动记录：$launchLog"
     $projectLock = Open-ProjectLock
     $script:projectState = Read-ProjectState
-    Assert-ProjectPort 'backend' 8081
     Assert-ProjectPort 'admin' 5173
-    if ($Rebuild -and (Test-ProjectProcess $script:projectState.backend)) { throw '后端正在运行，请先双击停止项目.bat，再使用-Rebuild重新构建。' }
+    if (!(Test-ProjectProcess $script:projectState.admin) -and !(Test-ProjectLoopbackBind 5173)) {
+        throw '管理后台端口 5173 无法绑定，请释放该端口后重试。'
+    }
+    $backendRunning = Test-ProjectProcess $script:projectState.backend
+    if ($backendRunning) { Assert-ProjectPort 'backend' $script:projectState.backend.port }
+    if ($Rebuild -and $backendRunning) { throw '后端正在运行，请先双击停止项目.bat，再使用-Rebuild重新构建。' }
 
     Write-Host '[1/4] 检查本地依赖……'
     if (!$JavaHome -and $env:JAVA_HOME -and (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME 'bin/java.exe'))) { $JavaHome=$env:JAVA_HOME }
@@ -86,31 +90,43 @@ try {
     $config=Get-Content -LiteralPath $runtimeFile -Raw -Encoding utf8 | ConvertFrom-Json
 
     Write-Host '[3/4] 启动后端并等待数据库连接就绪……'
-    if (!(Test-ProjectProcess $script:projectState.backend)) {
+    if (Test-ProjectProcess $script:projectState.backend) {
+        $backendPort = [int]$script:projectState.backend.port
+        Write-Host '复用已运行的本项目后端。'
+    } else {
+        $backendPort = Select-ProjectBackendPort
+        if ($backendPort -ne 8081) { Write-Host "后端端口 8081 无法绑定，本次改用 $backendPort。" }
         $env:DB_URL="jdbc:mysql://127.0.0.1:$($config.dbPort)/fujian_tourism?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8"
         $env:DB_USER='fujian_app';$env:DB_PASSWORD=$config.dbPassword
         $env:MEDIA_SECRET=$config.mediaSecret;$env:MEDIA_DIR=Join-Path $localRoot 'media'
         $env:BOOTSTRAP_ADMIN=$config.adminUser;$env:BOOTSTRAP_PASSWORD=$config.adminPassword
-        $env:SERVER_ADDRESS='127.0.0.1';$env:SERVER_PORT='8081'
+        $env:SERVER_ADDRESS='127.0.0.1';$env:SERVER_PORT=[string]$backendPort
         . (Join-Path $PSScriptRoot 'Load-WechatConfig.ps1')
         . (Join-Path $PSScriptRoot 'Load-OrderConfig.ps1')
         . (Join-Path $PSScriptRoot 'Load-MapConfig.ps1')
         $process=Start-Process -FilePath (Join-Path $JavaHome 'bin/java.exe') -ArgumentList @('-jar',"`"$jarPath`"") -WorkingDirectory $backendRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logRoot 'backend.out.log') -RedirectStandardError (Join-Path $logRoot 'backend.err.log') -PassThru
-        Register-ProjectProcess 'backend' $process 8081
+        Register-ProjectProcess 'backend' $process $backendPort
         $startedNames.Add('backend')
-    } else { Write-Host '复用已运行的本项目后端。' }
-    Wait-ProjectService 'backend' 'http://127.0.0.1:8081/actuator/health' 90 -Backend
+    }
+    $backendOrigin = "http://127.0.0.1:$backendPort"
+    Wait-ProjectService 'backend' "$backendOrigin/actuator/health" 90 -Backend
+    Assert-ProjectPort 'backend' $backendPort
 
     Write-Host '[4/4] 启动管理后台……'
+    $adminRecord = $script:projectState.admin
+    if ((Test-ProjectProcess $adminRecord) -and ($adminRecord.upstreamPort ?? 8081) -ne $backendPort) {
+        Write-Host '后端端口已切换，重新启动本项目管理后台以更新代理。'
+        Stop-ProjectProcess 'admin'
+    }
     if (!(Test-ProjectProcess $script:projectState.admin)) {
+        $env:TOURISM_API_PROXY = $backendOrigin
         $process=Start-Process -FilePath (Join-Path $NodeHome 'node.exe') -ArgumentList @("`"$vitePath`"",'--host','127.0.0.1','--port','5173','--strictPort') -WorkingDirectory $adminRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logRoot 'admin.out.log') -RedirectStandardError (Join-Path $logRoot 'admin.err.log') -PassThru
-        Register-ProjectProcess 'admin' $process 5173
+        Register-ProjectProcess 'admin' $process 5173 $backendPort
         $startedNames.Add('admin')
     } else { Write-Host '复用已运行的本项目管理后台。' }
     Wait-ProjectService 'admin' 'http://127.0.0.1:5173/' 30
-    Assert-ProjectPort 'backend' 8081
     Assert-ProjectPort 'admin' 5173
-    Write-Host "启动成功：http://127.0.0.1:5173/`n账号：$($config.adminUser)；初始密码见.local/runtime.json的adminPassword字段。`n日志：$logRoot`n退出时双击停止项目.bat。关闭本窗口不会停止服务。"
+    Write-Host "启动成功：http://127.0.0.1:5173/`n后端：$backendOrigin`n账号：$($config.adminUser)；初始密码见.local/runtime.json的adminPassword字段。`n日志：$logRoot`n退出时双击停止项目.bat。关闭本窗口不会停止服务。"
     if (!$NoBrowser) {
         try { Start-Process 'http://127.0.0.1:5173/' }
         catch { Write-Warning '服务已就绪，但未能打开默认浏览器，请手动访问http://127.0.0.1:5173/。' }

@@ -18,6 +18,24 @@ function Save-ProjectState { $script:projectState | ConvertTo-Json -Depth 5 | Se
 function Get-PortListeners([int]$Port) {
     @(Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue)
 }
+function Test-ProjectLoopbackBind([int]$Port) {
+    $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
+    try {
+        $listener.ExclusiveAddressUse = $true
+        $listener.Start()
+        return $true
+    } catch [Net.Sockets.SocketException] {
+        if ($_.Exception.SocketErrorCode -in @('AccessDenied', 'AddressAlreadyInUse')) { return $false }
+        throw
+    } finally {
+        $listener.Stop()
+    }
+}
+function Select-ProjectBackendPort([int]$PreferredPort=8081, [int]$FallbackPort=18081) {
+    if (Test-ProjectLoopbackBind $PreferredPort) { return $PreferredPort }
+    if (Test-ProjectLoopbackBind $FallbackPort) { return $FallbackPort }
+    throw "后端端口 $PreferredPort 和 $FallbackPort 均无法绑定。请释放其中一个端口后重试。"
+}
 function Test-ProjectProcess($Record) {
     if (!$Record) { return $false }
     try {
@@ -31,9 +49,11 @@ function Test-ProjectProcess($Record) {
         return $started.ToUniversalTime().ToString('O') -eq $savedTime
     } catch { return $false }
 }
-function Register-ProjectProcess([string]$Name, $Process, [int]$Port) {
+function Register-ProjectProcess([string]$Name, $Process, [int]$Port, [int]$UpstreamPort) {
     $Process.Refresh()
-    $script:projectState[$Name] = @{ processId=$Process.Id; startedAt=$Process.StartTime.ToUniversalTime().ToString('O'); port=$Port }
+    $record = @{ processId=$Process.Id; startedAt=$Process.StartTime.ToUniversalTime().ToString('O'); port=$Port }
+    if ($UpstreamPort) { $record.upstreamPort = $UpstreamPort }
+    $script:projectState[$Name] = $record
     Save-ProjectState
 }
 function Assert-ProjectPort([string]$Name, [int]$Port) {
