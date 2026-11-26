@@ -110,6 +110,7 @@ class Demo:
         if self.catalog:
             self.public.update(catalogSha256=bundle.sha(demo_catalog.MANIFEST), catalogImporterSha256=bundle.sha(demo_catalog.__file__), catalogMode='20 places / 5 hotels / synthetic commercial configuration')
             self.public['catalogPhotoCount'] = len(self.catalog['photos'])
+            self.public['catalogHotelPhotoCount'] = len(self.catalog['hotelPhotos'])
             if demo_catalog.PHOTO_MANIFEST.is_file():
                 self.public['catalogPhotosSha256'] = bundle.sha(demo_catalog.PHOTO_MANIFEST)
 

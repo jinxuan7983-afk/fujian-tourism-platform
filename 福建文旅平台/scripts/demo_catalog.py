@@ -29,22 +29,31 @@ def require(ok, message):
         raise RuntimeError('演示资料包：' + message)
 
 
-def load_photos(path, spot_slugs):
+def load_photos(path, known_slugs):
     if not path.exists() and not path.is_symlink():
-        return {}
+        return {section: {} for section in known_slugs}
     require(path.resolve() == path and path.is_file(), '实景照片清单须为资料包内的文件')
     value = json.loads(path.read_text(encoding='utf-8'))
     require(isinstance(value, dict) and value.get('version') == 1 and isinstance(value.get('photos'), dict), '实景照片清单格式不符')
-    photos = value['photos']
+    groups = {section: value.get(section, {}) for section in known_slugs}
+    require(all(isinstance(photos, dict) for photos in groups.values()), '实景照片分组格式不符')
     seen_files = set()
     seen_hashes = set()
-    for slug, photo in photos.items():
-        require(slug in spot_slugs, '实景照片对应未知景点：' + slug)
+    records = (
+        (section, slug, photo)
+        for section, photos in groups.items()
+        for slug, photo in photos.items()
+    )
+    for section, slug, photo in records:
+        require(slug in known_slugs[section], '实景照片对应未知资源：' + slug)
         require(isinstance(photo, dict), '实景照片条目格式不符：' + slug)
         fields = ('file', 'title', 'author', 'sourceUrl', 'license', 'licenseUrl', 'changes', 'sha256')
         for field in fields:
             entry = photo.get(field)
             require(isinstance(entry, str) and entry.strip() and entry.strip() == entry and '\n' not in entry and '\r' not in entry, '实景照片资料无效：' + slug + '/' + field)
+        if section == 'hotelPhotos':
+            subject = photo.get('subject')
+            require(isinstance(subject, str) and subject.strip() and '\n' not in subject and '\r' not in subject, '酒店照片缺少画面说明：' + slug)
         require(re.fullmatch(r'photos/[a-z0-9][a-z0-9_-]*\.(?:jpg|jpeg|png)', photo['file']) is not None, '实景照片文件名不符：' + slug)
         image = path.parent / photo['file']
         require(image.resolve() == image and image.is_file(), '实景照片须为资料包 photos 目录内的文件：' + slug)
@@ -55,10 +64,17 @@ def load_photos(path, spot_slugs):
         contents = image.read_bytes()
         require(contents.startswith(PHOTO_SIGNATURES[image.suffix]), '实景照片格式与文件后缀不符：' + slug)
         require(hashlib.sha256(contents).hexdigest() == photo['sha256'], '实景照片校验值不符：' + slug)
-        require(image not in seen_files and photo['sha256'] not in seen_hashes, '多个景点引用同一实景照片：' + slug)
+        require(image not in seen_files and photo['sha256'] not in seen_hashes, '多个资源引用同一实景照片：' + slug)
         seen_files.add(image)
         seen_hashes.add(photo['sha256'])
-    return photos
+    return groups
+
+
+def photo_credit(photo):
+    return (
+        f'\n\n封面摄影《{photo["title"]}》｜作者 {photo["author"]}｜{photo["license"]}'
+        f'\n原图 {photo["sourceUrl"]}\n许可条款 {photo["licenseUrl"]}\n本地处理 {photo["changes"]}'
+    )
 
 
 def load(path=MANIFEST):
@@ -96,7 +112,15 @@ def load(path=MANIFEST):
         require(all(r['name'].startswith('DEMO·') and type(r['priceCents']) is int and r['priceCents'] > 0 for r in h['rooms']), '房型须明确为演示配置')
     for filename in value['illustrations']:
         require((DIRECTORY / filename).is_file(), '缺少可移植的自制示意图')
-    value['photos'] = load_photos(PHOTO_MANIFEST, by_slug) if path.resolve() == MANIFEST else {}
+    known_slugs = {
+        'photos': by_slug,
+        'hotelPhotos': {hotel['slug'] for hotel in hotels},
+        'activityPhotos': {'fujian-museum'},
+    }
+    if path.resolve() == MANIFEST:
+        value.update(load_photos(PHOTO_MANIFEST, known_slugs))
+    else:
+        value.update({section: {} for section in known_slugs})
     return value
 
 
@@ -107,9 +131,9 @@ def seed(demo, admin, day):
     require(demo.data.resolve() == Path(demo.profile['mysqlDataRoot']).resolve(), '物理目录不符')
     require(demo.db.sql('SELECT (SELECT COUNT(*) FROM scenic_spot)+(SELECT COUNT(*) FROM hotel)+(SELECT COUNT(*) FROM room_type)+(SELECT COUNT(*) FROM booking_order)+(SELECT COUNT(*) FROM app_user)+(SELECT COUNT(*) FROM travel_note)') == '0', '目标已有资料或业务，拒绝重复导入')
     value, api = demo.catalog, demo.api
-    photos = value['photos']
+    photos, hotel_photos = value['photos'], value['hotelPhotos']
     illustrations = {s['illustration'] for s in value['spots'] if s['slug'] not in photos}
-    illustrations.update(h['illustration'] for h in value['hotels'])
+    illustrations.update(h['illustration'] for h in value['hotels'] if h['slug'] not in hotel_photos)
     covers = {name: demo.upload(DIRECTORY / name, 'RESOURCE_IMAGE', admin) for name in value['illustrations'] if name in illustrations}
     spots, hotels, rooms = {}, {}, []
     for s in value['spots']:
@@ -118,10 +142,7 @@ def seed(demo, admin, day):
         if photo:
             cover = demo.upload(DIRECTORY / photo['file'], 'RESOURCE_IMAGE', admin)
             summary = '演示资料·实景照片。' + s['summary']
-            description += (
-                f'\n\n封面摄影《{photo["title"]}》｜作者 {photo["author"]}｜{photo["license"]}'
-                f'\n原图 {photo["sourceUrl"]}\n许可条款 {photo["licenseUrl"]}\n本地处理 {photo["changes"]}'
-            )
+            description += photo_credit(photo)
         else:
             cover = covers[s['illustration']]
             summary = '演示资料·自制示意图。' + s['summary']
@@ -135,11 +156,18 @@ def seed(demo, admin, day):
         api('/admin/spots/' + spot['id'] + '/status', 'PATCH', dict(version=spot['version'], status='PUBLISHED'), admin)
         spots[s['slug']] = spot['id']
     for h in value['hotels']:
+        photo = hotel_photos.get(h['slug'])
+        description = h['description'] + ' 房型、设施、价格与房量均为合成演示配置，不构成酒店报价、真实库存或预订。'
+        if photo:
+            cover = demo.upload(DIRECTORY / photo['file'], 'RESOURCE_IMAGE', admin)
+            description += '\n\n封面画面：' + photo['subject'] + photo_credit(photo)
+        else:
+            cover = covers[h['illustration']]
+            description += ' 封面为自制示意图。'
         hotel = api('/admin/hotels', 'POST', dict(
             name=h['name'], city=h['city'], scenicId=spots[h['scenicSlug']], address=h['address'],
             latitude=h['latitude'], longitude=h['longitude'],
-            description=h['description'] + ' 封面为自制示意图；房型、设施、价格与房量均为合成演示配置，不构成酒店报价、真实库存或预订。',
-            coverAssetId=covers[h['illustration']], galleryAssetIds=[]), admin)
+            description=description, coverAssetId=cover, galleryAssetIds=[]), admin)
         api('/admin/hotels/' + hotel['id'] + '/status', 'PATCH', dict(version=hotel['version'], status='PUBLISHED'), admin)
         hotels[h['slug']] = hotel['id']
         for r in h['rooms']:

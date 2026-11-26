@@ -98,15 +98,20 @@ def cover_failures(app, fixture, value):
     failures = []
     illustrations = {name: bundle.sha(catalog.DIRECTORY / name) for name in value['illustrations']}
     for collection in ('spots', 'hotels'):
+        photos = value['photos'] if collection == 'spots' else value['hotelPhotos']
         for record in value[collection]:
             slug = record['slug']
             detail = app.api(f'/{collection}/' + fixture['catalog'][collection][slug])
-            photo = value['photos'].get(slug) if collection == 'spots' else None
+            photo = photos.get(slug)
             if photo:
                 mime = 'image/png' if photo['file'].endswith('.png') else 'image/jpeg'
                 expected = (200, mime, photo['sha256'])
                 terms = ('title', 'author', 'sourceUrl', 'license', 'licenseUrl', 'changes')
-                labelled = detail['summary'].startswith('演示资料·实景照片。') and all(photo[key] in detail['description'] for key in terms)
+                labelled = all(photo[key] in detail['description'] for key in terms)
+                if collection == 'spots':
+                    labelled = labelled and detail['summary'].startswith('演示资料·实景照片。')
+                else:
+                    labelled = labelled and ('封面画面：' + photo['subject']) in detail['description']
             else:
                 expected = (200, 'image/png', illustrations[record['illustration']])
                 labelled = '封面为自制示意图' in detail['description']
@@ -127,7 +132,9 @@ def prepare(keep):
     source_files = ['scripts/demo_environment.py', 'scripts/demo_catalog.py', 'scripts/Run-Demo.ps1', 'tests/demo_catalog_acceptance.py', 'data/demo_catalog/catalog.json'] + ['data/demo_catalog/' + n for n in value['illustrations']]
     if catalog.PHOTO_MANIFEST.is_file():
         source_files.append('data/demo_catalog/photos.json')
-        source_files.extend('data/demo_catalog/' + photo['file'] for photo in value['photos'].values())
+        source_files.extend('data/demo_catalog/' + photo['file']
+                            for section in ('photos', 'hotelPhotos', 'activityPhotos')
+                            for photo in value[section].values())
     report = dict(at=dt.datetime.now().astimezone().isoformat(), runId=stamp,
                   scope='actual BAT, fresh owned database and real HTTP; UI is recorded separately; NOT first-human or phone acceptance',
                   sourceSha256={n: bundle.sha(ROOT / n) for n in source_files}, checks=[], complete=False)
@@ -162,7 +169,7 @@ def prepare(keep):
         check(report, output, '公开接口两页各10且无重复或非公开景点', first['total'] == 20 and second['total'] == 20 and len(first['items']) == 10 and len(second['items']) == 10 and len({x['id'] for x in listed}) == 20 and {x['name'] for x in listed} == {x['name'] for x in value['spots']})
         failures = cover_failures(app, fixture, value)
         check(report, output, '公开景点和酒店封面匹配本地文件，实景封面带完整署名', not failures,
-              dict(photoCount=len(value['photos']), failedSlugs=failures))
+              dict(spotPhotoCount=len(value['photos']), hotelPhotoCount=len(value['hotelPhotos']), failedSlugs=failures))
         for key in ['hiddenSpotId']:
             code, _ = request('/spots/' + fixture[key])
             check(report, output, '未发布草稿公开详情返回404', code == 404)
@@ -184,7 +191,7 @@ def prepare(keep):
             rejected = '目标已有资料或业务' in str(error)
         check(report, output, '重复导入在写入前拒绝且资源数未变', rejected and db.sql('SELECT COUNT(*) FROM scenic_spot') == '22')
         check(report, output, '启动记录绑定当前资料包和导入器摘要', status['catalogSha256'] == bundle.sha(catalog.MANIFEST) and status['catalogImporterSha256'] == bundle.sha(catalog.__file__))
-        check(report, output, '启动记录绑定实景照片清单和数量', status['catalogPhotoCount'] == len(value['photos']) and status.get('catalogPhotosSha256') == report['sourceSha256'].get('data/demo_catalog/photos.json'))
+        check(report, output, '启动记录绑定实景照片清单和数量', status['catalogPhotoCount'] == len(value['photos']) and status['catalogHotelPhotoCount'] == len(value['hotelPhotos']) and status.get('catalogPhotosSha256') == report['sourceSha256'].get('data/demo_catalog/photos.json'))
         check(report, output, '主27表/四配置/媒体树保持', main_state() == before)
         report.update(demoRunId=two, minimalRunId=one, keptForUI=keep, prepared=True)
         save(STATE, dict(report=str(output), private=str(private), runId=two))
@@ -216,6 +223,8 @@ def finish():
         db2, fixture2, _ = material(demo.BASE / fresh)
         check(report, output, 'Catalog重置另建MySQL与密钥和会话键', db2.profile['mysqlDataRoot'] != db.profile['mysqlDataRoot'] and fresh != state['runId'] and fixture2['storageKey'].endswith(fresh))
         check(report, output, '重置后20公开景点/5酒店/10房型且订单与占用归零', db2.sql("SELECT (SELECT COUNT(*) FROM scenic_spot WHERE status='PUBLISHED'),(SELECT COUNT(*) FROM hotel),(SELECT COUNT(*) FROM room_type),(SELECT COUNT(*) FROM booking_order),(SELECT SUM(held_count)+SUM(sold_count) FROM ticket_inventory),(SELECT SUM(held_count)+SUM(sold_count) FROM room_inventory)") == '20\t5\t10\t0\t0\t0')
+        failures = cover_failures(demo.Demo(), fixture2, catalog.load())
+        check(report, output, '重置后景点和酒店封面及摄影署名仍匹配资料包', not failures, failures)
         check(report, output, '旧媒体和凭证原样保留', old_media == bundle.tree(Path(db.profile['mysqlDataRoot']).parent / 'media') and old_credentials == bundle.sha(demo.BASE / state['runId'] / 'credentials-private.json'))
         stop_owned(fresh, private)
         check(report, output, '重置轮BAT正常退出且全部监听释放', reset.wait(timeout=20) == 0)

@@ -1,6 +1,36 @@
 {
   "version": 1,
   "photos": {
+    "aoyuan": {
+      "file": "photos/aoyuan.jpg",
+      "title": "厦门集美学村鳌园 - panoramio",
+      "author": "Tiger@西北",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E9%9B%86%E7%BE%8E%E5%AD%A6%E6%9D%91%E9%B3%8C%E5%9B%AD_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "采用来源站生成的960像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "4329cfe00d436f2f6275e97645dcfd1f0d8fea7716992cfa0cbf3b75717578f4"
+    },
+    "botanical": {
+      "file": "photos/botanical.jpg",
+      "title": "2018年的万石湖",
+      "author": "向史公哲曰",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018%E5%B9%B4%E7%9A%84%E4%B8%87%E7%9F%B3%E6%B9%96.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "68347a41a6939ea99e15c0ee125fcfa0feefab911f8339c9366a24448d951dad"
+    },
+    "dajinhu": {
+      "file": "photos/dajinhu.jpg",
+      "title": "20240205 Dajin Hu (100522)",
+      "author": "Yumeto",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240205_Dajin_Hu_%28100522%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "449a5b9baea29e9c89c1154412fdf3f042da4148f11583539a2d5f44c67ac81c"
+    },
     "gulangyu": {
       "file": "photos/gulangyu.jpg",
       "title": "Gulangyu",
@@ -10,6 +40,86 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
       "sha256": "f033e6d2461c5eeea8d3f17994cd0b213e3acbf7502141582ced944c740da5a3"
+    },
+    "gushan": {
+      "file": "photos/gushan.jpg",
+      "title": "涌泉寺 - Yongquan Temple - 2014.07 - panoramio",
+      "author": "rheins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%B6%8C%E6%B3%89%E5%AF%BA_-_Yongquan_Temple_-_2014.07_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "efe18704894457551e38b084b77d3f2b7e6e2e6671b247b3b1c93a2f7fc54b69"
+    },
+    "hongkeng": {
+      "file": "photos/hongkeng.jpg",
+      "title": "China Fujian Yongding Hongkeng Tulou Zhencheng Lou",
+      "author": "Lennartbj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_Fujian_Yongding_Hongkeng_Tulou_Zhencheng_Lou.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "8ee8e9389b1162a6f24b54a72ecca309c8f2cd165b2c67e5ff99089f525e85f1"
+    },
+    "hulishan": {
+      "file": "photos/hulishan.jpg",
+      "title": "胡里山炮台 - Hulishan Fortress - 2010.07 - panoramio - rheins",
+      "author": "rheins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%83%A1%E9%87%8C%E5%B1%B1%E7%82%AE%E5%8F%B0_-_Hulishan_Fortress_-_2010.07_-_panoramio_-_rheins.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "4aa75df795d772185d58aac8f03a12936a7d0dca3772e50b85401ad528dc8156"
+    },
+    "kaiyuan": {
+      "file": "photos/kaiyuan.jpg",
+      "title": "20230129 Kaiyuan Temple",
+      "author": "Windmemories",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230129_Kaiyuan_Temple.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "6801f569359ae2654d4720fb6b488c63eb6fa722e86ca7719f75fb8490714040"
+    },
+    "luoyang": {
+      "file": "photos/luoyang.jpg",
+      "title": "Quanzhou Luoyang Bridge 20170727",
+      "author": "Tyg728",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quanzhou_Luoyang_Bridge_20170727.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "449e2127ab5a2ceb4c445fe49d3a51f8119fa616f501f409f32554fb4cc4c4a6"
+    },
+    "meizhou": {
+      "file": "photos/meizhou.jpg",
+      "title": "祈年期间的湄洲妈祖祖庙1",
+      "author": "向史公哲曰",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A5%88%E5%B9%B4%E6%9C%9F%E9%97%B4%E7%9A%84%E6%B9%84%E6%B4%B2%E5%A6%88%E7%A5%96%E7%A5%96%E5%BA%991.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的960像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "f80960e7c8c0647b9462bdfea0ec1fc0694f3202eeb527b9a38582caf0ea94bf"
+    },
+    "nanputuo": {
+      "file": "photos/nanputuo.jpg",
+      "title": "南普陀寺",
+      "author": "Mx. Granger",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%99%AE%E9%99%80%E5%AF%BA.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "采用来源站生成的960像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "dbc3b6d444f78483fb9e13cabe81e7127f6a3b4c8e82ccf047ac6a523abbdaed"
+    },
+    "qingyuan": {
+      "file": "photos/qingyuan.jpg",
+      "title": "Quanzhou Qingyuan Shan 20120301-03",
+      "author": "Zhangzhugang",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quanzhou_Qingyuan_Shan_20120301-03.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "54aae592fdd80d7d2253bac94b6058d706a9e590bc9de1ac7a57b6c558ed520c"
     },
     "sanfang": {
       "file": "photos/sanfang.jpg",
@@ -21,15 +131,15 @@
       "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
       "sha256": "da942693c82df70e4ebb2334d58f2511c2b345e0c7a5490997f4721d803908c8"
     },
-    "xihu": {
-      "file": "photos/xihu.jpg",
-      "title": "福州西湖公園 福建省博物館前拱橋",
-      "author": "ting wei chun",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B7%9E%E8%A5%BF%E6%B9%96%E5%85%AC%E5%9C%92_%E7%A6%8F%E5%BB%BA%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%89%8D%E6%8B%B1%E6%A9%8B.jpg",
+    "taimushan": {
+      "file": "photos/taimushan.jpg",
+      "title": "太姥山石景 - Rock Formations in Taimu Mountain - 2011.07 - panoramio",
+      "author": "rheins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%A7%A5%E5%B1%B1%E7%9F%B3%E6%99%AF_-_Rock_Formations_in_Taimu_Mountain_-_2011.07_-_panoramio.jpg",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
-      "sha256": "0f5ffb06c603db8a9c48d9a061572e5360abc96ec6e02e04fecdda367cb2ab7f"
+      "sha256": "b52f44320c0ade2d740b6d070d2f54994960d3a0791321f8e64923ba01fc44fd"
     },
     "tianluokeng": {
       "file": "photos/tianluokeng.jpg",
@@ -41,6 +151,16 @@
       "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
       "sha256": "967415abc632f405f10f7fecdd1b88612a4571ffe2c5e94fef4faa23b315f9a0"
     },
+    "wushan": {
+      "file": "photos/wushan.jpg",
+      "title": "福州乌山第一山石刻",
+      "author": "董辰兴",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B7%9E%E4%B9%8C%E5%B1%B1%E7%AC%AC%E4%B8%80%E5%B1%B1%E7%9F%B3%E5%88%BB.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的960像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "4befade34a7be467313d4c2455094e81929df0daa9666903833a85d21ef68088"
+    },
     "wuyishan": {
       "file": "photos/wuyishan.jpg",
       "title": "水月亭与天游峰 - Shuiyue Pavilion and Tianyou Peak - 2015.11 - panoramio",
@@ -50,6 +170,105 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
       "sha256": "162b2544a0c40df8d66bb280eec197d0bc0babc30cd153d3c774496b462c73d5"
+    },
+    "xichan": {
+      "file": "photos/xichan.jpg",
+      "title": "Fuzhou Xichan Temple",
+      "author": "JULIANISME",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuzhou_Xichan_Temple.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "381b4cc52a0c68a662db90b07003eb217608fc3fd391a0b5f6aec85c9e7b42c5"
+    },
+    "xihu": {
+      "file": "photos/xihu.jpg",
+      "title": "福州西湖公園 福建省博物館前拱橋",
+      "author": "ting wei chun",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B7%9E%E8%A5%BF%E6%B9%96%E5%85%AC%E5%9C%92_%E7%A6%8F%E5%BB%BA%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%89%8D%E6%8B%B1%E6%A9%8B.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "0f5ffb06c603db8a9c48d9a061572e5360abc96ec6e02e04fecdda367cb2ab7f"
+    },
+    "xmu": {
+      "file": "photos/xmu.jpg",
+      "title": "阳光照在芙蓉湖上",
+      "author": "向史公哲曰",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%98%B3%E5%85%89%E7%85%A7%E5%9C%A8%E8%8A%99%E8%93%89%E6%B9%96%E4%B8%8A.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的960像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "f47c7a7928866b76ffcff418f9d08d89c9527e61643d8ad1505e3aca18802166"
+    }
+  },
+  "hotelPhotos": {
+    "intercontinental": {
+      "file": "photos/intercontinental.jpg",
+      "title": "817 Road in Fuzhou",
+      "author": "Davidzdh",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:817_Road_in_Fuzhou.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "6ade8492c8789fd2f04595a40496a88b14b5fe230f7f65550a12ed36f214ff32",
+      "subject": "福州世茂国际中心及周边街景（酒店所在建筑）"
+    },
+    "juchunyuan": {
+      "file": "photos/juchunyuan.jpg",
+      "title": "Juchunyuan Grand Hotel, Dongjiekou (20250127112109)",
+      "author": "N509FZ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juchunyuan_Grand_Hotel%2C_Dongjiekou_%2820250127112109%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "d7b0d8dab539919926f3e33f8818529f4e15447c86e3bc9964df534429729788",
+      "subject": "东街口店外景"
+    },
+    "lujiang": {
+      "file": "photos/lujiang.jpg",
+      "title": "厦门街景-鹭江宾馆 - panoramio",
+      "author": "江上清风1961",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E8%A1%97%E6%99%AF-%E9%B9%AD%E6%B1%9F%E5%AE%BE%E9%A6%86_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "1d969ace0b2fe2f21c14f9d53bf7e9ff67da95372498ea851e8386932a3745cd",
+      "subject": "鹭江道酒店外景"
+    },
+    "shangrila": {
+      "file": "photos/shangrila.jpg",
+      "title": "福州香格里拉大酒店 - Fuzhou Shangri-la Hotel - 2011.09 - panoramio",
+      "author": "rheins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B7%9E%E9%A6%99%E6%A0%BC%E9%87%8C%E6%8B%89%E5%A4%A7%E9%85%92%E5%BA%97_-_Fuzhou_Shangri-la_Hotel_-_2011.09_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "75a866d570aa753604d39ea9b70f1a8a72e1220755dec480cb345a3d9e10b68b",
+      "subject": "酒店外景（2011 年拍摄）"
+    },
+    "xihu-hotel": {
+      "file": "photos/xihu-hotel.jpg",
+      "title": "20181005福州西湖夕阳西下 01",
+      "author": "Cyclohexane233",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20181005%E7%A6%8F%E5%B7%9E%E8%A5%BF%E6%B9%96%E5%A4%95%E9%98%B3%E8%A5%BF%E4%B8%8B_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "e50d62e6645a9546c52580dbaffd3778b6936ccfca3dad1ff33c56d7e436560b",
+      "subject": "周边实景 · 福州西湖"
+    }
+  },
+  "activityPhotos": {
+    "fujian-museum": {
+      "file": "photos/fujian-museum.jpg",
+      "title": "福建博物院 02",
+      "author": "FradonStar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%BB%BA%E5%8D%9A%E7%89%A9%E9%99%A2_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "采用来源站生成的1280像素宽缩略图，封面按容器裁切显示。",
+      "sha256": "73fc8464357b9998a6af0cbe920940cd5054be0075223c2d5a5ead6b22044e78"
     }
   }
 }
