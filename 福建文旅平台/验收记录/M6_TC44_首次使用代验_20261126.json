@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-26",
+  "runId": "20261126T150802+0800-fc8d2898",
+  "operator": "Codex",
+  "manual": "29 section 3 and first-use checklist section 3.2",
+  "mode": "Complete local Catalog, Windows WeChat DevTools and Microsoft Edge with synthetic records",
+  "desktopOperatorFlowPassed": true,
+  "independentFirstTimeHumanVerified": false,
+  "physicalDeviceVerified": false,
+  "source": {
+    "sourceCommit": "3d9eccc757fed459f6cb51fe83a16107cec4aefc",
+    "archiveSha256": "98056312f6e11865fb9c35df61a14a00f72f52dbda7963e4736931f46e47e6d5",
+    "matchingMiniProgramFiles": 93,
+    "verifiedMiniProgramFiles": 108,
+    "isolatedDemoOverrides": [
+      "app.js",
+      "app.json",
+      "pages/auth/index.js",
+      "pages/auth/index.wxml",
+      "pages/auth/index.wxss",
+      "pages/booking/index.wxml",
+      "pages/community/comments.wxml",
+      "pages/community/edit.wxml",
+      "pages/community/favorites.wxml",
+      "pages/community/mine.wxml",
+      "pages/me/index.wxml",
+      "pages/orders/detail.wxml",
+      "pages/orders/index.wxml",
+      "project.config.json",
+      "utils/session.js"
+    ],
+    "jarSha256": "eb63a24b4684c815d1b9ba05aad623fa63feea3bc589e3ec03ed0a595f20bf2a"
+  },
+  "bookingDates": {
+    "ticketAndHotelCheckIn": "2026-11-28",
+    "checkout": "2026-11-30",
+    "dashboardBusinessDay": "2026-11-26"
+  },
+  "anonymousExplore": {
+    "articleAndActivityOpened": true,
+    "audioTranscriptPlayPause": true,
+    "audioPlaybackSecondsObserved": 1,
+    "route": {
+      "start": "福州西湖公园",
+      "end": "三坊七巷",
+      "provider": "OSRM",
+      "meters": 1478,
+      "seconds": 1182,
+      "rendered": {
+        "distanceText": "1.5 公里",
+        "durationText": "20 分钟",
+        "mode": "WALKING"
+      }
+    },
+    "returnedToScenicDetail": true
+  },
+  "ticket": {
+    "quantity": 1,
+    "totalCents": 1200,
+    "loginPreservedForm": true,
+    "afterNativeCancelUiOrderCount": 0,
+    "afterNativeCancelDbOrderCount": 0,
+    "nativeResubmitAndConfirm": true,
+    "nativeDemoPaymentConfirmed": true
+  },
+  "hotel": {
+    "name": "福州聚春园大酒店",
+    "room": "DEMO·双床房",
+    "nights": 2,
+    "totalCents": 4800,
+    "nativeConfirm": true,
+    "beforeAdminStatus": "PENDING_PAYMENT"
+  },
+  "travelNote": {
+    "scenic": "三坊七巷",
+    "pendingVersion": 2,
+    "anonymousBeforeHttp": 404,
+    "anonymousAfterHttp": 200,
+    "publicMiniRenderedCompleteBody": true,
+    "nativePickerUsed": true,
+    "submissionImplicitSave": true,
+    "separateSaveDraftButtonVerified": true
+  },
+  "adminAndDatabase": {
+    "browserVersion": "158.0.4370.33",
+    "checksPassed": 27,
+    "pageErrors": 0,
+    "ordersCancelled": 2,
+    "releasedInventoryLines": 3,
+    "cancelledOrdersReadByVisitor": 2,
+    "everConfirmedOrders": 1,
+    "everConfirmedCents": 1200,
+    "effectiveCentsBeforeCancel": 1200,
+    "effectiveCentsAfterCancel": 0,
+    "orderEvents": 5,
+    "reviewAuditEntries": 1,
+    "cancelAuditEntries": 2
+  },
+  "executionNotes": [
+    "Previous attempt was abandoned after DevTools did not initialize and the isolated services exited.",
+    "The current run continued in place after a route automation timeout, using the visible scenic result. The note scenic picker was operated with the actual Windows mouse and native wheel.",
+    "The first note was submitted directly, with an implicit draft save. A separate note confirmed the explicit save button and DRAFT readback."
+  ],
+  "cleanup": {
+    "runStopped": true,
+    "listenerPortsReleased": [
+      18095,
+      15179,
+      3744,
+      19447
+    ],
+    "syntheticSessionsRevoked": 2,
+    "postRevokeHttp401": 2,
+    "observedAt": "2026-11-26T15:38:23.8902485+08:00"
+  },
+  "evidenceSha256": {
+    "source-provenance.json": "86c968b401873c8ebc3f859aab572bec7b884d7db4f8a9a3e36ba00f988d471a",
+    "mini-flow.json": "20e7a6a6a0f5b14ab887e436edf792b8bbbc8b36ff9ab41cd6eda1f8f17acfdf",
+    "note-draft-first-attempt.json": "6a5e16e8580eec6d18c85283fa843a37b026f3de6654dc2f46bd392cad2bdcd9",
+    "note-draft.json": "d9081d2a12fbe881c50fef9d2f46841aee06aade747f3700b7c82a93f4fe92cf",
+    "note-public.json": "20f12ee54c7276915dd6eb556c2cc504d7b98fd20cd8debe32133403caefe845",
+    "admin-20261126T150802+0800-fc8d2898.json": "bd320827fb40da62e1379e2554ae8d8ea39cccf383c734111ab50d6fdb779ef9",
+    "sql-no-order.json": "52463a9f5d9cfbe589e65de113617ba6c2a969070ee4e3f2a6369570a8d55094",
+    "sql-after-reject.json": "adc46cf99ff2f4b5282bdd1098029ef2d9b7bb187b6dacbf2e9418e1de899e53",
+    "sql-before.json": "83b1aad1d237ed73ab4ea42eeeb920e2026118bcf69e9f5ced1badc6cfb25fb3",
+    "sql-after.json": "c8615888b6fe857757530d325196fa4775906ffa5d4375471fb512c3d468f89d",
+    "session-cleanup.json": "4a48a48d25b76448a0709a4ad7195200a7fefbb6ffd4c65a1fe5b440471fa714",
+    "cleanup.json": "ca61ccd66ffa0c48c2cd3c81ab896892d416edda327f5ce190349d88aaf445f8",
+    "01-ticket-confirm-native.png": "339a7b2b22c413b0a5b32f54a88dabcf74d408c7eb273a0691eb618da61d8eb6",
+    "02-ticket-draft-after-native-cancel.png": "70c7aa1878b962783a18104f8c0c62c4f1758d73aa0556e23c736f6fbfe396cf",
+    "03-no-order-after-cancel.png": "dfcc28ed05baf2037ab9fe675915cff20f619463e202cca4772ffab7122f2660",
+    "03-ticket-confirm-native-reopened.png": "c336707b14edf3850758615477329f56d5a36a8ed03f25f6b2c2dbe1cd66ef19",
+    "04-ticket-pending.png": "6eac3c22836807ebc387eb716aba52da9fc442eeac4e766f724052163fcca571",
+    "05-ticket-pay-native.png": "ee7bae575cefdcdfa094def8ed068e31e0b705c9e6a1d6125f62258e90e8d656",
+    "admin-20261126T150802+0800-fc8d2898-audit-note_review-1.png": "220593b04cfbb3759384cdcbe36b6ba95f375a251fbbb81b45314cb5e2ac356b",
+    "admin-20261126T150802+0800-fc8d2898-audit-order_cancel-1.png": "bd52e5f39d105eb215eba5397d0ed3870f2f46d4910e6f825fd69a60af020df8",
+    "admin-20261126T150802+0800-fc8d2898-audit-order_cancel-2.png": "9b0092e48782f30aa96290f1635f2e79f3f7140648b877c05c1488c1ac024326",
+    "admin-20261126T150802+0800-fc8d2898-dashboard-after.png": "ee4487606f8c580fdcd8109b66770c2291845f30cef8bf9018aad54aa8adf16a",
+    "admin-20261126T150802+0800-fc8d2898-dashboard-before.png": "e1b9d10eb4bd86f73e8040adba48631c6f8cf4a4884c292d9804862aa9813dc2",
+    "admin-20261126T150802+0800-fc8d2898-hotel-cancel-dialog.png": "f35e1b792bc62e878217fe06675872de362757c452bfe0e19b08300d7e2b88a2",
+    "admin-20261126T150802+0800-fc8d2898-hotel-cancelled.png": "7b5c1577982258735a4e970ec61249e8dd452b98c4c1c0edb854abea58269afa",
+    "admin-20261126T150802+0800-fc8d2898-hotel-details.png": "272088a263b05244e8a7e7c556a837d62f9065c07189f3cd6ff450a5d5aa29f9",
+    "admin-20261126T150802+0800-fc8d2898-note-approved.png": "b0bb261565b389a9308099309bd7e317422d7bd14020eae5748d511e5528facc",
+    "admin-20261126T150802+0800-fc8d2898-ticket-cancel-dialog.png": "50ef15a32c288cffcae6d13dd684e656bf4993955d88e7de6edeacfe2d0848fb",
+    "admin-20261126T150802+0800-fc8d2898-ticket-cancelled.png": "4d921738e26fa9aadd4170054234c169a155f2163ad542ba239edc868fc6c0f4",
+    "admin-20261126T150802+0800-fc8d2898-ticket-details.png": "9dfbca9630116b88e5f9333063dd7b894f6f83c1a0fa478a095e0a0369ef65ad",
+    "audio-play.png": "ac867599b325a4f3e4d2f912f751d736d19877a3e9819c5db6c91b5cb0393142",
+    "browse-activities.png": "bdc04e5d9c5a10f55478cd8c8e97e785c7e93e695c7b458b453b91cd0932d94a",
+    "browse-articles.png": "ef03ec1397f94993b172ad40b69350d300bcf701dafca55bdaa8d79491407f8a",
+    "draft-button-author-list.png": "fcd12976c3119a82c70b33dd32621f4f76be49cc778795aef67762222c58d4d5",
+    "draft-button-saved.png": "d6e072229962e4891a01d4f68e7bca25429c8bbf8eca63d414439e2dcd7388f8",
+    "hotel-held-for-admin.png": "8076fa1bf1363c0655ba917fefb219f7c968136cf5c2a2c6b9c18765f6fd43a5",
+    "hotel-native-confirm.png": "b3e8e4f70fa0119676148e7c1c246d8bb2cbce02bdb5286b546b7add0523b32b",
+    "note-anonymous-published-detail.png": "76bb986a558e12c91b314357efa4d2b8d92b1c4101bc28f1deaeb74d7f3a97dd",
+    "note-anonymous-published-list.png": "bc90e0dd9a1b12edb243c5c1246f1a4c20c59acad6a481b4ad2c55828560cddc",
+    "note-author-pending.png": "9e007c0ed004f8f8fdf0b567f47667275c1e0d5f87088cea50ae3da42937e90f",
+    "orders-after-admin.png": "b34dcbbdc6adc70823960ffdfddb409fd1178688328d08df53b29d5db194fa3c",
+    "ticket-confirmed-for-admin.png": "d960587f7ec00592d7dce091ac3e6d3072afd6c69e602b82b8dd15aece0fb999",
+    "walking-route.png": "f7fbc0e4b72a733376444ff49943a1f5072fb84ed2bd8bbacd63fe8042d86353"
+  }
+}
