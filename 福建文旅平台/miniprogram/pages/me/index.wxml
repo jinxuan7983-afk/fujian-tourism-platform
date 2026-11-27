@@ -1,31 +1,114 @@
 <view class="account-page">
-  <text class="eyebrow">MY FUJIAN JOURNEY</text><view class="title">我的山海之旅</view>
-  <view wx:if="{{!loggedIn}}" id="me-guest-panel" class="panel guest-panel">
-    <view class="panel-title">当前为游客</view>
-    <view class="hint">登录后可查看订单、游记、收藏和评论，也可编辑头像和昵称。浏览景点无需登录。</view>
-    <view class="guest-actions">
-      <button id="me-guest-login" class="primary" bindtap="login" loading="{{busy}}" disabled="{{busy}}">微信登录</button>
-      <button id="me-guest-browse" class="secondary" bindtap="browseSpots">继续浏览景点</button>
+  <view id="{{loggedIn ? 'me-profile-header' : 'me-guest-panel'}}" class="account-hero">
+    <view class="hero-line hero-line-outer"></view>
+    <view class="hero-line hero-line-inner"></view>
+    <view class="identity">
+      <view class="identity-avatar">
+        <image wx:if="{{loggedIn && profile.avatarUrl}}" class="identity-photo" src="{{profile.avatarUrl}}" mode="aspectFill" binderror="avatarError"/>
+        <image wx:else class="identity-symbol" src="/assets/me/profile.png" mode="aspectFit"/>
+      </view>
+      <view class="identity-copy">
+        <view class="identity-name">{{loggedIn ? (profile.nickname || '旅行者') : '当前为游客'}}</view>
+        <view class="identity-caption">{{loggedIn ? (loading && !profile ? '正在加载个人资料…' : '管理头像和昵称') : '登录后查看订单和收藏'}}</view>
+      </view>
+      <button wx:if="{{loggedIn}}" id="me-edit-profile" class="identity-action" bindtap="editProfile">编辑资料</button>
+      <button wx:else id="me-guest-login" class="identity-action primary" bindtap="login" disabled="{{busy}}">微信登录</button>
     </view>
   </view>
-  <view class="panel service-panel">
-    <view class="panel-title">我的旅程</view>
-    <view class="service-row"><button bindtap="orders">我的订单 ↗</button><button bindtap="notes">我的游记 ↗</button></view>
-    <view class="service-row"><button bindtap="favorites">我的收藏 ↗</button><button bindtap="comments">我的评论 ↗</button></view>
-    <view class="hint">订单用于演示，模拟支付不扣款。游记和评论审核通过后公开。</view>
+
+  <view class="account-body">
+    <view class="card quick-card">
+      <button id="me-orders" class="tile quick-tile" bindtap="orders">
+        <image class="quick-icon" src="/assets/me/orders.png" mode="aspectFit"/>
+        <text>我的订单</text>
+      </button>
+      <button id="me-favorites" class="tile quick-tile" bindtap="favorites">
+        <image class="quick-icon" src="/assets/me/favorites.png" mode="aspectFit"/>
+        <text>我的收藏</text>
+      </button>
+      <button id="me-notes" class="tile quick-tile" bindtap="notes">
+        <image class="quick-icon" src="/assets/me/journal.png" mode="aspectFit"/>
+        <text>我的游记</text>
+      </button>
+    </view>
+
+    <view class="explore-card">
+      <view class="explore-emblem">
+        <image src="/assets/me/explore.png" mode="aspectFit"/>
+      </view>
+      <view class="explore-copy">
+        <view class="explore-title">探索福建</view>
+        <view class="explore-caption">按城市与分类找景点</view>
+      </view>
+      <button id="{{loggedIn ? 'me-browse' : 'me-guest-browse'}}" class="explore-action" bindtap="browseSpots">浏览景点</button>
+    </view>
+
+    <view class="card feature-card">
+      <view class="section-title">常用功能</view>
+      <view class="feature-grid">
+        <navigator id="me-guide" class="tile" url="/pages/map/index" open-type="switchTab" hover-class="tile-pressed">
+          <view class="feature-icon mint"><image src="/assets/me/map.png" mode="aspectFit"/></view>
+          <text>导览地图</text>
+        </navigator>
+        <navigator id="me-hotels" class="tile" url="/pages/hotel/list" hover-class="tile-pressed">
+          <view class="feature-icon sand"><image src="/assets/me/hotel.png" mode="aspectFit"/></view>
+          <text>酒店预订</text>
+        </navigator>
+        <button id="me-comments" class="tile" bindtap="comments">
+          <view class="feature-icon mist"><image src="/assets/me/comments.png" mode="aspectFit"/></view>
+          <text>我的评论</text>
+        </button>
+        <button id="me-write-note" class="tile" bindtap="writeNote">
+          <view class="feature-icon leaf"><image src="/assets/me/write.png" mode="aspectFit"/></view>
+          <text>写游记</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="card feature-card">
+      <view class="section-title">更多服务</view>
+      <view class="feature-grid more-grid">
+        <navigator id="me-news" class="tile" url="/pages/content/list?type=articles" hover-class="tile-pressed">
+          <image class="more-icon" src="/assets/me/news.png" mode="aspectFit"/>
+          <text>文旅资讯</text>
+        </navigator>
+        <navigator id="me-events" class="tile" url="/pages/content/list?type=activities" hover-class="tile-pressed">
+          <image class="more-icon" src="/assets/me/events.png" mode="aspectFit"/>
+          <text>文旅活动</text>
+        </navigator>
+        <navigator id="me-community" class="tile" url="/pages/community/list" open-type="switchTab" hover-class="tile-pressed">
+          <image class="more-icon" src="/assets/me/community.png" mode="aspectFit"/>
+          <text>文旅社区</text>
+        </navigator>
+      </view>
+    </view>
+
+    <view wx:if="{{loggedIn}}" id="me-profile-editor" class="card editor-card">
+      <view class="section-title">个人资料</view>
+      <view wx:if="{{loading}}" class="editor-hint">正在刷新资料…</view>
+      <form bindsubmit="save">
+        <view class="avatar-field">
+          <view>
+            <view class="field-label">头像</view>
+            <view class="editor-hint">JPEG、PNG 或静态 WebP，最多 5MB</view>
+          </view>
+          <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" aria-label="更换头像" disabled="{{busy}}">
+            <image wx:if="{{avatarLocal || profile.avatarUrl}}" class="identity-photo" src="{{avatarLocal || profile.avatarUrl}}" mode="aspectFill" binderror="avatarError"/>
+            <image wx:else class="identity-symbol" src="/assets/me/profile.png" mode="aspectFit"/>
+          </button>
+        </view>
+        <view class="nickname-field">
+          <view class="field-label">昵称</view>
+          <input class="nickname" name="nickname" type="nickname" value="{{nickname}}" bindinput="nicknameInput" bindblur="nicknameInput" maxlength="32" placeholder="填写你的昵称" disabled="{{busy}}"/>
+        </view>
+        <button id="profile-save" class="primary save-action" form-type="submit" loading="{{busy}}" disabled="{{busy || loading}}">保存资料</button>
+      </form>
+    </view>
+    <view wx:if="{{error}}" class="profile-error">
+      <text>{{error}}</text>
+      <text wx:if="{{requestId}}" class="trace" bindtap="copyRequestId">复制追踪编号</text>
+      <button wx:if="{{loggedIn && !profile}}" bindtap="refresh">重新加载资料</button>
+    </view>
+    <button wx:if="{{loggedIn}}" id="profile-logout" class="secondary logout-action" bindtap="logout" disabled="{{busy}}">退出登录</button>
   </view>
-  <view wx:if="{{loggedIn}}" class="panel">
-    <view class="panel-title">编辑个人资料</view>
-    <view wx:if="{{loading}}" class="hint">正在刷新资料…</view>
-    <form bindsubmit="save">
-      <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" disabled="{{busy}}"><image wx:if="{{avatarLocal || profile.avatarUrl}}" src="{{avatarLocal || profile.avatarUrl}}" mode="aspectFill" binderror="avatarError"/><text wx:else>闽</text></button>
-      <view class="avatar-hint">点击选择头像</view>
-      <view class="field-label">昵称</view><input class="nickname" name="nickname" type="nickname" value="{{nickname}}" bindinput="nicknameInput" bindblur="nicknameInput" maxlength="32" placeholder="填写你的昵称" disabled="{{busy}}"/>
-      <view class="hint">头像支持 JPEG、PNG 或静态 WebP，大小不超过 5MB。</view>
-      <button id="profile-save" class="primary" form-type="submit" loading="{{busy}}" disabled="{{busy || loading}}">保存资料</button>
-    </form>
-    <button id="profile-logout" class="secondary" bindtap="logout" disabled="{{busy}}">退出登录</button>
-  </view>
-  <view wx:if="{{error}}" class="error"><text>{{error}}</text><text class="trace" wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button wx:if="{{loggedIn && !profile}}" bindtap="refresh">重新加载资料</button></view>
-  <view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

@@ -60,6 +60,7 @@ Page({
     loginFlow.open('/pages/me/index')
   },
   browseSpots() { wx.switchTab({ url: '/pages/index/index' }) },
+  editProfile() { wx.pageScrollTo({ selector: '#me-profile-editor', duration: 220 }) },
   nicknameInput(event) { this._dirty = true; this.setData({ nickname: event.detail.value }) },
   chooseAvatar(event) {
     if (this.data.busy || !event.detail.avatarUrl) return
@@ -106,5 +107,6 @@ Page({
   notes() { this.openPrivatePage('/pages/community/mine') },
   comments() { this.openPrivatePage('/pages/community/comments') },
   favorites() { this.openPrivatePage('/pages/community/favorites') },
+  writeNote() { this.openPrivatePage('/pages/community/edit') },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })
