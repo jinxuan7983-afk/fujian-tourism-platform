@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-27",
+  "sourceCommits": {
+    "realPhotos": "3312e2296812f030d654b37b5c79c3fa3982b7ea",
+    "accountPage": "6e5bd91c7dc1999bb9435c0d8433f826fa916ab8"
+  },
+  "githubDataAndPage": "70121071dd062af3e09dfeed04ffa629adc20077",
+  "photoCheck": {
+    "source": "本地已发布资源详情及公开 JPEG 接口",
+    "verifiedSha256AndAttribution": {
+      "spots": 11,
+      "hotels": 3,
+      "articles": 2,
+      "activities": 2
+    },
+    "hotelCoverSubject": "福州西湖大酒店封面注明为福州西湖周边实景",
+    "demoCheckFile": "演示资料包_生命周期与HTTP_20261126T213438+0800-23382853.json",
+    "demoCheckSha256": "a2293d732843460fa5ac75345e8f165bf303297f7e0a298adaa7be6e9f91534d",
+    "demoPassed": 23,
+    "demoCoversAfterReset": {
+      "spots": 20,
+      "hotels": 5
+    }
+  },
+  "accountPageCheck": {
+    "runtime": "Windows 微信开发者工具，393 CSS 像素，访客与独立演示合成游客",
+    "visitorTileBounds": [
+      {
+        "selector": "#me-orders",
+        "width": 117.5999984741211,
+        "height": 58.900001525878906,
+        "left": 18.80000114440918,
+        "top": 104.80000305175781
+      },
+      {
+        "selector": "#me-favorites",
+        "width": 117.5999984741211,
+        "height": 58.900001525878906,
+        "left": 136.40000915527344,
+        "top": 104.80000305175781
+      },
+      {
+        "selector": "#me-notes",
+        "width": 117.5999984741211,
+        "height": 58.900001525878906,
+        "left": 254,
+        "top": 104.80000305175781
+      },
+      {
+        "selector": "#me-guide",
+        "width": 85.45000457763672,
+        "height": 63.60000228881836,
+        "left": 22.80000114440918,
+        "top": 295.8000183105469
+      },
+      {
+        "selector": "#me-hotels",
+        "width": 85.45000457763672,
+        "height": 63.60000228881836,
+        "left": 109.25,
+        "top": 295.8000183105469
+      },
+      {
+        "selector": "#me-comments",
+        "width": 85.45000457763672,
+        "height": 63.60000228881836,
+        "left": 195.6999969482422,
+        "top": 295.8000183105469
+      },
+      {
+        "selector": "#me-write-note",
+        "width": 85.45000457763672,
+        "height": 63.60000228881836,
+        "left": 282.1499938964844,
+        "top": 295.8000183105469
+      },
+      {
+        "selector": "#me-news",
+        "width": 114.26250457763672,
+        "height": 54.60000228881836,
+        "left": 22.80000114440918,
+        "top": 417.5
+      },
+      {
+        "selector": "#me-events",
+        "width": 114.26250457763672,
+        "height": 54.60000228881836,
+        "left": 138.0625,
+        "top": 417.5
+      },
+      {
+        "selector": "#me-community",
+        "width": 114.26250457763672,
+        "height": 54.60000228881836,
+        "left": 253.3249969482422,
+        "top": 417.5
+      }
+    ],
+    "verifiedScenarios": [
+      "游客点击登录、订单、我的评论和写游记进入对应登录目标，取消回到我的",
+      "游客可打开景点首页、导览、酒店、资讯、活动、社区",
+      "选择合成游客后返回订单页，收藏和游记快捷入口正常",
+      "顶部编辑资料入口滚动到表单，退出后回到未登录状态"
+    ],
+    "miniNodeTestsPassed": 518,
+    "localScreenshotSha256": {
+      "我的-未登录.jpg": "ebdf3ab1e7c5d3bfb20cccb28846ce74f8c9f77cf355c39049221cc9c48632e6",
+      "我的-已登录.jpg": "25ffed4ddc18118dc098a9767ef42645527813d94e0f95957f081fa608a7d951",
+      "我的-编辑资料.jpg": "33b3ab9a930cd3aa4b4239a3818b2a594652112c4d7978b7dd835e120d67931a"
+    }
+  },
+  "scope": "本机公开接口、独立演示重置、开发者工具布局及跳转",
+  "remaining": [
+    "TC31 的真机未缓存续播与后台播放",
+    "TC44 独立首次使用者操作",
+    "完整真机流程"
+  ]
+}
