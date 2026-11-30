@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-01",
+  "operator": "Codex",
+  "runId": "20261201T000806+0800-05e15051",
+  "manual": "29 sections 3 and 3.2",
+  "mode": "Windows WeChat DevTools and Edge, local isolated complete Catalog",
+  "source": {
+    "frozenSourceCommit": "674b7c5329ce3626ecc1300e858fc3c36bc484c2",
+    "applicationAndDemoComparedAgainst": "ae9dbc8a74e911a370a8f8c6f3ab6a01dabdc848",
+    "jarSha256": "eb63a24b4684c815d1b9ba05aad623fa63feea3bc589e3ec03ed0a595f20bf2a"
+  },
+  "bookingDates": {
+    "checkInAndTicketDay": "2026-12-03",
+    "checkOut": "2026-12-05"
+  },
+  "stages": [
+    {
+      "name": "匿名浏览、讲解与路线",
+      "result": "完成",
+      "routeAttempts": [
+        {
+          "error": "备用路线服务响应超时，请稍后重试"
+        },
+        {
+          "provider": "OSRM",
+          "meters": 1478,
+          "seconds": 1182,
+          "rendered": {
+            "distanceText": "1.5 公里",
+            "durationText": "20 分钟",
+            "mode": "WALKING"
+          }
+        }
+      ],
+      "audioPlayedSeconds": 1
+    },
+    {
+      "name": "门票取消、下单和模拟支付",
+      "result": "完成",
+      "ticketCents": 1200,
+      "afterCancelOrders": 0,
+      "confirmationMethod": "原生预订确认框已显示，取消与确认通过 SDK 受控回调继续"
+    },
+    {
+      "name": "两晚住宿",
+      "result": "完成",
+      "hotel": "福州聚春园大酒店",
+      "nights": 2,
+      "chargeCents": 4800,
+      "navigationFinding": {
+        "afterBackAttempts": [
+          "pages/orders/index",
+          "pages/orders/index"
+        ],
+        "workaround": "从探索福建重新搜索三坊七巷"
+      },
+      "confirmationMethod": "SDK 受控回调"
+    },
+    {
+      "name": "游记保存、审核、公开回读",
+      "result": "完成",
+      "statusBeforeApproval": 404,
+      "statusAfterApproval": 200,
+      "pickerMethod": "触发实际景点选项组件的 change 事件以继续"
+    },
+    {
+      "name": "取消订单、库存与看板",
+      "result": "完成",
+      "adminChecks": 27,
+      "ordersCancelled": 2,
+      "inventoryLinesReleased": 3,
+      "confirmedAmountCents": 1200,
+      "currentAmountBeforeCents": 1200,
+      "currentAmountAfterCents": 0
+    }
+  ],
+  "cleanup": {
+    "sessionsRevokedAndVerified401": true,
+    "isolatedPortsReleased": true
+  },
+  "independentFirstTimeHumanVerified": false,
+  "physicalDeviceVerified": false,
+  "artifactSha256": {
+    "mini-flow.json": "4d7ec03cbb7c744e50ad5cb1053656d368866e53842492ea3e7c7967b94ffb0a",
+    "note-draft.json": "8521b03e9480a9ff1930755709f85b7e17c770f08a695a80b9b26216fee3fe59",
+    "note-public.json": "f2c742977c742572fac3c28f1734a75e6b365c3686d4e443ab6bfbd695c95fbc",
+    "sql-after-reject.json": "552741a893784263da4b8a58c00a06f087f8fd8cc1e50e77a92b992547bdb221",
+    "sql-before.json": "6189f2e30243cd53758fbc91c4457cd0133843aee94a3ccc92dab8d6f074d931",
+    "sql-after.json": "40b42d06d5e52397949eb8d2408d8e1140a2397f012ff32cc695f04338bd8b61",
+    "admin-20261201T000806+0800-05e15051.json": "23880e6edcbc43b4e8f2fb82ba706149e9d0262bdf624ec849e848a45526b759",
+    "cleanup.json": "46a839b25dac0938007df51524e1d8071d207068998a2e3503682e08c6cdf6ec"
+  },
+  "startedAt": "2026-12-01T00:08:06+08:00",
+  "finishedAt": "2026-12-01T00:19:16.725526+08:00"
+}
