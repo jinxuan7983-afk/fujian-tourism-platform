@@ -51,6 +51,34 @@ class OwnershipTests(unittest.TestCase):
                 instance.shutdown()
 
 
+class BackupApplicationTests(unittest.TestCase):
+    def test_legacy_main_profile_refuses_backup_while_fallback_is_listening(self):
+        profile = dict(dbPort=3307, schema='fujian_tourism', backendPort=8081)
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(bundle, 'Database') as database, \
+                mock.patch.object(bundle.socket, 'socket') as socket:
+            source = database.return_value
+            source.schema = profile['schema']
+            probe = socket.return_value.__enter__.return_value
+            probe.connect_ex.side_effect = lambda address: 0 if address == ('127.0.0.1', 18081) else 10061
+            output = Path(folder) / 'backup'
+            with self.assertRaises(bundle.BundleError) as error:
+                bundle.backup(profile, output)
+            self.assertEqual(error.exception.code, 'APPLICATION_RUNNING')
+            self.assertEqual(probe.connect_ex.call_args_list, [
+                mock.call(('127.0.0.1', 8081)), mock.call(('127.0.0.1', 18081))
+            ])
+            source.identity.assert_not_called()
+            source.sql.assert_not_called()
+            self.assertFalse(output.exists())
+
+    def test_isolated_backup_checks_only_its_configured_application(self):
+        profile = dict(dbPort=43307, schema='tourism_demo', backendPort=18095)
+        with mock.patch.object(bundle, 'stopped') as stopped:
+            bundle.require_backup_application_stopped(profile)
+        stopped.assert_called_once_with(18095)
+
+
 @unittest.skipUnless(sys.platform == 'win32', 'Windows reparse point test')
 class JunctionTests(unittest.TestCase):
     def setUp(self):

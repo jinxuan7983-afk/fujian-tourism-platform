@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "scope": "主项目备份端口保护和本机成套备份",
+  "backupToolSha256": "ba911917b742339dd4c41613108e9a9416d63376e0a5839a66290f8581363a28",
+  "backupTestsSha256": "4fa58822c67c129f2bbc094f8bbd0c410a9a8a325b65fbf038c656e744d529ba",
+  "fallbackGuard": {
+    "defaultPortBoundOnly": 8081,
+    "fallbackPortListening": 18081,
+    "reasonCode": "APPLICATION_RUNNING",
+    "outputCreated": false,
+    "backupCliExit": 1
+  },
+  "verifiedMainBackup": {
+    "mainApplicationPortChecks": [
+      8081,
+      18081
+    ],
+    "projectDbPort": 3307,
+    "complete": true,
+    "verified": true,
+    "tables": 27,
+    "mediaFiles": 121,
+    "fourProjectConfigsUnchanged": true,
+    "ownedDbStoppedAfterVerification": true,
+    "system3306Unchanged": true
+  },
+  "relatedChecks": {
+    "backupUnitTestsPassed": 8,
+    "adbBoundaryTestsPassed": 43
+  },
+  "physicalDeviceTestPerformed": false
+}

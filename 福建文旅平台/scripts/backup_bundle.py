@@ -21,6 +21,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 FORMAT = 'fujian-tourism-backup/v1'
 FINGERPRINT = 'hex-columns-and-semantic-ddl/v2'
 CONFIGS = ('runtime.json', 'order-keys.json', 'wechat.json', 'map.json')
+MAIN_BACKEND_PORTS = (8081, 18081)
 COLUMN_FIELDS = 'COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,EXTRA,CHARACTER_SET_NAME,COLLATION_NAME,GENERATION_EXPRESSION,COLUMN_COMMENT,CHARACTER_MAXIMUM_LENGTH,CHARACTER_OCTET_LENGTH,NUMERIC_PRECISION,NUMERIC_SCALE,DATETIME_PRECISION,SRS_ID,DATA_TYPE'
 
 
@@ -129,6 +130,16 @@ def stopped(port):
         require(probe.connect_ex(('127.0.0.1', port)) != 0, '请先停止该源或目标应用，再执行备份恢复', 'APPLICATION_RUNNING')
 
 
+def require_backup_application_stopped(profile):
+    configured_port = profile['backendPort']
+    stopped(configured_port)
+    # A saved main profile can outlive a switch between the launcher's two ports.
+    if profile['dbPort'] == 3307 and profile['schema'].casefold() == 'fujian_tourism':
+        for port in MAIN_BACKEND_PORTS:
+            if port != configured_port:
+                stopped(port)
+
+
 class Database:
     def __init__(self, profile):
         self.profile = profile
@@ -217,8 +228,8 @@ def validate_media(rows, files):
 
 def backup(profile, output):
     db = Database(profile)
+    require_backup_application_stopped(profile)
     identity = db.identity()
-    stopped(profile['backendPort'])
     # No DDL, triggers, events or routines can run during this project backup.
     count = db.sql("SELECT (SELECT COUNT(*) FROM INFORMATION_SCHEMA.TRIGGERS WHERE TRIGGER_SCHEMA='" + db.schema + "')+(SELECT COUNT(*) FROM INFORMATION_SCHEMA.EVENTS WHERE EVENT_SCHEMA='" + db.schema + "')+(SELECT COUNT(*) FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA='" + db.schema + "')")
     require(count == '0', '当前项目工具不支持触发器、事件或存储过程，不能静默漏备')
@@ -246,7 +257,7 @@ def backup(profile, output):
     (output / 'config-original').mkdir()
     for name, path in configs.items():
         shutil.copyfile(path, output / 'config-original' / name)
-    stopped(profile['backendPort'])
+    require_backup_application_stopped(profile)
     require(before == db.fingerprint(), '备份期间数据库有变化，拒绝完成')
     require(files_before == tree(source_media) == tree(output / 'media'), '备份期间媒体有变化，拒绝完成')
     require(config_hashes == {name: sha(path) for name, path in configs.items()} == {name: sha(output / 'config-original' / name) for name in CONFIGS}, '配置备份批次不一致')
