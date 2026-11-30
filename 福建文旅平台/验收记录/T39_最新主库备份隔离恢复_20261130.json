@@ -1,0 +1,65 @@
+{
+  "case": "restore actual 3307 backup to new isolated instance",
+  "checks": [
+    {
+      "name": "Source database, application and dashboard are stopped",
+      "passed": true
+    },
+    {
+      "name": "Source backup verified with 27 tables and 121 media",
+      "passed": true
+    },
+    {
+      "name": "Runtime JAR matches the previously checked main artifact",
+      "passed": true
+    },
+    {
+      "name": "All 18 photo sources and file checksums are valid",
+      "passed": true
+    },
+    {
+      "name": "latest实际监听PID及独立数据目录已确认",
+      "passed": true
+    },
+    {
+      "name": "Target DB uses an independent port and physical data folder",
+      "passed": true
+    },
+    {
+      "name": "All restored tables match their source row and structure fingerprints",
+      "passed": true
+    },
+    {
+      "name": "All files and four original configurations restore byte-for-byte",
+      "passed": true
+    },
+    {
+      "name": "The isolated API is ready while main service remains stopped",
+      "passed": true
+    },
+    {
+      "name": "All 18 published JPEG covers and attributions work through the isolated API",
+      "passed": true
+    },
+    {
+      "name": "Main configuration files, media, and backup manifest remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Isolated backend and DB stopped and target ports released",
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "runtimeJarSha256": "65a159e2e7531b045b30916b02f5276609bdbbc5053e6ac3ef2b1baed645ecad",
+  "tables": 27,
+  "mediaFiles": 121,
+  "configs": 4,
+  "publicCovers": {
+    "spots": 11,
+    "hotels": 3,
+    "articles": 2,
+    "activities": 2
+  },
+  "backupManifestSha256": "35cfe64227e6c7717ef4bc24e1a4da5ce4a94ae828445c48e5c3a21244acf88a"
+}
