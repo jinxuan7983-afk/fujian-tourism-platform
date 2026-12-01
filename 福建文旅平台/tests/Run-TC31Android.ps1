@@ -1,6 +1,7 @@
 #requires -Version 7.0
 param(
     [switch]$CheckDevice,
+    [switch]$StartupProbe,
     [string]$TrustedProject,
     [string]$AndroidSerial = '',
     [string]$Adb = 'D:/Program Files/微信web开发者工具/resources/app.asar.unpacked/bin/adb-win/adb.exe',
@@ -180,9 +181,12 @@ function Stop-OwnedTC31AndroidRunner {
 }
 
 function Invoke-OwnedTC31AndroidDriver {
-    param([string]$Node, [string]$ProjectRoot, [string]$LogDirectory, [ValidateRange(1, 1800000)][int]$TimeoutMilliseconds = 1800000)
+    param([string]$Node, [string]$ProjectRoot, [string]$LogDirectory, [switch]$StartupProbe,
+        [ValidateRange(1, 1800000)][int]$TimeoutMilliseconds = 1800000)
 
-    $driver = Start-Process -FilePath $Node -ArgumentList 'tests/tc31_android_ui.cjs' -WorkingDirectory $ProjectRoot `
+    $driverArguments = @('tests/tc31_android_ui.cjs')
+    if ($StartupProbe) { $driverArguments += '--startup-probe' }
+    $driver = Start-Process -FilePath $Node -ArgumentList $driverArguments -WorkingDirectory $ProjectRoot `
         -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $LogDirectory 'driver.log') `
         -RedirectStandardError (Join-Path $LogDirectory 'driver.err.log')
     try {
@@ -266,7 +270,7 @@ try {
     $connection = Connect-AndroidDebugBackend @sameDevice -Port 18098 -TrackOwnership
     $null = Select-TC31PhysicalDevice @sameDevice
     Write-Host '请保持 USB 连接，并在手机上进入微信开发者工具的真机调试会话。'
-    Invoke-OwnedTC31AndroidDriver -Node $Node -ProjectRoot $projectRoot -LogDirectory $logDirectory
+    Invoke-OwnedTC31AndroidDriver -Node $Node -ProjectRoot $projectRoot -LogDirectory $logDirectory -StartupProbe:$StartupProbe
     $null = Select-TC31PhysicalDevice @sameDevice
 } catch {
     Write-Host "TC31 启动或验收失败。$($_.Exception.Message)" -ForegroundColor Red

@@ -3,16 +3,20 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto')
 const automator = require('miniprogram-automator')
 const { atomicJson } = require('./evidence-file.cjs')
+const { probeAndroidStartup } = require('./tc31_android_startup.cjs')
+const startupProbe = process.argv.includes('--startup-probe')
 const root = path.resolve(__dirname, '..'), sha = value => crypto.createHash('sha256').update(value).digest('hex')
 const active = JSON.parse(fs.readFileSync(path.join(root, '.local/resilience-active.json'), 'utf8'))
 if (!/^\d{8}T\d{6}\+0800-[a-z0-9]{8}$/.test(active.runId)) throw Error('Invalid isolated run id')
 const cfg = JSON.parse(fs.readFileSync(path.join(active.directory, 'runtime-private.json'), 'utf8'))
 if (cfg.runId !== active.runId || cfg.projects.TC31.port !== 18098) throw Error('Isolated configuration mismatch')
-const output = path.join(root, '验收记录', `M6_TC31_Android长音频_${cfg.runId}.json`)
+const reportName = startupProbe ? 'Android起播请求对照' : 'Android长音频'
+const output = path.join(root, '验收记录', `M6_TC31_${reportName}_${cfg.runId}.json`)
 const networkFile = path.join(cfg.privateDirectory, 'network.json')
 const report = { runId: cfg.runId, at: new Date().toISOString(), complete: false,
   strictRangeScenarioPassed: false, backgroundAccepted: false, visualEvidenceComplete: false,
-  scope: 'Physical Android, explicit shared-bandwidth test: requested-offset bytes and same-context near-19-minute native progress; no precise time-to-AAC-frame attribution; original 600s signatures, synthetic fixture session only; no background or real WeChat-login acceptance',
+  scope: startupProbe ? 'Physical Android startup comparison on isolated, separately signed tracks; no expiry, Range recovery or background acceptance'
+    : 'Physical Android, explicit shared-bandwidth test: requested-offset bytes and same-context near-19-minute native progress; no precise time-to-AAC-frame attribution; original 600s signatures, synthetic fixture session only; no background or real WeChat-login acceptance',
   driverSha256: sha(fs.readFileSync(__filename)), checks: [], samples: [], screenshots: [], screenshotFailures: [] }
 let mini, page, component, verified = false, owned = false, currentCase, fixtureFingerprint, configuredCases
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -340,7 +344,13 @@ async function main() {
     if (String(info.platform).toLowerCase() !== 'android') {
       connectionPhase = 'waiting-physical-android'
       console.log(JSON.stringify({ phase: connectionPhase, runId: cfg.runId, waitingSince, at: new Date().toISOString() }))
-      await deadline(mini.remote(true), 120000, 'remote Android connection')
+      try { await deadline(mini.remote(true), 120000, 'remote Android connection') }
+      catch (error) {
+        // The SDK can time out while the original invitation is still open.
+        // Wait on that connection before deciding the invitation failed.
+        if (error.message !== 'timeout waiting for automator response') throw error
+        await until(() => mini.systemInfo().catch(() => null), system => system?.platform === 'android', 75000)
+      }
       connectionPhase = 'checking-connected-device-platform'
       info = await sdk(mini.systemInfo(), 'systemInfo')
     }
@@ -360,6 +370,20 @@ async function main() {
   fixtureFingerprint = fingerprint(fixture)
 
   check('A与B之前无任何媒体请求，包括HEAD', mediaAll(await trace(), 'A').length === 0 && mediaAll(await trace(), 'B').length === 0)
+  if (startupProbe) {
+    report.startupCases = []
+    await probeAndroidStartup({ mini, cases, runId: cfg.runId, trace, until, sdk, sleep, check,
+      async mountTrack(purpose) {
+        const track = await mount(purpose, cases)
+        currentCase = null // The probe owns teardown and its request receipts.
+        return { page, component, descriptor: track.descriptor }
+      },
+      record(result) { report.startupCases.push(result); save() }
+    })
+    check('结束时本轮合成会话保持', fixtureFingerprint === fingerprint(await sdk(mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey), 'read isolated session at cleanup')))
+    report.complete = true
+    return
+  }
   const a = await mount('A', cases), initialA = await play('A', cases), aPlayWall = Date.now()
   const aTarget = Math.round(cases.A.durationSeconds * seekPercent.A / 100)
   await sleep(25000); const laterA = healthy(await sample(), 'A'), aNetwork = await trace()

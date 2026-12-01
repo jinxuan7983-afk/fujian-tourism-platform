@@ -232,6 +232,9 @@ Check '真机驱动正常退出，保留本轮私有日志' {
     $node = (Get-Command node.exe).Source
     Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000
     Expect ((Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw).Trim() -eq 'tc31 controlled run') 'Driver log missing'
+    Set-Content -LiteralPath $script -Value "console.log(JSON.stringify(process.argv.slice(2)))"
+    Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 -StartupProbe
+    Expect ((Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw).Trim() -eq '["--startup-probe"]') 'Startup flag missing from native driver'
     Set-Content -LiteralPath $script -Value 'process.exitCode = 7'
     Expect-Failure { Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 } '退出码 7'
 }
