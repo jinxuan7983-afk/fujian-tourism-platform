@@ -5,6 +5,7 @@ No production file, active runtime, SDK connection, phone or database is touched
 """
 import hashlib
 import http.client
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -310,6 +311,31 @@ class AndroidStreamHttpTests(unittest.TestCase):
         handoff = next(e for e in self.events if e['kind'] == 'androidStreamSocketHandoffs')['handoffs'][0]
         self.assertEqual((handoff['mediaOffset'], handoff['bytes']), (128, 128))
         self.assertEqual(self.budget.calls, 1)
+
+    def test_media_ingress_is_visible_before_delayed_upstream_response(self):
+        upstream_reached, allow_response = threading.Event(), threading.Event()
+        reply = UpstreamFixture.reply
+
+        def delayed(handler):
+            upstream_reached.set()
+            allow_response.wait(timeout=3)
+            reply(handler)
+
+        with mock.patch.object(UpstreamFixture, 'reply', delayed), ThreadPoolExecutor(max_workers=1) as pool:
+            request = pool.submit(self.request, '/api/v1/media/asset-1?exp=9999999999', 'GET', {'Range': 'bytes=128-255'})
+            try:
+                self.assertTrue(upstream_reached.wait(timeout=2))
+                self.assertEqual([row['kind'] for row in self.events], ['androidStreamMediaRequestStarted'])
+                ingress = self.events[0]
+            finally:
+                allow_response.set()
+            self.assertEqual(request.result(timeout=3)[0], 206)
+            terminal = self.ended()
+            metadata = next(row for row in self.events if row['kind'] == 'androidStreamMediaRequest')
+            first_write = next(row for row in self.events if row['kind'] == 'androidStreamSocketHandoffs')['handoffs'][0]
+            self.assertEqual({row['requestId'] for row in (ingress, metadata, terminal)}, {ingress['requestId']})
+            self.assertEqual({row['requestStartedMonotonicNs'] for row in (ingress, metadata, terminal)}, {ingress['requestStartedMonotonicNs']})
+            self.assertLessEqual(ingress['requestStartedMonotonicNs'], first_write['writeStartedMonotonicNs'])
 
     def test_header_socket_failure_cannot_claim_a_downstream_status(self):
         self.proxy.fail_headers = True

@@ -154,6 +154,7 @@ class AndroidStreamHandler(BASE_HANDLER):
         self.connection.settimeout(5)
 
     def forward(self):
+        started_mono_ns, started_epoch = time.monotonic_ns(), time.time()
         parsed = urlsplit(self.path)
         case = next((c for c in long.CASES.values()
                      if parsed.path == '/api/v1/media/' + c['assetId']), None)
@@ -164,7 +165,7 @@ class AndroidStreamHandler(BASE_HANDLER):
         bundle.require(BUDGET is not None, '共享带宽尚未准备')
         request_id = uuid.uuid4().hex
         common = dict(requestId=request_id, case=case['case'] if case else 'LIST',
-                      method=self.command, requestAtEpoch=time.time(),
+                      method=self.command, requestAtEpoch=started_epoch, requestStartedMonotonicNs=started_mono_ns,
                       signedPathSha256=hashlib.sha256(self.path.encode()).hexdigest(),
                       range=self.headers.get('Range'), ifRange=self.headers.get('If-Range'),
                       bandwidthTest=bool(case), phase=BUDGET.phase,

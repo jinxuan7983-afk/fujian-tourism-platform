@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto')
 const automator = require('miniprogram-automator')
 const { atomicJson } = require('./evidence-file.cjs')
-const { probeAndroidStartup } = require('./tc31_android_startup.cjs')
+const { mediaRequests, probeAndroidStartup } = require('./tc31_android_startup.cjs')
 const { createAudioMonitor, bindPlayingTrack, confirmAudioRelease } = require('./tc31_android_audio_service.cjs')
 const startupProbe = process.argv.includes('--startup-probe')
 function argument(name) {
@@ -56,7 +56,7 @@ async function until(read, accept, milliseconds = 60000) {
   }
   throw Error('等待真实Android状态超时')
 }
-const mediaAll = (network, purpose) => network.events.filter(e => e.kind === 'androidStreamMediaRequest' && e.case === purpose)
+const mediaAll = (network, purpose) => mediaRequests(network.events, purpose)
 const media = (network, purpose) => network.events.filter(e => e.kind === 'androidStreamMediaRequest' && e.case === purpose && e.method === 'GET')
 const lists = network => network.events.filter(e => e.kind === 'androidStreamListResponse' && e.method === 'GET')
 const rangeStart = value => { const m = /^bytes=(\d+)-\d*$/.exec(value || ''); return m ? Number(m[1]) : null }
@@ -87,13 +87,19 @@ function completeHttp(network, request, status) {
     && ended.completeBodyHandedToSocket === true && ended.bytesSent === request.bodyBytes
     && ended.uncertainPartialWriteMaxBytes === 0 && !ended.errorType && !ended.stopRequested
 }
+function firstMediaGet(network, purpose) {
+  const requests = mediaAll(network, purpose).filter(request => request.method === 'GET')
+  if (requests.some(request => request.startedMonotonicNs === null)) return null
+  const first = requests.sort((a, b) => a.startedMonotonicNs - b.startedMonotonicNs)[0]
+  return first?.kind === 'androidStreamMediaRequest' ? first : null
+}
 function antecedents(network, target) {
   if (!Number.isFinite(target?.monotonic)) return null
   // Metadata is logged before headers/writes. Use its server monotonic time as
   // an upper bound on target arrival. Cross-boundary writes count conservatively.
   const cutoffNs = Math.ceil(target.monotonic * 1e9) + 1000000
-  return { cutoffNs, requests: network.events.filter(e => e.kind === 'androidStreamMediaRequest'
-    && e.requestId !== target.requestId && Number.isFinite(e.monotonic) && e.monotonic * 1e9 <= cutoffNs) }
+  return { cutoffNs, requests: mediaAll(network).filter(request => request.requestId !== target.requestId
+    && (request.startedMonotonicNs === null || request.startedMonotonicNs <= cutoffNs)) }
 }
 function uncachedOffsetProof(network, target) {
   const offset = rangeStart(target?.range), prior = antecedents(network, target)
@@ -138,7 +144,7 @@ function uncachedOffsetProof(network, target) {
   return { passed: prior.requests.length > 0 && !unknown.length && !openRequests.length && !overlap.length,
     requestedOffset: offset, targetRequestId: target.requestId, cutoffMonotonicNs: prior.cutoffNs,
     recordedIntervals: intervals.length, overlappingIntervals: overlap, unknownGeometryOrResponse: [...new Set(unknown)], openRequests,
-    method: 'all same-encoded ABC requests; server-metadata monotonic upper bound; cross-cutoff writes and every uncertain partial write counted; requires terminal records' }
+    method: 'all same-encoded ABC request ids from ingress/response/terminal; server-metadata monotonic upper bound; cross-cutoff writes and every uncertain partial write counted; requires terminal records' }
 }
 async function drainedEvidence(target, milliseconds = 45000) {
   return until(trace, network => {
@@ -419,7 +425,7 @@ async function main() {
   const a = await mount('A', cases), initialA = await play('A', cases), aPlayWall = Date.now()
   const aTarget = Math.round(cases.A.durationSeconds * seekPercent.A / 100)
   await sleep(25000); const laterA = healthy(await sample(), 'A'), aNetwork = await trace()
-  const aRequest = media(aNetwork, 'A')[0], aWallSeconds = (Date.now() - aPlayWall) / 1000
+  const aRequest = firstMediaGet(aNetwork, 'A'), aWallSeconds = (Date.now() - aPlayWall) / 1000
   const recordedABytes = aNetwork.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').flatMap(e => e.handoffs).reduce((sum, h) => sum + h.bytes, 0)
   const aUnrecordedAllowance = Math.ceil(aNetwork.androidBandwidth.rateBytesPerSecond * 3) + aNetwork.androidBandwidth.burstBoundBytes
   check('限速前置自然连续推进且整文件尚未完整传输', Math.abs(laterA.native.currentTime - initialA.native.currentTime - aWallSeconds) <= 4
@@ -450,7 +456,7 @@ async function main() {
   const handoffCountA = quietA.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').length
   await sleep(2500)
   const afterQuiet = await trace(), closedA = mediaAll(afterQuiet, 'A').map(request => requestEnd(afterQuiet, request))
-  check('A全部GET集合终态且观察2.5秒不再传输', JSON.stringify(mediaAll(afterQuiet, 'A').map(e => e.requestId).sort()) === JSON.stringify(aIds)
+  check('A全部媒体请求已有终态且观察2.5秒不再传输', JSON.stringify(mediaAll(afterQuiet, 'A').map(e => e.requestId).sort()) === JSON.stringify(aIds)
     && closedA.every(e => e && !e.stopRequested && !e.stopTruncated)
     && requestEnd(afterQuiet, farA)?.downstreamStatus === 206 && deliveredOffset(afterQuiet, farA, rangeStart(farA.range))
     && afterQuiet.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').length === handoffCountA, closedA)
@@ -459,7 +465,7 @@ async function main() {
   check('B自然轮尚无媒体请求，包括HEAD', mediaAll(await trace(), 'B').length === 0)
   const b = await mount('B', cases), started = await play('B', cases)
   const bTarget = Math.round(cases.B.durationSeconds * seekPercent.B / 100)
-  const firstB = await until(async () => media(await trace(), 'B')[0], Boolean)
+  const firstB = await until(async () => firstMediaGet(await trace(), 'B'), Boolean)
   check('B首次请求逐字对应本次实时原描述符', firstB.signedPathSha256 === b.descriptor.signedPathSha256
     && firstB.expiresAtEpoch === b.descriptor.expiresAtEpoch && firstB.requestAtEpoch < firstB.expiresAtEpoch && [200, 206].includes(firstB.upstreamStatus)
     && contentGeometry(firstB, cases.B.fileBytes) !== null)
@@ -490,7 +496,7 @@ async function main() {
   await shot('自然到期拖动前')
   const bSlider = await sdk(component.$('slider'), 'find audio slider B')
   const immediatelyBeforeSeek = healthy(await sample(), 'B'), beforeNetwork = await trace()
-  const beforeLists = lists(beforeNetwork).length, beforeBCount = media(beforeNetwork, 'B').length
+  const beforeLists = lists(beforeNetwork).length, beforeBIds = new Set(mediaAll(beforeNetwork, 'B').map(request => request.requestId))
   check('截图之后仍未缓冲到目标，记录真实拖动发出时间', Number.isFinite(immediatelyBeforeSeek.native.buffered)
     && immediatelyBeforeSeek.native.buffered >= immediatelyBeforeSeek.native.currentTime && immediatelyBeforeSeek.native.buffered < 1130)
   report.nativeBeforeSeek = immediatelyBeforeSeek.native
@@ -498,7 +504,7 @@ async function main() {
   const restored = await until(sample, s => boundedTarget(s, 'B', bTarget) && s.recovered && s.notice === '已恢复播放', 90000)
   const restoredAt = Date.now()
   await sleep(3500); const later = await sample(), after = await trace()
-  const old = media(after, 'B').slice(beforeBCount).find(e => e.upstreamStatus === 401 && e.code === 'MEDIA_LINK_EXPIRED'
+  const old = media(after, 'B').find(e => !beforeBIds.has(e.requestId) && e.upstreamStatus === 401 && e.code === 'MEDIA_LINK_EXPIRED'
     && e.signedPathSha256 === b.descriptor.signedPathSha256 && e.requestAtEpoch > e.expiresAtEpoch
     && e.requestAtEpoch >= seekIssuedAtEpoch && rangeStart(e.range) > 0)
   const freshList = lists(after).at(-1)

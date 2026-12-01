@@ -1,10 +1,20 @@
 function mediaRequests(events, purpose) {
   const requests = new Map()
   for (const event of events) {
-    if (event.case !== purpose || !['androidStreamMediaRequestStarted', 'androidStreamMediaRequest', 'androidStreamResponseEnded'].includes(event.kind)) continue
-    if (!requests.has(event.requestId) || event.kind === 'androidStreamMediaRequest') requests.set(event.requestId, event)
+    if (!event.case || event.case === 'LIST' || (purpose && event.case !== purpose)
+      || !['androidStreamMediaRequestStarted', 'androidStreamMediaRequest', 'androidStreamResponseEnded'].includes(event.kind)) continue
+    let request = requests.get(event.requestId)
+    if (!request) { request = {}; requests.set(event.requestId, request) }
+    if (event.kind === 'androidStreamMediaRequestStarted') request.ingress = event
+    else if (event.kind === 'androidStreamMediaRequest') request.response = event
+    else request.terminal = event
   }
-  return [...requests.values()]
+  return [...requests.values()].map(({ ingress, response, terminal }) => {
+    const event = response || ingress || terminal
+    const stamped = ingress?.requestStartedMonotonicNs ?? event.requestStartedMonotonicNs
+    const recorded = Number.isFinite(ingress?.monotonic) ? Math.floor(ingress.monotonic * 1e9) : null
+    return { ...event, startedMonotonicNs: Number.isSafeInteger(stamped) && stamped > 0 ? stamped : recorded }
+  })
 }
 const responseEnds = events => new Map(events.filter(event => event.kind === 'androidStreamResponseEnded').map(event => [event.requestId, event]))
 
@@ -144,4 +154,4 @@ async function probeAndroidStartup({ mini, cases, runId, trace, until, sdk, slee
   }
 }
 
-module.exports = { probeAndroidStartup, summarizeStartupRequests }
+module.exports = { probeAndroidStartup, summarizeStartupRequests, mediaRequests }

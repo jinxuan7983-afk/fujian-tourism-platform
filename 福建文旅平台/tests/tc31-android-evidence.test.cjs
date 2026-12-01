@@ -2,9 +2,11 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm')
 const { bindPlayingTrack, confirmAudioRelease, parseAudioSnapshot } = require('./tc31_android_audio_service.cjs')
+const { mediaRequests } = require('./tc31_android_startup.cjs')
 // Load only pure evidence helpers; never import/run the SDK driver or a phone.
 const source = fs.readFileSync(path.join(__dirname, 'tc31_android_ui.cjs'), 'utf8')
 const context = vm.createContext({ setTimeout, clearTimeout, performance, sleep: ms => new Promise(resolve => setTimeout(resolve, ms)),
+  mediaAll: (trace, purpose) => mediaRequests(trace.events, purpose),
   sdkTimeout: 30000, sdkDeadlineCode: 'TC31_SDK_DEADLINE', rangeStart: value => {
   const m = /^bytes=(\d+)-\d*$/.exec(value || ''); return m ? Number(m[1]) : null
 } })
@@ -15,6 +17,7 @@ const total = 100000, target = { kind: 'androidStreamMediaRequest', requestId: '
   upstreamStatus: 401, range: 'bytes=50000-', monotonic: 100 }
 function response(id, at = 90, start = 0, length = total) {
   return { kind: 'androidStreamMediaRequest', requestId: id, method: 'GET', case: id, monotonic: at,
+    requestStartedMonotonicNs: Math.round(at * 1e9),
     upstreamStatus: start === 0 && length === total ? 200 : 206, injected: false, explicitTransportTruncation: false,
     contentRange: start === 0 && length === total ? null : `bytes ${start}-${start + length - 1}/${total}`,
     contentLength: String(length), bodyBytes: length }
@@ -49,6 +52,39 @@ test('跨拖动快照新增同编码请求的已交付字节不能被漏算', ()
   const after = network(...oldPrefix(), response('new-between-snapshot-and-target', 99, 50000, 1000),
     chunk('new-between-snapshot-and-target', 50000, 99.5), ended('new-between-snapshot-and-target'), target)
   assert.equal(context.uncachedOffsetProof(after, target).passed, false)
+})
+
+test('代理入口已到而响应元数据未就绪时保持未排空，迟到元数据按入站时刻合并', () => {
+  const ingress = { kind: 'androidStreamMediaRequestStarted', case: 'C', requestId: 'slow-upstream', method: 'GET',
+    monotonic: 99.5, requestStartedMonotonicNs: 99500000000 }
+  const early = context.uncachedOffsetProof(network(...oldPrefix(), ingress, target), target)
+  assert.equal(early.passed, false)
+  assert.deepEqual(Array.from(early.openRequests), ['slow-upstream'])
+  const late = { ...response('slow-upstream', 101, 50000, 1000), case: 'C', requestStartedMonotonicNs: 99500000000 }
+  const terminal = { ...ended('slow-upstream'), case: 'C' }
+  const after = network(...oldPrefix(), ingress, target, late, chunk('slow-upstream', 50000, 102), terminal)
+  assert.equal(context.uncachedOffsetProof(after, target).passed, true)
+  assert.deepEqual(Array.from(context.antecedents(after, target).requests.map(row => row.requestId)), ['prefix', 'slow-upstream'])
+})
+
+test('仅有终态且缺少入站时间的媒体请求保守纳入，已知后到的请求及列表请求排除', () => {
+  const terminal = { ...ended('no-metadata', 0), method: 'GET', case: 'C', monotonic: 102 }
+  const after = { ...terminal, requestId: 'after-target', requestStartedMonotonicNs: 101000000000 }
+  const list = { ...terminal, requestId: 'list', case: 'LIST' }
+  const proof = context.uncachedOffsetProof(network(...oldPrefix(), target, terminal, list, after), target)
+  assert.equal(proof.passed, false)
+  assert.deepEqual(Array.from(proof.unknownGeometryOrResponse), ['no-metadata'])
+  assert.equal(context.uncachedOffsetProof(network(...oldPrefix(), target, list, after), target).passed, true)
+})
+
+test('首个 GET 以入站顺序为准，等待同一请求的响应元数据', () => {
+  const ingress = { kind: 'androidStreamMediaRequestStarted', case: 'B', requestId: 'first', method: 'GET',
+    requestStartedMonotonicNs: 90000000000 }
+  const second = { ...response('second', 92), case: 'B' }
+  const pending = network(ingress, second)
+  assert.equal(context.firstMediaGet(pending, 'B'), null)
+  pending.events.push({ ...response('first', 95), case: 'B', requestStartedMonotonicNs: 90000000000 })
+  assert.equal(context.firstMediaGet(pending, 'B')?.requestId, 'first')
 })
 test('同一目标请求自身不算此前缓存，但其他资产的写入仍算', () => {
   const target206 = { ...response('target', 100, 50000, 1000), range: 'bytes=50000-' }
