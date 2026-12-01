@@ -355,7 +355,10 @@ async function main() {
       info = await sdk(mini.systemInfo(), 'systemInfo')
     }
   } finally { clearInterval(heartbeat) }
-  const actual = await sdk(mini.evaluate(() => ({ apiBase: getApp().globalData.apiBase, runId: getApp().globalData.verificationRunId })), 'verify Android fixture identity')
+  const actual = await until(() => mini.evaluate(() => {
+    const data = getApp()?.globalData
+    return data ? { apiBase: data.apiBase, runId: data.verificationRunId } : null
+  }), value => value?.runId === cfg.runId && value.apiBase === 'http://127.0.0.1:18098/api/v1')
   check('实际Android平台API和编译运行号三门槛', String(info.platform).toLowerCase() === 'android'
     && actual.apiBase === 'http://127.0.0.1:18098/api/v1' && actual.runId === cfg.runId)
   verified = true

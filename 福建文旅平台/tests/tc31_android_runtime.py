@@ -176,6 +176,7 @@ class AndroidStreamHandler(BASE_HANDLER):
             except (ValueError, TypeError) as error:
                 common['expiresAtEpoch'] = None
                 common['expiresAtParseError'] = type(error).__name__
+            runtime.event('androidStreamMediaRequestStarted', **common)
         upstream = http.client.HTTPConnection('127.0.0.1', demo.API_PORT, timeout=30)
         data, sent, status, complete = b'', 0, None, False
         downstream_status = None

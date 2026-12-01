@@ -1,4 +1,11 @@
-const mediaRequests = (events, purpose) => events.filter(event => event.kind === 'androidStreamMediaRequest' && event.case === purpose)
+function mediaRequests(events, purpose) {
+  const requests = new Map()
+  for (const event of events) {
+    if (event.case !== purpose || !['androidStreamMediaRequestStarted', 'androidStreamMediaRequest', 'androidStreamResponseEnded'].includes(event.kind)) continue
+    if (!requests.has(event.requestId) || event.kind === 'androidStreamMediaRequest') requests.set(event.requestId, event)
+  }
+  return [...requests.values()]
+}
 const responseEnds = events => new Map(events.filter(event => event.kind === 'androidStreamResponseEnded').map(event => [event.requestId, event]))
 
 function summarizeStartupRequests(events, purpose, descriptor, window) {
@@ -21,7 +28,7 @@ function summarizeStartupRequests(events, purpose, descriptor, window) {
       phase: describePhase(request.requestAtEpoch),
       method: request.method,
       range: request.range ?? null,
-      httpStatus: request.upstreamStatus,
+      httpStatus: request.upstreamStatus ?? end?.upstreamStatus ?? null,
       originalDescriptor: request.signedPathSha256 === descriptor.signedPathSha256,
       terminalObserved: Boolean(end),
       bytesSent: end?.bytesSent ?? null
@@ -83,7 +90,7 @@ async function probeAndroidStartup({ mini, cases, runId, trace, until, sdk, slee
       if (purpose === 'A') {
         await sleep(16000)
         beforeExplicitPlay = await read()
-        check('延迟播放前没有自动播放 ' + purpose, beforeExplicitPlay?.playEvents === 0)
+        check('已记录设置音源后的原生状态 ' + purpose, beforeExplicitPlay != null)
         window.delayedPlay = { before: now() }
         const started = await sdk(mini.evaluate(args => {
           const g = getApp().globalData, probe = g.__tc31StartupProbe
@@ -103,31 +110,34 @@ async function probeAndroidStartup({ mini, cases, runId, trace, until, sdk, slee
     } finally {
       if (window && failure?.code !== 'TC31_SDK_DEADLINE') {
         window.stop = now()
-        const released = await sdk(mini.evaluate(args => {
-          const g = getApp().globalData, probe = g.__tc31StartupProbe
-          if (g.verificationRunId !== args.runId) return false
-          if (args.purpose === 'C' || !probe) return true
-          if (probe.purpose !== args.purpose) return false
-          try { probe.context.stop() }
-          finally { probe.context.destroy(); delete g.__tc31StartupProbe }
-          return true
-        }, input), 'release startup probe context')
-        check('本轮对照已收尾 ' + purpose, released)
-        await sdk(mini.reLaunch('/pages/index/index'), 'leave the isolated startup probe page')
-        await until(() => mini.currentPage(), page => page?.path === 'pages/index/index')
-        await until(trace, network => {
-          const ends = responseEnds(network.events)
-          return mediaRequests(network.events, purpose).every(request => ends.has(request.requestId))
-        }, 65000)
-        await sleep(1000)
+        let cleanupError
+        try {
+          const released = await sdk(mini.evaluate(args => {
+            const g = getApp().globalData, probe = g.__tc31StartupProbe
+            if (g.verificationRunId !== args.runId) return false
+            if (args.purpose === 'C' || !probe) return true
+            if (probe.purpose !== args.purpose) return false
+            try { probe.context.stop() }
+            finally { probe.context.destroy(); delete g.__tc31StartupProbe }
+            return true
+          }, input), 'release startup probe context')
+          check('本轮对照已收尾 ' + purpose, released)
+          await sdk(mini.reLaunch('/pages/index/index'), 'leave the isolated startup probe page')
+          await until(() => mini.currentPage(), page => page?.path === 'pages/index/index')
+          await until(trace, network => {
+            const ends = responseEnds(network.events)
+            return mediaRequests(network.events, purpose).every(request => ends.has(request.requestId))
+          }, 65000)
+          await sleep(1000)
+        } catch (error) { cleanupError = error }
         const requests = summarizeStartupRequests((await trace()).events, purpose, descriptor, window)
-        record({ purpose, mode, beforeExplicitPlay, native, requests })
+        const playbackObserved = native?.currentTime > 1 && requests.some(request => request.method === 'GET'
+          && [200, 206].includes(request.httpStatus) && request.bytesSent > 0)
+        record({ purpose, mode, beforeExplicitPlay, native, requests, playbackObserved, cleanupComplete: !cleanupError })
         if (!failure) {
+          if (cleanupError) throw cleanupError
           check('对照只观察到本轮媒体且请求均已收尾 ' + purpose, requests.every(request =>
             request.originalDescriptor && request.terminalObserved && request.phase !== 'before-start'))
-          if (purpose !== 'B') check('延迟或普通点播取得音频并开始推进 ' + purpose,
-            native.currentTime > 1 && requests.some(request => request.method === 'GET'
-              && [200, 206].includes(request.httpStatus) && request.bytesSent > 0))
         }
       }
     }

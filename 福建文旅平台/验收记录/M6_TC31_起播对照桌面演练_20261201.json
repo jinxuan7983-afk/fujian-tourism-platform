@@ -1,0 +1,103 @@
+{
+  "localDate": "2026-12-01",
+  "platform": "devtools",
+  "sdkVersion": "3.18.0",
+  "isolatedRun": "20261201T175436+0800-fe461650",
+  "priorDesktopInitRaceReproduced": true,
+  "passedProbeChecks": 25,
+  "sharedBytesPerSecond": 15377,
+  "scenarios": [
+    {
+      "group": "A",
+      "mode": "src-then-delayed-play",
+      "requestIngressCount": 1,
+      "request": {
+        "millisecondsFromStart": 248,
+        "phase": "before-play",
+        "method": "GET",
+        "range": null,
+        "httpStatus": 200,
+        "originalDescriptor": true,
+        "terminalObserved": true,
+        "bytesSent": 909312
+      },
+      "nativeBeforeExplicitPlay": {
+        "currentTime": 0,
+        "paused": true,
+        "buffered": 0,
+        "playEvents": 0,
+        "canplayEvents": 0,
+        "errorEvents": 0
+      },
+      "nativeAfterObservation": {
+        "currentTime": 0,
+        "paused": true,
+        "buffered": 0,
+        "playEvents": 0,
+        "canplayEvents": 0,
+        "errorEvents": 0
+      },
+      "playbackObserved": false,
+      "perCaseCleanupComplete": true
+    },
+    {
+      "group": "B",
+      "mode": "autoplay-then-src",
+      "requestIngressCount": 1,
+      "request": {
+        "millisecondsFromStart": 5,
+        "phase": "startup",
+        "method": "GET",
+        "range": null,
+        "httpStatus": 200,
+        "originalDescriptor": true,
+        "terminalObserved": true,
+        "bytesSent": 909312
+      },
+      "nativeBeforeExplicitPlay": null,
+      "nativeAfterObservation": {
+        "currentTime": 0,
+        "paused": true,
+        "buffered": 0,
+        "playEvents": 0,
+        "canplayEvents": 0,
+        "errorEvents": 0
+      },
+      "playbackObserved": false,
+      "perCaseCleanupComplete": true
+    },
+    {
+      "group": "C",
+      "mode": "stock-play-button",
+      "requestIngressCount": 1,
+      "request": {
+        "millisecondsFromStart": 22,
+        "phase": "startup",
+        "method": "GET",
+        "range": null,
+        "httpStatus": 200,
+        "originalDescriptor": true,
+        "terminalObserved": true,
+        "bytesSent": 909312
+      },
+      "nativeBeforeExplicitPlay": null,
+      "nativeAfterObservation": {
+        "currentTime": 0,
+        "paused": true,
+        "buffered": 0,
+        "playEvents": null,
+        "canplayEvents": null,
+        "errorEvents": null
+      },
+      "playbackObserved": false,
+      "perCaseCleanupComplete": true
+    }
+  ],
+  "cleanShutdown": {
+    "isolatedRuntimeStopped": true,
+    "sourceFilesUnchanged": true,
+    "requestThreadsDrained": true
+  },
+  "androidStartupProbeStatus": "not-tested-in-this-run",
+  "androidNaturalExpiryRangeStatus": "not-tested-in-this-run"
+}
