@@ -235,6 +235,10 @@ Check '真机驱动正常退出，保留本轮私有日志' {
     Set-Content -LiteralPath $script -Value "console.log(JSON.stringify(process.argv.slice(2)))"
     Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 -StartupProbe
     Expect ((Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw).Trim() -eq '["--startup-probe"]') 'Startup flag missing from native driver'
+    $hostExe = (Get-Process -Id $PID).Path
+    Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 -Adb $hostExe -TransportId '21'
+    $arguments = Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw | ConvertFrom-Json
+    Expect (($arguments -join '|') -ceq ('--adb|' + $hostExe + '|--transport-id|21')) 'Resolved executable and scoped transport must reach the driver unchanged'
     Set-Content -LiteralPath $script -Value 'process.exitCode = 7'
     Expect-Failure { Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 } '退出码 7'
 }

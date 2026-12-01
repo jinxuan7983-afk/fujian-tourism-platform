@@ -1,6 +1,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm')
+const { bindPlayingTrack, confirmAudioRelease, parseAudioSnapshot } = require('./tc31_android_audio_service.cjs')
 // Load only pure evidence helpers; never import/run the SDK driver or a phone.
 const source = fs.readFileSync(path.join(__dirname, 'tc31_android_ui.cjs'), 'utf8')
 const context = vm.createContext({ setTimeout, clearTimeout, performance, sleep: ms => new Promise(resolve => setTimeout(resolve, ms)),
@@ -192,4 +193,43 @@ test('观察器附加前的失败清理只能作操作性释放，不能变成�
   const updatedRead = vm.runInContext('readCleanupState', context)
   assert.equal(updatedRead({ runId: 'isolated-run', purpose: 'B', failureCleanup: false }).matching, false)
   assert.equal(updatedRead({ runId: 'isolated-run', purpose: 'B', failureCleanup: true }).unobservedFailureCleanup, true)
+})
+
+const audioUid = '12345', playerId = '91'
+const audioSnapshot = (rows, log = '', uid = audioUid) => parseAudioSnapshot(
+  `PlaybackActivityMonitor dump time: 5:29:18 PM\nplayers:\n${rows.join('\n')}\nducked players piids:\n${log}`, uid)
+const sessionRow = (id = playerId, uid = audioUid) =>
+  ` AudioPlaybackConfiguration piid:${id} deviceIds:[3] type:android.media.AudioTrack u/pid:${uid}/5001 state:started attr:AudioAttributes: usage=USAGE_MEDIA sessionId:6001`
+const releasedLog = '12-01 17:29:18:220 player piid:91 event:stopped\n12-01 17:29:18:259 releasing player piid:91, uid:12345'
+
+test('用已记录的真机停播样本验证销毁后旧 getter 无法阻断独立的系统释放证据', () => {
+  const saved = JSON.parse(fs.readFileSync(path.join(__dirname,
+    '../验收记录/M6_Android主项目网络恢复与长音频复测_20261201.json'), 'utf8')).backgroundLifecycle.cleanupObservation
+  const binding = bindPlayingTrack(audioSnapshot([]), audioSnapshot([sessionRow(), sessionRow('92', '12346')]))
+  const release = confirmAudioRelease(binding, audioSnapshot([], releasedLog))
+  assert.deepEqual(release, { stoppedAt: '12-01 ' + saved.nativeAndroidAudioLog.nativeAudioTrackStoppedAt,
+    releasedAt: '12-01 ' + saved.nativeAndroidAudioLog.nativeAudioTrackReleasedAt })
+  const sample = { matching: saved.ownerMatches, alive: !saved.ownerDetached, contextNull: saved.ownerContextIsNull,
+    nativeReadable: true, hadContext: true, paused: saved.nativeContextPaused, currentTime: saved.nativePositionSeconds,
+    stops: saved.stopCallbackCount, unobservedFailureCleanup: false }
+  assert.equal(context.cleanupEvidence(sample).accepted, false)
+  assert.equal(context.cleanupEvidence({ ...sample, matching: false }, release).accepted, false)
+  assert.equal(context.cleanupEvidence({ ...sample, unobservedFailureCleanup: true }, release).accepted, false)
+  assert.equal(context.cleanupEvidence({ ...sample, contextNull: false }, release).accepted, false)
+  assert.equal(context.cleanupEvidence(sample, release).accepted, true)
+  assert.equal(context.cleanupEvidence({ ...sample, paused: true, currentTime: 0, stops: 1 }).accepted, true)
+})
+
+test('拒绝旧释放事件、活跃歧义、复用播放器编号与不完整的系统证据', () => {
+  assert.equal(parseAudioSnapshot('unsupported audio service dump', audioUid), null)
+  assert.equal(bindPlayingTrack(audioSnapshot([sessionRow()]), audioSnapshot([sessionRow()])), null)
+  assert.equal(bindPlayingTrack(audioSnapshot([]), audioSnapshot([sessionRow(), sessionRow('92')])), null)
+  const preceding = bindPlayingTrack(audioSnapshot([]), audioSnapshot([sessionRow()], releasedLog))
+  assert.equal(confirmAudioRelease(preceding, audioSnapshot([], releasedLog)), null)
+  const binding = bindPlayingTrack(audioSnapshot([]), audioSnapshot([sessionRow()]))
+  assert.equal(confirmAudioRelease(binding, audioSnapshot([sessionRow('92')], releasedLog)), null)
+  assert.equal(confirmAudioRelease(binding, audioSnapshot([], releasedLog.replace('uid:12345', 'uid:12346'))), null)
+  assert.equal(confirmAudioRelease(binding, audioSnapshot([], releasedLog.split('\n')[0])), null)
+  assert.equal(confirmAudioRelease(binding, audioSnapshot([], releasedLog.split('\n').reverse().join('\n'))), null)
+  assert.equal(confirmAudioRelease(binding, audioSnapshot([], '12-01 17:29:18:000 new player piid:91 uid/pid:12345/5001\n' + releasedLog)), null)
 })

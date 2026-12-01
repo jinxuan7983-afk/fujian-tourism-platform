@@ -4,7 +4,14 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const automator = require('miniprogram-automator')
 const { atomicJson } = require('./evidence-file.cjs')
 const { probeAndroidStartup } = require('./tc31_android_startup.cjs')
+const { createAudioMonitor, bindPlayingTrack, confirmAudioRelease } = require('./tc31_android_audio_service.cjs')
 const startupProbe = process.argv.includes('--startup-probe')
+function argument(name) {
+  const index = process.argv.indexOf(name)
+  return index < 0 ? undefined : process.argv[index + 1]
+}
+const readAudioSnapshot = createAudioMonitor(argument('--adb'), argument('--transport-id'))
+const audioBeforePlay = new Map(), audioReleaseByCase = new Map()
 const root = path.resolve(__dirname, '..'), sha = value => crypto.createHash('sha256').update(value).digest('hex')
 const active = JSON.parse(fs.readFileSync(path.join(root, '.local/resilience-active.json'), 'utf8'))
 if (!/^\d{8}T\d{6}\+0800-[a-z0-9]{8}$/.test(active.runId)) throw Error('Invalid isolated run id')
@@ -219,6 +226,8 @@ async function shot(label) {
   save()
 }
 async function mount(purpose, cases) {
+  audioBeforePlay.delete(purpose)
+  audioReleaseByCase.delete(purpose)
   const before = lists(await trace()).length
   page = await sdk(mini.reLaunch('/pages/verification-audio/index'), 'open isolated audio page')
   component = await until(() => page.$('#tc31-audio'), Boolean)
@@ -243,6 +252,7 @@ async function mount(purpose, cases) {
 }
 async function play(purpose, cases) {
   const controls = await sdk(component.$$('.audio-head'), 'find audio play controls')
+  if (readAudioSnapshot) audioBeforePlay.set(purpose, await readAudioSnapshot().catch(() => null))
   await sdk(controls[['A', 'B', 'C'].indexOf(purpose)].tap(), 'play audio ' + purpose)
   await observe(purpose, cases[purpose].audioId)
   return until(sample, s => healthy(s, purpose).native.currentTime > 2 && s.native.paused === false)
@@ -275,9 +285,16 @@ const readCleanupState = new Function('input', `
     contextNull: m.owner._context === null, hadContext: !!m.context, paused, currentTime, nativeReadable,
     stops: m.stops, unobservedFailureCleanup: m.unobservedFailureCleanup };
 `)
+function cleanupEvidence(sample, systemRelease) {
+  const detached = sample.matching && sample.alive === false && sample.contextNull === true
+  const callbackRelease = sample.nativeReadable && sample.paused === true && sample.currentTime === 0 && sample.stops > 0
+  return { detached: Boolean(detached), accepted: Boolean(detached && !sample.unobservedFailureCleanup
+    && sample.hadContext && (callbackRelease || systemRelease)), callbackRelease: Boolean(callbackRelease), systemRelease }
+}
 async function leaveOwned({ failureCleanup = false } = {}) {
   const args = { runId: cfg.runId, purpose: currentCase, failureCleanup }
   const read = () => mini.evaluate(readCleanupState, args)
+  let playingTrack
   const current = await sdk(mini.currentPage(), 'get cleanup page')
   if (current.path === 'pages/index/index') {
     const stored = await sdk(read(), 'read cleanup snapshot')
@@ -308,18 +325,30 @@ async function leaveOwned({ failureCleanup = false } = {}) {
     if (!captured && failureCleanup) { report.failureCleanup = { acceptanceEvidence: false, reason: 'Current page/owner/context did not match; no blind navigation performed' }; save(); return false }
     check('收尾登记仍为本轮同case拥有的组件与context', captured)
     const leave = await sdk(current.$('#leave-audio'), 'find audio exit control')
+    if (!failureCleanup && readAudioSnapshot && audioBeforePlay.get(currentCase)) {
+      playingTrack = bindPlayingTrack(audioBeforePlay.get(currentCase), await readAudioSnapshot().catch(() => null))
+    }
     await sdk(leave.tap(), 'leave audio page')
     await until(() => mini.currentPage(), p => p?.path === 'pages/index/index')
   }
-  await until(read, s => s.matching && !s.alive && s.contextNull && s.nativeReadable && (!s.hadContext || s.paused))
-  await sleep(1500); const later = await sdk(read(), 'verify final cleanup snapshot')
-  report.cleanupSamples = report.cleanupSamples || []; report.cleanupSamples.push(later)
-  const released = later.matching && !later.alive && later.contextNull && later.nativeReadable
-    && (!later.hadContext || later.paused && later.currentTime === 0 && later.stops > 0)
-  if (failureCleanup && later.unobservedFailureCleanup) {
-    report.failureCleanup = { acceptanceEvidence: false, released, state: later }; save(); return released
+  await until(read, s => cleanupEvidence(s).detached)
+  await sleep(1500)
+  const later = await sdk(read(), 'verify final cleanup snapshot')
+  if (failureCleanup) {
+    const detached = cleanupEvidence(later).detached
+    report.failureCleanup = { acceptanceEvidence: false, componentDetached: detached, state: later }
+    save()
+    return detached
   }
-  check('同case同context真实离页停止并释放引用 ' + currentCase, released && !later.unobservedFailureCleanup, later)
+  let systemRelease = audioReleaseByCase.get(currentCase)
+  if (!systemRelease && playingTrack && !cleanupEvidence(later).accepted) {
+    systemRelease = await until(async () => confirmAudioRelease(playingTrack, await readAudioSnapshot()), Boolean, 15000)
+      .catch(() => null)
+    if (systemRelease) audioReleaseByCase.set(currentCase, systemRelease)
+  }
+  const evidence = cleanupEvidence(later, systemRelease ?? null)
+  report.cleanupSamples = report.cleanupSamples || []; report.cleanupSamples.push({ ...later, ...evidence })
+  check('同case同context真实离页停止并释放引用 ' + currentCase, evidence.accepted, { ...later, ...evidence })
   return true
 }
 async function main() {
