@@ -1,0 +1,133 @@
+{
+  "localDate": "2026-12-01",
+  "mainAndroidUsb": {
+    "port": 8081,
+    "scenicListHttpStatus": 200,
+    "publishedSpots": 11,
+    "homeRenderedRealScenicCovers": true,
+    "physicalScreenshotSha256": "5f67f1d9e4c27c3debc2eea0b4f28478dc596ab113f785ea15d89a7008afab78"
+  },
+  "strictAudioRetest": {
+    "runId": "20261201T170206+0800-7733813b",
+    "deviceSdk": "3.18.1",
+    "trackDurationSeconds": 1200,
+    "wallSeconds": 25.443,
+    "nativeProgressStartSeconds": 2.541,
+    "nativeProgressEndSeconds": 17.218,
+    "startupGetCountForSameDescriptor": 2,
+    "startupGetGapMilliseconds": 9.55,
+    "bothStartupGetsWereFullHttp200": true,
+    "sharedBytesPerSecond": 15377,
+    "preconditionPassed": false,
+    "strictRangeReached": false,
+    "isolatedServiceStopped": true
+  },
+  "operatingSystemBackgroundObserved": {
+    "runId": "20261201T171946+0800-bd0f6759",
+    "nativeAudioTrackStartedAt": "17:21:37:238",
+    "nativeAudioTrackStoppedAt": "17:21:47:979",
+    "nativeAudioTrackReleasedAt": "17:21:48:031",
+    "androidDesktopObserved": true,
+    "originalGuideAfterReturn": true,
+    "oldContextReleased": true,
+    "stayedIdleOnReturn": true,
+    "transcriptStillVisible": true,
+    "restartEvaluatedBeforeIsolatedShutdown": false
+  },
+  "backgroundLifecycle": {
+    "runId": "20261201T172549+0800-c1b85878",
+    "deviceSdk": "3.18.1",
+    "passed": true,
+    "runnerCompletedAllAssertions": false,
+    "checks": [
+      {
+        "name": "读取前明确隔离会话键与非空合成凭据",
+        "passed": true
+      },
+      {
+        "name": "独立Android共享带宽网络场景明确",
+        "passed": true
+      },
+      {
+        "name": "实际Android平台API和编译运行号三门槛",
+        "passed": true
+      },
+      {
+        "name": "仅本轮合成会话，没有冒充真实微信登录",
+        "passed": true
+      },
+      {
+        "name": "A与B之前无任何媒体请求，包括HEAD",
+        "passed": true
+      },
+      {
+        "name": "识别 Android 系统桌面及微信小程序活动",
+        "passed": true
+      },
+      {
+        "name": "登记本次挂载组件所有权 C",
+        "passed": true
+      },
+      {
+        "name": "新挂载读取当轮三条真实20分钟音轨 C",
+        "passed": true
+      },
+      {
+        "name": "列表真实完整交付且未注入 C",
+        "passed": true
+      },
+      {
+        "name": "实时原始描述符600秒且来源明确 C",
+        "passed": true
+      },
+      {
+        "name": "只附加被动原生观察器 C",
+        "passed": true
+      },
+      {
+        "name": "切后台前原生音轨已推进且可查看文字稿",
+        "passed": true
+      },
+      {
+        "name": "已进入 Android 桌面并返回同一微信小程序任务",
+        "passed": true
+      },
+      {
+        "name": "回前台后旧音频已释放、未自动恢复且保留文字稿",
+        "passed": true
+      },
+      {
+        "name": "只附加被动原生观察器 C",
+        "passed": true
+      },
+      {
+        "name": "主动重播创建新原生实例并从起点推进",
+        "passed": true
+      },
+      {
+        "name": "收尾登记仍为本轮同case拥有的组件与context",
+        "passed": true
+      }
+    ],
+    "failure": "等待真实Android状态超时",
+    "restartedNativeSeconds": 2.882,
+    "cleanupObservation": {
+      "platform": "android",
+      "runId": "20261201T172549+0800-c1b85878",
+      "expectedRun": true,
+      "route": "pages/index/index",
+      "ownerMatches": true,
+      "ownerDetached": true,
+      "ownerContextIsNull": true,
+      "nativeContextPaused": false,
+      "nativePositionSeconds": 5.101,
+      "stopCallbackCount": 0,
+      "nativeAndroidAudioLog": {
+        "nativeAudioTrackStartedAt": "17:29:12:629",
+        "nativeAudioTrackStoppedAt": "17:29:18:220",
+        "nativeAudioTrackReleasedAt": "17:29:18:259"
+      }
+    },
+    "isolatedServiceStopped": true
+  }
+}
