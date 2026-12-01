@@ -189,6 +189,36 @@ class T37ControlTest(unittest.TestCase):
         self.assertFalse(result['complete'])
         self.assertEqual(result['cleanupErrors'], ['TimeoutExpired'])
 
+    def test_route_fixture_uses_distinct_published_coordinates_and_anonymous_map(self):
+        origin, hidden = {'id': '10'}, {'id': '11'}
+        template = {'name': '三坊七巷', 'latitude': 26.081, 'longitude': 119.297, 'coverAssetId': 'origin-cover'}
+        items = [{'id': '10', 'latitude': '26.081000', 'longitude': 119.297},
+                 {'id': '12', 'latitude': 26.0908, 'longitude': '119.291000'}]
+        with (mock.patch.object(runner, 'upload', return_value='destination-cover') as upload,
+              mock.patch.object(runner, 'api', side_effect=[{'id': '12', 'version': 0}, {'id': '12'}, {'items': items}]) as api,
+              mock.patch.dict(runner.REPORT, checks=[])):
+            result = runner.prepare_route_fixture(origin, hidden, template, 'isolated-admin')
+            self.assertTrue(runner.REPORT['checks'][0]['passed'])
+        self.assertEqual(result, {'originSpotId': '10', 'destinationSpotId': '12'})
+        upload.assert_called_once_with(self.local / 'm4-covers/xihu.png', 'RESOURCE_IMAGE', 'isolated-admin')
+        self.assertEqual(template['coverAssetId'], 'origin-cover')
+        self.assertEqual(api.call_args_list[0].args[2]['coverAssetId'], 'destination-cover')
+        self.assertEqual(api.call_args_list[1], mock.call('/admin/spots/12/status', 'PATCH',
+                                                        {'version': 0, 'status': 'PUBLISHED'}, 'isolated-admin'))
+        self.assertEqual(api.call_args_list[2], mock.call('/map/spots?city=%E7%A6%8F%E5%B7%9E'))
+
+    def test_route_fixture_rejects_visible_draft(self):
+        origin, hidden = {'id': '10'}, {'id': '11'}
+        template = {'latitude': 26.081, 'longitude': 119.297}
+        items = [{'id': item_id, 'latitude': latitude, 'longitude': longitude} for item_id, latitude, longitude in
+                 [('10', 26.081, 119.297), ('11', 26.081, 119.297), ('12', 26.0908, 119.291)]]
+        with (mock.patch.object(runner, 'upload', return_value='destination-cover'),
+              mock.patch.object(runner, 'api', side_effect=[{'id': '12', 'version': 0}, {'id': '12'}, {'items': items}]),
+              mock.patch.dict(runner.REPORT, checks=[])):
+            with self.assertRaisesRegex(RuntimeError, '未发布地点不可见'):
+                runner.prepare_route_fixture(origin, hidden, template, 'isolated-admin')
+            self.assertFalse(runner.REPORT['checks'][0]['passed'])
+
 
 if __name__ == '__main__':
     unittest.main()

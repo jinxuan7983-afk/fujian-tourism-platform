@@ -3,6 +3,7 @@
 后台18087/15175，独立随机MySQL；微信/地图密钥仅在服务端私有内存中加载。
 通过.local/t37-command.json控制自己创建的后端断开/恢复/结束，不操作主项目。
 """
+import argparse
 import base64
 import datetime as dt
 import hashlib
@@ -185,7 +186,7 @@ def watch_controls(mysql, vite):
         time.sleep(.3)
 
 
-def main():
+def main(*, route_fixture=False):
     global PORT,ENV
     RUNTIME.mkdir(parents=True)
     for port in [18087,15175]:
@@ -208,7 +209,7 @@ def main():
             if config.get(key):ENV[env_key]=str(config[key])
     start_backend('backend')
     check('真实JAR完成V1至V10迁移',sql('SELECT COUNT(*) FROM t37_e2e.flyway_schema_history WHERE success=1;')=='10')
-    fixture=prepare()
+    fixture=prepare(route_fixture=route_fixture)
     vite=launch([str(NODE),str(ROOT/'admin/node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','15175','--strictPort'],'admin',ENV,ROOT/'admin')
     wait_http('http://127.0.0.1:15175/',vite)
     fixture.update(runId=RUN_ID,stamp=STAMP,runtime=str(RUNTIME),schema='t37_e2e',dbPort=PORT,dbPassword=PASSWORD,adminUser='admin',adminPassword=ADMIN_PASSWORD,backendPort=18087,adminPort=15175,jarSha256=REPORT['jarSha256'])
@@ -220,12 +221,30 @@ def main():
     return finish_id
 
 
-def prepare():
+def prepare_route_fixture(origin, hidden, template, token):
+    cover = upload(LOCAL / 'm4-covers/xihu.png', 'RESOURCE_IMAGE', token)
+    body = {**template, 'name': 'T37隔离·福州西湖公园', 'address': '福州市鼓楼区湖滨路（隔离验收）',
+            'latitude': 26.0908, 'longitude': 119.291, 'coverAssetId': cover}
+    destination = api('/admin/spots', 'POST', body, token)
+    destination = api('/admin/spots/' + destination['id'] + '/status', 'PATCH',
+                      dict(version=destination['version'], status='PUBLISHED'), token)
+    expected = {str(origin['id']): (template['latitude'], template['longitude']),
+                str(destination['id']): (body['latitude'], body['longitude'])}
+    items = api('/map/spots?city=%E7%A6%8F%E5%B7%9E')['items']
+    points = {str(item['id']): (float(item['latitude']), float(item['longitude'])) for item in items}
+    check('隔离导览可匿名选择两个不同的已发布地点且未发布地点不可见',
+          len(items) == len(expected) == len(set(expected.values())) == 2
+          and points == expected and str(hidden['id']) not in points)
+    return dict(originSpotId=origin['id'], destinationSpotId=destination['id'])
+
+
+def prepare(*, route_fixture=False):
     token=api('/admin/auth/login','POST',dict(username='admin',password=ADMIN_PASSWORD))['token']
     cover=upload(LOCAL/'m4-covers/sanfang.png','RESOURCE_IMAGE',token)
     body=dict(categoryId='2',name='T37隔离·三坊七巷',city='福州',address='福州市鼓楼区南后街（隔离验收）',latitude=26.081,longitude=119.297,summary='仅存在于独立验收实例的真实地点展示',description='跨端端到端验证资源，不写入主项目，不用于真实出行。',openHours='以官方公告为准',coverAssetId=cover,galleryAssetIds=[],tagIds=['2'])
     spot=api('/admin/spots','POST',body,token);spot=api('/admin/spots/'+spot['id']+'/status','PATCH',dict(version=spot['version'],status='PUBLISHED'),token)
-    body['name']='T37隔离·未发布资源';hidden=api('/admin/spots','POST',body,token)
+    hidden=api('/admin/spots','POST',{**body,'name':'T37隔离·未发布资源'},token)
+    route = prepare_route_fixture(spot, hidden, body, token) if route_fixture else None
     day=dt.date.today()+dt.timedelta(days=2)
     ticket=api('/admin/tickets','POST',dict(scenicId=spot['id'],name='T37隔离演示票',bookingNotice='演示票价库存，不产生真实门票或扣款',status='ENABLED'),token)
     api('/admin/tickets/'+ticket['id']+'/calendar','PUT',dict(days=[dict(date=day.isoformat(),priceCents=1200,totalCount=5,saleStatus='OPEN'),dict(date=(day+dt.timedelta(days=1)).isoformat(),priceCents=1200,totalCount=0,saleStatus='OPEN')]),token)
@@ -249,7 +268,10 @@ def prepare():
         sessions.append(dict(subjectType='USER',token=session,expiresAt=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(days=1)).isoformat(),profile=dict(id=ident,nickname='隔离验收游客'+suffix)))
     api('/admin/auth/logout','POST',token=token)
     check('跨端资源通过正常管理与媒体接口准备',True)
-    return dict(spotId=spot['id'],hiddenSpotId=hidden['id'],ticketId=ticket['id'],hotelId=hotel['id'],roomId=room['id'],articleId=article['id'],activityId=activity['id'],date=day.isoformat(),checkOut=(day+dt.timedelta(days=2)).isoformat(),sessions=sessions)
+    fixture = dict(spotId=spot['id'],hiddenSpotId=hidden['id'],ticketId=ticket['id'],hotelId=hotel['id'],roomId=room['id'],articleId=article['id'],activityId=activity['id'],date=day.isoformat(),checkOut=(day+dt.timedelta(days=2)).isoformat(),sessions=sessions)
+    if route is not None:
+        fixture['routeFixture'] = route
+    return fixture
 
 
 def stop_owned():
@@ -287,10 +309,10 @@ def stop_owned():
     return errors
 
 
-def run():
+def run(*, route_fixture=False):
     finish_id = None
     try:
-        finish_id = main()
+        finish_id = main(route_fixture=route_fixture)
     except Exception as error:
         REPORT['failure'] = str(error)[:200] if isinstance(error, RuntimeError) else type(error).__name__
     except KeyboardInterrupt:
@@ -313,4 +335,6 @@ def run():
 
 
 if __name__=='__main__':
-    raise SystemExit(run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--route-fixture', action='store_true', help='在隔离环境增设可选为路线终点的第二个已发布景点')
+    raise SystemExit(run(route_fixture=parser.parse_args().route_fixture))

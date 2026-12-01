@@ -1,0 +1,164 @@
+{
+  "localDate": "2026-12-01",
+  "isolatedRunId": "ec240e6c12364d81977b5ae28258b969",
+  "fixtureStamp": "20261201T151721Z",
+  "scope": "Windows DevTools, Edge and isolated API/MySQL evidence",
+  "source": {
+    "commit": "bc918d0",
+    "matchedFiles": 120
+  },
+  "isolationStopped": true,
+  "narrowBrowser": {
+    "browserVersion": "158.0.4370.45",
+    "checksPassed": 13,
+    "sourceReceiptSha256": "6433865149c9df49e39da8647812f85dd3be60e3590783a8315396b8d2d88eac"
+  },
+  "ticketDatabase": {
+    "checksPassed": 42,
+    "phases": [
+      {
+        "phase": "BASELINE",
+        "orderCount": 0,
+        "held": 0,
+        "sold": 0,
+        "available": 5
+      },
+      {
+        "phase": "PENDING_PAYMENT",
+        "orderCount": 1,
+        "amountCents": 2400,
+        "lineState": "HELD",
+        "held": 2,
+        "sold": 0,
+        "available": 3,
+        "events": [
+          "CREATE"
+        ]
+      },
+      {
+        "phase": "CONFIRMED",
+        "orderCount": 1,
+        "amountCents": 2400,
+        "lineState": "SOLD",
+        "held": 0,
+        "sold": 2,
+        "available": 3,
+        "events": [
+          "CREATE",
+          "DEMO_PAY"
+        ]
+      },
+      {
+        "phase": "CANCELLED",
+        "orderCount": 1,
+        "amountCents": 2400,
+        "lineState": "RELEASED",
+        "held": 0,
+        "sold": 0,
+        "available": 5,
+        "events": [
+          "CREATE",
+          "DEMO_PAY",
+          "CANCEL"
+        ]
+      }
+    ],
+    "sourceReceiptSha256": "d377fd0aa6d074a9ee37942f443b832e79ee08624041db3ba924c68d0a2cce06"
+  },
+  "weakNetwork": {
+    "profile": {
+      "addedDelayMs": 400,
+      "downloadBitsPerSecond": 256000,
+      "offlineDurationMs": 10000
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "screen": "homepage",
+        "offlineError": "网络连接失败，请检查网络或稍后重试",
+        "offlineRequestIdAbsent": true,
+        "actualOfflineMs": 10002,
+        "recovered": true,
+        "displayedSpots": 3
+      },
+      {
+        "round": 2,
+        "screen": "homepage",
+        "offlineError": "网络连接失败，请检查网络或稍后重试",
+        "offlineRequestIdAbsent": true,
+        "actualOfflineMs": 10000,
+        "recovered": true,
+        "displayedSpots": 3
+      },
+      {
+        "round": 3,
+        "screen": "ticket quote",
+        "offlineError": "网络连接失败，请检查网络或稍后重试",
+        "offlineRequestIdAbsent": true,
+        "actualOfflineMs": 10003,
+        "submitDisabledWithoutQuote": true,
+        "recovered": true,
+        "quantity": 2,
+        "selectedDatePreserved": true,
+        "amountPreserved": true
+      }
+    ],
+    "requestChecks": [
+      {
+        "round": 1,
+        "responseElapsedMs": [
+          479
+        ],
+        "offlineRequestDropped": true
+      },
+      {
+        "round": 2,
+        "responseElapsedMs": [
+          477
+        ],
+        "offlineRequestDropped": true
+      },
+      {
+        "round": 3,
+        "responseElapsedMs": [
+          1638,
+          754
+        ],
+        "offlineRequestDropped": true
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "weak-booking-recovered.png",
+        "sha256": "692e0fe3e9918c2adcb2719cd880074b7ab126d81b25d8436d963d10bf657354"
+      }
+    ],
+    "sourceReceiptSha256": "f7c59e51391d506cdb380b4eb1e07c9b00a3c4bbccb4712d4effcd1f9e8c02d2"
+  },
+  "routeApi": {
+    "routes": [
+      {
+        "metres": 1622,
+        "http": 200,
+        "seconds": 1500,
+        "points": 93,
+        "mode": "WALKING",
+        "code": "OK",
+        "provider": "TENCENT"
+      },
+      {
+        "metres": 2464,
+        "http": 200,
+        "seconds": 480,
+        "points": 45,
+        "mode": "DRIVING",
+        "code": "OK",
+        "provider": "TENCENT"
+      }
+    ],
+    "invalidCoordinateHttp": 400,
+    "draftHidden": true,
+    "distinctRouteFixtures": true
+  },
+  "physicalDeviceRun": "not-executed"
+}
