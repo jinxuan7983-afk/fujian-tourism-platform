@@ -1,0 +1,51 @@
+{
+  "localDate": "2026-12-01",
+  "scope": "Android real device using the isolated T37 visitor flow and USB loopback",
+  "frozenClientSourceCommit": "674b7c5329ce3626ecc1300e858fc3c36bc484c2",
+  "deviceSDK": "3.18.1",
+  "backendRunId": "e481ed7fabb84113a116678625878d98",
+  "appChecks": [
+    {
+      "name": "Actual Android device",
+      "pass": true
+    },
+    {
+      "name": "Exact isolated gateway connected",
+      "pass": true
+    },
+    {
+      "name": "Public scenic result on Android homepage",
+      "pass": true,
+      "items": 1
+    },
+    {
+      "name": "Android successfully decoded the cover",
+      "pass": true,
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "name": "Android scenic detail rendered",
+      "pass": true
+    }
+  ],
+  "debugStorageRestored": true,
+  "cleanup": {
+    "adbMappingRemoved": true,
+    "adbCleanupState": "removed",
+    "t37PortsReleased": true
+  },
+  "physicalScreenshotSha256": "ac9ae4ddb657ec020b04d560122787dfee73c5c8d5647384dfb2dffa35dbe722",
+  "separateTc31Trial": {
+    "androidNativePlayerStarted": true,
+    "isolatedRunId": "20261201T003525+0800-9edc77ff",
+    "durationSeconds": 1200,
+    "preconditionPassed": false,
+    "wallSeconds": 25.497,
+    "nativeProgressStartSeconds": 2.541,
+    "nativeProgressEndSeconds": 17.218,
+    "strictRangeScenarioPassed": false,
+    "backgroundAccepted": false,
+    "isolatedServiceStopped": true
+  }
+}
