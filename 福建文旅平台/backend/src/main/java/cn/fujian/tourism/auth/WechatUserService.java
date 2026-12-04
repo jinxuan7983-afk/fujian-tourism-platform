@@ -35,9 +35,17 @@ public class WechatUserService {
             var user=db.queryForMap("SELECT * FROM app_user WHERE id=? FOR UPDATE",id);
             if(!"ENABLED".equals(user.get("status")))throw new Problem(403,"ACCOUNT_DISABLED","账号已停用");
             if(db.queryForList("SELECT id FROM auth_session WHERE id=? AND revoked_at IS NULL AND expires_at>? FOR UPDATE",identity.get("session_id"),Api.now()).isEmpty())throw new Problem(401,"UNAUTHENTICATED","请重新登录");
+            Number previousAvatar=(Number)user.get("avatar_asset_id");
             if(avatar!=null){media.checkUserAvatar(avatar,id);db.update("UPDATE file_asset SET status='ACTIVE',updated_at=?,version=version+1 WHERE id=?",Api.now(),avatar);user.put("avatar_asset_id",avatar);}
             if(nickname!=null)user.put("nickname",nickname.trim());
             db.update("UPDATE app_user SET nickname=?,avatar_asset_id=?,updated_at=?,version=version+1 WHERE id=?",user.get("nickname"),user.get("avatar_asset_id"),Api.now(),id);
+            if (avatar != null && previousAvatar != null && previousAvatar.longValue() != avatar.longValue()) {
+                db.update("""
+                    UPDATE file_asset SET status='DELETED',updated_at=?,version=version+1
+                    WHERE id=? AND owner_type='USER' AND owner_user_id=? AND purpose='AVATAR' AND status='ACTIVE'
+                      AND NOT EXISTS (SELECT 1 FROM app_user WHERE avatar_asset_id=?)
+                    """, Api.now(), previousAvatar, id, previousAvatar);
+            }
             return profile(user);
         });
     }

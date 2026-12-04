@@ -49,7 +49,8 @@ Page({
   async load(reset) {
     const serial = (this._serial || 0) + 1; this._serial = serial
     const page = reset ? 1 : this.data.page + 1
-    this.setData({ loading: true, refreshingResults: reset, error: '', requestId: '' })
+    this.setData({ loading: true, refreshingResults: reset, error: '', requestId: '',
+      ...(reset ? { items: [], page: 0, total: 0, hasMore: false } : {}) })
     const city = this.data.cityIndex ? this.data.cities[this.data.cityIndex] : ''
     const query = `?page=${page}&size=10&city=${encodeURIComponent(city)}&categoryId=${this.data.categoryId}&keyword=${encodeURIComponent(this.data.searchKeyword)}`
     try {

@@ -167,7 +167,13 @@ Page({
     const serial = (this._sendSerial || 0) + 1; this._sendSerial = serial
     this.setData({ sending: true, commentError: '' })
     try {
-      await api.request(`/notes/${this._id}/comments`, { method: 'POST', data: { content } })
+      const author = session.get().profile.id
+      const previous = this._commentRequest
+      const intent = previous && previous.author === author && previous.content === content
+        ? previous : { author, content, key: behavior.uuid() }
+      this._commentRequest = intent
+      await api.request(`/notes/${this._id}/comments`, { method: 'POST', data: { content }, creationKey: intent.key })
+      if (this._commentRequest === intent) this._commentRequest = null
       if (!this.currentAction('_sendSerial', serial, viewer) || !this.data.note) return
       if (this.data.commentText === submitted) this.setData({ commentText: '' })
       if (this.active()) wx.showToast({ title: '已提交，审核通过后公开', icon: 'none', duration: 2600 })

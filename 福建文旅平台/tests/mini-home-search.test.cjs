@@ -3,25 +3,66 @@ const assert = require('node:assert/strict')
 const Module = require('node:module')
 const path = require('node:path')
 
-function setup(deferCallbacks = false) {
+function setup(deferCallbacks = false, pagePath = 'index/index') {
   const pending = [], scrolls = [], callbacks = [], navigation = []
   const app = { globalData: {} }
   let definition
   const original = Module._load
   Module._load = function (name, ...args) {
-    if (name === '../../utils/api') return { request: url => new Promise((resolve, reject) => pending.push({ url, resolve, reject })), spot: x => x }
+    if (name === '../../utils/api') return { request: url => new Promise((resolve, reject) => pending.push({ url, resolve, reject })), spot: x => x, media: x => x }
     return original.call(this, name, ...args)
   }
   global.Page = value => { definition = value }
   global.getApp = () => app
   global.wx = { pageScrollTo: options => scrolls.push(options), navigateTo: options => navigation.push(options) }
-  const file = path.resolve(__dirname, '../miniprogram/pages/index/index.js')
+  const file = path.resolve(__dirname, '../miniprogram/pages', pagePath + '.js')
   delete require.cache[file]
   try { require(file) } finally { Module._load = original }
   const page = { ...definition, data: structuredClone(definition.data), setData(values, callback) { Object.assign(this.data, values); if (callback) { if (deferCallbacks) callbacks.push(callback); else callback() } } }
   return { page, pending, scrolls, callbacks, navigation, app }
 }
 const response = (name, total = 1) => ({ items: [{ id: name }], total })
+
+test('failed first page for a new city cannot append the old city or skip page one', async () => {
+  const { page, pending } = setup()
+  Object.assign(page.data, { page: 2, items: [{ id: 'old' }], total: 35, hasMore: true })
+  const changing = page.selectCity({ currentTarget: { id: 'result-city-picker' }, detail: { value: '2' } })
+  pending.shift().reject(new Error('offline'))
+  await changing
+  page.onReachBottom()
+  assert.equal(pending.length, 0)
+  assert.deepEqual(page.data.items, [])
+  page.retry()
+  const first = pending.shift()
+  assert.equal(new URLSearchParams(first.url.split('?')[1]).get('page'), '1')
+  first.resolve(response('new'))
+  await new Promise(setImmediate)
+  assert.deepEqual(page.data.items, [{ id: 'new' }])
+})
+
+test('changing the activity filter disables pagination until its first page succeeds', async () => {
+  const { page, pending } = setup(false, 'content/list')
+  Object.assign(page.data, { type: 'activities', page: 2, items: [{ id: 'old' }], total: 35, hasMore: true })
+  page.choosePhase({ currentTarget: { dataset: { value: 'ONGOING' } } })
+  pending.shift().reject(new Error('offline'))
+  await new Promise(setImmediate)
+  page.onReachBottom()
+  assert.equal(pending.length, 0)
+  assert.deepEqual(page.data.items, [])
+  page.retry()
+  const first = pending.shift()
+  const query = new URLSearchParams(first.url.split('?')[1])
+  assert.equal(query.get('page'), '1')
+  assert.equal(query.get('phase'), 'ONGOING')
+  first.resolve(response('new', 11))
+  await new Promise(setImmediate)
+  page.onReachBottom()
+  const next = pending.shift()
+  assert.equal(new URLSearchParams(next.url.split('?')[1]).get('page'), '2')
+  next.resolve(response('another'))
+  await new Promise(setImmediate)
+  assert.deepEqual(page.data.items.map(item => item.id), ['new', 'another'])
+})
 
 test('return from the route retains the loaded search and restores its original scroll once', () => {
   const { page, pending, scrolls, navigation, app } = setup()

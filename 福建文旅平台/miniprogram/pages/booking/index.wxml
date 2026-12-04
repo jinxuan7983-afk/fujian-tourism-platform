@@ -67,9 +67,11 @@
     <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>
     <view wx:if="{{uncertain}}" class="price-notice">请先到“我的订单”核对预订结果。表单已暂时锁定，重试仍使用原预订请求。</view>
     <view class="booking-total"><text>演示总金额</text><text class="amount">{{amountText}}</text></view>
-    <button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting || (!uncertain && !selectionBookable)}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原预订请求' : '提交演示预订'}}</button>
+    <button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{recovering || openingOrder || recoveryError || submitting || (!uncertain && !selectionBookable)}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原预订请求' : '提交演示预订'}}</button>
     <button class="booking-secondary" bindtap="viewOrders">查看我的订单</button>
   </block>
   <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+  <view wx:if="{{recovering}}" class="booking-notice">正在核对上次预订…</view>
+  <view wx:if="{{recoveryError}}" class="booking-error"><text>{{recoveryError}}</text><button bindtap="recoverBooking">核对上次预订</button></view>
   <view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

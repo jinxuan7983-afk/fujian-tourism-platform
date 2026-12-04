@@ -113,6 +113,19 @@ class M2BookingTest {
         var list=call("GET","/api/v1/me/orders?size=1",null,tokens.get(0),200).path("data");assertEquals(1,list.path("items").size());assertFalse(list.toString().contains("13800001234"));assertFalse(list.toString().contains("contact_phone_cipher"));assertEquals("*******1234",list.path("items").get(0).path("contactPhoneMasked").asText());
         var detail=call("GET","/api/v1/admin/orders/"+no,null,adminToken,200).path("data");assertEquals("13800001234",detail.path("contactPhone").asText());assertEquals("CREATE",detail.path("events").get(0).path("action").asText());call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of(),adminToken,400);call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of("reason","演示取消"),adminToken,200);stock(0,0);
     }
+    @Test void lostResponseLookupIsScopedToOwnerAndAdvertisesCurrentWindow()throws Exception {
+        var in=input();var first=orders.create(in,user);addUser();
+        String query="/api/v1/me/orders?clientRequestId="+in.clientRequestId();
+        var mine=call("GET",query,null,tokens.get(0),200).path("data");
+        assertEquals(in.clientRequestId(),mine.path("clientRequestId").asText());
+        assertEquals(first.orderNo(),mine.path("items").get(0).path("orderNo").asText());
+        assertEquals(0,call("GET",query,null,tokens.get(1),200).path("data").path("total").asInt());
+        call("GET","/api/v1/me/orders?clientRequestId=invalid",null,tokens.get(0),400);
+        var shortWindow=new TicketService(db,null,null,null,clock,30);
+        var products=(List<?>)shortWindow.list(scenic,false,1,10,"");
+        assertEquals(30,((Map<?,?>)products.get(0)).get("bookingWindowDays"));
+        assertEquals(30,shortWindow.calendar(product,now.toLocalDate(),now.toLocalDate().plusDays(29),false).size());
+    }
     @Test void ticketHttpValidationAndAlreadyOrderedParentCannotChange()throws Exception{
         call("GET","/api/v1/admin/tickets",null,null,401);call("GET","/api/v1/spots/"+scenic+"/tickets",null,null,200);
         call("PUT","/api/v1/admin/tickets/"+product+"/calendar",Map.of("days",List.of(Map.of("date",date.toString(),"priceCents",100000001,"totalCount",1,"saleStatus","OPEN","version",1))),adminToken,400);

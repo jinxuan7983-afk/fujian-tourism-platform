@@ -82,7 +82,7 @@ def main(restart):
         bat('启动项目.bat')
         check('再次启动复用既有后端和后台进程', registry == json.loads((LOCAL / 'project-processes.json').read_text(encoding='utf-8-sig')))
         check('重启保留运行配置与全部私有密钥', keys == {name:hashlib.sha256((LOCAL / name).read_bytes()).hexdigest() for name in keys})
-    check('完整迁移历史V1至V10成功', sql('SELECT GROUP_CONCAT(version ORDER BY installed_rank) FROM flyway_schema_history WHERE success=1;') == '1,2,3,4,5,6,7,8,9,10')
+    check('完整迁移历史V1至V12成功', sql('SELECT GROUP_CONCAT(version ORDER BY installed_rank) FROM flyway_schema_history WHERE success=1;') == '1,2,3,4,5,6,7,8,9,10,11,12')
     from m4_real_data import SPOTS
     spots = api('/spots?size=50')
     check('公开景点只有11个真实资源', spots['total'] == 11 and {r['name'] for r in spots['items']} == {r['name'] for r in SPOTS})

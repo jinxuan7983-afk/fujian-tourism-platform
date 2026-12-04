@@ -4,6 +4,7 @@ const fs = require('node:fs'), vm = require('node:vm'), path = require('node:pat
 const ranges = require('../miniprogram/utils/hotel')
 const flow = require('../miniprogram/utils/login-flow')
 const booking = require('../miniprogram/utils/booking')
+let nextId = 0
 const route = { hotelId: '21', roomTypeId: '31', checkIn: '2026-10-21', checkOut: '2026-10-24', quantity: '2' }
 const quote = { amountCents: 12000, nightCount: 3, quantity: 2, bookable: true, unavailableDates: [], days: [1000,2000,3000].map((priceCents,index) => ({ date: ranges.addDays(route.checkIn,index), priceCents, availableCount: 20, saleStatus: 'OPEN' })) }
 test('住宿入口正确还原URL编码的中文城市和关键词，错误编码不崩溃',async()=>{
@@ -17,21 +18,22 @@ test('住宿入口正确还原URL编码的中文城市和关键词，错误编�
     assert.equal(query.get('city'),encoded==='malformed'?'':'福州');assert.equal(query.get('keyword'),encoded==='malformed'?'':'山海客栈');assert.equal(page.data.loading,false)
   }
 })
-function harness() {
-  let definition, nextId = 0, confirm = async () => true, responder = async (url) => url.startsWith('/room-types/') ? structuredClone(quote) : { orderNo: 'H' + '1'.repeat(32) }
+function harness(storage = new Map(), show = true) {
+  let definition, confirm = async () => true, responder = async (url) => url.startsWith('/room-types/') ? structuredClone(quote) : { orderNo: 'H' + '1'.repeat(32) }
   let signedIn = true
   const requests = [], navigation = [], prompts = [], loginTargets = [], scrolls = [], app = { globalData: { logoutVersion: 0 } }, identity = { profile: { id: '7' } }
   const dependencies = {
     '../../utils/api': { hotel: value => value, request: async (url,options) => { requests.push({ url, method: options?.method || 'GET', body: structuredClone(options?.data) }); return responder(url,options) } },
     '../../utils/session': { get: () => signedIn ? identity : null }, '../../utils/login-flow': { open: url => { if (!signedIn) loginTargets.push(url); return signedIn } }, '../../utils/hotel': ranges,
+    '../../utils/pending-booking': require('../miniprogram/utils/pending-booking'),
     '../../utils/behavior': { uuid: () => 'request-' + ++nextId }, '../../utils/booking': { ...booking, confirm: value => { prompts.push(value); return confirm(value) } }
   }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/pages/hotel/booking.js'),'utf8'),{ require: name => dependencies[name], Page: value => { definition = value }, getApp: () => app,
-    wx: { redirectTo: value => navigation.push(value), navigateTo() {}, pageScrollTo: value => scrolls.push(value.selector) }, console })
+    wx: { getStorageSync: key => storage.get(key), setStorageSync: (key, value) => storage.set(key, value), removeStorageSync: key => storage.delete(key), redirectTo: value => { navigation.push(value); value.success?.() }, navigateTo() {}, pageScrollTo: value => scrolls.push(value.selector) }, console })
   const page = { ...definition, data: structuredClone(definition.data), _alive: true, _visible: true, _options: route, _target: ranges.bookingTarget(route), _userId: '7', _logoutVersion: 0,
     setData(value, callback) { Object.assign(this.data, value); callback?.() } }
   Object.assign(page.data,{ loading: false, hotel: { id: '21', name: '虚构演示酒店' }, room: { id: '31', name: '演示双床房' }, checkIn: route.checkIn, checkOut: route.checkOut, quantity: 2, availability: structuredClone(quote), amountText: '¥120.00', contactName: ' 测试住宿联系人 ', contactPhone: '13800001234' })
-  page.onShow()
+  if (show) page.onShow()
   return { page, requests, navigation, prompts, loginTargets, scrolls, app, identity, setSignedIn: value => { signedIn = value }, post: () => requests.filter(row => row.method === 'POST'), respond: value => { responder = value }, confirm: value => { confirm = value } }
 }
 test('游客住宿入口提示先登录，登录回页时保留联系人且等待用户确认', async () => {
@@ -313,3 +315,40 @@ test('明确退出或切换账号后旧住宿结果不会触发导航或恢复�
 test('酒店订单列表与支付取消文本使用住宿日期和间数',()=>{const row={orderType:'HOTEL',resourceName:'演示酒店',productName:'双床房',checkIn:route.checkIn,checkOut:route.checkOut,nightCount:3,quantity:2,amountCents:12000,status:'CONFIRMED'};const view=booking.order(row);assert.match(view.dateText,/入住.*离店.*3晚/);assert.equal(view.quantityText,'2间');for(const action of ['demo-pay','cancel']){const prompt=booking.actionPrompt(row,action);assert.match(prompt.content,/3晚，每晚2间/);assert.doesNotMatch(prompt.content,/undefined|2份/)}})
 
 test('改价后日期不可订且无总额时提示调整，不展示空白总价',async()=>{const h=harness();h.respond(async(url)=>{if(url.startsWith('/room-types/'))return{...structuredClone(quote),bookable:false,amountCents:null,unavailableDates:['2026-10-22'],days:quote.days.map((day,i)=>i===1?{...day,saleStatus:'UNCONFIGURED',priceCents:null,availableCount:0}:day)};throw Object.assign(new Error('价格变化'),{code:'PRICE_CHANGED'})});await h.page.submit();assert.match(h.page.data.priceNotice,/不可预订.*调整/);assert.doesNotMatch(h.page.data.priceNotice,/当前总价\s*。/);assert.equal(h.page._request,null);await h.page.submit();assert.equal(h.post().length,1)})
+
+test('页面卸载并冷启动后按原账号找回已落库的预订，库存不足时也不重复提交', async () => {
+  const storage = new Map()
+  const first = harness(storage)
+  first.respond(async () => { throw new Error('回包丢失') })
+  await first.page.submit()
+  const requestId = first.post()[0].body.clientRequestId
+  assert.deepEqual([...storage.values()], [requestId])
+  first.page.onUnload()
+  const second = harness(storage, false)
+  const orderNo = 'H' + '2'.repeat(32)
+  second.respond(async url => {
+    assert.equal(new URLSearchParams(url.split('?')[1]).get('clientRequestId'), requestId)
+    return { items: [{ orderNo }], clientRequestId: requestId }
+  })
+  await second.page.recoverBooking()
+  assert.equal(second.navigation[0].url, '/pages/orders/detail?orderNo=' + orderNo)
+  assert.equal(second.post().length, 0)
+  assert.equal(storage.size, 0)
+})
+
+test('重进时上次请求尚未落库，同一业务操作继续使用原号', async () => {
+  const storage = new Map()
+  const first = harness(storage)
+  first.respond(async () => { throw new Error('timeout') })
+  await first.page.submit()
+  const requestId = first.post()[0].body.clientRequestId
+  first.page.onUnload()
+  const next = harness(storage, false)
+  next.respond(async url => url === '/orders'
+    ? { orderNo: 'H' + '3'.repeat(32) } : { items: [], clientRequestId: requestId })
+  await next.page.recoverBooking()
+  assert.equal(storage.size, 1)
+  await next.page.submit()
+  assert.equal(next.post()[0].body.clientRequestId, requestId)
+  assert.equal(storage.size, 0)
+})

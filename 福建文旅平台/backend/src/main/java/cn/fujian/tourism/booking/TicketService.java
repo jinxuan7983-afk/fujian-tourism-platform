@@ -28,7 +28,7 @@ public class TicketService {
     public Map<String,Object> product(long id){return one(db.queryForList("SELECT * FROM ticket_product WHERE id=?",id));}
     public Map<String,Object> parent(long scenic,boolean lock){return one(db.queryForList("SELECT * FROM scenic_spot WHERE id=?"+(lock?" FOR SHARE":""),scenic));}
     public Map<String,Object> lockProduct(long id,long scenic){var product=one(db.queryForList("SELECT * FROM ticket_product WHERE id=? FOR SHARE",id));if(number(product,"scenic_id")!=scenic)throw new Problem(409,"STATE_CONFLICT","票种归属已更新，请重新选择");return product;}
-    private Map<String,Object> view(Map<String,Object> row){return Map.of("id",row.get("id").toString(),"scenicId",row.get("scenic_id").toString(),"name",row.get("name"),"bookingNotice",row.get("booking_notice"),"status",row.get("status"),"version",row.get("version"));}
+    private Map<String,Object> view(Map<String,Object> row){return Map.of("id",row.get("id").toString(),"scenicId",row.get("scenic_id").toString(),"name",row.get("name"),"bookingNotice",row.get("booking_notice"),"status",row.get("status"),"version",row.get("version"),"bookingWindowDays",windowDays);}
     public Object list(Long scenic,boolean admin,int page,int size,String status){
         if(page<1||page>100000||size<1||size>50||!status.isEmpty()&&!Set.of("ENABLED","DISABLED").contains(status))throw Problem.invalid("查询条件不正确");
         var args=new ArrayList<Object>();String where=" WHERE 1=1";

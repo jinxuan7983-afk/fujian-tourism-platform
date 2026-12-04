@@ -92,6 +92,18 @@ class WechatUserTest {
     @Test void upstreamFailureCreatesNeitherUserNorSession()throws Exception {
         when(gateway.exchange("unavailable")).thenThrow(new Problem(503,"UPSTREAM_UNAVAILABLE","微信登录暂不可用"));mvc.perform(post("/api/v1/auth/wechat").contentType(MediaType.APPLICATION_JSON).content("{\"code\":\"unavailable\"}")).andExpect(status().isServiceUnavailable());assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM app_user WHERE LEFT(openid,?)=?",Integer.class,prefix.length(),prefix));
     }
+    @Test void replacingAvatarRetiresOnlyThePreviousFile()throws Exception {
+        var user=users.login("replace-avatar");
+        String old=upload(user,"AVATAR").get("id").toString();
+        String current=upload(user,"AVATAR").get("id").toString();
+        users.update(request(user),null,old);
+        users.update(request(user),null,current);
+        users.update(request(user),"同一张头像",current);
+        assertEquals("DELETED",db.queryForObject("SELECT status FROM file_asset WHERE id=?",String.class,old));
+        assertEquals("ACTIVE",db.queryForObject("SELECT status FROM file_asset WHERE id=?",String.class,current));
+        assertEquals(current,db.queryForObject("SELECT avatar_asset_id FROM app_user WHERE id=?",String.class,id(user)));
+    }
+
     @Test void avatarUploadAndProfileBindingWorkThroughHttpRoutes()throws Exception {
         var user=users.login("http-avatar");byte[] png=Files.readAllBytes(Path.of("../tests/fixtures/media/valid.png"));
         var response=mvc.perform(multipart("/api/v1/assets").file(new MockMultipartFile("file","avatar.png","image/png",png)).param("purpose","AVATAR").header("Authorization",bearer(user))).andExpect(status().isCreated()).andExpect(jsonPath("$.data.purpose").value("AVATAR")).andReturn().getResponse();

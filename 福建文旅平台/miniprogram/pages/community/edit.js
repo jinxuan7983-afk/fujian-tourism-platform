@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const session = require('../../utils/session')
+const { uuid } = require('../../utils/behavior')
 const community = require('../../utils/community')
 const loginFlow = require('../../utils/login-flow')
 const idle = { selecting: false, uploading: false, saving: false, submitting: false, confirming: false, deleting: false, settling: false }
@@ -65,7 +66,7 @@ Page({
     if (this._unloaded || this._invalidated || !this._ownerId) return false
     const current = session.get(), id = current && current.profile ? String(current.profile.id) : ''
     if (this._logoutVersion !== this.logoutVersion() || (current && id !== this._ownerId)) {
-      this._invalidated = true; this._epoch++; this._operation = null; this._receipt = null; this.cancelRedirect()
+      this._invalidated = true; this._draftRequest = null; this._epoch++; this._operation = null; this._receipt = null; this.cancelRedirect()
       this._spotSequence++; this._scenicSequence++; this._spotMatches = []; this._spotQuery = ''; this._selectedSpot = null
       this.paint({ ...idle, title: '', content: '', images: [], scenicId: '', scenicIndex: 0, scenicNotice: '', scenicChecking: false, spots: [], spotNames: ['不关联景点'], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, dirty: false, loading: false, needsLogin: false, unavailable: true, notice: '', requestId: '', error: '登录身份已变化，请从我的游记重新打开' })
       return false
@@ -281,10 +282,25 @@ Page({
     if (content.length > 10000) throw new Error('正文最多10000个字符，请精简后再保存')
     const body = { title, content, scenicId: this.data.scenicId || '', imageAssetIds: this.data.images.map(item => item.id) }
     if (this._id) body.version = this.data.version
-    const note = await this.write(operation, `/me/notes${this._id ? '/' + this._id : ''}`, { method: this._id ? 'PUT' : 'POST', data: body })
+    // If the response was lost, settle the original create before saving later edits.
+    let pending
+    if (!this._id) {
+      pending = this._draftRequest || { key: uuid(), body, revision }
+      this._draftRequest = pending
+    }
+    let note
+    try {
+      note = await this.write(operation, `/me/notes${this._id ? '/' + this._id : ''}`,
+        { method: pending ? 'POST' : 'PUT', data: pending ? pending.body : body, creationKey: pending?.key })
+      if (this._draftRequest === pending) this._draftRequest = null
+    } catch (error) {
+      if (error.statusCode >= 400 && error.statusCode < 500 && ![401,408,429].includes(error.statusCode)
+          && this._draftRequest === pending) this._draftRequest = null
+      throw error
+    }
     if (!this.active(operation)) return null
     this._id = String(note.id)
-    const dirty = this._revision !== revision
+    const dirty = this._revision !== (pending ? pending.revision : revision)
     this.paint({ id: this._id, version: note.version, status: note.status, dirty, published: false, reloadAvailable: false,
       ...(dirty ? {} : { title: note.title, content: note.content, images: this.noteImages(note) }),
       notice: dirty ? '发送时的草稿已保存，后续修改尚未保存，请核对后再次保存' : '' })

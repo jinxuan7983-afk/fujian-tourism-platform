@@ -2,13 +2,13 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path')
 function harness(file) {
-  let definition, responder = async () => ({}), identity = { profile: { id: '1' } }
+  let definition, responder = async () => ({}), identity = { profile: { id: '1' } }, nextKey = 1
   const calls = [], navigation = [], events = [], toasts = []
   const dependencies = {
     '../../utils/api': { spot: x => x, media: x => x, request: async (url, options) => { calls.push({ url, ...options }); return responder(url, options) } },
     '../../utils/session': { get: () => identity }, '../../utils/community': { note: x => x, dateText: x => x, excerpt: x => x, STATUS: {}, identityKey: value => value ? value.profile.id + ':' + (value.token || '') : '' },
     '../../utils/login-flow': { open: x => { navigation.push(x); return false } },
-    '../../utils/behavior': { recordPage: (...args) => events.push(args.slice(1)) }
+    '../../utils/behavior': { recordPage: (...args) => events.push(args.slice(1)), uuid: () => 'key-' + nextKey++ }
   }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/' + file + '.js'),'utf8'), { require: name => dependencies[name], Page: x => { definition = x }, getApp: () => ({globalData:{logoutVersion:0}}), setTimeout: cb => cb(), clearTimeout() {}, wx: { setNavigationBarTitle() {}, showToast: x => toasts.push(x), redirectTo: x => navigation.push(x.url), navigateTo: x => navigation.push(x.url) } })
   const page = { ...definition, _owner: '1:', data: structuredClone(definition.data), setData(values) { for (const [key,value] of Object.entries(values)) { const parts=key.replace(/\[(\d+)\]/g,'.$1').split('.'); let parent=this.data; for(const part of parts.slice(0,-1)) parent=parent[part]; parent[parts.at(-1)]=value } } }
@@ -45,6 +45,48 @@ test('评论提交保持先审后发，不直接追加公开评论', async () =>
 test('新游记先保存草稿再按服务端版本提交，重复提交被抑制', async () => {
   const h=await editorHarness(),wait=deferred();h.page.data.title='三坊七巷';h.page.data.content='这是一篇用于隔离测试的游记正文，达到提交所需的最小长度。';h.page.data.dirty=true
   h.respond((url)=>url.endsWith('/submit')?wait.promise:Promise.resolve({id:'9',version:3,status:'DRAFT',title:h.page.data.title,content:h.page.data.content,imageAssetIds:[]}));const pending=h.page.submit();await new Promise(setImmediate);await h.page.submit();assert.equal(h.calls.length,2);assert.equal(h.calls[0].method,'POST');assert.equal(h.calls[1].data.version,3);wait.resolve({id:'9',version:4,status:'PENDING'});await pending;assert.equal(h.navigation[0],'/pages/community/mine')
+})
+test('评论响应丢失时用原请求号重试，成功后再次评论使用新请求号', async () => {
+  const h=harness('community/detail')
+  h.page._id='7'
+  h.page.data.note={id:'7'}
+  const lost=new Error('网络连接失败')
+  h.respond(async()=>{throw lost})
+  h.page.data.commentText='想去看看'
+  await h.page.submitComment()
+  assert.equal(h.page.data.commentText,'想去看看')
+  assert.equal(h.page.data.sending,false)
+  h.respond(async()=>({id:'1',status:'PENDING'}))
+  await h.page.submitComment()
+  assert.equal(h.calls.length,2)
+  assert.equal(h.calls[1].creationKey,h.calls[0].creationKey)
+  assert.ok(h.calls[1].creationKey)
+  h.page.data.commentText='想去看看'
+  await h.page.submitComment()
+  assert.notEqual(h.calls[2].creationKey,h.calls[1].creationKey)
+})
+test('新建草稿响应丢失后，先重放原内容再把后续编辑保存到同一篇', async () => {
+  const h=await editorHarness()
+  h.page.change({ title: '原始标题', content: '原始草稿正文。' })
+  const lost=new Error('网络连接失败')
+  h.respond(async()=>{throw lost})
+  await h.page.save()
+  h.page.change({ title: '更新标题' })
+  h.respond(async(_url,options)=>({ ...options.data, id:'9', version:options.method==='POST'?2:3, status:'DRAFT' }))
+  await h.page.save()
+  assert.equal(h.calls.length,2)
+  assert.equal(h.calls[1].method,'POST')
+  assert.equal(h.calls[1].data.title,'原始标题')
+  assert.ok(h.calls[1].creationKey)
+  assert.equal(h.calls[1].creationKey,h.calls[0].creationKey)
+  assert.equal(h.page.data.title,'更新标题')
+  assert.equal(h.page.data.dirty,true)
+  await h.page.save()
+  assert.equal(h.calls[2].url,'/me/notes/9')
+  assert.equal(h.calls[2].method,'PUT')
+  assert.equal(h.calls[2].data.title,'更新标题')
+  assert.equal(h.calls[2].data.version,2)
+  assert.equal(h.page.data.dirty,false)
 })
 test('游记版本冲突保留作者输入与图片，不自动覆盖新版本', async () => {
   const h=await editorHarness();h.page._id='9';h.page.data.version=3;h.page.data.title='尚未保存的标题';h.page.data.images=[{id:'11',url:'private'}];h.respond(async()=>{throw Object.assign(new Error('版本已更新'),{code:'VERSION_CONFLICT'})});await h.page.save();assert.equal(h.page.data.title,'尚未保存的标题');assert.equal(h.page.data.images[0].id,'11');assert.equal(h.page.data.version,3);assert.equal(h.page.data.saving,false)

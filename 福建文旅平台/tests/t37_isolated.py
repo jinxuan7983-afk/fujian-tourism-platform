@@ -208,7 +208,7 @@ def main(*, route_fixture=False):
         for key,env_key in fields.items():
             if config.get(key):ENV[env_key]=str(config[key])
     start_backend('backend')
-    check('真实JAR完成V1至V10迁移',sql('SELECT COUNT(*) FROM t37_e2e.flyway_schema_history WHERE success=1;')=='10')
+    check('真实JAR完成V1至V12迁移',sql('SELECT COUNT(*) FROM t37_e2e.flyway_schema_history WHERE success=1;')=='12')
     fixture=prepare(route_fixture=route_fixture)
     vite=launch([str(NODE),str(ROOT/'admin/node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','15175','--strictPort'],'admin',ENV,ROOT/'admin')
     wait_http('http://127.0.0.1:15175/',vite)

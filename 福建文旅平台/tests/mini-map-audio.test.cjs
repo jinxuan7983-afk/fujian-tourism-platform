@@ -132,6 +132,40 @@ test('从景点详情进入导览时自动选中目标景点', async () => {
   assert.equal(h.app.globalData.mapTargetId, '')
 })
 
+test('列表截断时按编号取详情，断网重试仍能标出列表外的终点', async () => {
+  let offline = true
+  const h = mapHarness({ responder: async url => {
+    if (url === '/map/spots') return { items: [], truncated: true }
+    assert.equal(url, '/spots/201')
+    if (offline) throw new Error('offline')
+    return { id: '201', name: '目标景点', latitude: 26.09, longitude: 119.29 }
+  } })
+  h.app.globalData.mapTargetId = '201'
+  h.page.onLoad(); h.page.onShow(); await flush()
+  assert.equal(h.page.data.error, 'offline')
+  offline = false
+  await h.page.retry()
+  assert.equal(h.page.data.target.id, '201')
+  assert.equal(h.page.data.targetOutsideList, true)
+  assert.equal(h.page.data.markers[0].id, 201)
+})
+
+test('截断地图中较旧的详情响应不会覆盖刚带入的新终点', async () => {
+  const answers = {}
+  const h = mapHarness({ responder: url => url === '/map/spots'
+    ? Promise.resolve({ items: [], truncated: true })
+    : new Promise(resolve => { answers[url] = resolve }) })
+  h.app.globalData.mapTargetId = '201'
+  h.page.onLoad(); h.page.onShow(); await flush()
+  h.app.globalData.mapTargetId = '202'; h.page.onShow(); await flush()
+  answers['/spots/202']({ id: '202', latitude: 26.09, longitude: 119.29 })
+  await flush()
+  answers['/spots/201']({ id: '201', latitude: 26.08, longitude: 119.28 })
+  await flush()
+  assert.equal(h.page.data.target.id, '202')
+  assert.equal(h.page.data.loading, false)
+})
+
 test('首次进入地图等待列表后再选中景点，加载失败重试仍保留目标', async () => {
   let release
   const h = mapHarness({ responder: () => new Promise(resolve => { release = resolve }) })

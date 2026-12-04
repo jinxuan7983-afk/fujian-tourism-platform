@@ -15,6 +15,7 @@ import StatsPanel from './StatsPanel.vue'
 import OperationLogsPanel from './OperationLogsPanel.vue'
 import { loadDictionary } from './dictionaries.js'
 import { useResponsiveList } from './useResponsiveList.js'
+import { useSpotEditor } from './useSpotEditor.js'
 
 const profile = ref(null), booting = ref(true), busy = ref(false), loading = ref(false)
 const section = ref('spots'), rows = ref([]), total = ref(0), categories = ref([]), tags = ref([])
@@ -24,7 +25,7 @@ function updateLayout(event) { compactLayout.value = event.matches }
 const { listElement: spotList, useCards: useSpotCards } = useResponsiveList(
   () => compactLayout.value, 300 + 110 + 130 + 110 + 160 + 150
 )
-const page = ref(1), drawer = ref(false), saving = ref(false), formRef = ref(), editingId = ref(null)
+const page = ref(1)
 const login = reactive({ username: 'admin', password: '' })
 const loginNotice = ref(''), passwordOpen = ref(false), passwordSaving = ref(false), passwordFormRef = ref(), passwordError = ref('')
 const passwordForm = reactive({ oldPassword: '', newPassword: '', confirmPassword: '' })
@@ -43,8 +44,10 @@ const filters = reactive({ keyword: '', city: '', categoryId: '', status: '' })
 const counts = reactive({ all: 0, published: 0, draft: 0, hidden: 0 })
 const cities = ['福州', '厦门', '泉州', '漳州', '莆田', '三明', '南平', '龙岩', '宁德']
 const labels = { DRAFT: '草稿', PUBLISHED: '已发布', HIDDEN: '已下架' }
-const blank = () => ({ categoryId: '', name: '', city: '福州', address: '', latitude: undefined, longitude: undefined, summary: '', description: '', openHours: '', foodIntro: '', coverAssetId: '', galleryAssetIds: [], tagIds: [] })
-const form = reactive(blank()), coverPreview = ref(''), galleryPreviews = ref([])
+const { drawer, saving, uploading, formRef, editingId, form, coverPreview, galleryPreviews, edit, uploadFile, save, closeEditor } = useSpotEditor(request, notify, async id => {
+  ElMessage.success(id ? '景点已保存' : '草稿已创建，发布后小程序可见')
+  await reload()
+})
 const title = computed(() => ({ spots: '景点资源', taxonomy: '分类与标签', users: '用户管理', content: '资讯与活动', tickets: '门票与库存', hotels: '酒店住宿', orders: '预订订单', community: '内容审核', stats: '数据看板', logs: '操作日志' })[section.value])
 const rules = Object.fromEntries(['categoryId','name','city','address','latitude','longitude','summary','description','openHours','coverAssetId'].map(key => [key, [{ required: true, message: '请完整填写此项', trigger: 'blur' }]]))
 let sequence = 0
@@ -60,7 +63,7 @@ async function signOut() {
   sessionStorage.removeItem('fujian.admin.token'); expired()
 }
 function resetPasswordForm() { Object.assign(passwordForm, { oldPassword: '', newPassword: '', confirmPassword: '' }); passwordError.value = ''; passwordFormRef.value?.clearValidate() }
-function expired() { ++sequence; profile.value = null; rows.value = []; drawer.value = false; passwordOpen.value = false; resetPasswordForm() }
+function expired() { ++sequence; profile.value = null; rows.value = []; closeEditor(); passwordOpen.value = false; resetPasswordForm() }
 function openPassword() { resetPasswordForm(); passwordOpen.value = true }
 async function changePassword() {
   if (passwordSaving.value) return
@@ -98,35 +101,6 @@ async function metrics() {
 async function reload() { try { await Promise.all([dictionaries(), load(), metrics()]) } catch (e) { notify(e) } }
 function search() { page.value = 1; load() }
 function clear() { Object.assign(filters, { keyword: '', city: '', categoryId: '', status: '' }); search() }
-async function edit(row) {
-  editingId.value = row?.id || null; Object.keys(form).forEach(key => delete form[key]); Object.assign(form, blank()); coverPreview.value = ''; galleryPreviews.value = []
-  if (row) {
-    try {
-      const detail = await request(`/admin/spots/${row.id}`)
-      Object.keys(blank()).forEach(key => { form[key] = detail[key] ?? blank()[key] })
-      form.version = detail.version; coverPreview.value = detail.coverUrl; galleryPreviews.value = detail.galleryUrls || []
-    } catch (e) { return notify(e) }
-  }
-  drawer.value = true
-}
-async function uploadFile(options, gallery = false) {
-  if (gallery && form.galleryAssetIds.length >= 9) return ElMessage.warning('最多上传9张相册图片')
-  const data = new FormData(); data.append('file', options.file); data.append('purpose', 'RESOURCE_IMAGE')
-  try {
-    const asset = await request('/assets', { method: 'POST', body: data })
-    if (gallery) { form.galleryAssetIds.push(asset.id); galleryPreviews.value.push(asset.previewUrl) }
-    else { form.coverAssetId = asset.id; coverPreview.value = asset.previewUrl; formRef.value?.clearValidate('coverAssetId') }
-    options.onSuccess(asset)
-  } catch (e) { options.onError(e); notify(e) }
-}
-async function save() {
-  try { await formRef.value.validate() } catch { return }
-  saving.value = true
-  try {
-    await request(`/admin/spots${editingId.value ? `/${editingId.value}` : ''}`, { method: editingId.value ? 'PUT' : 'POST', body: form })
-    drawer.value = false; ElMessage.success(editingId.value ? '景点已保存' : '草稿已创建，发布后小程序可见'); await reload()
-  } catch (e) { notify(e) } finally { saving.value = false }
-}
 async function changeStatus(row) {
   const hiding = row.status === 'PUBLISHED'
   try {
@@ -137,7 +111,7 @@ async function changeStatus(row) {
     ElMessage.success(hiding ? '已下架' : '已发布'); await reload()
   } catch (e) { if (e !== 'cancel' && e !== 'close') notify(e) }
 }
-function switchSection(value) { section.value = value }
+function switchSection(value) { if (section.value !== value) closeEditor(); section.value = value }
 function showGuide() { ElMessageBox.alert('在微信开发者工具中导入 miniprogram 目录，填写你的小程序 AppID。开发工具接口地址默认为 http://127.0.0.1:8081；真机需单独配置可访问的 HTTPS 地址。', '小程序预览', { confirmButtonText: '知道了' }) }
 onMounted(async () => {
   layoutMedia.addEventListener('change', updateLayout)
@@ -145,7 +119,7 @@ onMounted(async () => {
   if (token()) { try { profile.value = await request('/admin/me'); await reload() } catch { sessionStorage.removeItem('fujian.admin.token') } }
   booting.value = false
 })
-onBeforeUnmount(() => { window.removeEventListener('auth-expired', expired); layoutMedia.removeEventListener('change', updateLayout) })
+onBeforeUnmount(() => { closeEditor(); window.removeEventListener('auth-expired', expired); layoutMedia.removeEventListener('change', updateLayout) })
 </script>
 
 <template>
@@ -182,7 +156,7 @@ onBeforeUnmount(() => { window.removeEventListener('auth-expired', expired); lay
         <OperationLogsPanel v-else-if="section === 'logs'" :compact="compactLayout" />
       </main><footer class="workspace-footer"><span>山海闽行 · 福建文旅平台</span><span>让风景与旅人相遇</span></footer>
     </div>
-    <el-drawer v-model="drawer" :title="editingId ? '编辑景点' : '新建景点'" size="min(760px, 100vw)" :close-on-click-modal="false" destroy-on-close><p class="drawer-intro">先完善资源资料，再发布到小程序。新景点默认保存为草稿。</p><el-form ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="save"><div class="form-section-label">01 / 基本信息</div><el-form-item label="景点名称" prop="name"><el-input v-model="form.name" maxlength="100" show-word-limit placeholder="输入完整的景点名称" /></el-form-item><div class="form-grid"><el-form-item label="所在城市" prop="city"><el-select v-model="form.city"><el-option v-for="city in cities" :key="city" :value="city" :label="city" /></el-select></el-form-item><el-form-item label="景点分类" prop="categoryId"><el-select v-model="form.categoryId" placeholder="选择分类"><el-option v-for="category in categories" :key="category.id" :value="category.id" :label="category.name" :disabled="category.status !== 'ENABLED'" /></el-select></el-form-item></div><el-form-item label="特色标签"><el-select v-model="form.tagIds" multiple placeholder="选择与景点相符的标签（最多10个）" :multiple-limit="10"><el-option v-for="tag in tags" :key="tag.id" :value="tag.id" :label="tag.name" :disabled="tag.status !== 'ENABLED'" /></el-select></el-form-item><el-form-item label="详细地址" prop="address"><el-input v-model="form.address" maxlength="255" placeholder="填写具体街道和地点" /></el-form-item><div class="form-grid"><el-form-item label="纬度（GCJ02）" prop="latitude"><el-input-number v-model="form.latitude" :min="-90" :max="90" :precision="6" :controls="false" /></el-form-item><el-form-item label="经度（GCJ02）" prop="longitude"><el-input-number v-model="form.longitude" :min="-180" :max="180" :precision="6" :controls="false" /></el-form-item></div><div class="form-section-label">02 / 图片与介绍</div><el-form-item label="封面图片" prop="coverAssetId"><el-upload :show-file-list="false" accept="image/png,image/jpeg,image/webp" :http-request="options => uploadFile(options)" class="cover-upload"><img v-if="coverPreview" :src="coverPreview" alt="封面预览"><div v-else class="upload-placeholder"><span>＋</span>上传景点封面<small>JPEG / PNG / 静态WebP · 不超过5MB</small></div></el-upload><el-input v-model="form.coverAssetId" class="asset-field" aria-label="封面文件编号" readonly /></el-form-item><el-form-item label="景点相册（选填，最多9张）"><div class="gallery-editor"><div v-for="(url,index) in galleryPreviews" :key="form.galleryAssetIds[index]" class="gallery-thumb"><img :src="url" alt="相册图片"><button type="button" aria-label="移除此图片" @click="form.galleryAssetIds.splice(index,1); galleryPreviews.splice(index,1)">×</button></div><el-upload v-if="form.galleryAssetIds.length < 9" :show-file-list="false" accept="image/png,image/jpeg,image/webp" :http-request="options => uploadFile(options,true)"><el-button>＋ 添加图片</el-button></el-upload></div></el-form-item><el-form-item label="列表简介" prop="summary"><el-input v-model="form.summary" type="textarea" :rows="2" maxlength="500" show-word-limit placeholder="用简短文字概括景点特色" /></el-form-item><el-form-item label="景点介绍" prop="description"><el-input v-model="form.description" type="textarea" :rows="6" maxlength="30000" placeholder="介绍景点的人文、自然特色与游览体验" /></el-form-item><el-form-item label="开放说明" prop="openHours"><el-input v-model="form.openHours" maxlength="255" placeholder="请填写已核对的信息，演示数据需明确标注" /></el-form-item><el-form-item label="周边美食（选填）"><el-input v-model="form.foodIntro" type="textarea" :rows="2" maxlength="5000" /></el-form-item></el-form><template v-if="editingId"><div class="form-section-label">03 / 讲解音频</div><AudioManager :spot-id="String(editingId)" /></template><template #footer><div class="drawer-footer"><span>保存不会自动发布新景点</span><el-button @click="drawer=false">取消</el-button><el-button type="primary" :loading="saving" @click="save">保存{{ editingId ? '修改' : '草稿' }}</el-button></div></template></el-drawer>
+    <el-drawer :model-value="drawer" :before-close="done => { closeEditor(); done() }" :show-close="!saving" :close-on-press-escape="!saving" :title="editingId ? '编辑景点' : '新建景点'" size="min(760px, 100vw)" :close-on-click-modal="false" destroy-on-close><p class="drawer-intro">先完善资源资料，再发布到小程序。新景点默认保存为草稿。</p><el-form :disabled="saving" ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="save"><div class="form-section-label">01 / 基本信息</div><el-form-item label="景点名称" prop="name"><el-input v-model="form.name" maxlength="100" show-word-limit placeholder="输入完整的景点名称" /></el-form-item><div class="form-grid"><el-form-item label="所在城市" prop="city"><el-select v-model="form.city"><el-option v-for="city in cities" :key="city" :value="city" :label="city" /></el-select></el-form-item><el-form-item label="景点分类" prop="categoryId"><el-select v-model="form.categoryId" placeholder="选择分类"><el-option v-for="category in categories" :key="category.id" :value="category.id" :label="category.name" :disabled="category.status !== 'ENABLED'" /></el-select></el-form-item></div><el-form-item label="特色标签"><el-select v-model="form.tagIds" multiple placeholder="选择与景点相符的标签（最多10个）" :multiple-limit="10"><el-option v-for="tag in tags" :key="tag.id" :value="tag.id" :label="tag.name" :disabled="tag.status !== 'ENABLED'" /></el-select></el-form-item><el-form-item label="详细地址" prop="address"><el-input v-model="form.address" maxlength="255" placeholder="填写具体街道和地点" /></el-form-item><div class="form-grid"><el-form-item label="纬度（GCJ02）" prop="latitude"><el-input-number v-model="form.latitude" :min="-90" :max="90" :precision="6" :controls="false" /></el-form-item><el-form-item label="经度（GCJ02）" prop="longitude"><el-input-number v-model="form.longitude" :min="-180" :max="180" :precision="6" :controls="false" /></el-form-item></div><div class="form-section-label">02 / 图片与介绍</div><el-form-item label="封面图片" prop="coverAssetId"><el-upload :show-file-list="false" accept="image/png,image/jpeg,image/webp" :disabled="saving || uploading" :http-request="options => uploadFile(options)" class="cover-upload"><img v-if="coverPreview" :src="coverPreview" alt="封面预览"><div v-else class="upload-placeholder"><span>＋</span>上传景点封面<small>JPEG / PNG / 静态WebP · 不超过5MB</small></div></el-upload><el-input v-model="form.coverAssetId" class="asset-field" aria-label="封面文件编号" readonly /></el-form-item><el-form-item label="景点相册（选填，最多9张）"><div class="gallery-editor"><div v-for="(url,index) in galleryPreviews" :key="form.galleryAssetIds[index]" class="gallery-thumb"><img :src="url" alt="相册图片"><button type="button" :disabled="saving" aria-label="移除此图片" @click="form.galleryAssetIds.splice(index,1); galleryPreviews.splice(index,1)">×</button></div><el-upload v-if="form.galleryAssetIds.length < 9" :show-file-list="false" accept="image/png,image/jpeg,image/webp" :disabled="saving || uploading" :http-request="options => uploadFile(options,true)"><el-button>＋ 添加图片</el-button></el-upload></div></el-form-item><el-form-item label="列表简介" prop="summary"><el-input v-model="form.summary" type="textarea" :rows="2" maxlength="500" show-word-limit placeholder="用简短文字概括景点特色" /></el-form-item><el-form-item label="景点介绍" prop="description"><el-input v-model="form.description" type="textarea" :rows="6" maxlength="30000" placeholder="介绍景点的人文、自然特色与游览体验" /></el-form-item><el-form-item label="开放说明" prop="openHours"><el-input v-model="form.openHours" maxlength="255" placeholder="请填写已核对的信息，演示数据需明确标注" /></el-form-item><el-form-item label="周边美食（选填）"><el-input v-model="form.foodIntro" type="textarea" :rows="2" maxlength="5000" /></el-form-item></el-form><template v-if="editingId"><div class="form-section-label">03 / 讲解音频</div><AudioManager :spot-id="String(editingId)" /></template><template #footer><div class="drawer-footer"><span>保存不会自动发布新景点</span><el-button :disabled="saving" @click="closeEditor">取消</el-button><el-button type="primary" :disabled="uploading" :loading="saving" @click="save">保存{{ editingId ? '修改' : '草稿' }}</el-button></div></template></el-drawer>
     <el-dialog v-model="passwordOpen" title="修改密码" width="min(440px,94vw)" :close-on-click-modal="!passwordSaving" :close-on-press-escape="!passwordSaving" :show-close="!passwordSaving" @closed="resetPasswordForm">
       <p class="password-notice">修改成功后，当前账号的所有登录会话都会退出。</p>
       <el-alert v-if="passwordError" :title="passwordError" type="error" :closable="false" show-icon class="password-error" />

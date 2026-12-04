@@ -22,7 +22,7 @@ function request(path, options = {}) {
     wx.request({
       url: getApp().globalData.apiBase + path,
       method: options.method || 'GET', data: options.data,
-      header: token ? { Authorization: 'Bearer ' + token } : {},
+      header: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(options.creationKey ? { 'Idempotency-Key': options.creationKey } : {}) },
       timeout: 10000,
       success(res) {
         try { resolve(localImages.prepare(result(res, token), getApp().globalData.apiBase, /^\/(articles|activities)\/[1-9]\d*(\?|$)/.test(path))) } catch (error) { reject(error) }

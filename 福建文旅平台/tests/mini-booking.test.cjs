@@ -2,8 +2,10 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
 const booking = require('../miniprogram/utils/booking')
-function harness() {
-  let definition, nextId = 0, confirm = async () => true, responder = async () => ({ orderNo: 'T' + '1'.repeat(32) })
+const pendingBooking = require('../miniprogram/utils/pending-booking')
+let nextId = 0
+function harness(storage = new Map()) {
+  let definition, confirm = async () => true, responder = async () => ({ orderNo: 'T' + '1'.repeat(32) })
   const requests = [], navigation = [], logins = [], scrolls = [], app = { globalData: { logoutVersion: 0 } }
   let identity = { profile: { id: '7' } }, navigationFailure
   const source = fs.readFileSync(path.join(__dirname, '../miniprogram/pages/booking/index.js'), 'utf8')
@@ -16,12 +18,13 @@ function harness() {
       navigationFailure = onFailure
       return false
     } },
+    '../../utils/pending-booking': require('../miniprogram/utils/pending-booking'),
     '../../utils/behavior': { uuid: () => 'request-' + ++nextId },
     '../../utils/ticket-availability': require('../miniprogram/utils/ticket-availability'),
-    '../../utils/booking': { ...booking, confirm: (...args) => confirm(...args), day: () => '2026-10-19' }
+    '../../utils/booking': { ...booking, confirm: (...args) => confirm(...args), day: (offset = 0) => new Date(Date.UTC(2026, 9, 19 + offset)).toISOString().slice(0, 10) }
   }
   vm.runInNewContext(source, { require: name => dependencies[name], Page: value => { definition = value }, getApp: () => app,
-    wx: { redirectTo: value => navigation.push(value), navigateTo() {}, pageScrollTo: value => scrolls.push(value.selector) }, console })
+    wx: { getStorageSync: key => storage.get(key), setStorageSync: (key, value) => storage.set(key, value), removeStorageSync: key => storage.delete(key), redirectTo: value => { navigation.push(value); value.success?.() }, navigateTo() {}, pageScrollTo: value => scrolls.push(value.selector) }, console })
   const page = { ...definition, data: structuredClone(definition.data), _alive: true, _visible: true, _scenicId: '1', _userId: '7', _logoutVersion: 0,
     setData(value, callback) { Object.assign(this.data, value); callback?.() } }
   Object.assign(page.data, { loading: false, calendarStatus: 'ready', scenicName: '三坊七巷', tickets: [{ id: '2', name: '演示票种' }], selected: { date: '2026-10-21', priceCents: 1200, saleStatus: 'OPEN', bookable: true, availableCount: 10 }, quantity: 2, amountText: '¥24.00', contactName: ' 测试联系人 ', contactPhone: '13800001234' })
@@ -373,4 +376,99 @@ test('门票两个字段都无效时定位姓名，逐一改正且保留接口�
   const wxml = fs.readFileSync(path.join(__dirname, '../miniprogram/pages/booking/index.wxml'), 'utf8')
   assert.match(wxml, /id="ticket-contact-name-field"[^>]*>[\s\S]*?<input[^>]*bindinput="nameChanged"[^>]*\/>\s*<[^>]*>\{\{contactNameError\}\}/)
   assert.match(wxml, /id="ticket-contact-phone-field"[^>]*>[\s\S]*?<input[^>]*bindinput="phoneChanged"[^>]*\/>\s*<[^>]*>\{\{contactPhoneError\}\}/)
+})
+
+test('页面卸载并冷启动后按原账号找回已落库的预订，库存不足时也不重复提交', async () => {
+  const storage = new Map()
+  const first = harness(storage)
+  first.respond(async () => { throw new Error('回包丢失') })
+  await first.page.submit()
+  const requestId = first.post()[0].body.clientRequestId
+  assert.deepEqual([...storage.values()], [requestId])
+  first.page.onUnload()
+  const second = harness(storage, false)
+  const orderNo = 'T' + '2'.repeat(32)
+  second.respond(async url => {
+    assert.equal(new URLSearchParams(url.split('?')[1]).get('clientRequestId'), requestId)
+    return { items: [{ orderNo }], clientRequestId: requestId }
+  })
+  await second.page.recoverBooking()
+  assert.equal(second.navigation[0].url, '/pages/orders/detail?orderNo=' + orderNo)
+  assert.equal(second.post().length, 0)
+  assert.equal(storage.size, 0)
+})
+
+test('重进时上次请求尚未落库，同一业务操作继续使用原号', async () => {
+  const storage = new Map()
+  const first = harness(storage)
+  first.respond(async () => { throw new Error('timeout') })
+  await first.page.submit()
+  const requestId = first.post()[0].body.clientRequestId
+  first.page.onUnload()
+  const next = harness(storage, false)
+  next.respond(async url => url === '/orders'
+    ? { orderNo: 'T' + '3'.repeat(32) } : { items: [], clientRequestId: requestId })
+  await next.page.recoverBooking()
+  assert.equal(storage.size, 1)
+  await next.page.submit()
+  assert.equal(next.post()[0].body.clientRequestId, requestId)
+  assert.equal(storage.size, 0)
+})
+
+test('会话到期使核对失败时，解除等待状态并允许重新登录', async () => {
+  const storage = new Map()
+  const h = harness(storage)
+  h.page.syncUser()
+  storage.set(h.page.receiptKey('7'), 'previous')
+  h.respond(async () => {
+    h.setIdentity(null)
+    throw Object.assign(new Error('请重新登录'), { code: 'UNAUTHENTICATED', statusCode: 401 })
+  })
+  await h.page.recoverBooking()
+  assert.equal(h.page.data.recovering, false)
+  assert.equal(h.page.data.loggedIn, false)
+  assert.equal(storage.get(h.page.receiptKey('7')), 'previous')
+  await h.page.submit()
+  assert.deepEqual(h.logins, ['/pages/booking/index?scenicId=1'])
+})
+
+test('已核对过的预订请求遇到迟到的 409，仍以原请求号重试', async () => {
+  const storage = new Map()
+  const h = harness(storage)
+  const key = h.page.receiptKey('7')
+  storage.set(key, 'previous')
+  h.respond(async url => {
+    if (url === '/orders') throw Object.assign(new Error('已关售'), { code: 'DEADLINE_PASSED', statusCode: 409 })
+    return { items: [], clientRequestId: 'previous' }
+  })
+  await h.page.recoverBooking()
+  // The first page can consume the storage receipt after this page's empty GET response.
+  storage.delete(key)
+  await h.page.submit()
+  assert.equal(h.post()[0].body.clientRequestId, 'previous')
+  assert.equal(storage.get(key), 'previous')
+  h.respond(async () => ({ orderNo: 'T' + 'c'.repeat(32) }))
+  await h.page.submit()
+  assert.equal(h.post()[1].body.clientRequestId, 'previous')
+  assert.equal(storage.size, 0)
+})
+
+test('常用和备用本地端口共用一份待核对订单，各隔离环境与账号保持独立', () => {
+  const key = (port, owner = '7') => pendingBooking.storageKey({ apiBase: `http://127.0.0.1:${port}/api/v1` }, owner, 'ticket:1')
+  assert.equal(key(8081), key(18081))
+  assert.notEqual(key(8081), key(18095))
+  assert.notEqual(key(8081), key(8081, '8'))
+})
+
+test('门票日历只查询后台配置的预订天数', async () => {
+  const h = harness()
+  h.respond(async url => {
+    if (url === '/spots/1') return { name: '鼓浪屿' }
+    if (url.endsWith('/tickets')) return [{ id: '2', name: '门票', bookingWindowDays: 30 }]
+    assert.equal(new URLSearchParams(url.split('?')[1]).get('endDate'), '2026-11-17')
+    return []
+  })
+  await h.open({ scenicId: '1' })
+  assert.equal(h.page.data.maxDate, '2026-11-17')
+  assert.equal(h.page.data.calendarStatus, 'ready')
 })

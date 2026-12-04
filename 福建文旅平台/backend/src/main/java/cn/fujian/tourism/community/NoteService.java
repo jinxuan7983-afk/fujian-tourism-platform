@@ -194,14 +194,42 @@ public class NoteService {
         db.update("UPDATE file_asset SET status='DELETED',updated_at=?,version=version+1 WHERE id=? AND owner_user_id=? AND status='ACTIVE'",Api.now(),asset,user);
     }
 
-    @Transactional public Map<String,Object> create(NoteWrite in,long user) {
+    // Serialize retries of one author before reading the receipt. The business row and
+    // its immutable creation signature commit together; old clients may omit the key.
+    private Long replay(String table,long user,String key,String hash) {
+        if(key==null)return null;
+        if(!key.matches("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"))throw Problem.invalid("请求编号格式不正确");
+        db.queryForObject("SELECT id FROM app_user WHERE id=? FOR UPDATE",Long.class,user);
+        var rows=db.queryForList("SELECT id,creation_hash FROM "+table+" WHERE user_id=? AND creation_key=? FOR UPDATE",user,key);
+        if(rows.isEmpty())return null;
+        if(!hash.equals(rows.get(0).get("creation_hash")))throw new Problem(409,"IDEMPOTENCY_CONFLICT","同一请求号的提交内容不一致");
+        return ((Number)rows.get(0).get("id")).longValue();
+    }
+    private String creationHash(String key,String... fields) {
+        if(key==null)return null;
+        try {
+            var digest=java.security.MessageDigest.getInstance("SHA-256");
+            for(String field:fields){
+                byte[] bytes=field.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                digest.update(java.nio.ByteBuffer.allocate(4).putInt(bytes.length).array());
+                digest.update(bytes);
+            }
+            return HexFormat.of().formatHex(digest.digest());
+        } catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+    }
+    @Transactional public Map<String,Object> create(NoteWrite in,long user) { return create(in,user,null); }
+    @Transactional public Map<String,Object> create(NoteWrite in,long user,String requestKey) {
         if(in.version()!=null)throw Problem.invalid("新建游记不接受version");
         String title=text(in.title()),content=text(in.content());
         if(title.length()>60||content.length()>10000)throw Problem.invalid("标题最多60个字符，正文最多10000个字符");
+        var imageIds=in.imageAssetIds().stream().map(CatalogService::id).map(Object::toString).toList();
+        String hash=creationHash(requestKey,title,content,text(in.scenicId()),String.join(",",imageIds));
+        Long existing=replay("travel_note",user,requestKey,hash);
+        if(existing!=null)return mineDetail(existing.toString(),user);
         Long spot=scenic(in.scenicId());var images=images(in.imageAssetIds(),user);
         var now=Api.now();
         org.springframework.jdbc.support.KeyHolder key=new org.springframework.jdbc.support.GeneratedKeyHolder();
-        db.update(connection->{var ps=connection.prepareStatement("INSERT INTO travel_note(user_id,scenic_id,title,content,status,created_at,updated_at) VALUES (?,?,?,?,'DRAFT',?,?)",new String[]{"id"});Object[] values={user,spot,title,content,now,now};for(int i=0;i<values.length;i++)ps.setObject(i+1,values[i]);return ps;},key);
+        db.update(connection->{var ps=connection.prepareStatement("INSERT INTO travel_note(user_id,scenic_id,title,content,status,created_at,updated_at,creation_key,creation_hash) VALUES (?,?,?,?,'DRAFT',?,?,?,?)",new String[]{"id"});Object[] values={user,spot,title,content,now,now,requestKey,hash};for(int i=0;i<values.length;i++)ps.setObject(i+1,values[i]);return ps;},key);
         long id=Objects.requireNonNull(key.getKey()).longValue();
         bindImages(id,images,user);
         return mineDetail(Long.toString(id),user);
@@ -269,15 +297,19 @@ public class NoteService {
         var items=db.queryForList("SELECT c.*,u.nickname,u.avatar_asset_id FROM note_comment c JOIN app_user u ON u.id=c.user_id WHERE c.note_id=? AND c.status='PUBLISHED' ORDER BY c.created_at ASC,c.id ASC LIMIT ? OFFSET ?",id,size,(page-1)*size).stream().map(this::commentView).toList();
         return Map.of("items",items,"total",total,"page",page,"size",size);
     }
-    public Map<String,Object> comment(String noteId,String content,long user) {
+    @Transactional public Map<String,Object> comment(String noteId,String content,long user) { return comment(noteId,content,user,null); }
+    @Transactional public Map<String,Object> comment(String noteId,String content,long user,String requestKey) {
         long id=CatalogService.id(noteId);
-        if(db.queryForObject("SELECT COUNT(*) FROM travel_note WHERE id=? AND status='PUBLISHED'",Integer.class,id)==0)throw Problem.missing();
         String value=text(content);
+        String hash=creationHash(requestKey,Long.toString(id),value);
+        Long existing=replay("note_comment",user,requestKey,hash);
+        if(db.queryForObject("SELECT COUNT(*) FROM travel_note WHERE id=? AND status='PUBLISHED'",Integer.class,id)==0)throw Problem.missing();
+        if(existing!=null)return ownComment(existing);
         if(value.isEmpty()||value.length()>500)throw Problem.invalid("评论需为1至500个字符");
         if(value.chars().anyMatch(Character::isISOControl))throw Problem.invalid("评论不能含控制字符");
         var now=Api.now();
         org.springframework.jdbc.support.KeyHolder key=new org.springframework.jdbc.support.GeneratedKeyHolder();
-        db.update(connection->{var ps=connection.prepareStatement("INSERT INTO note_comment(note_id,user_id,content,status,created_at,updated_at) VALUES (?,?,?,'PENDING',?,?)",new String[]{"id"});Object[] values={id,user,value,now,now};for(int i=0;i<values.length;i++)ps.setObject(i+1,values[i]);return ps;},key);
+        db.update(connection->{var ps=connection.prepareStatement("INSERT INTO note_comment(note_id,user_id,content,status,created_at,updated_at,creation_key,creation_hash) VALUES (?,?,?,'PENDING',?,?,?,?)",new String[]{"id"});Object[] values={id,user,value,now,now,requestKey,hash};for(int i=0;i<values.length;i++)ps.setObject(i+1,values[i]);return ps;},key);
         long commentId=Objects.requireNonNull(key.getKey()).longValue();
         return ownComment(commentId);
     }
@@ -343,7 +375,7 @@ public class NoteService {
     }
 
     // ---- 管理端 ----
-    public Map<String,Object> adminList(int page,int size,String status,String userId,String keyword) {
+    public Map<String,Object> adminList(int page,int size,String status,String userId,String keyword,long admin) {
         page(page,size);
         if(!status.isBlank()&&!NOTE_STATUS.contains(status))throw Problem.invalid("游记状态不正确");
         if(keyword.length()>50)throw Problem.invalid("关键词最多50个字符");
@@ -353,7 +385,7 @@ public class NoteService {
         if(!keyword.isBlank()){where.append(" AND n.title LIKE ? ESCAPE '!'");args.add("%"+keyword.trim().replace("!","!!").replace("%","!%").replace("_","!_")+"%");}
         long total=db.queryForObject("SELECT COUNT(*) FROM travel_note n"+where,Long.class,args.toArray());
         var pageArgs=new ArrayList<>(args);pageArgs.add(size);pageArgs.add((page-1)*size);
-        var items=db.queryForList(CARD_SELECT+where+" ORDER BY n.updated_at DESC,n.id DESC LIMIT ? OFFSET ?",prepend(0L,pageArgs)).stream().map(row->adminView(row,0,null)).toList();
+        var items=db.queryForList(CARD_SELECT+where+" ORDER BY n.updated_at DESC,n.id DESC LIMIT ? OFFSET ?",prepend(0L,pageArgs)).stream().map(row->adminView(row,admin,null)).toList();
         return Map.of("items",items,"total",total,"page",page,"size",size);
     }
     private static Object[] prepend(Object first,List<Object> rest){var all=new ArrayList<Object>();all.add(first);all.addAll(rest);return all.toArray();}

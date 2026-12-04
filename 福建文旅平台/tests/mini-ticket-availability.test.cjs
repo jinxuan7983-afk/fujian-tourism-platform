@@ -14,6 +14,7 @@ const tick = () => new Promise(resolve => setImmediate(resolve))
 function harness({ selected = day() } = {}) {
   let definition, serial = 0, prompts = 0, stopped = 0
   let responder = async url => url === '/orders' ? { orderNo: 'T' + '1'.repeat(32) } : []
+  const storage = new Map()
   let today = '2026-10-19'
   let confirmation = async () => true
   const requests = [], writes = [], navigation = []
@@ -24,6 +25,7 @@ function harness({ selected = day() } = {}) {
     } },
     '../../utils/session': { get: () => ({ profile: { id: '7' } }) },
     '../../utils/login-flow': { open: () => true },
+    '../../utils/pending-booking': require('../miniprogram/utils/pending-booking'),
     '../../utils/behavior': { uuid: () => 'request-' + ++serial },
     '../../utils/ticket-availability': availability,
     '../../utils/booking': { ...booking, money, day: offset => offset ? '2027-01-16' : today, confirm: async () => { prompts++; return confirmation() } }
@@ -31,7 +33,7 @@ function harness({ selected = day() } = {}) {
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/booking/index.js'), 'utf8'), {
     require: name => { assert.ok(dependencies[name], `unexpected dependency: ${name}`); return dependencies[name] },
     Page: value => { definition = value }, getApp: () => ({ globalData: {} }),
-    wx: { redirectTo: value => navigation.push(value), stopPullDownRefresh: () => { stopped++ }, navigateTo() {} }, console
+    wx: { getStorageSync: key => storage.get(key), setStorageSync: (key, value) => storage.set(key, value), removeStorageSync: key => storage.delete(key), redirectTo: value => { navigation.push(value); value.success?.() }, stopPullDownRefresh: () => { stopped++ }, navigateTo() {} }, console
   })
   const page = { ...definition, data: structuredClone(definition.data), _alive: true, _visible: true, _scenicId: '1', _userId: '7', _logoutVersion: 0, _sequence: 0, _calendarSequence: 0,
     setData(value) { writes.push(structuredClone(value)); Object.assign(this.data, value) } }

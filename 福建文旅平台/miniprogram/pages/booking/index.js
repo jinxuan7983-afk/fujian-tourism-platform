@@ -1,11 +1,12 @@
 const api = require('../../utils/api')
+const pendingBooking = require('../../utils/pending-booking')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const { uuid } = require('../../utils/behavior')
 const booking = require('../../utils/booking')
 const ticketView = require('../../utils/ticket-availability')
 Page({
-  data: { loading: true, submitting: false, loggedIn: false, scenicName: '', ticketListFailed: false, tickets: [], ticketIndex: 0, calendar: [], calendarStatus: 'idle', suggestedDates: [], selected: null, selectionBookable: false, quantity: 1, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', amountText: '暂无报价', error: '', requestId: '', priceNotice: '', uncertain: false, minDate: '', maxDate: '' },
+  data: { recovering: false, openingOrder: false, recoveryError: '', loading: true, submitting: false, loggedIn: false, scenicName: '', ticketListFailed: false, tickets: [], ticketIndex: 0, calendar: [], calendarStatus: 'idle', suggestedDates: [], selected: null, selectionBookable: false, quantity: 1, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', amountText: '暂无报价', error: '', requestId: '', priceNotice: '', uncertain: false, minDate: '', maxDate: '' },
   onLoad(options) {
     this._scenicId = options.scenicId
     this._productId = options.ticketProductId
@@ -21,7 +22,18 @@ Page({
     this._visible = true
     this._openingLogin = false
     this.syncUser()
+    this.recoverBooking()
     if (this.data.calendarStatus === 'ready' && !this.data.submitting && !this.data.uncertain && !this._confirming) this.recalculate()
+  },
+  receiptKey(owner) {
+    return pendingBooking.storageKey(getApp().globalData, owner, 'ticket:' + this._scenicId)
+  },
+  recoverBooking() {
+    const owner = session.get()?.profile.id
+    if (!owner || !/^[1-9]\d{0,18}$/.test(this._scenicId || '') || this._request || this.data.submitting || this.data.openingOrder) return
+    const version = getApp().globalData.logoutVersion || 0
+    return pendingBooking.recover(this, wx, this.receiptKey(owner), api, () =>
+      this._alive && this._visible && session.get()?.profile.id === owner && (getApp().globalData.logoutVersion || 0) === version)
   },
   syncUser() {
     const current = session.get()
@@ -29,15 +41,18 @@ Page({
     const loggedIn = Boolean(current)
     if (logoutVersion !== this._logoutVersion || current && this._userId && current.profile.id !== this._userId) {
       this._request = null
-      this.setData({ loggedIn, contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false, priceNotice: '' })
+      this._bookingReceipt = null
+      this.setData({ loggedIn, recovering: false, openingOrder: false, recoveryError: '', contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false, priceNotice: '' })
     } else if (this.data.loggedIn !== loggedIn) {
-      this.setData({ loggedIn })
+      this.setData({ loggedIn, ...(!loggedIn ? { recovering: false, openingOrder: false, recoveryError: '' } : {}) })
     }
     this._logoutVersion = logoutVersion
     if (current) this._userId = current.profile.id
   },
   onHide() {
     this._visible = false
+    this._recoveryGeneration = (this._recoveryGeneration || 0) + 1
+    this.setData({ recovering: false, openingOrder: false })
     this._visibilityVersion = (this._visibilityVersion || 0) + 1
   },
   onUnload() { this._alive = false; ++this._sequence; ++this._calendarSequence; this._request = null },
@@ -75,7 +90,7 @@ Page({
   async loadCalendar(acceptQuote = null) {
     const ticket = this.data.tickets[this.data.ticketIndex]; if (!ticket) return
     const current = (this._calendarSequence || 0) + 1; this._calendarSequence = current
-    const start = booking.day(), end = booking.day(89)
+    const start = booking.day(), end = booking.day((ticket.bookingWindowDays ?? 90) - 1)
     this.setData({ calendarStatus: 'loading', suggestedDates: [], selectionBookable: false, amountText: '暂无报价', minDate: start, maxDate: end })
     try {
       const calendar = await api.request(`/tickets/${ticket.id}/calendar?startDate=${start}&endDate=${end}`)
@@ -154,6 +169,7 @@ Page({
   async submit() {
     if (!this._visible) return
     this.syncUser()
+    if (this.data.recovering || this.data.openingOrder || this.data.recoveryError) return
     if (!this.openLogin()) return
     const { selected, quantity, contactName, contactPhone } = this.data
     if (!this.data.uncertain && (this.data.calendarStatus !== 'ready' || !ticketView.canBook(selected, quantity, booking.day()))) {
@@ -193,23 +209,38 @@ Page({
       }
       this._request = { clientRequestId: uuid(), orderType: 'TICKET', ticketProductId: this.data.tickets[this.data.ticketIndex].id, useDate: selected.date, quantity, contactName: contactName.trim(), contactPhone, expectedAmountCents: selected.priceCents * quantity }
     }
+    const key = this.receiptKey(owner)
+    const request = this._request
+    let claim
+    try {
+      claim = pendingBooking.claim(this, wx, key, request.clientRequestId)
+      request.clientRequestId = claim.requestId
+    }
+    catch { this.setData({ error: '无法保存预订请求号，请检查微信存储空间后重试' }); return }
     this.setData({ submitting: true, error: '', requestId: '' })
     try {
-      const order = await api.request('/orders', { method: 'POST', data: this._request })
+      const order = await api.request('/orders', { method: 'POST', data: request })
       if (!sameUser(true)) return
       if (!stillOnForm()) {
         this.setData({ uncertain: true, loggedIn: Boolean(session.get()) })
         return
       }
+      pendingBooking.openOrder(this, wx, key, request.clientRequestId, order.orderNo, stillOnForm)
       this._request = null
       this.setData({ contactName: '', contactPhone: '', contactNameError: '', contactPhoneError: '', uncertain: false })
-      wx.redirectTo({ url: '/pages/orders/detail?orderNo=' + order.orderNo })
     }
     catch (error) {
       if (!sameUser(true)) return
       const rejectedAuth = ['UNAUTHENTICATED', 'ACCOUNT_DISABLED'].includes(error.code)
-      const uncertain = (rejectedAuth && this.data.uncertain) || !error.code || error.code === 'RETRY_LATER' || error.statusCode >= 500
+      const uncertain = (rejectedAuth && this.data.uncertain) || !error.code || error.code === 'RETRY_LATER'
+        || [408, 429].includes(error.statusCode) || error.statusCode >= 500
       this.setData({ error: error.message, requestId: error.requestId || '', uncertain })
+      if (error.code === 'IDEMPOTENCY_CONFLICT') {
+        this._request = null
+        this.setData({ recoveryError: '已有相同请求号的预订，请先核对上次结果' })
+        return
+      }
+      if (!claim.reused && !uncertain) pendingBooking.forget(this, wx, key, request.clientRequestId)
       if (rejectedAuth) this.setData({ loggedIn: Boolean(session.get()) })
       if (error.code === 'PRICE_CHANGED') {
         const old = this.data.amountText

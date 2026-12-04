@@ -176,6 +176,10 @@ public class MediaService {
         }else throw new Problem(403,"FORBIDDEN","媒体访问范围不正确");
         Path file=storagePath(a.get("storage_key").toString());if(Files.isSymbolicLink(file) || !Files.isRegularFile(file))throw Problem.missing();
         MediaType type=MediaType.parseMediaType(a.get("mime_type").toString());
+        if("PUBLIC_NOTE".equals(scope)) {
+            byte[] image=PublicNotePhoto.render(Files.readAllBytes(file),type.toString());
+            return ResponseEntity.ok().contentType(type).cacheControl(CacheControl.noStore()).body(new ByteArrayResource(image));
+        }
         if("AUDIO".equals(a.get("purpose")) && range!=null && !range.isBlank() && range.startsWith("bytes=") && !range.contains(","))return partial(file,type,range);
         return ResponseEntity.ok().contentType(type).header("Accept-Ranges","bytes").cacheControl(CacheControl.noStore()).body(new FileSystemResource(file));
     }

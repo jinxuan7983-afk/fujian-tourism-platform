@@ -51,7 +51,7 @@ def api_client(port):
         require(re.fullmatch(r'/api/v1/media/[1-9]\d*\?[^#\r\n]+', path), '游记没有返回同源图片')
         with direct.open(origin + path, timeout=20) as response:
             require(response.headers.get_content_type().startswith('image/'), '游记图片响应类型异常')
-            require(hashlib.sha256(response.read(5 * 1024 * 1024 + 1)).hexdigest() == digest, '游记实景照片摘要不一致')
+            require(hashlib.sha256(response.read(5 * 1024 * 1024 + 1)).hexdigest() == digest, '游记公开照片摘要不一致，请确认后端已更新')
 
     return call, verify_picture
 
@@ -65,7 +65,8 @@ def load_fixture():
     require(len({row['key'] for row in notes}) == len({row['title'] for row in notes}) == len(notes), '游记编号或标题重复')
     for note in notes:
         require(KEY.fullmatch(note['key']) and note['author'] in authors and 1 <= len(note['title']) <= 60
-                and 20 <= len(note['content']) <= 3000, '演示游记配置无效')
+                and 20 <= len(note['content']) <= 3000 and re.fullmatch(r'[0-9a-f]{64}', note['publicPhotoSha256']),
+                '演示游记配置无效')
         require(len({(c['author'], c['content']) for c in note['comments']}) == len(note['comments'])
                 and all(c['author'] in authors and c['author'] != note['author'] and 1 <= len(c['content']) <= 500
                         for c in note['comments']), '演示评论配置无效')
@@ -187,7 +188,7 @@ def run():
             exposed = api(f'/notes/{note_id}/comments?page=1&size=50')
             require(public['scenicId'] == names[name] and set(comments).issubset(c['id'] for c in exposed['items'])
                     and len(public['imageUrls']) == 1, '公开游记、景点关联或评论展示核验失败')
-            verify_picture(public['imageUrls'][0], photo['sha256'])
+            verify_picture(public['imageUrls'][0], draft['publicPhotoSha256'])
             records.append(dict(id=note_id, title=public['title'], scenic=name, comments=len(comments)))
     finally:
         try:

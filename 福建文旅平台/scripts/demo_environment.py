@@ -209,7 +209,7 @@ class Demo:
         env.update(DB_URL=f'jdbc:mysql://127.0.0.1:{port}/{SCHEMA}?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8', DB_USER='root', DB_PASSWORD=self.profile['dbPassword'], SERVER_ADDRESS='127.0.0.1', SERVER_PORT=str(API_PORT), MEDIA_DIR=str(self.runtime / 'media'), MEDIA_SECRET=cfg['mediaSecret'], ORDER_PHONE_KEY=cfg['phoneKey'], BOOTSTRAP_ADMIN=cfg['adminUser'], BOOTSTRAP_PASSWORD=cfg['adminPassword'], WECHAT_APP_ID='', WECHAT_APP_SECRET='', TENCENT_MAP_KEY='', ROUTE_FALLBACK_ENABLED='true', ROUTE_FALLBACK_BASE='https://routing.openstreetmap.de', ORDER_EXPIRY_ENABLED='true', MEDIA_CLEANUP_ENABLED='true', DEMO_PAYMENT_ENABLED='true', TOURISM_API_PROXY=f'http://127.0.0.1:{API_PORT}')
         self.backend = self.launch([str(JAVA), '-Xmx512m', '-jar', str(ROOT / 'backend/target/tourism-0.1.0.jar')], 'backend', env)
         self.wait_http(API_PORT, '/actuator/health', self.backend)
-        bundle.require(self.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1') == '10', '演示迁移版本不符')
+        bundle.require(set(self.db.sql('SELECT script FROM flyway_schema_history WHERE success=1').splitlines()) == {path.name for path in (ROOT / 'backend/src/main/resources/db/migration').glob('V*__*.sql')}, '演示迁移版本不符')
         fixture = self.seed(cfg)
         atomic(self.private / 'fixture-private.json', fixture)
         self.clone_clients(fixture)

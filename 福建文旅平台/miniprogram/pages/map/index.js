@@ -63,20 +63,34 @@ Page({
         spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false })
       this.drawMarkers(); this.load(); return
     }
-    if (this.data.loading) return
+    if (this.data.loading && !this._targetLookup) return
     if (this.data.spots.some(item => String(item.id) === String(pending))) this.applyPendingTarget()
     else this.load()
   },
-  applyPendingTarget() {
+  async applyPendingTarget(sequence, bounds) {
     if (!this._pendingTargetId) return
     const id = this._pendingTargetId
-    this._pendingTargetId = ''
-    if (this.data.spots.some(item => String(item.id) === String(id))) this.focusSpot(id, true)
-    else {
-      this._pendingSearchReturn = null
-      this.setEndpoints({ ...this.resetRoute(), target: null, routeError: '目标景点暂未开放地图浏览，请重新选择' })
-      this.drawMarkers()
+    if (this.data.spots.some(item => String(item.id) === String(id))) return this.focusSpot(id, true)
+    if (this.data.truncated && /^[1-9]\d*$/.test(String(id))) {
+      this._targetLookup = sequence
+      let detail
+      try { detail = await api.request('/spots/' + id) }
+      catch (error) {
+        if (id !== this._pendingTargetId || sequence !== this._loadSequence || !this._alive) return
+        if (error.statusCode !== 404) throw error
+      } finally { if (this._targetLookup === sequence) this._targetLookup = null }
+      if (id !== this._pendingTargetId || sequence !== this._loadSequence || !this._alive) return
+      if (detail && String(detail.id) === String(id) && maps.validCoordinate(detail.latitude, detail.longitude)
+        && (!bounds || (detail.latitude >= bounds.south && detail.latitude <= bounds.north
+          && detail.longitude >= bounds.west && detail.longitude <= bounds.east))) {
+        const { name, latitude, longitude, categoryName } = detail
+        return this.focusSpot(id, true, { id, name, latitude, longitude, categoryName: categoryName || '' })
+      }
     }
+    this._pendingTargetId = ''
+    this._pendingSearchReturn = null
+    this.setEndpoints({ ...this.resetRoute(), target: null, routeError: '目标景点暂未开放地图浏览，请重新选择' })
+    this.drawMarkers()
   },
   async load() {
     const sequence = this._loadSequence = (this._loadSequence || 0) + 1
@@ -101,7 +115,7 @@ Page({
       }
       this.setEndpoints(patch)
       this.refreshSpots(); this.refreshOriginResults(); this.drawMarkers()
-      if (this._pendingTargetId) this.applyPendingTarget()
+      if (this._pendingTargetId) await this.applyPendingTarget(sequence, data.bounds)
       else if (!this.data.target && !this.data.route && viewportSequence === this._viewportSequence) this.fitSpots(false)
     } catch (error) {
       if (this._alive && sequence === this._loadSequence) this.setData({ error: error.message, listRequestId: error.requestId || '' })
@@ -263,9 +277,9 @@ Page({
     else this.focusSpot(spot.id)
   },
   pickSpot(event) { this.focusSpot(event.currentTarget.dataset.id) },
-  focusSpot(id, fromPending) {
+  focusSpot(id, fromPending, resolvedSpot) {
     if (this.data.loading && !fromPending) return
-    const spot = this.data.spots.find(item => String(item.id) === String(id))
+    const spot = resolvedSpot || this.data.spots.find(item => String(item.id) === String(id))
     if (!spot) return
     this._pendingTargetId = ''
     const sameTarget = this.data.target && String(this.data.target.id) === String(spot.id)

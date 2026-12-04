@@ -127,11 +127,20 @@ public class OrderService {
         }return out;
     }
     public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,LocalDate start,LocalDate end){
+        return list(user,page,size,type,status,orderNo,userId,start,end,"");
+    }
+    public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,LocalDate start,LocalDate end,String requestId){
         if(page<1||page>100000||size<1||size>50||!type.isEmpty()&&!Set.of("TICKET","HOTEL").contains(type)||!status.isEmpty()&&!Set.of("PENDING_PAYMENT","CONFIRMED","CANCELLED","COMPLETED","EXPIRED").contains(status)||orderNo.length()>40)throw Problem.invalid("订单查询条件不正确");
         if(start!=null&&end!=null&&end.isBefore(start))throw Problem.invalid("结束日期须不早于开始日期");String where=" WHERE 1=1";var args=new ArrayList<Object>();
         if(user!=null){where+=" AND user_id=?";args.add(user);}else if(!userId.isEmpty()){where+=" AND user_id=?";args.add(CatalogService.id(userId));}
+        if(!requestId.isEmpty()){
+            if(user==null || !requestId.matches("(?i)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"))throw Problem.invalid("预订请求号格式无效");
+            where+=" AND client_request_id=?";args.add(requestId.toLowerCase(Locale.ROOT));
+        }
         if(!type.isEmpty()){where+=" AND order_type=?";args.add(type);}if(!status.isEmpty()){where+=" AND status=?";args.add(status);}if(!orderNo.isEmpty()){where+=" AND order_no=?";args.add(orderNo);}if(start!=null){where+=" AND created_at>=?";args.add(start.atStartOfDay());}if(end!=null){where+=" AND created_at<?";args.add(end.plusDays(1).atStartOfDay());}
-        long total=db.queryForObject("SELECT COUNT(*) FROM booking_order"+where,Long.class,args.toArray());args.add(size);args.add((page-1)*size);return Map.of("items",db.queryForList("SELECT * FROM booking_order"+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",args.toArray()).stream().map(row->view(row,false,user==null)).toList(),"total",total,"page",page,"size",size);
+        long total=db.queryForObject("SELECT COUNT(*) FROM booking_order"+where,Long.class,args.toArray());args.add(size);args.add((page-1)*size);var result=new LinkedHashMap<String,Object>(Map.of("items",db.queryForList("SELECT * FROM booking_order"+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",args.toArray()).stream().map(row->view(row,false,user==null)).toList(),"total",total,"page",page,"size",size));
+        if(!requestId.isEmpty())result.put("clientRequestId",requestId);
+        return result;
     }
     public Map<String,Object> act(String number,Long user,Long admin,String action,String suppliedReason){
         String reason=suppliedReason==null?null:suppliedReason.trim();if(reason!=null&&(reason.length()>255||reason.chars().anyMatch(Character::isISOControl)))throw Problem.invalid("操作原因不正确");if(admin!=null&&(reason==null||reason.isEmpty()))throw Problem.invalid("请填写操作原因");if(action.equals("CANCEL")&&(reason==null||reason.isEmpty()))reason="用户取消";final String finalReason=reason;

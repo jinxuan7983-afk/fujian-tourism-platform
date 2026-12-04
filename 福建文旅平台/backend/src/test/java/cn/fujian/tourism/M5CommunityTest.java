@@ -6,6 +6,7 @@ import cn.fujian.tourism.community.NoteService;
 import cn.fujian.tourism.media.MediaService;
 import java.nio.file.*;
 import java.util.*;
+import java.util.concurrent.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,6 +82,60 @@ class M5CommunityTest {
         assertEquals("PUBLISHED",approved.get("status"));return id(note);
     }
     private String noteStatus(long note){return db.queryForObject("SELECT status FROM travel_note WHERE id=?",String.class,note);}
+
+    @Test void parallelKeyedDraftCreatesOneRowAndSeparatesAuthors()throws Exception {
+        var key=UUID.randomUUID().toString();
+        var input=write("恢复同一篇游记","这是测试游记创建请求重放的正文。",List.of(),null);
+        var pool=Executors.newFixedThreadPool(2);
+        var start=new CyclicBarrier(2);
+        Callable<Long> attempt=()->{start.await(5,TimeUnit.SECONDS);return id(notes.create(input,userA,key));};
+        try {
+            var first=pool.submit(attempt);
+            var second=pool.submit(attempt);
+            long created=first.get(15,TimeUnit.SECONDS);
+            assertEquals(created,second.get(15,TimeUnit.SECONDS).longValue());
+            assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM travel_note WHERE user_id=? AND creation_key=?",Integer.class,userA,key));
+            assertNotEquals(created,id(notes.create(input,userB,key)));
+            assertEquals("IDEMPOTENCY_CONFLICT",assertThrows(Problem.class,
+                ()->notes.create(write("改过的标题",input.content(),List.of(),null),userA,key)).code);
+        } finally { pool.shutdownNow(); }
+    }
+
+    @Test void keyedCommentCanRetryThroughHttpWithoutDuplicatingTheReviewQueue()throws Exception {
+        long note=publish("测试评论重放");
+        String url="/api/v1/notes/"+note+"/comments";
+        String key=UUID.randomUUID().toString();
+        String body="{\"content\":\"确认只有一条待审核评论\"}";
+        var first=mvc.perform(post(url).header("Authorization","Bearer "+tokenB).header("Idempotency-Key",key)
+                .contentType(MediaType.APPLICATION_JSON).content(body))
+            .andExpect(status().isCreated()).andExpect(jsonPath("$.data.status").value("PENDING")).andReturn();
+        String response=first.getResponse().getContentAsString();
+        String commentId=com.jayway.jsonpath.JsonPath.read(response,"$.data.id");
+        mvc.perform(post(url).header("Authorization","Bearer "+tokenB).header("Idempotency-Key",key)
+                .contentType(MediaType.APPLICATION_JSON).content(body))
+            .andExpect(status().isCreated()).andExpect(jsonPath("$.data.id").value(commentId));
+        mvc.perform(post(url).header("Authorization","Bearer "+tokenB).header("Idempotency-Key",key)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"content\":\"使用相同请求号提交其他内容\"}"))
+            .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("IDEMPOTENCY_CONFLICT"));
+        assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM note_comment WHERE note_id=? AND user_id=?",Integer.class,note,userB));
+    }
+
+    @Test void publicImageRemovesStoredMetadataWhileOwnerCanStillAccessOriginal()throws Exception{
+        byte[] jpeg=Files.readAllBytes(Path.of("../tests/fixtures/media/valid.jpg"));
+        byte[] metadata="SYNTHETIC_PRIVATE_METADATA".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+        byte[] stored=java.nio.ByteBuffer.allocate(jpeg.length+4+metadata.length)
+            .put(jpeg,0,2).put((byte)0xff).put((byte)0xfe).putShort((short)(metadata.length+2))
+            .put(metadata).put(jpeg,2,jpeg.length-2).array();
+        var image=media.upload(new MockMultipartFile("file","legacy.jpg","image/jpeg",stored),"NOTE_IMAGE","USER",userA);
+        var note=notes.create(write("图片元数据","这是一篇公开游记的图片元数据测试，原文件应保留但公开展示不得泄露。",List.of(image.get("id").toString()),null),userA);
+        var pending=submit(id(note),version(note));
+        notes.review(note.get("id").toString(),new NoteService.ReviewWrite(version(pending),"APPROVE",null),admin);
+        var urls=(List<?>)notes.publicDetail(note.get("id").toString(),null).get("imageUrls");
+        byte[] exposed=mvc.perform(get(urls.get(0).toString())).andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.IMAGE_JPEG)).andReturn().getResponse().getContentAsByteArray();
+        assertFalse(new String(exposed,java.nio.charset.StandardCharsets.ISO_8859_1).contains("SYNTHETIC_PRIVATE_METADATA"));
+        mvc.perform(get(image.get("previewUrl").toString())).andExpect(status().isOk()).andExpect(content().bytes(stored));
+    }
 
     @Test void draftAllowsEmptyButSubmitEnforcesTitleAndContent(){
         var note=draft(null,null);
@@ -224,10 +279,12 @@ class M5CommunityTest {
     }
 
     @Test void adminQueueFiltersAndDetailExposeVersionAndSubmittedAt()throws Exception{
-        var note=draft("后台队列","这是用于自动化验收的游记正文，长度超过二十个字符以便提交审核。");
+        long cover=asset(userA,"review-list-cover.png");
+        var note=notes.create(write("后台队列","这是用于自动化验收的游记正文，长度超过二十个字符以便提交审核。",List.of(Long.toString(cover)),null),userA);
         var submitted=submit(id(note),version(note));
-        var queue=notes.adminList(1,10,"PENDING",Long.toString(userA),"");
+        var queue=notes.adminList(1,10,"PENDING",Long.toString(userA),"",admin);
         assertEquals(1,((Number)queue.get("total")).intValue());
+        var row=(Map<?,?>)((List<?>)queue.get("items")).get(0);
         var detail=notes.adminDetail(Long.toString(id(note)),admin);
         assertEquals("PENDING",detail.get("status"));assertNotNull(detail.get("submittedAt"));assertNotNull(detail.get("version"));
         assertEquals(version(submitted),((Number)detail.get("version")).intValue());
@@ -235,6 +292,7 @@ class M5CommunityTest {
         assertEquals(400,missingReason.status);
         var rejected=notes.review(Long.toString(id(note)),new NoteService.ReviewWrite(version(submitted),"REJECT","缺少景点实拍说明"),admin);
         assertEquals("REJECTED",rejected.get("status"));assertEquals("缺少景点实拍说明",rejected.get("reviewReason"));
+        mvc.perform(get((String)row.get("coverUrl"))).andExpect(status().isOk()).andExpect(content().contentType("image/png"));
     }
 
     @Test void httpContractRejectsMissingVersionUnknownFieldsAndAdminToken()throws Exception{

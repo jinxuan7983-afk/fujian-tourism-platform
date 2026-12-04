@@ -106,7 +106,7 @@ def main():
         INSTANCE.start()
         identity = INSTANCE.db.identity()
         check('实际SQL为MySQL8.4独立端口', identity['mysqlVersion'].startswith('8.4.') and identity['dbPort'] not in (3306, 3307), dict(version=identity['mysqlVersion'], port=identity['dbPort']))
-        check('现有JAR在目标组合完成10迁移和27表', INSTANCE.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1') == '10' and len(INSTANCE.db.sql('SHOW TABLES').splitlines()) == 27)
+        check('现有JAR在目标组合完成12迁移和27表', INSTANCE.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1') == '12' and len(INSTANCE.db.sql('SHOW TABLES').splitlines()) == 27)
         runtime_version('原生产JAR')
         fixture = bundle.read_json(INSTANCE.private / 'fixture-private.json'); token = fixture['sessions'][0]['token']
         body = dict(clientRequestId=str(uuid.uuid4()), orderType='TICKET', ticketProductId=fixture['ticketId'], useDate=fixture['date'], quantity=2, contactName='基线合成游客', contactPhone='13800001001', expectedAmountCents=2400)

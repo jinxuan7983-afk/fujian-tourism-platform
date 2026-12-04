@@ -30,7 +30,7 @@ public class CommunityController {
     }
     @PostMapping("/notes/{id}/comments")
     ResponseEntity<Api> comment(@PathVariable String id,@Valid @RequestBody NoteService.CommentWrite in,HttpServletRequest r){
-        return ResponseEntity.status(201).body(Api.ok(notes.comment(id,in.content(),AuthService.id(auth.user(r)))));
+        return ResponseEntity.status(201).body(Api.ok(notes.comment(id,in.content(),AuthService.id(auth.user(r)),r.getHeader("Idempotency-Key"))));
     }
 
     @GetMapping("/me/notes")
@@ -39,7 +39,7 @@ public class CommunityController {
     }
     @PostMapping("/me/notes")
     ResponseEntity<Api> create(@Valid @RequestBody NoteService.NoteWrite in,HttpServletRequest r){
-        return ResponseEntity.status(201).body(Api.ok(notes.create(in,AuthService.id(auth.user(r)))));
+        return ResponseEntity.status(201).body(Api.ok(notes.create(in,AuthService.id(auth.user(r)),r.getHeader("Idempotency-Key"))));
     }
     @GetMapping("/me/notes/{id}")
     Api mineDetail(@PathVariable String id,HttpServletRequest r){return Api.ok(notes.mineDetail(id,AuthService.id(auth.user(r))));}
@@ -74,7 +74,7 @@ public class CommunityController {
 
     @GetMapping("/admin/notes")
     Api adminList(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String status,@RequestParam(defaultValue="") String userId,@RequestParam(defaultValue="") String keyword){
-        auth.admin(r);return Api.ok(notes.adminList(page,size,status,userId,keyword));
+        return Api.ok(notes.adminList(page,size,status,userId,keyword,AuthService.id(auth.admin(r))));
     }
     @GetMapping("/admin/notes/{id}")
     Api adminDetail(@PathVariable String id,HttpServletRequest r){

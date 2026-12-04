@@ -41,7 +41,7 @@
     <view wx:if="{{uncertain}}" class="price-notice">请先到“我的订单”核对预订结果。表单已暂时锁定，重试仍使用原预订请求。</view>
     <view wx:if="{{availability.hasAmount}}" class="hotel-total">演示总金额 <text>{{amountText}}</text></view>
     <view wx:elif="{{availability}}" class="booking-notice">所选日期暂无法计算总金额</view>
-    <button class="booking-primary" bindtap="submit" disabled="{{loading || submitting || (!uncertain && !availability.bookable)}}" loading="{{submitting}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原住宿请求' : '提交演示住宿预订'}}</button>
+    <button class="booking-primary" bindtap="submit" disabled="{{recovering || openingOrder || recoveryError || loading || submitting || (!uncertain && !availability.bookable)}}" loading="{{submitting}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原住宿请求' : '提交演示住宿预订'}}</button>
     <button wx:if="{{!availability || availability.bookable}}" class="booking-secondary" bindtap="adjust" disabled="{{submitting || uncertain}}">修改日期或调整间数</button>
   </block>
   <view wx:if="{{error}}" class="booking-error">
@@ -50,5 +50,7 @@
     <button wx:if="{{!uncertain}}" class="booking-secondary" bindtap="load">重新加载报价</button>
   </view>
   <button class="booking-secondary" bindtap="viewOrders">查看我的演示订单</button>
+  <view wx:if="{{recovering}}" class="booking-notice">正在核对上次预订…</view>
+  <view wx:if="{{recoveryError}}" class="booking-error"><text>{{recoveryError}}</text><button bindtap="recoverBooking">核对上次预订</button></view>
   <view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

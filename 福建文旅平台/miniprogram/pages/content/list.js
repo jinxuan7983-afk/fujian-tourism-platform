@@ -13,7 +13,8 @@ Page({
   async load(reset) {
     const current = (this._serial || 0) + 1; this._serial = current
     const page = reset ? 1 : this.data.page + 1
-    this.setData({ loading: true, error: '', requestId: '' })
+    this.setData({ loading: true, error: '', requestId: '',
+      ...(reset ? { items: [], page: 0, total: 0, hasMore: false } : {}) })
     const query = `?page=${page}&size=10&category=${this.data.category}&phase=${this.data.phase}&city=${encodeURIComponent(this.data.cityIndex ? this.data.cities[this.data.cityIndex] : '')}`
     try {
       const result = await api.request('/' + this.data.type + query)
