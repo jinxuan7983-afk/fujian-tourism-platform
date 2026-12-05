@@ -1,18 +1,19 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path')
-function harness(file) {
-  let definition, responder = async () => ({}), identity = { profile: { id: '1' } }, nextKey = 1
+function harness(file, { storage = new Map(), runtime = {}, user = '1' } = {}) {
+  let definition, responder = async () => ({}), identity = { profile: { id: user } }, nextKey = 1
   const calls = [], navigation = [], events = [], toasts = []
   const dependencies = {
     '../../utils/api': { spot: x => x, media: x => x, request: async (url, options) => { calls.push({ url, ...options }); return responder(url, options) } },
     '../../utils/session': { get: () => identity }, '../../utils/community': { note: x => x, dateText: x => x, excerpt: x => x, STATUS: {}, identityKey: value => value ? value.profile.id + ':' + (value.token || '') : '' },
     '../../utils/login-flow': { open: x => { navigation.push(x); return false } },
-    '../../utils/behavior': { recordPage: (...args) => events.push(args.slice(1)), uuid: () => 'key-' + nextKey++ }
+    '../../utils/behavior': { recordPage: (...args) => events.push(args.slice(1)), uuid: () => 'key-' + nextKey++ },
+    '../../utils/community-receipt': require('../miniprogram/utils/community-receipt')
   }
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/' + file + '.js'),'utf8'), { require: name => dependencies[name], Page: x => { definition = x }, getApp: () => ({globalData:{logoutVersion:0}}), setTimeout: cb => cb(), clearTimeout() {}, wx: { setNavigationBarTitle() {}, showToast: x => toasts.push(x), redirectTo: x => navigation.push(x.url), navigateTo: x => navigation.push(x.url) } })
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/' + file + '.js'),'utf8'), { require: name => dependencies[name], Page: x => { definition = x }, getApp: () => ({globalData:{logoutVersion:0,...runtime}}), setTimeout: cb => cb(), clearTimeout() {}, wx: { setNavigationBarTitle() {}, showToast: x => toasts.push(x), redirectTo: x => navigation.push(x.url), navigateTo: x => navigation.push(x.url), getStorageSync: key => storage.get(key), setStorageSync: (key,value) => storage.set(key,value), removeStorageSync: key => storage.delete(key) } })
   const page = { ...definition, _owner: '1:', data: structuredClone(definition.data), setData(values) { for (const [key,value] of Object.entries(values)) { const parts=key.replace(/\[(\d+)\]/g,'.$1').split('.'); let parent=this.data; for(const part of parts.slice(0,-1)) parent=parent[part]; parent[parts.at(-1)]=value } } }
-  return { page, calls, navigation, events, toasts, respond: fn => { responder=fn }, identity: value => { identity=value } }
+  return { page, calls, navigation, events, toasts, storage, respond: fn => { responder=fn }, identity: value => { identity=value } }
 }
 const deferred = () => { let resolve, reject; const promise=new Promise((a,b)=>{resolve=a;reject=b}); return { promise, resolve, reject } }
 async function editorHarness() {
@@ -64,6 +65,83 @@ test('评论响应丢失时用原请求号重试，成功后再次评论使用�
   h.page.data.commentText='想去看看'
   await h.page.submitComment()
   assert.notEqual(h.calls[2].creationKey,h.calls[1].creationKey)
+})
+test('评论已提交但回包丢失，重新打开时显示上次结果且不会重发', async () => {
+  const first = harness('community/detail')
+  first.page._id = '7'
+  first.page.data.note = { id: '7' }
+  first.page.data.commentText = '仅输入框内的评论正文'
+  first.respond(async () => { throw new Error('网络连接失败') })
+  await first.page.submitComment()
+  const key = first.calls[0].creationKey
+  assert.deepEqual([...first.storage.values()], [key])
+  assert.doesNotMatch(JSON.stringify([...first.storage]), /仅输入框内/)
+  first.page.onUnload()
+
+  const next = harness('community/detail', { storage: first.storage })
+  next.respond(async url => url === '/me/comments?creationKey=' + key
+    ? { creationKey: key, result: { id: '51', status: 'PENDING' } }
+    : url === '/notes/7' ? { id: '7', title: '测试游记' } : { items: [], total: 0 })
+  next.page.onLoad({ id: '7' })
+  next.page.onShow()
+  await new Promise(setImmediate)
+  assert.match(next.page.data.commentNotice, /已找到上次发送的评论/)
+  assert.equal(next.page.data.commentChecking, false)
+  next.page.data.commentText = '不应自动重发的评论'
+  await next.page.submitComment()
+  assert.equal(next.calls.filter(call => call.method === 'POST').length, 0)
+  assert.equal(first.storage.size, 0)
+  next.page.writeAnotherComment()
+  assert.equal(next.page.data.commentNotice, '')
+})
+test('评论核对未查到时仍使用原编号，另一账号或环境不查询该回执', async () => {
+  const { slot } = require('../miniprogram/utils/community-receipt')
+  const runtime = { apiBase: 'http://127.0.0.1:8081/api/v1' }
+  const key = '3b930b60-22ab-46e7-a385-06f9b789df0e'
+  const storage = new Map([[slot(runtime, '1', 'comment:7'), key]])
+  const init = async params => {
+    const h = harness('community/detail', { storage, runtime, ...params })
+    h.respond(async url => url.startsWith('/me/comments?')
+      ? { creationKey: key, result: null }
+      : url === '/notes/7' ? { id: '7', title: '测试游记' } : { items: [], total: 0 })
+    h.page.onLoad({ id: '7' })
+    await new Promise(setImmediate)
+    return h
+  }
+  for (const options of [{ user: '2' }, { runtime: { apiBase: 'https://dev.example/api/v1', deploymentMode: 'cloud' } }]) {
+    const other = await init(options)
+    assert.equal(other.calls.some(call => call.url.startsWith('/me/comments?')), false)
+  }
+  const same = await init({ runtime: { apiBase: 'http://127.0.0.1:18081/api/v1' } })
+  assert.equal(same.calls.some(call => call.url === '/me/comments?creationKey=' + key), true)
+  same.page.data.commentText = '重新输入'
+  same.respond(async () => ({ id: '55', status: 'PENDING' }))
+  await same.page.submitComment()
+  assert.equal(same.calls.at(-1).creationKey, key)
+})
+test('草稿已保存但回包丢失，从新建入口找回原草稿后使用更新而非新建', async () => {
+  const first = await editorHarness()
+  first.page.change({ title: '原始草稿', content: '仅输入框内的游记正文' })
+  first.respond(async () => { throw new Error('网络连接失败') })
+  await first.page.save()
+  const key = first.calls[0].creationKey
+  assert.deepEqual([...first.storage.values()], [key])
+  assert.doesNotMatch(JSON.stringify([...first.storage]), /仅输入框内/)
+  first.page.onUnload()
+  const next = harness('community/edit', { storage: first.storage })
+  next.respond(async url => url.startsWith('/spots?') ? { items: [], total: 0 }
+    : url === '/me/notes?creationKey=' + key ? { creationKey: key, result: { id: '9', status: 'DRAFT' } }
+      : { id: '9', title: '原始草稿', content: '已保存的正文', version: 3, status: 'DRAFT', imageAssetIds: [] })
+  next.page.onLoad({})
+  await new Promise(setImmediate)
+  assert.equal(next.page.data.id, '9')
+  assert.match(next.page.data.notice, /已找回/)
+  assert.equal(first.storage.size, 0)
+  next.page.change({ title: '继续编辑' })
+  await next.page.save()
+  assert.equal(next.calls.at(-1).url, '/me/notes/9')
+  assert.equal(next.calls.at(-1).method, 'PUT')
+  assert.equal(next.calls.at(-1).data.version, 3)
 })
 test('新建草稿响应丢失后，先重放原内容再把后续编辑保存到同一篇', async () => {
   const h=await editorHarness()

@@ -88,7 +88,7 @@ try:
         instance.profile['schema']='note_author_http';instance.db=B.Database(instance.profile);instance.db.sql('CREATE DATABASE note_author_http CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',False)
         cfg=helper.configure(instance);original=instance.launch
         def launch(args,label,env=None):return original([str(jar) if str(v)==str(MAIN_JAR) else v for v in args],label,env)
-        instance.launch=launch;instance.start(instance.profile);check('私有新JAR迁移V1至V12',instance.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')=='12')
+        instance.launch=launch;instance.start(instance.profile);check('私有新JAR迁移V1至V13',instance.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')=='13')
         http_checks(instance,cfg)
     REPORT['complete']=True
 except Exception as error:REPORT.update(complete=False,failureType=type(error).__name__,failure=str(error)[:200] if isinstance(error,RuntimeError) else 'private diagnostics retained')

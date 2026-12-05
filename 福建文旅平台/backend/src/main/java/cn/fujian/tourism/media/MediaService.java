@@ -43,10 +43,11 @@ public class MediaService {
         var reference=switch(Objects.toString(file.get("purpose"),"")) {
             case "RESOURCE_IMAGE" -> publicReference(id);
             case "AUDIO" -> publicAudioReference(id);
+            case "NOTE_IMAGE", "AVATAR" -> publicCommunityReference(id,file);
             default -> null;
         };
         String url;
-        if(reference!=null)url=link(id,reference.get("scope").toString(),0,((Number)reference.get("id")).longValue());
+        if(reference!=null)url=link(id,reference.scope(),reference.subject(),reference.ref());
         else {
             if(subject==null)throw Problem.missing();
             if("ADMIN".equals(type))url=link(id,"PRIVATE",subject,0);
@@ -55,20 +56,53 @@ public class MediaService {
         }
         return Map.of("assetId",Long.toString(id),"url",url,"expiresAt",Instant.now().plusSeconds(600).atZone(Api.ZONE).toOffsetDateTime().toString());
     }
-    private Map<String,Object> publicReference(long id) {
+    private record PublicReference(String scope,long subject,long ref) {}
+    private PublicReference publicReference(long id) {
         for(String scope:List.of("PUBLIC","PUBLIC_ARTICLE","PUBLIC_ACTIVITY","PUBLIC_HOTEL")) {
             String table=scope.equals("PUBLIC")?"scenic_spot":scope.equals("PUBLIC_ARTICLE")?"article":scope.equals("PUBLIC_HOTEL")?"hotel":"activity";
             String ids=Set.of("PUBLIC","PUBLIC_HOTEL").contains(scope)?"gallery_asset_ids":"body_asset_ids";
             var refs=db.queryForList("SELECT id FROM "+table+" WHERE status='PUBLISHED' AND (cover_asset_id=? OR JSON_CONTAINS("+ids+",JSON_QUOTE(?))) ORDER BY id LIMIT 1",id,Long.toString(id));
-            if(!refs.isEmpty())return Map.of("id",refs.get(0).get("id"),"scope",scope);
+            if(!refs.isEmpty())return new PublicReference(scope,0,((Number)refs.get(0).get("id")).longValue());
         }
         var rooms=db.queryForList("SELECT r.id FROM room_type r JOIN hotel h ON h.id=r.hotel_id WHERE r.cover_asset_id=? AND r.status='ENABLED' AND h.status='PUBLISHED' ORDER BY r.id LIMIT 1",id);
-        return rooms.isEmpty()?null:Map.of("id",rooms.get(0).get("id"),"scope","PUBLIC_ROOM");
+        return rooms.isEmpty()?null:new PublicReference("PUBLIC_ROOM",0,((Number)rooms.get(0).get("id")).longValue());
     }
     /** 音频仅在其所属景点已发布且本条讲解启用时公开；下架或停用后旧签名立即失效。 */
-    private Map<String,Object> publicAudioReference(long id) {
+    private PublicReference publicAudioReference(long id) {
         var rows=db.queryForList("SELECT a.id FROM scenic_audio a JOIN scenic_spot s ON s.id=a.scenic_id WHERE a.asset_id=? AND a.status='ENABLED' AND s.status='PUBLISHED' ORDER BY a.id LIMIT 1",id);
-        return rows.isEmpty()?null:Map.of("id",rows.get(0).get("id"),"scope","PUBLIC_AUDIO");
+        return rows.isEmpty()?null:new PublicReference("PUBLIC_AUDIO",0,((Number)rows.get(0).get("id")).longValue());
+    }
+    private Long activeUserImageOwner(Map<String,Object> file) {
+        if(!"USER".equals(file.get("owner_type")) || !"ACTIVE".equals(file.get("status"))
+            || !(file.get("owner_user_id") instanceof Number owner))return null;
+        return owner.longValue();
+    }
+    private PublicReference publicCommunityReference(long id,Map<String,Object> file) {
+        Long owner=activeUserImageOwner(file);
+        if(owner==null)return null;
+        if("AVATAR".equals(file.get("purpose"))) {
+            return publicAvatarVisible(id,owner)?new PublicReference("PUBLIC_AVATAR",owner,0):null;
+        }
+        Long note=publicNoteReference(id,owner,null);
+        return note==null?null:new PublicReference("PUBLIC_NOTE",0,note);
+    }
+    private Long publicNoteReference(long id,long owner,Long ref) {
+        String query="""
+            SELECT n.id FROM note_image ni JOIN travel_note n ON n.id=ni.note_id
+            WHERE ni.asset_id=? AND n.user_id=? AND n.status='PUBLISHED'
+            """;
+        var notes=ref==null?db.queryForList(query+" ORDER BY n.id LIMIT 1",Long.class,id,owner)
+            :db.queryForList(query+" AND n.id=?",Long.class,id,owner,ref);
+        return notes.isEmpty()?null:notes.get(0);
+    }
+    private boolean publicAvatarVisible(long id,long owner) {
+        return db.queryForObject("""
+            SELECT COUNT(*) FROM app_user u
+            WHERE u.id=? AND u.avatar_asset_id=? AND u.status='ENABLED'
+              AND (EXISTS (SELECT 1 FROM travel_note n WHERE n.user_id=u.id AND n.status='PUBLISHED')
+                OR EXISTS (SELECT 1 FROM note_comment c JOIN travel_note n ON n.id=c.note_id
+                    WHERE c.user_id=u.id AND c.status='PUBLISHED' AND n.status='PUBLISHED'))
+            """,Integer.class,owner,id)>0;
     }
     public void checkOwned(long id,long admin) {
         // 调用方须在绑定事务内按id升序取得图片行锁，与临时清理互斥。
@@ -166,9 +200,11 @@ public class MediaService {
             if(!"AUDIO".equals(a.get("purpose"))||db.queryForObject("SELECT COUNT(*) FROM scenic_audio au JOIN scenic_spot s ON s.id=au.scenic_id WHERE au.id=? AND au.asset_id=? AND au.status='ENABLED' AND s.status='PUBLISHED'",Integer.class,ref,id)==0)throw Problem.missing();
         }else if("PUBLIC_NOTE".equals(scope)){
             // 游记图片只随已发布游记公开；草稿、待审、驳回、下架状态一律不可匿名读取。
-            if(!"NOTE_IMAGE".equals(a.get("purpose"))||db.queryForObject("SELECT COUNT(*) FROM note_image ni JOIN travel_note n ON n.id=ni.note_id WHERE ni.asset_id=? AND ni.note_id=? AND n.status='PUBLISHED'",Integer.class,id,ref)==0)throw Problem.missing();
+            Long owner=activeUserImageOwner(a);
+            if(!"NOTE_IMAGE".equals(a.get("purpose"))||owner==null||publicNoteReference(id,owner,ref)==null)throw Problem.missing();
         }else if("PUBLIC_AVATAR".equals(scope)){
-            if(!"AVATAR".equals(a.get("purpose"))||!"USER".equals(a.get("owner_type"))||db.queryForObject("SELECT COUNT(*) FROM app_user WHERE id=? AND avatar_asset_id=? AND status='ENABLED'",Integer.class,subject,id)==0)throw Problem.missing();
+            Long owner=activeUserImageOwner(a);
+            if(!"AVATAR".equals(a.get("purpose"))||owner==null||owner!=subject||!publicAvatarVisible(id,owner))throw Problem.missing();
         }else if("PRIVATE".equals(scope)){
             if(db.queryForObject("SELECT COUNT(*) FROM admin_user WHERE id=? AND status='ENABLED'",Integer.class,subject)==0)throw Problem.missing();
         }else if("PRIVATE_USER".equals(scope)){
@@ -176,7 +212,7 @@ public class MediaService {
         }else throw new Problem(403,"FORBIDDEN","媒体访问范围不正确");
         Path file=storagePath(a.get("storage_key").toString());if(Files.isSymbolicLink(file) || !Files.isRegularFile(file))throw Problem.missing();
         MediaType type=MediaType.parseMediaType(a.get("mime_type").toString());
-        if("PUBLIC_NOTE".equals(scope)) {
+        if("PUBLIC_NOTE".equals(scope)||"PUBLIC_AVATAR".equals(scope)) {
             byte[] image=PublicNotePhoto.render(Files.readAllBytes(file),type.toString());
             return ResponseEntity.ok().contentType(type).cacheControl(CacheControl.noStore()).body(new ByteArrayResource(image));
         }

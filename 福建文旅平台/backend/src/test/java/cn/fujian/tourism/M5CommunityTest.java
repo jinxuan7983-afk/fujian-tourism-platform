@@ -120,6 +120,34 @@ class M5CommunityTest {
         assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM note_comment WHERE note_id=? AND user_id=?",Integer.class,note,userB));
     }
 
+    @Test void keyedReceiptsArePrivateAndRetainDeletedStatusForRecovery()throws Exception{
+        long published=publish("测试评论回执");
+        String key=UUID.randomUUID().toString();
+        var draft=notes.create(write("恢复草稿","隔离测试的私人草稿正文。",List.of(),null),userA,key);
+        var comment=notes.comment(Long.toString(published),"隔离测试的私人待审核评论",userA,key);
+        String own="Bearer "+tokenA,other="Bearer "+tokenB;
+        for(String list:List.of("notes","comments")){
+            var target=list.equals("notes")?draft:comment;
+            String route="/api/v1/me/"+list;
+            mvc.perform(get(route).param("creationKey",key)).andExpect(status().isUnauthorized());
+            mvc.perform(get(route).header("Authorization",other).param("creationKey",key))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.creationKey").value(key))
+                .andExpect(jsonPath("$.data.result").value(org.hamcrest.Matchers.nullValue()));
+            mvc.perform(get(route).header("Authorization",own).param("creationKey",key))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.creationKey").value(key))
+                .andExpect(jsonPath("$.data.result.id").value(target.get("id")))
+                .andExpect(jsonPath("$.data.result.status").value(target.get("status")))
+                .andExpect(jsonPath("$.data.result.content").doesNotExist());
+            mvc.perform(delete(route+"/"+target.get("id")).header("Authorization",own).param("version",target.get("version").toString()))
+                .andExpect(status().isOk());
+            mvc.perform(get(route).header("Authorization",own).param("creationKey",key))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.result.id").value(target.get("id")))
+                .andExpect(jsonPath("$.data.result.status").value("DELETED"));
+            mvc.perform(get(route).header("Authorization",own).param("creationKey","invalid"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_ARGUMENT"));
+        }
+    }
+
     @Test void publicImageRemovesStoredMetadataWhileOwnerCanStillAccessOriginal()throws Exception{
         byte[] jpeg=Files.readAllBytes(Path.of("../tests/fixtures/media/valid.jpg"));
         byte[] metadata="SYNTHETIC_PRIVATE_METADATA".getBytes(java.nio.charset.StandardCharsets.US_ASCII);

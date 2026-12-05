@@ -283,7 +283,21 @@ class M6ContractMatrixTest {
                 if(!role.equals("BOTH"))record("role","错误参数不能绕过主体类型检查",()->request(bad,role.equals("ADMIN")?userToken:adminToken,403,"FORBIDDEN"));
             }
         }
-        if(e.id().equals("C02")){record("authentication","私有未引用图片匿名为404",()->request(p,null,404,"NOT_FOUND"));record("role","管理员可访问私有文件",()->request(p,adminToken,200,"OK"));}
+        if(e.id().equals("C02")){
+            record("authentication","私有未引用图片匿名为404",()->request(p,null,404,"NOT_FOUND"));
+            record("role","管理员可访问私有文件",()->request(p,adminToken,200,"OK"));
+            record("normal","公开游记图片可以匿名续签，下架使旧链接失效",()->{
+                db.update("UPDATE file_asset SET status='ACTIVE' WHERE id=?",privateImage);
+                db.update("INSERT INTO note_image(note_id,asset_id,sort_order,created_at,updated_at) VALUES (?,?,0,NOW(),NOW())",published,privateImage);
+                var access=request(p,null,200,"OK");
+                String renewed=access.path("url").asText();
+                assertTrue(renewed.contains("scope=PUBLIC_NOTE"));
+                request(new Plan("GET",renewed,null,200,"media"),null,200,"OK");
+                db.update("UPDATE travel_note SET status='HIDDEN' WHERE id=?",published);
+                request(p,null,404,"NOT_FOUND");
+                request(new Plan("GET",renewed,null,404,"media"),null,404,"NOT_FOUND");
+            });
+        }
         if(e.id().equals("C03")){
             na("role","媒体流以短期签名能力授权，不采用普通业务Token");record("authentication","媒体签名篡改拒绝",()->request(new Plan("GET",p.path()+"0",null,403,"id"),null,403,"FORBIDDEN"));
             record("authentication","合法签名过期返回独立MEDIA_LINK_EXPIRED",()->{long expiry=Instant.now().minusSeconds(1).getEpochSecond();String text=privateImage+":PRIVATE_USER:"+user+":0:"+expiry;Mac hmac=Mac.getInstance("HmacSHA256");hmac.init(new SecretKeySpec(mediaSecret.getBytes(StandardCharsets.UTF_8),"HmacSHA256"));String signature=HexFormat.of().formatHex(hmac.doFinal(text.getBytes(StandardCharsets.UTF_8)));request(new Plan("GET","/api/v1/media/"+privateImage+"?scope=PRIVATE_USER&subject="+user+"&ref=0&exp="+expiry+"&signature="+signature,null,401,"id"),null,401,"MEDIA_LINK_EXPIRED");});

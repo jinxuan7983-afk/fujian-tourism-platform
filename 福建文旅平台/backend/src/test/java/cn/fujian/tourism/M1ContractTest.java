@@ -73,6 +73,40 @@ class M1ContractTest {
         mvc.perform(patch("/api/v1/me").contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/articles?page=not-a-number").header("Authorization","Bearer forged")).andExpect(status().isUnauthorized());
     }
+    @Test void spotCreationReusesTheCommittedDraftAndScopesLookupToItsAdministrator()throws Exception{
+        db.update("INSERT INTO scenic_category(name,created_at,updated_at) VALUES (?,NOW(),NOW())",prefix);
+        long category=db.queryForObject("SELECT id FROM scenic_category WHERE name=?",Long.class,prefix);
+        String storage=prefix+".png";
+        db.update("INSERT INTO file_asset(owner_type,owner_admin_id,purpose,storage_key,original_name,mime_type,size_bytes,sha256,created_at,updated_at) VALUES ('ADMIN',?,'RESOURCE_IMAGE',?,'隔离景点封面','image/png',16,?,NOW(),NOW())",admin,storage,"0".repeat(64));
+        long asset=db.queryForObject("SELECT id FROM file_asset WHERE storage_key=?",Long.class,storage);
+        String key=UUID.randomUUID().toString();
+        String endpoint="/api/v1/admin/spots";
+        var body=new LinkedHashMap<String,Object>();
+        body.put("categoryId",Long.toString(category)); body.put("name",prefix+"隔离景点"); body.put("city","福州"); body.put("address","隔离测试地址");
+        body.put("latitude",26.08); body.put("longitude",119.30); body.put("summary","隔离摘要"); body.put("description","隔离正文");
+        body.put("openHours","隔离开放说明"); body.put("coverAssetId",Long.toString(asset)); body.put("galleryAssetIds",List.of()); body.put("tagIds",List.of());
+        var first=mvc.perform(post(endpoint).header("Authorization","Bearer "+adminToken).header("Idempotency-Key",key)
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body))).andExpect(status().isCreated()).andReturn();
+        String id=json.readTree(first.getResponse().getContentAsByteArray()).path("data").path("id").asText();
+        mvc.perform(post(endpoint).header("Authorization","Bearer "+adminToken).header("Idempotency-Key",key.toUpperCase(Locale.ROOT))
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.data.id").value(id)).andExpect(jsonPath("$.data.status").value("DRAFT"));
+        mvc.perform(get(endpoint).header("Authorization","Bearer "+adminToken).param("creationKey",key))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.creationKey").value(key)).andExpect(jsonPath("$.data.total").value(1))
+                .andExpect(jsonPath("$.data.items[0].id").value(id));
+        assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM scenic_spot WHERE creation_admin_id=? AND creation_key=?",Integer.class,admin,key));
+        assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM operation_log WHERE admin_id=? AND action='SPOT_CREATE' AND target_id=?",Integer.class,admin,id));
+        body.put("name",prefix+"不一致");
+        mvc.perform(post(endpoint).header("Authorization","Bearer "+adminToken).header("Idempotency-Key",key)
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("IDEMPOTENCY_CONFLICT"));
+        String other=prefix+"_other";
+        db.update("INSERT INTO admin_user(username,password_hash,display_name,created_at,updated_at) VALUES (?,?,'另一管理员夹具',NOW(),NOW())",other,auth.hashPassword("FixtureOnly_12345678"));
+        String otherToken=auth.login(other,"FixtureOnly_12345678").get("token").toString();
+        mvc.perform(get(endpoint).header("Authorization","Bearer "+otherToken).param("creationKey",key))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
+        mvc.perform(get(endpoint).header("Authorization","Bearer "+userToken).param("creationKey",key)).andExpect(status().isForbidden());
+    }
     @Test void allFortyThreeM1EndpointsAreRegisteredToBusinessControllers()throws Exception{
         var endpoints=List.of("U01 POST /api/v1/auth/wechat","U02 GET /api/v1/me","U03 PATCH /api/v1/me","U04 POST /api/v1/auth/logout","U05 GET /api/v1/categories","U06 GET /api/v1/spots","U07 GET /api/v1/spots/1","U08 GET /api/v1/articles","U09 GET /api/v1/articles/1","U10 GET /api/v1/activities","U11 GET /api/v1/activities/1","U41 POST /api/v1/behaviors","A01 POST /api/v1/admin/auth/login","A02 GET /api/v1/admin/me","A03 POST /api/v1/admin/auth/logout","A04 POST /api/v1/admin/me/password","A05 GET /api/v1/admin/categories","A06 POST /api/v1/admin/categories","A07 PUT /api/v1/admin/categories/1","A08 GET /api/v1/admin/tags","A09 POST /api/v1/admin/tags","A10 PUT /api/v1/admin/tags/1","A11 GET /api/v1/admin/spots","A12 GET /api/v1/admin/spots/1","A13 POST /api/v1/admin/spots","A14 PUT /api/v1/admin/spots/1","A15 PATCH /api/v1/admin/spots/1/status","A38 GET /api/v1/admin/users","A39 GET /api/v1/admin/users/1","A40 PATCH /api/v1/admin/users/1/status","A41 GET /api/v1/admin/articles","A42 GET /api/v1/admin/articles/1","A43 POST /api/v1/admin/articles","A44 PUT /api/v1/admin/articles/1","A45 PATCH /api/v1/admin/articles/1/status","A46 GET /api/v1/admin/activities","A47 GET /api/v1/admin/activities/1","A48 POST /api/v1/admin/activities","A49 PUT /api/v1/admin/activities/1","A50 PATCH /api/v1/admin/activities/1/status","C01 POST /api/v1/assets","C02 GET /api/v1/assets/1/access","C03 GET /api/v1/media/1");
         var result=new ArrayList<Map<String,Object>>();

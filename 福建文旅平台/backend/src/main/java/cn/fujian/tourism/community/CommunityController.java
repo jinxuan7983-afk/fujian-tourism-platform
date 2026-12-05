@@ -34,8 +34,9 @@ public class CommunityController {
     }
 
     @GetMapping("/me/notes")
-    Api mine(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String status){
-        return Api.ok(notes.mine(AuthService.id(auth.user(r)),page,size,status));
+    Api mine(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String status,@RequestParam(required=false) String creationKey){
+        long user=AuthService.id(auth.user(r));
+        return Api.ok(creationKey==null?notes.mine(user,page,size,status):notes.draftReceipt(user,creationKey));
     }
     @PostMapping("/me/notes")
     ResponseEntity<Api> create(@Valid @RequestBody NoteService.NoteWrite in,HttpServletRequest r){
@@ -56,8 +57,9 @@ public class CommunityController {
         return Api.ok(notes.delete(id,version,AuthService.id(auth.user(r))));
     }
     @GetMapping("/me/comments")
-    Api myComments(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String status){
-        return Api.ok(notes.myComments(AuthService.id(auth.user(r)),page,size,status));
+    Api myComments(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String status,@RequestParam(required=false) String creationKey){
+        long user=AuthService.id(auth.user(r));
+        return Api.ok(creationKey==null?notes.myComments(user,page,size,status):notes.commentReceipt(user,creationKey));
     }
     @DeleteMapping("/me/comments/{id}")
     Api deleteComment(@PathVariable String id,@RequestParam int version,HttpServletRequest r){
@@ -90,7 +92,7 @@ public class CommunityController {
     }
     @GetMapping("/admin/comments")
     Api adminComments(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String status,@RequestParam(defaultValue="") String noteId,@RequestParam(defaultValue="") String userId){
-        auth.admin(r);return Api.ok(notes.adminComments(page,size,status,noteId,userId));
+        return Api.ok(notes.adminComments(page,size,status,noteId,userId,AuthService.id(auth.admin(r))));
     }
     @PostMapping("/admin/comments/{id}/review")
     Api reviewComment(@PathVariable String id,@Valid @RequestBody NoteService.ReviewWrite in,HttpServletRequest r){

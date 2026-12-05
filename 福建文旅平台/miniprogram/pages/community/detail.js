@@ -3,11 +3,13 @@ const community = require('../../utils/community')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const behavior = require('../../utils/behavior')
+const receipts = require('../../utils/community-receipt')
 Page({
   data: {
     note: null, scenicName: '', scenicUnavailable: false, loading: true, error: '', unavailable: false, requestId: '',
     comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false,
-    commentLoggedIn: false, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false
+    commentLoggedIn: false, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false,
+    commentChecking: false, commentReceiptError: '', commentNotice: ''
   },
   onLoad(options) {
     this._unloaded = false; this._visible = true
@@ -16,10 +18,15 @@ Page({
     this._id = options.id
     if (!/^[1-9]\d{0,18}$/.test(this._id || '')) { this.setData({ loading: false, unavailable: true, error: '游记编号不正确' }); return }
     this.load()
+    this.recoverComment()
   },
   onShow() {
     this._visible = true
     const changed = this.syncViewer()
+    if (this._confirmedComment) {
+      this.acknowledgeComment(this._confirmedComment.intent, this._confirmedComment.status)
+      this._confirmedComment = null
+    } else if (changed || this._reloadOnShow) this.recoverComment()
     const resumeComment = this._commentLoginPending && this.data.commentLoggedIn
     this._commentLoginPending = false
     if (this._loaded || this._reloadOnShow || changed) { this._reloadOnShow = false; this.refresh() }
@@ -42,7 +49,11 @@ Page({
     if (viewer === this._viewer) return false
     this._viewer = viewer; this.invalidateReads()
     this._likeSerial = (this._likeSerial || 0) + 1; this._sendSerial = (this._sendSerial || 0) + 1
-    this.setData({ commentLoggedIn: !!viewer, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false, loading: false, commentsLoading: false })
+    this._commentRecoverySerial = (this._commentRecoverySerial || 0) + 1
+    this._commentReceipt = null
+    this._confirmedComment = null
+    this.setData({ commentLoggedIn: !!viewer, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false, loading: false, commentsLoading: false,
+      commentChecking: false, commentReceiptError: '', commentNotice: '' })
     if (this.data.note) this.setData({ 'note.liked': false })
     return true
   },
@@ -155,29 +166,86 @@ Page({
     if (this.data.commentLoggedIn) this.setData({ commentText: event.detail.value })
   },
   commentBlur() { if (this.data.commentFocused) this.setData({ commentFocused: false }) },
+  commentReceiptAddress(current) { return receipts.slot(getApp().globalData, String(current.profile.id), 'comment:' + this._id) },
+  async recoverComment() {
+    const account = session.get()
+    if (!this.active() || this.data.sending || !account || !/^[1-9]\d{0,18}$/.test(this._id || '')) return
+    const viewer = community.identityKey(account), serial = (this._commentRecoverySerial || 0) + 1
+    this._commentRecoverySerial = serial
+    const current = () => this.active() && serial === this._commentRecoverySerial && this.sameViewer(viewer)
+    try {
+      const address = this.commentReceiptAddress(account)
+      const pending = this._commentReceipt?.address === address ? this._commentReceipt : null
+      const key = pending?.key || receipts.read(wx, address)
+      if (!key) { this.setData({ commentChecking: false, commentReceiptError: '' }); return }
+      this._commentReceipt = { address, key }
+      this.setData({ commentChecking: true, commentReceiptError: '' })
+      const result = await receipts.lookup(api, '/me/comments', key)
+      if (current() && result) this.acknowledgeComment(this._commentReceipt, result.status)
+    } catch (error) {
+      if (current()) this.setData({ commentReceiptError: '未能核对上次评论，请重试' })
+    } finally {
+      if (this.active() && serial === this._commentRecoverySerial) {
+        this.syncViewer()
+        this.setData({ commentChecking: false })
+      }
+    }
+  },
+  acknowledgeComment(intent, status) {
+    receipts.clear(wx, intent)
+    if (this._commentReceipt?.key === intent.key) this._commentReceipt = null
+    this.setData({ commentNotice: status === 'DELETED' ? '上次评论已删除。' : '已找到上次发送的评论，可到“我的评论”查看审核状态。' })
+  },
+  writeAnotherComment() { if (this.active() && this.data.commentLoggedIn) this.setData({ commentNotice: '' }) },
   async submitComment() {
     if (!this.active()) return
     this.syncViewer()
-    if (this.data.sending) return
-    if (!session.get()) { this.loginToComment(); return }
-    const viewer = community.identityKey(session.get())
+    if (this.data.sending || this.data.commentChecking || this.data.commentReceiptError || this.data.commentNotice) return
+    const account = session.get()
+    if (!account) { this.loginToComment(); return }
+    const viewer = community.identityKey(account)
     const submitted = this.data.commentText, content = submitted.trim()
     if (!content) { this.setData({ commentError: '请先写下评论内容' }); return }
     if (content.length > 500) { this.setData({ commentError: '评论最多500个字符' }); return }
     const serial = (this._sendSerial || 0) + 1; this._sendSerial = serial
-    this.setData({ sending: true, commentError: '' })
+    this.setData({ sending: true, commentError: '', commentNotice: '' })
+    let intent
     try {
-      const author = session.get().profile.id
-      const previous = this._commentRequest
-      const intent = previous && previous.author === author && previous.content === content
-        ? previous : { author, content, key: behavior.uuid() }
-      this._commentRequest = intent
-      await api.request(`/notes/${this._id}/comments`, { method: 'POST', data: { content }, creationKey: intent.key })
-      if (this._commentRequest === intent) this._commentRequest = null
+      const address = this.commentReceiptAddress(account), observed = this._commentReceipt?.address === address ? this._commentReceipt.key : ''
+      intent = receipts.claim(wx, address, behavior.uuid, observed)
+      this._commentReceipt = intent
+      const result = await api.request(`/notes/${this._id}/comments`, { method: 'POST', data: { content }, creationKey: intent.key })
       if (!this.currentAction('_sendSerial', serial, viewer) || !this.data.note) return
       if (this.data.commentText === submitted) this.setData({ commentText: '' })
-      if (this.active()) wx.showToast({ title: '已提交，审核通过后公开', icon: 'none', duration: 2600 })
-    } catch (error) { this.actionError('_sendSerial', serial, viewer, error) }
+      if (!this.active()) {
+        this._confirmedComment = { intent, status: result?.status }
+        return
+      }
+      if (intent.reused && result?.status && result.status !== 'PENDING') {
+        this.acknowledgeComment(intent, result.status)
+        return
+      }
+      receipts.clear(wx, intent)
+      if (this._commentReceipt === intent) this._commentReceipt = null
+      wx.showToast({ title: '已提交，审核通过后公开', icon: 'none', duration: 2600 })
+    } catch (error) {
+      if (intent && this.active() && this.currentAction('_sendSerial', serial, viewer, true)) {
+        if (error.code === 'IDEMPOTENCY_CONFLICT') {
+          try {
+            const result = await receipts.lookup(api, '/me/comments', intent.key)
+            if (!this.active() || !this.currentAction('_sendSerial', serial, viewer, true)) return
+            if (result) { this.acknowledgeComment(intent, result.status); return }
+          } catch (lookupError) {
+            this.actionError('_sendSerial', serial, viewer, lookupError)
+            return
+          }
+        } else if (!intent.reused && receipts.rejected(error)) {
+          receipts.clear(wx, intent)
+          if (this._commentReceipt === intent) this._commentReceipt = null
+        }
+      }
+      this.actionError('_sendSerial', serial, viewer, error)
+    }
     finally { if (this.currentAction('_sendSerial', serial, viewer, true)) this.setData({ sending: false }) }
   },
   preview(event) { wx.previewImage({ current: event.currentTarget.dataset.url, urls: this.data.note.imageUrls }) },

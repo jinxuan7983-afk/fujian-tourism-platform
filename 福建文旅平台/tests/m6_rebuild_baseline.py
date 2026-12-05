@@ -172,7 +172,7 @@ def main(activate):
         time.sleep(.25)
     else:
         raise RuntimeError('候选后端启动超时')
-    check('V1至V12全迁移成功', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;', 'fujian_tourism') == '12')
+    check('V1至V13全迁移成功', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;', 'fujian_tourism') == '13')
     env.update(TOURISM_SEED_DB_PORT=str(PORT), TOURISM_SEED_API_BASE=f'http://127.0.0.1:{API_PORT}/api/v1')
     seed = launch([sys.executable, '-X', 'utf8', str(ROOT / 'tests/seed_real.py')], 'seed', env)
     seed.wait(timeout=240)

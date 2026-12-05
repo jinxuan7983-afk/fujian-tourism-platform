@@ -121,19 +121,19 @@ public class NoteService {
         return copy;
     }
     private long authorAvatar(Map<String,Object> row){Object value=row.get("avatar_asset_id");return value==null?0:((Number)value).longValue();}
-    private String publicAvatar(Map<String,Object> row){
-        long asset=authorAvatar(row);return asset==0?null:media.link(asset,"PUBLIC_AVATAR",((Number)row.get("user_id")).longValue(),0);
+    private String avatar(Map<String,Object> row,String scope,long subject){
+        long asset=authorAvatar(row);return asset==0?null:media.link(asset,scope,subject,0);
     }
     private String cover(Map<String,Object> row,long ref,boolean publicNote){
         Object value=row.get("cover_asset");if(value==null)return null;
         long asset=((Number)value).longValue();
         return media.link(asset,publicNote?"PUBLIC_NOTE":"PRIVATE_USER",publicNote?ref:((Number)row.get("user_id")).longValue(),ref);
     }
-    private Map<String,Object> base(Map<String,Object> row,boolean detail){
+    private Map<String,Object> base(Map<String,Object> row,boolean detail,String avatarScope){
         var out=new LinkedHashMap<String,Object>();
         long id=((Number)row.get("id")).longValue();
         out.put("id",Long.toString(id));out.put("title",row.get("title"));out.put("excerpt",excerpt(row.get("content").toString()));
-        out.put("authorId",row.get("user_id").toString());out.put("authorNickname",row.get("nickname"));out.put("authorAvatarUrl",publicAvatar(row));
+        out.put("authorId",row.get("user_id").toString());out.put("authorNickname",row.get("nickname"));out.put("authorAvatarUrl",avatar(row,avatarScope,((Number)row.get("user_id")).longValue()));
         out.put("publishedAt",Api.date(row.get("published_at")));out.put("likeCount",count(row,"like_count"));out.put("commentCount",count(row,"comment_count"));
         out.put("liked",count(row,"liked")>0);
         if(detail){
@@ -144,13 +144,13 @@ public class NoteService {
     }
     /** 公开列表不返回封面时可空的封面链接。 */
     private Map<String,Object> view(Map<String,Object> row,Long viewer,boolean detail) {
-        var out=base(row,detail);
+        var out=base(row,detail,"PUBLIC_AVATAR");
         long id=((Number)row.get("id")).longValue();
         out.put("coverUrl",cover(row,id,true));
         return out;
     }
     private Map<String,Object> ownView(Map<String,Object> row,long user,boolean detail) {
-        var out=base(row,false);
+        var out=base(row,false,"PRIVATE_USER");
         long id=((Number)row.get("id")).longValue();
         out.put("coverUrl",cover(row,id,false));
         out.put("status",row.get("status"));out.put("version",row.get("version"));
@@ -194,11 +194,30 @@ public class NoteService {
         db.update("UPDATE file_asset SET status='DELETED',updated_at=?,version=version+1 WHERE id=? AND owner_user_id=? AND status='ACTIVE'",Api.now(),asset,user);
     }
 
+    public Map<String,Object> draftReceipt(long user,String key) {
+        return creationReceipt("travel_note",user,key);
+    }
+    public Map<String,Object> commentReceipt(long user,String key) {
+        return creationReceipt("note_comment",user,key);
+    }
+    private Map<String,Object> creationReceipt(String table,long user,String key) {
+        validateCreationKey(key);
+        var rows=db.queryForList("SELECT id,status FROM "+table+" WHERE user_id=? AND creation_key=?",user,key);
+        var response=new LinkedHashMap<String,Object>();
+        response.put("creationKey",key);
+        // Keep tombstones visible to the author so a deleted submission is never replayed.
+        response.put("result",rows.isEmpty()?null:Map.of("id",rows.get(0).get("id").toString(),"status",rows.get(0).get("status")));
+        return response;
+    }
+    private void validateCreationKey(String key) {
+        if(!key.matches("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"))throw Problem.invalid("请求编号格式不正确");
+    }
+
     // Serialize retries of one author before reading the receipt. The business row and
     // its immutable creation signature commit together; old clients may omit the key.
     private Long replay(String table,long user,String key,String hash) {
         if(key==null)return null;
-        if(!key.matches("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"))throw Problem.invalid("请求编号格式不正确");
+        validateCreationKey(key);
         db.queryForObject("SELECT id FROM app_user WHERE id=? FOR UPDATE",Long.class,user);
         var rows=db.queryForList("SELECT id,creation_hash FROM "+table+" WHERE user_id=? AND creation_key=? FOR UPDATE",user,key);
         if(rows.isEmpty())return null;
@@ -294,7 +313,7 @@ public class NoteService {
         page(page,size);long id=CatalogService.id(noteId);
         if(db.queryForObject("SELECT COUNT(*) FROM travel_note WHERE id=? AND status='PUBLISHED'",Integer.class,id)==0)throw Problem.missing();
         long total=db.queryForObject("SELECT COUNT(*) FROM note_comment WHERE note_id=? AND status='PUBLISHED'",Long.class,id);
-        var items=db.queryForList("SELECT c.*,u.nickname,u.avatar_asset_id FROM note_comment c JOIN app_user u ON u.id=c.user_id WHERE c.note_id=? AND c.status='PUBLISHED' ORDER BY c.created_at ASC,c.id ASC LIMIT ? OFFSET ?",id,size,(page-1)*size).stream().map(this::commentView).toList();
+        var items=db.queryForList("SELECT c.*,u.nickname,u.avatar_asset_id FROM note_comment c JOIN app_user u ON u.id=c.user_id WHERE c.note_id=? AND c.status='PUBLISHED' ORDER BY c.created_at ASC,c.id ASC LIMIT ? OFFSET ?",id,size,(page-1)*size).stream().map(row->commentView(row,"PUBLIC_AVATAR",null)).toList();
         return Map.of("items",items,"total",total,"page",page,"size",size);
     }
     @Transactional public Map<String,Object> comment(String noteId,String content,long user) { return comment(noteId,content,user,null); }
@@ -320,7 +339,7 @@ public class NoteService {
         var args=new ArrayList<Object>();args.add(user);if(!status.isBlank())args.add(status);
         long total=db.queryForObject("SELECT COUNT(*) FROM note_comment c"+where,Long.class,args.toArray());
         var pageArgs=new ArrayList<>(args);pageArgs.add(size);pageArgs.add((page-1)*size);
-        var items=db.queryForList("SELECT c.*,u.nickname,u.avatar_asset_id,n.title AS note_title,n.status AS note_status FROM note_comment c JOIN app_user u ON u.id=c.user_id JOIN travel_note n ON n.id=c.note_id"+where+" ORDER BY c.created_at DESC,c.id DESC LIMIT ? OFFSET ?",pageArgs.toArray()).stream().map(this::ownCommentView).toList();
+        var items=db.queryForList("SELECT c.*,u.nickname,u.avatar_asset_id,n.title AS note_title,n.status AS note_status FROM note_comment c JOIN app_user u ON u.id=c.user_id JOIN travel_note n ON n.id=c.note_id"+where+" ORDER BY c.created_at DESC,c.id DESC LIMIT ? OFFSET ?",pageArgs.toArray()).stream().map(row->ownCommentView(row,null)).toList();
         return Map.of("items",items,"total",total,"page",page,"size",size);
     }
     @Transactional public Map<String,Object> deleteComment(String commentId,int version,long user) {
@@ -333,22 +352,25 @@ public class NoteService {
         db.update("UPDATE note_comment SET status='DELETED',updated_at=?,version=version+1 WHERE id=?",Api.now(),id);
         return Map.of("acknowledged",true,"id",Long.toString(id),"deleted",true);
     }
-    private Map<String,Object> commentView(Map<String,Object> row) {
+    private Map<String,Object> commentView(Map<String,Object> row,String avatarScope,Long admin) {
         var out=new LinkedHashMap<String,Object>();
         out.put("id",row.get("id").toString());out.put("noteId",row.get("note_id").toString());out.put("userId",row.get("user_id").toString());
-        out.put("nickname",row.get("nickname"));long avatar=row.get("avatar_asset_id")==null?0:((Number)row.get("avatar_asset_id")).longValue();
-        out.put("avatarUrl",avatar==0?null:media.link(avatar,"PUBLIC_AVATAR",((Number)row.get("user_id")).longValue(),0));
+        out.put("nickname",row.get("nickname"));
+        out.put("avatarUrl",avatar(row,avatarScope,admin==null?((Number)row.get("user_id")).longValue():admin));
         out.put("content",row.get("content"));out.put("createdAt",Api.date(row.get("created_at")));return out;
     }
-    private Map<String,Object> ownCommentView(Map<String,Object> row) {
-        var out=commentView(row);
+    private Map<String,Object> ownCommentView(Map<String,Object> row,Long admin) {
+        var out=commentView(row,admin==null?"PRIVATE_USER":"PRIVATE",admin);
         out.put("status",row.get("status"));out.put("version",row.get("version"));out.put("reviewReason",row.get("review_reason"));
         out.put("updatedAt",Api.date(row.get("updated_at")));out.put("noteTitle",row.get("note_title"));out.put("noteStatus",row.get("note_status"));
         return out;
     }
     private Map<String,Object> ownComment(long id) {
+        return ownComment(id,null);
+    }
+    private Map<String,Object> ownComment(long id,Long admin) {
         var row=db.queryForMap("SELECT c.*,u.nickname,u.avatar_asset_id,n.title AS note_title,n.status AS note_status FROM note_comment c JOIN app_user u ON u.id=c.user_id JOIN travel_note n ON n.id=c.note_id WHERE c.id=?",id);
-        return ownCommentView(row);
+        return ownCommentView(row,admin);
     }
 
     @Transactional public Map<String,Object> favorite(String spotId,boolean favorite,long user) {
@@ -431,7 +453,7 @@ public class NoteService {
         return adminDetail(noteId,admin);
     }
 
-    public Map<String,Object> adminComments(int page,int size,String status,String noteId,String userId) {
+    public Map<String,Object> adminComments(int page,int size,String status,String noteId,String userId,long admin) {
         page(page,size);
         if(!status.isBlank()&&!COMMENT_STATUS.contains(status))throw Problem.invalid("评论状态不正确");
         var where=new StringBuilder(" WHERE 1=1");var args=new ArrayList<Object>();
@@ -441,7 +463,7 @@ public class NoteService {
         long total=db.queryForObject("SELECT COUNT(*) FROM note_comment c"+where,Long.class,args.toArray());
         var pageArgs=new ArrayList<>(args);pageArgs.add(size);pageArgs.add((page-1)*size);
         var items=db.queryForList("SELECT c.*,u.nickname,u.avatar_asset_id,n.title AS note_title,n.status AS note_status FROM note_comment c JOIN app_user u ON u.id=c.user_id JOIN travel_note n ON n.id=c.note_id"+where+" ORDER BY c.created_at DESC,c.id DESC LIMIT ? OFFSET ?",pageArgs.toArray()).stream().map(row->{
-            var out=ownCommentView(row);return out;
+            return ownCommentView(row,admin);
         }).toList();
         return Map.of("items",items,"total",total,"page",page,"size",size);
     }
@@ -455,7 +477,7 @@ public class NoteService {
         boolean approve="APPROVE".equals(in.decision());String reason=approve?null:reason(in.reason());var now=Api.now();
         db.update("UPDATE note_comment SET status=?,review_admin_id=?,review_reason=?,reviewed_at=?,updated_at=?,version=version+1 WHERE id=?",approve?"PUBLISHED":"REJECTED",admin,reason,now,now,id);
         audit.write(admin,"COMMENT_REVIEW","NOTE_COMMENT",Long.toString(id),Map.of("status","PENDING","version",current.get("version")),Map.of("status",approve?"PUBLISHED":"REJECTED","version",((Number)current.get("version")).intValue()+1),reason);
-        return ownComment(id);
+        return ownComment(id,admin);
     }
     @Transactional public Map<String,Object> hideComment(String commentId,HideWrite in,long admin) {
         long id=CatalogService.id(commentId);
@@ -465,7 +487,7 @@ public class NoteService {
         String reason=reason(in.reason());var now=Api.now();
         db.update("UPDATE note_comment SET status='HIDDEN',review_admin_id=?,review_reason=?,reviewed_at=?,updated_at=?,version=version+1 WHERE id=?",admin,reason,now,now,id);
         audit.write(admin,"COMMENT_HIDE","NOTE_COMMENT",Long.toString(id),Map.of("status","PUBLISHED","version",current.get("version")),Map.of("status","HIDDEN","version",((Number)current.get("version")).intValue()+1),reason);
-        return ownComment(id);
+        return ownComment(id,admin);
     }
 
     /** 供推荐与统计复用的近30天热度口径。 */

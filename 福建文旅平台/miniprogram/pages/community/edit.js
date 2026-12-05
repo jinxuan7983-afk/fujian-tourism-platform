@@ -2,6 +2,7 @@ const api = require('../../utils/api')
 const session = require('../../utils/session')
 const { uuid } = require('../../utils/behavior')
 const community = require('../../utils/community')
+const receipts = require('../../utils/community-receipt')
 const loginFlow = require('../../utils/login-flow')
 const idle = { selecting: false, uploading: false, saving: false, submitting: false, confirming: false, deleting: false, settling: false }
 Page({
@@ -66,7 +67,7 @@ Page({
     if (this._unloaded || this._invalidated || !this._ownerId) return false
     const current = session.get(), id = current && current.profile ? String(current.profile.id) : ''
     if (this._logoutVersion !== this.logoutVersion() || (current && id !== this._ownerId)) {
-      this._invalidated = true; this._draftRequest = null; this._epoch++; this._operation = null; this._receipt = null; this.cancelRedirect()
+      this._invalidated = true; this._draftRequest = null; this._draftReceipt = null; this._epoch++; this._operation = null; this._receipt = null; this.cancelRedirect()
       this._spotSequence++; this._scenicSequence++; this._spotMatches = []; this._spotQuery = ''; this._selectedSpot = null
       this.paint({ ...idle, title: '', content: '', images: [], scenicId: '', scenicIndex: 0, scenicNotice: '', scenicChecking: false, spots: [], spotNames: ['不关联景点'], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, dirty: false, loading: false, needsLogin: false, unavailable: true, notice: '', requestId: '', error: '登录身份已变化，请从我的游记重新打开' })
       return false
@@ -88,17 +89,54 @@ Page({
     return true
   },
   current(context) { return this.sameContext(context) && this.syncSession() && this.sameContext(context) },
-  onShow() { this._visible = true; this.syncSession(); this.syncLeaveGuard() },
+  onShow() {
+    this._visible = true
+    if (this.syncSession() && this._confirmedCreation) {
+      receipts.clear(wx, this._confirmedCreation)
+      this._confirmedCreation = null
+    }
+    this.syncLeaveGuard()
+  },
   onHide() { this._visible = false; this.disableLeaveGuard() },
   onUnload() { this._unloaded = true; this._epoch++; this._spotSequence++; this._operation = null; this.cancelRedirect(); this.disableLeaveGuard() },
   login() { loginFlow.open(this._returnTo) },
+  draftReceiptAddress() { return receipts.slot(getApp().globalData, this._ownerId, 'draft') },
   async bootstrap() {
     const context = { ...this.context(), loadSerial: ++this._loadSerial, revision: this._revision }
     this.paint({ loading: true, loadFailed: false, error: '', requestId: '' })
     await this.loadSpots(context)
     if (!this.current(context)) return
-    if (this._id) await this.loadNote(context)
-    else { this._ready = true; this.paint({ loading: false }) }
+    try {
+      if (!this._id) {
+        const address = this.draftReceiptAddress(), key = this._draftReceipt?.key || receipts.read(wx, address)
+        if (key) {
+          this._draftReceipt = { address, key }
+          const result = await receipts.lookup(api, '/me/notes', key)
+          if (!this.current(context)) return
+          if (result?.status === 'DELETED') {
+            receipts.clear(wx, { address, key })
+            this._draftReceipt = null
+            this.paint({ notice: '上次保存的游记已删除，可以新建草稿。' })
+          } else if (result) {
+            this._id = result.id
+            this._recoveringDraft = { address, key }
+          }
+        }
+      }
+      if (this._id) {
+        const loaded = await this.loadNote(context)
+        if (loaded && this._recoveringDraft) {
+          receipts.clear(wx, this._recoveringDraft)
+          this._recoveringDraft = null
+          this._draftReceipt = null
+          this.paint({ notice: '已找回上次保存的游记，可以继续编辑。' })
+        }
+      } else { this._ready = true; this.paint({ loading: false }) }
+    } catch (error) {
+      if (this.sameContext(context) && this.syncSession(error) && this.sameContext(context)) {
+        this.paint({ loading: false, loadFailed: true, error: error.message, requestId: error.requestId || '' })
+      }
+    }
   },
   retryLoad() { if (this.data.loadFailed && !this.data.loading && !this._operation && this.syncSession() && !this.data.unavailable) this.bootstrap() },
   spotOption(item) { return { id: String(item.id), name: item.name + (item.city ? ` · ${item.city}` : ''), state: 'READY' } },
@@ -166,6 +204,7 @@ Page({
         notice: [reason, this.data.notice].filter(Boolean).join(' ')
       })
       wx.setNavigationBarTitle({ title: note.status === 'PUBLISHED' ? '编辑已发布游记' : '编辑游记' })
+      return true
     } catch (error) {
       if (!this.sameContext(context) || !this.syncSession(error) || !this.sameContext(context)) return
       this.paint({ loading: false, loadFailed: true, error: error.message, requestId: error.requestId || '', unavailable: error.code === 'NOT_FOUND' })
@@ -285,8 +324,10 @@ Page({
     // If the response was lost, settle the original create before saving later edits.
     let pending
     if (!this._id) {
-      pending = this._draftRequest || { key: uuid(), body, revision }
+      pending = this._draftRequest ? { ...this._draftRequest, reused: true }
+        : { ...receipts.claim(wx, this.draftReceiptAddress(), uuid, this._draftReceipt?.key), body, revision }
       this._draftRequest = pending
+      this._draftReceipt = pending
     }
     let note
     try {
@@ -294,8 +335,33 @@ Page({
         { method: pending ? 'POST' : 'PUT', data: pending ? pending.body : body, creationKey: pending?.key })
       if (this._draftRequest === pending) this._draftRequest = null
     } catch (error) {
-      if (error.statusCode >= 400 && error.statusCode < 500 && ![401,408,429].includes(error.statusCode)
-          && this._draftRequest === pending) this._draftRequest = null
+      if (pending && (error.code === 'IDEMPOTENCY_CONFLICT' || pending.reused && error.code === 'NOT_FOUND')) {
+        const result = await receipts.lookup(api, '/me/notes', pending.key)
+        if (!this.active(operation)) return null
+        if (result?.status === 'DELETED') {
+          receipts.clear(wx, pending)
+          this._draftRequest = null
+          this._draftReceipt = null
+          this.paint({ notice: '上次草稿已删除，当前内容仍在，点击保存可新建。' })
+          return null
+        }
+        if (result) {
+          const previous = await api.request('/me/notes/' + result.id)
+          if (!this.active(operation)) return null
+          this._id = result.id
+          this._draftRequest = null
+          this._draftReceipt = null
+          receipts.clear(wx, pending)
+          this.paint({ id: result.id, version: previous.version, status: previous.status, published: previous.status === 'PUBLISHED', dirty: true,
+            notice: '已找到上次保存的游记。当前输入仍保留，请核对后再次保存。' })
+          return null
+        }
+      }
+      if (pending && !pending.reused && receipts.rejected(error) && this._draftRequest === pending) {
+        receipts.clear(wx, pending)
+        this._draftRequest = null
+        this._draftReceipt = null
+      }
       throw error
     }
     if (!this.active(operation)) return null
@@ -305,7 +371,12 @@ Page({
       ...(dirty ? {} : { title: note.title, content: note.content, images: this.noteImages(note) }),
       notice: dirty ? '发送时的草稿已保存，后续修改尚未保存，请核对后再次保存' : '' })
     this._receipt = null
-    if (!silent) wx.showToast({ title: dirty ? '已保存发送时的草稿' : '草稿已保存', icon: dirty ? 'none' : 'success' })
+    if (pending) {
+      this._draftReceipt = null
+      if (this._visible) receipts.clear(wx, pending)
+      else this._confirmedCreation = pending
+    }
+    if (!silent && this._visible) wx.showToast({ title: dirty ? '已保存发送时的草稿' : '草稿已保存', icon: dirty ? 'none' : 'success' })
     return note
   },
   async save() {

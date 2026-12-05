@@ -1,5 +1,6 @@
 package cn.fujian.tourism.catalog;
 
+import cn.fujian.tourism.auth.AuthService;
 import cn.fujian.tourism.common.*;
 import cn.fujian.tourism.media.MediaService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,6 +9,7 @@ import java.math.BigDecimal;
 import org.springframework.jdbc.core.*;
 import org.springframework.jdbc.support.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.validation.constraints.*;
 
@@ -36,7 +38,12 @@ public class CatalogService {
         catch(Exception e) { throw new IllegalStateException("图片引用数据不正确",e); }
     }
     public Map<String,Object> list(Long viewer,int page,int size,String keyword,String city,String categoryId,String status,String sort) {
+        return list(viewer,page,size,keyword,city,categoryId,status,sort,null);
+    }
+    public Map<String,Object> list(Long viewer,int page,int size,String keyword,String city,String categoryId,String status,String sort,String requestKey) {
         boolean admin=viewer!=null;
+        String creationKey=creationKey(requestKey);
+        if(creationKey!=null && !admin)throw Problem.invalid("只有管理员可核对景点创建请求号");
         if(page<1 || page>100000 || size<1 || size>50)throw Problem.invalid("分页范围不正确");
         if(keyword.length()>50 || city.length()>32)throw Problem.invalid("筛选条件过长");
         if(!Set.of("HOT","NAME").contains(sort))throw Problem.invalid("排序参数不正确");
@@ -46,12 +53,17 @@ public class CatalogService {
         if(!keyword.isBlank()) { where.append(" AND (s.name LIKE ? ESCAPE '!' OR s.summary LIKE ? ESCAPE '!')");String pattern="%"+keyword.replace("!","!!").replace("%","!%").replace("_","!_")+"%";args.add(pattern);args.add(pattern); }
         if(!city.isBlank()){where.append(" AND s.city=?");args.add(city);}
         if(!categoryId.isBlank()){where.append(" AND s.category_id=?");args.add(id(categoryId));}
+        if(creationKey!=null){where.append(" AND s.creation_admin_id=? AND s.creation_key=?");args.add(viewer);args.add(creationKey);}
         long total=db.queryForObject("SELECT COUNT(*) FROM scenic_spot s"+where,Long.class,args.toArray());
         String order=admin?"s.updated_at DESC,s.id DESC":sort.equals("NAME")?"s.name ASC,s.id ASC":"COALESCE(v.views,0) DESC,s.id ASC";
         var queryArgs=new ArrayList<>(args);queryArgs.add(size);queryArgs.add((page-1)*size);
         String join=(!admin && sort.equals("HOT"))?" LEFT JOIN (SELECT target_id,COUNT(*) views FROM user_behavior WHERE target_type='SPOT' AND dedupe_key IS NOT NULL AND created_at>=DATE_SUB(NOW(),INTERVAL 30 DAY) GROUP BY target_id) v ON v.target_id=s.id":"";
         var rows=db.queryForList("SELECT s.* FROM scenic_spot s"+join+where+" ORDER BY "+order+" LIMIT ? OFFSET ?",queryArgs.toArray());
-        return Map.of("items",rows.stream().map(row->view(row,viewer,false)).toList(),"total",total,"page",page,"size",size);
+        var result=new LinkedHashMap<String,Object>();
+        result.put("items",rows.stream().map(row->view(row,viewer,false)).toList());
+        result.put("total",total);result.put("page",page);result.put("size",size);
+        if(creationKey!=null)result.put("creationKey",creationKey);
+        return result;
     }
     public Map<String,Object> detail(String spotId,Long viewer) {
         // BaseMapper读取实体，列表和跨表更新使用同一数据源下的参数化SQL。
@@ -89,7 +101,38 @@ public class CatalogService {
         images.stream().map(CatalogService::id).distinct().sorted().forEach(asset->media.checkOwned(asset,admin));
         for(String tag:in.tagIds())if(db.queryForObject("SELECT COUNT(*) FROM resource_tag WHERE id=? AND status='ENABLED'",Integer.class,id(tag))==0)throw Problem.invalid("标签不存在或已停用");
     }
+    private String creationKey(String key) {
+        if(key==null)return null;
+        if(!key.matches("(?i)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"))throw Problem.invalid("景点创建请求号格式不正确");
+        return key.toLowerCase(Locale.ROOT);
+    }
+    @Transactional(isolation=Isolation.READ_COMMITTED)
+    public Map<String,Object> create(SpotWrite in,long admin,String requestKey) {
+        String key=creationKey(requestKey);
+        if(in.version()!=null)throw Problem.invalid("新建景点不接受version");
+        if(key==null)return save(null,in,admin,null,null);
+        String hash=creationHash(in);
+        // Lock one author so parallel saves read the committed receipt before creating another draft.
+        db.queryForObject("SELECT id FROM admin_user WHERE id=? FOR UPDATE",Long.class,admin);
+        var prior=db.queryForList("SELECT id,creation_hash FROM scenic_spot WHERE creation_admin_id=? AND creation_key=?",admin,key);
+        if(!prior.isEmpty()) {
+            if(!hash.equals(prior.get(0).get("creation_hash")))throw new Problem(409,"IDEMPOTENCY_CONFLICT","同一请求号的景点资料不一致");
+            return detail(prior.get(0).get("id").toString(),admin);
+        }
+        return save(null,in,admin,key,hash);
+    }
+    private String creationHash(SpotWrite in) {
+        var fields=Arrays.asList(id(in.categoryId()),in.name().strip(),in.city(),in.address().strip(),
+                in.latitude().stripTrailingZeros(),in.longitude().stripTrailingZeros(),in.summary().strip(),
+                in.description().strip(),in.openHours().strip(),in.foodIntro(),id(in.coverAssetId()),
+                in.galleryAssetIds(),in.tagIds().stream().map(CatalogService::id).sorted().toList());
+        try {return AuthService.sha(json.writeValueAsBytes(fields));}
+        catch(com.fasterxml.jackson.core.JsonProcessingException e) {throw new IllegalStateException(e);}
+    }
     @Transactional public Map<String,Object> save(String spotId,SpotWrite in,long admin) {
+        return save(spotId,in,admin,null,null);
+    }
+    private Map<String,Object> save(String spotId,SpotWrite in,long admin,String creationKey,String creationHash) {
         validate(in,admin);Map<String,Object> previous=null;
         long key;
         String gallery;try{gallery=json.writeValueAsString(in.galleryAssetIds());}catch(Exception e){throw new IllegalStateException(e);}
@@ -97,7 +140,8 @@ public class CatalogService {
         if(spotId==null){
             if(in.version()!=null)throw Problem.invalid("新建景点不接受version");
             values.add(Api.now());values.add(Api.now());
-            key=insert("INSERT INTO scenic_spot(category_id,name,city,address,latitude,longitude,summary,description,open_hours,food_intro,cover_asset_id,gallery_asset_ids,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",values);
+            values.add(creationKey==null?null:admin);values.add(creationKey);values.add(creationHash);
+            key=insert("INSERT INTO scenic_spot(category_id,name,city,address,latitude,longitude,summary,description,open_hours,food_intro,cover_asset_id,gallery_asset_ids,created_at,updated_at,creation_admin_id,creation_key,creation_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",values);
         }else{
             key=id(spotId);previous=row(key,true);checkVersion(previous,in.version());
             values.add(Api.now());values.add(key);

@@ -17,8 +17,11 @@
   <view wx:if="{{!comments.length && !commentsLoading}}" class="empty-community">还没有公开评论</view>
   <view wx:if="{{hasMore}}" class="state-box" bindtap="moreComments">查看更多评论</view>
   <view wx:if="{{commentLoggedIn}}" id="note-comment-editor" class="comment-form">
+    <view wx:if="{{commentChecking}}" class="comment-tip">正在核对上次评论…</view>
+    <view wx:if="{{commentNotice}}" class="comment-tip"><text>{{commentNotice}}</text><button bindtap="writeAnotherComment">写新评论</button></view>
+    <view wx:if="{{commentReceiptError}}" class="booking-error"><text>{{commentReceiptError}}</text><button bindtap="recoverComment">重新核对</button></view>
     <textarea value="{{commentText}}" maxlength="500" auto-height focus="{{commentFocused}}" placeholder="写下你的见闻与建议…" bindinput="commentInput" bindblur="commentBlur"/>
-    <button loading="{{sending}}" bindtap="submitComment">发送</button>
+    <button loading="{{sending}}" disabled="{{sending || commentChecking || commentReceiptError || commentNotice}}" bindtap="submitComment">发送</button>
   </view>
   <button wx:else class="booking-primary comment-login" bindtap="loginToComment">登录后写评论</button>
   <view class="comment-tip">评论需经管理员审核，通过后才会公开；可在“我的评论”查看审核状态。</view>
