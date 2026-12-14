@@ -1,6 +1,22 @@
-<view class="booking-page"><view wx:if="{{loading}}" class="state-box">正在打开酒店…</view><block wx:if="{{hotel}}"><image class="hotel-cover" src="{{hotel.coverUrl}}" mode="aspectFill" bindtap="preview"/><text class="eyebrow">STAY A LITTLE LONGER</text><view class="booking-title">{{hotel.name}}</view><view class="demo-banner">演示住宿，不产生真实入住凭证或扣款</view><view wx:if="{{selectionNotice}}" class="price-notice">{{selectionNotice}}</view><view class="booking-notice"><text bindtap="copyAddress">{{hotel.city}} · {{hotel.address}} 复制地址 ↗</text><text class="location-link" catchtap="openLocation">查看位置 ›</text></view><view class="hotel-description">{{hotel.description}}</view>
+<view class="booking-page">
+  <view wx:if="{{loading}}" class="state-box">正在打开酒店…</view>
+  <block wx:if="{{hotel}}">
+  <image wx:if="{{hotel.coverUrl && !coverFailed}}" class="hotel-cover" src="{{hotel.coverUrl}}" data-url="{{hotel.coverUrl}}" mode="aspectFill" bindtap="preview" binderror="coverError"/>
+  <button wx:elif="{{hotel.galleryUrls.length}}" class="booking-secondary hotel-gallery-link" bindtap="preview">查看酒店相册</button>
+  <view class="booking-title">{{hotel.name}}</view>
+  <view class="demo-banner">住宿预订仅供演示，提交后无实际扣款。</view>
+  <view wx:if="{{selectionNotice}}" class="price-notice">{{selectionNotice}}</view>
+  <view class="booking-card hotel-address">
+    <view class="flow-section-title">酒店位置</view>
+    <view class="booking-notice">{{hotel.city}} · {{hotel.address}}</view>
+    <view class="hotel-location-actions">
+      <button class="booking-secondary" bindtap="copyAddress">复制地址</button>
+      <button class="booking-secondary" bindtap="openLocation">查看位置</button>
+    </view>
+  </view>
+  <view wx:if="{{hotel.description}}" class="hotel-description">{{hotel.description}}</view>
 <view class="booking-card">
-  <view class="field-label">选择房型</view>
+  <view class="flow-section-title">选择房型</view>
   <view wx:if="{{room}}" class="room-quote-context">
     <text>{{checkIn}} 至 {{checkOut}} · {{nightCount}}晚 · 每晚{{quantity}}间</text>
     <button class="room-quote-action" bindtap="focusDates">修改日期或间数</button>
@@ -8,7 +24,7 @@
   <view wx:for="{{hotel.roomTypes}}" wx:key="id" class="room-option {{room.id === item.id ? 'selected' : ''}}" data-index="{{index}}" bindtap="roomChanged">
     <image wx:if="{{item.coverUrl}}" src="{{item.coverUrl}}" mode="aspectFill"/>
     <view>
-      <view>{{item.name}}</view>
+      <view class="room-heading"><text>{{item.name}}</text><text wx:if="{{room.id === item.id}}" class="room-selected-marker">已选</text></view>
       <text>{{item.bedDescription}} · 每间最多{{item.maxGuests}}人</text>
       <text>{{item.facilities}}</text>
       <view wx:if="{{roomQuotes[item.id].amountText}}" class="room-price">演示合计 <text>{{roomQuotes[item.id].amountText}}</text></view>
@@ -16,19 +32,23 @@
     </view>
   </view>
   <button wx:if="{{quoteFailed}}" class="room-quote-action" bindtap="quote">重新查询房价</button>
-  <view wx:if="{{!hotel.roomTypes.length}}" class="booking-notice">当前暂无启用的演示房型</view>
+  <view wx:if="{{!hotel.roomTypes.length}}" class="booking-notice">当前暂无可预订房型</view>
+  <button wx:if="{{!hotel.roomTypes.length}}" class="booking-secondary" bindtap="browseHotels">查看其他酒店</button>
 </view>
 <view wx:if="{{room}}" id="stay-options" class="booking-card">
-  <view class="field-label">入住日期</view><picker mode="date" value="{{checkIn}}" start="{{minDate}}" end="{{maxDate}}" bindchange="checkInChanged"><view class="picker-value">{{checkIn}} 入住 <text>⌄</text></view></picker>
-  <view class="field-label">离店日期（离店日不占房）</view><picker mode="date" value="{{checkOut}}" start="{{minCheckout}}" end="{{maxCheckout}}" bindchange="checkOutChanged"><view class="picker-value">{{checkOut}} 离店 <text>⌄</text></view></picker>
+  <view class="flow-section-title">入住安排</view>
+  <view class="hotel-detail-dates">
+    <picker mode="date" value="{{checkIn}}" start="{{minDate}}" end="{{maxDate}}" bindchange="checkInChanged"><view class="picker-value"><view><text>入住</text><view>{{checkIn}}</view></view><text>⌄</text></view></picker>
+    <picker mode="date" value="{{checkOut}}" start="{{minCheckout}}" end="{{maxCheckout}}" bindchange="checkOutChanged"><view class="picker-value"><view><text>离店</text><view>{{checkOut}}</view></view><text>⌄</text></view></picker>
+  </view>
   <view wx:if="{{dateNotice}}" class="price-notice">{{dateNotice}}</view>
-  <view class="hotel-quantity"><text>每晚房间数</text><button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1}}">−</button><text>{{quantity}}</text><button data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5}}">＋</button></view>
-  <view class="booking-notice">共{{nightCount}}晚，每晚{{quantity}}间。入住日14:00截止预订和取消。</view>
+  <view class="hotel-quantity flow-stepper"><text>每晚房间数</text><button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1}}" aria-label="减少每晚房间数">−</button><text>{{quantity}}</text><button data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5}}" aria-label="增加每晚房间数">＋</button></view>
+  <view class="booking-notice">共{{nightCount}}晚，每晚{{quantity}}间。入住日当天可预订，未入住可在次日 00:00 前取消。</view>
   <view wx:if="{{quoteLoading}}" class="booking-notice">正在核对逐晚房价和房量…</view>
   <block wx:if="{{availability}}">
     <view wx:for="{{availability.days}}" wx:key="date" class="night-line"><view>{{item.date}} · {{item.statusText}}</view><view wx:if="{{item.hasPrice}}">每间 {{item.priceText}} × {{quantity}}间 = {{item.subtotalText}}</view><view wx:else>该晚尚无报价</view></view>
     <view wx:if="{{!availability.bookable}}" class="price-notice">
-      <view wx:if="{{availability.cutoffReached}}">入住日已过14:00预订截止，请修改日期。</view>
+      <view wx:if="{{availability.cutoffReached}}">所选入住日已结束，请修改入住日期。</view>
       <block wx:else><view>以下日期暂不可订，请修改日期或调整间数：</view><view wx:for="{{availability.affectedDays}}" wx:key="date">{{item.date}} · {{item.statusText}}</view></block>
       <view wx:if="{{suggestion}}" class="room-stay-suggestion">
         <view>建议 {{suggestion.checkIn}} 入住 · {{suggestion.checkOut}} 离店</view>
@@ -40,7 +60,14 @@
       <button wx:else id="hotel-detail-suggest-stay" class="booking-primary" bindtap="findSuggestedStay" loading="{{suggestionLoading}}" disabled="{{suggestionLoading}}">查看该房型最早可订日期</button>
       <button class="booking-secondary" bindtap="focusDates">修改日期或调整间数</button>
     </view>
-    <view wx:if="{{availability.hasAmount}}" class="hotel-total">演示总金额 <text>{{availability.amountText}}</text></view><view wx:else class="booking-notice">所选日期暂无法计算总金额</view>
+    <view wx:if="{{availability.hasAmount}}" class="hotel-total flow-summary"><text>演示总金额</text><text class="flow-amount">{{availability.amountText}}</text></view><view wx:else class="booking-notice">所选日期暂无法计算总金额</view>
   </block>
 </view>
-<button wx:if="{{room}}" class="booking-primary" disabled="{{loading || quoteLoading || !availability.bookable}}" bindtap="book">核对并预订演示住宿</button></block><view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="load">重新加载酒店</button></view><view class="page-footer">山海有约 · 闽地相逢</view></view>
+  </block>
+  <view wx:if="{{error}}" class="booking-error">
+    <text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text>
+    <button wx:if="{{hotel && room}}" class="booking-secondary" bindtap="quote">重新查询报价</button>
+    <button wx:else class="booking-secondary" bindtap="load">重新加载酒店</button>
+  </view>
+  <button wx:if="{{hotel && room}}" class="booking-primary" disabled="{{loading || quoteLoading || !availability.bookable}}" bindtap="book">核对并预订演示住宿</button>
+</view>

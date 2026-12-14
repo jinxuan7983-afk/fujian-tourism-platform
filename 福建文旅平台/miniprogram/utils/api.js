@@ -3,6 +3,9 @@ const { getWechatCode } = require('./wechat-login')
 const localImages = require('./local-images')
 let serverOffset = 0
 function serverNow() { return Date.now() + serverOffset }
+function lanReadOnlyError() {
+  return Object.assign(new Error('局域网调试版仅支持浏览已发布景点'), { code: 'LAN_READ_ONLY' })
+}
 function result(res, token) {
   let body = res.data
   if (typeof body === 'string') { try { body = JSON.parse(body) } catch (error) { body = {} } }
@@ -16,22 +19,29 @@ function result(res, token) {
   throw error
 }
 function request(path, options = {}) {
-  const current = options.auth === false ? null : session.get()
+  const { apiBase, deploymentMode } = getApp().globalData
+  const lan = deploymentMode === 'lan'
+  const method = options.method || 'GET'
+  if (lan && (method !== 'GET' || !/^\/(?:categories|recommendations|spots(?:\/[1-9]\d*)?)(?:\?[^#\r\n]*)?$/.test(path))) {
+    return Promise.reject(lanReadOnlyError())
+  }
+  const current = lan || options.auth === false ? null : session.get()
   const token = current && current.token
   return new Promise((resolve, reject) => {
     wx.request({
-      url: getApp().globalData.apiBase + path,
-      method: options.method || 'GET', data: options.data,
-      header: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(options.creationKey ? { 'Idempotency-Key': options.creationKey } : {}) },
+      url: apiBase + path,
+      method, data: lan ? undefined : options.data,
+      header: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(!lan && options.creationKey ? { 'Idempotency-Key': options.creationKey } : {}) },
       timeout: 10000,
       success(res) {
-        try { resolve(localImages.prepare(result(res, token), getApp().globalData.apiBase, /^\/(articles|activities)\/[1-9]\d*(\?|$)/.test(path))) } catch (error) { reject(error) }
+        try { resolve(localImages.prepare(result(res, token), apiBase, /^\/(articles|activities)\/[1-9]\d*(\?|$)/.test(path), deploymentMode)) } catch (error) { reject(error) }
       },
-      fail() { reject(new Error('网络连接失败，请检查网络或稍后重试')) }
+      fail() { reject(new Error(lan ? '连接局域网服务失败。请确认同一 Wi-Fi，并保持电脑上的局域网调试运行。' : '网络连接失败，请检查网络或稍后重试')) }
     })
   })
 }
 function login(accept = () => true) {
+  if (getApp().globalData.deploymentMode === 'lan') return Promise.reject(lanReadOnlyError())
   const cancelled = () => Object.assign(new Error('已取消微信登录'), { code: 'WECHAT_LOGIN_CANCELLED' })
   return getWechatCode()
     .then(code => { if (!accept()) throw cancelled(); return request('/auth/wechat', { method: 'POST', data: { code }, auth: false }) })
@@ -45,6 +55,7 @@ function login(accept = () => true) {
     })
 }
 function upload(filePath, purpose) {
+  if (getApp().globalData.deploymentMode === 'lan') return Promise.reject(lanReadOnlyError())
   const current = session.get()
   if (!current) return Promise.reject(new Error('请先登录'))
   return new Promise((resolve, reject) => wx.uploadFile({

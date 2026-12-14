@@ -7,14 +7,14 @@ const EMPTY_SUGGESTION = { suggestion: null, suggestionLoading: false, suggestio
 
 function comparisonPrice(availability) {
   if (availability.bookable) return { amountText: availability.amountText }
-  if (availability.cutoffReached) return { statusText: '已过入住日预订截止' }
+  if (availability.cutoffReached) return { statusText: '所选入住日已结束' }
   if (availability.affectedDays.some(day => day.saleStatus === 'UNCONFIGURED')) return { statusText: '部分日期暂无报价' }
   if (availability.affectedDays.some(day => day.saleStatus !== 'OPEN')) return { statusText: '部分日期暂未开放预订' }
   return { statusText: '所选日期或间数暂无房' }
 }
 
 Page({
-  data: { hotel: null, room: null, roomIndex: 0, roomQuotes: {}, quoteFailed: false, availability: null, loading: true, quoteLoading: false, error: '', requestId: '', selectionNotice: '', dateNotice: '', checkIn: '', checkOut: '', quantity: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', nightCount: 1, ...EMPTY_SUGGESTION },
+  data: { hotel: null, coverFailed: false, room: null, roomIndex: 0, roomQuotes: {}, quoteFailed: false, availability: null, loading: true, quoteLoading: false, error: '', requestId: '', selectionNotice: '', dateNotice: '', checkIn: '', checkOut: '', quantity: 1, minDate: '', maxDate: '', minCheckout: '', maxCheckout: '', nightCount: 1, ...EMPTY_SUGGESTION },
   onLoad(options) {
     this._alive = true; this._visible = true; this._scrollIntent = 0; this._sequence = 0; this._quoteSequence = 0
     this._suggestionSequence = 0
@@ -59,7 +59,7 @@ Page({
         ? (this._preferredRoom ? '列表中的起价房型已不可用，请重新选择房型并核对报价。' : '原先选择的房型已不可用，请重新选择房型并核对报价。')
         : this.data.selectionNotice
       this._preferredRoom = ''
-      this.setData({ hotel, roomIndex: index, room: hotel.roomTypes[index] || null, selectionNotice: notice, loading: false })
+      this.setData({ hotel, coverFailed: false, roomIndex: index, room: hotel.roomTypes[index] || null, selectionNotice: notice, loading: false })
       if (hotel.roomTypes.length) {
         await this.quote()
         if (focus && current === this._sequence) this.scrollToDates(intent)
@@ -70,7 +70,7 @@ Page({
   },
   async quote() {
     const { hotel, room, checkIn, checkOut, quantity } = this.data
-    if (!room || !this._visible) return
+    if (!hotel || !room || !this._visible) return
     const today = booking.day(), dates = ranges.stayDates(checkIn, checkOut, today)
     const stay = ranges.staySelection({ ...dates, quantity }, today)
     const current = ++this._quoteSequence
@@ -192,7 +192,16 @@ Page({
     wx.openLocation({ latitude: Number(hotel.latitude), longitude: Number(hotel.longitude), name: hotel.name, address: hotel.address, scale: 16 })
   },
   copyAddress() { if (this.data.hotel) wx.setClipboardData({ data: this.data.hotel.address }) },
-  preview() { if (this.data.hotel) wx.previewImage({ urls: [this.data.hotel.coverUrl,...this.data.hotel.galleryUrls] }) },
+  coverError(event) {
+    if (this._alive && event.currentTarget.dataset.url === this.data.hotel?.coverUrl) this.setData({ coverFailed: true })
+  },
+  browseHotels() { wx.redirectTo({ url: '/pages/hotel/list' }) },
+  preview() {
+    const { hotel, coverFailed } = this.data
+    if (!hotel) return
+    const urls = [coverFailed ? '' : hotel.coverUrl, ...(hotel.galleryUrls || [])].filter(Boolean)
+    if (urls.length) wx.previewImage({ urls })
+  },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },
   onShareAppMessage() { return { title: this.data.hotel?.name || '留宿福建', path: '/pages/hotel/detail?id=' + this._id } }
 })

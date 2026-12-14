@@ -14,7 +14,9 @@ Page({
     try {
       await api.login(() => !this._gone)
       if (!this._gone) flow.finish(this._target)
-    } catch (error) { if (!this._gone) this.setData({ error: error.message, requestId: error.requestId || '' }) }
+    } catch (error) {
+      if (!this._gone) this.setData({ error: error.message || '暂时无法登录，请检查网络后重试', requestId: error.requestId || '' })
+    }
     finally { if (!this._gone) this.setData({ busy: false }) }
   },
   cancel() { if (!this.data.busy) flow.cancel() },

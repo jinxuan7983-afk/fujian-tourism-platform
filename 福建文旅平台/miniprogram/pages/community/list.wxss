@@ -1,8 +1,1 @@
-@import "../../styles/community.wxss";
-
-.public-empty{margin-top:48rpx;text-align:center;color:#526b47;font-size:24rpx;line-height:1.85}
-.public-empty-title{font-size:28rpx;font-weight:600;color:#2d4f39}
-.community-actions{margin-top:18rpx}
-.public-empty+.community-actions{max-width:560rpx;margin:24rpx auto 0}
-.community-actions button{min-height:78rpx;height:auto;padding:10rpx 14rpx}
-.community-actions #community-guest-write{color:#315b3e}
+@import "./layout.wxss";

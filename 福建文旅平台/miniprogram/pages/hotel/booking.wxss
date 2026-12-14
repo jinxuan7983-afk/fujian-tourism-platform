@@ -1,3 +1,9 @@
 @import "../../styles/booking.wxss";
-.booking-card input{height:76rpx;min-height:76rpx;padding:0 20rpx;line-height:76rpx}
-.hotel-name{font-size:33rpx;color:#31583f;font-weight:600;line-height:1.7;word-break:break-all}.stay-dates{display:flex;flex-wrap:wrap;gap:18rpx;margin-top:22rpx;color:#4e784e;font-size:28rpx}.stay-dates>view{padding:14rpx 18rpx;background:#edf1e5;border-radius:8rpx}.night-line{font-size:24rpx;line-height:1.9;color:#819474;margin-top:18rpx;padding-top:14rpx;border-top:1rpx solid #e3e9d9}.hotel-total{display:flex;gap:18rpx;align-items:center;justify-content:space-between;margin-top:30rpx;font-size:28rpx;color:#52744e}.hotel-total text{font-size:37rpx;color:#31583f}
+@import "../booking/flow.wxss";
+
+.stay-dates { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
+.stay-dates > view { flex: 1 1 180rpx; min-width: 0; padding: 14rpx; border-radius: 10rpx; background: #edf3e9; color: #234d3d; }
+.stay-dates text { display: block; font-size: 28rpx; line-height: 1.5; }
+.stay-dates text:first-child { color: #526959; font-size: 23rpx; }
+.hotel-price-heading { margin-top: 24rpx; }
+.night-line { border-top: 1rpx solid #e2e9df; padding-top: 14rpx; margin-top: 14rpx; font-size: 24rpx; line-height: 1.65; color: #526959; }

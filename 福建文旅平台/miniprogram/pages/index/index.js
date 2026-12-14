@@ -1,8 +1,14 @@
 const api = require('../../utils/api')
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list' }) },
-  data: { recommendations: [], recommendationsLoading: true, recommendationsError: '', cities: ['全部城市','福州','厦门','泉州','漳州','莆田','三明','南平','龙岩','宁德'], cityIndex: 0, categories: [], categoryId: '', keyword: '', searchFocused: false, searched: false, searchKeyword: '', items: [], page: 1, total: 0, loading: true, refreshingResults: false, error: '', requestId: '', hasMore: false },
-  onLoad() { this.loadCategories() },
+  data: { lanDebug: false, recommendations: [], recommendationsLoading: true, recommendationsError: '', cities: ['全部城市','福州','厦门','泉州','漳州','莆田','三明','南平','龙岩','宁德'], cityIndex: 0, categories: [], categoryId: '', categoryError: false, keyword: '', searchFocused: false, searched: false, searchKeyword: '', items: [], page: 1, total: 0, loading: true, refreshingResults: false, error: '', moreError: '', requestId: '', hasMore: false },
+  onLoad() {
+    if (getApp()?.globalData?.deploymentMode === 'lan') {
+      this.setData({ lanDebug: true })
+      wx.hideShareMenu?.()
+    }
+    this.loadCategories()
+  },
   onShow() {
     const globalData = getApp()?.globalData
     const returnTo = globalData?.spotSearchReturn
@@ -31,7 +37,13 @@ Page({
     this._scrollIntent = (this._scrollIntent || 0) + 1
     this.blurSearch()
   },
-  onUnload() { this._scrollIntent = (this._scrollIntent || 0) + 1; this.clearSpotSearch() },
+  onUnload() {
+    this._scrollIntent = (this._scrollIntent || 0) + 1
+    this._serial = (this._serial || 0) + 1
+    this._recommendSerial = (this._recommendSerial || 0) + 1
+    this._categorySerial = (this._categorySerial || 0) + 1
+    this.clearSpotSearch()
+  },
   onPageScroll({ scrollTop }) { this._scrollTop = scrollTop },
   onPullDownRefresh() {
     this.clearSpotSearch()
@@ -44,12 +56,20 @@ Page({
   spotSearchFor(id) {
     return this._spotSearchReturn?.spotId === String(id) ? this._spotSearchReturn : null
   },
-  onReachBottom() { if (this.data.hasMore && !this.data.loading) this.load(false) },
-  async loadCategories() { try { this.setData({ categories: await api.request('/categories') }) } catch (error) { wx.showToast({ title: '分类加载失败，可下拉重试', icon: 'none' }) } },
+  onReachBottom() { if (!this.data.moreError) this.loadMore() },
+  async loadCategories() {
+    const serial = this._categorySerial = (this._categorySerial || 0) + 1
+    try {
+      const categories = await api.request('/categories')
+      if (serial === this._categorySerial) this.setData({ categories, categoryError: false })
+    } catch (_) {
+      if (serial === this._categorySerial) this.setData({ categoryError: true })
+    }
+  },
   async load(reset) {
     const serial = (this._serial || 0) + 1; this._serial = serial
     const page = reset ? 1 : this.data.page + 1
-    this.setData({ loading: true, refreshingResults: reset, error: '', requestId: '',
+    this.setData({ loading: true, refreshingResults: reset, error: '', moreError: '', requestId: '',
       ...(reset ? { items: [], page: 0, total: 0, hasMore: false } : {}) })
     const city = this.data.cityIndex ? this.data.cities[this.data.cityIndex] : ''
     const query = `?page=${page}&size=10&city=${encodeURIComponent(city)}&categoryId=${this.data.categoryId}&keyword=${encodeURIComponent(this.data.searchKeyword)}`
@@ -59,7 +79,9 @@ Page({
       const merged = (reset ? [] : this.data.items).concat(data.items.map(api.spot))
       const items = merged.filter((item, index, all) => all.findIndex(other => other.id === item.id) === index)
       this.setData({ items, page, total: data.total, hasMore: page * 10 < data.total })
-    } catch (error) { if (serial === this._serial) this.setData({ error: error.message, requestId: error.requestId || '' }) }
+    } catch (error) {
+      if (serial === this._serial) this.setData({ [reset ? 'error' : 'moreError']: error.message || '暂时无法加载景点', requestId: error.requestId || '' })
+    }
     finally { if (serial === this._serial) this.setData({ loading: false, refreshingResults: false }) }
   },
   keywordInput(event) { this.setData({ keyword: event.detail.value }) },
@@ -75,7 +97,10 @@ Page({
     } catch (error) { if (serial === this._recommendSerial) this.setData({ recommendations: [], recommendationsError: error.message }) }
     finally { if (serial === this._recommendSerial) this.setData({ recommendationsLoading: false }) }
   },
-  recommendationImageError(event) { this.setData({ [`recommendations[${event.currentTarget.dataset.index}].imageFailed`]: true }) },
+  recommendationImageError(event) {
+    const { index, id } = event.currentTarget.dataset
+    if (this.data.recommendations[index]?.id === id) this.setData({ [`recommendations[${index}].imageFailed`]: true })
+  },
   loadResults(filters, scrollToResults = true) {
     this.clearSpotSearch()
     const intent = (this._scrollIntent || 0) + 1; this._scrollIntent = intent
@@ -103,7 +128,10 @@ Page({
     if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length || cityIndex === this.data.cityIndex) return
     return this.loadResults({ cityIndex }, event.currentTarget?.id !== 'result-city-picker')
   },
-  selectCategory(event) { this.clearSpotSearch(); this.setData({ categoryId: event.currentTarget.dataset.id }); this.load(true) },
+  selectCategory(event) {
+    const categoryId = event.currentTarget.dataset.id
+    if (categoryId !== this.data.categoryId) return this.loadResults({ categoryId }, false)
+  },
   clearKeyword() { return this.resetSearch({}) },
   clear() { return this.resetSearch({ cityIndex: 0, categoryId: '' }) },
   resetSearch(filters) {
@@ -135,6 +163,9 @@ Page({
     })
   },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },
-  imageError(event) { this.setData({ [`items[${event.currentTarget.dataset.index}].imageFailed`]: true }) },
+  imageError(event) {
+    const { index, id } = event.currentTarget.dataset
+    if (this.data.items[index]?.id === id) this.setData({ [`items[${index}].imageFailed`]: true })
+  },
   onShareAppMessage() { return { title: '一程山海，万般福建 · 山海闽行', path: '/pages/index/index' } }
 })

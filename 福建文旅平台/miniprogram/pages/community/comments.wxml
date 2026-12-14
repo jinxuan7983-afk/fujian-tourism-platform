@@ -1,25 +1,49 @@
-<view class="community-page">
-  <text class="eyebrow">MY COMMENTS</text>
-  <view class="community-title">我的评论</view>
-  <view wx:if="{{!loggedIn}}" class="demo-banner">登录后可以查看自己的评论与审核状态。<button class="booking-primary" bindtap="login">微信登录</button></view>
+<view class="community-page community-records">
+  <view class="community-overview">
+    <view class="community-title">我的评论</view>
+    <view class="community-sub">查看评论内容和审核结果。</view>
+  </view>
+  <view wx:if="{{!loggedIn}}" class="empty-community community-empty">
+    <view class="community-empty-title">登录后查看我的评论</view>
+    <button class="community-button community-button-primary" bindtap="login">微信登录</button>
+  </view>
   <block wx:else>
-    <view class="filter-tabs"><button wx:for="{{filters}}" wx:key="key" class="{{status === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="filter">{{item.label}}</button></view>
+    <view class="filter-tabs community-filter-tabs">
+      <button wx:for="{{filters}}" wx:key="key" class="{{status === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="filter">{{item.label}}</button>
+    </view>
+    <view wx:if="{{items.length}}" class="community-section-heading"><text>评论记录</text><text>共 {{total}} 条</text></view>
+
     <view wx:for="{{items}}" wx:key="id" class="note-card">
       <view class="note-body">
-        <view class="note-meta"><text class="pill-status {{item.status}}">{{item.statusText}}</text><text>{{item.createdText}}</text></view>
+        <view class="note-meta community-record-meta">
+          <text class="pill-status {{item.status}}">{{item.statusText}}</text><text wx:if="{{item.createdText}}">{{item.createdText}}</text>
+        </view>
         <view class="comment-body">{{item.content}}</view>
-        <view class="note-meta"><text>来自《{{item.noteTitle || '已删除'}}》</text><text wx:if="{{item.noteStatus !== 'PUBLISHED'}}">· 游记{{item.noteStatusText}}</text></view>
+        <view class="note-meta community-source">
+          <text>来自《{{item.noteTitle || '已删除'}}》</text>
+          <text wx:if="{{item.noteStatus !== 'PUBLISHED' && item.noteStatusText}}">游记{{item.noteStatusText}}</text>
+        </view>
         <view wx:if="{{item.reviewReason}}" class="editor-tip">处理原因：{{item.reviewReason}}</view>
         <view class="note-actions">
-          <button data-id="{{item.noteId}}" data-state="{{item.noteStatus}}" bindtap="openNote">查看游记</button>
-          <button class="danger" data-id="{{item.id}}" data-version="{{item.version}}" loading="{{busyId === item.id}}" disabled="{{!!busyId}}" bindtap="remove">删除评论</button>
+          <button wx:if="{{item.noteStatus === 'PUBLISHED'}}" data-id="{{item.noteId}}" data-state="{{item.noteStatus}}" bindtap="openNote">查看游记</button>
+          <button class="danger" data-id="{{item.id}}" data-version="{{item.version}}"
+            loading="{{busyId === item.id}}" disabled="{{!!busyId}}" bindtap="remove">删除评论</button>
         </view>
       </view>
     </view>
-    <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新加载</button></view>
-    <view wx:if="{{loading}}" class="state-box">正在加载我的评论…</view>
-    <view wx:elif="{{!items.length && !error}}" class="empty-community"><view>还没有评论</view><view>在公开游记下写下见闻，审核通过后会展示。</view></view>
-    <view wx:elif="{{hasMore}}" class="state-box" bindtap="onReachBottom">继续加载</view>
+
+    <view wx:if="{{error}}" class="booking-error community-feedback">
+      <text>{{error}}</text>
+      <button wx:if="{{requestId}}" class="community-button community-trace" bindtap="copyRequestId">复制追踪编号</button>
+      <button class="community-button community-button-secondary" bindtap="retry">{{errorPage > 1 ? '重试本页' : '刷新评论'}}</button>
+    </view>
+    <view wx:if="{{loading}}" class="community-progress">{{items.length ? '正在加载更多评论…' : '正在加载我的评论…'}}</view>
+    <view wx:elif="{{!error && !items.length}}" class="empty-community community-empty">
+      <view class="community-empty-title">{{status ? '这个状态下还没有评论' : '还没有评论'}}</view>
+      <view wx:if="{{!status}}">在公开游记下留言，通过审核后会展示。</view>
+      <button wx:if="{{status}}" data-key="" class="community-button community-button-secondary" bindtap="filter">查看全部评论</button>
+      <button wx:else class="community-button community-button-secondary" bindtap="browseNotes">去看游记</button>
+    </view>
+    <button wx:elif="{{!error && hasMore}}" class="community-button community-load-more" bindtap="onReachBottom">加载更多评论</button>
   </block>
-  <view class="page-footer">山海有约 · 闽地相逢</view>
 </view>

@@ -23,12 +23,12 @@ async function settled(page, complete = () => true) {
     const detail = await mini.navigateTo('/pages/spot/detail?id=' + data.items[0].id)
     const detailData = await settled(detail, value => !!value.spot || !!value.error)
     check('景点详情页面编译与公开数据加载', !detailData.error && detailData.spot.id === data.items[0].id)
-    let me = await mini.switchTab('/pages/me/index'); await settled(me)
-    check('我的页面编译与登录或资料入口', !!(await me.$('.primary')))
+    let me = await mini.switchTab('/pages/me/index'); const account = await settled(me)
+    check('我的页面编译与登录或资料入口', !!(await me.$(account.loggedIn ? '#me-edit-profile' : '#me-guest-login')))
     if (process.argv.includes('--login')) {
       const before = await me.data()
-      if (before.loggedIn) { await (await me.$('.secondary')).tap(); const reset = await settled(me, data => !data.loggedIn || !!data.error); if (reset.loggedIn) throw new Error('验收准备阶段退出未成功') }
-      await (await me.$('.primary')).tap()
+      if (before.loggedIn) { await (await me.$('#profile-logout')).tap(); const reset = await settled(me, data => !data.loggedIn || !!data.error); if (reset.loggedIn) throw new Error('验收准备阶段退出未成功') }
+      await (await me.$('#me-guest-login')).tap()
       let auth
       for (let n = 0; n < 40; n++) { auth = await mini.currentPage(); if (auth.path === 'pages/auth/index') break; await new Promise(resolve => setTimeout(resolve, 250)) }
       check('微信登录动作先进入独立登录页', auth.path === 'pages/auth/index')
@@ -42,7 +42,7 @@ async function settled(page, complete = () => true) {
       await mini.switchTab('/pages/index/index')
       me = await mini.switchTab('/pages/me/index'); const refreshed = await settled(me)
       check('登录后GET me刷新资料', refreshed.loggedIn && !refreshed.error)
-      await (await me.$('.secondary')).tap(); const exited = await settled(me, data => !data.loggedIn || !!data.error)
+      await (await me.$('#profile-logout')).tap(); const exited = await settled(me, data => !data.loggedIn || !!data.error)
       check('退出后返回游客状态', !exited.loggedIn && !exited.error)
     }
     await mini.screenshot({ path: path.join(root, '验收记录', `微信小程序_我的_${stamp}.png`) })

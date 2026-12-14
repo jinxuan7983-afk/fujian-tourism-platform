@@ -1,1 +1,29 @@
-.content-hero{padding:42rpx 36rpx 38rpx;background:#eaf0e2}.content-title{font-size:44rpx;line-height:1.6;margin-top:18rpx;font-weight:550;letter-spacing:2rpx}.content-title text{color:#b99f6a;margin-left:12rpx}.content-note{font-size:23rpx;color:#889b7e;margin-top:12rpx}.content-filters{display:flex;gap:14rpx;padding:26rpx 34rpx 12rpx}.filter-pill{font-size:23rpx;white-space:nowrap;padding:14rpx 24rpx;border:1rpx solid #dce5d4;border-radius:40rpx;color:#809275;background:#f7f8f2}.filter-pill.selected{background:#295c44;color:#f6f6e9;border-color:#295c44}.filter-city{font-size:25rpx;color:#547650;padding:6rpx 0}.phase-scroll{width:100%;white-space:nowrap}.phase-row{width:max-content;padding-top:8rpx;padding-bottom:24rpx}.content-cards{padding:18rpx 34rpx}.content-card{overflow:hidden;border:1rpx solid #e2e9da;border-radius:18rpx;background:#fffef9;margin-bottom:28rpx}.content-cover{height:300rpx;position:relative;background:#d6e2cb;display:flex;align-items:center;justify-content:center;color:#8b9f7f}.content-cover image{width:100%;height:100%}.content-badge{position:absolute;left:22rpx;bottom:20rpx;font-size:21rpx;color:#f7f9ee;background:#315e46d9;padding:8rpx 16rpx;border-radius:7rpx}.content-card-body{padding:26rpx}.content-card-title{font-size:31rpx;font-weight:550;line-height:1.6;overflow-wrap:anywhere}.content-summary{font-size:24rpx;color:#8c9b80;line-height:1.9;margin-top:13rpx}.content-time{font-size:20rpx;color:#a0ad96;line-height:1.8;margin-top:19rpx}.content-load{text-align:center;padding:20rpx;color:#809572;font-size:24rpx}
+.content-list-page{padding-bottom:calc(32rpx + env(safe-area-inset-bottom))}
+.content-hero{padding:30rpx 27rpx 20rpx;background:linear-gradient(135deg,#e3eddc,#f0f3e9)}
+.content-title{font-size:43rpx;color:#244b37;font-weight:650;margin-bottom:20rpx}
+.content-tabs{display:flex;gap:8rpx;padding:6rpx;background:#dbe8d9;border-radius:16rpx}
+.content-tabs button{flex:1;min-width:0;width:auto;min-height:44px;margin:0;padding:0 12rpx;border-radius:11rpx;background:transparent;color:#355a44;font-size:27rpx;line-height:44px}
+.content-tabs button.selected{background:#fffef9;color:#1f5136;font-weight:650}
+.content-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10rpx;padding:17rpx 27rpx 10rpx}
+.filter-pill,.filter-city{display:flex;align-items:center;justify-content:center;gap:7rpx;min-height:42px;width:fit-content;margin:0;padding:0 18rpx;border:1rpx solid #d5e1d1;border-radius:28rpx;color:#355a44;background:#fffef9;font-size:25rpx;white-space:nowrap;line-height:1.3}
+.filter-pill.selected{background:#1f5136;color:#fffef8;border-color:#1f5136;font-weight:650}
+.article-filters{flex-wrap:nowrap;gap:12rpx}
+.article-filters .filter-pill{flex:1 1 0;width:0;min-width:0;min-height:44px;margin:0;padding:0 8rpx}
+.city-row{justify-content:space-between}
+.filter-city{min-height:44px;border-radius:12rpx}
+.phase-scroll{width:100%;white-space:nowrap}
+.phase-row{display:inline-flex;flex-wrap:nowrap;padding-top:0}
+.phase-row .filter-pill{flex:none;width:fit-content;min-width:0;min-height:44px}
+.content-cards{padding:9rpx 27rpx 0}
+.content-card{overflow:hidden;border:1rpx solid #dce6d8;border-radius:20rpx;background:#fffef9;margin-bottom:18rpx}
+.content-cover{height:282rpx;position:relative;background:#dce7d5;display:flex;align-items:center;justify-content:center;color:#516d57;font-size:28rpx}
+.content-cover image{display:block;width:100%;height:100%}
+.content-badge{position:absolute;left:18rpx;bottom:16rpx;font-size:22rpx;color:#fffef9;background:#274f3aeb;padding:7rpx 12rpx;border-radius:7rpx}
+.content-badge.ended{background:#515d54}
+.content-card-body{padding:22rpx}
+.content-card-title{color:#244b37;font-size:32rpx;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.content-summary{font-size:26rpx;color:#4f6655;line-height:1.6;margin-top:9rpx;overflow-wrap:anywhere}
+.content-time{display:flex;flex-wrap:wrap;gap:4rpx 14rpx;font-size:24rpx;color:#536957;line-height:1.4;margin-top:12rpx}
+.content-load{width:100%;min-height:44px;background:#e9f0e5;border-radius:12rpx;color:#24513a;line-height:44px}
+.content-error{margin:8rpx 0;text-align:center;color:#773b2c;line-height:1.6;font-size:25rpx}
+.content-pagination .trace-action{margin:0 auto}

@@ -2,13 +2,20 @@ const api = require('../../utils/api')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const booking = require('../../utils/booking')
+const emptyOrder = { order: null, remaining: '', payEnabled: false, refundReason: '', refundReasonError: '' }
+
+function sameSession(expected, current = session.get()) {
+  return Boolean(expected && current && expected.profile.id === current.profile.id && expected.token === current.token)
+}
+
 Page({
-  data: { loggedIn: false, order: null, loading: true, busy: false, error: '', requestId: '', remaining: '', payEnabled: false, returnToList: false },
+  data: { ...emptyOrder, loggedIn: false, loading: true, busy: false, busyAction: '', error: '', requestId: '', returnToList: false },
   onLoad(options) {
     this._number = options.orderNo
     this._alive = true
     this._visible = false
     this._sequence = 0
+    this._visit = 0
     this.setData({ returnToList: this.hasOriginalList() })
   },
   hasOriginalList() {
@@ -17,38 +24,60 @@ Page({
     return !!this._number && previous?.route === 'pages/orders/index' && previous._openedOrder === this._number
   },
   onShow() { this._visible = true; return this.load() },
-  onHide() { this._visible = false; clearInterval(this._timer); ++this._sequence; this.setData({ order: null, remaining: '', payEnabled: false }) },
+  onHide() {
+    this._visible = false
+    this._orderSession = null
+    clearInterval(this._timer)
+    ++this._visit
+    ++this._sequence
+    this.setData(emptyOrder)
+  },
   onUnload() { this._alive = false; ++this._sequence; clearInterval(this._timer) },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   showSignedOut() {
     clearInterval(this._timer)
-    this.setData({ loggedIn: false, order: null, loading: false, error: '', requestId: '', remaining: '', payEnabled: false })
+    this._orderSession = null
+    this.setData({ ...emptyOrder, loggedIn: false, loading: false, error: '', requestId: '' })
+  },
+  showOrder(order, identity) {
+    const refundAvailable = order.allowedActions.requestRefund
+    const canKeepDraft = refundAvailable && this.data.order?.allowedActions.requestRefund &&
+      sameSession(this._orderSession, identity) && this.data.order.refundAttempt === order.refundAttempt
+    this._orderSession = identity
+    const draft = refundAvailable && order.refundStatus === 'REJECTED' ? order.refundRequestReason || '' : ''
+    this.setData(canKeepDraft ? { order } : { order, refundReason: draft, refundReasonError: '' })
   },
   login() { if (loginFlow.open('/pages/orders/detail?orderNo=' + this._number)) return this.load() },
   async load() {
     if (!this._alive || !this._visible) return
     clearInterval(this._timer)
-    const current = ++this._sequence, owner = session.get()?.profile.id, number = this._number
-    if (!/^[TH][a-f0-9]{32}$/.test(number || '')) { this.setData({ loggedIn: !!owner, loading: false, error: '订单编号不正确' }); return }
-    if (!owner) { this.showSignedOut(); return }
+    const current = ++this._sequence, identity = session.get(), number = this._number
+    if (!/^[TH][a-f0-9]{32}$/.test(number || '')) { this.setData({ loggedIn: !!identity, loading: false, error: '订单编号不正确' }); return }
+    if (!identity) { this.showSignedOut(); return }
     const isCurrent = () => this._alive && this._visible && current === this._sequence && number === this._number
-    this.setData({ loggedIn: true, loading: true, error: '', requestId: '' })
+    const staleSession = this._orderSession && !sameSession(this._orderSession, identity)
+    if (staleSession) this._orderSession = null
+    this.setData({ ...(staleSession ? emptyOrder : {}), loggedIn: true, loading: true, error: '', requestId: '' })
     try {
       const data = await api.request('/me/orders/' + number)
-      if (!isCurrent() || owner !== session.get()?.profile.id) return
+      if (!isCurrent() || !sameSession(identity)) return
       if (data?.orderNo !== number) throw new Error('订单详情与请求不一致')
       const order = booking.order(data)
-      this.setData({ order })
+      this.showOrder(order, identity)
       this._refreshedExpiry = false
       this.tick()
       this._timer = setInterval(() => this.tick(), 1000)
       return order
     } catch (error) {
-      if (isCurrent() && owner === session.get()?.profile.id) this.setData({ order: null, error: error.message, requestId: error.requestId || '' })
+      if (isCurrent() && sameSession(identity)) this.setData({ order: null, error: error.message, requestId: error.requestId || '' })
     } finally {
       if (isCurrent()) {
-        if (!session.get()) this.showSignedOut()
-        else this.setData({ loading: false })
+        const viewer = session.get()
+        if (!viewer) this.showSignedOut()
+        else if (!sameSession(identity, viewer)) {
+          this._orderSession = null
+          this.setData({ ...emptyOrder, loading: false })
+        } else this.setData({ loading: false })
       }
     }
   },
@@ -60,38 +89,76 @@ Page({
     if (pending && seconds <= 0 && !this._refreshedExpiry) { this._refreshedExpiry = true; this.refreshExpired() }
   },
   async refreshExpired() {
-    const current = this._sequence, owner = session.get()?.profile.id
-    if (!owner) { this.showSignedOut(); return }
-    const isCurrent = () => this._alive && this._visible && current === this._sequence
+    const current = this._sequence, identity = session.get(), number = this._number
+    if (!identity) { this.showSignedOut(); return }
+    if (!sameSession(this._orderSession, identity)) return
+    const isCurrent = () => this._alive && this._visible && current === this._sequence && number === this._number
     try {
-      const data = await api.request('/me/orders/' + this._number)
-      if (isCurrent() && owner === session.get()?.profile.id) this.setData({ order: booking.order(data), payEnabled: false })
+      const data = await api.request('/me/orders/' + number)
+      if (!isCurrent() || !sameSession(identity)) return
+      if (data?.orderNo !== number) throw new Error('订单详情与请求不一致')
+      this.showOrder(booking.order(data), identity)
+      this.setData({ payEnabled: false })
     } catch (error) {
       if (!isCurrent()) return
-      const viewer = session.get()?.profile.id
+      const viewer = session.get()
       if (!viewer) this.showSignedOut()
-      else if (viewer === owner) this.setData({ error: error.message, requestId: error.requestId || '' })
+      else if (sameSession(identity, viewer)) this.setData({ error: error.message, requestId: error.requestId || '' })
     }
   },
   async pay() {
-    if (this.data.busy || this._confirming || !this.data.payEnabled) return
+    if (this.data.loading || this.data.busy || this._confirming || !this.data.payEnabled) return
     await this.confirmAndAct('demo-pay', booking.actionPrompt(this.data.order, 'demo-pay'), null)
   },
   async cancel() {
-    if (this.data.busy || this._confirming || !this.data.order?.allowedActions.cancel) return
+    if (this.data.loading || this.data.busy || this._confirming || !this.data.order?.allowedActions.cancel) return
     await this.confirmAndAct('cancel', booking.actionPrompt(this.data.order, 'cancel'), { reason: '用户取消' })
   },
-  async confirmAndAct(action, prompt, data) { const owner = session.get()?.profile.id; this._confirming = true; try { if (await booking.confirm(prompt) && this._alive && this._visible && owner === session.get()?.profile.id) await this.act(action, data) } finally { this._confirming = false } },
-  async act(action, data) {
-    const owner = session.get()?.profile.id, number = this._number
-    if (!owner) return
-    const visible = () => this._alive && this._visible && number === this._number
-    const isCurrent = () => visible() && owner === session.get()?.profile.id
-    this.setData({ busy: true, error: '', requestId: '' })
+  async checkIn() {
+    if (!this._alive || !this._visible || this.data.loading || this.data.busy || this._confirming) return
+    const order = this.data.order
+    if (!sameSession(this._orderSession) || order?.orderType !== 'HOTEL' || !order.allowedActions?.checkIn) return
+    await this.confirmAndAct('check-in', booking.actionPrompt(order, 'check-in'))
+  },
+  refundReasonChanged(event) {
+    if (this.data.loading || this.data.busy || !this.data.order?.allowedActions.requestRefund || !sameSession(this._orderSession)) return
+    this.setData({ refundReason: event.detail.value, refundReasonError: '' })
+  },
+  requestRefund() {
+    if (!this._alive || !this._visible || this.data.loading || this.data.busy || this._confirming) return
+    const order = this.data.order
+    if (!sameSession(this._orderSession) || !order?.allowedActions?.requestRefund) return
+    const attempt = order.refundAttempt ?? (order.refundStatus === 'NOT_REQUESTED' ? 0 : -1)
+    if (!Number.isSafeInteger(attempt) || attempt < 0) {
+      this.setData({ refundReasonError: '请刷新订单后重新提交退款申请' })
+      return
+    }
+    const reason = this.data.refundReason.replace(/[\r\n\t]+/g, ' ').trim()
+    if (!reason || reason.length > 255 || /[\x00-\x1f\x7f-\x9f]/.test(reason)) {
+      this.setData({ refundReasonError: '请填写1至255个有效字符的退款原因' })
+      return
+    }
+    this.setData({ refundReasonError: '' })
+    return this.act('request-refund', { reason, attempt })
+  },
+  async confirmAndAct(action, prompt, data) {
+    const identity = this._orderSession, visit = this._visit
+    if (!sameSession(identity)) return
+    this._confirming = true
     try {
-      let failure
+      if (await booking.confirm(prompt) && this._alive && this._visible && visit === this._visit && sameSession(identity)) await this.act(action, data)
+    } finally { this._confirming = false }
+  },
+  async act(action, data) {
+    const identity = this._orderSession, number = this._number, visit = this._visit
+    if (!sameSession(identity)) return
+    const visible = () => this._alive && this._visible && number === this._number && visit === this._visit
+    const isCurrent = () => visible() && sameSession(identity)
+    this.setData({ busy: true, busyAction: action, error: '', requestId: '' })
+    try {
+      let failure, response
       try {
-        await api.request(`/me/orders/${number}/${action}`, { method: 'POST', data: data || undefined })
+        response = await api.request(`/me/orders/${number}/${action}`, { method: 'POST', data: data || undefined })
       } catch (error) {
         failure = error
       }
@@ -101,22 +168,38 @@ Page({
       const refresh = this.load(), current = this._sequence
       const latest = await refresh
       if (!isCurrent() || current !== this._sequence) return
+      let shown = latest
+      if (!latest && response?.orderNo === number) {
+        shown = booking.order(response)
+        this.showOrder(shown, identity)
+        this.tick()
+      }
+      let applied
+      switch (action) {
+        case 'demo-pay': applied = booking.paymentApplied(shown); break
+        case 'cancel': applied = shown?.status === 'CANCELLED'; break
+        case 'check-in': applied = booking.checkInApplied(shown); break
+        case 'request-refund':
+          applied = shown?.refundAttempt === data.attempt + 1 && shown.refundRequestReason === data.reason &&
+            ['PENDING', 'REJECTED', 'REFUNDED'].includes(shown.refundStatus)
+          break
+      }
       if (failure) {
-        const applied = action === 'demo-pay'
-          ? ['CONFIRMED', 'COMPLETED'].includes(latest?.status)
-          : action === 'cancel' && latest?.status === 'CANCELLED'
         if (!applied) {
           this.setData({ error: failure.message, requestId: failure.requestId || '' })
+          if (action === 'request-refund' && wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 200 })
           return
         }
       }
       if (wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 200 })
-    } finally { if (this._alive) this.setData({ busy: false }) }
+    } finally { if (this._alive) this.setData({ busy: false, busyAction: '' }) }
   },
   allOrders() {
     if (this.hasOriginalList()) wx.navigateBack({ delta: 1 })
     else wx.navigateTo({ url: '/pages/orders/index' })
   },
-  copyOrderNo() { wx.setClipboardData({ data: this._number }) },
+  copyOrderNo() {
+    if (this.data.order?.orderNo) wx.setClipboardData({ data: this.data.order.orderNo })
+  },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })

@@ -69,6 +69,35 @@ test('清除筛选会重置订单类型、状态及分页，并重新读取全�
   assert.deepEqual(h.calls, [['/me/orders?page=1&size=10&type=&status=']])
 })
 
+test('住宿订单可按入住和未入住筛选，切换门票时移除住宿专属条件', async () => {
+  const h = harness()
+  const changeType = type => h.page.typeChanged({ currentTarget: { dataset: { type } } })
+  const filter = label => h.page.filter({ detail: { value: h.page.data.statusOptions.indexOf(label) } })
+  await changeType('HOTEL')
+  await filter('已入住')
+  assert.match(h.calls.at(-1)[0], /type=HOTEL&status=CHECKED_IN$/)
+  await filter('未入住')
+  assert.match(h.calls.at(-1)[0], /type=HOTEL&status=NO_SHOW$/)
+  await changeType('TICKET')
+  assert.match(h.calls.at(-1)[0], /type=TICKET&status=$/)
+  assert.equal(h.page.data.statusIndex, 0)
+  assert.ok(!h.page.data.statusOptions.includes('已入住') && !h.page.data.statusOptions.includes('未入住'))
+})
+
+test('未使用状态可筛选门票及全部订单，切换住宿时清除门票专属状态', async () => {
+  const h = harness()
+  const changeType = type => h.page.typeChanged({ currentTarget: { dataset: { type } } })
+  const filter = label => h.page.filter({ detail: { value: h.page.data.statusOptions.indexOf(label) } })
+  assert.ok(h.page.data.statusOptions.includes('未使用'))
+  await changeType('TICKET')
+  await filter('未使用')
+  assert.match(h.calls.at(-1)[0], /type=TICKET&status=UNUSED$/)
+  await changeType('HOTEL')
+  assert.match(h.calls.at(-1)[0], /type=HOTEL&status=$/)
+  assert.equal(h.page.data.statusIndex, 0)
+  assert.ok(!h.page.data.statusOptions.includes('未使用'))
+})
+
 test('从详情返回保留住宿和状态筛选，原子刷新已经加载的两页', async () => {
   const h = harness()
   const rows = Array.from({ length: 13 }, (_, index) => ({ ...h.row, orderNo: 'H' + String(index + 1).padStart(32, '0'), orderType: 'HOTEL', status: 'CONFIRMED' }))
@@ -242,6 +271,31 @@ test('列表重读失败而补查确认成功时，用服务端状态修正原�
       assert.equal(h.calls.filter(([, options]) => options?.method === 'POST').length, 1)
     })
   }
+})
+
+test('住宿取消后列表刷新失败时显示服务端的退款进度和脱敏联系方式', async () => {
+  const h = harness()
+  const target = { ...h.row, orderNo: 'H' + '2'.repeat(32), orderType: 'HOTEL', status: 'CONFIRMED', contactPhoneMasked: '*******1234' }
+  h.page.setData({ type: 'HOTEL', items: [target] })
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') {
+      return {
+        ...target, status: 'CANCELLED', refundStatus: 'NOT_REQUESTED', contactPhone: '13800001234',
+        allowedActions: { demoPay: false, cancel: false, requestRefund: true }
+      }
+    }
+    throw new Error('列表读取失败')
+  })
+  await h.page.act({ currentTarget: { dataset: { number: target.orderNo, action: 'cancel' } } })
+  const [latest] = h.page.data.items
+  assert.equal(latest.status, 'CANCELLED')
+  assert.equal(latest.paymentStatusText, '已模拟支付')
+  assert.equal(latest.lodgingStatusText, '未入住')
+  assert.equal(latest.refundStatusText, '待申请退款')
+  assert.equal(latest.allowedActions.requestRefund, true)
+  assert.equal(latest.contactPhoneMasked, '*******1234')
+  assert.equal(latest.contactPhone, undefined)
+  assert.equal(h.page.data.error, '列表读取失败')
 })
 
 test('列表按编号补查期间离开、换账号或切换筛选，迟到结果不会写入操作错误', async t => {

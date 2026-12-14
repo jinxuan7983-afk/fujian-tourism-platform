@@ -53,7 +53,7 @@ class M6ContractMatrixTest {
     @MockitoSpyBean BusinessClock clock;
     static HttpServer upstream;
     static final Path DESIGN=Path.of("../../开发文档/05_接口设计文档.md");
-    static final int ENDPOINT_COUNT=107;
+    static final int ENDPOINT_COUNT=114;
     final List<Map<String,Object>> rows=new ArrayList<>();
     static final String PASSWORD="MatrixOnly_12345678";
     String prefix,adminToken,userToken,otherToken,expiredToken,revokedToken,orderNo,otherOrder;
@@ -67,6 +67,10 @@ class M6ContractMatrixTest {
 
     @DynamicPropertySource static void upstream(DynamicPropertyRegistry registry)throws Exception {
         upstream=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
+        upstream.createContext("/ws/place/v1/suggestion/",exchange->{
+            byte[] body="{\"status\":0,\"data\":[{\"title\":\"隔离地点\",\"adcode\":350102,\"city\":\"福州市\",\"address\":\"示例地址\",\"location\":{\"lat\":26.07,\"lng\":119.29}}]}".getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type","application/json");exchange.sendResponseHeaders(200,body.length);exchange.getResponseBody().write(body);exchange.close();
+        });
         upstream.createContext("/",exchange->{
             byte[] body="{\"status\":0,\"result\":{\"routes\":[{\"distance\":1200,\"duration\":18,\"polyline\":[26.07,119.29,1000,1000],\"steps\":[{\"instruction\":\"隔离上游路线\"}]}]}}".getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type","application/json");exchange.sendResponseHeaders(200,body.length);exchange.getResponseBody().write(body);exchange.close();
@@ -122,7 +126,37 @@ class M6ContractMatrixTest {
         orderNo=makeOrder(user,userToken);otherOrder=makeOrder(other,otherToken);
     }
     String session(long id){return auth.userSession(id,Map.of("id",Long.toString(id))).get("token").toString();}
-    String makeOrder(long id,String token){var identity=db.queryForMap("SELECT * FROM app_user WHERE id=?",id);identity.put("session_id",db.queryForObject("SELECT id FROM auth_session WHERE token_hash=?",Long.class,AuthService.sha(token.getBytes(StandardCharsets.UTF_8))));return orders.create(new OrderService.OrderCreate(UUID.randomUUID().toString(),"TICKET",s(ticket),day,null,null,null,1,"隔离联系人","13800001234",1200L),identity).orderNo();}
+    Map<String,Object> subject(long id,String token){var identity=db.queryForMap("SELECT * FROM app_user WHERE id=?",id);identity.put("session_id",db.queryForObject("SELECT id FROM auth_session WHERE token_hash=?",Long.class,AuthService.sha(token.getBytes(StandardCharsets.UTF_8))));return identity;}
+    String makeOrder(long id,String token){return orders.create(new OrderService.OrderCreate(UUID.randomUUID().toString(),"TICKET",s(ticket),day,null,null,null,1,"隔离联系人","13800001234",1200L),subject(id,token)).orderNo();}
+    Plan hotelAction(Endpoint endpoint){
+        String number=orders.create(new OrderService.OrderCreate(UUID.randomUUID().toString(),"HOTEL",null,null,s(room),day,day.plusDays(1),1,"隔离联系人","13800001234",2400L),subject(user,userToken)).orderNo();
+        orders.act(number,user,null,"DEMO_PAY",null);
+        String action=switch(endpoint.id()){
+            case "A63"->{doReturn(day.atTime(15,0)).when(clock).now();yield "check-in";}
+            case "A64","A66"->{
+                orders.act(number,user,null,"CANCEL","隔离取消");
+                orders.requestRefund(number,user,"隔离退款申请",0);
+                yield endpoint.id().equals("A64")?"refund":"reject-refund";
+            }
+            case "A65"->{doReturn(day.plusDays(1).atTime(12,0)).when(clock).now();yield "no-show";}
+            default->throw new IllegalArgumentException(endpoint.id());
+        };
+        var body=m("reason","隔离酒店处理");
+        if(Set.of("A64","A66").contains(endpoint.id()))body.put("attempt",1);
+        return plan(endpoint.method(),"/admin/orders/"+number+"/"+action,body,200,"order");
+    }
+    Plan hotelRefundRequest(Endpoint endpoint){
+        String number=orders.create(new OrderService.OrderCreate(UUID.randomUUID().toString(),"HOTEL",null,null,s(room),day,day.plusDays(1),1,"隔离联系人","13800001234",2400L),subject(user,userToken)).orderNo();
+        orders.act(number,user,null,"DEMO_PAY",null);
+        orders.act(number,user,null,"CANCEL","隔离取消");
+        return plan(endpoint.method(),"/me/orders/"+number+"/request-refund",m("reason","隔离申请","attempt",0),200,"order");
+    }
+    Plan guestCheckIn(Endpoint endpoint){
+        String number=orders.create(new OrderService.OrderCreate(UUID.randomUUID().toString(),"HOTEL",null,null,s(room),day,day.plusDays(1),1,"隔离联系人","13800001234",2400L),subject(user,userToken)).orderNo();
+        orders.act(number,user,null,"DEMO_PAY",null);
+        doReturn(day.atTime(15,0)).when(clock).now();
+        return plan(endpoint.method(),"/me/orders/"+number+"/check-in",null,200,"order");
+    }
     String s(long id){return Long.toString(id);}
     Map<String,Object> m(Object... pairs){var out=new LinkedHashMap<String,Object>();for(int i=0;i<pairs.length;i+=2)out.put(pairs[i].toString(),pairs[i+1]);return out;}
     Plan plan(String method,String path,Object body,int status,String shape){if(status==201 && body instanceof Map<?,?> values){var copy=m();values.forEach((k,v)->copy.put(k.toString(),v));copy.remove("version");body=copy;}return new Plan(method,"/api/v1"+path,body,status,shape);}
@@ -152,6 +186,10 @@ class M6ContractMatrixTest {
         case "U33"->plan(method,"/notes/"+published+"/like",m("liked",true),200,"like");case "U34"->plan(method,"/notes/"+published+"/comments",null,200,"page");case "U35"->plan(method,"/notes/"+published+"/comments",m("content","隔离评论"),201,"id");case "U36"->plan(method,"/me/comments",null,200,"page");case "U37"->plan(method,"/me/comments/"+comment+"?version=1",null,200,"ack");
         case "U38"->plan(method,"/me/favorites/"+spot,m("favorite",true),200,"favorite");case "U39"->plan(method,"/me/favorites",null,200,"page");case "U40"->plan(method,"/recommendations",null,200,"array");case "U41"->plan(method,"/behaviors",m("eventId",UUID.randomUUID().toString(),"eventType","VIEW","targetType","SPOT","targetId",s(spot),"visitorKey",UUID.randomUUID().toString()),200,"behavior");
         case "U42"->plan(method,"/hotels/next-stay?checkIn="+day.minusDays(1)+"&checkOut="+day+"&quantity=1&scenicId="+spot,null,200,"nextStay");
+        case "U43"->plan(method,"/map/places?keyword="+prefix+"&city=福州",null,200,"places");
+        case "U44"->hotelRefundRequest(e);
+        case "U45"->guestCheckIn(e);
+        case "A63","A64","A65","A66"->hotelAction(e);
         case "C01"->plan(method,"/assets",null,201,"id");case "C02"->plan(method,"/assets/"+privateImage+"/access",null,200,"access");case "C03"->plan(method,media.link(privateImage,"PRIVATE_USER",user,0).substring(7),null,200,"media");
         case "A01"->plan(method,"/admin/auth/login",m("username",prefix,"password",PASSWORD),200,"session");case "A02"->plan(method,"/admin/me",null,200,"profile");case "A03"->plan(method,"/admin/auth/logout",null,200,"ack");case "A04"->plan(method,"/admin/me/password",m("oldPassword",PASSWORD,"newPassword","MatrixChanged_1234"),200,"ack");
         case "A05","A08","A11","A19","A24","A29","A34","A38","A41","A46","A51","A55","A62"->plan(method,e.path().substring(7),null,200,"page");
@@ -193,21 +231,22 @@ class M6ContractMatrixTest {
         if(id.equals("C01"))return new Plan(p.method(),p.path(),"MISSING_FILE",400,p.shape());
         if(id.equals("C03"))return new Plan("GET",base,null,400,"id");
         if(p.method().equals("DELETE"))return new Plan(p.method(),base+"?version=no",null,400,p.shape());
-        if(!p.method().equals("GET") && !id.equals("U23"))return new Plan(p.method(),base,m("unknownField",true),400,p.shape());
-        if(Set.of("U18","A22","A32","U19","U13","U42","A58","A59","A60").contains(id))return new Plan(p.method(),base,null,400,p.shape());
+        if(!p.method().equals("GET") && !Set.of("U23","U45").contains(id))return new Plan(p.method(),base,m("unknownField",true),400,p.shape());
+        if(Set.of("U18","A22","A32","U19","U13","U42","U43","A58","A59","A60").contains(id))return new Plan(p.method(),base,null,400,p.shape());
         if(id.equals("U12"))return new Plan("GET",base+"?south=26",null,400,p.shape());
         if(id.equals("U40"))return new Plan("GET",base+"?limit=21",null,400,p.shape());
         if(id.equals("A61"))return new Plan("GET",base+"?days=91",null,400,p.shape());
         if(e.path().contains("{"))return new Plan(p.method(),base.replaceFirst("/(?:[0-9]+|[TH][0-9a-f]{32})(?=/|$)","/!"),p.body(),400,p.shape());
         return new Plan("GET",base+"?page=0",null,400,p.shape());
     }
-    String role(Endpoint e){if(e.id().equals("A01")||e.id().equals("U01"))return "LOGIN";if(e.id().startsWith("A"))return "ADMIN";if(e.id().equals("C02"))return "FILE_ACCESS";if(e.id().equals("C03"))return "SIGNED";if(e.id().equals("C01"))return "BOTH";return Set.of("U02","U03","U04","U20","U21","U22","U23","U24","U27","U28","U29","U30","U31","U32","U33","U35","U36","U37","U38","U39").contains(e.id())?"USER":"PUBLIC";}
+    String role(Endpoint e){if(e.id().equals("A01")||e.id().equals("U01"))return "LOGIN";if(e.id().startsWith("A"))return "ADMIN";if(e.id().equals("C02"))return "FILE_ACCESS";if(e.id().equals("C03"))return "SIGNED";if(e.id().equals("C01"))return "BOTH";return Set.of("U02","U03","U04","U20","U21","U22","U23","U24","U27","U28","U29","U30","U31","U32","U33","U35","U36","U37","U38","U39","U44","U45").contains(e.id())?"USER":"PUBLIC";}
     void assertShape(Endpoint e,Plan p,JsonNode data){switch(p.shape()){
         case "page"->{assertTrue(data.path("items").isArray());assertTrue(data.path("total").isIntegralNumber());assertTrue(data.path("page").isInt());assertTrue(data.path("size").isInt());for(var item:data.path("items"))if(item.has("id"))assertTrue(item.path("id").isTextual());}
         case "array"->assertTrue(data.isArray());case "id","profile"->{assertTrue(data.path("id").isTextual());assertFalse(data.has("passwordHash"));assertFalse(data.has("openid"));}
         case "session"->{assertTrue(data.path("token").isTextual());assertTrue(data.path("profile").path("id").isTextual());assertTrue(data.path("expiresAt").isTextual());}
         case "ack"->assertTrue(data.path("acknowledged").asBoolean());case "order"->{assertTrue(data.path("orderNo").isTextual());assertEquals("DEMO",data.path("paymentMode").asText());assertTrue(data.path("amountCents").isIntegralNumber());assertTrue(data.path("inventoryLines").isArray());}
         case "map"->{assertTrue(data.path("items").isArray());assertTrue(data.path("truncated").isBoolean());}
+        case "places"->{assertEquals("隔离地点",data.path("items").get(0).path("name").asText());assertEquals(26.07,data.path("items").get(0).path("latitude").asDouble());}
         case "route"->{assertEquals(1200,data.path("distanceMeters").asInt());assertEquals(1080,data.path("durationSeconds").asInt());assertTrue(data.path("points").isArray());}
         case "availability"->{assertTrue(data.path("bookable").asBoolean());assertEquals(2400,data.path("amountCents").asInt());}
         case "nextStay"->{
@@ -226,6 +265,11 @@ class M6ContractMatrixTest {
     }
         String id=e.id();if(id.equals("U02")||id.equals("U03"))assertEquals(s(user),data.path("id").asText());
         if(Set.of("U21","U27","U36","U39").contains(id)){String serialized=data.toString();assertFalse(serialized.contains(otherOrder));assertFalse(serialized.contains(prefix+"other"));if(id.equals("U39"))assertFalse(serialized.contains("\"id\":\""+hiddenSpot+"\""));}
+        if(Set.of("A63","U45").contains(id)){assertEquals("CHECKED_IN",data.path("status").asText());assertTrue(data.path("checkedInAt").isTextual());}
+        if(id.equals("U44")){assertEquals("CANCELLED",data.path("status").asText());assertEquals("PENDING",data.path("refundStatus").asText());assertTrue(data.path("refundRequestedAt").isTextual());}
+        if(id.equals("A64")){assertEquals("CANCELLED",data.path("status").asText());assertEquals("REFUNDED",data.path("refundStatus").asText());assertEquals(2400,data.path("refundedAmountCents").asInt());}
+        if(id.equals("A65")){assertEquals("NO_SHOW",data.path("status").asText());assertTrue(data.path("noShowAt").isTextual());}
+        if(id.equals("A66")){assertEquals("CANCELLED",data.path("status").asText());assertEquals("REJECTED",data.path("refundStatus").asText());assertEquals("隔离酒店处理",data.path("refundRejectionReason").asText());}
         if(p.status()==200 && p.shape().equals("id") && e.path().contains("{")){var match=Pattern.compile("/(\\d+)(?=/|$)").matcher(p.path().split("\\?")[0]);assertTrue(match.find());assertEquals(match.group(1),data.path("id").asText());}
         String status=switch(id){case "U20"->"PENDING_PAYMENT";case "U23"->"CONFIRMED";case "U24","A36"->"CANCELLED";case "A37"->"COMPLETED";case "U28","U30","A13","A26","A43","A48"->"DRAFT";case "U31","U35"->"PENDING";case "A15","A28","A45","A50","A54","A57"->"HIDDEN";case "A53","A56"->"PUBLISHED";default->null;};if(status!=null)assertEquals(status,data.path("status").asText());
     }
@@ -268,7 +312,7 @@ class M6ContractMatrixTest {
             record("validation","离店日期等于入住日期时拒绝",()->request(
                 new Plan(p.method(),p.path().replace("checkOut="+day,"checkOut="+day.minusDays(1)),null,400,p.shape()),token,400,"INVALID_ARGUMENT"));
         }
-        if(Set.of("U22","U23","U24","U29","U30","U31","U32","U37").contains(e.id()) || e.id().equals("C02"))record("ownership","另一有效用户访问本人对象仍为404",()->request(p,otherToken,404,"NOT_FOUND"));
+        if(Set.of("U22","U23","U24","U29","U30","U31","U32","U37","U44","U45").contains(e.id()) || e.id().equals("C02"))record("ownership","另一有效用户访问本人对象仍为404",()->request(p,otherToken,404,"NOT_FOUND"));
         else if(Set.of("U02","U03").contains(e.id()))record("ownership","身份从会话派生，另一用户只读取或修改自己",()->assertEquals(s(other),request(p,otherToken,200,"OK").path("id").asText()));
         else if(Set.of("U20","U28","U35").contains(e.id()))record("ownership","拒绝请求体伪造userId",()->{var body=m();((Map<?,?>)p.body()).forEach((k,v)->body.put(k.toString(),v));body.put("userId",s(other));request(new Plan(p.method(),p.path(),body,p.status(),p.shape()),token,400,"INVALID_ARGUMENT");});
         else if(Set.of("U21","U27","U36","U39").contains(e.id()))record("ownership","额外userId查询参数不扩大本人列表",()->{var data=request(new Plan(p.method(),p.path()+"?userId="+other,p.body(),200,p.shape()),token,200,"OK");assertShape(e,p,data);});
@@ -310,7 +354,7 @@ class M6ContractMatrixTest {
             String table=switch(e.id()){case "U09"->"article";case "U11"->"activity";case "U16","U19"->"hotel";default->"scenic_spot";};long target=switch(e.id()){case "U09"->article;case "U11"->activity;case "U16","U19"->hotel;default->spot;};
             db.update("UPDATE "+table+" SET status='HIDDEN' WHERE id=?",target);try{request(p,null,404,"NOT_FOUND");}finally{db.update("UPDATE "+table+" SET status='PUBLISHED' WHERE id=?",target);}
         });
-        if(e.id().equals("A37")){orders.act(orderNo,user,null,"DEMO_PAY",null);doReturn(now.plusDays(3)).when(clock).now();}
+        if(e.id().equals("A37")){orders.act(orderNo,user,null,"DEMO_PAY",null);doReturn(day.atTime(10,0)).when(clock).now();}
         record("normal","正确主体请求、真实业务效果、DTO与响应包装",()->{var data=request(p,token,p.status(),"OK");assertShape(e,p,data);
             if(Set.of("U04","A03").contains(e.id()))request(p,token,200,"OK");
             if(e.id().equals("A04")){request(plan("GET","/admin/me",null,401,"profile"),adminToken,401,"UNAUTHENTICATED");assertNotNull(auth.login(prefix,"MatrixChanged_1234").get("token"));}

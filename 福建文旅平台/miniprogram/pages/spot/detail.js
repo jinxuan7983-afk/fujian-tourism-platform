@@ -21,8 +21,12 @@ Page({
     wx.pageScrollTo({ selector: '#spot-tickets', duration: 250 })
     if (this.data.ticketStatus === 'error') this.loadTickets()
   },
-  data: { spot: null, description: '', photoCredit: null, photoCreditOpen: false, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false, favoriteStatus: 'ready', favoriteNotice: '', returnLabel: '浏览首页', searchReturnLabel: '' },
+  data: { lanDebug: false, spot: null, description: '', photoCredit: null, photoCreditOpen: false, loading: true, error: '', unavailable: false, requestId: '', coverFailed: false, tickets: [], ticketStatus: 'loading', ticketError: '', favoriteBusy: false, favoriteStatus: 'ready', favoriteNotice: '', returnLabel: '浏览首页', searchReturnLabel: '' },
   onLoad(options) {
+    if (getApp()?.globalData?.deploymentMode === 'lan') {
+      this.setData({ lanDebug: true })
+      wx.hideShareMenu?.()
+    }
     const pages = getCurrentPages()
     const previous = pages[pages.length - 2]
     if (previous?.route === 'pages/index/index') {
@@ -38,7 +42,7 @@ Page({
       this.setData({ returnLabel: '返回上一页' })
     }
     this._id = options.id
-    this._eventId = behavior.uuid()
+    if (!this.data.lanDebug) this._eventId = behavior.uuid()
     this._detailSequence = 0
     this._ticketSequence = 0
     this._favoriteSequence = 0
@@ -48,6 +52,7 @@ Page({
   onShow() {
     const returning = !this._visible
     this._visible = true
+    if (this.data.lanDebug) return
     const token = this.syncFavoriteViewer()
     if (this._favoriteLoginPending && token) this._resumeFavorite = true
     this._favoriteLoginPending = false
@@ -66,18 +71,19 @@ Page({
     const current = ++this._detailSequence
     ++this._ticketSequence
     ++this._favoriteSequence
-    const token = this.syncFavoriteViewer(), writing = this._favoriteWrite
+    const token = this.data.lanDebug ? null : this.syncFavoriteViewer(), writing = this._favoriteWrite
     this.setData({ loading: true, error: '', requestId: '', unavailable: false, tickets: [], ticketStatus: 'loading', ticketError: '' })
     try {
       const item = api.spot(await api.request(`/spots/${this._id}`))
       if (current !== this._detailSequence) return
-      const viewer = this.syncFavoriteViewer()
-      const favoriteFresh = viewer === token && !writing && typeof item.favorite === 'boolean'
+      const viewer = this.data.lanDebug ? null : this.syncFavoriteViewer()
+      const favoriteFresh = !this.data.lanDebug && viewer === token && !writing && typeof item.favorite === 'boolean'
       item.favorite = favoriteFresh ? Boolean(viewer && item.favorite) : Boolean(this.data.spot?.favorite)
       this.setData({ spot: item, ...splitPhotoCredit(item.description), loading: false, coverFailed: false })
       if (favoriteFresh) this.applyFavorite(item.favorite)
       else if (viewer) this.refreshFavorite()
       wx.setNavigationBarTitle({ title: item.name })
+      if (this.data.lanDebug) return
       behavior.recordPage(this, 'SPOT', this._id)
       await this.loadTickets()
     } catch (error) {
@@ -98,8 +104,17 @@ Page({
     }
   },
   book(event) { wx.navigateTo({ url: `/pages/booking/index?scenicId=${this._id}&ticketProductId=${event.currentTarget.dataset.id}` }) },
-  preview(event) { const urls = [this.data.spot.coverUrl].concat(this.data.spot.galleryUrls); wx.previewImage({ current: event.currentTarget.dataset.url, urls }) },
-  copyAddress() { wx.setClipboardData({ data: this.data.spot.address }) },
+  preview(event) {
+    const { spot, coverFailed } = this.data
+    if (!spot) return
+    const current = event.currentTarget.dataset.url
+    const urls = [...new Set([coverFailed ? '' : spot.coverUrl, ...(spot.galleryUrls || [])].filter(Boolean))]
+    if (urls.includes(current)) wx.previewImage({ current, urls })
+  },
+  copyAddress() {
+    const data = this.data.spot?.address?.trim()
+    if (data) wx.setClipboardData({ data, fail: () => wx.showToast({ title: '复制失败，请重试', icon: 'none' }) })
+  },
   openRoute() {
     const globalData = getApp()?.globalData
     if (globalData) {
@@ -194,6 +209,7 @@ Page({
   coverError() { this.setData({ coverFailed: true }) },
   goBack() {
     if (getCurrentPages().length > 1) wx.navigateBack({ delta: 1 })
+    else if (this.data.lanDebug) wx.reLaunch({ url: '/pages/index/index' })
     else wx.switchTab({ url: '/pages/index/index' })
   },
   onShareAppMessage() { return { title: this.data.spot ? `${this.data.spot.name} · 山海闽行` : '山海闽行', path: `/pages/spot/detail?id=${this._id}` } }

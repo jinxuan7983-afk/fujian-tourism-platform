@@ -1,1 +1,1 @@
-@import "../../styles/community.wxss";
+@import "./layout.wxss";

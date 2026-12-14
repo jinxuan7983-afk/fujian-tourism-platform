@@ -95,9 +95,185 @@ class M3HotelTest {
         assertEquals("UNAVAILABLE",call("GET",base+"&hotelId="+otherHotel+"&roomTypeId="+room,null,null,200).path("data").path("status").asText());
         assertEquals("INVALID_ARGUMENT",call("GET",base+"&hotelId="+hotel,null,null,400).path("code").asText());
     }
-    @Test void tc27CreateDeadlineAndHoldClipAtCheckInFourteen(){LocalDate today=now.toLocalDate();hotels.writeCalendar(room,new TicketService.CalendarWrite(List.of(day(today,1000,20,null))),admin);doReturn(today.atTime(13,59,59)).when(clock).now();String no=orders.create(input(UUID.randomUUID().toString(),today,today.plusDays(1),1,1000),user).orderNo();assertEquals(Api.date(today.atTime(14,0)),orders.detail(no,AuthService.id(user)).get("expiresAt"));doReturn(today.atTime(14,0)).when(clock).now();code("DEADLINE_PASSED",()->orders.create(input(UUID.randomUUID().toString(),today,today.plusDays(1),1,1000),user));code("ORDER_EXPIRED",()->orders.act(no,AuthService.id(user),null,"DEMO_PAY",null));state(no,"EXPIRED");assertEquals(0,count("SELECT held_count FROM room_inventory WHERE room_type_id=? AND stay_date=?",room,today));assertEquals(false,hotels.availability(room,today,today.plusDays(1),1).get("bookable"));}
-    @Test void tc27ConfirmedCancellationBeforeAtAndAfterDeadline(){for(int mode=0;mode<3;mode++){doReturn(now).when(clock).now();String no=create();orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);var deadline=date.atTime(14,0);doReturn(mode==0?deadline.minusNanos(1):mode==1?deadline:deadline.plusSeconds(1)).when(clock).now();if(mode==0){orders.act(no,AuthService.id(user),null,"CANCEL",null);orders.act(no,AuthService.id(user),null,"CANCEL",null);state(no,"CANCELLED");}else{code("DEADLINE_PASSED",()->orders.act(no,AuthService.id(user),null,"CANCEL",null));state(no,"CONFIRMED");}}stock(0,4);}
-    @Test void completeOnlyAtCheckoutNoonKeepsAllSoldAndAuditsOnce(){String no=create();orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);doReturn(date.plusDays(3).atTime(12,0).minusNanos(1)).when(clock).now();code("DEADLINE_PASSED",()->orders.act(no,null,admin,"COMPLETE","演示离店核验"));doReturn(date.plusDays(3).atTime(12,0)).when(clock).now();orders.act(no,null,admin,"COMPLETE","演示离店核验");orders.act(no,null,admin,"COMPLETE","重放");state(no,"COMPLETED");stock(0,2);assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE admin_id=? AND action='ORDER_COMPLETE'",admin));}
+    @Test void tc27LateCheckInDateOrdersHoldForFifteenMinutesButStopAtMidnight()throws Exception {
+        LocalDate today=now.toLocalDate(),tomorrow=today.plusDays(1);
+        hotels.writeCalendar(room,new TicketService.CalendarWrite(List.of(day(today,1000,20,null))),admin);
+        var evening=today.atTime(20,30);
+        doReturn(evening).when(clock).now();
+        assertEquals(true,hotels.availability(room,today,tomorrow,1).get("bookable"));
+        var first=call("POST","/orders",input(UUID.randomUUID().toString(),today,tomorrow,1,1000),tokens.get(0),201).path("data");
+        assertEquals(Api.date(evening.plusMinutes(15)),first.path("expiresAt").asText());
+        call("POST","/me/orders/"+first.path("orderNo").asText()+"/cancel",Map.of(),tokens.get(0),200);
+        doReturn(today.atTime(23,55)).when(clock).now();
+        var beforeMidnight=call("POST","/orders",input(UUID.randomUUID().toString(),today,tomorrow,1,1000),tokens.get(0),201).path("data");
+        var expires=call("POST","/orders",input(UUID.randomUUID().toString(),today,tomorrow,1,1000),tokens.get(0),201).path("data");
+        assertEquals(Api.date(tomorrow.atStartOfDay()),expires.path("expiresAt").asText());
+        assertEquals(Api.date(tomorrow.atStartOfDay()),expires.path("cancelDeadline").asText());
+        String paidNo=beforeMidnight.path("orderNo").asText(),expiredNo=expires.path("orderNo").asText();
+        doReturn(tomorrow.atStartOfDay().minusSeconds(1)).when(clock).now();
+        assertEquals("CONFIRMED",call("POST","/me/orders/"+paidNo+"/demo-pay",null,tokens.get(0),200).path("data").path("status").asText());
+        doReturn(tomorrow.atStartOfDay()).when(clock).now();
+        call("POST","/orders",input(UUID.randomUUID().toString(),today,tomorrow,1,1000),tokens.get(0),400);
+        assertEquals("ORDER_EXPIRED",call("POST","/me/orders/"+expiredNo+"/demo-pay",null,tokens.get(0),409).path("code").asText());
+        state(expiredNo,"EXPIRED");
+        assertEquals(0,count("SELECT held_count FROM room_inventory WHERE room_type_id=? AND stay_date=?",room,today));
+        assertEquals(1,count("SELECT sold_count FROM room_inventory WHERE room_type_id=? AND stay_date=?",room,today));
+    }
+    @Test void tc27ConfirmedCancellationBeforeAtAndAfterMidnight(){for(int mode=0;mode<3;mode++){doReturn(now).when(clock).now();String no=create();orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);var deadline=date.plusDays(1).atStartOfDay();doReturn(mode==0?deadline.minusNanos(1):mode==1?deadline:deadline.plusSeconds(1)).when(clock).now();if(mode==0){orders.act(no,AuthService.id(user),null,"CANCEL",null);orders.act(no,AuthService.id(user),null,"CANCEL",null);state(no,"CANCELLED");}else{code("DEADLINE_PASSED",()->orders.act(no,AuthService.id(user),null,"CANCEL",null));state(no,"CONFIRMED");}}stock(0,4);}
+    @Test void hotelHttpCheckInAndFinishRequireAdminAndCorrectDates()throws Exception {
+        String no=create(),adminPath="/admin/orders/"+no,userPath="/me/orders/"+no;
+        var checkIn=Map.of("reason","演示入住登记");
+        var finish=Map.of("reason","演示离店核验");
+        call("POST",adminPath+"/check-in",checkIn,null,401);
+        call("POST",adminPath+"/check-in",checkIn,tokens.get(0),403);
+        call("POST",adminPath+"/check-in",checkIn,adminToken,409);
+        call("POST",userPath+"/demo-pay",null,tokens.get(0),200);
+        stock(0,2);
+        assertEquals("DEADLINE_PASSED",call("POST",adminPath+"/check-in",checkIn,adminToken,409).path("code").asText());
+        doReturn(date.atStartOfDay()).when(clock).now();
+        call("POST",adminPath+"/check-in",Map.of("reason","  "),adminToken,400);
+        var checkedIn=call("POST",adminPath+"/check-in",checkIn,adminToken,200).path("data");
+        assertEquals("CHECKED_IN",checkedIn.path("status").asText());
+        assertEquals(Api.date(date.atStartOfDay()),checkedIn.path("checkedInAt").asText());
+        assertFalse(checkedIn.path("allowedActions").path("cancel").asBoolean());
+        assertEquals("CHECKED_IN",call("POST",userPath+"/demo-pay",null,tokens.get(0),200).path("data").path("status").asText());
+        call("POST",adminPath+"/check-in",checkIn,adminToken,200);
+        assertEquals(no,call("GET","/me/orders?type=HOTEL&status=CHECKED_IN",null,tokens.get(0),200)
+            .path("data").path("items").get(0).path("orderNo").asText());
+        assertEquals("DEADLINE_PASSED",call("POST",adminPath+"/complete",finish,adminToken,409).path("code").asText());
+        doReturn(date.plusDays(3).atTime(12,0)).when(clock).now();
+        var completed=call("POST",adminPath+"/complete",finish,adminToken,200).path("data");
+        assertEquals("COMPLETED",completed.path("status").asText());
+        assertEquals("NONE",completed.path("refundStatus").asText());
+        assertEquals(checkedIn.path("checkedInAt"),completed.path("checkedInAt"));
+        call("POST",adminPath+"/complete",finish,adminToken,200);
+        assertEquals(List.of("CREATE","DEMO_PAY","CHECK_IN","COMPLETE"),orderActions(no));
+        stock(0,2);
+    }
+
+    @Test void hotelRefundRejectsStaleReviewsAndAllowsOwnerToResubmit()throws Exception {
+        String no=create(),adminPath="/admin/orders/"+no,userPath="/me/orders/"+no;
+        String owner=tokens.get(0);
+        var firstReview=Map.of("reason","请补充行程变化说明","attempt",1);
+        var application=Map.of("reason","行程调整，申请演示退款","attempt",0);
+        call("POST",adminPath+"/refund",firstReview,adminToken,409);
+        call("POST",userPath+"/request-refund",application,owner,409);
+        call("POST",userPath+"/demo-pay",null,owner,200);
+        var cancelled=call("POST",adminPath+"/cancel",Map.of("reason","演示后台取消"),adminToken,200).path("data");
+        assertEquals("CANCELLED",cancelled.path("status").asText());
+        assertEquals("NOT_REQUESTED",cancelled.path("refundStatus").asText());
+        assertFalse(cancelled.path("allowedActions").path("refund").asBoolean());
+        assertFalse(cancelled.path("allowedActions").path("rejectRefund").asBoolean());
+        assertEquals(0,refundQueueCount(no,"PENDING"));
+        stock(0,0);
+        addUser();
+        call("POST",userPath+"/request-refund",application,null,401);
+        call("POST",userPath+"/request-refund",application,adminToken,403);
+        call("POST",userPath+"/request-refund",application,tokens.get(1),404);
+        call("POST",userPath+"/request-refund",Map.of("reason","   ","attempt",0),owner,400);
+        assertTrue(call("GET",userPath,null,owner,200).path("data").path("allowedActions").path("requestRefund").asBoolean());
+        var applied=call("POST",userPath+"/request-refund",application,owner,200).path("data");
+        assertEquals("PENDING",applied.path("refundStatus").asText());
+        assertEquals(1,applied.path("refundAttempt").asInt());
+        assertEquals(Api.date(now),applied.path("refundRequestedAt").asText());
+        assertFalse(applied.path("allowedActions").path("requestRefund").asBoolean());
+        call("POST",userPath+"/request-refund",application,owner,200);
+        var adminOrder=call("GET",adminPath,null,adminToken,200).path("data");
+        assertTrue(adminOrder.path("allowedActions").path("refund").asBoolean());
+        assertTrue(adminOrder.path("allowedActions").path("rejectRefund").asBoolean());
+        assertEquals(application.get("reason"),adminOrder.path("refundRequestReason").asText());
+        assertEquals(1,refundQueueCount(no,"PENDING"));
+        call("POST",adminPath+"/reject-refund",firstReview,owner,403);
+        call("POST",adminPath+"/reject-refund",Map.of("reason","   ","attempt",1),adminToken,400);
+        call("POST",adminPath+"/reject-refund",firstReview,adminToken,200);
+        call("POST",adminPath+"/reject-refund",firstReview,adminToken,200);
+        var rejected=call("GET",userPath,null,owner,200).path("data");
+        assertEquals("REJECTED",rejected.path("refundStatus").asText());
+        assertEquals(firstReview.get("reason"),rejected.path("refundRejectionReason").asText());
+        assertTrue(rejected.path("allowedActions").path("requestRefund").asBoolean());
+        assertEquals(1,refundQueueCount(no,"REJECTED"));
+        assertEquals(0,refundQueueCount(no,"PENDING"));
+        call("POST",userPath+"/request-refund",application,owner,200);
+        assertEquals("REJECTED",call("GET",userPath,null,owner,200).path("data").path("refundStatus").asText());
+        var second=Map.of("reason","已补充行程改期说明","attempt",1);
+        assertEquals(2,call("POST",userPath+"/request-refund",second,owner,200).path("data").path("refundAttempt").asInt());
+        assertEquals("VERSION_CONFLICT",call("POST",adminPath+"/refund",firstReview,adminToken,409).path("code").asText());
+        stock(0,0);
+        var approval=Map.of("reason","核对补充说明后同意","attempt",2);
+        var refunded=call("POST",adminPath+"/refund",approval,adminToken,200).path("data");
+        call("POST",adminPath+"/refund",approval,adminToken,200);
+        assertEquals("CANCELLED",refunded.path("status").asText());
+        assertEquals("REFUNDED",refunded.path("refundStatus").asText());
+        assertEquals(Api.date(now),refunded.path("refundedAt").asText());
+        var userView=call("GET",userPath,null,owner,200).path("data");
+        assertEquals(refunded.path("refundStatus"),userView.path("refundStatus"));
+        assertEquals(0,refundQueueCount(no,"PENDING"));
+        assertEquals(12000,userView.path("refundedAmountCents").asInt());
+        assertEquals(List.of("CREATE","DEMO_PAY","CANCEL","REFUND_REQUEST","REFUND_REJECT","REFUND_REQUEST","DEMO_REFUND"),orderActions(no));
+        assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE admin_id=? AND action='ORDER_DEMO_REFUND'",admin));
+        stock(0,0);
+        String unpaid=create();
+        var unpaidCancellation=call("POST","/me/orders/"+unpaid+"/cancel",Map.of(),owner,200).path("data");
+        assertEquals("NONE",unpaidCancellation.path("refundStatus").asText());
+        call("POST","/me/orders/"+unpaid+"/request-refund",application,owner,409);
+        stock(0,0);
+    }
+
+    private int refundQueueCount(String orderNo,String status)throws Exception {
+        return call("GET","/admin/orders?orderNo="+orderNo+"&refundStatus="+status,null,adminToken,200).path("data").path("total").asInt();
+    }
+
+    @Test void onlyHotelOrderOwnerCanConfirmPaidCheckInDuringTheStay()throws Exception {
+        String no=create(),path="/me/orders/"+no;
+        String guest=tokens.get(0);
+        String other=addUser().get("id").toString();
+        call("POST",path+"/check-in",null,null,401);
+        call("POST",path+"/check-in",null,adminToken,403);
+        call("POST",path+"/check-in",null,tokens.get(1),404);
+        call("POST",path+"/check-in",null,guest,409);
+        call("POST",path+"/demo-pay",null,guest,200);
+        assertEquals("DEADLINE_PASSED",call("POST",path+"/check-in",null,guest,409).path("code").asText());
+        assertFalse(call("GET",path,null,guest,200).path("data").path("allowedActions").path("checkIn").asBoolean());
+        doReturn(date.atStartOfDay()).when(clock).now();
+        assertTrue(call("GET",path,null,guest,200).path("data").path("allowedActions").path("checkIn").asBoolean());
+        var confirmed=call("POST",path+"/check-in",null,guest,200).path("data");
+        assertEquals("CHECKED_IN",confirmed.path("status").asText());
+        assertEquals(Api.date(date.atStartOfDay()),confirmed.path("checkedInAt").asText());
+        assertFalse(confirmed.path("allowedActions").path("checkIn").asBoolean());
+        call("POST",path+"/cancel",Map.of(),guest,409);
+        call("POST",path+"/check-in",null,guest,200);
+        call("POST","/admin/orders/"+no+"/check-in",Map.of("reason","重复核对入住"),adminToken,200);
+        assertEquals(List.of("CREATE","DEMO_PAY","CHECK_IN"),orderActions(no));
+        var event=call("GET","/admin/orders/"+no,null,adminToken,200).path("data").path("events").get(2);
+        assertEquals("USER",event.path("actorType").asText());
+        assertEquals(Long.toString(AuthService.id(user)),event.path("actorId").asText());
+        assertNotEquals(other,event.path("actorId").asText());
+        stock(0,2);
+    }
+
+    @Test void afterCheckoutConfirmedHotelCanCloseAsNoShowWithoutLosingPayment()throws Exception {
+        String no=create(),path="/admin/orders/"+no;
+        var reason=Map.of("reason","演示未入住核验");
+        orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);
+        doReturn(date.plusDays(3).atStartOfDay()).when(clock).now();
+        assertEquals("DEADLINE_PASSED",call("POST",path+"/check-in",reason,adminToken,409).path("code").asText());
+        assertEquals("DEADLINE_PASSED",call("POST",path+"/no-show",reason,adminToken,409).path("code").asText());
+        doReturn(date.plusDays(3).atTime(12,0)).when(clock).now();
+        call("POST",path+"/complete",reason,adminToken,409);
+        var closed=call("POST",path+"/no-show",reason,adminToken,200).path("data");
+        assertEquals("NO_SHOW",closed.path("status").asText());
+        assertEquals("NONE",closed.path("refundStatus").asText());
+        assertFalse(closed.path("checkedInAt").isTextual());
+        call("POST",path+"/no-show",reason,adminToken,200);
+        assertEquals(List.of("CREATE","DEMO_PAY","NO_SHOW"),orderActions(no));
+        assertEquals(no,call("GET","/admin/orders?type=HOTEL&status=NO_SHOW",null,adminToken,200)
+            .path("data").path("items").get(0).path("orderNo").asText());
+        stock(0,2);
+    }
+
+    private List<String> orderActions(String number) {
+        return db.queryForList("SELECT e.action FROM order_event e JOIN booking_order o ON o.id=e.order_id WHERE o.order_no=? ORDER BY e.id",String.class,number);
+    }
     @Test void concurrentOverlappingThreeNightBookingsNeverPartiallyOversell()throws Exception{db.update("UPDATE room_inventory SET total_count=5 WHERE room_type_id=? AND stay_date=?",room,date.plusDays(1));var identities=new ArrayList<Map<String,Object>>();for(int i=0;i<20;i++)identities.add(addUser());var start=new CountDownLatch(1);var pool=Executors.newFixedThreadPool(20);var futures=new ArrayList<Future<String>>();try{for(var identity:identities)futures.add(pool.submit(()->{start.await();try{orders.create(input(UUID.randomUUID().toString(),date,date.plusDays(3),1,6000),identity);return "OK";}catch(Problem p){return p.code;}}));start.countDown();int ok=0,shortage=0;for(var f:futures){String result=f.get(20,TimeUnit.SECONDS);if(result.equals("OK"))ok++;else if(result.equals("STOCK_INSUFFICIENT"))shortage++;else fail(result);}assertEquals(5,ok);assertEquals(15,shortage);stock(5,0);}finally{pool.shutdownNow();}}
     @Test void concurrentSameKeyDifferentStayHasOneWinner()throws Exception{String key=UUID.randomUUID().toString();var start=new CountDownLatch(1);var pool=Executors.newFixedThreadPool(8);var futures=new ArrayList<Future<String>>();try{for(int i=0;i<8;i++){final int offset=i%2;futures.add(pool.submit(()->{start.await();try{return orders.create(input(key,date.plusDays(offset),date.plusDays(offset+2),1,offset==0?3000:5000),user).orderNo();}catch(Problem p){return p.code;}}));}start.countDown();var results=new ArrayList<String>();for(var f:futures)results.add(f.get(20,TimeUnit.SECONDS));assertEquals(4,results.stream().filter("IDEMPOTENCY_CONFLICT"::equals).count());assertEquals(1,results.stream().filter(v->v.startsWith("H")).distinct().count());assertEquals(1,count("SELECT COUNT(*) FROM booking_order WHERE user_id=?",AuthService.id(user)));assertEquals(2,count("SELECT SUM(held_count) FROM room_inventory WHERE room_type_id=?",room));}finally{pool.shutdownNow();}}
     @Test void eventFailureRollsBackAllNightsAndAllowsSameKeyRetry(){doThrow(new IllegalStateException("M3 injected after all stock writes")).when(journal).write(anyLong(),nullable(String.class),anyString(),eq("CREATE"),anyString(),nullable(Long.class),nullable(String.class),any());var in=input();assertThrows(IllegalStateException.class,()->orders.create(in,user));stock(0,0);assertEquals(0,count("SELECT COUNT(*) FROM booking_order WHERE user_id=?",AuthService.id(user)));reset(journal);assertTrue(orders.create(in,user).created());}
@@ -145,7 +321,9 @@ class M3HotelTest {
         doReturn(today.atTime(14,0)).when(clock).now();
         String path="/hotels/next-stay?quantity=5&scenicId="+scenic+"&checkIn="+today;
         var result=call("GET",path+"&checkOut="+today.plusDays(1),null,null,200).path("data");
-        // The first seeded day can be booked before the end of the booking window.
+        assertEquals("CURRENT_AVAILABLE",result.path("status").asText());
+        db.update("UPDATE room_inventory SET sale_status='CLOSED' WHERE room_type_id=? AND stay_date=?",room,today);
+        result=call("GET",path+"&checkOut="+today.plusDays(1),null,null,200).path("data");
         assertEquals(date.toString(),result.path("suggestion").path("checkIn").asText());
         db.update("UPDATE room_inventory SET sale_status='CLOSED' WHERE room_type_id=? AND stay_date BETWEEN ? AND ?",room,date,date.plusDays(3));
         result=call("GET",path+"&checkOut="+today.plusDays(1),null,null,200).path("data");

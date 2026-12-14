@@ -1,1 +1,18 @@
-.login-page{padding:48rpx 38rpx 0}.login-brand{display:block;width:118rpx;height:118rpx;border-radius:28rpx;margin-top:72rpx}.login-title{font-family:SimSun,serif;font-size:47rpx;font-weight:550;margin-top:34rpx;letter-spacing:3rpx}.login-intro{font-size:25rpx;color:#8a9b7d;line-height:2;margin-top:22rpx}.login-intro text,.login-hint text{display:block}.login-card{background:#fffef9;border:1rpx solid #e0e8d9;border-radius:18rpx;padding:34rpx;margin-top:48rpx}.login-card-title{font-size:32rpx;font-weight:550}.login-hint{font-size:24rpx;line-height:1.9;color:#8a9c7a;margin:20rpx 0 30rpx}.primary,.cancel{display:flex;align-items:center;justify-content:center;width:100%;height:82rpx;min-height:0;padding:0;font-size:27rpx;font-weight:500;line-height:1.4;border-radius:10rpx;margin:0;background:#2b6045;color:#f7f7e9}.cancel{margin-top:18rpx;background:#eef2e6;color:#859777;font-size:24rpx}.login-error{font-size:24rpx;line-height:1.9;background:#faf1e7;color:#a0764b;border-radius:8rpx;padding:20rpx;margin-bottom:24rpx}.login-error text{display:block;font-size:21rpx;margin-top:8rpx;text-decoration:underline}
+.login-page{
+  min-height:100vh;
+  padding:34rpx 29rpx calc(36rpx + env(safe-area-inset-bottom));
+  background:linear-gradient(155deg,#e5efde 0,#f7f8f2 72%);
+}
+.login-heading{padding:14rpx 10rpx 27rpx}
+.login-brand{display:block;width:106rpx;height:106rpx;border-radius:25rpx;background:#edf3e9}
+.login-title{font-size:48rpx;font-weight:650;line-height:1.25;margin-top:18rpx;color:#204936}
+.login-intro{font-size:29rpx;color:#3c5c47;line-height:1.65;margin-top:13rpx}
+.login-card{background:#fffef9;border:1rpx solid #dce6d8;border-radius:20rpx;padding:24rpx}
+.login-hint{font-size:24rpx;line-height:1.65;color:#536957;margin-top:17rpx}
+.login-card .primary,.login-card .cancel{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:8rpx 14rpx;font-size:29rpx;font-weight:650;line-height:1.35;border-radius:12rpx;margin:0;background:#1f5136;color:#fffef9}
+.login-card .primary[disabled]{background:#d5e4d7;color:#3b5c48}
+.login-card .cancel{margin-top:12rpx;background:#edf2e8;color:#2e543e;font-size:26rpx}
+.login-card .cancel[disabled]{background:#f0f2ed;color:#586b60}
+.login-error{font-size:25rpx;line-height:1.6;background:#f7ebe3;color:#783f2a;border-radius:12rpx;padding:15rpx 18rpx;margin-bottom:16rpx;overflow-wrap:anywhere}
+.error-title{font-weight:650;margin-bottom:4rpx}
+.login-error .trace-action{padding-left:0;margin-top:4rpx;color:#693a2a}

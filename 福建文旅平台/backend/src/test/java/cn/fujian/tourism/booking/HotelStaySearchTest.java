@@ -40,9 +40,17 @@ class HotelStaySearchTest {
         inventory.add(row(1,10,in,100L,5,"OPEN"));inventory.add(row(1,11,in,100L,5,"CLOSED"));inventory.add(row(1,11,in.plusDays(1),100L,5,"OPEN"));inventory.add(row(1,12,in,100L,1,"OPEN"));inventory.add(row(1,12,in.plusDays(1),100L,5,"OPEN"));inventory.add(row(1,13,in,null,5,"OPEN"));inventory.add(row(1,13,in.plusDays(1),100L,5,"OPEN"));
         assertEquals("UNAVAILABLE",quote(0,in,in.plusDays(2),2).get("status"));
     }
-    @Test void cutoffAndStayBounds(){
-        inventory.add(row(1,10,today,500L,5,"OPEN"));when(clock.now()).thenReturn(today.atTime(14,0));var q=quote(0,today,today.plusDays(1),1);assertEquals("CUTOFF",q.get("status"));assertNull(q.get("roomTypeId"));
+    @Test void sameDayQuotesRemainAvailableThroughLateEveningAndValidateStayBounds(){
+        inventory.add(row(1,10,today,500L,5,"OPEN"));
+        for(var time:List.of(today.atTime(14,0),today.atTime(23,59,59))){
+            when(clock.now()).thenReturn(time);
+            var q=quote(0,today,today.plusDays(1),1);
+            assertEquals("AVAILABLE",q.get("status"));
+            assertEquals(500L,q.get("amountCents"));
+        }
         assertThrows(Problem.class,()->quote(0,in,in,1));assertThrows(Problem.class,()->quote(0,in,in.plusDays(15),1));assertThrows(Problem.class,()->quote(0,in,in.plusDays(1),6));assertThrows(Problem.class,()->quote(0,today.plusDays(89),today.plusDays(91),1));assertDoesNotThrow(()->quote(0,today.plusDays(89),today.plusDays(90),5));
+        when(clock.now()).thenReturn(today.plusDays(1).atStartOfDay());
+        assertThrows(Problem.class,()->quote(0,today,today.plusDays(1),1));
     }
     @Test void legacyListAndSqlVisibility(){
         var result=hotels.list(1,10,"","","","",null);assertFalse(((Map<?,?>)((List<?>)result.get("items")).get(0)).containsKey("stayQuote"));

@@ -1,2 +1,1 @@
-@import "../../styles/community.wxss";
-.editor-actions button{width:100%}
+@import "./layout.wxss";

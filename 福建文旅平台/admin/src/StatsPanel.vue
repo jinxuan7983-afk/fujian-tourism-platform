@@ -16,7 +16,7 @@ const cards = computed(() => overview.value ? [
   { label: '区间创建订单', value: overview.value.createdOrderCount, note: '按订单创建日' },
   { label: '曾确认订单', value: overview.value.confirmedOrderCount, note: '后来取消仍计入' },
   { label: '曾确认演示金额', value: money(overview.value.confirmedAmountCents), note: '按首次确认日，包含后来取消' },
-  { label: '当前有效演示金额', value: money(overview.value.currentValidAmountCents), note: '同一确认区间，当前已确认与已完成' }
+  { label: '当前有效演示金额', value: money(overview.value.currentValidAmountCents), note: '同一确认区间，含已确认、已入住、已完成、未入住结束及未使用' }
 ] : [])
 async function load() {
   const validation = rangeError(dates.startDate, dates.endDate)

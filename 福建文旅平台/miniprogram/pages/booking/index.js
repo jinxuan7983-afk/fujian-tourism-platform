@@ -257,5 +257,6 @@ Page({
     finally { if (this._alive) this.setData({ submitting: false }) }
   },
   viewOrders() { wx.navigateTo({ url: '/pages/orders/index' }) },
+  browseSpots() { wx.switchTab({ url: '/pages/index/index' }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })

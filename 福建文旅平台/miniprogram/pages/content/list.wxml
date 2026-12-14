@@ -1,9 +1,66 @@
 <view class="content-list-page">
-  <view class="content-hero"><text class="eyebrow">STORIES THROUGH FUJIAN</text><view class="content-title">{{type === 'articles' ? '读懂福建的美' : '赴一场山海之约'}}<text>·</text></view><view class="content-note">{{type === 'articles' ? '从一篇资讯，开启下一段旅程' : '留意活动安排，遇见城市的新鲜事'}}</view></view>
-  <view class="content-filters" wx:if="{{type === 'articles'}}"><view data-value="" bindtap="chooseCategory" class="filter-pill {{category === '' ? 'selected' : ''}}">全部</view><view data-value="NEWS" bindtap="chooseCategory" class="filter-pill {{category === 'NEWS' ? 'selected' : ''}}">文旅资讯</view><view data-value="GUIDE" bindtap="chooseCategory" class="filter-pill {{category === 'GUIDE' ? 'selected' : ''}}">旅行攻略</view></view>
-  <view wx:else><view class="content-filters"><picker range="{{cities}}" value="{{cityIndex}}" bindchange="chooseCity"><view class="filter-city">{{cities[cityIndex]}} ⌄</view></picker></view><scroll-view scroll-x class="phase-scroll"><view class="content-filters phase-row"><view data-value="" bindtap="choosePhase" class="filter-pill {{phase === '' ? 'selected' : ''}}">全部活动</view><view data-value="UPCOMING" bindtap="choosePhase" class="filter-pill {{phase === 'UPCOMING' ? 'selected' : ''}}">即将开始</view><view data-value="ONGOING" bindtap="choosePhase" class="filter-pill {{phase === 'ONGOING' ? 'selected' : ''}}">进行中</view><view data-value="ENDED" bindtap="choosePhase" class="filter-pill {{phase === 'ENDED' ? 'selected' : ''}}">已结束</view></view></scroll-view></view>
-  <view wx:if="{{error}}" class="state-box"><view>{{error}}</view><button bindtap="retry">重新加载</button><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
-  <view wx:elif="{{!loading && items.length === 0}}" class="state-box">暂时没有符合条件的{{type === 'articles' ? '资讯' : '活动'}}，可以试试其他筛选。</view>
-  <view class="content-cards" wx:if="{{!error}}"><view class="content-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="open"><view class="content-cover"><image wx:if="{{!item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="imageError"/><text wx:else>山海闽行</text><text class="content-badge">{{type === 'articles' ? (item.category === 'NEWS' ? '文旅资讯' : '旅行攻略') : phases[item.phase]}}</text></view><view class="content-card-body"><view class="content-card-title">{{item.title}}</view><view class="content-summary">{{type === 'articles' ? item.summary : item.city + ' · ' + item.location}}</view><view class="content-time">{{item.time}}{{type === 'articles' ? ' · 浏览 ' + item.viewCount + ' 次' : ' 至 ' + item.end}}</view></view></view></view>
-  <view wx:if="{{loading}}" class="state-box">正在寻找福建故事…</view><view wx:elif="{{hasMore && !error}}" class="content-load" bindtap="loadMore">继续阅读 ↓</view><view class="page-footer">山海闽行 · 让风景与旅人相遇</view>
+  <view class="content-hero">
+    <view class="content-title">福建文旅</view>
+    <view class="content-tabs">
+      <button class="{{type === 'articles' ? 'selected' : ''}}" data-type="articles" bindtap="switchType">资讯与攻略</button>
+      <button class="{{type === 'activities' ? 'selected' : ''}}" data-type="activities" bindtap="switchType">文旅活动</button>
+    </view>
+  </view>
+
+  <view class="content-filters article-filters" wx:if="{{type === 'articles'}}">
+    <button data-value="" bindtap="chooseCategory" class="filter-pill {{category === '' ? 'selected' : ''}}">全部</button>
+    <button data-value="NEWS" bindtap="chooseCategory" class="filter-pill {{category === 'NEWS' ? 'selected' : ''}}">文旅资讯</button>
+    <button data-value="GUIDE" bindtap="chooseCategory" class="filter-pill {{category === 'GUIDE' ? 'selected' : ''}}">旅行攻略</button>
+  </view>
+  <view wx:else>
+    <view class="content-filters city-row">
+      <picker range="{{cities}}" value="{{cityIndex}}" bindchange="chooseCity">
+        <view class="filter-city">{{cities[cityIndex]}} <text aria-hidden="{{true}}">⌄</text></view>
+      </picker>
+      <button wx:if="{{cityIndex || phase}}" class="text-action" bindtap="resetFilters">重置筛选</button>
+    </view>
+    <scroll-view scroll-x class="phase-scroll" show-scrollbar="{{false}}">
+      <view class="content-filters phase-row">
+        <button data-value="" bindtap="choosePhase" class="filter-pill {{phase === '' ? 'selected' : ''}}">全部活动</button>
+        <button data-value="UPCOMING" bindtap="choosePhase" class="filter-pill {{phase === 'UPCOMING' ? 'selected' : ''}}">即将开始</button>
+        <button data-value="ONGOING" bindtap="choosePhase" class="filter-pill {{phase === 'ONGOING' ? 'selected' : ''}}">进行中</button>
+        <button data-value="ENDED" bindtap="choosePhase" class="filter-pill {{phase === 'ENDED' ? 'selected' : ''}}">已结束</button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{error}}" class="state-box">
+    <view class="page-state-title">加载失败</view>
+    <view>{{error}}</view>
+    <button bindtap="retry">重新加载</button>
+    <button wx:if="{{requestId}}" class="trace-action" bindtap="copyRequestId">复制追踪编号</button>
+  </view>
+  <view wx:elif="{{loading && !items.length}}" class="state-box">正在加载{{type === 'articles' ? '资讯' : '活动'}}…</view>
+  <view wx:elif="{{!items.length}}" class="state-box">
+    <view class="page-state-title">暂无{{type === 'articles' ? '资讯' : '活动'}}</view>
+    <view wx:if="{{type === 'articles' ? category : (phase || cityIndex)}}">可以查看更多分类或城市。</view>
+    <button wx:if="{{type === 'articles' ? category : (phase || cityIndex)}}" bindtap="resetFilters">查看全部</button>
+  </view>
+  <view wx:else class="content-cards">
+    <view class="content-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="open" hover-class="press-highlight">
+      <view class="content-cover">
+        <image wx:if="{{item.coverUrl && !item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" data-id="{{item.id}}" binderror="imageError"/>
+        <text wx:else>山海闽行</text>
+        <text class="content-badge {{item.phase === 'ENDED' ? 'ended' : ''}}">{{type === 'articles' ? (item.category === 'NEWS' ? '文旅资讯' : '旅行攻略') : phases[item.phase]}}</text>
+      </view>
+      <view class="content-card-body">
+        <view class="content-card-title">{{item.title}}</view>
+        <view wx:if="{{type === 'articles' ? item.summary : item.venue}}" class="content-summary">{{type === 'articles' ? item.summary : item.venue}}</view>
+        <view wx:if="{{type === 'activities'}}" class="content-time">
+          <text>{{item.time}}</text><text wx:if="{{item.end}}">至 {{item.end}}</text>
+        </view>
+        <view wx:else class="content-time"><text>{{item.time}}</text><text>浏览 {{item.viewCount || 0}} 次</text></view>
+      </view>
+    </view>
+    <view wx:if="{{loading || hasMore}}" class="content-pagination">
+      <view wx:if="{{moreError}}" class="content-error">{{moreError}}</view>
+      <button class="content-load" bindtap="loadMore" disabled="{{loading}}">{{loading ? '正在加载更多…' : moreError ? '重试加载更多' : '加载更多'}}</button>
+      <button wx:if="{{moreError && requestId}}" class="trace-action" bindtap="copyRequestId">复制追踪编号</button>
+    </view>
+  </view>
 </view>

@@ -428,7 +428,7 @@ test('地图页可把目标点交给微信内置地图，未选目标时只提�
   const h = mapHarness()
   h.page.onLoad(); await flush()
   h.page.openInMap()
-  assert.match(h.toasts.pop(), /请先选择景点/)
+  assert.match(h.toasts.pop(), /请先选择目的地/)
   assert.equal(h.locations.length, 0)
   h.page.pickSpot({ currentTarget: { dataset: { id: '494' } } })
   h.page.openInMap()

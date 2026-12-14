@@ -28,7 +28,7 @@ function harness(initialToken = null) {
   const wx = { setNavigationBarTitle() {}, stopPullDownRefresh() {}, showToast: options => toasts.push(options.title) }
   const filename = path.join(__dirname, '../miniprogram/pages/spot/detail.js')
   vm.runInNewContext(fs.readFileSync(filename, 'utf8'), {
-    require: name => dependencies[name], Page: page => { definition = page }, wx, getCurrentPages: () => []
+    require: name => dependencies[name], Page: page => { definition = page }, wx, getCurrentPages: () => [], getApp: () => ({ globalData: {} })
   })
   const page = {
     ...definition, data: structuredClone(definition.data),

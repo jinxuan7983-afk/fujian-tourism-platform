@@ -1,31 +1,113 @@
-<button wx:if="{{searchReturnLabel}}" id="spot-back-to-search" class="detail-search-return" bindtap="backToSearch">← {{searchReturnLabel}}</button>
-<view wx:if="{{loading}}" class="state-box">正在打开这片风景…</view>
-<view wx:elif="{{error}}" class="state-box"><view>{{unavailable ? '这处景点暂未开放浏览' : error}}</view><button wx:if="{{!unavailable}}" bindtap="load">重新加载</button><button bindtap="goBack">{{returnLabel}}</button><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
-<view wx:elif="{{spot}}" class="detail"><view class="detail-cover"><image wx:if="{{!coverFailed}}" src="{{spot.coverUrl}}" mode="aspectFill" data-url="{{spot.coverUrl}}" bindtap="preview" binderror="coverError"/><view wx:else class="fallback">山海闽行</view><view class="cover-shade"></view><text class="cover-city">{{spot.city}} · 福建</text></view><view class="detail-body"><text class="eyebrow">A JOURNEY THROUGH FUJIAN</text><view class="detail-title">{{spot.name}}</view><view class="detail-summary">{{spot.summary}}</view><view class="tags"><text class="pill">{{spot.categoryName}}</text><text class="pill" wx:for="{{spot.tags}}" wx:key="id">{{item.name}}</text></view><button class="favorite-button {{favoriteStatus === 'ready' && spot.favorite ? 'active' : ''}}" loading="{{favoriteBusy || favoriteStatus === 'checking'}}" disabled="{{favoriteBusy || favoriteStatus === 'checking'}}" bindtap="toggleFavorite">{{favoriteStatus === 'checking' ? '正在核对收藏' : favoriteStatus === 'error' ? '重试查询收藏' : spot.favorite ? '★ 已收藏' : '☆ 收藏景点'}}</button><view wx:if="{{favoriteNotice}}" class="favorite-notice">{{favoriteNotice}}</view><view class="info-card"><view class="info-row"><text class="info-key">详细地址</text><view class="info-value">{{spot.address}}<text class="copy" bindtap="copyAddress">复制地址 ↗</text></view></view><view class="info-row"><text class="info-key">开放说明</text><text class="info-value">{{spot.openHours}}</text></view></view><view class="chapter"><text class="chapter-number">01</text><text>走进这片风景</text></view><text class="description" user-select>{{description}}</text><block wx:if="{{spot.galleryUrls.length}}"><view class="chapter"><text class="chapter-number">02</text><text>风景相册</text></view><view class="gallery"><image wx:for="{{spot.galleryUrls}}" wx:key="*this" src="{{item}}" mode="widthFix" data-url="{{item}}" bindtap="preview"/></view></block><block wx:if="{{spot.foodIntro}}"><view class="chapter"><text class="chapter-number">{{spot.galleryUrls.length ? '03' : '02'}}</text><text>寻味周边</text></view><text class="description" user-select>{{spot.foodIntro}}</text></block><view id="spot-audio" class="chapter"><text class="chapter-number">↗</text><text>语音讲解</text></view><audio-panel id="spot-audio-panel" spot-id="{{spot.id}}"/><view class="chapter"><text class="chapter-number">↗</text><text>地图与路线</text></view><view class="route-card" bindtap="openRoute"><text class="route-main">在地图中查看位置并规划路线</text><text class="route-sub">步行或驾车 · 距离与耗时来自地图服务</text><text class="route-link" catchtap="openLocation">直接用微信地图打开 ›</text></view>
-  <view id="spot-tickets" class="chapter"><text class="chapter-number">↗</text><text>演示门票预订</text></view>
-  <view class="ticket-explain">票种、价格与库存仅用于平台演示，不产生真实门票。</view>
-  <view wx:if="{{ticketStatus === 'loading'}}" class="ticket-explain">正在查询演示门票…</view>
-  <view wx:elif="{{ticketStatus === 'error'}}" class="ticket-explain">
-    <view>{{ticketError || '门票查询失败'}}</view>
-    <button class="ticket-retry" bindtap="loadTickets">重新查询门票</button>
+<button wx:if="{{searchReturnLabel}}" id="spot-back-to-search" class="detail-search-return press-highlight" bindtap="backToSearch">‹ {{searchReturnLabel}}</button>
+<view wx:if="{{loading}}" class="state-box">
+  <view class="page-state-title">正在打开景点</view>
+</view>
+<view wx:elif="{{error}}" class="state-box">
+  <view class="page-state-title">{{unavailable ? '这处景点暂未开放浏览' : '暂时无法打开景点'}}</view>
+  <view wx:if="{{!unavailable}}">{{error}}</view>
+  <button wx:if="{{!unavailable}}" bindtap="load">重新加载</button>
+  <button bindtap="goBack">{{returnLabel}}</button>
+  <button wx:if="{{requestId}}" class="trace-action" bindtap="copyRequestId">复制追踪编号</button>
+</view>
+
+<view wx:elif="{{spot}}" class="detail">
+  <view class="detail-cover">
+    <image wx:if="{{spot.coverUrl && !coverFailed}}" src="{{spot.coverUrl}}" mode="aspectFill" data-url="{{spot.coverUrl}}" bindtap="preview" binderror="coverError" aria-label="查看景点封面大图"/>
+    <view wx:else class="fallback">山海闽行</view>
+    <view class="cover-shade"></view>
+    <text wx:if="{{spot.city}}" class="cover-city">{{spot.city}} · 福建</text>
   </view>
-  <view wx:elif="{{!tickets.length}}" class="ticket-explain">暂无可预订的演示票种</view>
-  <block wx:else>
-    <view wx:for="{{tickets}}" wx:key="id" class="ticket-entry" data-id="{{item.id}}" bindtap="book"><text>{{item.name}}</text><text>查看日期与余票 ›</text></view>
-  </block>
-  <view wx:if="{{photoCredit}}" id="spot-photo-credit" class="photo-credit">
-    <button class="photo-credit-toggle" bindtap="togglePhotoCredit">
-      <text>{{photoCreditOpen ? '收起图片来源与授权' : '图片来源与授权'}}</text><text aria-hidden="{{true}}">{{photoCreditOpen ? '⌃' : '⌄'}}</text>
-    </button>
-    <view wx:if="{{photoCreditOpen}}" class="photo-credit-content">
-      <view>封面摄影《{{photoCredit.title}}》</view>
-      <view>作者 {{photoCredit.author}} · {{photoCredit.license}}</view>
-      <view>{{photoCredit.changes}}</view>
-      <view class="photo-credit-links">
-        <button data-link="source" bindtap="copyPhotoCredit">复制原图链接</button>
-        <button data-link="license" bindtap="copyPhotoCredit">复制许可链接</button>
+
+  <view class="detail-body {{lanDebug ? 'lan-preview-body' : ''}}">
+    <view class="detail-title">{{spot.name}}</view>
+    <view wx:if="{{spot.categoryName || spot.tags.length}}" class="tags">
+      <text wx:if="{{spot.categoryName}}" class="pill">{{spot.categoryName}}</text>
+      <text class="pill" wx:for="{{spot.tags}}" wx:key="id">{{item.name}}</text>
+    </view>
+    <view wx:if="{{spot.summary}}" class="detail-summary">{{spot.summary}}</view>
+    <view wx:if="{{!lanDebug}}" class="detail-utilities">
+      <button class="favorite-button {{favoriteStatus === 'ready' && spot.favorite ? 'active' : ''}}" loading="{{favoriteBusy || favoriteStatus === 'checking'}}" disabled="{{favoriteBusy || favoriteStatus === 'checking'}}" bindtap="toggleFavorite">{{favoriteStatus === 'checking' ? '核对收藏中' : favoriteStatus === 'error' ? '重试查询收藏' : spot.favorite ? '★ 已收藏' : '☆ 收藏景点'}}</button>
+      <button class="share-button press-highlight" open-type="share">分享这片风景</button>
+    </view>
+    <view wx:if="{{favoriteNotice}}" class="favorite-notice">{{favoriteNotice}}</view>
+
+    <view class="chapter">出行信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-key">详细地址</text>
+        <view class="info-value">
+          <text user-select>{{spot.address || '暂无地址信息'}}</text>
+          <button wx:if="{{spot.address}}" class="copy" bindtap="copyAddress">复制地址</button>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="info-key">开放说明</text>
+        <text class="info-value" user-select>{{spot.openHours || '请出行前向景点核实'}}</text>
       </view>
     </view>
+    <view wx:if="{{description}}" class="chapter">景点介绍</view>
+    <text wx:if="{{description}}" class="description" user-select>{{description}}</text>
+    <block wx:if="{{spot.galleryUrls.length}}">
+      <view class="chapter">风景相册</view>
+      <view class="gallery">
+        <image wx:for="{{spot.galleryUrls}}" wx:key="*this" src="{{item}}" mode="widthFix" lazy-load data-url="{{item}}" bindtap="preview" aria-label="查看相册大图"/>
+      </view>
+    </block>
+    <block wx:if="{{spot.foodIntro}}">
+      <view class="chapter">周边美食</view>
+      <text class="description" user-select>{{spot.foodIntro}}</text>
+    </block>
+
+    <block wx:if="{{!lanDebug}}">
+      <view id="spot-audio" class="chapter">语音讲解</view>
+      <audio-panel id="spot-audio-panel" spot-id="{{spot.id}}"/>
+      <view class="chapter">地图与路线</view>
+      <view class="route-card">
+        <button class="route-main press-highlight" bindtap="openRoute">
+          <text>规划路线</text>
+          <text class="route-sub">查看步行或驾车的距离和耗时</text>
+        </button>
+        <button class="route-link text-action" bindtap="openLocation">用微信地图打开</button>
+      </view>
+
+      <view id="spot-tickets" class="chapter">演示门票预订</view>
+      <view class="ticket-explain">票价和库存仅供演示，预订不产生真实门票。</view>
+      <view wx:if="{{ticketStatus === 'loading'}}" class="ticket-status">正在查询演示门票…</view>
+      <view wx:elif="{{ticketStatus === 'error'}}" class="ticket-status">
+        <view>{{ticketError || '门票查询失败'}}</view>
+        <button class="ticket-retry text-action" bindtap="loadTickets">重新查询门票</button>
+      </view>
+      <view wx:elif="{{!tickets.length}}" class="ticket-status">暂无可预订的演示票种</view>
+      <block wx:else>
+        <button wx:for="{{tickets}}" wx:key="id" class="ticket-entry press-highlight" data-id="{{item.id}}" bindtap="book">
+          <text class="ticket-name">{{item.name}}</text>
+          <text class="ticket-link">日期与余票 ›</text>
+        </button>
+      </block>
+    </block>
+
+    <view wx:if="{{photoCredit}}" id="spot-photo-credit" class="photo-credit">
+      <button class="photo-credit-toggle" bindtap="togglePhotoCredit">
+        <text>{{photoCreditOpen ? '收起图片来源与授权' : '图片来源与授权'}}</text>
+        <text aria-hidden="{{true}}">{{photoCreditOpen ? '⌃' : '⌄'}}</text>
+      </button>
+      <view wx:if="{{photoCreditOpen}}" class="photo-credit-content">
+        <view>封面摄影《{{photoCredit.title}}》</view>
+        <view>作者 {{photoCredit.author}} · {{photoCredit.license}}</view>
+        <view>{{photoCredit.changes}}</view>
+        <view class="photo-credit-links">
+          <button data-link="source" bindtap="copyPhotoCredit">复制原图链接</button>
+          <button data-link="license" bindtap="copyPhotoCredit">复制许可链接</button>
+        </view>
+      </view>
+    </view>
+    <button class="detail-back text-action" bindtap="goBack">‹ {{returnLabel}}</button>
   </view>
-  <button class="share-button" bindtap="openHotels">查看关联景点的住宿 ↗</button><view class="detail-note">出行前请再次核对景点公布的开放安排。</view><button class="share-button" open-type="share">分享这片风景 ↗</button><button class="detail-back" bindtap="goBack">← {{returnLabel}}</button></view></view>
-<view wx:if="{{spot && !loading && !error}}" class="detail-actions"><button class="detail-action-primary" bindtap="openRoute">路线</button><button bindtap="showAudio">讲解</button><button id="spot-ticket-action" class="ticket-action {{ticketStatus === 'ready' && tickets.length ? 'detail-action-primary' : ''}}" bindtap="showTickets">{{ticketStatus === 'loading' ? '门票查询中' : ticketStatus === 'error' ? '重试门票' : tickets.length ? '演示门票' : '暂无演示票'}}</button><button bindtap="openHotels">住宿</button></view>
+</view>
+
+<view wx:if="{{spot && !loading && !error && !lanDebug}}" class="detail-actions">
+  <button class="detail-action-primary" bindtap="openRoute">路线</button>
+  <button bindtap="showAudio">讲解</button>
+  <button id="spot-ticket-action" class="ticket-action" bindtap="showTickets">{{ticketStatus === 'error' ? '重试门票' : '演示门票'}}</button>
+  <button bindtap="openHotels">住宿</button>
+</view>

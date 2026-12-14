@@ -1,23 +1,26 @@
 <view class="booking-page hotel-list">
-  <text class="eyebrow">A NIGHT IN FUJIAN</text><view class="booking-title">留宿山海之间</view>
-  <view class="demo-banner">演示住宿 · 平台测试房价与房量，不产生真实入住凭证或扣款</view>
+  <view class="booking-title">查酒店和房价</view>
+  <view class="demo-banner">房价和房量仅供演示，提交后无实际扣款。</view>
   <view id="hotel-list-dates" class="booking-card stay-search">
-    <view class="stay-search-title">先选入住日期，再看可订价格</view>
+    <view class="stay-search-title">入住安排</view>
     <view class="stay-date-row">
       <picker mode="date" value="{{checkIn}}" start="{{minDate}}" end="{{maxDate}}" id="hotel-list-check-in" bindchange="checkInChanged"><view class="stay-field"><text class="field-label">入住</text><view>{{checkIn}} ⌄</view></view></picker>
-      <picker mode="date" value="{{checkOut}}" start="{{minCheckout}}" end="{{maxCheckout}}" id="hotel-list-check-out" bindchange="checkOutChanged"><view class="stay-field"><text class="field-label">离店（离店日不占房）</text><view>{{checkOut}} ⌄</view></view></picker>
+      <picker mode="date" value="{{checkOut}}" start="{{minCheckout}}" end="{{maxCheckout}}" id="hotel-list-check-out" bindchange="checkOutChanged"><view class="stay-field"><text class="field-label">离店</text><view>{{checkOut}} ⌄</view></view></picker>
     </view>
     <view wx:if="{{dateNotice}}" class="price-notice">{{dateNotice}}</view>
-    <view class="stay-quantity"><text>每晚房间数</text><view class="quantity-stepper"><button data-value="{{quantity-1}}" bindtap="quantityChanged" disabled="{{quantity <= 1}}">−</button><text>{{quantity}}</text><button data-value="{{quantity+1}}" bindtap="quantityChanged" disabled="{{quantity >= 5}}">＋</button></view></view>
-    <view class="stay-search-hint">价格按所选完整入住区间计算；可选1至14晚、每晚1至5间。</view>
+    <view class="stay-quantity"><text>共 {{nightCount}} 晚 · 每晚房间数</text><view class="quantity-stepper flow-stepper"><button data-value="{{quantity-1}}" bindtap="quantityChanged" disabled="{{quantity <= 1}}" aria-label="减少每晚房间数">−</button><text>{{quantity}}</text><button data-value="{{quantity+1}}" bindtap="quantityChanged" disabled="{{quantity >= 5}}" aria-label="增加每晚房间数">＋</button></view></view>
+    <view class="stay-search-hint">可选 1 至 14 晚，每晚 1 至 5 间。离店日不占房。</view>
   </view>
-  <view class="hotel-search"><input value="{{keyword}}" maxlength="100" placeholder="搜索酒店名称" bindinput="keywordInput" bindconfirm="search" confirm-type="search"/><button bindtap="search">查询</button><picker range="{{cities}}" value="{{cityIndex}}" bindchange="selectCity"><view>{{cities[cityIndex]}} ⌄</view></picker></view>
-  <view wx:if="{{scenicId}}" class="booking-notice">{{scenicName ? '与' + scenicName + '关联的住宿' : '当前仅查看该景点的关联住宿'}}<button class="booking-secondary" bindtap="allHotels">取消景点筛选</button></view>
+  <view class="booking-card hotel-search">
+    <view class="hotel-search-row"><input value="{{keyword}}" maxlength="100" placeholder="搜索酒店名称" bindinput="keywordInput" bindconfirm="search" confirm-type="search"/><button bindtap="search">查询</button></view>
+    <picker range="{{cities}}" value="{{cityIndex}}" bindchange="selectCity"><view class="picker-value"><text>{{cities[cityIndex]}}</text><text>⌄</text></view></picker>
+    <view wx:if="{{scenicId}}" class="hotel-linked-filter"><text>{{scenicName ? '关联景点 · ' + scenicName : '仅查看关联住宿'}}</text><button class="booking-secondary" bindtap="allHotels">取消筛选</button></view>
+  </view>
   <view wx:if="{{items.length || (!loading && !error)}}" class="hotel-result-count">
     <view>{{activeKeyword ? '“' + activeKeyword + '” · ' : ''}}匹配 {{total}} 家演示酒店</view>
     <view wx:if="{{items.length}}" class="hotel-availability-count"><block wx:if="{{error}}">查询失败 · 保留上次结果</block><block wx:elif="{{loading}}">正在更新房量与报价…</block><block wx:else>{{hasMore ? '已加载 ' + items.length + ' 家 · ' : ''}}当前可订 {{bookableCount}} 家<text wx:if="{{unknownQuoteCount}}"> · {{unknownQuoteCount}} 家报价待确认</text></block></view>
   </view>
-  <view wx:if="{{items.length && bookableCount === 0}}" class="hotel-no-rooms">
+  <block wx:if="{{!loading && !error}}"><view wx:if="{{items.length && bookableCount === 0}}" class="hotel-no-rooms">
     <view>{{unknownQuoteCount ? '部分酒店报价待确认，可调整日期或重新查询' : hasMore ? '已加载的酒店所选日期暂无可订房型' : '所选日期和间数暂无可订房型'}}</view>
     <view wx:if="{{suggestion}}" class="hotel-suggestion">
       <view>建议 {{suggestion.checkIn}} 入住 · {{suggestion.checkOut}} 离店</view>
@@ -30,19 +33,24 @@
       <button wx:elif="{{unknownQuoteCount === 0}}" bindtap="findSuggestedStay" loading="{{suggestionLoading}}" disabled="{{loading || suggestionLoading || !!error}}">查看最早可订日期</button>
       <button bindtap="adjustDates">调整日期</button>
     </view>
-  </view>
+  </view></block>
   <view wx:for="{{items}}" wx:key="id" class="booking-card hotel-card" data-id="{{item.id}}" bindtap="open">
-    <image wx:if="{{!item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" data-id="{{item.id}}" binderror="imageError"/>
-    <view wx:else class="hotel-placeholder">留宿福建</view>
+    <image wx:if="{{item.coverUrl && !item.imageFailed}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load data-index="{{index}}" data-id="{{item.id}}" binderror="imageError"/>
+    <view wx:else class="hotel-placeholder">{{item.city || '福建'}}</view>
     <view class="hotel-card-body"><view class="hotel-name">{{item.name}}</view><view class="booking-notice">{{item.city}} · {{item.address}}</view>
       <view class="hotel-stay-summary">所选{{nightCount}}晚 · 每晚{{quantity}}间</view>
       <view wx:if="{{item.quoteView.available}}" class="hotel-price">合计 <text>{{item.quoteView.amountText}}</text> 起</view>
       <view wx:else class="hotel-quote-unavailable">{{item.quoteView.statusText}}</view>
-      <view wx:if="{{item.quoteView.available}}" class="hotel-quote-note">取完整入住区间可订房型的最低合计，详情会重新核价。</view>
       <text class="hotel-open">查看房型与逐晚价格 ↗</text>
     </view>
   </view>
   <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retry">重新查询</button></view>
-  <view wx:if="{{loading}}" class="state-box">正在查询所选日期的演示住宿…</view><view wx:elif="{{!items.length && !error}}" class="state-box">{{scenicId ? '暂无符合条件的关联住宿，可以取消景点筛选或调整城市和关键词' : '暂无符合条件的演示酒店，可调整城市或关键词'}}</view><view wx:elif="{{hasMore}}" class="load-more" bindtap="onReachBottom">继续查看酒店</view>
-  <view class="page-footer">山海有约 · 闽地相逢</view>
+  <view wx:if="{{loading}}" class="state-box">正在查询所选日期的演示住宿…</view>
+  <view wx:elif="{{!items.length && !error}}" class="booking-card flow-state">
+    <view class="flow-section-title">{{scenicId ? '暂无符合条件的关联住宿' : '暂无符合条件的酒店'}}</view>
+    <button wx:if="{{city || activeKeyword}}" class="booking-secondary" bindtap="clearSearchFilters">清除城市和关键词</button>
+    <button wx:if="{{scenicId}}" class="booking-secondary" bindtap="allHotels">取消景点筛选</button>
+    <button wx:if="{{!city && !activeKeyword && !scenicId}}" class="booking-secondary" bindtap="adjustDates">调整入住安排</button>
+  </view>
+  <button wx:elif="{{hasMore && !error}}" class="booking-secondary" bindtap="onReachBottom">继续查看酒店</button>
 </view>

@@ -41,7 +41,8 @@ def main():
     check('后台生产构建通过', 'built in' in build and 'error during build' not in build)
     check('运行JAR与最终回归报告一致', hashlib.sha256((ROOT / 'backend/target/tourism-0.1.0.jar').read_bytes()).hexdigest() == http['jarSha256'])
     app = load(ROOT / 'miniprogram/app.json')
-    check('19个页面、4个底部入口', len(app['pages']) == 19 and len(app['tabBar']['list']) == 4)
+    m5_pages = [page for page in app['pages'] if page != 'pages/me/edit']
+    check('M5原有19个页面、4个底部入口', len(m5_pages) == 19 and len(app['tabBar']['list']) == 4)
     docs = ROOT.parent / '开发文档'
     checklist = (docs / '08_开发任务与验收清单.md').read_text(encoding='utf-8').splitlines()
     record = (docs / '20_M5社区推荐与统计实现与验收记录.md').read_text(encoding='utf-8')

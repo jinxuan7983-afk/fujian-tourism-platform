@@ -2,12 +2,14 @@ const api = require('../../utils/api')
 const maps = require('../../utils/map')
 const searchReturn = require('../../utils/spot-search-return')
 const ICON = '/assets/brand/marker.png'
+const PLACE_MARKER_ID = -1
+const PLACE_RESULT_LIMIT = 8
 const samePoint = (a, b) => !!a && !!b && Number(a.latitude) === Number(b.latitude) && Number(a.longitude) === Number(b.longitude)
 Page({
   data: {
     latitude: 26.07, longitude: 119.30, scale: 8,
     markers: [], polyline: [], fitPoints: [], spots: [], total: 0, truncated: false,
-    originSearchOpen: false, originKeyword: '', originResults: [],
+    placeField: '', placeKeyword: '', placeResults: [], placeStatus: '', placeError: '',
     spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false,
     cityIndex: 0, cities: maps.CITIES, modes: maps.MODES, mode: 'WALKING',
     origin: null, originText: '请选择起点', originCoords: '', locating: false, pickingOrigin: false, locationError: '',
@@ -27,7 +29,7 @@ Page({
       this._routeSequence = (this._routeSequence || 0) + 1
       this.setData({ planning: false })
     }
-    this.setData({ pickingOrigin: false, originSearchOpen: false, originKeyword: '', originResults: [] })
+    this.setData({ ...this.resetPlaceSearch(), pickingOrigin: false })
   },
   onUnload() { this.onHide(); this._alive = false; this._mapReady = false },
   setEndpoints(patch) {
@@ -52,6 +54,7 @@ Page({
       return
     }
     app.globalData.mapTargetId = ''
+    this.closePlaceSearch()
     this._pendingSearchReturn = searchReturn.forSpot(app.globalData.mapTargetSearchReturn, pending)
     delete app.globalData.mapTargetSearchReturn
     this._spotSearchReturn = null
@@ -60,7 +63,7 @@ Page({
     if (this.data.cityIndex) {
       this.stopLocationWatch()
       this.setEndpoints({ ...this.resetRoute(), cityIndex: 0, target: null, spots: [], markers: [], total: 0,
-        spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false })
+        spotKeyword: '', filteredSpots: [], visibleSpots: [], showAllSpots: false, pickingOrigin: false })
       this.drawMarkers(); this.load(); return
     }
     if (this.data.loading && !this._targetLookup) return
@@ -103,7 +106,7 @@ Page({
       const spots = (Array.isArray(data.items) ? data.items : []).filter(item => item && Number(item.id) > 0 && maps.validCoordinate(item.latitude, item.longitude))
       const patch = { spots, total: spots.length, truncated: !!data.truncated }
       const target = this.data.target
-      if (target) {
+      if (target && !target.isPlace) {
         const updated = spots.find(item => String(item.id) === String(target.id))
         if (updated) {
           if (!samePoint(updated, target)) Object.assign(patch, this.resetRoute())
@@ -114,7 +117,7 @@ Page({
         }
       }
       this.setEndpoints(patch)
-      this.refreshSpots(); this.refreshOriginResults(); this.drawMarkers()
+      this.refreshSpots(); this.refreshPlaceResults(); this.drawMarkers()
       if (this._pendingTargetId) await this.applyPendingTarget(sequence, data.bounds)
       else if (!this.data.target && !this.data.route && viewportSequence === this._viewportSequence) this.fitSpots(false)
     } catch (error) {
@@ -128,16 +131,17 @@ Page({
     this._pendingTargetId = ''
     this._pendingSearchReturn = null
     this.stopLocationWatch()
+    this.closePlaceSearch()
     this._viewportSequence = (this._viewportSequence || 0) + 1
     if (this.data.planning) this._routeSequence = (this._routeSequence || 0) + 1
     this.setData({ cityIndex, spots: [], total: 0, truncated: false, planning: false, spotKeyword: '', filteredSpots: [], visibleSpots: [],
-      showAllSpots: false, originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: false, locationError: '' })
+      showAllSpots: false, pickingOrigin: false, locationError: '' })
     this.drawMarkers()
     return this.load()
   },
   changeMode(event) {
     const mode = event.currentTarget.dataset.mode
-    if (mode === this.data.mode || !this.data.modes.some(item => item.value === mode)) return
+    if (this.data.placeField || mode === this.data.mode || !this.data.modes.some(item => item.value === mode)) return
     this.setData({ ...this.resetRoute(), mode })
   },
   refreshSpots() {
@@ -148,34 +152,86 @@ Page({
   changeKeyword(event) { this.setData({ spotKeyword: String(event.detail.value || ''), showAllSpots: false }); this.refreshSpots() },
   clearKeyword() { this.setData({ spotKeyword: '', showAllSpots: false }); this.refreshSpots() },
   toggleSpots() { this.setData({ showAllSpots: !this.data.showAllSpots }); this.refreshSpots() },
-  toggleOriginSearch() {
-    const open = !this.data.originSearchOpen
-    if (open) {
-      this.stopLocationWatch()
-      this._routeSequence = (this._routeSequence || 0) + 1
-      this._viewportSequence = (this._viewportSequence || 0) + 1
+  resetPlaceSearch() {
+    this._placeSequence = (this._placeSequence || 0) + 1
+    this._mapPlaceResults = []
+    return { placeField: '', placeKeyword: '', placeResults: [], placeStatus: '', placeError: '' }
+  },
+  openPlaceSearch(event) {
+    const field = event.currentTarget.dataset.field
+    if (!this._visible || (field !== 'origin' && field !== 'target') || field === this.data.placeField) return
+    this.stopLocationWatch()
+    this._routeSequence = (this._routeSequence || 0) + 1
+    this._viewportSequence = (this._viewportSequence || 0) + 1
+    this.setData({ ...this.resetPlaceSearch(), placeField: field, pickingOrigin: false, planning: false, plannerExpanded: true, locationError: '' })
+  },
+  closePlaceSearch() {
+    if (!this.data.placeField) return
+    this.setData(this.resetPlaceSearch())
+    if (wx.hideKeyboard) wx.hideKeyboard()
+  },
+  changePlaceKeyword(event) {
+    const field = this.data.placeField
+    const source = event.currentTarget?.dataset?.field
+    if (!field || (source && source !== field)) return
+    this.setData({ ...this.resetPlaceSearch(), placeField: field, placeKeyword: String(event.detail.value || '') })
+    this.refreshPlaceResults()
+  },
+  refreshPlaceResults() {
+    const keyword = this.data.placeKeyword.trim().toLowerCase()
+    if (!this.data.placeField || !keyword) return
+    const matches = this.data.spots.filter(item => String(item.name || '').toLowerCase().includes(keyword))
+    const local = matches.slice(0, PLACE_RESULT_LIMIT).map(item => ({ ...item, key: 'spot-' + item.id,
+      spotId: item.id, address: item.address || item.categoryName || '景点' }))
+    const remote = (this._mapPlaceResults || []).filter(place => !local.some(spot =>
+      place.name === spot.name && maps.distanceKm(place, spot) < 0.15))
+    this.setData({ placeResults: local.concat(remote) })
+  },
+  async searchPlaces(event) {
+    if (!this._alive || !this._visible || !this.data.placeField) return
+    const source = event?.currentTarget?.dataset?.field
+    if (source && source !== this.data.placeField) return
+    const confirmed = event?.detail?.value
+    if (typeof confirmed === 'string' && confirmed !== this.data.placeKeyword) this.changePlaceKeyword(event)
+    const keyword = this.data.placeKeyword.trim()
+    if (!keyword || this.data.placeStatus === 'loading') return
+    const sequence = this._placeSequence = (this._placeSequence || 0) + 1
+    const current = () => this._alive && this._visible && sequence === this._placeSequence
+    const city = this.data.cityIndex ? this.data.cities[this.data.cityIndex] : ''
+    this._mapPlaceResults = []
+    this.setData({ placeStatus: 'loading', placeError: '' })
+    this.refreshPlaceResults()
+    try {
+      const result = await api.request('/map/places?keyword=' + encodeURIComponent(keyword) + (city ? '&city=' + encodeURIComponent(city) : ''))
+      if (!current()) return
+      const places = new Map()
+      for (const item of Array.isArray(result?.items) ? result.items : []) {
+        const name = typeof item?.name === 'string' ? item.name.trim() : ''
+        if (!name || !maps.inFujian(item.latitude, item.longitude)) continue
+        const latitude = Number(item.latitude), longitude = Number(item.longitude)
+        const key = `place-${latitude},${longitude}:${name}`
+        places.set(key, { key, name, address: typeof item.address === 'string' ? item.address : '', latitude, longitude, isPlace: true })
+        if (places.size === PLACE_RESULT_LIMIT) break
+      }
+      this._mapPlaceResults = [...places.values()]
+      this.setData({ placeStatus: 'done' })
+      this.refreshPlaceResults()
+    } catch (error) {
+      if (current()) this.setData({ placeStatus: 'error', placeError: error.message || '地图地点搜索暂不可用，请稍后重试' })
     }
-    this.setData({ originSearchOpen: open, originKeyword: '', originResults: [], pickingOrigin: false,
-      ...(open ? { planning: false, plannerExpanded: true } : {}) })
-    if (open) this.refreshOriginResults()
   },
-  changeOriginKeyword(event) {
-    this.setData({ originKeyword: String(event.detail.value || '') })
-    this.refreshOriginResults()
-  },
-  refreshOriginResults() {
-    const keyword = this.data.originKeyword.trim().toLowerCase()
-    this.setData({ originResults: this.data.spots.filter(item => !keyword || String(item.name || '').toLowerCase().includes(keyword)) })
-  },
-  pickOriginSpot(event) {
-    if (!this.data.originSearchOpen || this.data.loading || this.data.error) return
-    const id = event.currentTarget.dataset.id
-    const spot = this.data.originResults.find(item => String(item.id) === String(id))
-    if (!spot || !(Number(spot.id) > 0) || !maps.validCoordinate(spot.latitude, spot.longitude) ||
-      !this.data.spots.some(item => String(item.id) === String(spot.id) && samePoint(item, spot))) return
-    this.commitOrigin(spot, spot.name || '景点起点')
-    this.setData({ originSearchOpen: false, originKeyword: '', originResults: [] })
-    this.scrollMap()
+  pickPlaceResult(event) {
+    const field = this.data.placeField
+    if (!field) return
+    const result = this.data.placeResults.find(item => item.key === event.currentTarget.dataset.key)
+    if (!result) return
+    const point = result.isPlace ? result : this.data.spots.find(spot => String(spot.id) === String(result.spotId))
+    if (!point || !maps.validCoordinate(point.latitude, point.longitude)) return
+    if (field === 'origin') {
+      this.commitOrigin(point, point.name)
+      this.scrollMap()
+    } else if (point.isPlace) this.focusPlace(point)
+    else this.focusSpot(point.id, false, point)
   },
   toggleHelp() { this.setData({ helpExpanded: !this.data.helpExpanded }) },
   editJourney() { this.setData({ plannerExpanded: !this.data.plannerExpanded }) },
@@ -185,11 +241,11 @@ Page({
   },
   drawMarkers() {
     const { spots, target } = this.data
-    const targetOutsideList = !!target && !spots.some(item => String(item.id) === String(target.id))
-    const markerSpots = targetOutsideList ? [...spots, target] : spots
+    const targetOutsideList = !!target && !target.isPlace && !spots.some(item => String(item.id) === String(target.id))
+    const markerSpots = targetOutsideList || target?.isPlace ? [...spots, target] : spots
     const markers = markerSpots.map(item => {
-      const selected = target && String(target.id) === String(item.id)
-      return { id: Number(item.id), latitude: Number(item.latitude), longitude: Number(item.longitude),
+      const selected = item.isPlace || (target && String(target.id) === String(item.id))
+      return { id: item.isPlace ? PLACE_MARKER_ID : Number(item.id), latitude: Number(item.latitude), longitude: Number(item.longitude),
         width: selected ? 38 : 28, height: selected ? 47 : 35, iconPath: ICON, zIndex: selected ? 3 : 1,
         callout: { content: (selected ? '终点 · ' : '') + (item.name || '景点'), display: selected ? 'ALWAYS' : 'BYCLICK',
           padding: 8, borderRadius: 6, fontSize: 12, color: selected ? '#ffffff' : '#2d4f39', bgColor: selected ? '#2d6044' : '#fffef8' } }
@@ -201,9 +257,10 @@ Page({
   },
   startPickOrigin() {
     this.stopLocationWatch()
+    this.closePlaceSearch()
     this._routeSequence = (this._routeSequence || 0) + 1
     this._viewportSequence = (this._viewportSequence || 0) + 1
-    this.setData({ originSearchOpen: false, originKeyword: '', originResults: [], pickingOrigin: true, planning: false, plannerExpanded: true, locationError: '' })
+    this.setData({ pickingOrigin: true, planning: false, plannerExpanded: true, locationError: '' })
     this.scrollMap()
   },
   cancelPickOrigin() { this.setData({ pickingOrigin: false }) },
@@ -216,6 +273,7 @@ Page({
   commitOrigin(point, label) {
     if (!point || !maps.validCoordinate(point.latitude, point.longitude)) return
     this.stopLocationWatch()
+    this.closePlaceSearch()
     const origin = { latitude: Number(point.latitude), longitude: Number(point.longitude) }
     this.setEndpoints({ ...this.resetRoute(), origin, originText: label || '地图选点', originCoords: maps.coordinateText(origin), pickingOrigin: false, locationError: '' })
     this.drawMarkers()
@@ -223,10 +281,11 @@ Page({
   },
   useCurrent() {
     if (this.data.locating || !this._alive || !this._visible) return
+    this.closePlaceSearch()
     const sequence = this._locationSequence = (this._locationSequence || 0) + 1
     this._routeSequence = (this._routeSequence || 0) + 1
     this._viewportSequence = (this._viewportSequence || 0) + 1
-    this.setData({ originSearchOpen: false, originKeyword: '', originResults: [], locating: true, pickingOrigin: false, planning: false, locationError: '' })
+    this.setData({ locating: true, pickingOrigin: false, planning: false, locationError: '' })
     const current = () => this._alive && this._visible && sequence === this._locationSequence
     wx.getLocation({
       type: 'gcj02',
@@ -255,6 +314,7 @@ Page({
   },
   clearOrigin() {
     this.stopLocationWatch()
+    if (this.data.placeField === 'origin') this.closePlaceSearch()
     this.setEndpoints({ ...this.resetRoute(), origin: null, originText: '请选择起点', originCoords: '', pickingOrigin: false, locationError: '' })
     this.drawMarkers()
   },
@@ -270,6 +330,11 @@ Page({
       if (this.data.pickingOrigin && this.data.origin) this.commitOrigin(this.data.origin, this.data.originText)
       return
     }
+    if (markerId === PLACE_MARKER_ID && this.data.target?.isPlace) {
+      if (this.data.pickingOrigin) this.commitOrigin(this.data.target, this.data.target.name)
+      else this.backToSpot()
+      return
+    }
     if (this.data.loading) return
     const spot = this.data.spots.find(item => Number(item.id) === markerId)
     if (!spot) return
@@ -278,9 +343,10 @@ Page({
   },
   pickSpot(event) { this.focusSpot(event.currentTarget.dataset.id) },
   focusSpot(id, fromPending, resolvedSpot) {
-    if (this.data.loading && !fromPending) return
+    if (this.data.loading && !fromPending && !resolvedSpot) return
     const spot = resolvedSpot || this.data.spots.find(item => String(item.id) === String(id))
     if (!spot) return
+    this.closePlaceSearch()
     this._pendingTargetId = ''
     const sameTarget = this.data.target && String(this.data.target.id) === String(spot.id)
     if (fromPending) this._spotSearchReturn = this._pendingSearchReturn
@@ -293,7 +359,20 @@ Page({
     this.focusView(spot, 14)
     this.scrollMap()
   },
+  focusPlace(place) {
+    this.closePlaceSearch()
+    this._pendingTargetId = ''
+    this._pendingSearchReturn = null
+    this._spotSearchReturn = null
+    const { name, address, latitude, longitude } = place
+    const target = { isPlace: true, name, address, latitude, longitude }
+    this.setEndpoints({ ...this.resetRoute(), target, targetFromDetail: false, pickingOrigin: false })
+    this.drawMarkers()
+    this.focusView(target, 14)
+    this.scrollMap()
+  },
   clearTarget() {
+    if (this.data.placeField === 'target') this.closePlaceSearch()
     this._pendingTargetId = ''
     this._pendingSearchReturn = null
     this.setEndpoints({ ...this.resetRoute(), target: null })
@@ -348,12 +427,15 @@ Page({
     else this.fitSpots()
   },
   scrollMap() { if (this._visible && wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 250 }) },
+  scrollDestinations() {
+    if (this._visible && wx.pageScrollTo) wx.pageScrollTo({ selector: '#map-destinations', duration: 250 })
+  },
   async plan() {
     if (this.data.planning || this.data.loading || this.data.locating) return
     if (!this.data.origin) { wx.showToast({ title: '请先选择起点', icon: 'none' }); return }
     if (this.data.pickingOrigin) { wx.showToast({ title: '请完成或取消起点选择', icon: 'none' }); return }
-    if (this.data.originSearchOpen) { wx.showToast({ title: '请先选择起点或收起搜索', icon: 'none' }); return }
-    if (!this.data.target) { wx.showToast({ title: '请选择目标景点', icon: 'none' }); return }
+    if (this.data.placeField) { wx.showToast({ title: '请先选择地点或收起搜索', icon: 'none' }); return }
+    if (!this.data.target) { wx.showToast({ title: '请先选择目的地', icon: 'none' }); return }
     if (samePoint(this.data.origin, this.data.target)) { wx.showToast({ title: '请选择不同的出发点', icon: 'none' }); return }
     const query = maps.routeQuery(this.data.origin, this.data.target, this.data.mode)
     if (!query) { wx.showToast({ title: '起点或目标不正确', icon: 'none' }); return }
@@ -380,15 +462,15 @@ Page({
       this.setData({ route: null, polyline: [], routeText: null, routeNotice: '', routeError: error.message, requestId: error.requestId || '' })
     } finally { if (this._alive && sequence === this._routeSequence) this.setData({ planning: false }) }
   },
-  openSpot() { if (this.data.target) wx.navigateTo({ url: '/pages/spot/detail?id=' + this.data.target.id }) },
+  openSpot() { if (this.data.target && !this.data.target.isPlace) wx.navigateTo({ url: '/pages/spot/detail?id=' + this.data.target.id }) },
   spotSearchFor(id) { return searchReturn.forSpot(this._spotSearchReturn, id) },
   backToSearch() { searchReturn.open(this.spotSearchFor(this.data.target?.id)) },
   openInMap() {
     const spot = this.data.target
-    if (!spot) { wx.showToast({ title: '请先选择景点', icon: 'none' }); return }
+    if (!spot) { wx.showToast({ title: '请先选择目的地', icon: 'none' }); return }
     if (!wx.openLocation) { wx.showToast({ title: '当前微信版本不支持地图导航', icon: 'none' }); return }
     wx.openLocation({ latitude: Number(spot.latitude), longitude: Number(spot.longitude), name: spot.name,
-      address: (spot.categoryName || '福建景点') + ' · 山海闽行演示位置', scale: 16 })
+      address: spot.isPlace ? spot.address : (spot.categoryName || '福建景点') + ' · 山海闽行演示位置', scale: 16 })
   },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },
   copyListRequestId() { if (this.data.listRequestId) wx.setClipboardData({ data: this.data.listRequestId }) }

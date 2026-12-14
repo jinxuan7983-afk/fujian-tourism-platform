@@ -1,34 +1,61 @@
 <view class="map-page">
   <view class="map-intro">
-    <view><text class="eyebrow">山海之间 · 自在出发</text><view class="panel-title">八闽导览</view></view>
+    <view class="panel-title">八闽导览</view>
     <picker range="{{cities}}" value="{{cityIndex}}" bindchange="changeCity"><view class="city-picker">{{cityIndex ? '筛选 · ' + cities[cityIndex] : cities[cityIndex]}} ▾</view></picker>
   </view>
   <button wx:if="{{searchReturnLabel}}" id="map-back-to-search" class="search-return" bindtap="backToSearch">← {{searchReturnLabel}}</button>
   <view id="journey-form" class="journey-card">
     <view class="location-row">
       <text class="point-badge start-badge">起</text>
-      <view class="location-value"><text class="field-label">出发地</text><text class="field-value">{{origin ? originText : '未选起点'}}</text></view>
-      <button wx:if="{{origin && plannerExpanded}}" class="clear-location" bindtap="clearOrigin">清除</button>
-      <button wx:if="{{origin && !pickingOrigin && !originSearchOpen && !locating}}" class="text-button" bindtap="editJourney">{{plannerExpanded ? '收起选项' : '调整起终点'}}</button>
+      <view class="location-value">
+        <text class="field-label">出发地</text>
+        <input wx:if="{{plannerExpanded}}" id="map-origin-input" class="place-input {{placeField === 'origin' ? 'place-input-active' : ''}}" data-field="origin" value="{{placeField === 'origin' ? placeKeyword : origin ? originText : ''}}" placeholder="输入出发地名称" aria-label="出发地名称" confirm-type="search" maxlength="48" bindfocus="openPlaceSearch" bindinput="changePlaceKeyword" bindconfirm="searchPlaces"/>
+        <text wx:else class="field-value">{{origin ? originText : '未选起点'}}</text>
+      </view>
+      <button wx:if="{{origin && plannerExpanded && !placeField}}" class="clear-location" aria-label="清除出发地" bindtap="clearOrigin">清除</button>
+      <button wx:if="{{origin && !pickingOrigin && !placeField && !locating}}" class="text-button" bindtap="editJourney">{{plannerExpanded ? '收起选项' : '调整起终点'}}</button>
     </view>
     <view class="location-row target-row">
       <text class="point-badge end-badge">终</text>
-      <view class="location-value"><text class="field-label">目的地</text><text class="field-value">{{target ? target.name : '点选地图标记或下方景点'}}</text></view>
-      <button wx:if="{{target}}" class="result-target" bindtap="openSpot">{{targetFromDetail ? '返回景点详情' : '查看景点详情'}}</button>
-      <button wx:if="{{target && plannerExpanded}}" class="clear-location" bindtap="clearTarget">清除</button>
+      <view class="location-value">
+        <text class="field-label">目的地</text>
+        <input wx:if="{{plannerExpanded}}" id="map-target-input" class="place-input {{placeField === 'target' ? 'place-input-active' : ''}}" data-field="target" value="{{placeField === 'target' ? placeKeyword : target ? target.name : ''}}" placeholder="输入目的地名称" aria-label="目的地名称" confirm-type="search" maxlength="48" bindfocus="openPlaceSearch" bindinput="changePlaceKeyword" bindconfirm="searchPlaces"/>
+        <text wx:else class="field-value">{{target ? target.name : '未选目的地'}}</text>
+        <text wx:if="{{target.isPlace && target.address && !placeField}}" class="field-address">{{target.address}}</text>
+      </view>
+      <button wx:if="{{target && !target.isPlace && !placeField}}" class="result-target" bindtap="openSpot">{{targetFromDetail ? '返回景点详情' : '查看景点详情'}}</button>
+      <button wx:elif="{{target.isPlace && !placeField}}" class="result-target" bindtap="openInMap">微信地图</button>
+      <button wx:elif="{{!target && !placeField}}" class="result-target select-destination" hover-class="destination-button-pressed" bindtap="scrollDestinations">
+        <text>选景点</text>
+        <view class="destination-chevron" aria-hidden="{{true}}"></view>
+      </button>
+      <button wx:if="{{target && plannerExpanded && !placeField}}" class="clear-location" aria-label="清除目的地" bindtap="clearTarget">清除</button>
     </view>
     <view wx:if="{{plannerExpanded}}" class="origin-actions">
       <button class="locate" bindtap="useCurrent" loading="{{locating}}" disabled="{{locating}}">用当前位置</button>
       <button wx:if="{{pickingOrigin}}" class="choose-origin picking" bindtap="cancelPickOrigin">取消选点</button>
       <button wx:else id="map-pick-origin" class="choose-origin" bindtap="startPickOrigin">手动选起点</button>
-      <button class="choose-origin" bindtap="toggleOriginSearch">{{originSearchOpen ? '收起搜索' : '按景点选'}}</button>
     </view>
-    <view id="map-next-step" class="map-tip {{pickingOrigin || originSearchOpen || sameEndpoints ? 'map-tip-active' : ''}}">
+    <view wx:if="{{placeField}}" class="place-search">
+      <view class="place-search-header">
+        <text class="place-search-title">{{placeField === 'origin' ? '选择出发地' : '选择目的地'}}</text>
+        <button wx:if="{{placeKeyword}}" id="map-search-places" class="place-submit" bindtap="searchPlaces" disabled="{{placeStatus === 'loading'}}">{{placeStatus === 'loading' ? '搜索中' : '搜索'}}</button>
+        <button id="map-cancel-place-search" class="place-cancel" bindtap="closePlaceSearch">取消</button>
+      </view>
+      <view wx:if="{{placeStatus === 'error'}}" class="place-message place-message-error">{{placeError || '地图搜索暂时失败，请重试。'}}</view>
+      <view wx:elif="{{placeStatus !== 'loading' && !placeResults.length}}" class="place-message">{{!placeKeyword ? '输入景点、车站或其他地点名称' : placeStatus === 'done' ? '没有匹配地点，换个名称试试' : '点击「搜索」查找地图上的地点'}}</view>
+      <scroll-view wx:if="{{placeResults.length}}" scroll-y class="place-results" style="height: {{(placeResults.length > 3 ? 3 : placeResults.length) * 52}}px">
+        <button wx:for="{{placeResults}}" wx:key="key" class="place-result" data-key="{{item.key}}" bindtap="pickPlaceResult" aria-label="{{item.name + (item.address ? '，' + item.address : '')}}">
+          <view class="place-result-copy">
+            <text class="place-result-name">{{item.name}}</text>
+            <text wx:if="{{item.address}}" class="place-result-address">{{item.address}}</text>
+          </view>
+          <text class="place-result-source">{{item.spotId ? '景点' : '地图'}} ›</text>
+        </button>
+      </scroll-view>
+    </view>
+    <view wx:else id="map-next-step" class="map-tip {{pickingOrigin || sameEndpoints ? 'map-tip-active' : ''}}">
       <block wx:if="{{pickingOrigin}}">点地图空白处或景点标记，设为出发点</block>
-      <block wx:elif="{{originSearchOpen && loading}}">正在加载可选起点…</block>
-      <block wx:elif="{{originSearchOpen && error}}">景点暂未加载，可点“手动选起点”</block>
-      <block wx:elif="{{originSearchOpen && !originResults.length}}">没有匹配景点，可换个关键词或点“手动选起点”</block>
-      <block wx:elif="{{originSearchOpen}}">从下方搜索结果中选择出发点</block>
       <block wx:elif="{{locating}}">正在获取当前位置…</block>
       <block wx:elif="{{planning}}">正在规划路线…</block>
       <block wx:elif="{{loading}}">正在加载地图景点…</block>
@@ -36,39 +63,43 @@
       <block wx:elif="{{route}}">路线已规划，可点“查看全程”</block>
       <block wx:elif="{{origin && target && routeError}}">可调整起点或出行方式，再试一次</block>
       <block wx:elif="{{origin && target}}">选择步行或驾车，开始规划路线</block>
-      <block wx:elif="{{target}}">已选{{target.name || '景点'}}为终点，请选择出发地</block>
+      <block wx:elif="{{target}}">已选{{target.name || '地点'}}为终点，请选择出发地</block>
       <block wx:elif="{{error}}">景点暂未加载，请在下方重新加载</block>
-      <block wx:elif="{{origin}}">起点已选，点击地图标记或下方景点选择终点</block>
-      <block wx:else>选择出发地，再点景点标记或下方景点选择目的地</block>
+      <block wx:elif="{{origin}}">起点已选，可输入名称或点击景点选终点</block>
+      <block wx:else>输入名称查找起终点，也可直接在地图上选点</block>
     </view>
     <view wx:if="{{locationError}}" class="location-message">{{locationError}}</view>
-    <view wx:if="{{originSearchOpen}}" class="origin-search"><view class="origin-scope">仅搜索当前范围已加载的景点，不能搜索所有地址</view><input class="origin-input" value="{{originKeyword}}" placeholder="输入景点名称" bindinput="changeOriginKeyword"/><view wx:if="{{truncated}}" class="origin-scope">当前范围仅加载前 200 个景点，可切换城市缩小范围。</view><view wx:if="{{loading}}" class="origin-scope">正在加载景点…</view><view wx:elif="{{error}}" class="origin-scope">景点加载失败，请刷新后重试。</view><view wx:elif="{{!originResults.length}}" class="origin-scope">已加载景点中没有匹配结果。</view><scroll-view wx:else scroll-y class="origin-results"><view wx:for="{{originResults}}" wx:key="id" class="origin-result" data-id="{{item.id}}" bindtap="pickOriginSpot">{{item.name}} <text>{{target && target.id === item.id ? '已是终点' : '设为起点 ›'}}</text></view></scroll-view></view>
   </view>
   <map id="tour-map" class="tour-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" enable-zoom="{{true}}" enable-scroll="{{true}}" bindtap="pickOrigin" bindmarkertap="pickMarker"></map>
   <view class="map-panel">
     <view wx:if="{{origin && target}}" class="route-controls">
       <view class="modes">
-        <button wx:for="{{modes}}" wx:key="value" class="mode {{mode === item.value ? 'mode-active' : ''}}" data-mode="{{item.value}}" bindtap="changeMode" disabled="{{locating || pickingOrigin || originSearchOpen}}">{{item.label}}</button>
+        <button wx:for="{{modes}}" wx:key="value" class="mode {{mode === item.value ? 'mode-active' : ''}}" data-mode="{{item.value}}" bindtap="changeMode" disabled="{{locating || pickingOrigin || placeField}}">{{item.label}}</button>
       </view>
-      <button class="primary" bindtap="plan" loading="{{planning}}" disabled="{{loading || planning || locating || pickingOrigin || originSearchOpen || !origin || !target || sameEndpoints}}">{{locating ? '正在定位…' : planning ? '正在规划…' : pickingOrigin ? '请在地图确认起点' : originSearchOpen ? '请先选起点或收起搜索' : sameEndpoints ? '请选择不同的出发点' : route || routeError ? '重新规划路线' : '规划路线'}}</button>
+      <button class="primary" bindtap="plan" loading="{{planning}}" disabled="{{loading || planning || locating || pickingOrigin || placeField || !origin || !target || sameEndpoints}}">{{locating ? '正在定位…' : planning ? '正在规划…' : pickingOrigin ? '请在地图确认起点' : placeField ? '请先选地点或取消搜索' : sameEndpoints ? '请选择不同的出发点' : route || routeError ? '重新规划路线' : '规划路线'}}</button>
     </view>
     <view class="map-toolbar">
       <button wx:if="{{route}}" class="tool-button" bindtap="fitRoute">查看全程</button>
-      <button wx:else class="tool-button" bindtap="fitSpots">全部景点</button>
+      <button wx:else class="tool-button" bindtap="fitSpots">{{cityIndex ? '查看本市景点' : '查看全部景点'}}</button>
       <button class="help-button" bindtap="toggleHelp">{{helpExpanded ? '收起说明' : '使用说明'}}</button>
     </view>
+    <view wx:if="{{origin || target || route}}" class="map-legend">
+      <view wx:if="{{origin}}" class="legend-item"><text class="legend-dot legend-origin"></text>出发地</view>
+      <view wx:if="{{target}}" class="legend-item"><text class="legend-dot legend-target"></text>目的地</view>
+      <view wx:if="{{polyline.length}}" class="legend-item"><text class="legend-line"></text>规划路线</view>
+    </view>
     <view wx:if="{{helpExpanded}}" class="help-box">
-      <view><text>01</text>用当前位置、手动选起点，或从景点中选出发地。</view>
-      <view><text>02</text>点击景点标记，或在下方搜索、选择目的地。</view>
+      <view><text>01</text>输入名称搜索出发地，也可用当前位置或手动选点。</view>
+      <view><text>02</text>输入名称搜索目的地，也可点击地图标记或下方景点。</view>
       <view><text>03</text>选步行或驾车后规划；“查看全程”可找回完整路线。</view>
-      <view class="help-note">浏览和手动选点无需授权定位。在微信地图查看目的地后，可重新选择出发地和出行方式。</view>
+      <view class="help-note">浏览和手动选点无需授权定位。</view>
     </view>
 
     <view wx:if="{{routeText}}" class="result">
-      <view class="result-head"><text class="result-mode">{{route.mode === 'WALKING' ? '步行路线' : '驾车路线'}}</text><text class="route-ready">路线已更新</text></view>
+      <view class="result-head"><text class="result-mode">{{route.mode === 'WALKING' ? '步行路线' : '驾车路线'}}</text></view>
       <view class="route-metrics"><text class="route-distance">{{routeText.distanceText}}</text><text class="route-duration">约 {{routeText.durationText}}</text></view>
-      <view class="result-note route-travel-note">{{routeNotice ? routeNotice + '。' : '路线和耗时为地图估算。'}}如需乘船，请先核对码头、班次和购票要求。</view>
       <view class="result-destination">前往 {{target.name}}</view>
+      <view class="result-note route-travel-note">{{routeNotice ? routeNotice + '。' : '路线和耗时为地图估算。'}}如需乘船，请先核对码头、班次和购票要求。</view>
       <view class="route-actions"><button bindtap="fitRoute">查看全程</button><button class="navigation-button" bindtap="openInMap">在微信地图查看 ↗</button></view>
       <view class="result-note">在微信地图查看目的地位置后，可重新选择出发地和出行方式。</view>
       <view wx:if="{{route.steps.length}}" class="steps">
@@ -78,20 +109,22 @@
     </view>
     <view wx:if="{{routeError}}" class="error">
       <view>{{routeError}}</view><view wx:if="{{target}}" class="note">起点和目标已保留，可调整后重试，或在微信地图查看目的地位置。</view>
-      <view wx:if="{{target || requestId}}" class="error-actions"><block wx:if="{{target}}"><text bindtap="backToSpot">在地图上查看终点</text><text bindtap="openInMap">在微信地图查看</text></block><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
+      <view wx:if="{{target || requestId}}" class="error-actions"><block wx:if="{{target}}"><button bindtap="backToSpot">在地图上查看终点</button><button bindtap="openInMap">在微信地图查看</button></block><button wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</button></view>
     </view>
 
-    <view class="spots">
+    <view id="map-destinations" class="spots">
       <view class="spots-heading"><text class="spots-title">{{spotKeyword ? '搜索结果' : '选择目的地'}}</text><text class="spot-count">{{spotKeyword ? filteredSpots.length : total}} 个景点</text><button class="refresh-spots" bindtap="retry" disabled="{{loading}}">{{loading ? '加载中…' : '刷新'}}</button></view>
-      <view class="spot-search"><text class="search-symbol">⌕</text><input class="spot-search-input" value="{{spotKeyword}}" placeholder="搜索已加载景点的名称或分类" bindinput="changeKeyword" confirm-type="search"/><button wx:if="{{spotKeyword}}" class="clear-search" bindtap="clearKeyword">清除</button></view>
+      <view class="spot-search"><text class="search-symbol">⌕</text><input class="spot-search-input" value="{{spotKeyword}}" placeholder="搜索景点名称或分类" aria-label="搜索目的地景点" bindinput="changeKeyword" confirm-type="search"/><button wx:if="{{spotKeyword}}" class="clear-search" bindtap="clearKeyword">清除</button></view>
       <view wx:if="{{cityIndex && targetOutsideList && !loading && !error}}" class="hint retained-target">当前城市列表之外的终点已保留：{{target.name}}</view>
       <view wx:if="{{truncated}}" class="hint">仅显示当前范围前 200 个景点，选择城市后查找更准确。</view>
       <view wx:if="{{loading}}" class="hint">正在加载景点…</view>
-      <view wx:if="{{error}}" class="error list-error"><view>{{error}}</view><view class="error-actions"><text bindtap="retry">重新加载</text><text wx:if="{{listRequestId}}" bindtap="copyListRequestId">复制追踪编号</text></view></view>
+      <view wx:if="{{error}}" class="error list-error"><view>{{error}}</view><view class="error-actions"><button bindtap="retry">重新加载</button><button wx:if="{{listRequestId}}" bindtap="copyListRequestId">复制追踪编号</button></view></view>
       <view wx:if="{{!loading && !error && !filteredSpots.length}}" class="empty-spots">{{spotKeyword ? '当前已加载景点中未找到，换个名称或分类试试' : '这个城市暂无可浏览景点，换个城市看看'}}</view>
-      <view class="spot-grid"><view wx:for="{{visibleSpots}}" wx:key="id" class="spot-chip {{target && target.id === item.id ? 'spot-active' : ''}}" data-id="{{item.id}}" bindtap="pickSpot"><text class="spot-name">{{item.name}}</text><view class="spot-bottom"><text class="spot-city">{{item.categoryName}}</text><text class="spot-select">{{target && target.id === item.id ? '已选 ✓' : '选择 ›'}}</text></view></view></view>
-      <button wx:if="{{filteredSpots.length > 6}}" class="more-spots" bindtap="toggleSpots">{{showAllSpots ? '收起景点 ↑' : '查看全部 ' + filteredSpots.length + ' 个景点 ↓'}}</button>
+      <view class="spot-grid"><view wx:for="{{visibleSpots}}" wx:key="id" class="spot-chip {{target && target.id === item.id ? 'spot-active' : ''}}" data-id="{{item.id}}" aria-role="button" bindtap="pickSpot"><text class="spot-name">{{item.name}}</text><view class="spot-bottom"><text class="spot-city">{{item.categoryName}}</text><text class="spot-select">{{target && target.id === item.id ? '已选 ✓' : '选择 ›'}}</text></view></view></view>
+      <button wx:if="{{filteredSpots.length > 6}}" class="more-spots" hover-class="destination-button-pressed" bindtap="toggleSpots">
+        <text>{{showAllSpots ? '收起景点' : '查看全部 ' + filteredSpots.length + ' 个景点'}}</text>
+        <view class="destination-chevron {{showAllSpots ? 'destination-chevron-up' : ''}}" aria-hidden="{{true}}"></view>
+      </button>
     </view>
-    <view class="page-footer">把风景留在旅途里 · 山海闽行</view>
   </view>
 </view>

@@ -18,7 +18,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * 地图标注与两点路线。密钥只从服务端私有配置读取，任何响应、日志与错误详情都不回传Key或完整起点。
+ * 地图标注、地点搜索与两点路线。密钥只从服务端私有配置读取。
  * 上游为腾讯位置服务WebService；本类负责坐标顺序、单位与折线解压，页面不再二次猜测。
  */
 @Service
@@ -27,6 +27,8 @@ public class MapService {
     /** 福建省常用查询范围，仅作为未传边界时的默认视野。 */
     private static final double FUJIAN_SOUTH=23.30,FUJIAN_NORTH=28.60,FUJIAN_WEST=115.60,FUJIAN_EAST=120.80;
     private static final int LIMIT=200;
+    private static final int PLACE_LIMIT=12;
+    private static final Set<String> FUJIAN_CITIES=Set.of("福州","厦门","泉州","漳州","莆田","三明","南平","龙岩","宁德");
     private final JdbcTemplate db;private final ObjectMapper json;private final HttpClient http;
     private final String key;private final String baseUrl;private final long timeoutMs;
     private final boolean fallbackEnabled;private final String fallbackBase;private final long fallbackTimeoutMs;
@@ -72,36 +74,84 @@ public class MapService {
         return Map.of("items",items,"truncated",truncated,"bounds",Map.of("south",s,"north",n,"west",w,"east",e));
     }
 
+    public Map<String,Object> places(String keyword,String city) {
+        String query=keyword==null?"":keyword.strip();
+        String area=city==null?"":city.strip();
+        if(query.isEmpty() || query.length()>48 || query.codePoints().anyMatch(Character::isISOControl))
+            throw Problem.invalid("请输入1至48个字符的地点名称");
+        if(!area.isEmpty() && !FUJIAN_CITIES.contains(area))throw Problem.invalid("请选择福建省内的城市");
+        if(key.isBlank())throw new Problem(503,"UPSTREAM_UNAVAILABLE","地点搜索尚未配置");
+
+        String region=area.isEmpty()?"福建省":area+"市";
+        String url=baseUrl.replaceAll("/+$","")+"/ws/place/v1/suggestion/?keyword="+encode(query)
+            +"&region="+encode(region)+"&region_fix=1&page_index=1&page_size=20&key="+encode(key);
+        JsonNode results=callTencent(url,"地点搜索",null).path("data");
+        if(!results.isArray())throw new Problem(503,"UPSTREAM_UNAVAILABLE","地点搜索返回内容无法解析");
+
+        var items=new LinkedHashSet<Map<String,Object>>();
+        for(JsonNode place:results) {
+            JsonNode location=place.path("location");
+            JsonNode lat=location.path("lat"),lng=location.path("lng");
+            String name=place.path("title").asText("").strip();
+            String adcode=place.path("adcode").asText("");
+            int type=place.path("type").asInt(0);
+            if(name.isEmpty() || type==3 || type==4 || !adcode.matches("35[0-9]{4}")
+                || (!area.isEmpty() && !region.equals(place.path("city").asText()))
+                || !lat.isNumber() || !lng.isNumber() || !inFujianBounds(lat.doubleValue(),lng.doubleValue()))continue;
+            items.add(Map.of("name",name,"address",place.path("address").asText(""),
+                "latitude",lat.doubleValue(),"longitude",lng.doubleValue()));
+            if(items.size()==PLACE_LIMIT)break;
+        }
+        return Map.of("items",List.copyOf(items));
+    }
+
     public Map<String,Object> route(BigDecimal fromLatitude,BigDecimal fromLongitude,String spotId,String mode) {
+        return route(fromLatitude,fromLongitude,spotId,null,null,mode);
+    }
+
+    public Map<String,Object> route(BigDecimal fromLatitude,BigDecimal fromLongitude,String spotId,
+        BigDecimal toLatitude,BigDecimal toLongitude,String mode) {
         if(mode==null || !Set.of("WALKING","DRIVING").contains(mode))throw Problem.invalid("路线模式仅支持WALKING或DRIVING");
         if(fromLatitude==null || fromLongitude==null)throw Problem.invalid("请先选择起点");
         double fromLat=fromLatitude.doubleValue(),fromLng=fromLongitude.doubleValue();
         if(fromLat<3.0||fromLat>54.0||fromLng<73.0||fromLng>136.0)throw Problem.invalid("起点坐标超出可规划范围");
-        Long target=parseId(spotId);
-        var spots=db.queryForList("SELECT id,name,latitude,longitude FROM scenic_spot WHERE id=? AND status='PUBLISHED'",target);
-        if(spots.isEmpty())throw Problem.missing();
-        var spot=spots.get(0);double toLat=((Number)spot.get("latitude")).doubleValue(),toLng=((Number)spot.get("longitude")).doubleValue();
+        Long targetSpotId=null;
+        Map<String,Object> target;
+        if(spotId!=null) {
+            if(toLatitude!=null || toLongitude!=null)throw Problem.invalid("目的地应使用景点编号或经纬度");
+            targetSpotId=parseId(spotId);
+            var spots=db.queryForList("SELECT id,name,latitude,longitude FROM scenic_spot WHERE id=? AND status='PUBLISHED'",targetSpotId);
+            if(spots.isEmpty())throw Problem.missing();
+            var spot=spots.get(0);
+            target=Map.of("id",spot.get("id").toString(),"name",spot.get("name"),
+                "latitude",spot.get("latitude"),"longitude",spot.get("longitude"));
+        }else {
+            if(toLatitude==null || toLongitude==null)throw Problem.invalid("请提供目的地景点或完整经纬度");
+            if(!inFujianBounds(toLatitude.doubleValue(),toLongitude.doubleValue()))throw Problem.invalid("目的地坐标超出福建导览范围");
+            target=Map.of("latitude",toLatitude,"longitude",toLongitude);
+        }
+        double toLat=((Number)target.get("latitude")).doubleValue(),toLng=((Number)target.get("longitude")).doubleValue();
         Map<String,Object> route=null;
         boolean cooled=System.currentTimeMillis()<tencentCooldownUntil;
         if(!key.isBlank() && !(fallbackEnabled && cooled)) {
-            try{route=tencentRoute(mode,fromLat,fromLng,toLat,toLng,target);tencentCooldownUntil=0;}
+            try{route=tencentRoute(mode,fromLat,fromLng,toLat,toLng,targetSpotId);tencentCooldownUntil=0;}
             catch(Problem upstream) {
                 boolean quotaOrDown=Set.of("UPSTREAM_UNAVAILABLE","UPSTREAM_TIMEOUT").contains(upstream.code);
                 if(!fallbackEnabled || !quotaOrDown)throw upstream;
                 // 配额或超时后冷却十分钟，避免每次请求都先等一次腾讯超时。
                 tencentCooldownUntil=System.currentTimeMillis()+600_000;
-                LOG.warn("腾讯路线不可用，改用备用路线源 spotId={} code={}",target,upstream.code);
+                LOG.warn("腾讯路线不可用，改用备用路线源 spotId={} code={}",targetSpotId,upstream.code);
             }
         }else if(!fallbackEnabled) {
             throw new Problem(503,"UPSTREAM_UNAVAILABLE","路线服务尚未配置，请联系管理员");
         }
-        if(route==null)route=fallbackRoute(mode,fromLat,fromLng,toLat,toLng,target);
+        if(route==null)route=fallbackRoute(mode,fromLat,fromLng,toLat,toLng,targetSpotId);
         var out=new LinkedHashMap<String,Object>(route);
-        out.put("target",Map.of("id",spot.get("id").toString(),"name",spot.get("name"),"latitude",spot.get("latitude"),"longitude",spot.get("longitude")));
+        out.put("target",target);
         return out;
     }
 
-    private Map<String,Object> tencentRoute(String mode,double fromLat,double fromLng,double toLat,double toLng,long spotId) {
+    private Map<String,Object> tencentRoute(String mode,double fromLat,double fromLng,double toLat,double toLng,Long spotId) {
         JsonNode root=callUpstream(mode,fromLat,fromLng,toLat,toLng,spotId);
         JsonNode routes=root.path("result").path("routes");
         if(!routes.isArray() || routes.isEmpty())throw new Problem(422,"NO_ROUTE","两地之间暂未找到可行路线，请更换起点或出行方式");
@@ -123,7 +173,7 @@ public class MapService {
     }
 
     /** 备用路线源：OpenStreetMap OSRM，返回WGS84折线，此处转换为GCJ02后再给页面。 */
-    private Map<String,Object> fallbackRoute(String mode,double fromLat,double fromLng,double toLat,double toLng,long spotId) {
+    private Map<String,Object> fallbackRoute(String mode,double fromLat,double fromLng,double toLat,double toLng,Long spotId) {
         String profile=mode.equals("WALKING")?"routed-foot":"routed-car";
         double[] fromWgs=gcjToWgs(fromLat,fromLng),toWgs=gcjToWgs(toLat,toLng);
         String url=fallbackBase.replaceAll("/+$","")+"/"+profile+"/route/v1/driving/"
@@ -206,28 +256,37 @@ public class MapService {
         return ret;
     }
 
-    private JsonNode callUpstream(String mode,double fromLat,double fromLng,double toLat,double toLng,long spotId) {
+    private JsonNode callUpstream(String mode,double fromLat,double fromLng,double toLat,double toLng,Long spotId) {
         String path=mode.equals("WALKING")?"walking":"driving";
         String url=baseUrl.replaceAll("/+$","")+"/ws/direction/v1/"+path+"/?from="+fmt(fromLat)+","+fmt(fromLng)
-            +"&to="+fmt(toLat)+","+fmt(toLng)+"&key="+URLEncoder.encode(key,StandardCharsets.UTF_8);
+            +"&to="+fmt(toLat)+","+fmt(toLng)+"&key="+encode(key);
+        return callTencent(url,"路线服务",spotId);
+    }
+
+    private JsonNode callTencent(String url,String service,Long spotId) {
         HttpRequest request;
         try{request=HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(timeoutMs)).GET().build();}
-        catch(IllegalArgumentException e){throw new Problem(500,"INTERNAL_ERROR","路线服务配置不正确");}
+        catch(IllegalArgumentException e){throw new Problem(500,"INTERNAL_ERROR",service+"配置不正确");}
         HttpResponse<String> response;
         try{response=http.send(request,HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));}
-        catch(java.net.http.HttpTimeoutException e){LOG.warn("路线上游超时 spotId={} mode={}",spotId,mode);throw new Problem(504,"UPSTREAM_TIMEOUT","路线服务响应超时，请稍后重试");}
-        catch(java.io.IOException | InterruptedException e){if(e instanceof InterruptedException)Thread.currentThread().interrupt();LOG.warn("路线上游不可用 spotId={} mode={} reason={}",spotId,mode,e.getClass().getSimpleName());throw new Problem(503,"UPSTREAM_UNAVAILABLE","路线服务暂时不可用，请稍后重试");}
-        if(response.statusCode()!=200){LOG.warn("路线上游HTTP异常 spotId={} status={}",spotId,response.statusCode());throw new Problem(503,"UPSTREAM_UNAVAILABLE","路线服务暂时不可用，请稍后重试");}
+        catch(java.net.http.HttpTimeoutException e){LOG.warn("{}上游超时 spotId={}",service,spotId);throw new Problem(504,"UPSTREAM_TIMEOUT",service+"响应超时，请稍后重试");}
+        catch(java.io.IOException | InterruptedException e){if(e instanceof InterruptedException)Thread.currentThread().interrupt();LOG.warn("{}上游不可用 spotId={} reason={}",service,spotId,e.getClass().getSimpleName());throw new Problem(503,"UPSTREAM_UNAVAILABLE",service+"暂时不可用，请稍后重试");}
+        if(response.statusCode()!=200){LOG.warn("{}上游HTTP异常 spotId={} status={}",service,spotId,response.statusCode());throw new Problem(503,"UPSTREAM_UNAVAILABLE",service+"暂时不可用，请稍后重试");}
         JsonNode root;
-        try{root=json.readTree(response.body());}catch(Exception e){throw new Problem(503,"UPSTREAM_UNAVAILABLE","路线服务返回内容无法解析");}
-        int status=root.path("status").asInt(-1);
+        try{root=json.readTree(response.body());}catch(Exception e){throw new Problem(503,"UPSTREAM_UNAVAILABLE",service+"返回内容无法解析");}
+        int status=root==null?-1:root.path("status").asInt(-1);
         if(status!=0) {
-            // 只记录上游状态码，不记录Key、起点或原始报文。
-            LOG.warn("路线上游拒绝 spotId={} upstreamStatus={} message={}",spotId,status,root.path("message").asText(""));
-            throw new Problem(503,"UPSTREAM_UNAVAILABLE","路线服务暂时不可用，请稍后重试");
+            LOG.warn("{}上游拒绝 spotId={} upstreamStatus={}",service,spotId,status);
+            throw new Problem(503,"UPSTREAM_UNAVAILABLE",service+"暂时不可用，请稍后重试");
         }
         return root;
     }
+
+    private static boolean inFujianBounds(double latitude,double longitude) {
+        return latitude>=FUJIAN_SOUTH && latitude<=FUJIAN_NORTH && longitude>=FUJIAN_WEST && longitude<=FUJIAN_EAST;
+    }
+
+    private static String encode(String value) { return URLEncoder.encode(value,StandardCharsets.UTF_8); }
     private static String fmt(double value) { return BigDecimal.valueOf(value).setScale(6,RoundingMode.HALF_UP).toPlainString(); }
 
     /** 腾讯Direction v1：扁平数组首对为十进制度，后续每项为相对同轴上一点的微度差分。 */

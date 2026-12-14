@@ -34,6 +34,7 @@ function harness(options = {}, previous = []) {
 }
 
 const cases = [
+  ['/pages/me/edit', '登录后可修改头像和昵称。'],
   ['/pages/orders/index', '登录后可查看和管理你的订单。'],
   ['/pages/orders/detail?orderNo=T' + 'a'.repeat(32), '登录后可查看和管理你的订单。'],
   ['/pages/spot/detail?id=8', '登录后可收藏这个景点，方便下次查看。'],
@@ -65,7 +66,7 @@ test('无目标、普通浏览与未知目标均使用通用说明', () => {
 
 test('恶意或无效 returnTo 先被安全路由拒绝，不按路径前缀显示专用文案或回显输入', () => {
   for (const returnTo of [null, {}, ['x'], 'https://example.com/secret', '//example.com', '%zz', '/pages/../auth/index',
-    '/pages/orders/index?token=secret', '/pages/spot/detail?id=8&token=secret', '/pages/spot/detail?id=8&id=9',
+    '/pages/orders/index?token=secret', '/pages/me/edit?token=secret', '/pages/spot/detail?id=8&token=secret', '/pages/spot/detail?id=8&id=9',
     '/pages/spot/detail?id=0', '/pages/community/edit?title=secret', '/pages/community/comments?userId=secret',
     '/pages/booking/index?scenicId=8&ticketProductId=2&token=secret', '/pages/community/detail?id=8#secret',
     '/pages/community/favorites?__proto__=secret', '/pages/hotel/booking?hotelId=8']) {

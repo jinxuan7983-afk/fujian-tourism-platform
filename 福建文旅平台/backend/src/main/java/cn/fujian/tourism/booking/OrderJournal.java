@@ -11,5 +11,12 @@ import org.springframework.stereotype.Component;
 public class OrderJournal {
     private final JdbcTemplate db;
     public OrderJournal(JdbcTemplate db){this.db=db;}
-    public void write(long id,String before,String after,String action,String actor,Long subject,String reason,LocalDateTime now){String request=MDC.get("requestId");if(request==null)request=UUID.randomUUID().toString();db.update("INSERT INTO order_event(order_id,from_status,to_status,action,actor_type,actor_id,reason,request_id,created_at) VALUES (?,?,?,?,?,?,?,?,?)",id,before,after,action,actor,subject,reason,request,now);}
+    public void write(long id,String before,String after,String action,String actor,Long subject,String reason,LocalDateTime now) {
+        write(id,before,after,action,actor,subject,reason,now,0);
+    }
+    public void write(long id,String before,String after,String action,String actor,Long subject,String reason,LocalDateTime now,long refundAttempt) {
+        String request=MDC.get("requestId");
+        if(request==null)request=UUID.randomUUID().toString();
+        db.update("INSERT INTO order_event(order_id,from_status,to_status,action,actor_type,actor_id,reason,request_id,created_at,refund_attempt) VALUES (?,?,?,?,?,?,?,?,?,?)",id,before,after,action,actor,subject,reason,request,now,refundAttempt);
+    }
 }

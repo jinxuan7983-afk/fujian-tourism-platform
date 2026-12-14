@@ -43,7 +43,7 @@ async function recordPage(page, expected, label) {
 async function main() {
   fs.writeFileSync(output, JSON.stringify(report, null, 2), { flag: 'wx' }); owned = true
   const app = JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8'))
-  check('源清单全部页面JSON存在且可解析', app.pages.length === 19 && app.pages.every(p => {
+  check('源清单全部页面JSON存在且可解析', app.pages.includes('pages/me/edit') && new Set(app.pages).size === app.pages.length && app.pages.every(p => {
     const f = path.join(root, 'miniprogram', p + '.json'); return fs.existsSync(f) && !!JSON.parse(fs.readFileSync(f, 'utf8'))
   }))
   const added = ['pages/index/index', 'pages/map/index', 'pages/content/list', 'pages/content/detail']

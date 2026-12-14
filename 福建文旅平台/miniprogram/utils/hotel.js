@@ -56,7 +56,7 @@ function stayQuoteView(quote, selection, money) {
     if (!validId(quote.roomTypeId) || !Number.isSafeInteger(quote.amountCents) || quote.amountCents < 0) return unknown
     return { available: true, amountText: money(quote.amountCents), roomTypeId: quote.roomTypeId, status: quote.status, statusText: '' }
   }
-  const labels = { NO_ROOMS: '暂无可预订房型', CUTOFF: '所选入住日已过14:00预订截止', UNAVAILABLE: '所选日期或间数暂无可订房型' }
+  const labels = { NO_ROOMS: '暂无可预订房型', CUTOFF: '所选入住日已结束，请修改入住日期', UNAVAILABLE: '所选日期或间数暂无可订房型' }
   if (typeof quote.status !== 'string' || !Object.prototype.hasOwnProperty.call(labels, quote.status)) return unknown
   return { ...unknown, status: quote.status, statusText: labels[quote.status] }
 }

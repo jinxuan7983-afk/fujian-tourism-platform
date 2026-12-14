@@ -1,29 +1,94 @@
-<view wx:if="{{loading}}" class="state-box">正在打开这段旅程…</view>
-<view wx:elif="{{!note}}" class="state-box"><view>{{unavailable ? '这篇游记暂未公开' : error}}</view><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button bindtap="retry">重新加载</button><button bindtap="backList">返回社区</button></view>
-<view wx:else class="community-page">
-  <text class="eyebrow">TRAVEL NOTE · FUJIAN</text>
-  <view class="detail-head"><view class="detail-title">{{note.title}}</view><view class="detail-author"><image wx:if="{{note.authorAvatarUrl}}" class="note-avatar" src="{{note.authorAvatarUrl}}" mode="aspectFill"/><text>{{note.authorNickname}}</text><text>·</text><text>{{note.publishedText}}</text></view></view>
-  <view class="detail-content" user-select>{{note.content}}</view>
-  <view wx:if="{{note.imageUrls.length}}" class="detail-images"><image wx:for="{{note.imageUrls}}" wx:key="*this" src="{{item}}" mode="widthFix" data-url="{{item}}" bindtap="preview"/></view>
-  <view wx:if="{{note.scenicId && scenicUnavailable}}" class="detail-scenic">关联景点暂不可查看</view>
-  <view wx:elif="{{note.scenicId}}" class="detail-scenic" bindtap="openScenic">
-    <text>{{scenicName ? '查看景点 · ' + scenicName : '查看关联景点'}}</text><text>›</text>
+<view wx:if="{{loading}}" class="community-page">
+  <view class="community-progress">正在打开游记…</view>
+</view>
+<view wx:elif="{{!note}}" class="community-page">
+  <view class="empty-community community-empty">
+    <view class="community-empty-title">{{unavailable ? '这篇游记暂未公开' : '游记加载失败'}}</view>
+    <view wx:if="{{!unavailable && error}}">{{error}}</view>
+    <button wx:if="{{requestId}}" class="community-button community-trace" bindtap="copyRequestId">复制追踪编号</button>
+    <view class="community-action-row">
+      <button class="community-button community-button-secondary" bindtap="retry">重新加载</button>
+      <button class="community-button community-button-primary" bindtap="backList">返回社区</button>
+    </view>
   </view>
-  <view class="like-bar"><button class="{{note.liked ? 'liked' : ''}}" loading="{{liking}}" bindtap="toggleLike">{{note.liked ? '★ 已点赞' : '☆ 点赞'}} · {{note.likeCount}}</button></view>
-  <view id="refresh-error" wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><text bindtap="refresh">重新加载</text></view>
-  <view wx:if="{{commentError}}" class="booking-error"><text>{{commentError}}</text></view>
-  <view class="comment-head"><text>公开评论</text><text>{{commentTotal}} 条</text></view>
-  <view wx:for="{{comments}}" wx:key="id" class="comment-item"><view class="comment-top"><image wx:if="{{item.avatarUrl}}" class="note-avatar" src="{{item.avatarUrl}}" mode="aspectFill"/><text>{{item.nickname}}</text><text>·</text><text>{{item.createdText}}</text></view><view class="comment-body">{{item.content}}</view></view>
-  <view wx:if="{{!comments.length && !commentsLoading}}" class="empty-community">还没有公开评论</view>
-  <view wx:if="{{hasMore}}" class="state-box" bindtap="moreComments">查看更多评论</view>
-  <view wx:if="{{commentLoggedIn}}" id="note-comment-editor" class="comment-form">
-    <view wx:if="{{commentChecking}}" class="comment-tip">正在核对上次评论…</view>
-    <view wx:if="{{commentNotice}}" class="comment-tip"><text>{{commentNotice}}</text><button bindtap="writeAnotherComment">写新评论</button></view>
-    <view wx:if="{{commentReceiptError}}" class="booking-error"><text>{{commentReceiptError}}</text><button bindtap="recoverComment">重新核对</button></view>
-    <textarea value="{{commentText}}" maxlength="500" auto-height focus="{{commentFocused}}" placeholder="写下你的见闻与建议…" bindinput="commentInput" bindblur="commentBlur"/>
-    <button loading="{{sending}}" disabled="{{sending || commentChecking || commentReceiptError || commentNotice}}" bindtap="submitComment">发送</button>
+</view>
+<view wx:else class="community-page community-article">
+  <view class="community-reading-card">
+    <view class="detail-title">{{note.title}}</view>
+    <view class="detail-author feed-byline">
+      <view class="feed-author">
+        <image wx:if="{{note.authorAvatarUrl}}" class="note-avatar" src="{{note.authorAvatarUrl}}" mode="aspectFill"/>
+        <text class="community-author">{{note.authorNickname}}</text>
+      </view>
+      <text wx:if="{{note.publishedText}}">{{note.publishedText}}</text>
+    </view>
+    <view class="detail-content" user-select>{{note.content}}</view>
+    <view wx:if="{{note.imageUrls.length}}" class="detail-images">
+      <image wx:for="{{note.imageUrls}}" wx:key="*this" src="{{item}}" mode="widthFix" lazy-load data-url="{{item}}" bindtap="preview"/>
+    </view>
+    <view wx:if="{{note.scenicId && scenicUnavailable}}" class="detail-scenic scenic-unavailable">关联景点暂不可查看</view>
+    <view wx:elif="{{note.scenicId}}" class="detail-scenic" bindtap="openScenic">
+      <text>{{scenicName ? '查看景点 · ' + scenicName : '查看关联景点'}}</text><text>›</text>
+    </view>
+    <view class="community-action-row community-reactions">
+      <button class="community-button {{note.liked ? 'community-button-primary' : 'community-button-secondary'}}"
+        loading="{{liking}}" disabled="{{liking}}" bindtap="toggleLike">{{note.liked ? '已点赞' : '点赞'}} · {{note.likeCount}}</button>
+      <button class="community-button community-button-secondary" bindtap="jumpToComments">查看评论</button>
+    </view>
   </view>
-  <button wx:else class="booking-primary comment-login" bindtap="loginToComment">登录后写评论</button>
-  <view class="comment-tip">评论需经管理员审核，通过后才会公开；可在“我的评论”查看审核状态。</view>
-  <view class="page-footer">山海有约 · 闽地相逢</view>
+
+  <view id="refresh-error" wx:if="{{error}}" class="booking-error community-feedback">
+    <text>{{error}}</text>
+    <button wx:if="{{requestId}}" class="community-button community-trace" bindtap="copyRequestId">复制追踪编号</button>
+    <button class="community-button community-button-secondary" bindtap="refresh">重新加载游记</button>
+  </view>
+
+  <view id="public-note-comments" class="community-reading-card community-comments">
+    <view class="community-section-heading">
+      <text>公开评论</text><text wx:if="{{!commentsRetryPage}}">{{commentTotal}} 条</text>
+    </view>
+    <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+      <view class="comment-top feed-byline">
+        <view class="feed-author">
+          <image wx:if="{{item.avatarUrl}}" class="note-avatar" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load/>
+          <text class="community-author">{{item.nickname}}</text>
+        </view>
+        <text wx:if="{{item.createdText}}">{{item.createdText}}</text>
+      </view>
+      <view class="comment-body">{{item.content}}</view>
+    </view>
+    <view wx:if="{{commentsLoading}}" class="community-progress">{{comments.length ? '正在加载更多评论…' : '正在加载评论…'}}</view>
+    <view wx:elif="{{commentsRetryPage}}" class="booking-error community-feedback">
+      <text>{{commentsError || '暂时无法读取评论，请重试。'}}</text>
+      <button class="community-button community-button-secondary" bindtap="retryComments">重试{{commentsRetryPage > 1 ? '本页' : '评论'}}</button>
+    </view>
+    <view wx:elif="{{!comments.length}}" class="community-progress">还没有公开评论</view>
+    <button wx:elif="{{hasMore}}" class="community-button community-load-more" bindtap="moreComments">查看更多评论</button>
+
+    <view wx:if="{{commentLoggedIn}}" id="note-comment-editor" class="comment-form community-comment-editor">
+      <view class="community-section-heading">
+        <text>写评论</text><text>{{commentText.length}} / 500</text>
+      </view>
+      <view wx:if="{{commentChecking}}" class="comment-tip">正在核对上次评论…</view>
+      <view wx:if="{{commentNotice}}" class="community-comment-notice">
+        <text>{{commentNotice}}</text>
+        <button class="community-button community-button-secondary" bindtap="writeAnotherComment">写新评论</button>
+      </view>
+      <view wx:if="{{commentReceiptError}}" class="booking-error community-feedback">
+        <text>{{commentReceiptError}}</text>
+        <button class="community-button community-button-secondary" bindtap="recoverComment">重新核对</button>
+      </view>
+      <block wx:if="{{!commentChecking && !commentReceiptError && !commentNotice}}">
+        <textarea value="{{commentText}}" maxlength="500" auto-height focus="{{commentFocused}}"
+          placeholder="写下你的见闻与建议" bindinput="commentInput" bindblur="commentBlur"/>
+        <view wx:if="{{commentError}}" class="comment-inline-error">{{commentError}}</view>
+        <button class="community-button community-button-primary" loading="{{sending}}" disabled="{{sending || !commentText.length}}" bindtap="submitComment">提交评论</button>
+      </block>
+    </view>
+    <view wx:else>
+      <view wx:if="{{commentError}}" class="comment-inline-error">{{commentError}}</view>
+      <button class="community-button community-button-primary comment-login" bindtap="loginToComment">登录后写评论</button>
+    </view>
+    <view class="comment-tip">评论通过审核后公开，可在“我的评论”查看进度。</view>
+  </view>
 </view>

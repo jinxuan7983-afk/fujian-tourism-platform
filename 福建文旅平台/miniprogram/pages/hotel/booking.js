@@ -167,7 +167,20 @@ Page({
     }
     finally { if (this._alive) this.setData({ submitting: false }) }
   },
-  adjust() { if (!this.data.submitting && !this.data.uncertain && !this._confirming) { const pages = getCurrentPages(), previous = pages[pages.length - 2]; if (previous && previous.route === 'pages/hotel/detail' && previous._id === this._options.hotelId) { previous._focusDates = true; wx.navigateBack() } else wx.redirectTo({ url: '/pages/hotel/detail?id=' + this._options.hotelId + '&edit=1' }) } },
+  adjust() {
+    if (this.data.submitting || this.data.uncertain || this._confirming) return
+    const { hotelId, roomTypeId } = this._options
+    if (!ranges.validId(hotelId)) { wx.redirectTo({ url: '/pages/hotel/list' }); return }
+    const pages = getCurrentPages(), previous = pages[pages.length - 2]
+    if (previous?.route === 'pages/hotel/detail' && previous._id === hotelId) {
+      previous._focusDates = true
+      wx.navigateBack()
+      return
+    }
+    const { checkIn, checkOut, quantity } = this.data
+    const stay = this._target ? `&roomTypeId=${roomTypeId}&checkIn=${checkIn}&checkOut=${checkOut}&quantity=${quantity}` : ''
+    wx.redirectTo({ url: `/pages/hotel/detail?id=${hotelId}&edit=1${stay}` })
+  },
   viewOrders() { wx.navigateTo({ url: '/pages/orders/index' }) },
   copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) }
 })

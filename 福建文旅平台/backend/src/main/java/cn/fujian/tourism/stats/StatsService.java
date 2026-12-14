@@ -34,14 +34,14 @@ public class StatsService {
     }
     private Map<String,Object> confirmTotals(Range r,String type){
         var args=new ArrayList<Object>(List.of(r.from(),r.until()));if(!type.isEmpty())args.add(type);
-        var row=db.queryForMap("SELECT COUNT(*) confirmedCount,COALESCE(SUM(amount_cents),0) confirmedAmountCents,COALESCE(SUM(CASE WHEN status IN ('CONFIRMED','COMPLETED') THEN amount_cents ELSE 0 END),0) currentValidAmountCents FROM booking_order WHERE confirmed_at>=? AND confirmed_at<?"+(type.isEmpty()?"":" AND order_type=?"),args.toArray());return numeric(row);
+        var row=db.queryForMap("SELECT COUNT(*) confirmedCount,COALESCE(SUM(amount_cents),0) confirmedAmountCents,COALESCE(SUM(CASE WHEN status IN ('CONFIRMED','CHECKED_IN','COMPLETED','NO_SHOW','UNUSED') THEN amount_cents ELSE 0 END),0) currentValidAmountCents FROM booking_order WHERE confirmed_at>=? AND confirmed_at<?"+(type.isEmpty()?"":" AND order_type=?"),args.toArray());return numeric(row);
     }
     public List<Map<String,Object>> orders(String start,String end,String type){
         var r=range(start,end);if(!type.isEmpty() && !Set.of("TICKET","HOTEL").contains(type))throw Problem.invalid("订单类型不正确");
         var args=new ArrayList<Object>(List.of(r.from(),r.until()));if(!type.isEmpty())args.add(type);
         String filter=type.isEmpty()?"":" AND order_type=?";
         var created=index(db.queryForList("SELECT DATE(created_at) day,COUNT(*) createdCount FROM booking_order WHERE created_at>=? AND created_at<?"+filter+" GROUP BY DATE(created_at)",args.toArray()));
-        var confirmed=index(db.queryForList("SELECT DATE(confirmed_at) day,COUNT(*) confirmedCount,COALESCE(SUM(amount_cents),0) confirmedAmountCents,COALESCE(SUM(CASE WHEN status IN ('CONFIRMED','COMPLETED') THEN amount_cents ELSE 0 END),0) currentValidAmountCents FROM booking_order WHERE confirmed_at>=? AND confirmed_at<?"+filter+" GROUP BY DATE(confirmed_at)",args.toArray()));
+        var confirmed=index(db.queryForList("SELECT DATE(confirmed_at) day,COUNT(*) confirmedCount,COALESCE(SUM(amount_cents),0) confirmedAmountCents,COALESCE(SUM(CASE WHEN status IN ('CONFIRMED','CHECKED_IN','COMPLETED','NO_SHOW','UNUSED') THEN amount_cents ELSE 0 END),0) currentValidAmountCents FROM booking_order WHERE confirmed_at>=? AND confirmed_at<?"+filter+" GROUP BY DATE(confirmed_at)",args.toArray()));
         var rows=new ArrayList<Map<String,Object>>();
         for(var day=r.start();!day.isAfter(r.end());day=day.plusDays(1)){
             var row=new LinkedHashMap<String,Object>();row.put("date",day.toString());row.put("createdCount",value(created,day,"createdCount"));for(String key:List.of("confirmedCount","confirmedAmountCents","currentValidAmountCents"))row.put(key,value(confirmed,day,key));rows.add(row);
@@ -73,7 +73,7 @@ public class StatsService {
         }).toList();return Map.of("items",rows,"total",total,"page",page,"size",size);
     }
     // 读取侧只暴露业务摘要白名单，未来或历史日志意外包含凭证时也不向界面回传。
-    private static final Set<String> SUMMARY_KEYS=Set.of("status","version","name","title","scenicId","hotelId","assetId","dates","passwordChanged","sessionsRevoked");
+    private static final Set<String> SUMMARY_KEYS=Set.of("status","refundStatus","refundAttempt","version","name","title","scenicId","hotelId","assetId","dates","passwordChanged","sessionsRevoked");
     private Object summary(Object raw){
         if(raw==null)return null;
         try{var node=json.readTree(raw.toString());var safe=new LinkedHashMap<String,Object>();for(String key:SUMMARY_KEYS)if(node.has(key)){var value=node.get(key);if(value.isValueNode())safe.put(key,value.isTextual()?mask(value.asText()):json.convertValue(value,Object.class));else if(key.equals("dates") && value.isArray())safe.put(key,json.convertValue(value,List.class));}return safe;}

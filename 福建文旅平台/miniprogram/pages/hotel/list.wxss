@@ -1,11 +1,108 @@
 @import "../../styles/booking.wxss";
-.hotel-availability-count{margin-top:6rpx;color:#365e42;font-weight:600;line-height:1.55}
-.hotel-no-rooms{margin:18rpx 0;padding:20rpx;background:#eef2e7;border-radius:8rpx;color:#365e42;font-size:25rpx;line-height:1.55}
-.hotel-suggestion{margin-top:14rpx;font-weight:600}
-.hotel-suggestion-note{margin-top:8rpx;font-size:23rpx;font-weight:400;color:#526c4c}
-.hotel-no-room-actions{display:flex;flex-wrap:wrap;gap:12rpx;margin-top:14rpx}
-.hotel-no-room-actions button{width:auto;min-height:64rpx;margin:0;padding:0 18rpx;line-height:64rpx;background:#2d6044;color:#fffef1;border-radius:8rpx;font-size:25rpx}
-.hotel-no-room-actions button[disabled]{color:#64775b;background:#e0e9dc}
-.hotel-no-room-actions button:last-child{background:#dce6d6;color:#31583f}
-.hotel-search{display:flex;flex-wrap:wrap;gap:16rpx;margin:28rpx 0;align-items:center}.hotel-search input{flex:1;min-width:0;height:76rpx;padding:0 18rpx;line-height:1.5;background:#fffef8;border:1rpx solid #dfe7d8;border-radius:8rpx;font-size:25rpx}.hotel-search button{width:auto;flex:0 0 auto;height:76rpx;min-height:0;padding:0 24rpx;margin:0;display:flex;align-items:center;justify-content:center;font-size:25rpx;line-height:1.4;background:#2d6044;color:#fffef1;border-radius:8rpx}.hotel-search picker{width:100%;font-size:25rpx;color:#718b61}.hotel-card{padding:0;overflow:hidden}.hotel-card image,.hotel-placeholder{width:100%;height:220rpx;background:#dce6d0}.hotel-placeholder{display:flex;align-items:center;justify-content:center;color:#738a64;font-size:35rpx}.hotel-card-body{padding:26rpx}.hotel-name{font-size:33rpx;line-height:1.6;color:#31583f;font-weight:600;word-break:break-all}.hotel-open{display:block;font-size:24rpx;color:#577e50;margin-top:18rpx}
-.stay-search-title{font-size:29rpx;font-weight:600;color:#31583f;margin-bottom:22rpx}.stay-date-row{display:flex;gap:14rpx}.stay-date-row picker{flex:1;min-width:0}.stay-field{background:#eef2e7;border-radius:8rpx;padding:18rpx 12rpx;color:#365e42;font-size:25rpx;line-height:1.8}.stay-field .field-label{display:block;font-size:23rpx;margin:0 0 6rpx;color:#586f50}.stay-quantity{display:flex;align-items:center;justify-content:space-between;margin-top:22rpx;font-size:26rpx;color:#526c4c}.stay-quantity .quantity-stepper{display:flex;align-items:center;gap:20rpx}.stay-quantity button{width:64rpx;height:64rpx;min-height:0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;line-height:1;font-size:30rpx;color:#315b3e;background:#edf1e5;border-radius:6rpx}.stay-quantity button[disabled]{color:#a0ad98;background:#f5f6f0}.stay-search-hint,.hotel-quote-note{font-size:24rpx;line-height:1.8;color:#64775b;margin-top:16rpx}.hotel-result-count{font-size:25rpx;color:#5d7454;margin:14rpx 0}.hotel-stay-summary{font-size:25rpx;color:#5d7454;margin-top:18rpx}.hotel-price{font-size:25rpx;color:#365e42;margin-top:8rpx}.hotel-price text{font-size:38rpx;font-weight:600}.hotel-quote-unavailable{font-size:26rpx;line-height:1.8;color:#856d3e;margin-top:10rpx}
+@import "../booking/flow.wxss";
+
+.stay-search-title {
+  margin-bottom: 16rpx;
+  color: #234d3d;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.stay-date-row,.hotel-search-row { display: flex; gap: 12rpx; }
+.stay-date-row picker { flex: 1; min-width: 0; }
+.stay-field {
+  min-height: 44px;
+  padding: 14rpx;
+  border-radius: 10rpx;
+  background: #edf3e9;
+  color: #234d3d;
+  font-size: 26rpx;
+  line-height: 1.45;
+}
+.stay-field .field-label { display: block; margin: 0 0 4rpx; font-size: 23rpx; }
+.stay-quantity,.hotel-linked-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+  color: #405c4a;
+  font-size: 26rpx;
+}
+.stay-quantity .quantity-stepper { display: flex; align-items: center; gap: 18rpx; }
+.stay-search-hint {
+  margin-top: 16rpx;
+  color: #526959;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+.hotel-search-row input {
+  flex: 1;
+  min-width: 0;
+  height: 88rpx;
+  min-height: 44px;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+  line-height: normal;
+}
+.hotel-search-row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 104rpx;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 18rpx;
+  margin: 0;
+  color: #fff;
+  background: #1f5136;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+.hotel-search picker { display: block; margin-top: 12rpx; }
+.hotel-search .picker-value { min-height: 44px; }
+.hotel-linked-filter > text { flex: 1; min-width: 0; word-break: break-word; }
+.hotel-linked-filter .booking-secondary { width: fit-content; margin: 0; }
+.hotel-result-count { margin: 24rpx 2rpx 0; color: #405c4a; font-size: 25rpx; }
+.hotel-availability-count { margin-top: 6rpx; color: #365e42; line-height: 1.55; }
+.hotel-no-rooms {
+  margin: 18rpx 0;
+  padding: 20rpx;
+  background: #edf3e9;
+  border-radius: 12rpx;
+  color: #365e42;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+.hotel-suggestion { margin-top: 14rpx; font-weight: 600; }
+.hotel-suggestion-note { margin-top: 8rpx; font-size: 23rpx; font-weight: 400; color: #526959; }
+.hotel-no-room-actions { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 14rpx; }
+.hotel-no-room-actions button {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10rpx 18rpx;
+  line-height: 1.4;
+  background: #1f5136;
+  color: #fff;
+  border-radius: 10rpx;
+  font-size: 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hotel-no-room-actions button:last-child { background: #dfe9dc; color: #254f38; }
+.hotel-no-room-actions button[disabled] { color: #526459; background: #e6ebe4; }
+.hotel-card { padding: 0; overflow: hidden; }
+.hotel-card image,.hotel-placeholder { display: block; width: 100%; height: 250rpx; background: #e2ece0; }
+.hotel-placeholder { display: flex; align-items: center; justify-content: center; color: #365e42; font-size: 36rpx; }
+.hotel-card-body { padding: 24rpx; }
+.hotel-name { color: #234d3d; font-size: 33rpx; font-weight: 600; line-height: 1.45; word-break: break-word; }
+.hotel-stay-summary { margin-top: 18rpx; color: #526959; font-size: 24rpx; }
+.hotel-price { margin-top: 8rpx; color: #1f5136; font-size: 25rpx; }
+.hotel-price text { font-size: 40rpx; font-weight: 650; }
+.hotel-quote-unavailable { margin-top: 10rpx; color: #745524; font-size: 25rpx; line-height: 1.6; }
+.hotel-open { display: block; margin-top: 18rpx; font-size: 25rpx; color: #1f5136; }

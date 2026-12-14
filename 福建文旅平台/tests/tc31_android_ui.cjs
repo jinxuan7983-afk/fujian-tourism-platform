@@ -168,6 +168,18 @@ async function deadline(promise, milliseconds, label) {
   finally { clearTimeout(timer) }
 }
 const sdk = (operation, label) => deadline(operation, sdkTimeout, label)
+function naturalCadence(start, previous, current) {
+  const sampledSeconds = (current.at - start.at) / 1000
+  const sampleInterval = (current.at - previous.at) / 1000
+  const audioInterval = current.native.currentTime - previous.native.currentTime
+  const driftSeconds = current.native.currentTime - start.native.currentTime - sampledSeconds
+  const eventChanged = ['pause', 'seeking', 'seeked', 'stop', 'ended', 'error'].some(
+    key => (current.eventCounts[key] || 0) !== (start.eventCounts[key] || 0))
+  return { sampledSeconds, sampleInterval, audioInterval, driftSeconds,
+    accepted: !current.native.paused && sampleInterval > 0 && Math.abs(driftSeconds) <= 5
+      && audioInterval <= sampleInterval + 2 && audioInterval >= Math.max(0, sampleInterval * .65 - 2)
+      && !eventChanged }
+}
 async function sample() {
   const value = await sdk(mini.evaluate(() => {
     const m = getApp().globalData.__tc31Android
@@ -470,25 +482,32 @@ async function main() {
     && firstB.expiresAtEpoch === b.descriptor.expiresAtEpoch && firstB.requestAtEpoch < firstB.expiresAtEpoch && [200, 206].includes(firstB.upstreamStatus)
     && contentGeometry(firstB, cases.B.fileBytes) !== null)
   await until(trace, n => n.events.some(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === firstB.requestId && e.handoffs.some(h => h.bytes > 0)))
-  const wallStart = Date.now(), monotonicStart = process.hrtime.bigint(), baselineCounts = { ...started.eventCounts }
+  const wallStart = Date.now(), monotonicStart = process.hrtime.bigint()
   const naturalElapsed = () => Number(process.hrtime.bigint() - monotonicStart) / 1e9
-  let previousNative = started.native.currentTime, previousElapsed = 0
+  let previous = started
   while (true) {
     const remaining = (780 - naturalElapsed()) * 1000
     if (remaining <= 0) throw Error('Android自然长播780秒内未达门槛')
     const s = healthy(await deadline(sample(), remaining, 'natural Android audio sample'), 'B'), elapsed = naturalElapsed()
-    if (s.native.paused || Math.abs(s.native.currentTime - started.native.currentTime - elapsed) > 5
-      || s.native.currentTime - previousNative > elapsed - previousElapsed + 2
-      || s.native.currentTime - previousNative < Math.max(0, (elapsed - previousElapsed) * .65 - 2)
-      || ['pause', 'seeking', 'seeked', 'stop', 'ended', 'error'].some(k => (s.eventCounts[k] || 0) !== (baselineCounts[k] || 0))) throw Error('自然等待中的进度不连续或发生未授权跳转/暂停')
-    previousNative = s.native.currentTime; previousElapsed = elapsed
-    console.log(JSON.stringify({ phase: 'android-natural-wait', nativeSeconds: s.native.currentTime, elapsedSeconds: Math.round(elapsed), expiryInSeconds: Math.ceil(firstB.expiresAtEpoch - Date.now() / 1000) }))
+    // Measure playback where the SDK reads it. Network and evidence-write delays
+    // still count toward the overall host timeout, but cannot look like pauses.
+    const cadence = naturalCadence(started, previous, s)
+    if (!cadence.accepted) {
+      report.naturalClockFailure = { ...cadence, hostSeconds: elapsed }
+      throw Error('自然等待中的进度不连续或发生未授权跳转/暂停')
+    }
+    previous = s
+    console.log(JSON.stringify({ phase: 'android-natural-wait', nativeSeconds: s.native.currentTime,
+      elapsedSeconds: Math.round(elapsed), deviceSampledSeconds: Math.round(cadence.sampledSeconds),
+      expiryInSeconds: Math.ceil(firstB.expiresAtEpoch - Date.now() / 1000) }))
     if (elapsed > 780) throw Error('Android自然长播780秒内未达门槛')
-    if (s.native.currentTime > 603 && elapsed > 600 && Date.now() / 1000 > firstB.expiresAtEpoch + 2) break
+    if (s.native.currentTime > 603 && cadence.sampledSeconds > 600 && elapsed > 600
+      && Date.now() / 1000 > firstB.expiresAtEpoch + 2) break
     await sleep(Math.min(10000, (780 - elapsed) * 1000))
   }
   const before = healthy(await sample(), 'B')
   report.naturalWait = { wallStart, wallEnd: Date.now(), monotonicElapsedSeconds: naturalElapsed(),
+    deviceElapsedSeconds: (before.at - started.at) / 1000,
     originalDescriptor: b.descriptor, firstRequest: firstB, initialNative: started.native, native: before.native }
   check('同一B实例原签名自然过期且未缓冲到19分钟', before.native.currentTime > 603 && report.naturalWait.monotonicElapsedSeconds > 600
     && Number.isFinite(before.native.buffered) && before.native.buffered >= before.native.currentTime && before.native.buffered < 1130

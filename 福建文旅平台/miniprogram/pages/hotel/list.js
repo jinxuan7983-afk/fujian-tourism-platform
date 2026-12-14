@@ -85,6 +85,10 @@ Page({
   },
   keywordInput(event) { this.setData({ keyword: event.detail.value }) },
   search() { return this.load('replace', this.data.keyword.trim()) },
+  clearSearchFilters() {
+    this.setData({ keyword: '', city: '', cityIndex: 0 })
+    return this.load('replace', '')
+  },
   retry() { return this.load(this._failedMode === 'append' ? 'append' : 'refresh') },
   selectCity(event) { const cityIndex = Number(event.detail.value); if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length) return; this.setData({ cityIndex, city: cityIndex ? this.data.cities[cityIndex] : '' }); return this.load() },
   allHotels() { this.setData({ scenicId: '', scenicName: '' }); return this.load() },

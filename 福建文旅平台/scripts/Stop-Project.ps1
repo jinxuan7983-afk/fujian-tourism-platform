@@ -4,7 +4,7 @@ try {
     $projectLock=Open-ProjectLock
     $script:projectState=Read-ProjectState
     # 端口被其他程序使用时保留它，不按进程名称批量结束Java、Node或MySQL。
-    foreach ($name in @('admin','backend')) {
+    foreach ($name in @('lanScenic','admin','backend')) {
         $record=$script:projectState[$name]
         if ($record -and (Test-ProjectProcess $record)) {
             Write-Host "正在停止本项目$name……"

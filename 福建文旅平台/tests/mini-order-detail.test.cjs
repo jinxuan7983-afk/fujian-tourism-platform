@@ -2,6 +2,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
+const booking = require('../miniprogram/utils/booking')
 function harness(previous) {
   let definition, currentTime = Date.parse('2026-10-19T10:00:00+08:00'), resolveConfirm
   let responder = async () => structuredClone(order), identity = { profile: { id: '7' } }, confirmations = 0
@@ -10,7 +11,7 @@ function harness(previous) {
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/orders/detail.js'), 'utf8'), {
     Page: value => { definition = value },
     getCurrentPages: () => previous ? [previous, page] : [page],
-    require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) }, serverNow: () => currentTime }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) logins.push(target); return Boolean(identity) } }, '../../utils/booking': { order: value => value, actionPrompt: () => ({}), confirm: () => { confirmations++; return new Promise(resolve => { resolveConfirm = resolve }) } } })[name],
+    require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) }, serverNow: () => currentTime }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) logins.push(target); return Boolean(identity) } }, '../../utils/booking': { ...booking, order: value => value, actionPrompt: () => ({}), confirm: () => { confirmations++; return new Promise(resolve => { resolveConfirm = resolve }) } } })[name],
     wx: { pageScrollTo: value => scrolls.push(value), navigateTo: value => navigation.push({ ...value }), navigateBack: value => navigation.push({ ...value }) }, setInterval: fn => { intervals.add(fn); return fn }, clearInterval: fn => intervals.delete(fn), console
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value) } }
@@ -64,7 +65,9 @@ test('详情操作响应丢失后按原订单的实际状态恢复', async t => 
   for (const [action, status, handler] of [
     ['cancel', 'CANCELLED', 'cancel'],
     ['demo-pay', 'CONFIRMED', 'pay'],
-    ['demo-pay', 'COMPLETED', 'pay']
+    ['demo-pay', 'CHECKED_IN', 'pay'],
+    ['demo-pay', 'COMPLETED', 'pay'],
+    ['demo-pay', 'NO_SHOW', 'pay']
   ]) {
     await t.test(status, async () => {
       const h = harness()
@@ -87,6 +90,182 @@ test('详情操作响应丢失后按原订单的实际状态恢复', async t => 
       assert.equal(h.page.data.busy, false)
     })
   }
+})
+
+test('取消已支付住宿后若刷新失败，继续展示服务端已确认的待申请退款状态', async () => {
+  const h = harness()
+  h.order.orderNo = 'H' + '1'.repeat(32)
+  h.page.onLoad({ orderNo: h.order.orderNo })
+  h.order.orderType = 'HOTEL'
+  h.order.status = 'CONFIRMED'
+  h.page._visible = true
+  await h.page.load()
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') return { ...h.order, status: 'CANCELLED', refundStatus: 'NOT_REQUESTED', allowedActions: { demoPay: false, cancel: false, requestRefund: true } }
+    throw new Error('网络暂时不可用')
+  })
+  const pending = h.page.cancel()
+  h.accept()
+  await pending
+  assert.equal(h.page.data.order?.status, 'CANCELLED')
+  assert.equal(h.page.data.order.refundStatus, 'NOT_REQUESTED')
+  assert.equal(h.page.data.order.allowedActions.requestRefund, true)
+  assert.equal(h.page.data.order.allowedActions.cancel, false)
+  assert.equal(h.page.data.error, '网络暂时不可用')
+})
+
+async function loadRefundableOrder(overrides = {}) {
+  const h = harness()
+  Object.assign(h.order, {
+    orderNo: 'H' + '1'.repeat(32), orderType: 'HOTEL', status: 'CANCELLED', refundStatus: 'NOT_REQUESTED', refundAttempt: 0,
+    allowedActions: { demoPay: false, cancel: false, requestRefund: true }, ...overrides
+  })
+  h.page.onLoad({ orderNo: h.order.orderNo })
+  await h.page.onShow()
+  h.calls.length = 0
+  return h
+}
+
+test('仅同一登录用户可填写有效原因并提交取消住宿的退款申请', async () => {
+  const h = await loadRefundableOrder()
+  await h.page.requestRefund()
+  assert.match(h.page.data.refundReasonError, /退款原因/)
+  h.page.refundReasonChanged({ detail: { value: '多'.repeat(256) } })
+  await h.page.requestRefund()
+  assert.equal(h.calls.length, 0)
+
+  h.page.refundReasonChanged({ detail: { value: ' 行程调整\n无法入住 ' } })
+  h.identity({ profile: { id: '8' } })
+  await h.page.requestRefund()
+  assert.equal(h.calls.length, 0)
+  h.page.onHide()
+  assert.equal(h.page.data.refundReason, '')
+})
+
+test('退款申请响应丢失时按订单实际状态恢复，重复点击不会重复提交', async () => {
+  const h = await loadRefundableOrder()
+  const pending = { ...h.order, refundStatus: 'PENDING', refundAttempt: 1, refundRequestReason: '行程调整 无法入住', allowedActions: { requestRefund: false } }
+  let loseResponse
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') return new Promise((resolve, reject) => { loseResponse = reject })
+    return pending
+  })
+  h.page.refundReasonChanged({ detail: { value: ' 行程调整\n无法入住 ' } })
+  const action = h.page.requestRefund()
+  await h.page.requestRefund()
+  assert.equal(h.calls.length, 1)
+  assert.equal(h.calls[0][0], `/me/orders/${h.order.orderNo}/request-refund`)
+  assert.equal(h.calls[0][1].data.reason, '行程调整 无法入住')
+  assert.equal(h.calls[0][1].data.attempt, 0)
+  loseResponse(new Error('响应丢失'))
+  await action
+  assert.equal(h.page.data.order.refundStatus, 'PENDING')
+  assert.equal(h.page.data.refundReason, '')
+  assert.equal(h.page.data.error, '')
+  assert.equal(h.page.data.busyAction, '')
+})
+
+test('退款申请失败后保留原因并显示服务端错误', async () => {
+  const h = await loadRefundableOrder()
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') throw Object.assign(new Error('暂时无法提交'), { requestId: 'refund-trace' })
+    return h.order
+  })
+  h.page.refundReasonChanged({ detail: { value: '行程调整' } })
+  await h.page.requestRefund()
+  assert.equal(h.page.data.order.refundStatus, 'NOT_REQUESTED')
+  assert.equal(h.page.data.refundReason, '行程调整')
+  assert.equal(h.page.data.error, '暂时无法提交')
+  assert.equal(h.page.data.requestId, 'refund-trace')
+})
+
+test('已支付取消的门票可以申请和重提，断网读回按门票当前批次核对', async () => {
+  const orderNo = 'T' + '1'.repeat(32)
+  const h = await loadRefundableOrder({ orderNo, orderType: 'TICKET' })
+  let latest = { ...h.order, refundStatus: 'PENDING', refundAttempt: 1, refundRequestReason: '天气原因取消行程', allowedActions: { requestRefund: false } }
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') throw new Error('请求结果未收到')
+    return latest
+  })
+  h.page.refundReasonChanged({ detail: { value: '天气原因取消行程' } })
+  await h.page.requestRefund()
+  assert.equal(h.calls[0][0], `/me/orders/${orderNo}/request-refund`)
+  assert.equal(h.calls[0][1].data.attempt, 0)
+  assert.equal(h.page.data.order.refundStatus, 'PENDING')
+  assert.equal(h.page.data.error, '')
+
+  latest = { ...latest, refundStatus: 'REJECTED', refundRejectionReason: '请补充调整说明', allowedActions: { requestRefund: true } }
+  await h.page.load()
+  assert.equal(h.page.data.refundReason, '天气原因取消行程')
+  assert.equal(h.page.data.order.refundRejectionReason, '请补充调整说明')
+  h.page.refundReasonChanged({ detail: { value: '列车停运，已改期' } })
+  latest = { ...latest, refundStatus: 'REFUNDED', refundAttempt: 2, refundRequestReason: '列车停运，已改期', allowedActions: { requestRefund: false } }
+  h.calls.length = 0
+  await h.page.requestRefund()
+  assert.equal(h.calls[0][1].data.attempt, 1)
+  assert.equal(h.calls[0][1].data.reason, '列车停运，已改期')
+  assert.equal(h.page.data.order.refundStatus, 'REFUNDED')
+  assert.equal(h.page.data.refundReason, '')
+  assert.equal(h.page.data.error, '')
+  await h.page.requestRefund()
+  assert.equal(h.calls.length, 2)
+})
+
+test('退款被拒后可修改再提交，旧拒绝结果保留可重试的申请', async () => {
+  const h = await loadRefundableOrder({ refundStatus: 'REJECTED', refundAttempt: 1, refundRequestReason: '原申请', refundRejectionReason: '请补充说明' })
+  assert.equal(h.page.data.refundReason, '原申请')
+  let latest = h.order
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') throw new Error('响应丢失')
+    return latest
+  })
+  h.page.refundReasonChanged({ detail: { value: '新的申请说明' } })
+  await h.page.requestRefund()
+  assert.equal(h.calls[0][1].data.attempt, 1)
+  assert.equal(h.page.data.order.refundRejectionReason, '请补充说明')
+  assert.equal(h.page.data.refundReason, '新的申请说明')
+  assert.equal(h.page.data.error, '响应丢失')
+
+  latest = { ...h.order, refundAttempt: 2, refundRequestReason: '新的申请说明', refundRejectionReason: '仍需补充信息' }
+  await h.page.requestRefund()
+  assert.equal(h.calls[2][1].data.attempt, 1)
+  assert.equal(h.page.data.order.refundAttempt, 2)
+  assert.equal(h.page.data.order.refundRejectionReason, '仍需补充信息')
+  assert.equal(h.page.data.refundReason, '新的申请说明')
+  assert.equal(h.page.data.error, '')
+})
+
+test('其他设备提交的同次退款申请不能掩盖当前申请的错误', async () => {
+  const h = await loadRefundableOrder({ refundStatus: 'REJECTED', refundAttempt: 1 })
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') throw new Error('退款申请已变更')
+    return { ...h.order, refundStatus: 'PENDING', refundAttempt: 2, refundRequestReason: '其他设备提交', allowedActions: { requestRefund: false } }
+  })
+  h.page.refundReasonChanged({ detail: { value: '本次申请' } })
+  await h.page.requestRefund()
+  assert.equal(h.page.data.order.refundRequestReason, '其他设备提交')
+  assert.equal(h.page.data.refundReason, '')
+  assert.equal(h.page.data.error, '退款申请已变更')
+})
+
+test('页面重开并登录新会话后，上一会话迟到的退款提交不能覆盖新状态', async () => {
+  const h = await loadRefundableOrder()
+  let finishOldAction
+  h.respond(async (url, options) => {
+    if (options?.method === 'POST') return new Promise(resolve => { finishOldAction = resolve })
+    return { ...h.order, refundStatus: 'REFUNDED', refundAttempt: 2, allowedActions: { requestRefund: false } }
+  })
+  h.page.refundReasonChanged({ detail: { value: '旧会话的申请' } })
+  const oldAction = h.page.requestRefund()
+  h.page.onHide()
+  h.identity({ profile: { id: '7' }, token: 'new-session' })
+  await h.page.onShow()
+  finishOldAction({ ...h.order, refundStatus: 'PENDING', refundAttempt: 1 })
+  await oldAction
+  assert.equal(h.calls.length, 2)
+  assert.equal(h.page.data.order.refundStatus, 'REFUNDED')
+  assert.equal(h.page.data.refundReason, '')
+  assert.equal(h.scrolls.length, 0)
 })
 
 test('详情不能用其他订单的终态抹去操作错误', async () => {

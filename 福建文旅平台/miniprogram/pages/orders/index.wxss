@@ -1,13 +1,44 @@
 @import "../../styles/booking.wxss";
-.order-filters{display:flex;gap:16rpx;align-items:center;margin:26rpx 0}.order-filters button{font-size:23rpx;line-height:1.4;padding:16rpx 18rpx;margin:0;background:#edf1e5;color:#748d65;border-radius:8rpx}.order-filters button.active{color:#f7f6e9;background:#315f43}.order-filters picker{margin-left:auto;font-size:23rpx;color:#718b61}.order-heading{display:flex;gap:18rpx;justify-content:space-between;font-size:29rpx;color:#31583f;line-height:1.8}.order-heading>text:first-child{flex:1;min-width:0;word-break:break-all}.order-heading>text:last-child{flex:none;font-size:23rpx;color:#9c8959}.order-product{font-size:24rpx;line-height:1.8;color:#819474;margin-top:16rpx;word-break:break-all}.order-meta{display:flex;gap:20rpx;justify-content:space-between;margin-top:25rpx;font-size:25rpx;color:#4e784e}.order-phone{margin-top:20rpx;font-size:21rpx;color:#a4ae98}
+@import "../booking/flow.wxss";
 
-.order-actions{display:flex;gap:16rpx;margin-top:22rpx}.order-actions button{flex:1;width:0;margin:0;padding:0 12rpx;height:74rpx;min-height:0;display:flex;align-items:center;justify-content:center;font-size:24rpx;line-height:1.4;border-radius:8rpx;background:#edf1e5;color:#5f7e52;box-sizing:border-box}.order-actions .order-pay{background:#2d6044;color:#f8f7e9}.order-actions button[disabled]{opacity:.55}
-
-.order-filters{display:block}
-.order-type-filters{display:flex;flex-wrap:wrap}
-.order-type-filters button{width:auto;flex:0 0 auto;margin:0 16rpx 12rpx 0;box-sizing:border-box}
-.order-filters picker{display:block;margin:0;font-size:23rpx;color:#718b61}
-.order-status-value{display:flex;align-items:center;justify-content:space-between;min-height:72rpx;padding:0 18rpx;background:#edf1e5;border-radius:8rpx;box-sizing:border-box}
-
-.order-empty{text-align:center;color:#31583f;line-height:1.8}
-.order-empty button{width:100%}
+.order-type-filters { display: flex; gap: 10rpx; margin-bottom: 12rpx; }
+.order-type-filters button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  width: 0;
+  margin: 0;
+  padding: 14rpx 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10rpx;
+  color: #254f38;
+  background: #edf3e9;
+  font-size: 25rpx;
+  line-height: 1.35;
+}
+.order-type-filters button.active { color: #fff; background: #1f5136; }
+.order-type-filters button[disabled] { opacity: .72; }
+.order-status-value { min-height: 44px; border-radius: 10rpx; }
+.order-heading { display: flex; align-items: flex-start; gap: 8rpx 12rpx; justify-content: space-between; }
+.order-heading > text:first-child { flex: 1; min-width: 0; color: #234d3d; font-size: 29rpx; font-weight: 600; line-height: 1.45; word-break: break-word; }
+.order-heading .flow-status { flex: none; max-width: 42%; font-size: 24rpx; text-align: center; }
+.order-product,.order-date,.order-phone { margin-top: 8rpx; color: #526959; font-size: 24rpx; line-height: 1.6; word-break: break-word; }
+.order-product { margin-top: 12rpx; }
+.order-progress-badges { display: flex; flex-wrap: wrap; gap: 8rpx; margin-top: 12rpx; }
+.order-progress-badges text {
+  padding: 5rpx 12rpx;
+  border-radius: 8rpx;
+  background: #eff3ed;
+  color: #465d4e;
+  font-size: 23rpx;
+  line-height: 1.4;
+}
+.order-progress-badges .refund-state-NOT_REQUESTED,.order-progress-badges .refund-state-PENDING { background: #fbefcd; color: #765412; }
+.order-progress-badges .refund-state-REJECTED { background: #faeae4; color: #8e4639; }
+.order-progress-badges .refund-state-REFUNDED,.order-heading .flow-status-CHECKED_IN { background: #e7f1e6; color: #1f5136; }
+.order-meta { margin-top: 16rpx; padding-top: 12rpx; border-top: 1rpx solid #e2e9df; font-size: 25rpx; }
+.order-demo-label { margin-left: 8rpx; color: #526959; }
+.order-actions { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 16rpx; }
+.order-actions button { flex: 1 1 190rpx; min-width: 0; margin: 0; padding: 12rpx 8rpx; font-size: 25rpx; }

@@ -2,8 +2,14 @@ const api = require('../../utils/api')
 const loginFlow = require('../../utils/login-flow')
 const session = require('../../utils/session')
 const booking = require('../../utils/booking')
+const actionPermissions = { 'demo-pay': 'demoPay', cancel: 'cancel', 'check-in': 'checkIn' }
+const typeSpecificStatuses = { TICKET: ['CHECKED_IN', 'NO_SHOW'], HOTEL: ['UNUSED'] }
+function statusCodes(type) {
+  const excluded = typeSpecificStatuses[type] || []
+  return ['', ...Object.keys(booking.labels).filter(status => !excluded.includes(status))]
+}
 Page({
-  data: { loggedIn: false, loading: false, items: [], page: 1, hasMore: false, type: '', status: '', statusIndex: 0, statusOptions: ['全部状态', ...Object.values(booking.labels)], error: '', requestId: '', actingOrderNo: '' },
+  data: { loggedIn: false, loading: false, items: [], page: 1, hasMore: false, type: '', status: '', statusIndex: 0, statusOptions: ['全部状态', ...Object.values(booking.labels)], error: '', requestId: '', actingOrderNo: '', actingAction: '' },
   onLoad() { this._alive = true; this._sequence = 0; this._owner = session.get()?.profile.id },
   onShow() {
     this._visible = true
@@ -19,7 +25,7 @@ Page({
   },
   onUnload() { this._alive = false; ++this._sequence },
   onPullDownRefresh() { this.load(true).finally(() => wx.stopPullDownRefresh()) },
-  onReachBottom() { if (this.data.hasMore && !this.data.loading) this.load(false) },
+  onReachBottom() { if (this.data.hasMore && !this.data.loading && !this.data.error && !this.data.actingOrderNo) return this.load(false) },
   showSignedOut() {
     this._owner = null
     this.setData({ loggedIn: false, loading: false, items: [], page: 1, hasMore: false, error: '', requestId: '' })
@@ -65,10 +71,27 @@ Page({
       }
     }
   },
-  filter(event) { const index = Number(event.detail.value); this.setData({ statusIndex: index, status: index ? Object.keys(booking.labels)[index - 1] : '' }); this.load(true) },
-  typeChanged(event) { this.setData({ type: event.currentTarget.dataset.type }); this.load(true) },
+  filter(event) {
+    const index = Number(event.detail.value), options = statusCodes(this.data.type)
+    if (!Number.isInteger(index) || index < 0 || index >= options.length || index === this.data.statusIndex) return
+    return this.applyFilters({ status: options[index] })
+  },
+  typeChanged(event) {
+    const type = event.currentTarget.dataset.type
+    if (!['', 'TICKET', 'HOTEL'].includes(type) || type === this.data.type) return
+    return this.applyFilters({ type })
+  },
   clearFilters() {
-    this.setData({ type: '', status: '', statusIndex: 0 })
+    return this.applyFilters({ type: '', status: '' })
+  },
+  applyFilters({ type = this.data.type, status = this.data.status }) {
+    if (!this._visible || this._confirming || this.data.actingOrderNo) return
+    const codes = statusCodes(type)
+    const statusIndex = Math.max(0, codes.indexOf(status))
+    this.setData({
+      type, status: codes[statusIndex], statusIndex,
+      statusOptions: codes.map(code => booking.labels[code] || '全部状态'), items: [], page: 1, hasMore: false
+    })
     return this.load(true)
   },
   browseSpots() { wx.switchTab({ url: '/pages/index/index' }) },
@@ -85,43 +108,52 @@ Page({
   async act(event) {
     if (this.data.actingOrderNo || this._confirming || !this._visible) return
     const { number, action } = event.currentTarget.dataset
-    if (!['demo-pay', 'cancel'].includes(action)) return
+    if (!Object.prototype.hasOwnProperty.call(actionPermissions, action)) return
     const row = this.data.items.find(item => item.orderNo === number), owner = session.get()?.profile.id
-    if (!owner || !row?.allowedActions?.[action === 'demo-pay' ? 'demoPay' : 'cancel']) return
+    if (!owner || owner !== this._owner || !row?.allowedActions?.[actionPermissions[action]]) return
+    if (action === 'check-in' && row.orderType !== 'HOTEL') return
     const active = () => this._alive && this._visible && owner === session.get()?.profile.id
     this._confirming = true
     try {
       if (!await booking.confirm(booking.actionPrompt(row, action)) || !active()) return
-      this.setData({ actingOrderNo: number, error: '', requestId: '' })
+      this.setData({ actingOrderNo: number, actingAction: action, error: '', requestId: '' })
+      let failure, response
       try {
-        await api.request(`/me/orders/${number}/${action}`, { method: 'POST', data: action === 'cancel' ? { reason: '用户取消' } : undefined })
-        if (active()) await this.load(true)
-      } catch (error) {
-        if (!active()) return
-        const refresh = this.load(true), current = this._sequence
-        const isCurrent = () => active() && current === this._sequence
-        const items = await refresh
-        if (!isCurrent()) return
-        // A status change or pagination can move this order off the refreshed page.
-        const latest = items?.find(item => item.orderNo === number) || await api.request(`/me/orders/${number}`).catch(() => null)
-        if (!isCurrent()) return
-        const matchesOrder = latest?.orderNo === number
-        if (!items && matchesOrder) {
-          const { status, allowedActions, orderType } = latest
-          const matchesFilter = (!this.data.status || this.data.status === status) && (!this.data.type || this.data.type === orderType)
-          const recoveredItems = matchesFilter
-            ? this.data.items.map(item => item.orderNo === number ? { ...item, status, statusText: booking.labels[status] || status, allowedActions } : item)
-            : this.data.items.filter(item => item.orderNo !== number)
-          this.setData({ items: recoveredItems })
-        }
-        const applied = matchesOrder && (action === 'demo-pay'
-          ? ['CONFIRMED', 'COMPLETED'].includes(latest.status)
-          : latest.status === 'CANCELLED')
-        if (!applied) this.setData({ error: error.message, requestId: error.requestId || '' })
+        response = await api.request(`/me/orders/${number}/${action}`, { method: 'POST', data: action === 'cancel' ? { reason: '用户取消' } : undefined })
+      } catch (error) { failure = error }
+      if (!active()) return
+      const refresh = this.load(true), current = this._sequence
+      const isCurrent = () => active() && current === this._sequence
+      const items = await refresh
+      if (!isCurrent()) return
+      // A status change or pagination can move this order off the refreshed page.
+      const fromList = items?.find(item => item.orderNo === number)
+      const latest = fromList || (failure ? await api.request(`/me/orders/${number}`).catch(() => null) : response)
+      if (!isCurrent()) return
+      const matchesOrder = latest?.orderNo === number
+      if (!items && matchesOrder) {
+        const { status, allowedActions, orderType, confirmedAt, checkedInAt, refundedAt, noShowAt, unusedAt, refundStatus } = latest
+        const progress = { orderType, status, confirmedAt, checkedInAt, refundedAt, noShowAt, unusedAt, refundStatus }
+        const matchesFilter = (!this.data.status || this.data.status === status) && (!this.data.type || this.data.type === orderType)
+        const recoveredItems = matchesFilter
+          ? this.data.items.map(item => item.orderNo === number
+            ? { ...item, ...progress, ...booking.orderProgress(progress), statusText: booking.labels[status] || status, allowedActions }
+            : item)
+          : this.data.items.filter(item => item.orderNo !== number)
+        this.setData({ items: recoveredItems })
       }
+      let applied = false
+      if (matchesOrder) {
+        switch (action) {
+          case 'demo-pay': applied = booking.paymentApplied(latest); break
+          case 'cancel': applied = latest.status === 'CANCELLED'; break
+          case 'check-in': applied = booking.checkInApplied(latest); break
+        }
+      }
+      if (failure && !applied) this.setData({ error: failure.message, requestId: failure.requestId || '' })
     } finally {
       this._confirming = false
-      if (this._alive) this.setData({ actingOrderNo: '' })
+      if (this._alive) this.setData({ actingOrderNo: '', actingAction: '' })
       if (this._alive && this._visible && !session.get()) this.showSignedOut()
     }
   },

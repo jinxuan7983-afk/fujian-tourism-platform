@@ -1,21 +1,24 @@
 <view class="booking-page">
-  <text class="eyebrow">CONFIRM YOUR STAY</text>
-  <view class="booking-title">确认一段福建旅居</view>
-  <view class="demo-banner">DEMO · 演示住宿，不产生真实入住凭证或扣款</view>
+  <view class="booking-title">核对住宿预订</view>
+  <view class="demo-banner">本次预订仅供演示，无实际扣款。</view>
   <view wx:if="{{loading}}" class="state-box">正在核对逐晚价格与房量…</view>
   <block wx:if="{{hotel && room}}">
     <view class="booking-card">
-      <view class="hotel-name">{{hotel.name}}</view>
+      <view class="flow-section-title">{{hotel.name}}</view>
       <view class="booking-notice">{{room.name}} · {{room.bedDescription}} · 每间最多{{room.maxGuests}}人</view>
-      <view class="stay-dates"><view>{{checkIn}} 入住</view><view>{{checkOut}} 离店</view></view>
-      <view class="booking-notice">共{{availability.nightCount}}晚，每晚{{quantity}}间。离店日不占房，入住日14:00截止取消。</view>
+      <view class="stay-dates">
+        <view><text>入住</text><text>{{checkIn}}</text></view>
+        <view><text>离店</text><text>{{checkOut}}</text></view>
+      </view>
+      <view class="booking-notice"><text wx:if="{{availability}}">共{{availability.nightCount}}晚，每晚{{quantity}}间。</text>离店日不占房。未入住可在入住日的次日 00:00 前取消。</view>
+      <view wx:if="{{availability.days.length}}" class="flow-section-title hotel-price-heading">逐晚价格</view>
       <view wx:for="{{availability.days}}" wx:key="date" class="night-line">
         <view>{{item.date}} · {{item.statusText}}</view>
         <view wx:if="{{item.hasPrice}}">每间 {{item.priceText}} × {{quantity}}间 = {{item.subtotalText}}</view>
         <view wx:else>该晚尚无报价</view>
       </view>
       <view wx:if="{{availability && !availability.bookable}}" class="price-notice">
-        <view wx:if="{{availability.cutoffReached}}">入住日已过14:00预订截止，请修改日期。</view>
+        <view wx:if="{{availability.cutoffReached}}">所选入住日已结束，请修改入住日期。</view>
         <block wx:else>
           <view>以下日期暂不可订，请修改日期或调整间数：</view>
           <view wx:for="{{availability.affectedDays}}" wx:key="date">{{item.date}} · {{item.statusText}}</view>
@@ -24,6 +27,7 @@
       </view>
     </view>
     <view class="booking-card">
+      <view class="flow-section-title">预订联系人</view>
       <view wx:if="{{!loggedIn}}" class="booking-notice">登录后会返回此页核对。首次登录或重新登录原账号时，已填内容会保留。</view>
       <view id="hotel-contact-name-field" class="booking-contact-field">
         <view class="field-label">联系人</view>
@@ -35,22 +39,25 @@
         <input class="{{contactPhoneError ? 'contact-input-invalid' : ''}}" value="{{contactPhone}}" bindinput="phoneChanged" type="number" maxlength="11" placeholder="11位大陆手机号" disabled="{{submitting || uncertain}}"/>
         <text wx:if="{{contactPhoneError}}" class="contact-field-error">{{contactPhoneError}}</text>
       </view>
-      <view class="booking-notice">用于本次演示订单，手机号由本机后端加密保存。</view>
+      <view class="booking-notice">联系信息用于本次演示订单，手机号加密保存。</view>
     </view>
     <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>
     <view wx:if="{{uncertain}}" class="price-notice">请先到“我的订单”核对预订结果。表单已暂时锁定，重试仍使用原预订请求。</view>
-    <view wx:if="{{availability.hasAmount}}" class="hotel-total">演示总金额 <text>{{amountText}}</text></view>
-    <view wx:elif="{{availability}}" class="booking-notice">所选日期暂无法计算总金额</view>
-    <button class="booking-primary" bindtap="submit" disabled="{{recovering || openingOrder || recoveryError || loading || submitting || (!uncertain && !availability.bookable)}}" loading="{{submitting}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原住宿请求' : '提交演示住宿预订'}}</button>
-    <button wx:if="{{!availability || availability.bookable}}" class="booking-secondary" bindtap="adjust" disabled="{{submitting || uncertain}}">修改日期或调整间数</button>
   </block>
   <view wx:if="{{error}}" class="booking-error">
     <text>{{error}}</text>
     <text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text>
     <button wx:if="{{!uncertain}}" class="booking-secondary" bindtap="load">重新加载报价</button>
   </view>
-  <button class="booking-secondary" bindtap="viewOrders">查看我的演示订单</button>
   <view wx:if="{{recovering}}" class="booking-notice">正在核对上次预订…</view>
-  <view wx:if="{{recoveryError}}" class="booking-error"><text>{{recoveryError}}</text><button bindtap="recoverBooking">核对上次预订</button></view>
-  <view class="page-footer">山海有约 · 闽地相逢</view>
+  <view wx:if="{{recoveryError}}" class="booking-error"><text>{{recoveryError}}</text><button class="booking-secondary" bindtap="recoverBooking">核对上次预订</button></view>
+  <view wx:if="{{hotel && room}}" class="booking-card flow-action-section">
+    <view wx:if="{{availability.hasAmount}}" class="flow-summary"><text>演示总金额</text><text class="flow-amount">{{amountText}}</text></view>
+    <view wx:elif="{{availability}}" class="booking-notice">所选日期暂无法计算总金额</view>
+    <view wx:if="{{availability.bookable && !uncertain}}" class="booking-notice">请在下单后 15 分钟内模拟支付，最迟在入住日的次日 00:00 前完成。</view>
+    <button class="booking-primary" bindtap="submit" disabled="{{recovering || openingOrder || recoveryError || loading || submitting || (!uncertain && !availability.bookable)}}" loading="{{submitting}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原住宿请求' : '提交演示住宿预订'}}</button>
+    <button wx:if="{{!availability || availability.bookable}}" class="booking-secondary" bindtap="adjust" disabled="{{submitting || uncertain}}">修改日期或调整间数</button>
+  </view>
+  <button wx:if="{{!hotel && !loading}}" class="booking-secondary" bindtap="adjust" disabled="{{submitting || uncertain}}">返回选择房型</button>
+  <button class="booking-secondary" bindtap="viewOrders">查看我的订单</button>
 </view>

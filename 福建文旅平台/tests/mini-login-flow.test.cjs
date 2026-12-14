@@ -43,6 +43,18 @@ test('登录独立进入时返回tab；非法返回地址回首页', () => {
   flow.finish('/pages/me/index'); flow.finish('https://example.com')
   assert.deepEqual(calls, [['switchTab',{url:'/pages/me/index'}], ['switchTab',{url:'/pages/index/index'}]])
 })
+test('编辑资料是可独立打开的回跳页，拒绝身份和其他附加参数', () => {
+  const target = '/pages/me/edit'
+  assert.equal(flow.safeReturn(encodeURIComponent(target)), target)
+  for (const suffix of ['?token=secret', '?id=7', '?returnTo=%2Fpages%2Fme%2Findex']) {
+    assert.equal(flow.safeReturn(target + suffix), '/pages/index/index')
+  }
+  pages = [{ route: 'pages/me/edit' }, { route: 'pages/auth/index' }]
+  flow.finish(target)
+  pages = [{ route: 'pages/me/index' }, { route: 'pages/auth/index' }]
+  flow.finish(target)
+  assert.deepEqual(calls, [['navigateBack', { delta: 1 }], ['redirectTo', { url: target }]])
+})
 test('取消登录仅返回浏览；独立登录页取消回首页', () => {
   pages = [{route:'pages/spot/detail',options:{id:'2'}},{route:'pages/auth/index'}]
   flow.cancel(); pages = [{route:'pages/auth/index'}]; flow.cancel()

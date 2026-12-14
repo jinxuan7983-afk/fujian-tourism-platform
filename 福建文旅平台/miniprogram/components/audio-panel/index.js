@@ -11,12 +11,19 @@ function displayAudios(items) {
   return (items || []).map(item => ({ ...item, url: api.media(item.url), timeText: clock(item.durationSeconds) }))
 }
 
+function seekTarget(value, duration) {
+  if (!Number.isFinite(value) || !Number.isFinite(duration) || duration <= 0) return null
+  const percent = Math.max(0, Math.min(100, value))
+  return { percent, seconds: Math.round(duration * percent / 100) }
+}
+
 Component({
   properties: { spotId: { type: String, value: '' } },
   data: {
     audios: [], loading: true, error: '', requestId: '', empty: false,
     currentId: '', playing: false, currentTime: 0, duration: 0, percent: 0,
-    timeText: '0:00', durationText: '0:00', transcriptId: '', transcript: '', recovering: false, notice: ''
+    timeText: '0:00', durationText: '0:00', seekPreview: '', transcriptId: '', transcript: '', recovering: false,
+    retryAvailable: false, notice: ''
   },
   lifetimes: {
     attached() { this._alive = true; this._position = 0; this._recovered = false; this.load() },
@@ -29,14 +36,14 @@ Component({
       this._position = 0
       this.setData({
         currentId: '', playing: false, recovering: false, currentTime: 0, duration: 0,
-        percent: 0, timeText: '0:00', durationText: '0:00', notice: ''
+        percent: 0, timeText: '0:00', durationText: '0:00', seekPreview: '', retryAvailable: false, notice: ''
       })
     }
   },
   methods: {
     async load() {
       if (!this.data.spotId) { this.setData({ loading: false, empty: true }); return }
-      this.setData({ loading: true, error: '', empty: false })
+      this.setData({ loading: true, error: '', requestId: '', empty: false })
       try {
         const audios = await api.request('/spots/' + this.data.spotId + '/audios')
         if (!this._alive) return
@@ -46,7 +53,7 @@ Component({
         if (this._alive) this.setData({ error: error.message, requestId: error.requestId || '', empty: false })
       } finally { if (this._alive) this.setData({ loading: false }) }
     },
-    retry() { this.load() },
+    retry() { if (!this.data.loading) return this.load() },
     copyRequestId() { if (this.data.requestId) wx.setClipboardData({ data: this.data.requestId }) },
     tap(event) {
       const id = String(event.currentTarget.dataset.id)
@@ -81,7 +88,7 @@ Component({
       this._position = 0
       const context = wx.createInnerAudioContext ? wx.createInnerAudioContext() : null
       if (!context) {
-        this.setData({ currentId: '', playing: false, recovering: false,
+        this.setData({ currentId: '', playing: false, recovering: false, retryAvailable: false, seekPreview: '',
           notice: audio.transcript ? '当前环境不支持音频播放，可查看文字稿。' : '当前环境不支持音频播放。' })
         return
       }
@@ -135,7 +142,7 @@ Component({
         const current = Math.round(context.currentTime || 0)
         this._position = current
         const duration = this.data.duration || Math.round(context.duration || audio.durationSeconds || 0)
-        this.setData({ currentTime: current, duration, timeText: clock(current), durationText: clock(duration), percent: duration ? Math.min(100, Math.round(current / duration * 100)) : 0 })
+        if (!this.data.seekPreview) this.setData({ currentTime: current, duration, timeText: clock(current), durationText: clock(duration), percent: duration ? Math.min(100, Math.round(current / duration * 100)) : 0 })
         confirmRecovery()
       })
       context.onEnded(() => {
@@ -148,10 +155,11 @@ Component({
         nativePlaying = false
         this._position = 0; this._resumePosition = null; this._resumeSeekIssued = false
         const notice = this.data.notice === RESUMING_NOTICE ? '' : this.data.notice
-        this.setData({ playing: false, currentTime: 0, percent: 0, timeText: '0:00', notice })
+        this.setData({ playing: false, currentTime: 0, percent: 0, timeText: '0:00', seekPreview: '', notice })
       })
       context.onError(() => { if (active()) { nativePlaying = false; this.recover(audio, context) } })
-      this.setData({ currentId: audio.id, playing: false, recovering: false, duration: audio.durationSeconds || 0, durationText: clock(audio.durationSeconds), currentTime: 0, timeText: '0:00', percent: 0, notice: '' })
+      this.setData({ currentId: audio.id, playing: false, recovering: false, retryAvailable: false, duration: audio.durationSeconds || 0,
+        durationText: clock(audio.durationSeconds), currentTime: 0, timeText: '0:00', percent: 0, seekPreview: '', notice: '' })
       context.src = audio.url
       context.play()
     },
@@ -164,10 +172,10 @@ Component({
       if (this._resumePosition === null) this._resumePosition = this._position
       this._resumeSeekIssued = false
       this._awaitingFreshCanplay = true
-      if (this._recovered) { this._retryNeeded = true; this.setData({ playing: false, notice: '音频加载失败，请稍后手动重试' }); return }
+      if (this._recovered) { this._retryNeeded = true; this.setData({ playing: false, retryAvailable: true, notice: '音频加载失败，请稍后手动重试' }); return }
       this._recovered = true
       this._retryNeeded = false
-      this.setData({ playing: false, recovering: true, notice: '正在重新获取音频…' })
+      this.setData({ playing: false, recovering: true, retryAvailable: false, notice: '正在重新获取音频…' })
       try {
         const audios = await api.request('/spots/' + this.data.spotId + '/audios')
         if (!active()) return
@@ -181,22 +189,30 @@ Component({
         if (!active()) return
         if (error.code === 'NOT_FOUND') { this.stopUnavailable([]); return }
         this._retryNeeded = true
-        this.setData({ recovering: false, notice: '音频暂时无法播放，请稍后重试' })
+        this.setData({ recovering: false, retryAvailable: true, notice: '音频暂时无法播放，请稍后重试' })
       }
     },
     stopUnavailable(available) {
       this.release()
       const audios = displayAudios(available)
       const transcript = audios.find(item => item.id === this.data.transcriptId)
-      this.setData({ audios, empty: !audios.length, currentId: '', playing: false, recovering: false,
-        currentTime: 0, duration: 0, percent: 0, timeText: '0:00', durationText: '0:00',
+      this.setData({ audios, empty: !audios.length, currentId: '', playing: false, recovering: false, retryAvailable: false,
+        currentTime: 0, duration: 0, percent: 0, timeText: '0:00', durationText: '0:00', seekPreview: '',
         transcriptId: transcript?.id || '', transcript: transcript?.transcript || '', notice: '这条讲解已停止提供' })
     },
+    previewSeek(event) {
+      if (!this._context) return
+      const target = seekTarget(Number(event.detail.value), this.data.duration)
+      if (!target) return
+      const seekPreview = clock(target.seconds)
+      if (seekPreview !== this.data.seekPreview) this.setData({ seekPreview })
+    },
+    cancelSeekPreview() { if (this.data.seekPreview) this.setData({ seekPreview: '' }) },
     seek(event) {
-      const percent = Number(event.detail.value)
-      const duration = this.data.duration
-      if (!this._context || !duration) return
-      const target = Math.max(0, Math.min(duration, Math.round(duration * percent / 100)))
+      if (!this._context) return
+      const destination = seekTarget(Number(event.detail.value), this.data.duration)
+      if (!destination) { if (this.data.seekPreview) this.setData({ seekPreview: '' }); return }
+      const { seconds: target, percent } = destination
       this._position = target
       this._resumePosition = target
       this._resumeSeekIssued = false
@@ -206,7 +222,7 @@ Component({
         this._resumeSeekIssuedAt = Date.now()
         this._context.seek(target)
       }
-      this.setData({ currentTime: target, percent, timeText: clock(target) })
+      this.setData({ currentTime: target, percent, timeText: clock(target), seekPreview: '' })
     },
     toggleTranscript(event) {
       const id = String(event.currentTarget.dataset.id)

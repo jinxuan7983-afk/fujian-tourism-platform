@@ -2,7 +2,7 @@
   <view wx:if="{{loading}}" class="audio-hint">正在读取讲解…</view>
   <view wx:elif="{{error}}" class="audio-error">
     <view>{{error}}</view>
-    <view class="audio-actions"><text bindtap="retry">重新加载</text><text wx:if="{{requestId}}" bindtap="copyRequestId">追踪编号</text></view>
+    <view class="audio-actions"><button bindtap="retry">重新加载</button><button wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</button></view>
   </view>
   <view wx:elif="{{empty && !notice}}" class="audio-hint">这处景点暂无语音讲解，先看图文介绍吧。</view>
   <view wx:if="{{notice && !currentId}}" class="audio-notice audio-notice-visible">{{notice}}</view>
@@ -13,13 +13,13 @@
       <text class="audio-meta">{{item.timeText}}</text>
     </view>
     <view class="audio-controls">
-      <button class="audio-head" data-id="{{item.id}}" bindtap="tap" disabled="{{currentId === item.id && recovering}}">{{currentId === item.id && playing ? '暂停讲解' : '播放讲解'}}</button>
+      <button class="audio-head" data-id="{{item.id}}" bindtap="tap" disabled="{{currentId === item.id && recovering}}">{{currentId !== item.id ? '播放讲解' : recovering ? '正在恢复' : retryAvailable ? '重试播放' : playing ? '暂停讲解' : currentTime > 0 ? '继续播放' : '播放讲解'}}</button>
       <button wx:if="{{item.transcript}}" class="audio-toggle" data-id="{{item.id}}" bindtap="toggleTranscript">{{transcriptId === item.id ? '收起文字稿' : '查看文字稿'}}</button>
     </view>
 
     <view wx:if="{{currentId === item.id}}" class="audio-player">
-      <slider class="audio-slider" min="0" max="100" value="{{percent}}" block-size="16" activeColor="#2d6044" backgroundColor="#dbe5cd" bindchanging="seek" bindchange="seek" />
-      <view class="audio-time"><text>{{timeText}}</text><text>{{durationText}}</text></view>
+      <slider class="audio-slider" min="0" max="100" value="{{percent}}" block-size="20" activeColor="#1f5136" backgroundColor="#d9e3d5" aria-label="讲解播放进度" aria-valuetext="{{seekPreview || timeText}}" bindchanging="previewSeek" bindchange="seek" bindtouchcancel="cancelSeekPreview" />
+      <view class="audio-time"><text class="audio-elapsed">{{seekPreview ? '跳至 ' + seekPreview : timeText}}</text><text>{{durationText}}</text></view>
       <view wx:if="{{notice}}" class="audio-notice">{{notice}}</view>
     </view>
 

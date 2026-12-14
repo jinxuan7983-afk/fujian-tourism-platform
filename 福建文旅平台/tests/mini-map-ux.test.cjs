@@ -32,6 +32,7 @@ const route = (patch = {}) => ({
 const flush = () => new Promise(resolve => setImmediate(resolve))
 const tap = point => ({ detail: { type: 'tap', ...point } })
 const modeEvent = mode => ({ currentTarget: { dataset: { mode } } })
+const fieldEvent = (field, value = '') => ({ currentTarget: { dataset: { field } }, detail: { value } })
 const plain = value => JSON.parse(JSON.stringify(value))
 
 function harness() {
@@ -97,6 +98,13 @@ function chooseEndpoints(page, target = '102') {
   page.pickOrigin(tap(origin))
   page.pickSpot({ currentTarget: { dataset: { id: target } } })
 }
+function selectOriginByName(page, spot) {
+  page.openPlaceSearch(fieldEvent('origin'))
+  page.changePlaceKeyword(fieldEvent('origin', spot.name))
+  const result = page.data.placeResults.find(item => String(item.spotId) === String(spot.id))
+  assert.ok(result, '应能按名称查找景点 ' + spot.name)
+  page.pickPlaceResult({ currentTarget: { dataset: { key: result.key } } })
+}
 function pointKey(point) { return Number(point.latitude) + ',' + Number(point.longitude) }
 function bounds(points) {
   return [
@@ -113,13 +121,16 @@ function buttonView(page, handler) {
   const button = buttons.find(value => value.includes('bindtap="' + handler + '"'))
   assert.ok(button, '页面应提供 ' + handler + ' 按钮')
   const opening = button.match(/^<button\b(?:[^>"']|"[^"]*"|'[^']*')*>/)[0]
-  const evaluate = expression => vm.runInNewContext(expression, plain(page.data))
+  const data = plain(page.data)
+  const evaluate = expression => vm.runInNewContext(expression, data)
   const binding = name => {
     const attribute = opening.match(new RegExp('\\b' + name + '="([^"]*)"'))
     if (!attribute) return undefined
     const expression = attribute[1].match(/^\{\{([\s\S]*)\}\}$/)
     return expression ? evaluate(expression[1]) : attribute[1]
   }
+  const items = binding('wx:for')
+  if (Array.isArray(items) && items.length) data.item = items[0]
   const condition = binding('wx:if')
   const text = button.slice(opening.length, -'</button>'.length)
     .replace(/\{\{([\s\S]*?)\}\}/g, (_, expression) => String(evaluate(expression)))
@@ -129,7 +140,7 @@ function buttonView(page, handler) {
 
 function nextStepText(page) {
   const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
-  const hint = template.match(/<view id="map-next-step"[^>]*>([\s\S]*?)<\/view>/)
+  const hint = template.match(/<view\b[^>]*\bid="map-next-step"[^>]*>([\s\S]*?)<\/view>/)
   assert.ok(hint, '导览应显示下一步提示')
   const evaluate = expression => vm.runInNewContext(expression, plain(page.data))
   for (const branch of hint[1].matchAll(/<block wx:(?:if|elif|else)(?:="\{\{(.+?)\}\}")?>(.*?)<\/block>/g)) {
@@ -171,7 +182,7 @@ test('the map hides a consumed search return when it becomes visible again', asy
 
 test('导览根据景点带入的终点和出发点状态提示下一步', async () => {
   const h = await ready()
-  assert.match(nextStepText(h.page), /选择出发地.*选择目的地/)
+  assert.match(nextStepText(h.page), /起终点|出发地.*目的地/)
 
   h.app.globalData.mapTargetId = '102'
   h.page.onShow()
@@ -181,11 +192,14 @@ test('导览根据景点带入的终点和出发点状态提示下一步', async
   h.page.startPickOrigin()
   assert.match(nextStepText(h.page), /点地图空白处或景点标记/)
   h.page.cancelPickOrigin()
-  h.page.toggleOriginSearch()
-  assert.match(nextStepText(h.page), /搜索结果中选择出发点/)
-  h.page.changeOriginKeyword({ detail: { value: '没有这个景点' } })
-  assert.match(nextStepText(h.page), /没有匹配景点.*换个关键词/)
-  h.page.toggleOriginSearch()
+  h.page.openPlaceSearch(fieldEvent('origin'))
+  assert.equal(h.page.data.placeField, 'origin')
+  const emptySearch = buttonView(h.page, 'searchPlaces')
+  assert.ok(!emptySearch.visible || emptySearch.disabled)
+  h.page.changePlaceKeyword(fieldEvent('origin', '没有这个景点'))
+  const readySearch = buttonView(h.page, 'searchPlaces')
+  assert.ok(readySearch.visible && !readySearch.disabled)
+  h.page.closePlaceSearch()
   h.page.useCurrent()
   assert.match(nextStepText(h.page), /正在获取当前位置/)
   h.locationJobs[0].success(origin)
@@ -199,21 +213,31 @@ test('导览根据景点带入的终点和出发点状态提示下一步', async
   h.page.changeMode(modeEvent('DRIVING'))
   assert.match(nextStepText(h.page), /选择步行或驾车/)
   h.page.clearTarget()
-  assert.match(nextStepText(h.page), /起点已选.*选择终点/)
+  assert.match(nextStepText(h.page), /起点已选.*(终点|目的地)/)
 })
 
-test('地图上方并列展示三种起点选法，手动选点时原位提供取消入口', async () => {
+test('地图上方的两个名称输入框保留定位、手动选起点和取消选点入口', async () => {
   const h = await ready()
   const template = fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.wxml'), 'utf8')
   const actions = template.match(/<view [^>]*class="origin-actions">([\s\S]*?)<\/view>/)
   assert.ok(actions && actions.index < template.indexOf('<map id="tour-map"'))
-  for (const handler of ['useCurrent', 'startPickOrigin', 'toggleOriginSearch', 'cancelPickOrigin']) {
+  for (const handler of ['useCurrent', 'startPickOrigin', 'cancelPickOrigin']) {
     assert.equal(Array.from(template.matchAll(new RegExp('bindtap="' + handler + '"', 'g'))).length, 1)
     assert.match(actions[1], new RegExp('bindtap="' + handler + '"'))
   }
   assert.equal(buttonView(h.page, 'useCurrent').text, '用当前位置')
   assert.equal(buttonView(h.page, 'startPickOrigin').text, '手动选起点')
-  assert.equal(buttonView(h.page, 'toggleOriginSearch').text, '按景点选')
+  for (const field of ['origin', 'target']) {
+    const input = Array.from(template.matchAll(/<input\b(?:[^>"']|"[^"]*"|'[^']*')*>/g))
+      .find(([tag]) => tag.includes('id="map-' + field + '-input"'))
+    assert.ok(input && input.index < template.indexOf('<map id="tour-map"'))
+    assert.ok(input[0].includes('data-field="' + field + '"'))
+    for (const [event, handler] of [['focus', 'openPlaceSearch'], ['input', 'changePlaceKeyword'], ['confirm', 'searchPlaces']]) {
+      assert.ok(input[0].includes('bind' + event + '="' + handler + '"'))
+    }
+  }
+  assert.match(template, /id="map-search-places"[^>]+bindtap="searchPlaces"/)
+  assert.match(template, /id="map-cancel-place-search"[^>]+bindtap="closePlaceSearch"/)
   assert.equal(buttonView(h.page, 'cancelPickOrigin').visible, false)
   h.page.startPickOrigin()
   assert.equal(buttonView(h.page, 'cancelPickOrigin').visible, true)
@@ -272,10 +296,13 @@ test('地图下方只提供一组出行方式和规划，选点期间不可提�
   h.page.startPickOrigin()
   assert.equal(buttonView(h.page, 'plan').disabled, true)
   h.page.cancelPickOrigin()
-  h.page.toggleOriginSearch()
-  assert.equal(buttonView(h.page, 'plan').disabled, true)
-  h.page.toggleOriginSearch()
-  assert.equal(buttonView(h.page, 'plan').disabled, false)
+  for (const field of ['origin', 'target']) {
+    h.page.openPlaceSearch(fieldEvent(field))
+    assert.equal(buttonView(h.page, 'plan').disabled, true)
+    assert.equal(buttonView(h.page, 'changeMode').disabled, true)
+    h.page.closePlaceSearch()
+    assert.equal(buttonView(h.page, 'plan').disabled, false)
+  }
 })
 
 test('结果在出行步骤前提示核对可能需要的船班，并保留备用来源说明', async () => {
@@ -296,8 +323,7 @@ test('结果在出行步骤前提示核对可能需要的船班，并保留备�
 test('同一景点作起终点时不请求路线，重选起点后保留目的地并恢复规划', async () => {
   const h = await ready()
   h.page.focusSpot('102')
-  h.page.toggleOriginSearch()
-  h.page.pickOriginSpot({ currentTarget: { dataset: { id: '102' } } })
+  selectOriginByName(h.page, spots[1])
   assert.equal(h.page.data.originText, spots[1].name)
   assert.equal(h.page.data.target.id, '102')
   assert.match(nextStepText(h.page), /起点和终点相同/)
@@ -310,8 +336,7 @@ test('同一景点作起终点时不请求路线，重选起点后保留目的�
   assert.equal(h.page.data.target.id, '102')
   assert.equal(h.page.data.originText, spots[1].name)
 
-  h.page.toggleOriginSearch()
-  h.page.pickOriginSpot({ currentTarget: { dataset: { id: '101' } } })
+  selectOriginByName(h.page, spots[0])
   assert.equal(h.page.data.target.id, '102')
   assert.equal(h.page.data.originText, spots[0].name)
   assert.equal(buttonView(h.page, 'plan').disabled, false)

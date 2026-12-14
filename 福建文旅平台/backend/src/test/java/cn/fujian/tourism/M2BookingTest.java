@@ -89,6 +89,92 @@ class M2BookingTest {
     @Test void expiryBoundaryPayAndCancelCommitBeforeErrorAndAreReentrant(){for(String action:List.of("DEMO_PAY","CANCEL"))for(int mode=0;mode<3;mode++){String no=create();LocalDateTime expiry=now.plusMinutes(15);doReturn(mode==0?expiry.minusNanos(1):mode==1?expiry:expiry.plusSeconds(1)).when(clock).now();if(mode==0){orders.act(no,AuthService.id(user),null,action,null);state(no,action.equals("DEMO_PAY")?"CONFIRMED":"CANCELLED");}else{code("ORDER_EXPIRED",()->orders.act(no,AuthService.id(user),null,action,null));state(no,"EXPIRED");assertFalse(orders.expireOne(no));assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=? AND action='EXPIRE'",raw(no).get("id")));}doReturn(now).when(clock).now();}stock(0,2);}
     @Test void expiredCancelAlsoCommitsReleaseBefore409(){String no=create();doReturn(now.plusMinutes(15)).when(clock).now();code("ORDER_EXPIRED",()->orders.act(no,AuthService.id(user),null,"CANCEL",null));state(no,"EXPIRED");stock(0,0);}
     @Test void completeAtExactTimeKeepsSoldAndHasReasonAndAudit(){String no=create();orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);doReturn(date.atStartOfDay().minusNanos(1)).when(clock).now();code("DEADLINE_PASSED",()->orders.act(no,null,admin,"COMPLETE","演示核验完成"));doReturn(date.atStartOfDay()).when(clock).now();code("DEADLINE_PASSED",()->orders.act(no,AuthService.id(user),null,"CANCEL",null));orders.act(no,null,admin,"COMPLETE","演示核验完成");orders.act(no,null,admin,"COMPLETE","重复确认");stock(0,2);state(no,"COMPLETED");assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE admin_id=? AND action='ORDER_COMPLETE'",admin));assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=? AND action='COMPLETE'",raw(no).get("id")));}
+    @Test void ticketUseClosesAtNextMidnightAndSweepMarksOnlyUnredeemedPaidOrders() throws Exception {
+        String redeemed=create(),missed=create();
+        long owner=AuthService.id(user);
+        orders.act(redeemed,owner,null,"DEMO_PAY",null);
+        orders.act(missed,owner,null,"DEMO_PAY",null);
+        String redeemedPath="/api/v1/admin/orders/"+redeemed;
+        String missedPath="/api/v1/admin/orders/"+missed;
+        var reason=Map.of("reason","核对演示游客订单编号");
+        var cutoff=date.plusDays(1).atStartOfDay();
+        var scheduler=new OrderExpiryService(db,orders,clock,true);
+
+        doReturn(cutoff.minusSeconds(1)).when(clock).now();
+        scheduler.sweep();
+        state(missed,"CONFIRMED");
+        call("POST",redeemedPath+"/complete",reason,tokens.get(0),403);
+        assertTrue(call("GET",redeemedPath,null,adminToken,200).at("/data/allowedActions/complete").asBoolean());
+        assertEquals("COMPLETED",call("POST",redeemedPath+"/complete",reason,adminToken,200).at("/data/status").asText());
+        stock(0,4);
+
+        doReturn(cutoff).when(clock).now();
+        assertFalse(call("GET",missedPath,null,adminToken,200).at("/data/allowedActions/complete").asBoolean());
+        assertEquals("DEADLINE_PASSED",call("POST",missedPath+"/complete",reason,adminToken,409).path("code").asText());
+        scheduler.sweep();
+        scheduler.sweep();
+        state(redeemed,"COMPLETED");
+        state(missed,"UNUSED");
+        assertEquals("COMPLETED",call("POST",redeemedPath+"/complete",reason,adminToken,200).at("/data/status").asText());
+        JsonNode guest=call("GET","/api/v1/me/orders/"+missed,null,tokens.get(0),200).path("data");
+        assertEquals(cutoff+"+08:00",guest.path("unusedAt").asText());
+        assertFalse(guest.at("/allowedActions/cancel").asBoolean());
+        assertFalse(guest.at("/allowedActions/requestRefund").asBoolean());
+        assertEquals(1,call("GET","/api/v1/me/orders?type=TICKET&status=UNUSED",null,tokens.get(0),200).at("/data/total").asInt());
+        assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=? AND action='MARK_UNUSED' AND actor_type='SYSTEM'",raw(missed).get("id")));
+        assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=? AND action='COMPLETE'",raw(redeemed).get("id")));
+        stock(0,4);
+    }
+
+    @Test void paidTicketCancelledBeforeCutoffCanApplyAndBeReviewedAfterwards() throws Exception {
+        String no=create(),unpaid=create();
+        String guest="/api/v1/me/orders/"+no;
+        String adminPath="/api/v1/admin/orders/"+no;
+        String ownerToken=tokens.get(0);
+        addUser();
+        String otherToken=tokens.get(1);
+        var application=Map.of("reason","演示行程提前取消", "attempt",0);
+        var review=Map.of("reason","需要补充行程变更说明", "attempt",1);
+
+        call("POST","/api/v1/me/orders/"+unpaid+"/cancel",Map.of(),ownerToken,200);
+        call("POST","/api/v1/me/orders/"+unpaid+"/request-refund",application,ownerToken,409);
+        assertEquals("CONFIRMED",call("POST",guest+"/demo-pay",null,ownerToken,200).at("/data/status").asText());
+        call("POST",guest+"/request-refund",application,ownerToken,409);
+        doReturn(date.atStartOfDay().minusSeconds(1)).when(clock).now();
+        var cancelled=call("POST",guest+"/cancel",Map.of(),ownerToken,200).path("data");
+        assertEquals("CANCELLED",cancelled.path("status").asText());
+        assertEquals("NOT_REQUESTED",cancelled.path("refundStatus").asText());
+        stock(0,0);
+
+        doReturn(date.atTime(11,0)).when(clock).now();
+        call("POST",adminPath+"/refund",review,adminToken,409);
+        call("POST",guest+"/request-refund",application,otherToken,404);
+        call("POST",guest+"/request-refund",Map.of("reason"," ","attempt",0),ownerToken,400);
+        var applied=call("POST",guest+"/request-refund",application,ownerToken,200).path("data");
+        assertEquals("PENDING",applied.path("refundStatus").asText());
+        assertEquals(1,applied.path("refundAttempt").asInt());
+        assertEquals(1,call("GET","/api/v1/admin/orders?type=TICKET&refundStatus=PENDING&orderNo="+no,null,adminToken,200).at("/data/total").asInt());
+        call("POST",adminPath+"/refund",review,ownerToken,403);
+        var refused=call("POST",adminPath+"/reject-refund",review,adminToken,200).path("data");
+        assertEquals("REJECTED",refused.path("refundStatus").asText());
+        assertEquals("REJECTED",call("POST",guest+"/request-refund",application,ownerToken,200).at("/data/refundStatus").asText());
+        var detail=call("GET",guest,null,ownerToken,200).path("data");
+        assertEquals(review.get("reason"),detail.path("refundRejectionReason").asText());
+        assertTrue(detail.at("/allowedActions/requestRefund").asBoolean());
+
+        var second=call("POST",guest+"/request-refund",Map.of("reason","补充演示出行变动信息","attempt",1),ownerToken,200).path("data");
+        assertEquals(2,second.path("refundAttempt").asInt());
+        assertEquals("VERSION_CONFLICT",call("POST",adminPath+"/refund",review,adminToken,409).path("code").asText());
+        var approval=Map.of("reason","核实后模拟退回全部票价","attempt",2);
+        var approved=call("POST",adminPath+"/refund",approval,adminToken,200).path("data");
+        assertEquals("CANCELLED",approved.path("status").asText());
+        assertEquals("REFUNDED",approved.path("refundStatus").asText());
+        assertEquals(2400,approved.path("refundedAmountCents").asInt());
+        assertEquals("REFUNDED",call("POST",adminPath+"/refund",approval,adminToken,200).at("/data/refundStatus").asText());
+        assertEquals(7,approved.path("events").size());
+        assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=? AND action='DEMO_REFUND'",raw(no).get("id")));
+        stock(0,0);
+    }
     @Test void failedJournalRollsBackOrderInventoryAndRequestKey(){doThrow(new IllegalStateException("M2 injected after stock write")).when(journal).write(anyLong(),nullable(String.class),anyString(),eq("CREATE"),anyString(),nullable(Long.class),nullable(String.class),any());var in=input();assertThrows(IllegalStateException.class,()->orders.create(in,user));stock(0,0);assertEquals(0,count("SELECT COUNT(*) FROM booking_order WHERE user_id=?",AuthService.id(user)));reset(journal);assertTrue(orders.create(in,user).created());}
     @Test void failedPaymentAndAdminAuditRollBackEveryState(){String no=create();doThrow(new IllegalStateException("M2 payment event failure")).when(journal).write(anyLong(),anyString(),anyString(),eq("DEMO_PAY"),anyString(),nullable(Long.class),nullable(String.class),any());assertThrows(IllegalStateException.class,()->orders.act(no,AuthService.id(user),null,"DEMO_PAY",null));stock(2,0);state(no,"PENDING_PAYMENT");reset(journal);orders.act(no,AuthService.id(user),null,"DEMO_PAY",null);doThrow(new IllegalStateException("M2 audit failure")).when(audit).write(eq(admin),eq("ORDER_CANCEL"),anyString(),anyString(),any(),any(),any());assertThrows(IllegalStateException.class,()->orders.act(no,null,admin,"CANCEL","故障回滚"));stock(0,2);state(no,"CONFIRMED");}
     @Test void transientFailureRetriesAtMostTwiceInFreshTransactions(){var attempts=new AtomicInteger();doAnswer(inv->{if(attempts.incrementAndGet()<3)throw new CannotAcquireLockException("injected transient");return inv.callRealMethod();}).when(journal).write(anyLong(),nullable(String.class),anyString(),eq("CREATE"),anyString(),nullable(Long.class),nullable(String.class),any());String no=create();assertEquals(3,attempts.get());stock(2,0);assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=?",raw(no).get("id")));reset(journal);doThrow(new CannotAcquireLockException("persistent transient")).when(journal).write(anyLong(),nullable(String.class),anyString(),eq("CREATE"),anyString(),nullable(Long.class),nullable(String.class),any());code("RETRY_LATER",()->orders.create(input(),user));stock(2,0);verify(journal,times(3)).write(anyLong(),nullable(String.class),anyString(),eq("CREATE"),anyString(),nullable(Long.class),nullable(String.class),any());}

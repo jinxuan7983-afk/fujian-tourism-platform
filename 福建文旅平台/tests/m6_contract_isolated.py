@@ -1,4 +1,4 @@
-"""T36专用全新MySQL实例，默认107项接口矩阵，--full执行全部后端回归。
+"""T36专用全新MySQL实例，默认114项接口矩阵，--full执行全部后端回归。
 
 不读取本机runtime/wechat/order密钥；不连接3306/3307，临时目录与私有日志保留。
 """
@@ -19,7 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 MYSQL=Path('D:/Program Files/MySQL/MySQL Server 26.7/bin')
 JAVA=Path('D:/Program Files/Java/jdk-21.0.12')
 MAVEN='D:/Program Files/IntelliJ IDEA 2026.1.4/plugins/maven/lib/maven3/bin/mvn.cmd'
-ENDPOINT_COUNT=107
+ENDPOINT_COUNT=114
 STAMP=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 RUNTIME=Path(os.environ['TEMP'])/'FujianTourismDev'/('m6-contract-'+STAMP+'-'+uuid.uuid4().hex[:8])
 PASSWORD=secrets.token_hex(24)

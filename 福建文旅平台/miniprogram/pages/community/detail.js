@@ -7,7 +7,7 @@ const receipts = require('../../utils/community-receipt')
 Page({
   data: {
     note: null, scenicName: '', scenicUnavailable: false, loading: true, error: '', unavailable: false, requestId: '',
-    comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false,
+    comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false, commentsRetryPage: 0, commentsError: '',
     commentLoggedIn: false, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false,
     commentChecking: false, commentReceiptError: '', commentNotice: ''
   },
@@ -52,7 +52,7 @@ Page({
     this._commentRecoverySerial = (this._commentRecoverySerial || 0) + 1
     this._commentReceipt = null
     this._confirmedComment = null
-    this.setData({ commentLoggedIn: !!viewer, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false, loading: false, commentsLoading: false,
+    this.setData({ commentLoggedIn: !!viewer, commentFocused: false, commentText: '', commentError: '', liking: false, sending: false, loading: false, commentsLoading: false, commentsRetryPage: 0, commentsError: '',
       commentChecking: false, commentReceiptError: '', commentNotice: '' })
     if (this.data.note) this.setData({ 'note.liked': false })
     return true
@@ -97,7 +97,7 @@ Page({
       if (showLoading || error.code === 'NOT_FOUND') {
         this._commentsSerial = (this._commentsSerial || 0) + 1
         this._likeSerial = (this._likeSerial || 0) + 1; this._sendSerial = (this._sendSerial || 0) + 1
-        this.setData({ note: null, scenicName: '', scenicUnavailable: false, comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false, liking: false, sending: false, unavailable: error.code === 'NOT_FOUND' })
+        this.setData({ note: null, scenicName: '', scenicUnavailable: false, comments: [], commentTotal: 0, commentPage: 1, hasMore: false, commentsLoading: false, commentsRetryPage: 0, commentsError: '', liking: false, sending: false, unavailable: error.code === 'NOT_FOUND' })
       }
       this.setData({ loading: false, error: error.message, requestId: error.requestId || '' })
     }
@@ -117,19 +117,27 @@ Page({
     const viewer = community.identityKey(session.get()), noteSerial = this._noteSerial
     const current = allowCleared => this.active() && serial === this._commentsSerial && noteSerial === this._noteSerial && this.sameViewer(viewer, allowCleared) && !!this.data.note
     const page = reset ? 1 : this.data.commentPage + 1
-    this.setData({ commentsLoading: true })
+    this.setData({ commentsLoading: true, commentsRetryPage: 0, commentsError: '' })
     try {
       const data = await api.request(`/notes/${this._id}/comments?page=${page}&size=10`)
       if (!current()) {
         if (this.active() && serial === this._commentsSerial && noteSerial === this._noteSerial && !this.sameViewer(viewer)) { this.syncViewer(); return this.refresh() }
         return
       }
-      const items = (reset ? [] : this.data.comments).concat(data.items.map(item => Object.assign({}, item, { avatarUrl: api.media(item.avatarUrl), createdText: community.dateText(item.createdAt) })))
+      const items = reset ? [] : this.data.comments.slice()
+      const loadedIds = new Set(items.map(item => item.id))
+      for (const item of data.items) {
+        if (loadedIds.has(item.id)) continue
+        loadedIds.add(item.id)
+        items.push({ ...item, avatarUrl: api.media(item.avatarUrl), createdText: community.dateText(item.createdAt) })
+      }
       this.setData({ comments: items, commentTotal: data.total, commentPage: page, hasMore: page * 10 < data.total })
-    } catch (error) { if (current(true)) { this.syncViewer(); this.setData({ commentError: error.message, commentsLoading: false }) } }
+    } catch (error) { if (current(true)) { this.syncViewer(); this.setData({ commentsError: error.message, commentsRetryPage: page, commentsLoading: false }) } }
     finally { if (current()) this.setData({ commentsLoading: false }) }
   },
-  moreComments() { if (this.data.hasMore && !this.data.commentsLoading) this.loadComments(false) },
+  moreComments() { if (this.data.hasMore && !this.data.commentsLoading && !this.data.commentsRetryPage) return this.loadComments(false) },
+  retryComments() { if (!this.data.commentsLoading) return this.loadComments(this.data.commentsRetryPage <= 1) },
+  jumpToComments() { if (this.active() && this.data.note) wx.pageScrollTo({ selector: '#public-note-comments', duration: 240 }) },
   async toggleLike() {
     if (!this.active()) return
     this.syncViewer()

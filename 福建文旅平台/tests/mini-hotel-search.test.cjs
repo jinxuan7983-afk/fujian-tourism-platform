@@ -52,6 +52,7 @@ test('起价视图仅使用匹配完整区间的服务端可订报价，合法�
     assert.equal(result.status, status)
     assert.doesNotMatch(result.statusText, /满房|¥/)
   }
+  assert.equal(ranges.stayQuoteView(quote({ status: 'CUTOFF' }), selection, realBooking.money).statusText, '所选入住日已结束，请修改入住日期')
 })
 
 test('住宿列表区分匹配、已验证可订和未知报价，翻页与改期不混入旧结果', async () => {
@@ -606,7 +607,7 @@ test('报价失败、尚未报价、截止和房量不足分别显示，可单�
   pending[4].resolve(roomAvailability('99'))
   await tick()
   assert.equal(page.data.roomQuotes['31'].statusText, '部分日期暂无报价')
-  assert.equal(page.data.roomQuotes['32'].statusText, '已过入住日预订截止')
+  assert.equal(page.data.roomQuotes['32'].statusText, '所选入住日已结束')
   assert.equal(page.data.roomQuotes['33'].statusText, '所选日期或间数暂无房')
   assert.equal(page.data.roomQuotes['34'].statusText, '报价加载失败')
   assert.equal(page.data.quoteFailed, true); assert.equal(page.data.error, '')

@@ -37,8 +37,13 @@ function coordinateText(point) {
 function routeQuery(origin, target, mode) {
   if (!origin || !target || !validCoordinate(origin.latitude, origin.longitude)) return ''
   if (!MODES.some(item => item.value === mode)) return ''
+  const from = '/routes?fromLatitude=' + Number(origin.latitude).toFixed(6) + '&fromLongitude=' + Number(origin.longitude).toFixed(6)
+  if (target.isPlace) {
+    if (!inFujian(target.latitude, target.longitude)) return ''
+    return from + '&toLatitude=' + Number(target.latitude).toFixed(6) + '&toLongitude=' + Number(target.longitude).toFixed(6) + '&mode=' + mode
+  }
   if (!/^\d+$/.test(String(target.id))) return ''
-  return '/routes?fromLatitude=' + Number(origin.latitude).toFixed(6) + '&fromLongitude=' + Number(origin.longitude).toFixed(6) + '&toSpotId=' + target.id + '&mode=' + mode
+  return from + '&toSpotId=' + target.id + '&mode=' + mode
 }
 function summary(route) {
   if (!route || !Number.isFinite(Number(route.distanceMeters))) return null

@@ -86,7 +86,32 @@ test('当前正常评论只清原输入且不直接公开，点赞和刷新仍�
 test('当前评论分页401清会话后结束等待并提示', async () => {
   const h=await boot();h.comments(false);const pending=h.page.loadComments(true),job=h.calls.at(-1)
   h.respond(job,null,401,'UNAUTHENTICATED');await pending
-  assert.equal(h.session.get(),null);assert.equal(h.page.data.commentsLoading,false);assert.match(h.page.data.commentError,/受控请求失败/)
+  assert.equal(h.session.get(),null);assert.equal(h.page.data.commentsLoading,false);assert.match(h.page.data.commentsError,/受控请求失败/)
+})
+
+test('公开评论翻页失败与提交失败各自提示，翻页重试保留当前评论', async () => {
+  const h = await boot()
+  h.comments(false)
+  const load = h.page.loadComments(false)
+  h.respond(h.calls.at(-1), null, 503, 'UPSTREAM_TIMEOUT')
+  await load
+  assert.match(h.page.data.commentsError, /受控请求失败/)
+  assert.equal(h.page.data.commentError, '')
+  assert.equal(h.page.data.commentsRetryPage, 2)
+
+  h.page.commentInput({ detail: { value: '准备发表的评论' } })
+  const submit = h.page.submitComment()
+  h.respond(h.latest('POST', '/notes/7/comments'), null, 400, 'INVALID_CONTENT')
+  await submit
+  assert.match(h.page.data.commentError, /受控请求失败/)
+  assert.match(h.page.data.commentsError, /受控请求失败/)
+
+  const retry = h.page.retryComments()
+  h.respond(h.calls.at(-1), { items: [{ id: '52', content: '第二页公开评论' }], total: 11 })
+  await retry
+  assert.equal(h.page.data.commentsError, '')
+  assert.match(h.page.data.commentError, /受控请求失败/)
+  assert.deepEqual([...h.page.data.comments.map(item => item.id)], ['51', '52'])
 })
 test('同身份评论在隐藏时发送成功也消费原草稿，返回后可继续', async () => {
   const h=await boot();h.page.commentInput({detail:{value:'已发送原草稿'}});const pending=h.page.submitComment(),job=h.latest('POST','/notes/7/comments')

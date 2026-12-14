@@ -36,6 +36,22 @@ function oldPrefix() {
   return [request, chunk('prefix', 0, 81), ended('prefix')]
 }
 
+test('用真机采样时间判断连续播放并拒绝暂停、停滞或跳播', () => {
+  const sample = (at, currentTime, eventCounts = { play: 1 }, paused = false) =>
+    ({ at, native: { currentTime, paused }, eventCounts })
+  const start = sample(0, 2.37)
+  const previous = sample(417760, 420.162)
+  const current = sample(431360, 434.157)
+  const cadence = context.naturalCadence(start, previous, current)
+  assert.equal(cadence.accepted, true)
+  assert.equal(cadence.sampledSeconds, 431.36)
+  assert.equal(context.naturalCadence(start, previous, sample(431360, 420.162)).accepted, false)
+  assert.equal(context.naturalCadence(start, previous, sample(431360, 449)).accepted, false)
+  assert.equal(context.naturalCadence(start, previous, sample(431360, 434.157, { play: 1, pause: 1 })).accepted, false)
+  assert.equal(context.naturalCadence(start, previous, sample(431360, 434.157, { play: 1 }, true)).accepted, false)
+  assert.equal(context.naturalCadence(start, previous, previous).accepted, false)
+})
+
 test('A前置拖动位于B的19分钟目标之后，并为原生推进观察留出片尾', () => {
   const percent = vm.runInContext('seekPercent', context)
   const duration = 1200
@@ -237,6 +253,16 @@ const audioSnapshot = (rows, log = '', uid = audioUid) => parseAudioSnapshot(
 const sessionRow = (id = playerId, uid = audioUid) =>
   ` AudioPlaybackConfiguration piid:${id} deviceIds:[3] type:android.media.AudioTrack u/pid:${uid}/5001 state:started attr:AudioAttributes: usage=USAGE_MEDIA sessionId:6001`
 const releasedLog = '12-01 17:29:18:220 player piid:91 event:stopped\n12-01 17:29:18:259 releasing player piid:91, uid:12345'
+
+test('Android 17 新格式仍能识别微信媒体音轨和系统释放', () => {
+  const snapshot = (rows, events = '') => parseAudioSnapshot(
+    `## PlaybackActivityMonitor\r\n  players:\r\n${rows.join('\r\n')}\r\n  ducked players piids:\r\n${events}`, audioUid)
+  const binding = bindPlayingTrack(snapshot([]), snapshot([sessionRow()]))
+  assert.deepEqual(confirmAudioRelease(binding, snapshot([], releasedLog)), {
+    stoppedAt: '12-01 17:29:18:220', releasedAt: '12-01 17:29:18:259'
+  })
+  assert.equal(parseAudioSnapshot('## PlaybackActivityMonitor\n  players:', audioUid), null)
+})
 
 test('用已记录的真机停播样本验证销毁后旧 getter 无法阻断独立的系统释放证据', () => {
   const saved = JSON.parse(fs.readFileSync(path.join(__dirname,

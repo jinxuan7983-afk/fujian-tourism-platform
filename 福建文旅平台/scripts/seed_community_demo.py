@@ -59,7 +59,7 @@ def api_client(port):
 def load_fixture():
     source = read_json(FIXTURE)
     authors = {row['key']: row['nickname'] for row in source['authors']}
-    require(len(authors) == len(source['authors']) and all(KEY.fullmatch(key) and 1 <= len(name) <= 32 and '演示' in name
+    require(len(authors) == len(source['authors']) and all(KEY.fullmatch(key) and 1 <= len(name) <= 32 and name == name.strip()
             for key, name in authors.items()), '演示作者配置无效')
     notes = source['notes']
     require(len({row['key'] for row in notes}) == len({row['title'] for row in notes}) == len(notes), '游记编号或标题重复')
@@ -87,7 +87,17 @@ def published_spots(api, wanted):
         page += 1
 
 
+def refresh_legacy_nicknames(db, authors):
+    updates = [
+        f'UPDATE app_user SET nickname={text(name)},updated_at=NOW(),version=version+1 '
+        f'WHERE openid={text("community_demo_v1_" + key)} AND BINARY nickname={text(name + "（演示）")};'
+        for key, name in authors.items()
+    ]
+    db.sql('START TRANSACTION; ' + ' '.join(updates) + ' COMMIT;')
+
+
 def create_sessions(db, authors, sessions):
+    refresh_legacy_nicknames(db, authors)
     for key, nickname in authors.items():
         openid = text('community_demo_v1_' + key)
         db.sql('INSERT INTO app_user(openid,nickname,created_at,updated_at) VALUES '

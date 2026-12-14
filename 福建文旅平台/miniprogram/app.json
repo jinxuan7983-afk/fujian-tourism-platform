@@ -4,6 +4,7 @@
     "pages/spot/detail",
     "pages/map/index",
     "pages/me/index",
+    "pages/me/edit",
     "pages/content/list",
     "pages/content/detail",
     "pages/auth/index",
@@ -28,19 +29,27 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "探索福建"
+        "text": "探索福建",
+        "iconPath": "assets/tab-bar/explore.png",
+        "selectedIconPath": "assets/tab-bar/explore-active.png"
       },
       {
         "pagePath": "pages/map/index",
-        "text": "导览"
+        "text": "导览",
+        "iconPath": "assets/tab-bar/guide.png",
+        "selectedIconPath": "assets/tab-bar/guide-active.png"
       },
       {
         "pagePath": "pages/community/list",
-        "text": "社区"
+        "text": "社区",
+        "iconPath": "assets/tab-bar/community.png",
+        "selectedIconPath": "assets/tab-bar/community-active.png"
       },
       {
         "pagePath": "pages/me/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tab-bar/profile.png",
+        "selectedIconPath": "assets/tab-bar/profile-active.png"
       }
     ]
   },

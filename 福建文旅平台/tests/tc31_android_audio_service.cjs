@@ -3,11 +3,13 @@ const { promisify } = require('node:util')
 const run = promisify(execFile)
 
 function parseAudioSnapshot(text, uid) {
-  const header = text.indexOf('PlaybackActivityMonitor dump time:')
-  const footer = /ducked players(?: piids)?:/.exec(text.slice(Math.max(0, header)))
-  if (header < 0 || !footer) return null
+  const header = /^[ \t]*(?:PlaybackActivityMonitor dump time:|## PlaybackActivityMonitor[ \t]*\r?$)/m.exec(text)
+  if (!header) return null
+  const section = text.slice(header.index)
+  const footer = /^[ \t]*ducked players(?: piids)?:/m.exec(section)
+  if (!footer) return null
   const players = []
-  for (const line of text.slice(header, header + footer.index).split(/\r?\n/)) {
+  for (const line of section.slice(0, footer.index).split(/\r?\n/)) {
     if (!line.includes('AudioPlaybackConfiguration')) continue
     const row = /AudioPlaybackConfiguration piid:(\d+)\b.*?type:(.+?) u\/pid:(\d+)\/(\d+) state:(\S+) attr:(.*)/.exec(line)
     if (!row) return null

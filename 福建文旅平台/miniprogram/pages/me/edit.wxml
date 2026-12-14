@@ -1,0 +1,35 @@
+<view class="profile-edit-page">
+  <view wx:if="{{error}}" class="profile-edit-error">
+    <view>{{error}}</view>
+    <button wx:if="{{requestId}}" class="trace-action" bindtap="copyRequestId">复制追踪编号</button>
+    <button wx:if="{{loggedIn && !profile}}" class="text-action" bindtap="refresh" disabled="{{busy || loading}}">重新加载资料</button>
+  </view>
+
+  <view wx:if="{{loading && !profile}}" class="state-box">正在加载个人资料…</view>
+  <view wx:elif="{{!loggedIn}}" class="state-box profile-edit-guest">
+    <view class="page-state-title">登录后编辑资料</view>
+    <button class="profile-edit-primary" bindtap="login" disabled="{{busy}}">微信登录</button>
+    <button class="profile-edit-back" bindtap="back">返回我的</button>
+  </view>
+  <view wx:elif="{{profile}}" id="me-profile-editor" class="editor-card">
+    <view wx:if="{{loading}}" class="editor-hint">正在刷新资料…</view>
+    <form bindsubmit="save">
+      <view class="avatar-field">
+        <view>
+          <view class="field-label">头像</view>
+          <view class="editor-hint">{{avatarPreviewFailed ? '头像预览失败，可重新选择' : '点击右侧头像更换，最大 5 MB'}}</view>
+        </view>
+        <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" aria-label="更换头像" disabled="{{busy}}">
+          <image wx:if="{{(avatarLocal && !avatarPreviewFailed) || (!avatarLocal && profile.avatarUrl)}}" class="avatar-preview" src="{{avatarLocal || profile.avatarUrl}}" mode="aspectFill" binderror="avatarPreviewError"/>
+          <image wx:else class="avatar-placeholder" src="/assets/me/profile.png" mode="aspectFit"/>
+        </button>
+      </view>
+      <view class="nickname-field">
+        <view class="field-label">昵称</view>
+        <input class="nickname" aria-label="昵称" name="nickname" type="nickname" value="{{nickname}}" bindinput="nicknameInput" bindblur="nicknameInput" maxlength="32" placeholder="填写你的昵称" disabled="{{busy}}"/>
+        <text class="nickname-length">{{nickname.length}}/32</text>
+      </view>
+      <button id="profile-save" class="profile-edit-primary save-action" form-type="submit" loading="{{busy}}" disabled="{{busy || loading}}">保存资料</button>
+    </form>
+  </view>
+</view>

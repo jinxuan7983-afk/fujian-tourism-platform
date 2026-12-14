@@ -8,7 +8,11 @@ const dir = path.join(root, '.local', 'profile-race-' + run), project = path.joi
 fs.mkdirSync(dir, { recursive: true })
 const output = path.join(root, '验收记录', 'M6_个人资料会话_原生受控_' + run + '.json')
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
-const files = ['tests/profile_session_race.cjs', 'tests/tc04_real_login.cjs', 'miniprogram/app.js', 'miniprogram/app.json', 'miniprogram/app.wxss', 'miniprogram/project.config.json', 'miniprogram/utils/api.js', 'miniprogram/utils/session.js', ...['index.js', 'index.wxml', 'index.wxss'].map(f => 'miniprogram/pages/me/' + f)]
+const profileFiles = [
+  'utils/profile-page.js',
+  ...['index', 'edit'].flatMap(page => ['js', 'json', 'wxml', 'wxss'].map(ext => `pages/me/${page}.${ext}`))
+]
+const files = ['tests/profile_session_race.cjs', 'tests/tc04_real_login.cjs', 'miniprogram/app.js', 'miniprogram/app.json', 'miniprogram/app.wxss', 'miniprogram/project.config.json', 'miniprogram/utils/api.js', 'miniprogram/utils/session.js', ...profileFiles.map(f => 'miniprogram/' + f)]
 const report = { runId: run, at: new Date().toISOString(), complete: false, scope: 'Official SDK rendered production profile, API and session; fictional fixture identities, real delayed HTTP; no wx.login, real backend identity or database acceptance', checks: [], requests: [], samples: [], screenshots: [], sourceFiles: Object.fromEntries(files.map(p => [p, sha(path.join(root, p))])) }
 fs.writeFileSync(output, JSON.stringify(report, null, 2), { flag: 'wx' })
 const save = () => fs.writeFileSync(output, JSON.stringify(report, null, 2)), sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -32,12 +36,11 @@ function respond(job, data, status = 200) {
 async function state() {
   const v = await mini.evaluate(() => {
     const p = getCurrentPages().slice(-1)[0], session = wx.getStorageSync(getApp().globalData.fixtureStorageKey)
-    return { page: p.route, currentRole: session?.token?.startsWith('fixture-a-') ? 'a' : session?.token?.startsWith('fixture-b-') ? 'b' : null, cachedId: session?.profile?.id || null, cachedNickname: session?.profile?.nickname || '', profileId: p.data.profile?.id || null, nickname: p.data.nickname, loggedIn: p.data.loggedIn, busy: p.data.busy, loading: p.data.loading, error: p.data.error, logoutVersion: getApp().globalData.logoutVersion || 0, responses: getApp().globalData.profileRaceResponses.slice() }
+    return { page: p.route, currentRole: session?.token?.startsWith('fixture-a-') ? 'a' : session?.token?.startsWith('fixture-b-') ? 'b' : null, cachedId: session?.profile?.id || null, cachedNickname: session?.profile?.nickname || '', profileId: p.data.profile?.id || null, nickname: p.data.nickname ?? p.data.profile?.nickname, loggedIn: p.data.loggedIn, busy: p.data.busy, loading: p.data.loading, error: p.data.error, logoutVersion: getApp().globalData.logoutVersion || 0, responses: getApp().globalData.profileRaceResponses.slice() }
   })
   report.samples.push({ phase, at: new Date().toISOString(), ...v }); save(); return v
 }
-async function button(page, title) {
-  const selector = title === '退出登录' ? '#profile-logout' : '#profile-save'
+async function button(page, selector) {
   report.step = phase + ' wait rendered ' + selector; save()
   const item = await until(() => page.$(selector), Boolean)
   report.step = phase + ' return rendered ' + selector + ' for tap'; save(); return item
@@ -80,7 +83,7 @@ async function main() {
   const appFile = path.join(project, 'app.js'), app = fs.readFileSync(appFile, 'utf8'), storageKey = 'profile-race-session-' + run
   if (app.split('http://127.0.0.1:8081/api/v1').length !== 2) throw Error('Unexpected production API declaration')
   fs.writeFileSync(appFile, app.replace('http://127.0.0.1:8081/api/v1', `http://127.0.0.1:${report.httpPort}/api/v1`).replace("mapTargetId: ''", "mapTargetId: '',verificationRunId:" + JSON.stringify(run) + ',fixtureStorageKey:' + JSON.stringify(storageKey) + ',profileRaceResponses:[]'))
-  const appConfig = JSON.parse(fs.readFileSync(path.join(project, 'app.json'))); appConfig.pages = ['pages/profile-race/index', 'pages/me/index']; appConfig.tabBar = { list: [{ pagePath: 'pages/profile-race/index', text: '受控身份' }, { pagePath: 'pages/me/index', text: '我的' }] }; fs.writeFileSync(path.join(project, 'app.json'), JSON.stringify(appConfig))
+  const appConfig = JSON.parse(fs.readFileSync(path.join(project, 'app.json'))); appConfig.pages = ['pages/profile-race/index', 'pages/me/index', 'pages/me/edit']; appConfig.tabBar = { list: [{ pagePath: 'pages/profile-race/index', text: '受控身份' }, { pagePath: 'pages/me/index', text: '我的' }] }; fs.writeFileSync(path.join(project, 'app.json'), JSON.stringify(appConfig))
   const gate = path.join(project, 'pages/profile-race'); fs.mkdirSync(gate)
   fs.writeFileSync(path.join(gate, 'index.js'), "const api=require('../../utils/api'),session=require('../../utils/session');Page({async enter(e){session.save(await api.request('/fixture/login/'+e.currentTarget.dataset.role,{auth:false}));wx.switchTab({url:'/pages/me/index'})}})")
   fs.writeFileSync(path.join(gate, 'index.json'), JSON.stringify({ navigationBarTitleText: '本地受控身份验收' }))
@@ -88,7 +91,7 @@ async function main() {
   const sessionFile = path.join(project, 'utils/session.js'), session = fs.readFileSync(sessionFile, 'utf8'); if (session.split('fujian-tourism-user-session').length !== 2) throw Error('Unexpected session key'); fs.writeFileSync(sessionFile, session.replace('fujian-tourism-user-session', storageKey))
   fs.appendFileSync(path.join(project, 'utils/api.js'), `\nconst profileRaceDelegate=module.exports.request;module.exports.request=function(p,o){return profileRaceDelegate(p,o).then(v=>{getApp().globalData.profileRaceResponses.push({path:p,requestId:v?.fixtureRequestId,profileId:v?.id,settled:'resolved'});return v},e=>{getApp().globalData.profileRaceResponses.push({path:p,requestId:e.requestId,settled:'rejected',code:e.code,statusCode:e.statusCode});throw e})};\n`)
   const cfgFile = path.join(project, 'project.config.json'), cfg = JSON.parse(fs.readFileSync(cfgFile)); cfg.projectname = 'profile-race-' + run; fs.writeFileSync(cfgFile, JSON.stringify(cfg))
-  report.privateCopyFiles = Object.fromEntries(['app.js', 'app.json', 'project.config.json', 'utils/api.js', 'utils/session.js', 'pages/me/index.js', 'pages/me/index.wxml', 'pages/me/index.wxss', 'pages/profile-race/index.js', 'pages/profile-race/index.json', 'pages/profile-race/index.wxml'].map(p => [p, sha(path.join(project, p))])); save()
+  report.privateCopyFiles = Object.fromEntries(['app.js', 'app.json', 'project.config.json', 'utils/api.js', 'utils/session.js', ...profileFiles, 'pages/profile-race/index.js', 'pages/profile-race/index.json', 'pages/profile-race/index.wxml'].map(p => [p, sha(path.join(project, p))])); save()
   const ps = 'C:/Users/15987/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe', log = fs.openSync(path.join(dir, 'ide-private.log'), 'w'), quote = p => "'" + p.replaceAll("'", "''") + "'"
   try {
     cli = spawn(ps, ['-NoProfile', '-Command', "& 'D:/Program Files/微信web开发者工具/cli.bat' auto --project " + quote(project) + ' --auto-port ' + report.automationPort], { windowsHide: true, stdio: ['ignore', log, log] })
@@ -98,10 +101,10 @@ async function main() {
   const readyDeadline = Date.now() + 70000; report.appReadinessTimeouts = 0
   while (true) { try { await awaitProject(mini, run); break } catch (e) { if (e.message !== 'timeout waiting for automator response' || Date.now() >= readyDeadline) throw e; report.appReadinessTimeouts++; save() } }
   verified = true; report.SDKVersion = (await mini.systemInfo()).SDKVersion
-  check('生产资料页原字节执行', sha(path.join(project, 'pages/me/index.js')) === report.sourceFiles['miniprogram/pages/me/index.js'])
+  check('生产个人主页、编辑资料页及共享逻辑原字节执行', profileFiles.every(file => report.privateCopyFiles[file] === report.sourceFiles['miniprogram/' + file]))
   phase = 'old-profile'; let page = await login('a')
   await until(state, s => s.currentRole === 'a' && s.profileId === '101' && !s.loading)
-  const logoutControl = await button(page, '退出登录')
+  const logoutControl = await button(page, '#profile-logout')
   holdProfile = true
   // Start the actual public refresh method without awaiting its intentionally held HTTP.
   await mini.evaluate(() => { getCurrentPages().slice(-1)[0].refresh(); return true })
@@ -114,20 +117,31 @@ async function main() {
   const oldId = heldGet.entry.id; respond(heldGet, profiles.a); await settle(heldGet, oldId); await sleep(250)
   let after = await state(); check('A迟到资料不能污染B缓存或页面', after.currentRole === 'b' && after.cachedId === '102' && after.profileId === '102' && after.nickname === profiles.b.nickname && !after.error, { before, after })
   await shot('旧资料丢弃')
-  await (await page.$('input.nickname')).input('原生受控乙修改'); await until(state, s => s.nickname === '原生受控乙修改')
+  const overviewHasForm = !!(await page.$('#profile-save'))
+  await (await button(page, '#me-edit-profile')).trigger('tap')
+  const editor = await until(() => mini.currentPage(), p => p?.path === 'pages/me/edit')
+  await until(state, s => s.profileId === '102' && !s.loading)
+  const saveControl = await button(editor, '#profile-save')
+  check('个人主页通过编辑资料按钮打开独立表单', !overviewHasForm && !!saveControl)
+  const updatedNickname = '原生受控乙修改'
+  await (await editor.$('input.nickname')).input(updatedNickname)
+  await until(state, s => s.nickname === updatedNickname)
   report.step = phase + ' trigger rendered form submit'; save()
-  await (await page.$('form')).trigger('submit', { value: { nickname: '原生受控乙修改' } })
-  await until(state, s => !s.busy && s.cachedNickname === '原生受控乙修改')
-  check('当前B表单事件发出实际PATCH并保存资料', report.requests.some(r => r.method === 'PATCH' && r.fixtureIdentity === 'b' && r.savedNickname === '原生受控乙修改'))
-  await (await button(page, '退出登录')).tap(); await until(state, s => !s.currentRole && !s.loggedIn)
+  await (await editor.$('form')).trigger('submit', { value: { nickname: updatedNickname } })
+  page = await until(() => mini.currentPage(), p => p?.path === 'pages/me/index')
+  await until(state, s => s.page === 'pages/me/index' && !s.loading && !s.busy && s.cachedNickname === updatedNickname && s.nickname === updatedNickname)
+  const patchIndex = report.requests.findLastIndex(r => r.method === 'PATCH' && r.fixtureIdentity === 'b' && r.savedNickname === updatedNickname)
+  check('当前B表单事件发出实际PATCH并保存资料', patchIndex >= 0)
+  check('保存后返回个人主页并重新读取资料', report.requests.slice(patchIndex + 1).some(r => r.path === '/api/v1/me' && r.method === 'GET' && r.fixtureIdentity === 'b' && r.status === 200))
+  await (await button(page, '#profile-logout')).tap(); await until(state, s => !s.currentRole && !s.loggedIn)
   phase = 'old-logout'; page = await login('a'); await until(state, s => s.profileId === '101' && !s.loading)
-  await (await button(page, '退出登录')).trigger('tap'); await until(state, s => !!heldLogout && s.busy)
+  await (await button(page, '#profile-logout')).trigger('tap'); await until(state, s => !!heldLogout && s.busy)
   check('A退出HTTP仍在等待', !heldLogout.entry.status && !heldLogout.res.destroyed)
   page = await login('b'); before = await until(state, s => s.currentRole === 'b' && s.profileId === '102' && !s.loading && !s.busy)
   check('B会话与页面在旧退出完成前就绪', !heldLogout.entry.status && !heldLogout.res.destroyed)
   const logoutId = heldLogout.entry.id; respond(heldLogout, {}); await settle(heldLogout, logoutId); await sleep(250); after = await state()
   check('A迟到退出不能清B或递增其退出版本', after.currentRole === 'b' && after.cachedId === '102' && after.profileId === '102' && after.logoutVersion === before.logoutVersion && !after.error, { before, after })
-  await shot('旧退出丢弃'); await (await button(page, '退出登录')).tap(); await until(state, s => !s.currentRole && !s.loggedIn)
+  await shot('旧退出丢弃'); await (await button(page, '#profile-logout')).tap(); await until(state, s => !s.currentRole && !s.loggedIn)
   check('最后当前B可正常退出且缓存清空', (await state()).cachedId === null)
   report.complete = true
 }

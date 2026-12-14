@@ -1,20 +1,21 @@
 <view class="booking-page">
-  <view class="booking-title">{{scenicName ? scenicName + ' · 演示门票' : '演示门票预订'}}</view>
-  <view class="demo-banner">演示预订 · 平台测试票价与库存，不产生真实门票或扣款</view>
+  <view class="booking-title">演示门票预订</view>
+  <view class="demo-banner">门票及价格仅供演示，提交后无实际扣款。</view>
   <view wx:if="{{loading}}" class="state-box">正在加载可预订门票…</view>
   <view wx:elif="{{ticketListFailed}}" class="state-box">
     <view>门票信息加载失败</view>
     <button bindtap="load">重新加载</button>
   </view>
-  <view wx:elif="{{!tickets.length && !error}}" class="state-box">
-    <view>当前景点暂无可预订票种</view>
-    <button bindtap="load">重新加载</button>
+  <view wx:elif="{{!tickets.length && !error}}" class="booking-card flow-state">
+    <view class="flow-section-title">当前景点暂无可预订票种</view>
+    <button class="booking-primary" bindtap="browseSpots">浏览其他景点</button>
   </view>
   <block wx:elif="{{tickets.length}}">
     <view class="booking-card">
+      <view wx:if="{{scenicName}}" class="flow-section-title">{{scenicName}}</view>
       <view class="field-label">选择票种</view>
       <picker id="ticket-product" range="{{tickets}}" range-key="name" value="{{ticketIndex}}" bindchange="ticketChanged" disabled="{{submitting || uncertain}}">
-        <view class="picker-value">{{tickets[ticketIndex].name}} <text>⌄</text></view>
+        <view class="picker-value ticket-picker-value"><text class="ticket-picker-label">{{tickets[ticketIndex].name}}</text><text class="ticket-picker-suffix" aria-hidden="{{true}}">⌄</text></view>
       </picker>
       <view class="booking-notice">{{tickets[ticketIndex].bookingNotice}}</view>
       <view class="field-label">使用日期</view>
@@ -30,7 +31,7 @@
       </view>
       <view wx:elif="{{calendarStatus === 'ready' && calendar.length}}" class="date-suggestions-empty">当前暂无满足 {{quantity}} 份的可订日期</view>
       <picker id="ticket-use-date" mode="date" start="{{minDate}}" end="{{maxDate}}" value="{{selected ? selected.date : minDate}}" bindchange="dateChanged" disabled="{{submitting || uncertain || calendarStatus !== 'ready'}}">
-        <view class="picker-value">{{selected ? selected.date : '请选择日期'}} <text>其他日期 ⌄</text></view>
+        <view class="picker-value ticket-picker-value"><text class="ticket-picker-label">{{selected ? selected.date : '请选择日期'}}</text><text class="ticket-picker-suffix">其他日期 ⌄</text></view>
       </picker>
       <view wx:if="{{calendarStatus === 'loading'}}" class="stock-info">正在加载日期与票价…</view>
       <view wx:elif="{{calendarStatus === 'error'}}" class="stock-info">日期与票价加载失败，请重新加载。</view>
@@ -38,19 +39,20 @@
       <view wx:else class="stock-info">暂无可预订日期，请选择日期或重新加载。</view>
       <button id="retry-ticket-calendar" wx:if="{{calendarStatus === 'error' || (calendarStatus === 'ready' && !calendar.length)}}" class="booking-secondary" bindtap="retryCalendar" disabled="{{submitting || uncertain}}">重新加载日期与票价</button>
       <view wx:if="{{calendarStatus === 'ready' && selected && selected.bookable && selected.availableCount < quantity}}" class="stock-info">当前余票不足{{quantity}}份，请减少份数或更换日期。</view>
-      <view class="quantity-row">
+      <view class="quantity-row flow-stepper">
         <text>预订份数</text>
         <view>
-          <button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1 || submitting || uncertain}}">−</button>
+          <button data-value="{{quantity - 1}}" bindtap="quantityChanged" disabled="{{quantity <= 1 || submitting || uncertain}}" aria-label="减少预订份数">−</button>
           <text>{{quantity}}</text>
-          <button id="ticket-quantity-increase" data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5 || submitting || uncertain}}">＋</button>
+          <button id="ticket-quantity-increase" data-value="{{quantity + 1}}" bindtap="quantityChanged" disabled="{{quantity >= 5 || submitting || uncertain}}" aria-label="增加预订份数">＋</button>
         </view>
       </view>
     </view>
     <view class="booking-card">
+      <view class="flow-section-title">预订联系人</view>
       <view wx:if="{{!loggedIn}}" class="ticket-login-tip">
         <text>可先登录，已选票种、日期和份数会保留。</text>
-        <button id="ticket-early-login" class="ticket-login-button" size="mini" bindtap="openLogin">微信登录</button>
+        <button id="ticket-early-login" class="ticket-login-button" bindtap="openLogin">微信登录</button>
       </view>
       <view id="ticket-contact-name-field" class="booking-contact-field">
         <view class="field-label">联系人</view>
@@ -62,16 +64,18 @@
         <input id="ticket-contact-phone" class="{{contactPhoneError ? 'contact-input-invalid' : ''}}" value="{{contactPhone}}" bindinput="phoneChanged" type="number" maxlength="11" placeholder="11位大陆手机号" disabled="{{submitting || uncertain}}"/>
         <text wx:if="{{contactPhoneError}}" class="contact-field-error">{{contactPhoneError}}</text>
       </view>
-      <view class="booking-notice">联系信息仅用于本次演示订单，使用日00:00前可取消演示订单。</view>
+      <view class="booking-notice">联系信息仅用于本次演示订单。使用日 00:00 停止下单、模拟支付和取消。已支付订单取消后可申请模拟退款。</view>
     </view>
     <view wx:if="{{priceNotice}}" class="price-notice">{{priceNotice}}</view>
     <view wx:if="{{uncertain}}" class="price-notice">请先到“我的订单”核对预订结果。表单已暂时锁定，重试仍使用原预订请求。</view>
-    <view class="booking-total"><text>演示总金额</text><text class="amount">{{amountText}}</text></view>
-    <button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{recovering || openingOrder || recoveryError || submitting || (!uncertain && !selectionBookable)}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原预订请求' : '提交演示预订'}}</button>
-    <button class="booking-secondary" bindtap="viewOrders">查看我的订单</button>
   </block>
   <view wx:if="{{error}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text></view>
   <view wx:if="{{recovering}}" class="booking-notice">正在核对上次预订…</view>
-  <view wx:if="{{recoveryError}}" class="booking-error"><text>{{recoveryError}}</text><button bindtap="recoverBooking">核对上次预订</button></view>
-  <view class="page-footer">山海有约 · 闽地相逢</view>
+  <view wx:if="{{recoveryError}}" class="booking-error"><text>{{recoveryError}}</text><button class="booking-secondary" bindtap="recoverBooking">核对上次预订</button></view>
+  <view wx:if="{{!loading && !ticketListFailed && tickets.length}}" class="booking-card flow-action-section">
+    <view class="flow-summary"><text>演示总金额</text><text class="flow-amount">{{amountText}}</text></view>
+    <view wx:if="{{selected && selectionBookable}}" class="flow-summary-hint">{{selected.date}} · {{quantity}} 份</view>
+    <button class="booking-primary" bindtap="submit" loading="{{submitting}}" disabled="{{recovering || openingOrder || recoveryError || submitting || (!uncertain && !selectionBookable)}}">{{!loggedIn ? '登录后继续预订' : uncertain ? '重试原预订请求' : '提交演示预订'}}</button>
+  </view>
+  <button class="booking-secondary" bindtap="viewOrders">查看我的订单</button>
 </view>

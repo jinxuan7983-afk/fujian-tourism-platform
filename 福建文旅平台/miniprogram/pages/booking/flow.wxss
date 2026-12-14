@@ -1,0 +1,99 @@
+.booking-page {
+  padding: 28rpx 28rpx 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+.booking-title {
+  margin: 6rpx 0 20rpx;
+  color: #1f5136;
+  font-size: 42rpx;
+  font-weight: 650;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.booking-card {
+  min-width: 0;
+  margin-top: 20rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-color: #dfe8dc;
+  border-radius: 18rpx;
+}
+.demo-banner {
+  padding: 14rpx 20rpx;
+  background: #edf2e8;
+  color: #3f6048;
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+.flow-section-title {
+  margin-bottom: 16rpx;
+  color: #234d3d;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.booking-notice {
+  color: #526959;
+  line-height: 1.65;
+  word-break: break-word;
+}
+.booking-primary,.booking-secondary {
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  margin: 16rpx 0 0;
+  padding: 14rpx 20rpx;
+  border-radius: 12rpx;
+  text-align: center;
+}
+.booking-primary { background: #1f5136; color: #fff; }
+.booking-secondary { background: #edf3e9; color: #254f38; }
+.booking-primary[disabled],.booking-secondary[disabled] { background: #e6ebe4; color: #526459; }
+.flow-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8rpx 18rpx;
+  color: #234d3d;
+  line-height: 1.4;
+}
+.flow-summary .flow-amount {
+  font-size: 40rpx;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+.flow-summary-hint { margin-top: 10rpx; color: #526959; font-size: 24rpx; line-height: 1.55; }
+.flow-action-section { margin-top: 20rpx; }
+.flow-state { padding: 30rpx 24rpx; text-align: center; }
+.flow-state .booking-primary,.flow-state .booking-secondary { width: 100%; }
+.flow-stepper button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 10rpx;
+  background: #edf1e5;
+  color: #3e6749;
+  font-size: 29rpx;
+  line-height: 1.35;
+}
+.flow-stepper button[disabled] { background: #f1f4ee; color: #5e7163; }
+.booking-error,.price-notice { margin-top: 16rpx; line-height: 1.55; word-break: break-word; }
+.booking-error .booking-secondary { border: 1rpx solid #ead6ce; background: #fff9f5; color: #803d30; }
+.flow-status {
+  display: inline-block;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+  color: #465d4e;
+  background: #f1f4ef;
+  line-height: 1.4;
+}
+.flow-status-pending { color: #765412; background: #fbefcd; }
+.flow-status-confirmed,.flow-status-completed { color: #1f5136; background: #e7f1e6; }
+.flow-status-cancelled,.flow-status-expired,.flow-status-UNUSED { color: #5d615a; background: #eceeea; }

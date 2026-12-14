@@ -1,9 +1,11 @@
-// USB 真机调试仍使用电脑回环 HTTP；新版微信 image 组件拒绝直接显示 HTTP。
-// 仅将本机 API 的签名图片读取为微信临时文件，HTTPS、音频及其他地址保持原状。
+// 本地真机调试通过 HTTP API 读取签名图片并转换为微信临时文件。
 const single = new Set(['coverUrl', 'avatarUrl', 'authorAvatarUrl', 'previewUrl'])
 const multiple = new Set(['galleryUrls', 'imageUrls'])
-function prepare(value, apiBase, richContent = false) {
-  if (!/^http:\/\/127\.0\.0\.1:\d+\/api\/v1$/.test(apiBase || '') || typeof wx.getImageInfo !== 'function') return value
+const temporaryFile = /^(wxfile:\/\/|http:\/\/tmp\/)/
+function prepare(value, apiBase, richContent = false, deploymentMode) {
+  const lan = deploymentMode === 'lan'
+  const useDownload = lan && typeof wx.downloadFile === 'function'
+  if ((!lan && !/^http:\/\/127\.0\.0\.1:\d+\/api\/v1$/.test(apiBase || '')) || (!useDownload && typeof wx.getImageInfo !== 'function')) return value
   let platform
   try { platform = (wx.getDeviceInfo ? wx.getDeviceInfo() : wx.getSystemInfoSync()).platform } catch (_) { return value }
   if (!['android', 'ios'].includes(platform)) return value
@@ -13,13 +15,23 @@ function prepare(value, apiBase, richContent = false) {
     const url = source.startsWith('/api/v1/media/') ? origin + source : source
     // Do not turn arbitrary HTTP resources into locally trusted image paths.
     if (!url.startsWith(origin + '/api/v1/media/') || !/^\d+\?/.test(url.slice((origin + '/api/v1/media/').length))) return Promise.resolve(source)
+    if (lan && !/[?&]scope=PUBLIC(?:&|$)/.test(url)) return Promise.resolve(source)
     if (!pending.has(url)) pending.set(url, new Promise(resolve => {
       let finished = false
+      let download
       const finish = result => { if (!finished) { finished = true; clearTimeout(timer); resolve(result) } }
-      const timer = setTimeout(() => finish(source), 8000)
+      const timeout = useDownload ? 5000 : 8000
+      const timer = setTimeout(() => { finish(source); download?.abort?.() }, timeout)
       try {
+        if (useDownload) {
+          download = wx.downloadFile({ url, timeout,
+            success: result => finish(result.statusCode === 200 && temporaryFile.test(result.tempFilePath) ? result.tempFilePath : source),
+            fail: () => finish(source)
+          })
+          return
+        }
         wx.getImageInfo({ src: url,
-          success: result => finish(result.path && /^(wxfile:\/\/|http:\/\/tmp\/)/.test(result.path) ? result.path : source),
+          success: result => finish(temporaryFile.test(result.path) ? result.path : source),
           fail: () => finish(source)
         })
       } catch (_) { finish(source) }
@@ -32,7 +44,7 @@ function prepare(value, apiBase, richContent = false) {
       const match = tag.match(/\bsrc="([^"\s]+)"/)
       if (!match) return tag
       const original = match[1], resolved = await local(original.replace(/&amp;/g, '&'))
-      return resolved === original || !/^(wxfile:\/\/|http:\/\/tmp\/)/.test(resolved) ? tag : tag.replace(original, resolved)
+      return resolved === original || !temporaryFile.test(resolved) ? tag : tag.replace(original, resolved)
     }))
     let i = 0
     return source.replace(/<img\b[^>]*>/g, () => replacements[i++])

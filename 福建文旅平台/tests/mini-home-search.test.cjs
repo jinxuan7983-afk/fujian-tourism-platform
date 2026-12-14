@@ -64,6 +64,32 @@ test('changing the activity filter disables pagination until its first page succ
   assert.deepEqual(page.data.items.map(item => item.id), ['new', 'another'])
 })
 
+for (const route of ['index/index', 'content/list']) {
+  test(`${route} keeps the current results and retries the failed page`, async () => {
+    const { page, pending } = setup(false, route)
+    Object.assign(page.data, { page: 1, items: [{ id: 'first' }], total: 11, hasMore: true, loading: false })
+    page.loadMore()
+    const failed = pending.shift()
+    assert.equal(new URLSearchParams(failed.url.split('?')[1]).get('page'), '2')
+    failed.reject(new Error('offline'))
+    await new Promise(setImmediate)
+    assert.equal(page.data.error, '')
+    assert.equal(page.data.moreError, 'offline')
+    assert.equal(page.data.page, 1)
+    assert.deepEqual(page.data.items.map(item => item.id), ['first'])
+    page.onReachBottom()
+    assert.equal(pending.length, 0)
+    page.loadMore()
+    const retry = pending.shift()
+    assert.equal(retry.url, failed.url)
+    retry.resolve(response('next', 11))
+    await new Promise(setImmediate)
+    assert.equal(page.data.moreError, '')
+    assert.equal(page.data.page, 2)
+    assert.deepEqual(page.data.items.map(item => item.id), ['first', 'next'])
+  })
+}
+
 test('return from the route retains the loaded search and restores its original scroll once', () => {
   const { page, pending, scrolls, navigation, app } = setup()
   Object.assign(page.data, { searched: true, searchKeyword: '西湖', cityIndex: 1, categoryId: '7', page: 2,
