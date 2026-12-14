@@ -5,16 +5,17 @@ const path = require('node:path')
 
 function setup(deferCallbacks = false, pagePath = 'index/index') {
   const pending = [], scrolls = [], callbacks = [], navigation = []
-  const app = { globalData: {} }
+  const app = { globalData: {}, viewer: null }
   let definition
   const original = Module._load
   Module._load = function (name, ...args) {
+    if (name === '../../utils/session') return { get: () => app.viewer }
     if (name === '../../utils/api') return { request: url => new Promise((resolve, reject) => pending.push({ url, resolve, reject })), spot: x => x, media: x => x }
     return original.call(this, name, ...args)
   }
   global.Page = value => { definition = value }
   global.getApp = () => app
-  global.wx = { pageScrollTo: options => scrolls.push(options), navigateTo: options => navigation.push(options) }
+  global.wx = { stopPullDownRefresh() {}, pageScrollTo: options => scrolls.push(options), navigateTo: options => navigation.push(options) }
   const file = path.resolve(__dirname, '../miniprogram/pages', pagePath + '.js')
   delete require.cache[file]
   try { require(file) } finally { Module._load = original }
@@ -345,3 +346,73 @@ for (const lifecycle of ['onHide', 'onUnload']) {
     assert.equal(page.data.searchFocused, false)
   })
 }
+
+test('同条件下拉断网保留两页景点，暂停追加，重试成功后清除旧提示', async () => {
+  const { page, pending } = setup()
+  const first = page.load(true)
+  pending.shift().resolve({ items: Array.from({ length: 10 }, (_, id) => ({ id: String(id) })), total: 23 })
+  await first
+  const second = page.loadMore()
+  pending.shift().resolve(response('10', 23))
+  await second
+  const before = page.data.items
+  const refreshed = page.onPullDownRefresh()
+  assert.equal(page.data.items.length, 11)
+  pending.shift().resolve([])
+  pending.shift().reject(Object.assign(new Error('断网'), { requestId: 'failed-refresh' }))
+  pending.shift().reject(new Error('推荐断网'))
+  await refreshed
+  assert.equal(page.data.items, before)
+  assert.equal(page.data.page, 2)
+  assert.equal(page.data.total, 23)
+  assert.equal(page.data.error, '')
+  assert.match(page.data.refreshError, /断网/)
+  assert.match(page.data.updatedAt, /^\d{2}-\d{2} \d{2}:\d{2}$/)
+  assert.equal(page.data.requestId, 'failed-refresh')
+  page.onReachBottom()
+  assert.equal(pending.length, 0)
+  const retry = page.retry()
+  const request = pending.shift()
+  assert.match(request.url, /page=1/)
+  request.resolve(response('updated'))
+  await retry
+  assert.equal(page.data.refreshError, '')
+  assert.equal(page.data.requestId, '')
+  assert.deepEqual(page.data.items, [{ id: 'updated' }])
+})
+
+for (const field of ['cityIndex', 'categoryId', 'searchKeyword', 'viewer']) {
+  test('首页刷新失败不复用其他条件或身份的景点 ' + field, async () => {
+    const { page, pending, app } = setup()
+    const first = page.load(true)
+    pending.shift().resolve(response('old'))
+    await first
+    if (field === 'viewer') app.viewer = { profile: { id: 'new-account' } }
+    else page.data[field] = field === 'cityIndex' ? 2 : 'other'
+    const retry = page.load(true)
+    assert.equal(page.data.items.length, 0)
+    pending.shift().reject(new Error('网络中断'))
+    await retry
+    assert.equal(page.data.refreshError, '')
+    assert.equal(page.data.updatedAt, '')
+    assert.match(page.data.error, /网络中断/)
+    assert.deepEqual(page.data.items, [])
+  })
+}
+
+test('刷新期间退出账号后丢弃旧景点和迟到的个性推荐', async () => {
+  const { page, pending, app } = setup()
+  app.viewer = { profile: { id: '1' } }
+  const first = page.load(true)
+  pending.shift().resolve(response('first'))
+  await first
+  const list = page.load(true), recommendations = page.loadRecommendations()
+  app.viewer = null
+  pending.shift().resolve(response('old'))
+  pending.shift().resolve([{ spot: { id: 'previous-viewer' } }])
+  await Promise.all([list, recommendations])
+  assert.deepEqual(page.data.items, [])
+  assert.deepEqual(page.data.recommendations, [])
+  assert.equal(page.data.loading, false)
+  assert.match(page.data.error, /登录状态/)
+})

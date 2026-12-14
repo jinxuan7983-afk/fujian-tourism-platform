@@ -156,7 +156,7 @@ for (const kind of ['tickets', 'room-types']) {
     const { calls, request } = requests()
     const scope = effectScope()
     t.after(() => scope.stop())
-    const calendar = scope.run(() => useInventoryCalendar({ kind, product: { id: '1' } }, request))
+    const calendar = scope.run(() => useInventoryCalendar({ kind, product: { id: '1' } }, request, { confirmOverwrite: () => true }))
     const oldDate = calendar.range.startDate, nextDate = addDays(oldDate, 1)
     const row = date => ({ date, priceCents: 100, totalCount: 5, saleStatus: 'OPEN', version: 1 })
     const initial = calendar.load()
@@ -181,6 +181,7 @@ for (const kind of ['tickets', 'room-types']) {
     await retry
     calendar.fill()
     const save = calendar.save()
+    await Promise.resolve()
     assert.equal(calls[4].url, `/admin/${kind}/1/calendar`)
     assert.deepEqual(calls[4].options.body.days.map(day => day.date), [nextDate])
     calls[4].resolve()
@@ -189,6 +190,148 @@ for (const kind of ['tickets', 'room-types']) {
     await save
     assert.match(calendar.error.value, /已保存.*读取失败/)
     assert.equal(calendar.canEdit.value, false)
+  })
+}
+
+function inventoryFixture(t, kind, confirmOverwrite = assert.fail) {
+  const scope = effectScope()
+  t.after(() => scope.stop())
+  const writes = []
+  const saved = new Map()
+  const request = async (url, options) => {
+    if (options) {
+      writes.push(options.body.days)
+      for (const day of options.body.days) saved.set(day.date, { ...day, version: (day.version ?? 0) + 1 })
+      return
+    }
+    const start = new URL(url, 'http://localhost').searchParams.get('startDate')
+    return Array.from({ length: 14 }, (_, i) => {
+      const date = addDays(start, i)
+      return saved.get(date) ?? (i === 0
+        ? { date, priceCents: 4500, totalCount: 8, saleStatus: 'CLOSED', version: 4 }
+        : { date, priceCents: null, totalCount: 0, saleStatus: 'UNCONFIGURED', version: null })
+    })
+  }
+  const cal = scope.run(() => useInventoryCalendar({ kind, product: { id: '7' } }, request, { confirmOverwrite }))
+  cal.range.startDate = addDays(cal.today, 1)
+  cal.range.endDate = addDays(cal.today, 14)
+  return { cal, writes, saved }
+}
+
+for (const kind of ['tickets', 'room-types']) {
+  test(kind + ' 普通保存只写有改动的日期，未配置日期和改回原值的日期不写入', async t => {
+    const { cal, writes } = inventoryFixture(t, kind)
+    await cal.load()
+    const [configured, empty] = cal.days.value
+    configured.totalCount++
+    configured.totalCount--
+    assert.equal(cal.changes.value.length, 0)
+    await cal.save()
+    assert.deepEqual(writes, [])
+    configured.priceCents = 4600
+    await cal.save()
+    assert.deepEqual(writes, [[{ date: configured.date, priceCents: 4600, totalCount: 8, saleStatus: 'CLOSED', version: 4 }]])
+    assert.equal(cal.missing.value.length, 13)
+    assert.equal(cal.changes.value.length, 0)
+    cal.days.value[1].totalCount = 12
+    await cal.save()
+    assert.deepEqual(writes[1], [{ date: empty.date, priceCents: 0, totalCount: 12, saleStatus: 'CLOSED' }])
+    assert.equal(cal.missing.value.length, 12)
+  })
+
+  test(kind + ' 批量覆盖先确认摘要，取消后保留编辑，确认后才提交', async t => {
+    const prompts = []
+    const { cal, writes } = inventoryFixture(t, kind, summary => {
+      prompts.push(summary)
+      return prompts.length > 1
+    })
+    await cal.load()
+    cal.fill()
+    await cal.save()
+    assert.match(prompts[0], /变更 14 天，新增 13 天，覆盖已有配置 1 天/)
+    assert.match(prompts[0], /1 天改价，1 天调整总量，1 天切换售卖状态/)
+    assert.deepEqual(writes, [])
+    assert.equal(cal.changes.value.length, 14)
+    assert.equal(cal.saving.value, false)
+    await cal.save()
+    assert.equal(prompts.length, 2)
+    assert.equal(writes.length, 1)
+    assert.equal(writes[0][0].version, 4)
+    assert.equal(writes[0].length, 14)
+    assert.equal(cal.changes.value.length, 0)
+  })
+
+  test(kind + ' 确认期间阻止双击，日期切换后丢弃迟到的确认', async t => {
+    let resolve
+    const { cal, writes } = inventoryFixture(t, kind, () => new Promise(done => { resolve = done }))
+    await cal.load()
+    cal.fill()
+    const previous = cal.save()
+    assert.equal(cal.saving.value, true)
+    await cal.save()
+    cal.range.startDate = addDays(cal.today, 2)
+    await cal.load()
+    resolve(true)
+    await previous
+    assert.deepEqual(writes, [])
+    assert.equal(cal.changes.value.length, 0)
+    assert.equal(cal.canEdit.value, true)
+  })
+
+  test(kind + ' 仅保存补缺支持明确填入零库存关售，保留已配置日期的未提交草稿', async t => {
+    const { cal, writes } = inventoryFixture(t, kind)
+    await cal.load()
+    cal.days.value[0].priceCents = 4700
+    Object.assign(cal.bulk, { priceCents: 0, totalCount: 0, saleStatus: 'CLOSED' })
+    cal.fillMissing()
+    assert.equal(cal.changes.value.length, 14)
+    await cal.save(true)
+    assert.equal(writes[0].length, 13)
+    assert.ok(writes[0].every(day => day.version == null && day.saleStatus === 'CLOSED'))
+    assert.equal(cal.days.value[0].priceCents, 4700)
+    assert.equal(cal.changes.value.length, 1)
+    await cal.save()
+    assert.deepEqual(writes[1], [{ date: cal.range.startDate, priceCents: 4700, totalCount: 8, saleStatus: 'CLOSED', version: 4 }])
+  })
+
+  test(kind + ' 仅保存补缺后不把旧草稿套到并发更新的新版本上', async t => {
+    const { cal, writes, saved } = inventoryFixture(t, kind)
+    await cal.load()
+    const date = cal.range.startDate
+    cal.days.value[0].priceCents = 4700
+    saved.set(date, { date, priceCents: 5000, totalCount: 8, saleStatus: 'CLOSED', version: 5 })
+    cal.fillMissing()
+    await cal.save(true)
+    assert.match(cal.error.value, /其他人修改/)
+    assert.equal(cal.days.value[0].priceCents, 5000)
+    assert.equal(cal.days.value[0].version, 5)
+    assert.equal(cal.changes.value.length, 0)
+    await cal.save()
+    assert.equal(writes.length, 1)
+  })
+
+  test(kind + ' 版本冲突保留本地改动，主动重载后重新建立基准', async t => {
+    const { calls, request } = requests()
+    const scope = effectScope()
+    t.after(() => scope.stop())
+    const cal = scope.run(() => useInventoryCalendar({ kind, product: { id: '7' } }, request))
+    const date = addDays(cal.today, 1)
+    const initial = cal.load()
+    const day = { date, priceCents: 4500, totalCount: 8, saleStatus: 'CLOSED', version: 4 }
+    calls[0].resolve([day])
+    await initial
+    cal.days.value[0].priceCents = 4700
+    const save = cal.save()
+    calls[1].reject({ code: 'VERSION_CONFLICT', message: '日历已变化', details: { conflictDates: [date] } })
+    await save
+    assert.ok(cal.error.value.includes(date))
+    assert.deepEqual(cal.changes.value, [{ ...day, priceCents: 4700 }])
+    const reload = cal.load()
+    calls[2].resolve([{ ...day, priceCents: 5000, version: 5 }])
+    await reload
+    assert.equal(cal.changes.value.length, 0)
+    assert.equal(cal.error.value, '')
+    assert.equal(cal.days.value[0].priceCents, 5000)
   })
 }
 

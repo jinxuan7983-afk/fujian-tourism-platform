@@ -1,11 +1,27 @@
 <script setup>
 import { computed, onMounted } from 'vue'
+import { ElMessageBox } from 'element-plus'
 import { request } from './api'
 import { useInventoryCalendar } from './useInventoryCalendar.js'
 const props = defineProps({ product: { type: Object, required: true }, upcoming: Boolean, kind: { type: String, default: 'tickets', validator: value => ['tickets','room-types'].includes(value) } })
 const emit = defineEmits(['close'])
 const isRoom = computed(() => props.kind === 'room-types')
-const { missing, canSaveMissing, nextMonth, fillMissing, today, range, days, loading, saving, error, notice, bulk, canEdit, load, fill, save } = useInventoryCalendar(props, request)
+const {
+  changes, missing, canSaveMissing, nextMonth, fillMissing, today, range, days,
+  loading, saving, error, notice, bulk, canEdit, load, fill, save
+} = useInventoryCalendar(props, request, { confirmOverwrite })
+async function confirmOverwrite(summary) {
+  try {
+    await ElMessageBox.confirm(summary, `确认修改「${props.product.name}」`, {
+      type: 'warning', confirmButtonText: '确认保存', cancelButtonText: '返回核对',
+      closeOnClickModal: false
+    })
+    return true
+  } catch (reason) {
+    if (reason === 'cancel' || reason === 'close') return false
+    throw reason
+  }
+}
 onMounted(() => props.upcoming ? nextMonth() : load())
 </script>
 
@@ -22,11 +38,21 @@ onMounted(() => props.upcoming ? nextMonth() : load())
     <div class="calendar-bulk"><label>批量单价（分）<el-input-number v-model="bulk.priceCents" :min="0" :max="100000000" :precision="0" :disabled="saving" /></label><label>批量总量<el-input-number v-model="bulk.totalCount" :min="0" :max="1000000" :precision="0" :disabled="saving" /></label><label>售卖状态<el-select v-model="bulk.saleStatus" :disabled="saving"><el-option label="开放售卖" value="OPEN"/><el-option label="关闭售卖" value="CLOSED"/></el-select></label><el-button :disabled="!canEdit" @click="fill">填入本页日期</el-button></div>
     <el-alert v-if="error" :title="error" type="error" :closable="false" show-icon/><el-alert v-if="notice" :title="notice" type="success" :closable="false"/>
     <div v-loading="loading" class="calendar-days"><article v-for="day in days" :key="`${day.date}:${day.version ?? 'new'}:${saving}`" class="calendar-day"><strong class="day-date">{{ day.date }} <small v-if="day.date < today">历史只读</small><small v-else-if="day.version == null">待配置</small></strong><label>单价（分）<el-input-number v-model="day.priceCents" :min="0" :max="100000000" :precision="0" :controls="false" :disabled="saving || day.date < today" /></label><label>总量<el-input-number v-model="day.totalCount" :min="0" :max="1000000" :precision="0" :controls="false" :disabled="saving || day.date < today" /></label><span>占用 <b>{{ day.heldCount }}</b></span><span>已售 <b>{{ day.soldCount }}</b></span><span>可售 <b>{{ day.totalCount - day.heldCount - day.soldCount }}</b></span><label>售卖<el-select v-model="day.saleStatus" :disabled="saving || day.date < today"><el-option label="开放" value="OPEN"/><el-option label="关闭" value="CLOSED"/></el-select></label></article><div v-if="!days.length && !loading" class="catalog-empty">请选择日期并加载日历</div></div>
-    <template #footer><el-button :disabled="saving" @click="emit('close')">关闭</el-button><el-button type="primary" :loading="saving" :disabled="!canEdit" @click="save()">保存日历</el-button></template>
+    <template #footer>
+      <div class="calendar-footer">
+        <span aria-live="polite">{{ changes.length ? `待保存 ${changes.length} 天，仅提交有变动的日期` : '暂无待保存的变更' }}</span>
+        <el-button :disabled="saving" @click="emit('close')">关闭</el-button>
+        <el-button type="primary" :loading="saving" :disabled="!canEdit || !changes.length" @click="save()">保存日历</el-button>
+      </div>
+    </template>
   </el-dialog>
 </template>
 
 <style scoped>
+.calendar-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.calendar-footer>span{margin-right:auto;text-align:left;font-size:13px;color:#526e61}
+.calendar-footer :deep(.el-button){margin-left:0}
+@media(max-width:560px){.calendar-footer>span{flex-basis:100%}}
 .calendar-hint{font-size:13px;line-height:1.8;color:#788d7b;margin:0 0 16px}.calendar-tools,.calendar-bulk{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}.calendar-tools :deep(.el-date-editor){width:180px;max-width:100%}.calendar-bulk>label{display:grid;gap:6px;font-size:12px;min-width:0}.calendar-bulk :deep(.el-input-number){width:150px}.calendar-bulk :deep(.el-select){width:125px}.calendar-days{margin-top:14px;max-height:52vh;overflow:auto}.calendar-day{display:grid;grid-template-columns:115px minmax(80px,1fr) minmax(80px,1fr) 52px 52px 52px 85px;gap:12px;align-items:center;padding:14px 8px;border-bottom:1px solid #e6ece5;font-size:12px}.calendar-day>label{display:grid;gap:4px;min-width:0}.calendar-day :deep(.el-input-number){width:100%}.calendar-day>span{display:grid;gap:8px;color:#7a8b7b}.calendar-day b{color:#345a40}.day-date small{display:block;color:#9aab91;font-weight:400;margin-top:7px}@media(max-width:800px){.calendar-day{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.day-date{grid-column:1/-1}.calendar-day>label:last-child{grid-column:1/-1}.calendar-tools>*{flex:1;min-width:0}.calendar-bulk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-bulk :deep(.el-input-number),.calendar-bulk :deep(.el-select){width:100%}}
 @media(max-width:480px){.calendar-tools{display:grid;grid-template-columns:minmax(0,1fr)}.calendar-tools :deep(.el-date-editor){width:100%}.calendar-tools>*{width:100%}}
 </style>

@@ -42,6 +42,10 @@
 .category-row .category.selected{background:#1f5136;color:#fffef8;border-color:#1f5136;font-weight:650}
 .search-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6rpx 10rpx;margin:6rpx 26rpx 16rpx;padding:4rpx 14rpx;background:#ebf1e6;border-radius:12rpx;color:#274b37;font-size:25rpx;overflow-wrap:anywhere}
 .search-result-actions{display:flex;flex-wrap:wrap;gap:4rpx}
+.refresh-notice{display:flex;align-items:center;flex-wrap:wrap;gap:10rpx;margin:12rpx 27rpx 18rpx;padding:16rpx 20rpx;border-radius:16rpx;background:#fff3dc;color:#775026;font-size:24rpx;line-height:1.6}
+.refresh-message{flex:1 1 360rpx;min-width:0}
+.refresh-title{font-weight:600}
+.refresh-notice .text-action{flex:none;min-width:88rpx;min-height:44px;color:#1f5136}
 .spot-list{padding:6rpx 27rpx 0}
 .spot-card{overflow:hidden;margin-bottom:20rpx;border:1rpx solid #dce6d8;border-radius:20rpx;background:#fffef9}
 .card-cover{height:330rpx}

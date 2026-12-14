@@ -12,12 +12,15 @@
     <button class="booking-secondary" bindtap="load">刷新订单状态</button>
   </view>
   <block wx:if="{{order}}">
-    <ticket-pass wx:if="{{order.orderType === 'TICKET' && order.status === 'CONFIRMED' && !loading && !error}}" number="{{order.orderNo}}" date="{{order.useDate}}" title="{{order.resourceName}}" count="{{order.quantity}}"/>
+    <ticket-pass wx:if="{{order.orderType === 'TICKET' && order.status === 'CONFIRMED' && ticketVisible && !loading && !error}}" number="{{order.orderNo}}" date="{{order.useDate}}" title="{{order.resourceName}}" count="{{order.quantity}}"/>
     <view class="booking-card order-overview">
       <view id="order-status" class="flow-status flow-status-{{order.status}}">{{order.statusText}}</view>
       <view wx:if="{{syncNotice}}" class="booking-notice">{{syncNotice}}</view>
       <block wx:if="{{order.orderType === 'TICKET'}}">
-        <view wx:if="{{order.status === 'CONFIRMED'}}" id="ticket-use-guide" class="booking-notice">模拟支付已完成。使用日当天出示电子票，由管理员核对订单编号和票数后核销。</view>
+        <view wx:if="{{order.status === 'CONFIRMED' && !error}}" id="ticket-use-guide" class="booking-notice">
+          <view wx:if="{{ticketVisible}}">使用日当天出示电子票，由管理员核对订单编号和票数后核销。</view>
+          <button class="booking-secondary" bindtap="load" disabled="{{loading || busy}}">刷新门票状态</button>
+        </view>
         <view wx:elif="{{order.status === 'COMPLETED'}}" class="booking-notice">管理员已确认使用。</view>
         <view wx:elif="{{order.status === 'UNUSED'}}" class="booking-notice">使用日期已过，门票未核销。</view>
       </block>

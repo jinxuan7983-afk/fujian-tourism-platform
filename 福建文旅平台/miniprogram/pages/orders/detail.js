@@ -2,7 +2,12 @@ const api = require('../../utils/api')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const booking = require('../../utils/booking')
-const emptyOrder = { order: null, remaining: '', syncNotice: '', payEnabled: false, refundReason: '', refundReasonError: '' }
+const monitors = {
+  expiry: { limit: 16, message: '支付时间已到，请下拉刷新核对最新状态。' },
+  refund: { limit: 12, message: '申请仍在审核，可下拉刷新进度。' },
+  ticket: { limit: 24, message: '自动核对已暂停，请刷新后重新出示电子票。' }
+}
+const emptyOrder = { order: null, ticketVisible: false, remaining: '', syncNotice: '', payEnabled: false, refundReason: '', refundReasonError: '' }
 
 function sameSession(expected, current = session.get()) {
   return Boolean(expected && current && expected.profile.id === current.profile.id && expected.token === current.token)
@@ -84,13 +89,31 @@ Page({
     this._nextCheck = 0
     this._checking = false
     this._checks = 0
-    this.setData({ remaining: '', syncNotice: '', payEnabled: false })
+    this._consecutiveFailures = 0
+    const ticket = order.orderType === 'TICKET' && order.status === 'CONFIRMED' && !!order.useDate
+    const past = ticket && order.useDate < booking.day()
+    this.setData({ remaining: '', syncNotice: past ? '已过使用日，请刷新核对最终状态。' : '',
+      payEnabled: false, ticketVisible: Boolean(ticket && !past) })
     if (order.status === 'PENDING_PAYMENT') {
       this._timer = setInterval(() => this.tick(), 1000)
       this.tick()
     } else if (order.refundStatus === 'PENDING') {
       this._timer = setInterval(() => this.refreshStatus('refund'), 10000)
+    } else if (ticket && !past) {
+      // 使用日前允许预览，跨到使用日才发出核对请求。
+      this._timer = setInterval(() => this.checkTicket(), 5000)
     }
+  },
+  checkTicket() {
+    const order = this.data.order
+    if (!this._visible || !this._alive || !this.data.ticketVisible || !order) return
+    const today = booking.day()
+    if (today < order.useDate) return
+    if (today > order.useDate) {
+      clearInterval(this._timer)
+      this.setData({ ticketVisible: false, syncNotice: '已过使用日，请刷新核对最终状态。' })
+    }
+    return this.refreshStatus('ticket')
   },
   tick() {
     const order = this.data.order; if (!order) return
@@ -104,7 +127,7 @@ Page({
     if (api.serverNow() >= this._nextCheck) return this.refreshStatus('expiry')
   },
   async refreshStatus(kind) {
-    if (this._checking || this.data.busy || !this._visible || !this._alive) return
+    if (this._checking || this.data.busy || this.data.loading || !this._visible || !this._alive) return
     const current = this._sequence, identity = session.get(), number = this._number
     if (!identity) { this.showSignedOut(); return }
     if (!sameSession(this._orderSession, identity)) { this.showSignedOut(); return }
@@ -114,24 +137,27 @@ Page({
     const isCurrent = () => this._alive && this._visible && current === this._sequence && number === this._number
     try {
       const data = await api.request('/me/orders/' + number)
-      if (!isCurrent() || !sameSession(identity)) return
+      if (!isCurrent()) return
+      if (!sameSession(identity)) { this.showSignedOut(); return }
       if (data?.orderNo !== number) throw new Error('订单详情与请求不一致')
       const order = booking.order(data)
+      if (this._consecutiveFailures >= 3) this.setData({ error: '', requestId: '' })
+      this._consecutiveFailures = 0
       this.showOrder(order, identity)
-      if (kind === 'expiry' ? order.status !== 'PENDING_PAYMENT' : order.refundStatus !== 'PENDING') {
-        this.startMonitoring(order)
-      }
+      const changed = kind === 'ticket' ? order.status !== 'CONFIRMED' || order.useDate < booking.day()
+        : kind === 'expiry' ? order.status !== 'PENDING_PAYMENT' : order.refundStatus !== 'PENDING'
+      if (changed) this.startMonitoring(order)
     } catch (error) {
       if (!isCurrent()) return
       const viewer = session.get()
-      if (!viewer) this.showSignedOut()
-      else if (sameSession(identity, viewer) && this._checks >= 3) this.setData({ error: error.message, requestId: error.requestId || '' })
+      if (!sameSession(identity, viewer)) this.showSignedOut()
+      else if (++this._consecutiveFailures >= 3) this.setData({ error: error.message, requestId: error.requestId || '' })
     } finally {
       if (isCurrent()) {
         this._checking = false
-        if (this._checks >= (kind === 'expiry' ? 16 : 12)) {
+        if (this._checks >= monitors[kind].limit && this.data.order) {
           clearInterval(this._timer)
-          this.setData({ syncNotice: kind === 'expiry' ? '支付时间已到，请下拉刷新核对最新状态。' : '申请仍在审核，可下拉刷新进度。' })
+          this.setData({ syncNotice: monitors[kind].message, ticketVisible: false })
         }
       }
     }

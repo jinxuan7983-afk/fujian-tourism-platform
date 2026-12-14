@@ -1,65 +1,23 @@
 <script setup>
-import { computed, ref, shallowRef, reactive, onMounted, onBeforeUnmount } from 'vue'
+import { onMounted } from 'vue'
 import { request } from './api'
-import { bookingError, businessDay, statusLabel, orderStatusFilters, refundStates, money, orderDates, orderQuantity, refundLabel } from './booking'
+import { useOrderQueue } from './useOrderQueue.js'
+import { statusLabel, refundStates, money, orderDates, orderQuantity, refundLabel } from './booking'
 import { useResponsiveList } from './useResponsiveList'
 import OrderDetail from './OrderDetail.vue'
 const props = defineProps({ compact: Boolean })
 const actionColumnWidth = 150
 const { listElement, useCards } = useResponsiveList(() => props.compact, 230 + 180 + 250 + 110 + 124 + 125 + actionColumnWidth)
-const rows = ref([]), page = ref(1), total = ref(0), loading = ref(false), error = ref(''), selected = shallowRef(null)
-const filters = reactive({ orderNo: '', userId: '', type: '', status: '', refundStatus: '', startDate: '', endDate: '', serviceDate: '', dateKind: '' })
-const statusOptions = computed(() => orderStatusFilters(filters.type))
-let alive = true, sequence = 0
-async function load() {
-  const current = ++sequence
-  loading.value = true
-  error.value = ''
-  const size = 10
-  const params = new URLSearchParams({ page: page.value, size })
-  for (const [key, value] of Object.entries(filters)) {
-    if (value) params.set(key, value)
-  }
-  try {
-    const data = await request(`/admin/orders?${params}`)
-    if (!alive || current !== sequence) return
-    const last = Math.max(1, Math.ceil(data.total / size))
-    if (page.value > last) {
-      page.value = last
-      return load()
-    }
-    rows.value = data.items
-    total.value = data.total
-  } catch (e) {
-    if (alive && current === sequence) error.value = bookingError(e)
-  } finally {
-    if (current === sequence) loading.value = false
-  }
-}
-function search() {
-  if (filters.orderNo) filters.orderNo = filters.orderNo.trim().replace(/[ -]/g, '')
-  page.value = 1
-  load()
-}
-function task(type, status, checkOut = false) {
-  for (const key of Object.keys(filters)) filters[key] = ''
-  if (!type) filters.refundStatus = 'PENDING'
-  else Object.assign(filters, { type, status, serviceDate: businessDay(), dateKind: checkOut ? 'CHECK_OUT' : '' })
-  search()
-}
-function reset() { for (const key of Object.keys(filters)) filters[key] = ''; search() }
-function changeType(type) { filters.dateKind = ''; if (!orderStatusFilters(type)[filters.status]) filters.status = '' }
-function openOrder(row, actionsOnly = false) {
-  selected.value = { orderNo: row.orderNo, actionsOnly }
-}
-onMounted(load); onBeforeUnmount(() => { alive = false; ++sequence })
+const { filters, statusOptions, filtersChanged, rows, selected, page, size, total, loading, error,
+  load, search, task, reset, changeType, openOrder } = useOrderQueue(request)
+onMounted(() => load())
 </script>
 
 <template>
   <section class="resource-panel">
     <div class="panel-heading">
       <div><h2>预订订单</h2><p>管理演示订单状态，审核游客退款申请</p></div>
-      <el-button :loading="loading" @click="load">刷新</el-button>
+      <el-button :loading="loading" @click="load()">刷新</el-button>
     </div>
     <div class="order-queue" aria-label="订单待办">
       <button @click="task('TICKET', 'CONFIRMED')">今日待核销</button>
@@ -88,9 +46,12 @@ onMounted(load); onBeforeUnmount(() => { alive = false; ++sequence })
       <el-date-picker v-model="filters.serviceDate" type="date" value-format="YYYY-MM-DD" :placeholder="filters.dateKind === 'CHECK_OUT' ? '离店日期' : '使用或入住日期'" aria-label="预订日期"/>
       <div class="filter-actions"><el-button @click="search">查询</el-button><el-button @click="reset">重置</el-button></div>
     </div>
-    <el-alert v-if="error" :title="error" type="error" :closable="false"/>
     <div ref="listElement" :class="['catalog-list', {'catalog-list--cards': useCards}]" v-loading="loading">
-      <el-table v-if="!useCards" :data="rows" row-key="orderNo" height="100%">
+      <div v-if="filtersChanged || error" class="catalog-empty order-retry" role="status">
+        <span>{{ filtersChanged ? '筛选条件已更改，请重新查询。' : error }}</span>
+        <el-button type="primary" plain :disabled="loading" @click="load()">{{ filtersChanged ? '应用筛选' : '重试查询' }}</el-button>
+      </div>
+      <el-table v-else-if="!useCards" :data="rows" row-key="orderNo" height="100%">
         <el-table-column prop="orderNo" label="订单编号" min-width="230"/>
         <el-table-column label="预订产品" min-width="180">
           <template #default="{ row }">{{ row.resourceName }}<p class="product-note">{{ row.productName }}</p></template>
@@ -132,13 +93,14 @@ onMounted(load); onBeforeUnmount(() => { alive = false; ++sequence })
         <div v-if="!rows.length && !loading" class="catalog-empty">暂无符合条件的演示订单</div>
       </div>
     </div>
-    <div class="pagination"><span>共 {{ total }} 张订单</span><el-pagination v-model:current-page="page" :page-size="10" :total="total" layout="prev, pager, next" :pager-count="5" @current-change="load"/></div>
+    <div v-if="!error && !filtersChanged && !loading" class="pagination"><span>共 {{ total }} 张订单</span><el-pagination :current-page="page" :page-size="size" :total="total" layout="prev, pager, next" :pager-count="5" @current-change="load"/></div>
     <OrderDetail v-if="selected" :key="selected.orderNo" :order-no="selected.orderNo" :actions-only="selected.actionsOnly"
-      @close="selected = null" @changed="load"/>
+      @close="selected = null" @changed="load()"/>
   </section>
 </template>
 
 <style scoped>
+.order-retry{display:flex;flex-direction:column;align-items:center;gap:12px;overflow-wrap:anywhere;color:#586d60}
 .order-queue{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 12px}
 .order-queue button{border:1px solid #d4e5dc;background:#f4f9f6;padding:7px 12px;border-radius:8px;color:#26634d;font-size:13px;cursor:pointer}
 .order-queue button:hover,.order-queue button:focus-visible{background:#e2f2e9}

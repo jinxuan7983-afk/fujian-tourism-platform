@@ -11,7 +11,7 @@ function harness(previous) {
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/orders/detail.js'), 'utf8'), {
     Page: value => { definition = value },
     getCurrentPages: () => previous ? [previous, page] : [page],
-    require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) }, serverNow: () => currentTime }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) logins.push(target); return Boolean(identity) } }, '../../utils/booking': { ...booking, order: value => value, actionPrompt: () => ({}), confirm: () => { confirmations++; return new Promise(resolve => { resolveConfirm = resolve }) } } })[name],
+    require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) }, serverNow: () => currentTime }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) logins.push(target); return Boolean(identity) } }, '../../utils/booking': { ...booking, day: () => new Date(currentTime + 8 * 3600000).toISOString().slice(0, 10), order: value => value, actionPrompt: () => ({}), confirm: () => { confirmations++; return new Promise(resolve => { resolveConfirm = resolve }) } } })[name],
     wx: { pageScrollTo: value => scrolls.push(value), navigateTo: value => navigation.push({ ...value }), navigateBack: value => navigation.push({ ...value }) }, setInterval: fn => { intervals.add(fn); return fn }, clearInterval: fn => intervals.delete(fn), console
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value) } }
@@ -321,4 +321,89 @@ test('退款待审连续十二次未变化后停止，提供手动刷新提示',
   for (let i = 0; i < 12; i++) await [...h.intervals][0]()
   assert.equal(h.intervals.size, 0)
   assert.match(h.page.data.syncNotice, /刷新/)
+})
+
+function ticketFixture(useDate = '2026-10-19') {
+  const h = harness()
+  Object.assign(h.order, { orderType: 'TICKET', status: 'CONFIRMED', useDate, allowedActions: {} })
+  return h
+}
+
+test('同一使用日后台核销后更新游客状态、收起二维码并停止查询', async () => {
+  const h = ticketFixture()
+  await h.page.onShow()
+  assert.equal(h.page.data.ticketVisible, true)
+  h.order.status = 'COMPLETED'
+  await [...h.intervals][0]()
+  assert.equal(h.page.data.order.status, 'COMPLETED')
+  assert.equal(h.page.data.ticketVisible, false)
+  assert.equal(h.intervals.size, 0)
+  assert.ok(h.calls.every(([, options]) => !options?.method))
+})
+
+test('提前预览不轮询接口，使用日开始核对，过了使用日即使后端未标记未使用也收起二维码', async () => {
+  const h = ticketFixture('2026-10-20')
+  await h.page.load()
+  await [...h.intervals][0]()
+  assert.equal(h.calls.length, 1)
+  h.time(Date.parse('2026-10-20T00:00:00+08:00'))
+  await [...h.intervals][0]()
+  assert.equal(h.calls.length, 2)
+  h.time(Date.parse('2026-10-21T00:00:00+08:00'))
+  await [...h.intervals][0]()
+  assert.equal(h.intervals.size, 0)
+  assert.equal(h.page.data.ticketVisible, false)
+  assert.match(h.page.data.syncNotice, /使用日/)
+  await h.page.load()
+  assert.equal(h.page.data.ticketVisible, false)
+})
+
+test('亮码核对有上限，手动重试后离页丢弃迟到回复', async () => {
+  const h = ticketFixture()
+  await h.page.load()
+  for (let i = 0; i < 24; i++) await [...h.intervals][0]()
+  assert.equal(h.intervals.size, 0)
+  assert.equal(h.page.data.ticketVisible, false)
+  assert.match(h.page.data.syncNotice, /刷新/)
+  await h.page.load()
+  assert.equal(h.page.data.ticketVisible, true)
+  let resolve
+  h.respond(() => new Promise(done => { resolve = done }))
+  const waiting = [...h.intervals][0]()
+  const count = h.calls.length
+  await [...h.intervals][0]()
+  assert.equal(h.calls.length, count)
+  h.page.onHide()
+  resolve({ ...h.order, status: 'COMPLETED' })
+  await waiting
+  assert.equal(h.page.data.order, null)
+  assert.equal(h.page.data.ticketVisible, false)
+  assert.equal(h.intervals.size, 0)
+})
+
+test('退款查询按连续失败计数，恢复后清空错误和追踪号，不重复提交', async () => {
+  const h = harness()
+  Object.assign(h.order, { status: 'CANCELLED', refundStatus: 'PENDING', allowedActions: {} })
+  await h.page.load()
+  const poll = [...h.intervals][0]
+  const fail = async () => { throw Object.assign(new Error('网络中断'), { requestId: 'offline-check' }) }
+  h.respond(fail)
+  await poll()
+  await poll()
+  h.respond(async () => h.order)
+  await poll()
+  h.respond(fail)
+  await poll()
+  assert.equal(h.page.data.error, '')
+  await poll()
+  await poll()
+  assert.equal(h.page.data.requestId, 'offline-check')
+  assert.match(h.page.data.error, /网络中断/)
+  h.respond(async () => ({ ...h.order, refundStatus: 'REFUNDED' }))
+  await poll()
+  assert.equal(h.page.data.order.refundStatus, 'REFUNDED')
+  assert.equal(h.page.data.error, '')
+  assert.equal(h.page.data.requestId, '')
+  assert.equal(h.intervals.size, 0)
+  assert.ok(h.calls.every(([, options]) => !options?.method))
 })

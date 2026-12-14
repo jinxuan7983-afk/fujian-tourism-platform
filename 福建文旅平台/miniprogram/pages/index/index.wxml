@@ -84,6 +84,14 @@
       </view>
     </view>
 
+    <view wx:if="{{refreshError}}" class="refresh-notice">
+      <view class="refresh-message">
+        <view class="refresh-title">刷新失败 · {{updatedAt}} 的景点列表</view>
+        <view>{{lanDebug ? '当前显示上次加载的内容。' : '票价和余票待确认，请联网后刷新。'}}</view>
+        <button wx:if="{{requestId}}" class="trace-action" bindtap="copyRequestId">复制追踪编号</button>
+      </view>
+      <button class="text-action" bindtap="retry" loading="{{loading}}" disabled="{{loading}}">重试</button>
+    </view>
     <view wx:if="{{error}}" class="state-box">
       <view class="page-state-title">景点加载失败</view>
       <view>{{error}}</view>
@@ -108,12 +116,12 @@
           <view wx:if="{{item.summary}}" class="summary">{{item.summary}}</view>
           <view class="card-bottom">
             <text wx:if="{{item.categoryName}}" class="pill">{{item.categoryName}}</text>
-            <text wx:if="{{item.ticketLabel && !lanDebug}}" class="offer-label">{{item.ticketAvailability === 'AVAILABLE' ? '演示票 · ' : ''}}{{item.ticketLabel}}</text>
+            <text wx:if="{{item.ticketLabel && !lanDebug && !refreshError}}" class="offer-label">{{item.ticketAvailability === 'AVAILABLE' ? '演示票 · ' : ''}}{{item.ticketLabel}}</text>
           </view>
         </view>
       </view>
     </view>
-    <view wx:if="{{items.length && (loading || hasMore)}}" class="pagination-panel">
+    <view wx:if="{{items.length && !refreshError && !refreshingResults && (loading || hasMore)}}" class="pagination-panel">
       <view wx:if="{{moreError}}" class="paging-error">{{moreError}}</view>
       <button class="load-more" bindtap="loadMore" disabled="{{loading}}">{{loading ? '正在加载更多…' : moreError ? '重试加载更多' : '加载更多景点'}}</button>
       <button wx:if="{{moreError && requestId}}" class="trace-action" bindtap="copyRequestId">复制追踪编号</button>

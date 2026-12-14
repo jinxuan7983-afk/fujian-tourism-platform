@@ -1,7 +1,14 @@
 const api = require('../../utils/api')
+const session = require('../../utils/session')
+const emptyResults = { items: [], page: 0, total: 0, hasMore: false, updatedAt: '', refreshError: '' }
+
+function updatedAt() {
+  const date = new Date(Date.now() + 8 * 3600000)
+  return date.toISOString().slice(5, 16).replace('T', ' ')
+}
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list' }) },
-  data: { lanDebug: false, recommendations: [], recommendationsLoading: true, recommendationsError: '', cities: ['全部城市','福州','厦门','泉州','漳州','莆田','三明','南平','龙岩','宁德'], cityIndex: 0, categories: [], categoryId: '', categoryError: false, keyword: '', searchFocused: false, searched: false, searchKeyword: '', items: [], page: 1, total: 0, loading: true, refreshingResults: false, error: '', moreError: '', requestId: '', hasMore: false },
+  data: { lanDebug: false, recommendations: [], recommendationsLoading: true, recommendationsError: '', cities: ['全部城市','福州','厦门','泉州','漳州','莆田','三明','南平','龙岩','宁德'], cityIndex: 0, categories: [], categoryId: '', categoryError: false, keyword: '', searchFocused: false, searched: false, searchKeyword: '', ...emptyResults, loading: true, refreshingResults: false, error: '', moreError: '', requestId: '' },
   onLoad() {
     if (getApp()?.globalData?.deploymentMode === 'lan') {
       this.setData({ lanDebug: true })
@@ -9,7 +16,12 @@ Page({
     }
     this.loadCategories()
   },
+  viewer() { return this.data.lanDebug ? '' : session.get()?.profile?.id || '' },
   onShow() {
+    if (this._listOwner !== undefined && this._listOwner !== this.viewer()) {
+      this._returningFromSpot = false
+      this.clearSpotSearch()
+    }
     const globalData = getApp()?.globalData
     const returnTo = globalData?.spotSearchReturn
     if (returnTo) {
@@ -47,7 +59,7 @@ Page({
   onPageScroll({ scrollTop }) { this._scrollTop = scrollTop },
   onPullDownRefresh() {
     this.clearSpotSearch()
-    Promise.all([this.loadCategories(), this.load(true), this.loadRecommendations()]).finally(() => wx.stopPullDownRefresh())
+    return Promise.all([this.loadCategories(), this.load(true), this.loadRecommendations()]).finally(() => wx.stopPullDownRefresh())
   },
   clearSpotSearch() {
     if (this._spotSearchReturn) this._spotSearchReturn.active = false
@@ -67,22 +79,39 @@ Page({
     }
   },
   async load(reset) {
-    const serial = (this._serial || 0) + 1; this._serial = serial
+    const serial = this._serial = (this._serial || 0) + 1
+    const owner = this.viewer()
+    const city = this.data.cityIndex ? this.data.cities[this.data.cityIndex] : ''
+    const filter = `city=${encodeURIComponent(city)}&categoryId=${this.data.categoryId}&keyword=${encodeURIComponent(this.data.searchKeyword)}`
+    // 仅复用当前页面、同一用户和相同筛选条件下已成功读取的列表。
+    const sameList = owner === this._listOwner && filter === this._listFilter
+    const keep = reset && sameList && this.data.items.length > 0
+    if (!reset && this._listOwner !== undefined && !sameList) return this.load(true)
     const page = reset ? 1 : this.data.page + 1
     this.setData({ loading: true, refreshingResults: reset, error: '', moreError: '', requestId: '',
-      ...(reset ? { items: [], page: 0, total: 0, hasMore: false } : {}) })
-    const city = this.data.cityIndex ? this.data.cities[this.data.cityIndex] : ''
-    const query = `?page=${page}&size=10&city=${encodeURIComponent(city)}&categoryId=${this.data.categoryId}&keyword=${encodeURIComponent(this.data.searchKeyword)}`
+      ...(reset && !keep ? emptyResults : {}) })
+    const current = () => {
+      if (serial !== this._serial) return false
+      if (owner === this.viewer()) return true
+      this.setData({ ...emptyResults, error: '登录状态已变化，请重新加载景点。' })
+      return false
+    }
     try {
-      const data = await api.request('/spots' + query)
-      if (serial !== this._serial) return
+      const data = await api.request(`/spots?page=${page}&size=10&${filter}`)
+      if (!current()) return
       const merged = (reset ? [] : this.data.items).concat(data.items.map(api.spot))
       const items = merged.filter((item, index, all) => all.findIndex(other => other.id === item.id) === index)
-      this.setData({ items, page, total: data.total, hasMore: page * 10 < data.total })
+      this._listOwner = owner
+      this._listFilter = filter
+      this.setData({ items, page, total: data.total, hasMore: page * 10 < data.total,
+        refreshError: '', updatedAt: reset ? updatedAt() : this.data.updatedAt })
     } catch (error) {
-      if (serial === this._serial) this.setData({ [reset ? 'error' : 'moreError']: error.message || '暂时无法加载景点', requestId: error.requestId || '' })
+      if (!current()) return
+      const field = !reset ? 'moreError' : keep ? 'refreshError' : 'error'
+      this.setData({ [field]: error.message || '暂时无法加载景点', requestId: error.requestId || '' })
+    } finally {
+      if (serial === this._serial) this.setData({ loading: false, refreshingResults: false })
     }
-    finally { if (serial === this._serial) this.setData({ loading: false, refreshingResults: false }) }
   },
   keywordInput(event) { this.setData({ keyword: event.detail.value }) },
   blurSearch() {
@@ -90,10 +119,11 @@ Page({
   },
   async loadRecommendations() {
     const serial = (this._recommendSerial || 0) + 1; this._recommendSerial = serial
-    this.setData({ recommendationsLoading: true, recommendationsError: '' })
+    const owner = this.viewer()
+    this.setData({ recommendationsLoading: true, recommendationsError: '', recommendations: [] })
     try {
       const rows = await api.request('/recommendations?limit=4')
-      if (serial === this._recommendSerial) this.setData({ recommendations: rows.map(row => ({ ...row, id: row.spot.id, spot: api.spot(row.spot) })) })
+      if (serial === this._recommendSerial && owner === this.viewer()) this.setData({ recommendations: rows.map(row => ({ ...row, id: row.spot.id, spot: api.spot(row.spot) })) })
     } catch (error) { if (serial === this._recommendSerial) this.setData({ recommendations: [], recommendationsError: error.message }) }
     finally { if (serial === this._recommendSerial) this.setData({ recommendationsLoading: false }) }
   },
@@ -121,8 +151,8 @@ Page({
       }
     })
   },
-  retry() { this.clearSpotSearch(); this.load(true) },
-  loadMore() { if (this.data.hasMore && !this.data.loading) this.load(false) },
+  retry() { this.clearSpotSearch(); return this.load(true) },
+  loadMore() { if (this.data.hasMore && !this.data.loading && !this.data.refreshError) return this.load(false) },
   selectCity(event) {
     const cityIndex = Number(event.detail.value)
     if (!Number.isInteger(cityIndex) || cityIndex < 0 || cityIndex >= this.data.cities.length || cityIndex === this.data.cityIndex) return
