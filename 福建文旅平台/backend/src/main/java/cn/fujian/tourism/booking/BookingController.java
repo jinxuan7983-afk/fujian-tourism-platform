@@ -22,13 +22,31 @@ public class BookingController {
     @GetMapping("/admin/tickets/{id}/calendar") Api adminCalendar(@PathVariable String id,@RequestParam LocalDate startDate,@RequestParam LocalDate endDate,HttpServletRequest r){auth.admin(r);return Api.ok(tickets.calendar(CatalogService.id(id),startDate,endDate,true));}
     @PutMapping("/admin/tickets/{id}/calendar") Api saveCalendar(@PathVariable String id,@RequestBody @Valid TicketService.CalendarWrite in,HttpServletRequest r){return Api.ok(tickets.writeCalendar(CatalogService.id(id),in,AuthService.id(auth.admin(r))));}
     @PostMapping("/orders") ResponseEntity<Api> order(@RequestBody @Valid OrderService.OrderCreate in,HttpServletRequest r){var user=auth.user(r);var result=orders.create(in,user);return ResponseEntity.status(result.created()?201:200).body(Api.ok(orders.detail(result.orderNo(),AuthService.id(user))));}
-    @GetMapping("/me/orders") Api mine(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String type,@RequestParam(defaultValue="") String status,@RequestParam(defaultValue="") String clientRequestId,@RequestParam(defaultValue="") String refundStatus){return Api.ok(orders.list(AuthService.id(auth.user(r)),page,size,type,status,"","",null,null,clientRequestId,refundStatus));}
+    @GetMapping("/me/orders")
+    Api mine(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,
+            @RequestParam(defaultValue="") String type,@RequestParam(defaultValue="") String status,
+            @RequestParam(defaultValue="") String clientRequestId,@RequestParam(defaultValue="") String refundStatus,
+            @RequestParam(defaultValue="") String keyword,@RequestParam(defaultValue="false") boolean includeCounts){
+        long owner=AuthService.id(auth.user(r));
+        return Api.ok(orders.list(owner,page,size,type,status,"","",null,null,clientRequestId,refundStatus,null,"START",
+                new OrderService.ListOptions(keyword.strip(),includeCounts,false)));
+    }
     @GetMapping("/me/orders/{number}") Api mine(@PathVariable String number,HttpServletRequest r){return Api.ok(orders.detail(number,AuthService.id(auth.user(r))));}
     @PostMapping("/me/orders/{number}/demo-pay") Api pay(@PathVariable String number,HttpServletRequest r){return Api.ok(orders.act(number,AuthService.id(auth.user(r)),null,"DEMO_PAY",null));}
     @PostMapping("/me/orders/{number}/check-in") Api checkIn(@PathVariable String number,HttpServletRequest r){return Api.ok(orders.act(number,AuthService.id(auth.user(r)),null,"CHECK_IN",null));}
     @PostMapping("/me/orders/{number}/cancel") Api cancel(@PathVariable String number,@RequestBody @Valid OrderService.CancelWrite in,HttpServletRequest r){return Api.ok(orders.act(number,AuthService.id(auth.user(r)),null,"CANCEL",in.reason()));}
     @PostMapping("/me/orders/{number}/request-refund") Api requestRefund(@PathVariable String number,@RequestBody @Valid OrderService.RefundRequestWrite in,HttpServletRequest r){return Api.ok(orders.requestRefund(number,AuthService.id(auth.user(r)),in.reason(),in.attempt()));}
-    @GetMapping("/admin/orders") Api all(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="") String type,@RequestParam(defaultValue="") String status,@RequestParam(defaultValue="") String orderNo,@RequestParam(defaultValue="") String userId,@RequestParam(required=false) LocalDate startDate,@RequestParam(required=false) LocalDate endDate,@RequestParam(defaultValue="") String refundStatus,@RequestParam(required=false) LocalDate serviceDate,@RequestParam(defaultValue="START") String dateKind){auth.admin(r);return Api.ok(orders.list(null,page,size,type,status,orderNo,userId,startDate,endDate,"",refundStatus,serviceDate,dateKind));}
+    @GetMapping("/admin/orders")
+    Api all(HttpServletRequest r,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="10") int size,
+            @RequestParam(defaultValue="") String type,@RequestParam(defaultValue="") String status,
+            @RequestParam(defaultValue="") String orderNo,@RequestParam(defaultValue="") String userId,
+            @RequestParam(required=false) LocalDate startDate,@RequestParam(required=false) LocalDate endDate,
+            @RequestParam(defaultValue="") String refundStatus,@RequestParam(required=false) LocalDate serviceDate,
+            @RequestParam(defaultValue="START") String dateKind,@RequestParam(defaultValue="false") boolean overdue){
+        auth.admin(r);
+        return Api.ok(orders.list(null,page,size,type,status,orderNo,userId,startDate,endDate,"",refundStatus,serviceDate,dateKind,
+                new OrderService.ListOptions("",false,overdue)));
+    }
     @GetMapping("/admin/orders/{number}") Api all(@PathVariable String number,HttpServletRequest r,@RequestParam(defaultValue="false") boolean revealPhone){
         return Api.ok(orders.adminDetail(number,AuthService.id(auth.admin(r)),revealPhone));
     }

@@ -100,3 +100,90 @@ test('订单待办忽略旧响应，条件变动后禁止操作，翻页失败�
   await search
   assert.deepEqual(queue.rows.value, [])
 })
+
+test('酒店逾期待处理清空旧筛选，只查询服务端判定的逾期订单，两个状态均通过人工弹窗处理', async t => {
+  const { queue, pending } = queueFixture(t)
+  Object.assign(queue.filters, {
+    orderNo: 'prev', type: 'TICKET', status: 'CANCELLED', refundStatus: 'PENDING',
+    serviceDate: '2026-01-02', dateKind: 'CHECK_OUT', userId: '9', startDate: '2026-01-01'
+  })
+  const overdue = queue.overdueTask()
+  assert.equal(queue.overdue.value, true)
+  assert.equal(pending[0].url, '/admin/orders?page=1&size=10&type=HOTEL&overdue=true')
+  const awaiting = { orderNo: 'expected', orderType: 'HOTEL', status: 'CONFIRMED' }
+  const staying = { orderNo: 'checked', orderType: 'HOTEL', status: 'CHECKED_IN' }
+  pending[0].resolve({ total: 2, items: [awaiting, staying] })
+  await overdue
+  assert.equal(queue.overdueHint(awaiting), '标记未入住')
+  assert.equal(queue.overdueHint(staying), '完成住宿')
+  assert.equal(queue.overdueHint({ orderType: 'TICKET', status: 'CONFIRMED' }), '')
+  assert.equal(queue.overdueHint({ orderType: 'HOTEL', status: 'COMPLETED' }), '')
+  assert.equal(queue.selected.value, null)
+  for (const row of [awaiting, reactive(staying)]) {
+    queue.openOrder(row, true)
+    assert.deepEqual(queue.selected.value, { orderNo: row.orderNo, actionsOnly: true })
+    queue.selected.value = null
+  }
+  assert.equal(pending.length, 1)
+})
+
+test('酒店逾期查询支持细筛、翻页、原页重试和处理后自动回退，重置及其他待办均清除逾期条件', async t => {
+  const { queue, pending } = queueFixture(t)
+  const initial = queue.overdueTask()
+  pending[0].resolve({ total: 12, items: [] })
+  await initial
+  Object.assign(queue.filters, { status: 'CHECKED_IN', userId: '8', serviceDate: '2026-12-13', dateKind: 'CHECK_OUT' })
+  assert.equal(queue.filtersChanged.value, true)
+  const filter = queue.search()
+  assert.match(pending[1].url, /userId=8.*type=HOTEL.*status=CHECKED_IN.*serviceDate=2026-12-13.*dateKind=CHECK_OUT.*overdue=true/)
+  pending[1].resolve({ total: 11, items: [] })
+  await filter
+  const second = queue.load(2)
+  pending[2].reject(new Error('断网'))
+  await second
+  const retry = queue.load()
+  assert.equal(pending[3].url, pending[2].url)
+  assert.match(pending[3].url, /page=2.*overdue=true/)
+  pending[3].resolve({ total: 10, items: [] })
+  await new Promise(setImmediate)
+  assert.match(pending[4].url, /page=1.*overdue=true/)
+  pending[4].resolve({ total: 10, items: [] })
+  await retry
+  const today = queue.task('HOTEL', 'CHECKED_IN', true)
+  assert.equal(queue.overdue.value, false)
+  assert.equal(queue.overdueHint({ orderType: 'HOTEL', status: 'CHECKED_IN' }), '')
+  assert.doesNotMatch(pending[5].url, /overdue|userId=/)
+  pending[5].resolve({ total: 0, items: [] })
+  await today
+  const stale = queue.overdueTask()
+  const reset = queue.reset()
+  assert.equal(pending[7].url, '/admin/orders?page=1&size=10')
+  pending[7].resolve({ total: 0, items: [] })
+  pending[6].resolve({ total: 1, items: [{ orderNo: 'old' }] })
+  await Promise.all([stale, reset])
+  assert.equal(queue.overdue.value, false)
+  assert.deepEqual(queue.rows.value, [])
+})
+
+test('清除酒店类型、切换门票、选择非待办状态或筛选退款时均退出逾期模式', async t => {
+  for (const field of [{ type: undefined }, { type: 'TICKET' }, { status: 'COMPLETED' }, { refundStatus: 'PENDING' }]) {
+    const { queue, pending } = queueFixture(t)
+    const first = queue.overdueTask()
+    const row = { orderNo: 'old', orderType: 'HOTEL', status: 'CONFIRMED' }
+    pending[0].resolve({ total: 1, items: [row] })
+    await first
+    queue.filters.status = 'CONFIRMED'
+    queue.filters.status = undefined
+    assert.equal(queue.overdue.value, true)
+    Object.assign(queue.filters, field)
+    if ('type' in field) queue.changeType(field.type)
+    assert.equal(queue.overdue.value, false)
+    assert.equal(queue.filtersChanged.value, true)
+    queue.openOrder(row, true)
+    assert.equal(queue.selected.value, null)
+    const query = queue.search()
+    assert.doesNotMatch(pending[1].url, /overdue|undefined/)
+    pending[1].resolve({ total: 0, items: [] })
+    await query
+  }
+})

@@ -35,6 +35,17 @@
         <image class="quick-icon" src="/assets/me/journal.png" mode="aspectFit"/>
         <text>我的游记</text>
       </button>
+      <view wx:if="{{loggedIn}}" class="order-queues">
+        <button wx:for="{{orderQueues}}" wx:key="key" class="queue-button" data-queue="{{item.key}}" bindtap="openOrderQueue" disabled="{{busy}}">
+          <text wx:if="{{orderCounts}}" class="queue-count {{orderCounts[item.key] ? 'queue-active' : ''}}">{{orderCounts[item.key] > 99 ? '99+' : orderCounts[item.key]}}</text>
+          <text wx:else class="queue-count">{{countsLoading ? '…' : '—'}}</text>
+          <text>{{item.label}}</text>
+        </button>
+        <view wx:if="{{countsError}}" class="queue-error">
+          <text>暂时无法获取订单数量</text>
+          <button class="text-action" bindtap="loadOrderCounts" disabled="{{busy}}">重试</button>
+        </view>
+      </view>
     </view>
 
     <view class="explore-card">

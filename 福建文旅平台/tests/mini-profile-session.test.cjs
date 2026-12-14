@@ -298,6 +298,107 @@ test('明确退出期间旧请求401先清会话，退出成功仍递增草稿�
   assert.equal(h.app.globalData.logoutVersion, 1); assert.equal(h.page.data.loggedIn, false); assert.equal(h.page.data.busy, false)
 })
 
+const counts = { pendingPayment: 2, pendingTicket: 3, pendingHotel: 0, pendingRefund: 1 }
+const countRequest = h => h.requests.findLast(row => row.url.endsWith('/me/orders?page=1&size=1&includeCounts=true'))
+const profileRequest = h => h.requests.findLast(row => row.url.endsWith('/me'))
+
+test('我的页只取一次订单计数，不保存订单内容，点击四个数量进入对应队列', async () => {
+  const h = harness(), loading = h.page.onShow()
+  assert.equal(h.requests.length, 2)
+  assert.equal(countRequest(h).header.Authorization, 'Bearer fixture-session-a')
+  h.respond(countRequest(h), { items: [{ orderNo: '不可带入资料页' }], counts: { ...counts, extra: '不可带入资料页' } })
+  h.respond(profileRequest(h), profile('a'))
+  await loading
+  assert.deepEqual(structuredClone(h.page.data.orderCounts), counts)
+  assert.doesNotMatch(JSON.stringify(h.page.data), /不可带入资料页|fixture-session-a/)
+  assert.equal(h.session.get().profile.orderCounts, undefined)
+  for (const key of [...Object.keys(counts), 'pendingRefund&userId=8', '__proto__']) {
+    h.page.openOrderQueue({ currentTarget: { dataset: { queue: key } } })
+  }
+  assert.deepEqual(h.navigation, Object.keys(counts).map(key => '/pages/orders/index?queue=' + key))
+})
+
+test('未登录不读取订单数量，退出后角标清空且迟到响应不能写回', async () => {
+  const h = harness(), loading = h.page.onShow(), late = countRequest(h)
+  h.respond(profileRequest(h), profile('a'))
+  const logout = h.page.logout()
+  h.respond(h.requests.at(-1), {})
+  await logout
+  h.respond(late, { counts })
+  await loading
+  const before = h.requests.length
+  await h.page.onShow()
+  assert.equal(h.requests.length, before)
+  assert.equal(h.page.data.loggedIn, false)
+  assert.equal(h.page.data.orderCounts, null)
+  assert.equal(h.page.data.countsError, false)
+})
+
+test('断网与计数缺失都显示暂不可用，重试只请求角标并能正确区分真实零值', async () => {
+  const h = harness(), loading = h.page.onShow()
+  h.respond(profileRequest(h), profile('a'))
+  countRequest(h).fail({})
+  await loading
+  assert.equal(h.page.data.orderCounts, null)
+  assert.equal(h.page.data.countsError, true)
+  assert.equal(h.page.data.error, '')
+  assert.equal(h.page.data.profile.id, 'a')
+  const missing = h.page.loadOrderCounts()
+  h.respond(countRequest(h), { counts: { pendingTicket: 5 } })
+  await missing
+  assert.equal(h.page.data.orderCounts, null)
+  assert.equal(h.page.data.countsError, true)
+  const retry = h.page.loadOrderCounts()
+  h.respond(countRequest(h), { counts })
+  await retry
+  assert.equal(h.page.data.orderCounts.pendingHotel, 0)
+  assert.equal(h.page.data.countsError, false)
+  assert.equal(h.requests.filter(job => job.url.endsWith('/me')).length, 1)
+})
+
+test('下拉刷新取最新角标，旧请求迟到与隐藏后响应都不能覆盖或复活旧数量', async () => {
+  const h = harness(), initial = h.page.onShow(), stale = countRequest(h)
+  h.respond(profileRequest(h), profile('a'))
+  const next = h.page.onPullDownRefresh()
+  h.respond(profileRequest(h), profile('a'))
+  h.respond(countRequest(h), { counts })
+  await next
+  stale.fail({})
+  await initial
+  assert.equal(h.page.data.countsError, false)
+  assert.equal(h.page.data.orderCounts.pendingPayment, 2)
+  const late = h.page.loadOrderCounts()
+  h.page.onHide()
+  h.respond(countRequest(h), { counts })
+  await late
+  assert.equal(h.page.data.orderCounts, null)
+  assert.equal(h.page.data.countsLoading, false)
+})
+
+test('换账号、同账号换令牌后只呈现新会话统计，当前会话过期清除订单和资料', async () => {
+  for (const user of ['a', 'b']) {
+    const h = harness(), first = h.page.onShow(), old = countRequest(h)
+    h.respond(profileRequest(h), profile('a'))
+    h.page.onHide()
+    h.session.save({ ...identity(user), token: 'new-session' })
+    const next = h.page.onShow()
+    assert.equal(h.page.data.orderCounts, null)
+    h.respond(profileRequest(h), profile(user))
+    h.respond(countRequest(h), { counts })
+    await next
+    h.respond(old, { counts: { ...counts, pendingTicket: 100 } })
+    await first
+    assert.deepEqual(structuredClone(h.page.data.orderCounts), counts)
+    const expired = h.page.loadOrderCounts()
+    h.respond(countRequest(h), null, 401, 'UNAUTHENTICATED')
+    await expired
+    assert.equal(h.session.get(), null)
+    assert.equal(h.page.data.orderCounts, null)
+    assert.equal(h.page.data.loggedIn, false)
+    assert.equal(h.page.data.profile, null)
+  }
+})
+
 test('旧A保存结束不能清除B正在保存的busy', async () => {
   const h = harness('edit'); await loadProfile(h)
   const oldSave = h.page.save({ detail: { value: { nickname: 'A资料' } } }), old = h.requests.at(-1)

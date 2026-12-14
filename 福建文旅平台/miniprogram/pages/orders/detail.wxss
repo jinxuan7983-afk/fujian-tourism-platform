@@ -3,6 +3,16 @@
 
 .order-overview .flow-status { font-size: 27rpx; font-weight: 600; }
 .order-overview .flow-status-CHECKED_IN { background: #e7f1e6; color: #1f5136; }
+.ticket-used { margin-top: 16rpx; padding: 18rpx 22rpx; color: #1f5136; background: #edf6ef; border-radius: 12rpx; font-size: 28rpx; font-weight: 600; line-height: 1.65; }
+.ticket-used text { font-size: 24rpx; font-weight: 400; }
+.rebook-hint { text-align: center; margin-top: 12rpx; }
+.timeline { margin-top: 20rpx; }
+.timeline-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4rpx 16rpx; position: relative; padding: 0 0 24rpx 34rpx; color: #496052; font-size: 26rpx; line-height: 1.5; }
+.timeline-row::before { content: ""; position: absolute; left: 4rpx; top: 12rpx; width: 14rpx; height: 14rpx; background: #b9cdbe; border-radius: 50%; }
+.timeline-row:first-child { color: #1f5136; font-weight: 600; }
+.timeline-row:first-child::before { background: #286545; box-shadow: 0 0 0 6rpx #e3eee6; }
+.timeline-row:not(:last-child)::after { content: ""; position: absolute; left: 10rpx; width: 2rpx; top: 30rpx; bottom: -8rpx; background: #dfe8dc; }
+.timeline-row:last-child { padding-bottom: 0; }
 .progress-row { display: flex; align-items: flex-start; gap: 16rpx; padding: 12rpx 0; font-size: 25rpx; line-height: 1.55; }
 .progress-row + .progress-row { border-top: 1rpx solid #e2e9df; }
 .progress-label { flex: 0 0 76rpx; color: #526959; }

@@ -92,6 +92,7 @@ page{background:#f2f5ef}
 }
 .quick-card{
   display:flex;
+  flex-wrap:wrap;
   padding:16rpx 10rpx;
   box-shadow:0 12rpx 30rpx rgba(31,67,50,.07);
 }
@@ -135,6 +136,36 @@ page{background:#f2f5ef}
   background:#dfe9df;
 }
 .quick-icon{display:block;width:54rpx;height:54rpx}
+.order-queues{
+  display:flex;
+  flex:0 0 100%;
+  flex-wrap:wrap;
+  border-top:1rpx solid #e5ede3;
+  margin-top:12rpx;
+  padding-top:12rpx;
+}
+.order-queues button.queue-button{
+  display:flex;
+  flex:1 1 0%;
+  min-width:0;
+  width:0;
+  min-height:44px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6rpx;
+  margin:0;
+  padding:8rpx 2rpx;
+  background:transparent;
+  border-radius:14rpx;
+  color:#345c4d;
+  font-size:24rpx;
+  line-height:1.4;
+}
+.order-queues .queue-button.button-hover{background:#edf3eb}
+.queue-count{min-width:46rpx;padding:2rpx 10rpx;border-radius:24rpx;font-weight:600;color:#617565;background:#f2f5ef}
+.queue-active{background:#285c49;color:#fff}
+.queue-error{display:flex;flex:0 0 100%;align-items:center;justify-content:center;gap:12rpx;color:#844d38;font-size:24rpx}
 .explore-card{
   display:flex;
   align-items:center;

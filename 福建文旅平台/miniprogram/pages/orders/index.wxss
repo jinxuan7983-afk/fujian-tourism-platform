@@ -1,6 +1,11 @@
 @import "../../styles/booking.wxss";
 @import "../booking/flow.wxss";
 
+.order-search,.order-query { display: flex; align-items: center; gap: 12rpx; margin-bottom: 12rpx; }
+.order-search input { flex: 1; width: 0; min-width: 0; height: 88rpx; min-height: 44px; padding: 0 16rpx; font-size: 25rpx; line-height: normal; }
+.order-search button { display: flex; align-items: center; justify-content: center; flex: none; width: auto; min-height: 44px; margin: 0; padding: 12rpx 24rpx; color: #fff; background: #1f5136; border-radius: 10rpx; font-size: 26rpx; line-height: 1.35; }
+.order-query text { flex: 1; min-width: 0; color: #345a40; font-size: 24rpx; line-height: 1.5; overflow-wrap: anywhere; }
+.order-query button { flex: none; }
 .order-type-filters { display: flex; gap: 10rpx; margin-bottom: 12rpx; }
 .order-type-filters button {
   flex: 1 1 0;

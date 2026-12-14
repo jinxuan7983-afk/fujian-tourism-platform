@@ -9,12 +9,12 @@ const props = defineProps({ compact: Boolean })
 const actionColumnWidth = 150
 const { listElement, useCards } = useResponsiveList(() => props.compact, 230 + 180 + 250 + 110 + 124 + 125 + actionColumnWidth)
 const { filters, statusOptions, filtersChanged, rows, selected, page, size, total, loading, error,
-  load, search, task, reset, changeType, openOrder } = useOrderQueue(request)
+  load, search, task, overdue, overdueTask, overdueHint, reset, changeType, openOrder } = useOrderQueue(request)
 onMounted(() => load())
 </script>
 
 <template>
-  <section class="resource-panel">
+  <section class="resource-panel order-panel">
     <div class="panel-heading">
       <div><h2>预订订单</h2><p>管理演示订单状态，审核游客退款申请</p></div>
       <el-button :loading="loading" @click="load()">刷新</el-button>
@@ -24,7 +24,11 @@ onMounted(() => load())
       <button @click="task('HOTEL', 'CONFIRMED')">今日待入住</button>
       <button @click="task('HOTEL', 'CHECKED_IN', true)">今日待退房</button>
       <button @click="task()">退款待审核</button>
+      <button :aria-pressed="overdue" @click="overdueTask">逾期待处理</button>
     </div>
+    <p v-if="overdue" class="overdue-scope" role="status">
+      仅查离店日 12:00（北京时间）起仍待入住或已入住的酒店订单。请核实后通过「修改状态」处理。重置或改选其他类型、其他状态可退出。
+    </p>
     <div class="order-filters">
       <el-input v-model="filters.orderNo" placeholder="订单编号或10位核销码" @keyup.enter="search" maxlength="40" clearable aria-label="订单编号"/>
       <el-input v-model="filters.userId" placeholder="用户编号" clearable aria-label="用户编号"/>
@@ -61,7 +65,8 @@ onMounted(() => load())
         <el-table-column label="订单状态" width="124">
           <template #default="{ row }">
             <span>{{ statusLabel(row.orderType, row.status) }}</span>
-            <p v-if="row.orderType === 'HOTEL' || refundStates[row.refundStatus]" class="refund-note">{{ refundLabel(row) }}</p>
+            <p v-if="overdueHint(row)" class="overdue-hint">{{ overdueHint(row) }}</p>
+            <p v-else-if="row.orderType === 'HOTEL' || refundStates[row.refundStatus]" class="refund-note">{{ refundLabel(row) }}</p>
           </template>
         </el-table-column>
         <el-table-column prop="contactPhoneMasked" label="联系电话" width="125" class-name="phone-cell"/>
@@ -81,6 +86,7 @@ onMounted(() => load())
           <dl class="spot-card-meta">
             <div><dt>预订日期 / 数量</dt><dd>{{ orderDates(row) }} / {{ orderQuantity(row) }}</dd></div>
             <div><dt>演示金额</dt><dd>{{ money(row.amountCents) }}</dd></div>
+            <div v-if="overdueHint(row)" class="overdue-hint"><dt>待处理</dt><dd>{{ overdueHint(row) }}</dd></div>
             <div v-if="row.orderType === 'HOTEL' || refundStates[row.refundStatus]"><dt>退款状态</dt><dd>{{ refundLabel(row) }}</dd></div>
             <div><dt>联系电话</dt><dd>{{ row.contactPhoneMasked }}</dd></div>
             <div><dt>用户编号</dt><dd>{{ row.userId }}</dd></div>
@@ -101,10 +107,21 @@ onMounted(() => load())
 
 <style scoped>
 .order-retry{display:flex;flex-direction:column;align-items:center;gap:12px;overflow-wrap:anywhere;color:#586d60}
-.order-queue{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 12px}
+.order-queue{display:flex;flex:none;gap:8px;flex-wrap:wrap;padding:0 24px 12px}
 .order-queue button{border:1px solid #d4e5dc;background:#f4f9f6;padding:7px 12px;border-radius:8px;color:#26634d;font-size:13px;cursor:pointer}
 .order-queue button:hover,.order-queue button:focus-visible{background:#e2f2e9}
-@media(max-width:700px){.order-queue{padding:0 14px 10px}.order-queue button{flex:1 0 40%}}
+.order-queue button[aria-pressed="true"]{background:#23604c;border-color:#23604c;color:#fff}
+.overdue-scope{flex:none;margin:0 24px 14px;color:#665023;background:#fff8e9;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.55}
+.overdue-hint{color:#8c5317;font-size:13px;margin:4px 0}
+@media(min-width:961px){
+  .order-panel{overflow-y:auto}
+  .order-panel.resource-panel .catalog-list{min-height:180px}
+}
+@media(max-width:700px){
+  .overdue-scope{margin:0 14px 12px}
+  .order-queue{padding:0 14px 10px}
+  .order-queue button{flex:1 0 40%}
+}
 .order-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 24px 20px;flex:none}.order-filters>*{min-width:0;width:100%}.order-filters :deep(.el-date-editor){width:100%}:deep(.phone-cell .cell){white-space:nowrap}.order-no{font-size:12px;color:#8a9b85;overflow-wrap:anywhere}.product-note,.refund-note{font-size:12px;color:#637661;margin:4px 0}.el-alert{flex:none;margin-bottom:12px}
 .filter-actions,.order-row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .filter-actions :deep(.el-button),.order-row-actions :deep(.el-button){margin-left:0}

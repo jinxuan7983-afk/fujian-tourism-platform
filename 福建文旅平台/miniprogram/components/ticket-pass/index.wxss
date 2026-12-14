@@ -2,6 +2,14 @@
 .head{display:flex;justify-content:space-between;background:#21583f;color:white;padding:22rpx 32rpx;font-size:26rpx;letter-spacing:2rpx}
 .name{font-size:34rpx;font-weight:650;color:#193e30;margin:26rpx 28rpx 8rpx;overflow-wrap:anywhere}
 .date{color:#587263;font-size:25rpx}
+.reminder{margin:10rpx 20rpx 0;font-size:26rpx;font-weight:600;color:#20583f;line-height:1.5}
+.enlarge,.close{display:flex;align-items:center;justify-content:center;width:fit-content;height:auto;min-height:44px;font-size:25rpx;line-height:1.5;color:#2c6244}
+.enlarge{flex-direction:column;padding:0 0 24rpx;background:#fff;font-weight:500}
+.enlarge::after,.close::after{border:0}
+.preview{position:fixed;top:0;left:0;width:100%;height:100%;z-index:100;background:#fff;text-align:center}
+.preview-body{padding:24rpx 0 calc(40rpx + env(safe-area-inset-bottom))}
+.close{margin:0 28rpx 0 auto;padding:10rpx 28rpx;background:#edf5ee;border-radius:100rpx}
+.large-code{font-size:40rpx;color:#183b2a;letter-spacing:3rpx;font-weight:650}
 .qr{box-sizing:content-box;width:145px;padding:20px;margin:0 auto;background:white}
 .line{height:5px;width:145px}
 .ticket .code{display:flex;align-items:center;justify-content:center;max-width:94%;width:fit-content;height:auto;min-height:44px;padding:14rpx 22rpx;border-radius:12rpx;font-size:27rpx;line-height:1.5;background:#eef5ef;color:#204f38;font-weight:600}

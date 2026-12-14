@@ -82,6 +82,32 @@ class M2BookingTest {
         assertTrue(report.containsKey("refundedAmountCents"));
         assertTrue(report.get("inventoryAlerts").toString().contains(prefix));
     }
+    @Test void orderSearchUsesLiteralSnapshotsAndOwnerScopedCounts()throws Exception{
+        String pending=create(),paid=create(),refund=create();
+        long owner=AuthService.id(user);
+        orders.act(paid,owner,null,"DEMO_PAY",null);
+        orders.act(refund,owner,null,"DEMO_PAY",null);
+        orders.act(refund,owner,null,"CANCEL","取消申请");
+        orders.requestRefund(refund,owner,"变更行程",0);
+        assertEquals(Long.toString(product),orders.detail(paid,owner).get("ticketProductId"));
+        String query="/api/v1/me/orders?includeCounts=true&size=1&keyword=";
+        var hit=call("GET",query+paid.toUpperCase(Locale.ROOT),null,tokens.get(0),200).path("data");
+        assertEquals(1,hit.path("total").asInt());
+        assertEquals(paid,hit.path("items").get(0).path("orderNo").asText());
+        assertEquals(1,hit.path("counts").path("pendingPayment").asInt());
+        assertEquals(1,hit.path("counts").path("pendingTicket").asInt());
+        assertEquals(1,hit.path("counts").path("pendingRefund").asInt());
+        assertEquals(0,hit.path("counts").path("pendingHotel").asInt(-1));
+        assertEquals(3,call("GET",query+"成人票",null,tokens.get(0),200).path("data").path("total").asInt());
+        assertEquals(0,call("GET",query+"%",null,tokens.get(0),200).path("data").path("total").asInt());
+        assertEquals(0,call("GET",query+"测试联系人",null,tokens.get(0),200).path("data").path("total").asInt());
+        addUser();
+        var other=call("GET",query+pending,null,tokens.get(1),200).path("data");
+        assertEquals(0,other.path("total").asInt());
+        assertEquals(0,other.path("counts").path("pendingTicket").asInt(-1));
+        call("GET",query+"a".repeat(65),null,tokens.get(0),400);
+    }
+
     @Test void transactionUsesReadCommittedAndRollsBackRealJdbc(){transactions.run(()->{assertEquals(0,count("SELECT @@autocommit"));assertEquals("READ-COMMITTED",db.queryForObject("SELECT @@transaction_isolation",String.class));return null;});assertEquals("REPEATABLE-READ",db.queryForObject("SELECT @@transaction_isolation",String.class));assertThrows(IllegalStateException.class,()->transactions.run(()->{db.update("UPDATE ticket_inventory SET held_count=3 WHERE ticket_product_id=?",product);throw new IllegalStateException("rollback");}));stock(0,0);}
     @Test void calendarBatchConflictsAndStockFloorRollbackEverything(){
         String paid=create();orders.act(paid,AuthService.id(user),null,"DEMO_PAY",null);create();var current=db.queryForMap("SELECT * FROM ticket_inventory WHERE ticket_product_id=?",product);int version=((Number)current.get("version")).intValue();

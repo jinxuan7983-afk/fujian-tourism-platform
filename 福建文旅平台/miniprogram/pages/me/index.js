@@ -3,12 +3,72 @@ const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const profilePage = require('../../utils/profile-page')
 
+const orderQueues = [
+  { key: 'pendingPayment', label: '待支付' },
+  { key: 'pendingTicket', label: '待使用' },
+  { key: 'pendingHotel', label: '待入住' },
+  { key: 'pendingRefund', label: '退款中' }
+]
+const emptyCounts = { orderCounts: null, countsLoading: false, countsError: false }
+
 Page({
   ...profilePage,
+  data: { ...profilePage.data, orderQueues, ...emptyCounts },
   onShow() {
+    this._visible = true
     const current = session.get()
     if (current && current.token === this._ownerToken && current.profile) this.applyProfile(current.profile)
-    profilePage.onShow.call(this)
+    return this.refreshOverview()
+  },
+  onHide() {
+    profilePage.onHide.call(this)
+    this.clearOrderCounts()
+  },
+  onPullDownRefresh() {
+    return this.refreshOverview().finally(() => wx.stopPullDownRefresh())
+  },
+  reset(fields) {
+    this.clearOrderCounts()
+    profilePage.reset.call(this, fields)
+  },
+  clearOrderCounts() {
+    this._countsSerial = (this._countsSerial || 0) + 1
+    this.setData(emptyCounts)
+  },
+  refreshOverview() {
+    return Promise.all([this.loadOrderCounts(), this.refresh()])
+  },
+  async loadOrderCounts() {
+    if (!this._alive || !this._visible) return
+    const token = this.syncIdentity()
+    if (!token || this.data.busy) return
+    const serial = this._countsSerial = (this._countsSerial || 0) + 1
+    const current = () => this._alive && this._visible && this._countsSerial === serial && this._ownerToken === token
+    this.setData({ orderCounts: null, countsLoading: true, countsError: false })
+    try {
+      const { counts } = await api.request('/me/orders?page=1&size=1&includeCounts=true')
+      if (!current() || session.get()?.token !== token) return
+      const orderCounts = {}
+      for (const { key } of orderQueues) {
+        if (!Number.isSafeInteger(counts?.[key]) || counts[key] < 0) throw new Error('订单统计暂不可用')
+        orderCounts[key] = counts[key]
+      }
+      this.setData({ orderCounts })
+    } catch (_) {
+      if (current() && session.get()?.token === token) this.setData({ countsError: true })
+    } finally {
+      if (current()) {
+        this.setData({ countsLoading: false })
+        if (!this.data.busy && session.get()?.token !== token) this.syncIdentity()
+      }
+    }
+  },
+  openOrderQueue(event) {
+    const key = event.currentTarget.dataset.queue
+    if (this.data.busy || !this._visible || !orderQueues.some(queue => queue.key === key)) return
+    const token = this._ownerToken
+    if (!token || token !== this.syncIdentity()) return this.refreshOverview()
+    wx.navigateTo({ url: '/pages/orders/index?queue=' + key })
   },
   login() {
     if (!this.data.busy) loginFlow.open('/pages/me/index')

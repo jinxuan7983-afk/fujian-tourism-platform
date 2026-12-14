@@ -3,7 +3,7 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
 const booking = require('../miniprogram/utils/booking')
-function harness() {
+function harness(options) {
   let definition, identity = { profile: { id: '7' } }, confirmations = 0, confirm = async () => true
   const calls = [], navigation = [], tabNavigation = []
   const row = { orderNo: 'T' + '2'.repeat(32), status: 'PENDING_PAYMENT', resourceName: '虚构景点', productName: '演示票', useDate: '2026-10-21', quantity: 2, amountCents: 2600, allowedActions: { demoPay: true, cancel: true } }
@@ -13,7 +13,7 @@ function harness() {
     require: name => ({ '../../utils/api': { request: async (...args) => { calls.push(args); return responder(...args) } }, '../../utils/session': { get: () => identity }, '../../utils/login-flow': { open(target) { if (!identity) navigation.push(target); return Boolean(identity) } }, '../../utils/booking': { ...booking, order: value => value, confirm: options => { confirmations++; return confirm(options) } } })[name], console
   })
   const page = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value) } }
-  page.onLoad(); page._visible = true; page.data.items = [structuredClone(row)]
+  page.onLoad(options); page._visible = true; page.data.items = [structuredClone(row)]
   return { page, row, calls, navigation, tabNavigation, confirmations: () => confirmations, identity: value => { identity = value }, confirm: fn => { confirm = fn }, respond: fn => { responder = fn }, event: action => ({ currentTarget: { dataset: { number: row.orderNo, action } } }) }
 }
 
@@ -340,4 +340,108 @@ test('退款筛选与订单状态互斥，保留当前业务类型，清空筛�
   assert.equal(h.page.data.refundIndex, 0)
   await h.page.clearFilters()
   assert.equal(h.page.data.type, '')
+})
+
+test('我的页四个角标只接受固定入口，列表首次查询和两个选择器保持一致', async () => {
+  for (const [queue, type, status, refundStatus, label] of [
+    ['pendingPayment', '', 'PENDING_PAYMENT', '', '待支付'],
+    ['pendingTicket', 'TICKET', 'CONFIRMED', '', '待使用'],
+    ['pendingHotel', 'HOTEL', 'CONFIRMED', '', '待入住'],
+    ['pendingRefund', '', '', 'PENDING', '退款待审核'],
+    ['__proto__', '', '', '', '全部状态'],
+    ['pendingTicket&userId=9', '', '', '', '全部状态']
+  ]) {
+    const h = harness({ queue, userId: '9', keyword: '不可透传' })
+    await h.page.onShow()
+    const data = h.page.data
+    assert.equal(data.statusOptions[data.statusIndex], refundStatus ? '全部状态' : label)
+    assert.equal(data.refundOptions[data.refundIndex], refundStatus ? label : '全部售后')
+    const suffix = refundStatus ? '&refundStatus=' + refundStatus : ''
+    assert.equal(h.calls[0][0], '/me/orders?page=1&size=10&type=' + type + '&status=' + status + suffix)
+  }
+})
+
+test('订单关键字编码、组合筛选、分页和清除均使用已提交的条件', async () => {
+  const h = harness({ queue: 'pendingRefund' })
+  const keyword = '鼓浪屿 & 100% + #?='
+  h.respond(async () => ({ items: [h.row], total: 20 }))
+  h.page.keywordInput({ detail: { value: '  ' + keyword + ' ' } })
+  assert.equal(h.calls.length, 0)
+  await h.page.search()
+  assert.equal(h.page.data.keyword, keyword)
+  await h.page.typeChanged({ currentTarget: { dataset: { type: 'TICKET' } } })
+  h.page.keywordInput({ detail: { value: '修改中' } })
+  await h.page.onReachBottom()
+  for (const [index, [url]] of h.calls.entries()) {
+    const params = new URL(url, 'http://localhost').searchParams
+    assert.equal(params.get('page'), index === 2 ? '2' : '1')
+    assert.equal(params.get('type'), index ? 'TICKET' : '')
+    assert.equal(params.get('refundStatus'), 'PENDING')
+    assert.equal(params.get('keyword'), keyword)
+  }
+  await h.page.clearKeyword()
+  assert.equal(h.calls.at(-1)[0], '/me/orders?page=1&size=10&type=TICKET&status=&refundStatus=PENDING')
+  assert.equal(h.page.data.searchDraft, '')
+  await h.page.search({ detail: { value: h.row.orderNo } })
+  assert.ok(h.calls.at(-1)[0].endsWith('&keyword=' + h.row.orderNo))
+  await h.page.clearFilters()
+  assert.equal(h.calls.at(-1)[0], '/me/orders?page=1&size=10&type=&status=')
+  assert.equal(h.page.data.keyword, '')
+})
+
+test('搜索接受 64 个字符，超限不发请求，纯空格移除关键字', async () => {
+  const h = harness()
+  const text = '山'.repeat(63) + '🌊'
+  await h.page.search({ detail: { value: text } })
+  await h.page.search({ detail: { value: text + '海' } })
+  assert.equal(h.calls.length, 1)
+  assert.match(h.page.data.searchError, /64/)
+  assert.equal(h.page.data.keyword, text)
+  await h.page.search({ detail: { value: '山\n海' } })
+  assert.match(h.page.data.searchError, /控制字符/)
+  assert.equal(h.calls.length, 1)
+  await h.page.search({ detail: { value: '   ' } })
+  assert.equal(h.page.data.searchError, '')
+  assert.equal(h.page.data.keyword, '')
+  assert.ok(!h.calls.at(-1)[0].includes('keyword='))
+})
+
+test('旧搜索迟到不能覆盖新搜索，弱网重试和从详情返回保留已提交关键字', async () => {
+  const h = harness({ queue: 'pendingTicket' })
+  let finish
+  h.respond(() => new Promise(resolve => { finish = resolve }))
+  const old = h.page.search({ detail: { value: '旧搜索' } })
+  h.respond(async () => { throw new Error('断网') })
+  await h.page.search({ detail: { value: '海岛' } })
+  assert.equal(h.page.data.items.length, 0)
+  assert.equal(h.page.data.error, '断网')
+  h.respond(async () => ({ items: [h.row], total: 1 }))
+  await h.page.retry()
+  h.page.open(h.event(''))
+  h.page.onHide()
+  await h.page.onShow()
+  finish({ items: [], total: 0 })
+  await old
+  assert.equal(h.page.data.items.length, 1)
+  assert.equal(h.page.data.error, '')
+  for (const [url] of h.calls.slice(1)) assert.equal(url, '/me/orders?page=1&size=10&type=TICKET&status=CONFIRMED&keyword=' + encodeURIComponent('海岛'))
+})
+
+test('切换账号或同账号重新登录，旧订单、关键字和未提交草稿均不得带入新会话', async () => {
+  for (const id of ['7', '8']) {
+    const h = harness()
+    let finish
+    h.respond(() => new Promise(resolve => { finish = resolve }))
+    const old = h.page.search({ detail: { value: h.row.orderNo } })
+    h.page.keywordInput({ detail: { value: '旧账号的搜索草稿' } })
+    h.identity({ profile: { id }, token: 'changed-session' })
+    finish({ items: [h.row], total: 1 })
+    await old
+    assert.equal(h.page.data.items.length, 0)
+    assert.equal(h.page.data.keyword, '')
+    assert.equal(h.page.data.searchDraft, '')
+    h.respond(async () => ({ items: [], total: 0 }))
+    await h.page.onShow()
+    assert.equal(h.calls.at(-1)[0], '/me/orders?page=1&size=10&type=&status=')
+  }
 })

@@ -2,12 +2,50 @@ const api = require('../../utils/api')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const booking = require('../../utils/booking')
+const { validDate, validId, nights } = require('../../utils/hotel')
 const monitors = {
   expiry: { limit: 16, message: '支付时间已到，请下拉刷新核对最新状态。' },
   refund: { limit: 12, message: '申请仍在审核，可下拉刷新进度。' },
   ticket: { limit: 24, message: '自动核对已暂停，请刷新后重新出示电子票。' }
 }
-const emptyOrder = { order: null, ticketVisible: false, remaining: '', syncNotice: '', payEnabled: false, refundReason: '', refundReasonError: '' }
+const emptyOrder = { order: null, ticketVisible: false, ticketHint: '', timeline: [], canRebook: false, remaining: '', syncNotice: '', payEnabled: false, refundReason: '', refundReasonError: '' }
+
+function timeline(order) {
+  // 本人详情只包含最近一轮退款的时间，不根据批次补造早前的审核记录。
+  const events = [
+    ['createdAt', '提交预订'], ['confirmedAt', '模拟支付成功'], ['checkedInAt', '确认入住'],
+    ['completedAt', order.orderType === 'TICKET' ? '门票已核销' : '住宿已完成'],
+    ['noShowAt', '未入住结束'], ['expiredAt', '支付超时'], ['unusedAt', '已过期未使用'],
+    ['cancelledAt', '取消订单'], ['refundRequestedAt', order.refundAttempt > 1 ? '重新申请退款' : '申请退款'],
+    ['refundRejectedAt', '退款申请被拒绝'], ['refundedAt', '模拟退款成功']
+  ]
+  return events.filter(([key]) => order[key] && Number.isFinite(Date.parse(order[key])))
+    .map(([key, label]) => ({ key, label, time: booking.dateTime(order[key]) }))
+    .sort((a, b) => Date.parse(order[a.key]) - Date.parse(order[b.key]))
+    .reverse()
+}
+
+function rebookTarget(order) {
+  if (!order || !['COMPLETED', 'CANCELLED', 'EXPIRED', 'UNUSED', 'NO_SHOW'].includes(order.status)) return ''
+  const snapshot = order.productSnapshot || {}
+  if (order.orderType === 'TICKET' && validId(snapshot.scenicId)) {
+    return validId(order.ticketProductId)
+      ? `/pages/booking/index?scenicId=${snapshot.scenicId}&ticketProductId=${order.ticketProductId}`
+      : '/pages/spot/detail?id=' + snapshot.scenicId
+  }
+  if (order.orderType === 'HOTEL' && validId(snapshot.hotelId)) {
+    const room = validId(order.roomTypeId) ? order.roomTypeId : snapshot.roomTypeId
+    return `/pages/hotel/detail?id=${snapshot.hotelId}&edit=1` + (validId(room) ? '&roomTypeId=' + room : '')
+  }
+  return ''
+}
+
+function ticketReminder(useDate, today) {
+  const days = nights(today, useDate)
+  if (days === 0) return '今天可用 · 出示此码核销'
+  if (days === 1) return '明天可用 · 今天仅供预览'
+  return days > 1 ? `距使用日还有 ${days} 天 · 仅供预览` : ''
+}
 
 function sameSession(expected, current = session.get()) {
   return Boolean(expected && current && expected.profile.id === current.profile.id && expected.token === current.token)
@@ -50,7 +88,8 @@ Page({
       sameSession(this._orderSession, identity) && this.data.order.refundAttempt === order.refundAttempt
     this._orderSession = identity
     const draft = refundAvailable && order.refundStatus === 'REJECTED' ? order.refundRequestReason || '' : ''
-    this.setData(canKeepDraft ? { order } : { order, refundReason: draft, refundReasonError: '' })
+    this.setData({ order, timeline: timeline(order), canRebook: !!rebookTarget(order),
+      ...(canKeepDraft ? {} : { refundReason: draft, refundReasonError: '' }) })
   },
   login() { if (loginFlow.open('/pages/orders/detail?orderNo=' + this._number)) return this.load() },
   async load() {
@@ -90,10 +129,11 @@ Page({
     this._checking = false
     this._checks = 0
     this._consecutiveFailures = 0
-    const ticket = order.orderType === 'TICKET' && order.status === 'CONFIRMED' && !!order.useDate
-    const past = ticket && order.useDate < booking.day()
+    const ticket = order.orderType === 'TICKET' && order.status === 'CONFIRMED' && validDate(order.useDate)
+    const today = booking.day()
+    const past = ticket && order.useDate < today
     this.setData({ remaining: '', syncNotice: past ? '已过使用日，请刷新核对最终状态。' : '',
-      payEnabled: false, ticketVisible: Boolean(ticket && !past) })
+      payEnabled: false, ticketVisible: Boolean(ticket && !past), ticketHint: ticket ? ticketReminder(order.useDate, today) : '' })
     if (order.status === 'PENDING_PAYMENT') {
       this._timer = setInterval(() => this.tick(), 1000)
       this.tick()
@@ -101,13 +141,17 @@ Page({
       this._timer = setInterval(() => this.refreshStatus('refund'), 10000)
     } else if (ticket && !past) {
       // 使用日前允许预览，跨到使用日才发出核对请求。
-      this._timer = setInterval(() => this.checkTicket(), 5000)
+      const current = this._sequence
+      this._timer = setInterval(() => current === this._sequence && this.checkTicket(), 5000)
     }
   },
   checkTicket() {
     const order = this.data.order
-    if (!this._visible || !this._alive || !this.data.ticketVisible || !order) return
+    if (!this._visible || !this._alive || !this.data.ticketVisible || this.data.loading || !order) return
+    if (!sameSession(this._orderSession)) { this.showSignedOut(); return }
     const today = booking.day()
+    const ticketHint = ticketReminder(order.useDate, today)
+    if (ticketHint !== this.data.ticketHint) this.setData({ ticketHint })
     if (today < order.useDate) return
     if (today > order.useDate) {
       clearInterval(this._timer)
@@ -144,7 +188,7 @@ Page({
       if (this._consecutiveFailures >= 3) this.setData({ error: '', requestId: '' })
       this._consecutiveFailures = 0
       this.showOrder(order, identity)
-      const changed = kind === 'ticket' ? order.status !== 'CONFIRMED' || order.useDate < booking.day()
+      const changed = kind === 'ticket' ? order.orderType !== 'TICKET' || order.status !== 'CONFIRMED' || !validDate(order.useDate) || order.useDate < booking.day()
         : kind === 'expiry' ? order.status !== 'PENDING_PAYMENT' : order.refundStatus !== 'PENDING'
       if (changed) this.startMonitoring(order)
     } catch (error) {
@@ -157,7 +201,7 @@ Page({
         this._checking = false
         if (this._checks >= monitors[kind].limit && this.data.order) {
           clearInterval(this._timer)
-          this.setData({ syncNotice: monitors[kind].message, ticketVisible: false })
+          this.setData({ syncNotice: monitors[kind].message, ticketVisible: false, ticketHint: '' })
         }
       }
     }
@@ -249,6 +293,17 @@ Page({
       }
       if (wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 200 })
     } finally { if (this._alive) this.setData({ busy: false, busyAction: '' }) }
+  },
+  rebook() {
+    if (!this._alive || !this._visible || this._navigating || this.data.busy || this.data.loading || !sameSession(this._orderSession)) return
+    const url = rebookTarget(this.data.order)
+    if (!url) return
+    this._navigating = true
+    wx.navigateTo({
+      url,
+      fail: () => { if (this._alive && this._visible) wx.showToast({ title: '暂时无法打开预订页，请稍后重试', icon: 'none' }) },
+      complete: () => { this._navigating = false }
+    })
   },
   allOrders() {
     if (this.hasOriginalList()) wx.navigateBack({ delta: 1 })

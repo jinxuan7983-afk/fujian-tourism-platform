@@ -12,7 +12,7 @@
     <button class="booking-secondary" bindtap="load">刷新订单状态</button>
   </view>
   <block wx:if="{{order}}">
-    <ticket-pass wx:if="{{order.orderType === 'TICKET' && order.status === 'CONFIRMED' && ticketVisible && !loading && !error}}" number="{{order.orderNo}}" date="{{order.useDate}}" title="{{order.resourceName}}" count="{{order.quantity}}"/>
+    <ticket-pass wx:if="{{order.orderType === 'TICKET' && order.status === 'CONFIRMED' && ticketVisible && !loading && !error}}" number="{{order.orderNo}}" date="{{order.useDate}}" reminder="{{ticketHint}}" title="{{order.resourceName}}" count="{{order.quantity}}"/>
     <view class="booking-card order-overview">
       <view id="order-status" class="flow-status flow-status-{{order.status}}">{{order.statusText}}</view>
       <view wx:if="{{syncNotice}}" class="booking-notice">{{syncNotice}}</view>
@@ -21,7 +21,10 @@
           <view wx:if="{{ticketVisible}}">使用日当天出示电子票，由管理员核对订单编号和票数后核销。</view>
           <button class="booking-secondary" bindtap="load" disabled="{{loading || busy}}">刷新门票状态</button>
         </view>
-        <view wx:elif="{{order.status === 'COMPLETED'}}" class="booking-notice">管理员已确认使用。</view>
+        <view wx:elif="{{order.status === 'COMPLETED'}}" class="ticket-used" id="ticket-redeemed">
+          <view>核销成功，{{order.quantity}} 份门票已使用</view>
+          <text wx:if="{{order.completedAt}}">核销时间 {{order.timestamps.completedAt}}</text>
+        </view>
         <view wx:elif="{{order.status === 'UNUSED'}}" class="booking-notice">使用日期已过，门票未核销。</view>
       </block>
       <view wx:if="{{order.status === 'PENDING_PAYMENT'}}" class="price-notice">
@@ -33,8 +36,12 @@
       <view class="order-date">{{order.dateText}}</view>
       <view class="flow-summary detail-pair"><text>演示总金额</text><text class="flow-amount">{{order.amountText}}</text></view>
       <view wx:if="{{order.productSnapshot.address}}" class="booking-notice">{{order.productSnapshot.address}}</view>
-      <view wx:if="{{order.orderType === 'HOTEL'}}" class="booking-notice">未入住时可在取消截止时间前取消订单。</view>
+      <view wx:if="{{order.orderType === 'HOTEL' && order.allowedActions.cancel}}" class="booking-notice">未入住时可在取消截止时间前取消订单。</view>
       <view wx:elif="{{order.orderType === 'TICKET' && order.allowedActions.cancel}}" class="booking-notice">使用日 00:00 前可取消。</view>
+      <block wx:if="{{canRebook}}">
+        <button id="order-rebook" class="booking-secondary" bindtap="rebook" disabled="{{loading || busy}}">再次预订</button>
+        <view class="progress-time rebook-hint">请重新选择日期，价格和余量以最新查询为准。</view>
+      </block>
     </view>
     <view wx:if="{{order.orderType === 'HOTEL' || order.refundStatusText}}" id="{{order.orderType === 'HOTEL' ? 'hotel-order-progress' : 'ticket-refund-progress'}}" class="booking-card">
       <view class="flow-section-title">{{order.orderType === 'HOTEL' ? '住宿进度' : '退款进度'}}</view>
@@ -84,6 +91,15 @@
         <button id="{{order.orderType === 'HOTEL' ? 'hotel-refund-submit' : 'ticket-refund-submit'}}" class="booking-primary" bindtap="requestRefund" disabled="{{busy || loading}}" loading="{{busyAction === 'request-refund'}}">{{order.refundStatus === 'REJECTED' ? '重新提交退款申请' : '提交退款申请'}}</button>
       </view>
     </view>
+    <view wx:if="{{timeline.length}}" class="booking-card">
+      <view class="flow-section-title">订单时间轴</view>
+      <view wx:if="{{order.refundAttempt > 1}}" class="progress-time">退款仅显示最近一次申请及其审核进度。</view>
+      <view class="timeline" id="order-timeline">
+        <view wx:for="{{timeline}}" wx:key="key" class="timeline-row" id="event-{{item.key}}">
+          <text>{{item.label}}</text><text class="progress-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
     <view wx:if="{{order.inventoryLines.length}}" class="booking-card">
       <view class="flow-section-title">价格明细</view>
       <view wx:for="{{order.inventoryLines}}" wx:key="date" class="inventory-line">
@@ -95,16 +111,8 @@
       <view class="flow-section-title">订单信息</view>
       <view class="order-detail-row"><text>预订联系人</text><text>{{order.contactName}} · {{order.contactPhone}}</text></view>
       <view class="order-detail-row order-code"><view><text>订单编号</text><text class="order-number">{{order.orderNo}}</text></view><button class="booking-secondary" bindtap="copyOrderNo">复制</button></view>
-      <view class="order-detail-row"><text>创建时间</text><text>{{order.timestamps.createdAt}}</text></view>
       <view class="order-detail-row"><text>取消截止</text><text>{{order.timestamps.cancelDeadline}}</text></view>
-      <view wx:if="{{order.confirmedAt && order.orderType !== 'HOTEL'}}" class="order-detail-row"><text>确认时间</text><text>{{order.timestamps.confirmedAt}}</text></view>
-      <block wx:if="{{order.cancelledAt}}">
-        <view class="order-detail-row"><text>取消时间</text><text>{{order.timestamps.cancelledAt}}</text></view>
-        <view wx:if="{{order.cancelReason}}" class="booking-notice">{{order.cancelReason}}</view>
-      </block>
-      <view wx:if="{{order.expiredAt}}" class="order-detail-row"><text>过期时间</text><text>{{order.timestamps.expiredAt}}</text></view>
-      <view wx:if="{{order.completedAt}}" class="order-detail-row"><text>{{order.orderType === 'TICKET' ? '核销时间' : '完成时间'}}</text><text>{{order.timestamps.completedAt}}</text></view>
-      <view wx:if="{{order.unusedAt}}" id="ticket-unused-time" class="order-detail-row"><text>未使用登记时间</text><text>{{order.timestamps.unusedAt}}</text></view>
+      <view wx:if="{{order.cancelledAt && order.cancelReason}}" class="booking-notice">取消原因 · {{order.cancelReason}}</view>
       <view class="booking-notice">以上时间均为北京时间。</view>
     </view>
   </block>

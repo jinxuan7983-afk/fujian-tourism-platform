@@ -211,6 +211,10 @@ public class OrderService {
         }
         out.put("contactPhoneMasked","*******"+row.get("contact_phone_last4"));out.put("allowedActions",actions(row,admin));out.put("createdAt",Api.date(row.get("created_at")));out.put("expiresAt",Api.date(row.get("expires_at")));
         if(admin)out.put("userId",row.get("user_id").toString());
+        if(detail&&!admin) {
+            if(isHotel(row))out.put("roomTypeId",row.get("room_type_id").toString());
+            else out.put("ticketProductId",row.get("ticket_product_id").toString());
+        }
         if(detail){out.put("productSnapshot",snap);out.put("contactName",row.get("contact_name"));if(!admin)out.put("contactPhone",contactPhone(row));out.put("cancelReason",row.get("cancel_reason"));for(String field:List.of("cancel_deadline","confirmed_at","cancelled_at","completed_at","expired_at"))out.put(switch(field){case "cancel_deadline"->"cancelDeadline";case "confirmed_at"->"confirmedAt";case "cancelled_at"->"cancelledAt";case "completed_at"->"completedAt";default->"expiredAt";},Api.date(row.get(field)));
             out.put("inventoryLines",db.queryForList("SELECT * FROM order_inventory WHERE order_id=? ORDER BY inventory_date",id).stream().map(line->Map.of("date",line.get("inventory_date").toString(),"quantity",line.get("quantity"),"unitPriceCents",line.get("unit_price_cents"),"subtotalCents",number(line,"quantity")*number(line,"unit_price_cents"),"state",line.get("state"))).toList());
             if(admin)out.put("events",db.queryForList("SELECT * FROM order_event WHERE order_id=? ORDER BY created_at,id",id).stream().map(e->{var v=new LinkedHashMap<String,Object>();v.put("action",e.get("action"));v.put("fromStatus",e.get("from_status"));v.put("toStatus",e.get("to_status"));v.put("actorType",e.get("actor_type"));v.put("actorId",e.get("actor_id")==null?null:e.get("actor_id").toString());v.put("reason",e.get("reason"));v.put("refundAttempt",e.get("refund_attempt"));v.put("createdAt",Api.date(e.get("created_at")));return v;}).toList());
@@ -226,6 +230,27 @@ public class OrderService {
         return list(user,page,size,type,status,orderNo,userId,start,end,requestId,refundFilter,null,"START");
     }
     public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,LocalDate start,LocalDate end,String requestId,String refundFilter,LocalDate serviceDate,String dateKind){
+        return list(user,page,size,type,status,orderNo,userId,start,end,requestId,refundFilter,serviceDate,dateKind,
+                new ListOptions("",false,false));
+    }
+
+    public record ListOptions(String keyword,boolean includeCounts,boolean overdue) {}
+
+    // 角标按本人全部订单计算，与点击后列表使用相同的状态口径。
+    private Map<String,Object> myCounts(long user) {
+        return db.queryForMap("""
+            SELECT COUNT(CASE WHEN status='PENDING_PAYMENT' THEN 1 END) pendingPayment,
+                   COUNT(CASE WHEN order_type='TICKET' AND status='CONFIRMED' THEN 1 END) pendingTicket,
+                   COUNT(CASE WHEN order_type='HOTEL' AND status='CONFIRMED' THEN 1 END) pendingHotel,
+                   COUNT(CASE WHEN payment_mode='DEMO' AND status='CANCELLED' AND confirmed_at IS NOT NULL
+                       AND (order_type='HOTEL' OR cancelled_at<cancel_deadline) AND refund_requested_at IS NOT NULL
+                       AND refund_rejected_at IS NULL AND refunded_at IS NULL THEN 1 END) pendingRefund
+            FROM booking_order WHERE user_id=?
+            """,user);
+    }
+
+    public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,
+            LocalDate start,LocalDate end,String requestId,String refundFilter,LocalDate serviceDate,String dateKind,ListOptions options){
         if(page<1||page>100000||size<1||size>50||!type.isEmpty()&&!Set.of("TICKET","HOTEL").contains(type)||!status.isEmpty()&&!ORDER_STATUSES.contains(status)||orderNo.length()>40)throw Problem.invalid("订单查询条件不正确");
         if(start!=null&&end!=null&&end.isBefore(start))throw Problem.invalid("结束日期须不早于开始日期");String where=" WHERE 1=1";var args=new ArrayList<Object>();
         if(user!=null){where+=" AND user_id=?";args.add(user);}else if(!userId.isEmpty()){where+=" AND user_id=?";args.add(CatalogService.id(userId));}
@@ -239,6 +264,26 @@ public class OrderService {
                 args.add("%"+orderNo.toLowerCase(Locale.ROOT));
             }else{where+=" AND order_no=?";args.add(orderNo);}
         }if(start!=null){where+=" AND created_at>=?";args.add(start.atStartOfDay());}if(end!=null){where+=" AND created_at<?";args.add(end.plusDays(1).atStartOfDay());}
+        if(!options.keyword().isEmpty()){
+            String keyword=options.keyword();
+            if(user==null||keyword.codePointCount(0,keyword.length())>64||keyword.codePoints().anyMatch(Character::isISOControl))
+                throw Problem.invalid("订单关键词最多64个字符，不能包含控制字符");
+            // LOCATE 对 %、_ 等输入按字面值查询。只检索订单编号与下单时的名称快照。
+            where+="""
+                 AND (LOCATE(LOWER(?),LOWER(CONVERT(order_no USING utf8mb4)))>0
+                     OR LOCATE(LOWER(?),LOWER(product_snapshot->>'$.resourceName'))>0
+                     OR LOCATE(LOWER(?),LOWER(product_snapshot->>'$.productName'))>0)
+                """;
+            args.addAll(Collections.nCopies(3,keyword));
+        }
+        if(options.overdue()){
+            if(user!=null||"TICKET".equals(type))throw Problem.invalid("逾期待处理仅适用于后台住宿订单");
+            LocalDateTime instant=clock.now();
+            LocalDate cutoff=instant.toLocalDate();
+            if(instant.toLocalTime().isBefore(LocalTime.NOON))cutoff=cutoff.minusDays(1);
+            where+=" AND order_type='HOTEL' AND status IN ('CONFIRMED','CHECKED_IN') AND check_out<=?";
+            args.add(cutoff);
+        }
         if(!Set.of("START","CHECK_OUT").contains(dateKind))throw Problem.invalid("预订日期类型无效");
         if(serviceDate!=null){
             if(dateKind.equals("CHECK_OUT")){
@@ -269,6 +314,7 @@ public class OrderService {
         for(int i=0;i<rows.size();i++)items.add(view(rows.get(i),false,user==null,snapshots.get(i),links.get(i)));
         var result=new LinkedHashMap<String,Object>(Map.of("items",items,"total",total,"page",page,"size",size));
         if(!requestId.isEmpty())result.put("clientRequestId",requestId);
+        if(user!=null&&options.includeCounts())result.put("counts",myCounts(user));
         return result;
     }
     public Map<String,Object> requestRefund(String orderNo,long user,String suppliedReason,Integer observedAttempt) {

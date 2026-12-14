@@ -251,6 +251,32 @@ class M3HotelTest {
         stock(0,2);
     }
 
+    @Test void overdueQueueIncludesBothOpenStatesAtNoonUntilManuallyHandled()throws Exception {
+        String stayed=create(),missed=create();
+        long owner=AuthService.id(user);
+        orders.act(stayed,owner,null,"DEMO_PAY",null);
+        orders.act(missed,owner,null,"DEMO_PAY",null);
+        assertEquals(Long.toString(room),orders.detail(stayed,owner).get("roomTypeId"));
+        var mine=call("GET","/me/orders?keyword=山海客栈&includeCounts=true",null,tokens.get(0),200).path("data");
+        assertEquals(2,mine.path("total").asInt());
+        assertEquals(2,mine.path("counts").path("pendingHotel").asInt());
+        doReturn(date.atTime(18,0)).when(clock).now();
+        orders.act(stayed,owner,null,"CHECK_IN",null);
+        String query="/admin/orders?overdue=true&type=HOTEL&userId="+owner;
+        doReturn(date.plusDays(3).atTime(11,59,59)).when(clock).now();
+        assertEquals(0,call("GET",query,null,adminToken,200).path("data").path("total").asInt());
+        doReturn(date.plusDays(3).atTime(12,0)).when(clock).now();
+        assertEquals(2,call("GET",query,null,adminToken,200).path("data").path("total").asInt());
+        assertEquals(1,call("GET",query+"&status=CHECKED_IN",null,adminToken,200).path("data").path("total").asInt());
+        call("GET",query,null,tokens.get(0),403);
+        call("GET","/admin/orders?overdue=true&type=TICKET",null,adminToken,400);
+        doReturn(date.plusDays(4).atTime(8,0)).when(clock).now();
+        assertEquals(2,call("GET",query,null,adminToken,200).path("data").path("total").asInt());
+        call("POST","/admin/orders/"+stayed+"/complete",Map.of("reason","登记离店"),adminToken,200);
+        call("POST","/admin/orders/"+missed+"/no-show",Map.of("reason","核对未入住"),adminToken,200);
+        assertEquals(0,call("GET",query,null,adminToken,200).path("data").path("total").asInt());
+    }
+
     @Test void afterCheckoutConfirmedHotelCanCloseAsNoShowWithoutLosingPayment()throws Exception {
         String no=create(),path="/admin/orders/"+no;
         var reason=Map.of("reason","演示未入住核验");
