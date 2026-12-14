@@ -23,9 +23,9 @@ public class OrderService {
     private static final String HOTEL_CANCEL_POLICY="演示住宿：未入住时可在入住日次日 00:00 前取消。已模拟支付的订单取消后，预订人可提交模拟退款申请。";
     private static final String TICKET_CANCEL_POLICY="演示门票：使用日 00:00 前可取消。已模拟支付的订单取消后，预订人可提交模拟退款申请。";
     private final JdbcTemplate db;private final BookingTransactions tx;private final TicketService tickets;private final CatalogService catalog;
-    private final ObjectMapper json;private final BusinessClock clock;private final PhoneCipher phones;private final Audit audit;private final MediaService media;private final boolean demo;
+    private final ObjectMapper json;private final BusinessClock clock;private final PhoneCipher phones;private final Audit audit;private final OrderCovers covers;private final boolean demo;
     private final HotelService hotels;private final OrderJournal journal;private final int holdMinutes,maxQuantity;
-    public OrderService(JdbcTemplate db,BookingTransactions tx,TicketService tickets,CatalogService catalog,ObjectMapper json,BusinessClock clock,PhoneCipher phones,Audit audit,MediaService media,OrderJournal journal,HotelService hotels,@Value("${app.demo-payment-enabled:false}") boolean demo,@Value("${app.booking-hold-minutes:15}") int holdMinutes,@Value("${app.booking-max-quantity:5}") int maxQuantity){this.db=db;this.tx=tx;this.tickets=tickets;this.catalog=catalog;this.json=json;this.clock=clock;this.phones=phones;this.audit=audit;this.media=media;this.demo=demo;this.journal=journal;this.hotels=hotels;this.holdMinutes=holdMinutes;this.maxQuantity=maxQuantity;if(holdMinutes<1||holdMinutes>60||maxQuantity<1||maxQuantity>5)throw new IllegalArgumentException("预订配置超出支持范围");}
+    public OrderService(JdbcTemplate db,BookingTransactions tx,TicketService tickets,CatalogService catalog,ObjectMapper json,BusinessClock clock,PhoneCipher phones,Audit audit,MediaService media,OrderJournal journal,HotelService hotels,@Value("${app.demo-payment-enabled:false}") boolean demo,@Value("${app.booking-hold-minutes:15}") int holdMinutes,@Value("${app.booking-max-quantity:5}") int maxQuantity){this.db=db;this.tx=tx;this.tickets=tickets;this.catalog=catalog;this.json=json;this.clock=clock;this.phones=phones;this.audit=audit;this.covers=new OrderCovers(db,json,media);this.demo=demo;this.journal=journal;this.hotels=hotels;this.holdMinutes=holdMinutes;this.maxQuantity=maxQuantity;if(holdMinutes<1||holdMinutes>60||maxQuantity<1||maxQuantity>5)throw new IllegalArgumentException("预订配置超出支持范围");}
     public record OrderCreate(
         @NotBlank @Pattern(regexp="(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}") String clientRequestId,
         @NotBlank @Pattern(regexp="TICKET|HOTEL") String orderType,
@@ -142,6 +142,20 @@ public class OrderService {
     private Problem insufficient(LocalDate date){return new Problem(409,"STOCK_INSUFFICIENT","所选日期可售门票不足",Map.of("unavailableDates",List.of(date.toString())));}
     private Map<String,Object> order(String number,Long user,boolean lock){if(number==null||!number.matches("[A-Za-z0-9-]{1,40}"))throw Problem.invalid("订单编号不正确");return one(db.queryForList("SELECT * FROM booking_order WHERE order_no=?"+(user==null?"":" AND user_id=?")+(lock?" FOR UPDATE":""),user==null?new Object[]{number}:new Object[]{number,user}));}
     public Map<String,Object> detail(String number,Long user){return tx.run(()->view(order(number,user,true),true,user==null));}
+    public Map<String,Object> adminDetail(String number,long admin,boolean revealPhone){
+        return tx.run(()->{
+            var row=order(number,null,true);
+            var result=view(row,true,true);
+            if(revealPhone){
+                result.put("contactPhone",contactPhone(row));
+                audit.write(admin,"ORDER_PHONE_VIEW","ORDER",number,null,null,"管理员主动查看联系电话");
+            }
+            return result;
+        });
+    }
+    private String contactPhone(Map<String,Object> row){
+        return phones.decrypt((byte[])row.get("contact_phone_cipher"),row.get("phone_key_version").toString(),row.get("order_no").toString(),number(row,"user_id"));
+    }
     private Map<String,Object> actions(Map<String,Object> row,boolean admin) {
         var now=clock.now();
         String state=row.get("status").toString();
@@ -166,15 +180,12 @@ public class OrderService {
         return actions;
     }
     private Map<String,Object> view(Map<String,Object> row,boolean detail,boolean admin){
-        var out=new LinkedHashMap<String,Object>();var snap=snapshot(row);long id=number(row,"id");
-        out.put("orderNo",row.get("order_no"));out.put("orderType",row.get("order_type"));out.put("resourceName",snap.get("resourceName"));out.put("productName",snap.get("productName"));out.put("coverUrl",null);
-        // 快照仍可读；下架或已更换的封面以客户端通用占位展示，不扩展公开媒体权限。
-        Object scenic=snap.get("scenicId"),asset=snap.get("coverAssetId");if(scenic!=null&&asset!=null&&db.queryForObject("SELECT COUNT(*) FROM scenic_spot WHERE id=? AND status='PUBLISHED' AND cover_asset_id=?",Integer.class,scenic,asset)>0)out.put("coverUrl",media.link(CatalogService.id(asset.toString()),"PUBLIC",0,CatalogService.id(scenic.toString())));
-        if("HOTEL".equals(row.get("order_type"))&&asset!=null){Object hotel=snap.get("hotelId"),room=snap.get("roomTypeId");String scope=Objects.toString(snap.get("coverScope"),"PUBLIC_HOTEL");boolean visible=hotel!=null&&db.queryForObject("SELECT COUNT(*) FROM hotel WHERE id=? AND status='PUBLISHED'",Integer.class,hotel)>0;
-            if(visible&&scope.equals("PUBLIC_ROOM"))visible=room!=null&&db.queryForObject("SELECT COUNT(*) FROM room_type WHERE id=? AND hotel_id=? AND status='ENABLED' AND cover_asset_id=?",Integer.class,room,hotel,asset)>0;
-            else if(visible)visible=db.queryForObject("SELECT COUNT(*) FROM hotel WHERE id=? AND (cover_asset_id=? OR JSON_CONTAINS(gallery_asset_ids,JSON_QUOTE(?)))",Integer.class,hotel,asset,asset.toString())>0;
-            if(visible)out.put("coverUrl",media.link(CatalogService.id(asset.toString()),scope,0,CatalogService.id((scope.equals("PUBLIC_ROOM")?room:hotel).toString())));
-        }
+        var snap=snapshot(row);
+        return view(row,detail,admin,snap,covers.links(List.of(snap)).get(0));
+    }
+    private Map<String,Object> view(Map<String,Object> row,boolean detail,boolean admin,Map<String,Object> snap,String cover){
+        var out=new LinkedHashMap<String,Object>();long id=number(row,"id");
+        out.put("orderNo",row.get("order_no"));out.put("orderType",row.get("order_type"));out.put("resourceName",snap.get("resourceName"));out.put("productName",snap.get("productName"));out.put("coverUrl",cover);
         out.put("quantity",row.get("quantity"));out.put("amountCents",row.get("amount_cents"));out.put("status",row.get("status"));out.put("paymentMode",row.get("payment_mode"));
         if(isHotel(row)) {
             out.put("checkIn",row.get("check_in").toString());out.put("checkOut",row.get("check_out").toString());
@@ -200,7 +211,7 @@ public class OrderService {
         }
         out.put("contactPhoneMasked","*******"+row.get("contact_phone_last4"));out.put("allowedActions",actions(row,admin));out.put("createdAt",Api.date(row.get("created_at")));out.put("expiresAt",Api.date(row.get("expires_at")));
         if(admin)out.put("userId",row.get("user_id").toString());
-        if(detail){out.put("productSnapshot",snap);out.put("contactName",row.get("contact_name"));out.put("contactPhone",phones.decrypt((byte[])row.get("contact_phone_cipher"),row.get("phone_key_version").toString(),row.get("order_no").toString(),number(row,"user_id")));out.put("cancelReason",row.get("cancel_reason"));for(String field:List.of("cancel_deadline","confirmed_at","cancelled_at","completed_at","expired_at"))out.put(switch(field){case "cancel_deadline"->"cancelDeadline";case "confirmed_at"->"confirmedAt";case "cancelled_at"->"cancelledAt";case "completed_at"->"completedAt";default->"expiredAt";},Api.date(row.get(field)));
+        if(detail){out.put("productSnapshot",snap);out.put("contactName",row.get("contact_name"));if(!admin)out.put("contactPhone",contactPhone(row));out.put("cancelReason",row.get("cancel_reason"));for(String field:List.of("cancel_deadline","confirmed_at","cancelled_at","completed_at","expired_at"))out.put(switch(field){case "cancel_deadline"->"cancelDeadline";case "confirmed_at"->"confirmedAt";case "cancelled_at"->"cancelledAt";case "completed_at"->"completedAt";default->"expiredAt";},Api.date(row.get(field)));
             out.put("inventoryLines",db.queryForList("SELECT * FROM order_inventory WHERE order_id=? ORDER BY inventory_date",id).stream().map(line->Map.of("date",line.get("inventory_date").toString(),"quantity",line.get("quantity"),"unitPriceCents",line.get("unit_price_cents"),"subtotalCents",number(line,"quantity")*number(line,"unit_price_cents"),"state",line.get("state"))).toList());
             if(admin)out.put("events",db.queryForList("SELECT * FROM order_event WHERE order_id=? ORDER BY created_at,id",id).stream().map(e->{var v=new LinkedHashMap<String,Object>();v.put("action",e.get("action"));v.put("fromStatus",e.get("from_status"));v.put("toStatus",e.get("to_status"));v.put("actorType",e.get("actor_type"));v.put("actorId",e.get("actor_id")==null?null:e.get("actor_id").toString());v.put("reason",e.get("reason"));v.put("refundAttempt",e.get("refund_attempt"));v.put("createdAt",Api.date(e.get("created_at")));return v;}).toList());
         }return out;
@@ -212,6 +223,9 @@ public class OrderService {
         return list(user,page,size,type,status,orderNo,userId,start,end,requestId,"");
     }
     public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,LocalDate start,LocalDate end,String requestId,String refundFilter){
+        return list(user,page,size,type,status,orderNo,userId,start,end,requestId,refundFilter,null,"START");
+    }
+    public Map<String,Object> list(Long user,int page,int size,String type,String status,String orderNo,String userId,LocalDate start,LocalDate end,String requestId,String refundFilter,LocalDate serviceDate,String dateKind){
         if(page<1||page>100000||size<1||size>50||!type.isEmpty()&&!Set.of("TICKET","HOTEL").contains(type)||!status.isEmpty()&&!ORDER_STATUSES.contains(status)||orderNo.length()>40)throw Problem.invalid("订单查询条件不正确");
         if(start!=null&&end!=null&&end.isBefore(start))throw Problem.invalid("结束日期须不早于开始日期");String where=" WHERE 1=1";var args=new ArrayList<Object>();
         if(user!=null){where+=" AND user_id=?";args.add(user);}else if(!userId.isEmpty()){where+=" AND user_id=?";args.add(CatalogService.id(userId));}
@@ -219,7 +233,22 @@ public class OrderService {
             if(user==null || !requestId.matches("(?i)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"))throw Problem.invalid("预订请求号格式无效");
             where+=" AND client_request_id=?";args.add(requestId.toLowerCase(Locale.ROOT));
         }
-        if(!type.isEmpty()){where+=" AND order_type=?";args.add(type);}if(!status.isEmpty()){where+=" AND status=?";args.add(status);}if(!orderNo.isEmpty()){where+=" AND order_no=?";args.add(orderNo);}if(start!=null){where+=" AND created_at>=?";args.add(start.atStartOfDay());}if(end!=null){where+=" AND created_at<?";args.add(end.plusDays(1).atStartOfDay());}
+        if(!type.isEmpty()){where+=" AND order_type=?";args.add(type);}if(!status.isEmpty()){where+=" AND status=?";args.add(status);}if(!orderNo.isEmpty()){
+            if(user==null && orderNo.matches("[a-fA-F0-9]{10}")){
+                where+=" AND order_type='TICKET' AND order_no LIKE ?";
+                args.add("%"+orderNo.toLowerCase(Locale.ROOT));
+            }else{where+=" AND order_no=?";args.add(orderNo);}
+        }if(start!=null){where+=" AND created_at>=?";args.add(start.atStartOfDay());}if(end!=null){where+=" AND created_at<?";args.add(end.plusDays(1).atStartOfDay());}
+        if(!Set.of("START","CHECK_OUT").contains(dateKind))throw Problem.invalid("预订日期类型无效");
+        if(serviceDate!=null){
+            if(dateKind.equals("CHECK_OUT")){
+                where+=" AND order_type='HOTEL' AND check_out=?";
+                args.add(serviceDate);
+            }else{
+                where+=" AND ((order_type='TICKET' AND use_date=?) OR (order_type='HOTEL' AND check_in=?))";
+                args.add(serviceDate);args.add(serviceDate);
+            }
+        }
         if(!refundFilter.isEmpty()) {
             where+=" AND payment_mode='DEMO' AND status='CANCELLED' AND confirmed_at IS NOT NULL AND cancelled_at IS NOT NULL"
                 +" AND (order_type='HOTEL' OR cancelled_at<cancel_deadline)";
@@ -231,7 +260,14 @@ public class OrderService {
                 default->throw Problem.invalid("退款状态不正确");
             };
         }
-        long total=db.queryForObject("SELECT COUNT(*) FROM booking_order"+where,Long.class,args.toArray());args.add(size);args.add((page-1)*size);var result=new LinkedHashMap<String,Object>(Map.of("items",db.queryForList("SELECT * FROM booking_order"+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",args.toArray()).stream().map(row->view(row,false,user==null)).toList(),"total",total,"page",page,"size",size));
+        long total=db.queryForObject("SELECT COUNT(*) FROM booking_order"+where,Long.class,args.toArray());
+        args.add(size);args.add((page-1)*size);
+        var rows=db.queryForList("SELECT * FROM booking_order"+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",args.toArray());
+        var snapshots=rows.stream().map(this::snapshot).toList();
+        var links=covers.links(snapshots);
+        var items=new ArrayList<Map<String,Object>>();
+        for(int i=0;i<rows.size();i++)items.add(view(rows.get(i),false,user==null,snapshots.get(i),links.get(i)));
+        var result=new LinkedHashMap<String,Object>(Map.of("items",items,"total",total,"page",page,"size",size));
         if(!requestId.isEmpty())result.put("clientRequestId",requestId);
         return result;
     }

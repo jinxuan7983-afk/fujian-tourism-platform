@@ -15,9 +15,9 @@ import jakarta.validation.constraints.*;
 
 @Service
 public class CatalogService {
-    private final JdbcTemplate db; private final SpotMapper mapper; private final MediaService media;
+    private final JdbcTemplate db; private final SpotMapper mapper; private final SpotOfferService offers; private final MediaService media;
     private final ObjectMapper json; private final Audit audit;
-    public CatalogService(JdbcTemplate db,SpotMapper mapper,MediaService media,ObjectMapper json,Audit audit) { this.db=db;this.mapper=mapper;this.media=media;this.json=json;this.audit=audit; }
+    public CatalogService(JdbcTemplate db,SpotMapper mapper,MediaService media,ObjectMapper json,Audit audit,SpotOfferService offers) { this.offers=offers;this.db=db;this.mapper=mapper;this.media=media;this.json=json;this.audit=audit; }
     public record SpotWrite(@NotBlank String categoryId,@NotBlank @Size(max=100) String name,
         @NotBlank @Size(max=32) String city,@NotBlank @Size(max=255) String address,
         @NotNull @DecimalMin("-90") @DecimalMax("90") BigDecimal latitude,
@@ -58,9 +58,11 @@ public class CatalogService {
         String order=admin?"s.updated_at DESC,s.id DESC":sort.equals("NAME")?"s.name ASC,s.id ASC":"COALESCE(v.views,0) DESC,s.id ASC";
         var queryArgs=new ArrayList<>(args);queryArgs.add(size);queryArgs.add((page-1)*size);
         String join=(!admin && sort.equals("HOT"))?" LEFT JOIN (SELECT target_id,COUNT(*) views FROM user_behavior WHERE target_type='SPOT' AND dedupe_key IS NOT NULL AND created_at>=DATE_SUB(NOW(),INTERVAL 30 DAY) GROUP BY target_id) v ON v.target_id=s.id":"";
-        var rows=db.queryForList("SELECT s.* FROM scenic_spot s"+join+where+" ORDER BY "+order+" LIMIT ? OFFSET ?",queryArgs.toArray());
+        var rows=db.queryForList("SELECT s.*, c.name AS category_label FROM scenic_spot s LEFT JOIN scenic_category c ON c.id=s.category_id"+join+where+" ORDER BY "+order+" LIMIT ? OFFSET ?",queryArgs.toArray());
         var result=new LinkedHashMap<String,Object>();
-        result.put("items",rows.stream().map(row->view(row,viewer,false)).toList());
+        var items=rows.stream().map(row->view(row,viewer,false)).toList();
+        if(!admin)offers.populate(items);
+        result.put("items",items);
         result.put("total",total);result.put("page",page);result.put("size",size);
         if(creationKey!=null)result.put("creationKey",creationKey);
         return result;
@@ -69,7 +71,12 @@ public class CatalogService {
         // BaseMapper读取实体，列表和跨表更新使用同一数据源下的参数化SQL。
         Spot spot=mapper.selectOneById(id(spotId));
         if(spot==null || (viewer==null && !"PUBLISHED".equals(spot.status)))throw Problem.missing();
-        return view(row(spot.id,false),viewer,true);
+        var result=view(row(spot.id,false),viewer,true);
+        if(viewer==null){
+            offers.populate(List.of(result));
+            result.put("hasAudio",db.queryForObject("SELECT EXISTS(SELECT 1 FROM scenic_audio WHERE scenic_id=? AND status='ENABLED')",Boolean.class,spot.id));
+        }
+        return result;
     }
     private Map<String,Object> row(long id,boolean lock) {
         var rows=db.queryForList("SELECT * FROM scenic_spot WHERE id=?"+(lock?" FOR UPDATE":""),id);
@@ -81,7 +88,7 @@ public class CatalogService {
         var out=new LinkedHashMap<String,Object>();
         for(String key:List.of("name","city","address","latitude","longitude","summary","description"))out.put(key,r.get(key));
         out.put("id",spotId);out.put("categoryId",r.get("category_id").toString());
-        out.put("categoryName",db.queryForObject("SELECT name FROM scenic_category WHERE id=?",String.class,r.get("category_id")));
+        out.put("categoryName",r.containsKey("category_label")?r.get("category_label"):db.queryForObject("SELECT name FROM scenic_category WHERE id=?",String.class,r.get("category_id")));
         out.put("coverUrl",media.link(cover,admin?"PRIVATE":"PUBLIC",admin?viewer:0,admin?0:id(spotId)));
         out.put("startingPriceCents",null);out.put("favorite",false);out.put("version",r.get("version"));
         out.put("openHours",r.get("open_hours"));out.put("foodIntro",r.get("food_intro"));

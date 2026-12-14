@@ -61,12 +61,9 @@ try {
             if ($LASTEXITCODE -ne 0) { throw '前端依赖安装失败，请查看.local/logs/npm-install.log。' }
         } finally { Pop-Location }
     }
-    $needsBuild=$Rebuild -or !(Test-Path -LiteralPath $jarPath)
-    if (!$needsBuild) {
-        $jarTime=(Get-Item -LiteralPath $jarPath).LastWriteTimeUtc
-        $sources=@(Get-ChildItem -LiteralPath (Join-Path $backendRoot 'src') -Recurse -File) + @(Get-Item -LiteralPath (Join-Path $backendRoot 'pom.xml'))
-        if (@($sources | Where-Object LastWriteTimeUtc -GT $jarTime).Count) { Write-Host '检测到源码更新，日常启动使用已有运行包；需要构建新代码时，停止项目后使用-Rebuild。' }
-    }
+    . (Join-Path $PSScriptRoot 'Backend-Build.ps1')
+    $sourceDigest=Get-BackendSourceDigest $backendRoot
+    $needsBuild=$Rebuild -or !(Test-BackendBuild $jarPath $sourceDigest)
     if ($needsBuild -and !(Test-ProjectProcess $script:projectState.backend)) {
         if (!$Maven) {
             $mavenCommand=Get-Command mvn.cmd -ErrorAction SilentlyContinue
@@ -76,10 +73,12 @@ try {
         Write-Host '正在构建后端，首次下载依赖可能需要几分钟……'
         Push-Location $backendRoot
         try {
-            & $Maven -B verify *> (Join-Path $logRoot 'backend-build.log')
+            & $Maven -B clean verify *> (Join-Path $logRoot 'backend-build.log')
             if ($LASTEXITCODE -ne 0) { throw '后端构建失败，请查看.local/logs/backend-build.log。' }
+            if ($sourceDigest -ne (Get-BackendSourceDigest $backendRoot)) { throw '构建过程中源码有变更，请重新启动项目。' }
+            "$sourceDigest|$((Get-FileHash -LiteralPath $jarPath).Hash)" | Set-Content -LiteralPath "$jarPath.sha256" -Encoding ascii
         } finally { Pop-Location }
-    } elseif ($needsBuild) { Write-Host '提示：源码已更新，当前复用运行中的后端；停止后再次启动将自动重建。' }
+    } elseif ($needsBuild) { Write-Warning '当前后端正在运行，源码或运行包尚未验证一致。停止项目后再次启动将自动重建。' }
 
     Write-Host '[2/4] 启动独立项目数据库……'
     $dbPort=if (Test-Path -LiteralPath $runtimeFile) { [int](Get-Content -LiteralPath $runtimeFile -Raw | ConvertFrom-Json).dbPort } else { 3307 }

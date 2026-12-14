@@ -61,6 +61,27 @@ class M2BookingTest {
     void code(String code,Runnable action){var error=assertThrows(Problem.class,action::run);assertEquals(code,error.code);}
     JsonNode call(String method,String path,Object body,String token,int expected)throws Exception{var request=org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request(org.springframework.http.HttpMethod.valueOf(method),path);if(token!=null)request.header("Authorization","Bearer "+token);if(body!=null)request.contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body));var response=mvc.perform(request).andReturn().getResponse();assertEquals(expected,response.getStatus(),response.getContentAsString(StandardCharsets.UTF_8));return json.readTree(response.getContentAsByteArray());}
 
+    @Autowired cn.fujian.tourism.catalog.CatalogService catalog;
+    @Autowired cn.fujian.tourism.stats.StatsService stats;
+    @Test void publicOfferExcludesTodayClosedAndSoldOutAndAdminSearchUsesServiceDay(){
+        String id=Long.toString(scenic);
+        assertEquals(1200L,catalog.detail(id,null).get("startingPriceCents"));
+        assertEquals(date.toString(),catalog.detail(id,null).get("nextBookableDate"));
+        String no=create();
+        String code=no.substring(no.length()-10).toUpperCase(java.util.Locale.ROOT);
+        var hit=orders.list(null,1,10,"","",code,"",null,null,"","",date,"START");
+        assertEquals(1L,hit.get("total"));
+        assertEquals(0L,orders.list(null,1,10,"","",no,"",null,null,"","",date.plusDays(1),"START").get("total"));
+        db.update("UPDATE ticket_inventory SET total_count=held_count WHERE ticket_product_id=?",product);
+        assertEquals("SOLD_OUT",catalog.detail(id,null).get("ticketAvailability"));
+        db.update("UPDATE ticket_inventory SET sale_status='CLOSED' WHERE ticket_product_id=?",product);
+        var closed=catalog.detail(id,null);
+        assertEquals("UNAVAILABLE",closed.get("ticketAvailability"));
+        assertNull(closed.get("startingPriceCents"));
+        var report=stats.overview(date.toString(),date.toString());
+        assertTrue(report.containsKey("refundedAmountCents"));
+        assertTrue(report.get("inventoryAlerts").toString().contains(prefix));
+    }
     @Test void transactionUsesReadCommittedAndRollsBackRealJdbc(){transactions.run(()->{assertEquals(0,count("SELECT @@autocommit"));assertEquals("READ-COMMITTED",db.queryForObject("SELECT @@transaction_isolation",String.class));return null;});assertEquals("REPEATABLE-READ",db.queryForObject("SELECT @@transaction_isolation",String.class));assertThrows(IllegalStateException.class,()->transactions.run(()->{db.update("UPDATE ticket_inventory SET held_count=3 WHERE ticket_product_id=?",product);throw new IllegalStateException("rollback");}));stock(0,0);}
     @Test void calendarBatchConflictsAndStockFloorRollbackEverything(){
         String paid=create();orders.act(paid,AuthService.id(user),null,"DEMO_PAY",null);create();var current=db.queryForMap("SELECT * FROM ticket_inventory WHERE ticket_product_id=?",product);int version=((Number)current.get("version")).intValue();
@@ -197,7 +218,12 @@ class M2BookingTest {
         var in=input();call("POST","/api/v1/orders",in,null,401);call("POST","/api/v1/orders",in,adminToken,403);var forged=json.convertValue(in,new com.fasterxml.jackson.core.type.TypeReference<LinkedHashMap<String,Object>>(){});forged.put("userId","1");call("POST","/api/v1/orders",forged,tokens.get(0),400);forged.remove("userId");forged.put("quantity",0);call("POST","/api/v1/orders",forged,tokens.get(0),400);
         var created=call("POST","/api/v1/orders",in,tokens.get(0),201).path("data");String no=created.path("orderNo").asText();assertEquals(no,call("POST","/api/v1/orders",in,tokens.get(0),200).path("data").path("orderNo").asText());addUser();var denial=call("GET","/api/v1/me/orders/"+no,null,tokens.get(1),404);assertTrue(denial.path("errorDetails").isNull());call("POST","/api/v1/me/orders/"+no+"/demo-pay",null,tokens.get(1),404);
         var list=call("GET","/api/v1/me/orders?size=1",null,tokens.get(0),200).path("data");assertEquals(1,list.path("items").size());assertFalse(list.toString().contains("13800001234"));assertFalse(list.toString().contains("contact_phone_cipher"));assertEquals("*******1234",list.path("items").get(0).path("contactPhoneMasked").asText());
-        var detail=call("GET","/api/v1/admin/orders/"+no,null,adminToken,200).path("data");assertEquals("13800001234",detail.path("contactPhone").asText());assertEquals("CREATE",detail.path("events").get(0).path("action").asText());call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of(),adminToken,400);call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of("reason","演示取消"),adminToken,200);stock(0,0);
+        var detail=call("GET","/api/v1/admin/orders/"+no,null,adminToken,200).path("data");assertFalse(detail.has("contactPhone"));
+        assertEquals("*******1234",detail.path("contactPhoneMasked").asText());
+        var revealed=call("GET","/api/v1/admin/orders/"+no+"?revealPhone=true",null,adminToken,200).path("data");
+        assertEquals("13800001234",revealed.path("contactPhone").asText());
+        assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE action='ORDER_PHONE_VIEW' AND target_id=?",no));
+        assertEquals("CREATE",detail.path("events").get(0).path("action").asText());call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of(),adminToken,400);call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of("reason","演示取消"),adminToken,200);stock(0,0);
     }
     @Test void lostResponseLookupIsScopedToOwnerAndAdvertisesCurrentWindow()throws Exception {
         var in=input();var first=orders.create(in,user);addUser();

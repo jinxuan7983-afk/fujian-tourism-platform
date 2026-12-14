@@ -1,6 +1,7 @@
 package cn.fujian.tourism.recommendation;
 
 import cn.fujian.tourism.common.*;
+import cn.fujian.tourism.catalog.SpotOfferService;
 import cn.fujian.tourism.media.MediaService;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -14,7 +15,8 @@ public class RecommendationService {
     private final JdbcTemplate db;
     private final BusinessClock clock;
     private final MediaService media;
-    public RecommendationService(JdbcTemplate db,BusinessClock clock,MediaService media){this.db=db;this.clock=clock;this.media=media;}
+    private final SpotOfferService offers;
+    public RecommendationService(JdbcTemplate db,BusinessClock clock,MediaService media,SpotOfferService offers){this.offers=offers;this.db=db;this.clock=clock;this.media=media;}
     public static double heat(long views,long favorites){return Math.log1p(views)+2*Math.log1p(favorites);}
 
     @Transactional(readOnly=true,isolation=Isolation.REPEATABLE_READ)
@@ -54,7 +56,11 @@ public class RecommendationService {
             ranked.add(Map.of("spot",spot,"reasonCode",reason,"reasonText",switch(reason){case "FAVORITE_RELATED"->"与你收藏的风景有相同特色";case "TAG_PREFERENCE"->"根据你近期浏览的景点特色推荐";case "HOT"->"近期受到旅人关注";default->"为你发现福建景点";},"score",Math.min(1d,Math.max(0d,score))));
         }
         ranked.sort(Comparator.<Map<String,Object>>comparingDouble(r->((Number)r.get("score")).doubleValue()).reversed().thenComparingLong(r->Long.parseLong(((Map<?,?>)r.get("spot")).get("id").toString())));
-        return ranked.stream().limit(limit).toList();
+        var selected=ranked.stream().limit(limit).toList();
+        @SuppressWarnings("unchecked")
+        var spots=selected.stream().map(item->(Map<String,Object>)item.get("spot")).toList();
+        offers.populate(spots);
+        return selected;
     }
     private static long number(Map<String,Object> row,String key){return ((Number)row.get(key)).longValue();}
     private static void addWeight(Map<Long,Double> preference,Set<Long> reasons,List<Long> tags,double weight){

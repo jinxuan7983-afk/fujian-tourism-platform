@@ -2,7 +2,7 @@ const api = require('../../utils/api')
 const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const booking = require('../../utils/booking')
-const emptyOrder = { order: null, remaining: '', payEnabled: false, refundReason: '', refundReasonError: '' }
+const emptyOrder = { order: null, remaining: '', syncNotice: '', payEnabled: false, refundReason: '', refundReasonError: '' }
 
 function sameSession(expected, current = session.get()) {
   return Boolean(expected && current && expected.profile.id === current.profile.id && expected.token === current.token)
@@ -64,9 +64,7 @@ Page({
       if (data?.orderNo !== number) throw new Error('订单详情与请求不一致')
       const order = booking.order(data)
       this.showOrder(order, identity)
-      this._refreshedExpiry = false
-      this.tick()
-      this._timer = setInterval(() => this.tick(), 1000)
+      this.startMonitoring(order)
       return order
     } catch (error) {
       if (isCurrent() && sameSession(identity)) this.setData({ order: null, error: error.message, requestId: error.requestId || '' })
@@ -81,29 +79,61 @@ Page({
       }
     }
   },
+  startMonitoring(order) {
+    clearInterval(this._timer)
+    this._nextCheck = 0
+    this._checking = false
+    this._checks = 0
+    this.setData({ remaining: '', syncNotice: '', payEnabled: false })
+    if (order.status === 'PENDING_PAYMENT') {
+      this._timer = setInterval(() => this.tick(), 1000)
+      this.tick()
+    } else if (order.refundStatus === 'PENDING') {
+      this._timer = setInterval(() => this.refreshStatus('refund'), 10000)
+    }
+  },
   tick() {
     const order = this.data.order; if (!order) return
     const seconds = Math.max(0, Math.ceil((Date.parse(order.expiresAt) - api.serverNow()) / 1000))
-    const pending = order.status === 'PENDING_PAYMENT'
-    this.setData({ remaining: pending ? `${Math.floor(seconds / 60)}分${seconds % 60}秒` : '', payEnabled: Boolean(order.allowedActions.demoPay && seconds > 0) })
-    if (pending && seconds <= 0 && !this._refreshedExpiry) { this._refreshedExpiry = true; this.refreshExpired() }
+    if (order.status !== 'PENDING_PAYMENT') return
+    if (seconds > 0) {
+      this.setData({ remaining: `${Math.floor(seconds / 60)}分${seconds % 60}秒`, payEnabled: !!order.allowedActions.demoPay })
+      return
+    }
+    if (!this.data.syncNotice) this.setData({ remaining: '', payEnabled: false, syncNotice: '支付时间已到，正在核对订单状态…' })
+    if (api.serverNow() >= this._nextCheck) return this.refreshStatus('expiry')
   },
-  async refreshExpired() {
+  async refreshStatus(kind) {
+    if (this._checking || this.data.busy || !this._visible || !this._alive) return
     const current = this._sequence, identity = session.get(), number = this._number
     if (!identity) { this.showSignedOut(); return }
-    if (!sameSession(this._orderSession, identity)) return
+    if (!sameSession(this._orderSession, identity)) { this.showSignedOut(); return }
+    this._checking = true
+    this._checks++
+    this._nextCheck = api.serverNow() + 5000
     const isCurrent = () => this._alive && this._visible && current === this._sequence && number === this._number
     try {
       const data = await api.request('/me/orders/' + number)
       if (!isCurrent() || !sameSession(identity)) return
       if (data?.orderNo !== number) throw new Error('订单详情与请求不一致')
-      this.showOrder(booking.order(data), identity)
-      this.setData({ payEnabled: false })
+      const order = booking.order(data)
+      this.showOrder(order, identity)
+      if (kind === 'expiry' ? order.status !== 'PENDING_PAYMENT' : order.refundStatus !== 'PENDING') {
+        this.startMonitoring(order)
+      }
     } catch (error) {
       if (!isCurrent()) return
       const viewer = session.get()
       if (!viewer) this.showSignedOut()
-      else if (sameSession(identity, viewer)) this.setData({ error: error.message, requestId: error.requestId || '' })
+      else if (sameSession(identity, viewer) && this._checks >= 3) this.setData({ error: error.message, requestId: error.requestId || '' })
+    } finally {
+      if (isCurrent()) {
+        this._checking = false
+        if (this._checks >= (kind === 'expiry' ? 16 : 12)) {
+          clearInterval(this._timer)
+          this.setData({ syncNotice: kind === 'expiry' ? '支付时间已到，请下拉刷新核对最新状态。' : '申请仍在审核，可下拉刷新进度。' })
+        }
+      }
     }
   },
   async pay() {
@@ -111,7 +141,7 @@ Page({
     await this.confirmAndAct('demo-pay', booking.actionPrompt(this.data.order, 'demo-pay'), null)
   },
   async cancel() {
-    if (this.data.loading || this.data.busy || this._confirming || !this.data.order?.allowedActions.cancel) return
+    if (this.data.loading || this.data.busy || this._confirming || this.data.syncNotice || !this.data.order?.allowedActions.cancel) return
     await this.confirmAndAct('cancel', booking.actionPrompt(this.data.order, 'cancel'), { reason: '用户取消' })
   },
   async checkIn() {
@@ -172,7 +202,7 @@ Page({
       if (!latest && response?.orderNo === number) {
         shown = booking.order(response)
         this.showOrder(shown, identity)
-        this.tick()
+        this.startMonitoring(shown)
       }
       let applied
       switch (action) {

@@ -36,7 +36,18 @@ function request(path, options = {}) {
       success(res) {
         try { resolve(localImages.prepare(result(res, token), apiBase, /^\/(articles|activities)\/[1-9]\d*(\?|$)/.test(path), deploymentMode)) } catch (error) { reject(error) }
       },
-      fail() { reject(new Error(lan ? '连接局域网服务失败。请确认同一 Wi-Fi，并保持电脑上的局域网调试运行。' : '网络连接失败，请检查网络或稍后重试')) }
+      fail(cause) {
+        if (!lan) {
+          const local = /^http:\/\/127\.0\.0\.1:/.test(apiBase)
+          const hint = local ? '请确认电脑后端已启动。安卓手机需通过 USB 连接，并运行“启动真机调试”。' : '请检查网络或稍后重试。'
+          reject(new Error('网络连接失败。' + hint))
+          return
+        }
+        const address = apiBase.split('/')[2]
+        const detail = String(cause?.errMsg || '请求失败').split(/[?#]/)[0].slice(0, 100)
+        const code = Number.isInteger(cause?.errno) ? ' [' + cause.errno + ']' : ''
+        reject(new Error(`无法连接 ${address}。请确认电脑与手机处于同一网络，局域网或热点调试服务仍在运行。微信提示：${detail}${code}`))
+      }
     })
   })
 }
@@ -66,6 +77,12 @@ function upload(filePath, purpose) {
   }))
 }
 function media(url) { return url && url.startsWith('/') ? getApp().globalData.apiBase.replace(/\/api\/v1$/, '') + url : url }
-function spot(item) { return Object.assign({}, item, { coverUrl: media(item.coverUrl), galleryUrls: (item.galleryUrls || []).map(media) }) }
+function spot(item) {
+  const price = item.startingPriceCents
+  const ticketLabel = item.ticketAvailability === 'AVAILABLE' && Number.isSafeInteger(price)
+    ? (price === 0 ? '免费可订' : '¥' + (price / 100).toFixed(2).replace(/\.00$/, '') + ' 起')
+    : ({ SOLD_OUT: '已售罄', UNAVAILABLE: '暂未开放' })[item.ticketAvailability] || ''
+  return { ...item, ticketLabel, coverUrl: media(item.coverUrl), galleryUrls: (item.galleryUrls || []).map(media) }
+}
 function hotel(item) { return Object.assign({}, item, { coverUrl: media(item.coverUrl), galleryUrls: (item.galleryUrls || []).map(media), roomTypes: (item.roomTypes || []).map(room => Object.assign({}, room, { coverUrl: media(room.coverUrl) })) }) }
 module.exports = { request, media, spot, hotel, login, upload, serverNow }

@@ -46,7 +46,7 @@ def run():
               and not {'contactPhone','productSnapshot','contact_phone_cipher','openid'} & set(r) for r in listing['items']))
         check('前序M2门票仍可公开读取', len(api('GET', '/spots/' + old['spotId'] + '/tickets')) == 2)
         old_no = sql("SELECT order_no FROM booking_order WHERE contact_name='M2桌面验收' ORDER BY id DESC LIMIT 1;")
-        prior = api('GET', '/admin/orders/' + old_no, token=admin)
+        prior = api('GET', '/admin/orders/' + old_no + '?revealPhone=true', token=admin)
         check('旧M2订单金额和独立加密密钥未丢失', prior['amountCents'] == 2600 and prior['status']=='CANCELLED' and prior['contactPhone']=='13800001234')
         invariants = {
           'ticketCountersEqualLines': "SELECT COUNT(*) FROM ticket_inventory s WHERE s.held_count<>(SELECT COALESCE(SUM(i.quantity),0) FROM order_inventory i WHERE i.ticket_inventory_id=s.id AND i.state='HELD') OR s.sold_count<>(SELECT COALESCE(SUM(i.quantity),0) FROM order_inventory i WHERE i.ticket_inventory_id=s.id AND i.state='SOLD')",

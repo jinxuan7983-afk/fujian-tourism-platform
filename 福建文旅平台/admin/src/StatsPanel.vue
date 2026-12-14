@@ -4,6 +4,7 @@ import { request } from './api'
 import { toQuery } from './api/query'
 import { today, addDays, rangeError, money, errorText } from './analytics'
 import DailyStats from './DailyStats.vue'
+import InventoryAlerts from './InventoryAlerts.vue'
 import HotSpots from './HotSpots.vue'
 const dates = reactive({ startDate: addDays(today(), -6), endDate: today() })
 const overview = shallowRef(null), orders = shallowRef([]), users = shallowRef([]), hot = shallowRef([])
@@ -16,6 +17,8 @@ const cards = computed(() => overview.value ? [
   { label: '区间创建订单', value: overview.value.createdOrderCount, note: '按订单创建日' },
   { label: '曾确认订单', value: overview.value.confirmedOrderCount, note: '后来取消仍计入' },
   { label: '曾确认演示金额', value: money(overview.value.confirmedAmountCents), note: '按首次确认日，包含后来取消' },
+  { label: '已模拟退款', value: money(overview.value.refundedAmountCents), note: `按退款完成日，共 ${overview.value.refundedCount} 笔` },
+  { label: '当前待审核退款', value: money(overview.value.pendingRefundAmountCents), note: `全部日期，共 ${overview.value.pendingRefundCount} 笔` },
   { label: '当前有效演示金额', value: money(overview.value.currentValidAmountCents), note: '同一确认区间，含已确认、已入住、已完成、未入住结束及未使用' }
 ] : [])
 async function load() {
@@ -38,7 +41,7 @@ onMounted(load)
     <div class="panel-heading"><div><h2>数据看板 <span class="demo-label">演示预订</span></h2><span>金额不代表真实收款；统计范围包含停用用户与已取消订单的历史记录</span></div></div>
     <form class="stats-filters" @submit.prevent="load"><label>开始日期<input v-model="dates.startDate" type="date" aria-label="统计开始日期"></label><label>结束日期<input v-model="dates.endDate" type="date" aria-label="统计结束日期"></label><el-button native-type="submit" type="primary" :loading="loading">查询统计</el-button></form>
     <el-alert v-if="error" :title="error" type="error" :closable="false" show-icon class="analytics-error" />
-    <template v-if="overview"><p class="applied-range">{{ applied.startDate }} 至 {{ applied.endDate }} · 北京时间 · DEMO</p><div class="stat-cards"><article v-for="card in cards" :key="card.label"><span>{{ card.label }}</span><strong>{{ card.value }}</strong><small>{{ card.note }}</small></article></div><div class="stats-sections"><DailyStats :orders="orders" :users="users" /><HotSpots :rows="hot" /></div></template>
+    <template v-if="overview"><p class="applied-range">{{ applied.startDate }} 至 {{ applied.endDate }} · 北京时间 · DEMO</p><div class="stat-cards"><article v-for="card in cards" :key="card.label"><span>{{ card.label }}</span><strong>{{ card.value }}</strong><small>{{ card.note }}</small></article></div><InventoryAlerts v-if="overview.inventoryAlerts?.length" :rows="overview.inventoryAlerts" @refresh="load"/><div class="stats-sections"><DailyStats :orders="orders" :users="users" /><HotSpots :rows="hot" /></div></template>
   </section>
 </template>
 

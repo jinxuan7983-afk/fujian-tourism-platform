@@ -176,7 +176,7 @@ def run():
           and sql("SELECT COUNT(*) FROM order_inventory WHERE state='RELEASED';") == '2'
           and sql("SELECT COUNT(*) FROM order_event WHERE action='EXPIRE' AND actor_type='SYSTEM' AND request_id LIKE 'expiry-%';") == '2'
           and sql('SELECT COUNT(*) FROM order_event;') == '4')
-    final = api('GET', '/admin/orders/' + numbers[0], token=admin)
+    final = api('GET', '/admin/orders/' + numbers[0] + '?revealPhone=true', token=admin)
     check('重启后原订单快照金额及联系人仍可授权读取', final['status'] == 'EXPIRED' and final['amountCents'] == 1234
           and final['contactPhone'] == '13800001234' and [e['action'] for e in final['events']] == ['CREATE', 'EXPIRE'])
     REPORT['complete'] = True

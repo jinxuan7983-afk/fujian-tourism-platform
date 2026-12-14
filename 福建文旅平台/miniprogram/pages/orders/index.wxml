@@ -12,9 +12,14 @@
         <button data-type="TICKET" bindtap="typeChanged" class="{{type === 'TICKET' ? 'active' : ''}}" disabled="{{!!actingOrderNo}}">门票</button>
         <button data-type="HOTEL" bindtap="typeChanged" class="{{type === 'HOTEL' ? 'active' : ''}}" disabled="{{!!actingOrderNo}}">住宿</button>
       </view>
+      <view class="order-selectors">
       <picker range="{{statusOptions}}" value="{{statusIndex}}" bindchange="filter" disabled="{{!!actingOrderNo}}">
         <view class="picker-value order-status-value"><text>{{statusOptions[statusIndex]}}</text><text>⌄</text></view>
       </picker>
+      <picker range="{{refundOptions}}" value="{{refundIndex}}" bindchange="refundChanged" disabled="{{!!actingOrderNo}}">
+        <view class="picker-value order-status-value"><text>{{refundOptions[refundIndex]}}</text><text>⌄</text></view>
+      </picker>
+      </view>
     </view>
     <view wx:if="{{error}}" class="booking-error">
       <text>{{error}}</text>
@@ -39,7 +44,7 @@
     </view>
     <view wx:if="{{loading}}" class="state-box">正在加载订单…</view>
     <view wx:elif="{{!items.length && !error}}" class="booking-card flow-state">
-      <block wx:if="{{type || status}}">
+      <block wx:if="{{type || status || refundStatus}}">
         <view class="flow-section-title">当前筛选下没有订单</view>
         <button class="booking-secondary" bindtap="clearFilters">清除筛选</button>
       </block>

@@ -191,3 +191,36 @@ for (const kind of ['tickets', 'room-types']) {
     assert.equal(calendar.canEdit.value, false)
   })
 }
+
+for (const kind of ['tickets', 'room-types']) {
+  test(kind + ' 补缺只写入未配置日期，不覆盖已售、关售日期和版本', async t => {
+    const scope = effectScope()
+    t.after(() => scope.stop())
+    const calls = []
+    const request = async (url, options) => {
+      if (options) { calls.push(options.body.days); return }
+      const start = new URL(url, 'http://localhost').searchParams.get('startDate')
+      return [
+        { date: start, saleStatus: 'CLOSED', priceCents: 9999, totalCount: 10, version: 5 },
+        { date: addDays(start, 1), saleStatus: 'OPEN', priceCents: 1600, totalCount: 5, soldCount: 5, version: 6 },
+        { date: addDays(start, 2), saleStatus: 'UNCONFIGURED', priceCents: null, totalCount: 0, version: null }
+      ]
+    }
+    const cal = scope.run(() => useInventoryCalendar({ kind, product: { id: '2' } }, request))
+    await cal.nextMonth()
+    assert.equal(cal.range.endDate, addDays(cal.range.startDate, 29))
+    assert.equal(cal.range.startDate, kind === 'tickets' ? addDays(cal.today, 1) : cal.today)
+    assert.equal(cal.canSaveMissing.value, false)
+    await cal.save(true)
+    assert.deepEqual(calls, [])
+    cal.fillMissing()
+    assert.equal(cal.canSaveMissing.value, true)
+    await cal.load()
+    assert.equal(cal.canSaveMissing.value, false)
+    cal.fillMissing()
+    assert.equal(cal.days.value[0].saleStatus, 'CLOSED')
+    assert.equal(cal.days.value[1].priceCents, 1600)
+    await cal.save(true)
+    assert.deepEqual(calls, [[{ ...cal.bulk, date: addDays(cal.range.startDate, 2) }]])
+  })
+}

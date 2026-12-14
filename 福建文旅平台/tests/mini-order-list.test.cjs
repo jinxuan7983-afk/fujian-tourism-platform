@@ -90,7 +90,7 @@ test('未使用状态可筛选门票及全部订单，切换住宿时清除门�
   const filter = label => h.page.filter({ detail: { value: h.page.data.statusOptions.indexOf(label) } })
   assert.ok(h.page.data.statusOptions.includes('未使用'))
   await changeType('TICKET')
-  await filter('未使用')
+  await filter('已过期未使用')
   assert.match(h.calls.at(-1)[0], /type=TICKET&status=UNUSED$/)
   await changeType('HOTEL')
   assert.match(h.calls.at(-1)[0], /type=HOTEL&status=$/)
@@ -327,4 +327,17 @@ test('列表按编号补查期间离开、换账号或切换筛选，迟到结�
       assert.equal(h.page.data.actingOrderNo, '')
     })
   }
+})
+
+test('退款筛选与订单状态互斥，保留当前业务类型，清空筛选可恢复', async () => {
+  const h = harness()
+  await h.page.onShow()
+  await h.page.typeChanged({ currentTarget: { dataset: { type: 'TICKET' } } })
+  await h.page.refundChanged({ detail: { value: h.page.data.refundOptions.indexOf('退款待审核') } })
+  assert.match(h.calls.at(-1)[0], /type=TICKET&status=&refundStatus=PENDING$/)
+  await h.page.filter({ detail: { value: h.page.data.statusOptions.indexOf('待使用') } })
+  assert.match(h.calls.at(-1)[0], /type=TICKET&status=CONFIRMED$/)
+  assert.equal(h.page.data.refundIndex, 0)
+  await h.page.clearFilters()
+  assert.equal(h.page.data.type, '')
 })

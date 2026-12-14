@@ -49,7 +49,7 @@ def run():
         filtered = api('GET', '/me/orders?status=CANCELLED&type=TICKET', token=fixture['session']['token'])['data']
         check('本人订单状态与类型过滤且列表脱敏', bool(filtered['items']) and all(r['status'] == 'CANCELLED' and r['orderType'] == 'TICKET' and 'contactPhone' not in r and 'productSnapshot' not in r and r['contactPhoneMasked'] == '*******1234' for r in filtered['items']))
         desktop_number = sql("SELECT order_no FROM booking_order WHERE contact_name='M2桌面验收' ORDER BY id DESC LIMIT 1;")
-        detail = api('GET', '/admin/orders/' + desktop_number, token=admin)['data']
+        detail = api('GET', '/admin/orders/' + desktop_number + '?revealPhone=true', token=admin)['data']
         check('桌面原生流程实单状态金额与三事件一致', detail['status'] == 'CANCELLED' and detail['quantity'] == 2 and detail['amountCents'] == 2600
               and detail['inventoryLines'][0]['state'] == 'RELEASED' and [e['action'] for e in detail['events']] == ['CREATE', 'DEMO_PAY', 'CANCEL'])
         # 桌面重测使用同一专用身份时，跨用户检查必须使用另一个真实数据库测试身份。

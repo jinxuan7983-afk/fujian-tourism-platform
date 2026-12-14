@@ -1,0 +1,10 @@
+.ticket{margin:24rpx 0;padding:0 0 28rpx;text-align:center;border:1px solid #d9e5dd;background:#fff;border-radius:22rpx;overflow:hidden}
+.head{display:flex;justify-content:space-between;background:#21583f;color:white;padding:22rpx 32rpx;font-size:26rpx;letter-spacing:2rpx}
+.name{font-size:34rpx;font-weight:650;color:#193e30;margin:26rpx 28rpx 8rpx;overflow-wrap:anywhere}
+.date{color:#587263;font-size:25rpx}
+.qr{box-sizing:content-box;width:145px;padding:20px;margin:0 auto;background:white}
+.line{height:5px;width:145px}
+.ticket .code{display:flex;align-items:center;justify-content:center;max-width:94%;width:fit-content;height:auto;min-height:44px;padding:14rpx 22rpx;border-radius:12rpx;font-size:27rpx;line-height:1.5;background:#eef5ef;color:#204f38;font-weight:600}
+.code text{font-size:24rpx;color:#3f7158}
+.code::after{border:0}
+.hint{font-size:22rpx;line-height:1.6;margin:18rpx 22rpx 0;color:#677b71}

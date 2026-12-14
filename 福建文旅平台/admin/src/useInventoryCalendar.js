@@ -7,11 +7,15 @@ export function useInventoryCalendar(props, request) {
   const days = ref([]), loading = ref(false), saving = ref(false), error = ref(''), notice = ref('')
   const bulk = reactive({ priceCents: 1200, totalCount: 100, saleStatus: 'OPEN' })
   const editable = computed(() => days.value.filter(day => day.date >= today))
+  const missing = computed(() => editable.value.filter(day => day.version == null && (props.kind !== 'tickets' || day.date > today)))
   const canEdit = computed(() => !loading.value && !saving.value && editable.value.length > 0)
+  const preparedMissing = ref(false)
+  const canSaveMissing = computed(() => canEdit.value && preparedMissing.value && missing.value.length > 0)
   let sequence = 0
 
   function invalidate() {
     ++sequence
+    preparedMissing.value = false
     days.value = []
     loading.value = false
     error.value = ''
@@ -43,18 +47,35 @@ export function useInventoryCalendar(props, request) {
 
   function fill() {
     if (!canEdit.value) return
+    preparedMissing.value = false
     for (const day of editable.value) Object.assign(day, bulk)
     notice.value = '已填入表单，点击“保存日历”后生效。'
   }
 
-  async function save() {
-    if (!canEdit.value) return
-    if (editable.value.some(day => !Number.isInteger(day.priceCents) || !Number.isInteger(day.totalCount))) {
+  async function nextMonth() {
+    if (saving.value || loading.value) return
+    range.startDate = props.kind === 'tickets' ? addDays(today, 1) : today
+    range.endDate = addDays(range.startDate, 29)
+    await load()
+  }
+
+  function fillMissing() {
+    if (!canEdit.value || !missing.value.length) return
+    for (const day of missing.value) Object.assign(day, bulk)
+    preparedMissing.value = true
+    notice.value = `已填入 ${missing.value.length} 个未配置日期。核对价格和总量后点击“仅保存补缺”。`
+  }
+
+  async function save(onlyMissing = false) {
+    if (!canEdit.value || (onlyMissing === true && !canSaveMissing.value)) return
+    const target = onlyMissing === true ? missing.value : editable.value
+    if (!target.length) return
+    if (target.some(day => !Number.isInteger(day.priceCents) || !Number.isInteger(day.totalCount))) {
       error.value = '请填写整数价格（分）和总量'
       return
     }
     const current = sequence
-    const values = editable.value.map(day => ({
+    const values = target.map(day => ({
       date: day.date, priceCents: day.priceCents, totalCount: day.totalCount, saleStatus: day.saleStatus,
       ...(day.version == null ? {} : { version: day.version })
     }))
@@ -73,5 +94,5 @@ export function useInventoryCalendar(props, request) {
     } finally { saving.value = false }
   }
 
-  return { today, range, days, loading, saving, error, notice, bulk, canEdit, load, fill, save }
+  return { missing, canSaveMissing, nextMonth, fillMissing, today, range, days, loading, saving, error, notice, bulk, canEdit, load, fill, save }
 }

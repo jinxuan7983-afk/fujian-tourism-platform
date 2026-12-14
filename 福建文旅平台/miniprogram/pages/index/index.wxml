@@ -106,7 +106,10 @@
         <view class="card-content">
           <view class="card-top"><view class="card-name">{{item.name}}</view><text class="card-arrow" aria-hidden="{{true}}">›</text></view>
           <view wx:if="{{item.summary}}" class="summary">{{item.summary}}</view>
-          <view wx:if="{{item.categoryName}}" class="card-bottom"><text class="pill">{{item.categoryName}}</text></view>
+          <view class="card-bottom">
+            <text wx:if="{{item.categoryName}}" class="pill">{{item.categoryName}}</text>
+            <text wx:if="{{item.ticketLabel && !lanDebug}}" class="offer-label">{{item.ticketAvailability === 'AVAILABLE' ? '演示票 · ' : ''}}{{item.ticketLabel}}</text>
+          </view>
         </view>
       </view>
     </view>

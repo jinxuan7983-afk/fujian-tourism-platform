@@ -311,7 +311,7 @@ def restored_api(target, connection, data):
     cfg = bundle.read_json(connection['configFiles']['runtime.json'])
     admin = target.api('/admin/auth/login', 'POST', dict(username=cfg['adminUser'], password=cfg['adminPassword']))['token']
     for order in data['orders']:
-        detail = target.api('/admin/orders/' + order['orderNo'], token=admin)
+        detail = target.api('/admin/orders/' + order['orderNo'] + '?revealPhone=true', token=admin)
         check('管理员授权详情解密一致 ' + order['orderNo'], detail['contactPhone'] == order['phone'])
     target.api('/admin/auth/logout', 'POST', token=admin)
     target.stop_backend()

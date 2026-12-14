@@ -9,7 +9,7 @@ function statusCodes(type) {
   return ['', ...Object.keys(booking.labels).filter(status => !excluded.includes(status))]
 }
 Page({
-  data: { loggedIn: false, loading: false, items: [], page: 1, hasMore: false, type: '', status: '', statusIndex: 0, statusOptions: ['全部状态', ...Object.values(booking.labels)], error: '', requestId: '', actingOrderNo: '', actingAction: '' },
+  data: { loggedIn: false, loading: false, items: [], page: 1, hasMore: false, type: '', status: '', refundStatus: '', refundIndex: 0, refundOptions: ['全部售后', ...Object.values(booking.refundLabels)], statusIndex: 0, statusOptions: ['全部状态', ...Object.values(booking.labels)], error: '', requestId: '', actingOrderNo: '', actingAction: '' },
   onLoad() { this._alive = true; this._sequence = 0; this._owner = session.get()?.profile.id },
   onShow() {
     this._visible = true
@@ -43,7 +43,7 @@ Page({
     }
     let page = reset ? 1 : this.data.page + 1
     const lastPage = reset ? refreshThrough : page
-    const { type, status } = this.data
+    const { type, status, refundStatus } = this.data
     const isVisibleRequest = () => this._alive && this._visible && current === this._sequence
     const isCurrent = () => isVisibleRequest() && owner === session.get()?.profile.id
     this.setData({ loggedIn: true, loading: true, error: '', requestId: '' })
@@ -51,7 +51,7 @@ Page({
       const items = reset ? [] : [...this.data.items]
       let total
       for (;;) {
-        const data = await api.request(`/me/orders?page=${page}&size=10&type=${type}&status=${status}`)
+        const data = await api.request(`/me/orders?page=${page}&size=10&type=${type}&status=${status}${refundStatus ? '&refundStatus=' + refundStatus : ''}`)
         if (!isCurrent()) return
         items.push(...data.items.map(booking.order))
         total = data.total
@@ -74,7 +74,12 @@ Page({
   filter(event) {
     const index = Number(event.detail.value), options = statusCodes(this.data.type)
     if (!Number.isInteger(index) || index < 0 || index >= options.length || index === this.data.statusIndex) return
-    return this.applyFilters({ status: options[index] })
+    return this.applyFilters({ status: options[index], refundStatus: '' })
+  },
+  refundChanged(event) {
+    const index = Number(event.detail.value), values = ['', ...Object.keys(booking.refundLabels)]
+    if (!Number.isInteger(index) || index < 0 || index >= values.length) return
+    return this.applyFilters({ status: '', refundStatus: values[index] })
   },
   typeChanged(event) {
     const type = event.currentTarget.dataset.type
@@ -82,15 +87,15 @@ Page({
     return this.applyFilters({ type })
   },
   clearFilters() {
-    return this.applyFilters({ type: '', status: '' })
+    return this.applyFilters({ type: '', status: '', refundStatus: '' })
   },
-  applyFilters({ type = this.data.type, status = this.data.status }) {
+  applyFilters({ type = this.data.type, status = this.data.status, refundStatus = this.data.refundStatus }) {
     if (!this._visible || this._confirming || this.data.actingOrderNo) return
     const codes = statusCodes(type)
     const statusIndex = Math.max(0, codes.indexOf(status))
     this.setData({
-      type, status: codes[statusIndex], statusIndex,
-      statusOptions: codes.map(code => booking.labels[code] || '全部状态'), items: [], page: 1, hasMore: false
+      type, status: codes[statusIndex], statusIndex, refundStatus, refundIndex: ['', ...Object.keys(booking.refundLabels)].indexOf(refundStatus),
+      statusOptions: codes.map(code => booking.statusLabel(type, code) || '全部状态'), items: [], page: 1, hasMore: false
     })
     return this.load(true)
   },

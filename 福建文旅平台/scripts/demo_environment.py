@@ -244,14 +244,14 @@ class Demo:
         audio = self.upload(ROOT / 'tests/fixtures/media/demo-guide.mp3', 'AUDIO', admin)
         api('/admin/spots/' + spot['id'] + '/audios', 'POST', dict(assetId=audio, title='DEMO·合成坊巷讲解', transcript='项目自撰坊巷格局讲解，经语音合成生成；非真人录音、非景区官方音频。', sortOrder=1, status='ENABLED'), admin)
         ticket = api('/admin/tickets', 'POST', dict(scenicId=spot['id'], name='DEMO·体验票', bookingNotice='合成票价，仅模拟支付，不真实扣款', status='ENABLED'), admin)
-        api('/admin/tickets/' + ticket['id'] + '/calendar', 'PUT', dict(days=[dict(date=(day+dt.timedelta(days=i)).isoformat(), priceCents=1200, totalCount=0 if portfolio and i == 6 else 20, saleStatus='OPEN') for i in range(7)]), admin)
+        api('/admin/tickets/' + ticket['id'] + '/calendar', 'PUT', dict(days=[dict(date=(day+dt.timedelta(days=i)).isoformat(), priceCents=1200, totalCount=0 if portfolio and i == 6 else 20, saleStatus='OPEN') for i in range(30)]), admin)
         if portfolio:
             hotel, room = dict(id=portfolio['hotelId']), dict(id=portfolio['roomId'])
         else:
             hotel = api('/admin/hotels', 'POST', dict(name='DEMO·山海客栈', city='福州', scenicId=spot['id'], address='合成酒店地址，非真实住宿', latitude=26.08, longitude=119.29, description='独立演示住宿，价格与房量均为合成数据。', coverAssetId=cover, galleryAssetIds=[]), admin)
             api('/admin/hotels/' + hotel['id'] + '/status', 'PATCH', dict(version=hotel['version'], status='PUBLISHED'), admin)
             room = api('/admin/room-types', 'POST', dict(hotelId=hotel['id'], name='DEMO·双床房', bedDescription='演示双床', maxGuests=2, facilities='演示设施', status='ENABLED'), admin)
-            api('/admin/room-types/' + room['id'] + '/calendar', 'PUT', dict(days=[dict(date=(day+dt.timedelta(days=i)).isoformat(), priceCents=2400+100*i, totalCount=5, saleStatus='OPEN') for i in range(7)]), admin)
+            api('/admin/room-types/' + room['id'] + '/calendar', 'PUT', dict(days=[dict(date=(day+dt.timedelta(days=i)).isoformat(), priceCents=2400+100*i, totalCount=5, saleStatus='OPEN') for i in range(30)]), admin)
         article = api('/admin/articles', 'POST', dict(title='DEMO·坊巷阅读指南', category='GUIDE', summary='合成演示指南', coverAssetId=cover, content='<p>阅读正文后返回景点，完成模拟预订。实际出行请另行核实。</p>'), admin)
         api('/admin/articles/' + article['id'] + '/status', 'PATCH', dict(version=article['version'], status='PUBLISHED'), admin)
         now = dt.datetime.now().astimezone()

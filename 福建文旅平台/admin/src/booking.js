@@ -9,9 +9,18 @@ export const orderDates = order => order.orderType === 'HOTEL' ? `${order.checkI
 export const orderQuantity = order => `${order.quantity}${order.orderType === 'HOTEL' ? '间' : '份'}`
 export const refundLabel = order => refundStates[order.refundStatus] || '无退款'
 
+export function statusLabel(type, status) {
+  if (type === 'TICKET') {
+    const ticket = { CONFIRMED: '待使用', COMPLETED: '已核销', UNUSED: '已过期未使用' }
+    if (ticket[status]) return ticket[status]
+  }
+  if (type === 'HOTEL' && status === 'CONFIRMED') return '待入住'
+  return orderStates[status] || status
+}
+
 export function orderStatusFilters(type) {
   const excluded = type === 'TICKET' ? ['CHECKED_IN', 'NO_SHOW'] : type === 'HOTEL' ? ['UNUSED'] : []
-  return Object.fromEntries(Object.entries(orderStates).filter(([status]) => !excluded.includes(status)))
+  return Object.fromEntries(Object.entries(orderStates).filter(([status]) => !excluded.includes(status)).map(([status]) => [status, statusLabel(type, status)]))
 }
 
 export function orderRefundInformation(order) {
@@ -54,5 +63,5 @@ export function orderInformation(order) {
     模拟支付: order.confirmedAt ? '已支付' : '未支付',
     ...(order.unusedAt ? { 标记未使用时间: order.unusedAt } : {})
   }
-  return { ...product, ...fulfillment, 演示金额: money(order.amountCents), 用户编号: order.userId, 联系人: order.contactName, 联系电话: order.contactPhone, 创建时间: order.createdAt, 支付截止: order.expiresAt, 取消截止: order.cancelDeadline, 确认时间: order.confirmedAt, 取消时间: order.cancelledAt, [hotel ? '完成时间' : '核销时间']: order.completedAt, 过期时间: order.expiredAt, 取消原因: order.cancelReason }
+  return { ...product, ...fulfillment, 演示金额: money(order.amountCents), 用户编号: order.userId, 联系人: order.contactName, 联系电话: order.contactPhone || order.contactPhoneMasked, 创建时间: order.createdAt, 支付截止: order.expiresAt, 取消截止: order.cancelDeadline, 确认时间: order.confirmedAt, 取消时间: order.cancelledAt, [hotel ? '完成时间' : '核销时间']: order.completedAt, 过期时间: order.expiredAt, 取消原因: order.cancelReason }
 }

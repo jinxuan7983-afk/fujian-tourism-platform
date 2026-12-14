@@ -70,7 +70,7 @@ test('住宿订单分别显示支付、入住和模拟退款状态，历史完�
 test('门票未使用保留支付和售出票状态，取消后的门票显示专属退款结果', () => {
   const ticket = { orderType: 'TICKET', useDate: '2026-11-12', status: 'UNUSED', unusedAt: '2026-11-12T16:00:00Z', inventoryLines: [{ state: 'SOLD' }] }
   const unused = booking.order(ticket)
-  assert.equal(unused.statusText, '未使用')
+  assert.equal(unused.statusText, '已过期未使用')
   assert.equal(unused.timestamps.unusedAt, '2026年11月13日 00:00')
   assert.equal(unused.inventoryLines[0].stateText, '使用日期已过，门票未核销')
   assert.ok(booking.paymentApplied(ticket))
@@ -92,4 +92,16 @@ test('已支付住宿取消时提示单独提交退款申请', () => {
   assert.match(paid.content, /不涉及真实退款/)
   const unpaid = booking.actionPrompt({ ...hotel, status: 'PENDING_PAYMENT' }, 'cancel')
   assert.doesNotMatch(unpaid.content, /退款申请/)
+})
+
+test('订单文案区分门票和住宿，景点报价区分免费、售罄和未开放', () => {
+  const api = require('../miniprogram/utils/api')
+  const booking = require('../miniprogram/utils/booking')
+  assert.equal(booking.statusLabel('TICKET','CONFIRMED'), '待使用')
+  assert.equal(booking.statusLabel('HOTEL','CONFIRMED'), '待入住')
+  assert.equal(booking.statusLabel('TICKET','COMPLETED'), '已核销')
+  assert.equal(api.spot({ticketAvailability:'AVAILABLE',startingPriceCents:0}).ticketLabel, '免费可订')
+  assert.equal(api.spot({ticketAvailability:'AVAILABLE',startingPriceCents:6000}).ticketLabel, '¥60 起')
+  assert.equal(api.spot({ticketAvailability:'SOLD_OUT'}).ticketLabel, '已售罄')
+  assert.equal(api.spot({ticketAvailability:'UNAVAILABLE'}).ticketLabel, '暂未开放')
 })

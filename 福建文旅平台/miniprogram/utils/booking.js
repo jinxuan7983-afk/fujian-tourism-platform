@@ -49,6 +49,14 @@ function orderProgress(row) {
     refundStatusText: refundText || '未发起退款'
   }
 }
+function statusLabel(type, status) {
+  if (type === 'TICKET') {
+    const ticket = { CONFIRMED: '待使用', COMPLETED: '已核销', UNUSED: '已过期未使用' }
+    if (ticket[status]) return ticket[status]
+  }
+  if (type === 'HOTEL' && status === 'CONFIRMED') return '待入住'
+  return labels[status] || status
+}
 function order(row) {
   const timestamps = {}
   const timeFields = ['expiresAt', 'createdAt', 'cancelDeadline', 'confirmedAt', 'checkedInAt', 'cancelledAt', 'refundRequestedAt', 'refundRejectedAt', 'refundedAt', 'expiredAt', 'completedAt', 'noShowAt', 'unusedAt']
@@ -57,7 +65,7 @@ function order(row) {
   const unitLabel = hotel ? '间' : '份'
   return {
     ...row, ...orderProgress(row), timestamps, unitLabel,
-    statusText: labels[row.status] || row.status,
+    statusText: statusLabel(row.orderType, row.status),
     dateText: hotel ? `${row.checkIn}入住至${row.checkOut}离店（${row.nightCount}晚）` : row.useDate,
     quantityText: `${row.quantity}${unitLabel}`,
     amountText: money(row.amountCents),
@@ -79,4 +87,4 @@ function actionPrompt(row, action) {
   const cancellation = paid ? `取消后释放${inventory}。你可以在订单详情填写原因并提交模拟退款申请。` : '取消后释放演示库存，'
   return { title: '取消演示订单', content: `${product}。${cancellation}不涉及真实退款。`, cancelText: '保留订单', confirmText: '确认取消' }
 }
-module.exports = { day, money, dateTime, order, labels, confirm, actionPrompt, orderProgress, paymentApplied, checkInApplied, contactNameError, contactPhoneError }
+module.exports = { day, money, dateTime, order, labels, statusLabel, refundLabels, confirm, actionPrompt, orderProgress, paymentApplied, checkInApplied, contactNameError, contactPhoneError }

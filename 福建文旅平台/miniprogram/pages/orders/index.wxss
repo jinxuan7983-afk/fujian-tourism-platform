@@ -42,3 +42,7 @@
 .order-demo-label { margin-left: 8rpx; color: #526959; }
 .order-actions { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 16rpx; }
 .order-actions button { flex: 1 1 190rpx; min-width: 0; margin: 0; padding: 12rpx 8rpx; font-size: 25rpx; }
+
+.order-selectors{display:flex;gap:12rpx;flex-wrap:wrap}
+.order-selectors picker{flex:1 1 260rpx;min-width:0}
+.order-selectors .order-status-value{min-height:44px;height:auto;box-sizing:border-box}

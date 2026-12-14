@@ -1,1 +1,4 @@
-{"navigationBarTitleText":"演示订单详情"}
+{
+  "navigationBarTitleText": "演示订单详情",
+  "usingComponents": { "ticket-pass": "/components/ticket-pass/index" }
+}

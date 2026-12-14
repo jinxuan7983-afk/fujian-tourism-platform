@@ -68,7 +68,7 @@ def run():
             and h.sql("SELECT COUNT(*) FROM order_inventory WHERE state='RELEASED';") == '6'
             and h.sql("SELECT COUNT(*) FROM order_event WHERE action='EXPIRE' AND actor_type='SYSTEM';") == '2'
             and h.sql('SELECT COUNT(*) FROM order_event;') == '4')
-    final = h.api('GET', '/admin/orders/' + numbers[0], token=admin)
+    final = h.api('GET', '/admin/orders/' + numbers[0] + '?revealPhone=true', token=admin)
     h.check('重启后多晚价格快照与加密联系人可授权恢复', final['amountCents'] == 6600 and len(final['inventoryLines']) == 3 and final['contactPhone'] == '13800001234')
     h.REPORT['complete'] = True
 

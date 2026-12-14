@@ -2,7 +2,7 @@
 import { shallowRef, computed, onMounted, onBeforeUnmount } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import { request } from './api'
-import { bookingError, orderStates, refundStates, money, orderDates, orderQuantity, orderInformation, orderRefundInformation, canReviewRefund } from './booking'
+import { bookingError, statusLabel, refundStates, money, orderDates, orderQuantity, orderInformation, orderRefundInformation, canReviewRefund } from './booking'
 const props = defineProps({ orderNo: { type: String, required: true }, actionsOnly: Boolean })
 const emit = defineEmits(['close', 'changed'])
 const order = shallowRef(null), loading = shallowRef(false), busyAction = shallowRef(''), error = shallowRef(''), feedback = shallowRef('')
@@ -12,7 +12,7 @@ const hotel = computed(() => order.value?.orderType === 'HOTEL')
 const refundInfo = computed(() => orderRefundInformation(order.value))
 const operationList = computed(() => [
   { action: 'check-in', permission: 'checkIn', label: '办理入住', success: '已办理入住', tone: 'primary' },
-  { action: 'complete', permission: 'complete', label: hotel.value ? '完成住宿' : '确认使用', success: hotel.value ? '住宿已完成' : '演示门票已核销', tone: 'primary',
+  { action: 'complete', permission: 'complete', label: hotel.value ? '完成住宿' : '确认核销', success: hotel.value ? '住宿已完成' : '演示门票已核销', tone: 'primary',
     prompt: hotel.value ? undefined : '核对订单编号和票数后，请填写核销说明。' },
   { action: 'no-show', permission: 'noShow', label: '标记未入住', success: '已标记未入住结束' },
   { action: 'cancel', permission: 'cancel', label: '取消演示订单', success: '订单已取消' },
@@ -36,14 +36,27 @@ const nextAction = computed(() => {
 const eventLabels = { CREATE: '创建预订', DEMO_PAY: '模拟支付', CANCEL: '取消', EXPIRE: '到期释放', CHECK_IN: '办理入住', COMPLETE: '完成住宿', NO_SHOW: '未入住结束', MARK_UNUSED: '自动标记未使用', REFUND_REQUEST: '游客申请退款', REFUND_REJECT: '拒绝退款', DEMO_REFUND: '同意退款（模拟）' }
 const inventoryLabels = { HELD: '待支付占用', SOLD: '已售', RELEASED: '已释放' }
 let alive = true, sequence = 0
-async function load() {
+let phoneTimer
+function conceal() {
+  clearTimeout(phoneTimer)
+  if (order.value?.contactPhone) {
+    const { contactPhone, ...masked } = order.value
+    order.value = masked
+  }
+}
+onBeforeUnmount(conceal)
+async function load(reveal = false) {
+  conceal()
   const current = ++sequence
   loading.value = true
   error.value = ''
   feedback.value = ''
   try {
-    const data = await request(`/admin/orders/${props.orderNo}`)
-    if (alive && current === sequence) order.value = data
+    const data = await request(`/admin/orders/${props.orderNo}${reveal === true ? '?revealPhone=true' : ''}`)
+    if (alive && current === sequence) {
+      order.value = data
+      if (data.contactPhone) phoneTimer = setTimeout(conceal, 30000)
+    }
   } catch (cause) {
     if (alive && current === sequence) error.value = bookingError(cause)
   } finally {
@@ -104,8 +117,8 @@ function eventState(event) {
   if (event.action === 'DEMO_REFUND') {
     return event.refundAttempt ? `${refundStates.PENDING} → ${refundStates.REFUNDED}` : refundStates.REFUNDED
   }
-  const target = orderStates[event.toStatus] || event.toStatus
-  return event.fromStatus ? `${orderStates[event.fromStatus] || event.fromStatus} → ${target}` : target
+  const target = statusLabel(order.value.orderType, event.toStatus)
+  return event.fromStatus ? `${statusLabel(order.value.orderType, event.fromStatus)} → ${target}` : target
 }
 onMounted(load); onBeforeUnmount(() => { alive = false; ++sequence })
 </script>
@@ -119,7 +132,7 @@ onMounted(load); onBeforeUnmount(() => { alive = false; ++sequence })
       <el-button :disabled="busy || loading" @click="load">刷新订单</el-button>
       <template v-if="order">
         <p class="demo-notice">门票、住宿、支付和退款记录均供演示。</p>
-        <h2 data-order-status>{{ orderStates[order.status] || order.status }}</h2>
+        <h2 data-order-status>{{ statusLabel(order.orderType, order.status) }}</h2>
         <p class="order-number">{{ order.orderNo }}</p>
         <p v-if="actionsOnly" class="operation-summary">{{ order.resourceName }} · {{ orderDates(order) }} · {{ money(order.amountCents) }}</p>
         <section v-if="hotel || refundStates[order.refundStatus]" class="refund-review" aria-label="退款审核">
@@ -136,6 +149,9 @@ onMounted(load); onBeforeUnmount(() => { alive = false; ++sequence })
         <p v-if="nextAction" class="operation-note">{{ nextAction }}</p>
         <p v-else-if="actionsOnly && !operationList.length" class="operation-note">当前订单没有可执行的状态操作。</p>
         <template v-if="!actionsOnly">
+          <el-button size="small" :disabled="busy || loading" @click="order.contactPhone ? conceal() : load(true)">
+            {{ order.contactPhone ? '隐藏联系电话' : '查看联系电话（记录操作，30 秒后隐藏）' }}
+          </el-button>
           <dl class="order-info">
             <template v-for="(value, label) in info" :key="label"><dt>{{ label }}</dt><dd>{{ value ?? '—' }}</dd></template>
           </dl>

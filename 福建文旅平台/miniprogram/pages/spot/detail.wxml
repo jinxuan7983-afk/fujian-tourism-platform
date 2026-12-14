@@ -20,6 +20,7 @@
 
   <view class="detail-body {{lanDebug ? 'lan-preview-body' : ''}}">
     <view class="detail-title">{{spot.name}}</view>
+    <view wx:if="{{spot.ticketLabel && !lanDebug}}" class="ticket-explain">演示门票 · {{spot.ticketLabel}}<text wx:if="{{spot.nextBookableDate}}">　最早可订 {{spot.nextBookableDate}}</text></view>
     <view wx:if="{{spot.categoryName || spot.tags.length}}" class="tags">
       <text wx:if="{{spot.categoryName}}" class="pill">{{spot.categoryName}}</text>
       <text class="pill" wx:for="{{spot.tags}}" wx:key="id">{{item.name}}</text>
@@ -59,8 +60,8 @@
     </block>
 
     <block wx:if="{{!lanDebug}}">
-      <view id="spot-audio" class="chapter">语音讲解</view>
-      <audio-panel id="spot-audio-panel" spot-id="{{spot.id}}"/>
+      <view wx:if="{{spot.hasAudio !== false}}" id="spot-audio" class="chapter">语音讲解</view>
+      <audio-panel wx:if="{{spot.hasAudio !== false}}" id="spot-audio-panel" spot-id="{{spot.id}}"/>
       <view class="chapter">地图与路线</view>
       <view class="route-card">
         <button class="route-main press-highlight" bindtap="openRoute">
@@ -107,7 +108,7 @@
 
 <view wx:if="{{spot && !loading && !error && !lanDebug}}" class="detail-actions">
   <button class="detail-action-primary" bindtap="openRoute">路线</button>
-  <button bindtap="showAudio">讲解</button>
+  <button wx:if="{{spot.hasAudio !== false}}" bindtap="showAudio">讲解</button>
   <button id="spot-ticket-action" class="ticket-action" bindtap="showTickets">{{ticketStatus === 'error' ? '重试门票' : '演示门票'}}</button>
   <button bindtap="openHotels">住宿</button>
 </view>

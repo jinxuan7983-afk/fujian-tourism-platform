@@ -30,7 +30,37 @@ public class StatsService {
         out.put("totalUserCount",count("SELECT COUNT(*) FROM app_user"));
         out.put("newUserCount",count("SELECT COUNT(*) FROM app_user WHERE created_at>=? AND created_at<?",r.from(),r.until()));
         out.put("createdOrderCount",count("SELECT COUNT(*) FROM booking_order WHERE created_at>=? AND created_at<?",r.from(),r.until()));
+        out.putAll(numeric(db.queryForMap("""
+            SELECT COUNT(*) AS refundedCount, COALESCE(SUM(amount_cents),0) AS refundedAmountCents
+            FROM booking_order WHERE payment_mode='DEMO' AND refunded_at>=? AND refunded_at<?
+            """,r.from(),r.until())));
+        out.putAll(numeric(db.queryForMap("""
+            SELECT COUNT(*) AS pendingRefundCount, COALESCE(SUM(amount_cents),0) AS pendingRefundAmountCents
+            FROM booking_order WHERE payment_mode='DEMO' AND status='CANCELLED'
+            AND refund_requested_at IS NOT NULL AND refunded_at IS NULL AND refund_rejected_at IS NULL
+            """)));
+        out.put("inventoryAlerts",inventoryAlerts(clock.now().toLocalDate()));
         var confirmed=confirmTotals(r,"");out.put("confirmedOrderCount",confirmed.get("confirmedCount"));out.put("confirmedAmountCents",confirmed.get("confirmedAmountCents"));out.put("currentValidAmountCents",confirmed.get("currentValidAmountCents"));return out;
+    }
+    private List<Map<String,Object>> inventoryAlerts(LocalDate today) {
+        // 售罄、主动关售均算已排期，不能把它们当作未配置日期自动开放。
+        return db.queryForList("""
+            SELECT 'tickets' kind,p.id productId,s.name resourceName,p.name productName,
+              COUNT(i.id) configuredDays, SUM(CASE WHEN i.sale_status='OPEN' AND i.total_count>i.sold_count+i.held_count THEN 1 ELSE 0 END) availableDays
+            FROM ticket_product p JOIN scenic_spot s ON s.id=p.scenic_id AND s.status='PUBLISHED'
+            LEFT JOIN ticket_inventory i ON i.ticket_product_id=p.id AND i.use_date>? AND i.use_date<=?
+            WHERE p.status='ENABLED' GROUP BY p.id,s.name,p.name HAVING availableDays<7
+            UNION ALL
+            SELECT 'room-types',r.id,h.name,r.name,COUNT(i.id),
+              SUM(CASE WHEN i.sale_status='OPEN' AND i.total_count>i.sold_count+i.held_count THEN 1 ELSE 0 END)
+            FROM room_type r JOIN hotel h ON h.id=r.hotel_id AND h.status='PUBLISHED'
+            LEFT JOIN room_inventory i ON i.room_type_id=r.id AND i.stay_date>=? AND i.stay_date<?
+            WHERE r.status='ENABLED' GROUP BY r.id,h.name,r.name HAVING SUM(CASE WHEN i.sale_status='OPEN' AND i.total_count>i.sold_count+i.held_count THEN 1 ELSE 0 END)<7
+            ORDER BY availableDays,kind,productId
+            """,today,today.plusDays(30),today,today.plusDays(30)).stream().map(row->{
+                row.put("productId",row.get("productId").toString());
+                return row;
+            }).toList();
     }
     private Map<String,Object> confirmTotals(Range r,String type){
         var args=new ArrayList<Object>(List.of(r.from(),r.until()));if(!type.isEmpty())args.add(type);

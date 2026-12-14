@@ -174,7 +174,7 @@ def seed(demo, admin, day):
             room = api('/admin/room-types', 'POST', dict(hotelId=hotel['id'], name=r['name'], bedDescription='合成演示床型', maxGuests=2, facilities='合成演示设施，请勿据此安排住宿', status='ENABLED'), admin)
             api('/admin/room-types/' + room['id'] + '/calendar', 'PUT', dict(days=[dict(
                 date=(day + dt.timedelta(days=i)).isoformat(), priceCents=r['priceCents'],
-                totalCount=0 if i == 6 else 5, saleStatus='OPEN') for i in range(7)]), admin)
+                totalCount=0 if i == 6 else 5, saleStatus='OPEN') for i in range(30)]), admin)
             rooms.append(room['id'])
     return dict(spotId=spots['sanfang'], hotelId=hotels['juchunyuan'], roomId=rooms[0],
                 spots=spots, hotels=hotels, rooms=rooms, shortageDate=(day+dt.timedelta(days=6)).isoformat())

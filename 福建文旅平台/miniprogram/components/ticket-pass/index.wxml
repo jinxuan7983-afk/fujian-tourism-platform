@@ -1,0 +1,10 @@
+<view wx:if="{{code}}" class="ticket">
+  <view class="head"><text>电子门票 · 演示</text><text>{{count}} 份</text></view>
+  <view class="name">{{title}}</view>
+  <view class="date">{{date}} 当日有效</view>
+  <view class="qr" aria-label="演示门票二维码">
+    <view wx:for="{{rows}}" wx:key="index" class="line" style="background:{{item}}"></view>
+  </view>
+  <button bindtap="copyCode" class="code" aria-label="复制核销码">核销码　{{code}}　<text>复制</text></button>
+  <view class="hint">仅用于平台模拟核销，不可作为真实入园凭证</view>
+</view>

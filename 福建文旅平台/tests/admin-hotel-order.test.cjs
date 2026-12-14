@@ -83,7 +83,7 @@ test('门票详情与筛选区分已核销和未使用，酒店保留入住状�
   assert.equal(orderInformation({ ...ticket, status: 'COMPLETED', completedAt }).核销时间, completedAt)
   assert.equal(orderInformation({ ...ticket, status: 'UNUSED', unusedAt }).标记未使用时间, unusedAt)
   assert.equal(orderInformation({ ...ticket, status: 'UNUSED', unusedAt }).核销时间, undefined)
-  assert.equal(orderStatusFilters('TICKET').UNUSED, '未使用')
+  assert.equal(orderStatusFilters('TICKET').UNUSED, '已过期未使用')
   assert.equal(orderStatusFilters('TICKET').NO_SHOW, undefined)
   assert.equal(orderStatusFilters('HOTEL').UNUSED, undefined)
   assert.equal(orderStatusFilters('HOTEL').NO_SHOW, '未入住结束')
