@@ -1,1 +1,6 @@
 @import "./layout.wxss";
+.draft-heading { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.draft-heading .draft-preview-button { flex: none; min-width: 120rpx; background: #fffefa; color: #245237; }
+.draft-excerpt { height: 210rpx; margin: 12rpx 0 22rpx; white-space: pre-wrap; word-break: break-word; line-height: 1.7; font-size: 27rpx; }
+.draft-back { margin-top: 28rpx; }
+.editor-image .draft-retry { width: 100%; min-height: 172rpx; padding: 50rpx 4rpx 20rpx; }

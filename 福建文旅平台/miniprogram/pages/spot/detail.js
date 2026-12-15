@@ -4,6 +4,14 @@ const session = require('../../utils/session')
 const loginFlow = require('../../utils/login-flow')
 const searchReturn = require('../../utils/spot-search-return')
 const { splitPhotoCredit } = require('../../utils/spot-photo-credit')
+const links = require('../../utils/spot-links')
+
+const linkGroups = () => [
+  { kind: 'hotels', label: '附近酒店', empty: '还没有与该景点关联的酒店' },
+  { kind: 'guides', label: '关联攻略', empty: '还没有提及该景点的攻略' },
+  { kind: 'notes', label: '推荐游记', empty: '还没有与该景点相关的公开游记' }
+].map(group => ({ ...group, status: 'idle', items: [] }))
+
 Page({
   openHotels() { wx.navigateTo({ url: '/pages/hotel/list?scenicId=' + this._id }) },
   showAudio() { if (this.data.spot) wx.pageScrollTo({ selector: '#spot-audio', duration: 250 }) },
@@ -61,6 +69,7 @@ Page({
   onHide() { this._visible = false; ++this._favoriteSequence },
   onUnload() {
     this.onHide()
+    this._linksObserver?.disconnect()
     ++this._detailSequence
     ++this._ticketSequence
     this._favoriteWrite = null
@@ -69,6 +78,7 @@ Page({
   async load() {
     if (!this._id || !/^\d+$/.test(this._id)) { this.setData({ loading: false, error: '景点编号不正确', unavailable: true }); return }
     const current = ++this._detailSequence
+    this._linksObserver?.disconnect()
     ++this._ticketSequence
     ++this._favoriteSequence
     const token = this.data.lanDebug ? null : this.syncFavoriteViewer(), writing = this._favoriteWrite
@@ -79,7 +89,10 @@ Page({
       const viewer = this.data.lanDebug ? null : this.syncFavoriteViewer()
       const favoriteFresh = !this.data.lanDebug && viewer === token && !writing && typeof item.favorite === 'boolean'
       item.favorite = favoriteFresh ? Boolean(viewer && item.favorite) : Boolean(this.data.spot?.favorite)
-      this.setData({ spot: item, ...splitPhotoCredit(item.description), loading: false, coverFailed: false })
+      this.setData({
+        spot: item, ...splitPhotoCredit(item.description), loading: false, coverFailed: false,
+        linkGroups: this.data.lanDebug ? [] : linkGroups()
+      }, () => this.observeLinks(current))
       if (favoriteFresh) this.applyFavorite(item.favorite)
       else if (viewer) this.refreshFavorite()
       wx.setNavigationBarTitle({ title: item.name })
@@ -90,6 +103,56 @@ Page({
       if (current !== this._detailSequence) return
       this.setData({ spot: null, loading: false, error: error.message, unavailable: error.code === 'NOT_FOUND', requestId: error.requestId || '' })
     }
+  },
+  observeLinks(current) {
+    if (this.data.lanDebug || current !== this._detailSequence || !wx.createIntersectionObserver) return
+    // 关联内容靠近屏幕时再加载，不阻塞门票、收藏与首屏。
+    const observer = wx.createIntersectionObserver(this)
+    this._linksObserver = observer
+    observer.relativeToViewport({ bottom: 150 }).observe('#spot-links', entry => {
+      if (current !== this._detailSequence || !entry.intersectionRatio) return
+      observer.disconnect()
+      this.onReachBottom()
+    })
+  },
+  onReachBottom() {
+    for (const group of this.data.linkGroups || []) {
+      if (group.status === 'idle') this.loadLinkGroup(group.kind)
+    }
+  },
+  retryLinks(event) { return this.loadLinkGroup(event.currentTarget.dataset.kind) },
+  linkImageError(event) {
+    const { kind, id, url } = event.currentTarget.dataset
+    const index = this.data.linkGroups.findIndex(group => group.kind === kind)
+    if (index < 0) return
+    const row = this.data.linkGroups[index].items.findIndex(item => item.id === String(id) && item.coverUrl === url)
+    if (row >= 0) this.setData({ [`linkGroups[${index}].items[${row}].coverUrl`]: '' })
+  },
+  async loadLinkGroup(kind) {
+    if (this.data.lanDebug || this.data.loading || !this.data.spot || !this._visible) return
+    const index = this.data.linkGroups.findIndex(group => group.kind === kind)
+    const group = this.data.linkGroups[index]
+    if (!group || !['idle', 'error'].includes(group.status)) return
+    const path = links.listPath(kind, this._id)
+    if (!path) return
+    const current = this._detailSequence
+    const key = `linkGroups[${index}]`
+    this.setData({ [key + '.status']: 'loading' })
+    try {
+      const result = await api.request(path, { auth: false })
+      if (current !== this._detailSequence) return
+      const items = links.cards(kind, result, this.data.spot, api.media)
+      this.setData({ [key]: { ...group, status: 'ready', items } })
+    } catch {
+      if (current === this._detailSequence) this.setData({ [key + '.status']: 'error' })
+    }
+  },
+  openLink(event) {
+    if (this.data.lanDebug || this.data.loading || !this.data.spot || !this._visible) return
+    const { kind, id } = event.currentTarget.dataset
+    const group = this.data.linkGroups.find(item => item.kind === kind)
+    const url = links.detailPath(group, String(id))
+    if (url) wx.navigateTo({ url, fail: () => wx.showToast({ title: '暂时无法打开，请稍后重试', icon: 'none' }) })
   },
   async loadTickets() {
     if (this.data.loading || !this.data.spot) return

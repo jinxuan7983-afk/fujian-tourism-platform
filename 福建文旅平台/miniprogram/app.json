@@ -5,6 +5,7 @@
     "pages/map/index",
     "pages/me/index",
     "pages/me/edit",
+    "pages/me/messages",
     "pages/content/list",
     "pages/content/detail",
     "pages/auth/index",

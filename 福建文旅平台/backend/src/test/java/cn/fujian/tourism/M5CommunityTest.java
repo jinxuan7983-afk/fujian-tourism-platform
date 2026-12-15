@@ -52,6 +52,7 @@ class M5CommunityTest {
         db.update("DELETE ni FROM note_image ni JOIN travel_note n ON n.id=ni.note_id JOIN app_user u ON u.id=n.user_id WHERE u.openid LIKE ?",prefix+"%");
         db.update("DELETE n FROM travel_note n JOIN app_user u ON u.id=n.user_id WHERE u.openid LIKE ?",prefix+"%");
         db.update("DELETE f FROM scenic_favorite f JOIN app_user u ON u.id=f.user_id WHERE u.openid LIKE ?",prefix+"%");
+        db.update("DELETE FROM article WHERE author_admin_id=?",admin);
         db.update("DELETE FROM scenic_spot WHERE id=?",spot);
         // 用户头像与文件归属互相引用，先解除头像引用再删除测试账号上传的文件。
         db.update("UPDATE app_user SET avatar_asset_id=NULL WHERE openid LIKE ?",prefix+"%");
@@ -205,6 +206,38 @@ class M5CommunityTest {
         var approved=notes.review(Long.toString(id(note)),new NoteService.ReviewWrite(version(resubmitted),"APPROVE",null),admin);
         assertEquals("PUBLISHED",approved.get("status"));assertNotNull(approved.get("publishedAt"));
         assertEquals("版本竞争",notes.publicDetail(Long.toString(id(note)),null).get("title"));
+    }
+
+    @Test void messagesIncludeOnlyOwnersLatestModerationResult()throws Exception{
+        long id=publish("仅对作者可见的审核消息");
+        String path="/api/v1/me/messages";
+        mvc.perform(get(path).header("Authorization","Bearer "+tokenA))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.data.items[0].target").value(Long.toString(id)))
+            .andExpect(jsonPath("$.data.items[0].action").value("PUBLISHED"));
+        // 上一次 HTTP 请求结束时会清理 MDC。接下来的直接服务调用模拟独立的下架请求。
+        org.slf4j.MDC.put("requestId",prefix+"-hide");
+        notes.hide(Long.toString(id),new NoteService.HideWrite(db.queryForObject("SELECT version FROM travel_note WHERE id=?",Integer.class,id),"隐藏原因"),admin);
+        mvc.perform(get(path).header("Authorization","Bearer "+tokenA))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(1))
+            .andExpect(jsonPath("$.data.items[0].action").value("HIDDEN"))
+            .andExpect(jsonPath("$.data.items[0].reason").doesNotExist());
+        mvc.perform(get(path).header("Authorization","Bearer "+tokenB))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
+    }
+
+    @Test void onlyPublishedGuidesThatMentionThePublicSpotAreLinked()throws Exception{
+        for(String category:List.of("GUIDE","NEWS")){
+            db.update("""
+                INSERT INTO article(title,category,summary,cover_asset_id,content,body_asset_ids,author_admin_id,status,published_at,created_at,updated_at)
+                SELECT ?,?,name,cover_asset_id,'正文','[]',?,'PUBLISHED',NOW(),NOW(),NOW() FROM scenic_spot WHERE id=?
+                """,prefix+"攻略",category,admin,spot);
+        }
+        String url="/api/v1/articles?category=GUIDE&scenicId="+spot;
+        mvc.perform(get(url)).andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(1))
+            .andExpect(jsonPath("$.data.items[0].title").value(prefix+"攻略"));
+        mvc.perform(get("/api/v1/articles?category=NEWS&scenicId="+spot)).andExpect(status().isBadRequest());
+        db.update("UPDATE scenic_spot SET status='HIDDEN' WHERE id=?",spot);
+        mvc.perform(get(url)).andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
     }
 
     @Test void hiddenAuthorMaySaveDraftAndResubmitButOnlyFreshReviewPublishes()throws Exception{

@@ -24,12 +24,15 @@
         <text wx:if="{{target.isPlace && target.address && !placeField}}" class="field-address">{{target.address}}</text>
       </view>
       <button wx:if="{{target && !target.isPlace && !placeField}}" class="result-target" bindtap="openSpot">{{targetFromDetail ? '返回景点详情' : '查看景点详情'}}</button>
-      <button wx:elif="{{target.isPlace && !placeField}}" class="result-target" bindtap="openInMap">微信地图</button>
       <button wx:elif="{{!target && !placeField}}" class="result-target select-destination" hover-class="destination-button-pressed" bindtap="scrollDestinations">
         <text>选景点</text>
         <view class="destination-chevron" aria-hidden="{{true}}"></view>
       </button>
       <button wx:if="{{target && plannerExpanded && !placeField}}" class="clear-location" aria-label="清除目的地" bindtap="clearTarget">清除</button>
+    </view>
+    <view wx:if="{{target && !placeField && !pickingOrigin}}" class="target-actions">
+      <button id="map-save-target" class="save-target {{targetSaved ? 'target-saved' : ''}}" bindtap="toggleSavedTarget" disabled="{{shelfUnavailable}}" aria-label="{{targetSaved ? '取消地点收藏' : '收藏地点'}}">{{targetSaved ? '★ 已收藏地点' : '☆ 收藏地点'}}</button>
+      <button id="map-open-target" class="map-open-target" bindtap="openInMap">微信地图导航 ↗</button>
     </view>
     <view wx:if="{{plannerExpanded}}" class="origin-actions">
       <button class="locate" bindtap="useCurrent" loading="{{locating}}" disabled="{{locating}}">用当前位置</button>
@@ -42,8 +45,30 @@
         <button wx:if="{{placeKeyword}}" id="map-search-places" class="place-submit" bindtap="searchPlaces" disabled="{{placeStatus === 'loading'}}">{{placeStatus === 'loading' ? '搜索中' : '搜索'}}</button>
         <button id="map-cancel-place-search" class="place-cancel" bindtap="closePlaceSearch">取消</button>
       </view>
+      <view wx:if="{{!placeKeyword && (placeShelf.history.length || placeShelf.favorites.length)}}" class="place-shelf">
+        <view class="shelf-tabs">
+          <button data-tab="history" class="shelf-tab {{shelfTab === 'history' ? 'shelf-active' : ''}}" bindtap="showPlaceTab">最近搜索 {{placeShelf.history.length}}</button>
+          <button data-tab="favorites" class="shelf-tab {{shelfTab === 'favorites' ? 'shelf-active' : ''}}" bindtap="showPlaceTab">收藏地点 {{placeShelf.favorites.length}}</button>
+          <button wx:if="{{shelfTab === 'history' && placeShelf.history.length}}" class="shelf-clear" bindtap="clearPlaceHistory" aria-label="清空最近搜索">清空</button>
+        </view>
+        <scroll-view scroll-y class="shelf-list" wx:if="{{placeShelf[shelfTab].length}}" style="height: {{(placeShelf[shelfTab].length > 3 ? 3 : placeShelf[shelfTab].length) * 52}}px">
+          <view wx:for="{{placeShelf[shelfTab]}}" wx:key="key" class="shelf-row">
+            <button class="shelf-place" data-key="{{item.key}}" bindtap="reusePlace" aria-label="{{'选择' + item.name}}">
+              <view class="place-result-copy">
+                <text class="place-result-name">{{item.name}}</text>
+                <text class="place-result-address">{{item.address || (item.isPlace ? '地图地点' : '景点')}}</text>
+              </view>
+            </button>
+            <button class="shelf-navigate" bindtap="reusePlace" data-key="{{item.key}}" data-navigate="{{true}}" aria-label="{{'微信地图导航到' + item.name}}">导航 ↗</button>
+            <button class="shelf-remove" bindtap="removePlace" data-key="{{item.key}}" aria-label="{{'移除' + item.name}}">×</button>
+          </view>
+        </scroll-view>
+        <view wx:else class="place-message">{{shelfTab === 'history' ? '暂无搜索记录' : '选好目的地后，点「收藏地点」即可保存'}}</view>
+      </view>
+      <view wx:if="{{shelfUnavailable}}" class="place-message place-message-error">本机地点记录暂不可用，仍可搜索并规划路线。</view>
+      <view wx:elif="{{!placeKeyword}}" class="place-message">{{shelfLocal ? '选中的搜索结果与收藏地点仅保存在本机，按账号区分。' : '未登录时，搜索记录和收藏地点仅本次使用有效。'}}</view>
       <view wx:if="{{placeStatus === 'error'}}" class="place-message place-message-error">{{placeError || '地图搜索暂时失败，请重试。'}}</view>
-      <view wx:elif="{{placeStatus !== 'loading' && !placeResults.length}}" class="place-message">{{!placeKeyword ? '输入景点、车站或其他地点名称' : placeStatus === 'done' ? '没有匹配地点，换个名称试试' : '点击「搜索」查找地图上的地点'}}</view>
+      <view wx:elif="{{placeStatus !== 'loading' && !placeResults.length && (placeKeyword || (!placeShelf.history.length && !placeShelf.favorites.length))}}" class="place-message">{{!placeKeyword ? '输入景点、车站或其他地点名称' : placeStatus === 'done' ? '没有匹配地点，换个名称试试' : '点击「搜索」查找地图上的地点'}}</view>
       <scroll-view wx:if="{{placeResults.length}}" scroll-y class="place-results" style="height: {{(placeResults.length > 3 ? 3 : placeResults.length) * 52}}px">
         <button wx:for="{{placeResults}}" wx:key="key" class="place-result" data-key="{{item.key}}" bindtap="pickPlaceResult" aria-label="{{item.name + (item.address ? '，' + item.address : '')}}">
           <view class="place-result-copy">
@@ -81,6 +106,7 @@
     <view class="map-toolbar">
       <button wx:if="{{route}}" class="tool-button" bindtap="fitRoute">查看全程</button>
       <button wx:else class="tool-button" bindtap="fitSpots">{{cityIndex ? '查看本市景点' : '查看全部景点'}}</button>
+      <button wx:if="{{!placeField && (placeShelf.history.length || placeShelf.favorites.length)}}" class="tool-button" bindtap="openSavedPlaces">最近与收藏</button>
       <button class="help-button" bindtap="toggleHelp">{{helpExpanded ? '收起说明' : '使用说明'}}</button>
     </view>
     <view wx:if="{{origin || target || route}}" class="map-legend">
@@ -92,7 +118,9 @@
       <view><text>01</text>输入名称搜索出发地，也可用当前位置或手动选点。</view>
       <view><text>02</text>输入名称搜索目的地，也可点击地图标记或下方景点。</view>
       <view><text>03</text>选步行或驾车后规划；“查看全程”可找回完整路线。</view>
-      <view class="help-note">浏览和手动选点无需授权定位。</view>
+      <view><text>04</text>点起点或终点输入框可选最近搜索和收藏地点。</view>
+      <view><text>05</text>点「微信地图导航」打开目的地，在地图中点「去这里」选择出发地与方式。</view>
+      <view class="help-note">浏览和手动选点无需授权定位。当前位置和手动选点不计入搜索历史。</view>
     </view>
 
     <view wx:if="{{routeText}}" class="result">

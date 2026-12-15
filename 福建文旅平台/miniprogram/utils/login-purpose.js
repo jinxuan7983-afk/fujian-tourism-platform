@@ -1,5 +1,6 @@
 const GENERAL = '登录后可查看和管理订单、收藏景点、保存和管理游记，也可以设置头像和昵称。'
 const PURPOSES = {
+  '/pages/me/messages': '登录后可查看你的订单、退款和游记审核消息。',
   '/pages/me/edit': '登录后可修改头像和昵称。',
   '/pages/orders/index': '登录后可查看和管理你的订单。',
   '/pages/orders/detail': '登录后可查看和管理你的订单。',

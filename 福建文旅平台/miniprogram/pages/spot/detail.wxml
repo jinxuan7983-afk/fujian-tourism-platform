@@ -85,6 +85,34 @@
           <text class="ticket-link">日期与余票 ›</text>
         </button>
       </block>
+
+      <view id="spot-links">
+        <view wx:for="{{linkGroups}}" wx:for-item="group" wx:key="kind" class="spot-link-section">
+          <view class="link-heading">
+            <text class="chapter">{{group.label}}</text>
+            <button wx:if="{{group.kind === 'hotels'}}" class="text-action" bindtap="openHotels">按日期查房 ›</button>
+          </view>
+          <view class="link-list">
+            <button wx:if="{{group.status === 'idle' || group.status === 'error'}}" class="link-retry" data-kind="{{group.kind}}" bindtap="retryLinks">
+              {{group.status === 'error' ? '加载失败，点此重试' : '查看' + group.label + ' ›'}}
+            </button>
+            <view wx:elif="{{group.status === 'loading'}}" class="link-hint">正在查找{{group.label}}…</view>
+            <view wx:elif="{{!group.items.length}}" class="link-hint">{{group.empty}}</view>
+            <block wx:else>
+              <button wx:for="{{group.items}}" wx:key="id" class="link-row" hover-class="press-highlight"
+                      data-kind="{{group.kind}}" data-id="{{item.id}}" bindtap="openLink">
+                <image wx:if="{{item.coverUrl}}" class="link-image" mode="aspectFill" lazy-load src="{{item.coverUrl}}"
+                       data-kind="{{group.kind}}" data-id="{{item.id}}" data-url="{{item.coverUrl}}" binderror="linkImageError"/>
+                <view class="link-copy">
+                  <text class="link-title">{{item.title}}</text>
+                  <text wx:if="{{item.subtitle}}" class="link-subtitle">{{item.subtitle}}</text>
+                </view>
+                <text aria-hidden="{{true}}">›</text>
+              </button>
+            </block>
+          </view>
+        </view>
+      </view>
     </block>
 
     <view wx:if="{{photoCredit}}" id="spot-photo-credit" class="photo-credit">

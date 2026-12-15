@@ -52,7 +52,9 @@ function mapHarness(options = {}) {
     ], truncated: false }
     : { mode: 'WALKING', distanceMeters: 1523, durationSeconds: 1110, points: [{ latitude: 26.0806, longitude: 119.2965 }, { latitude: 26.086, longitude: 119.294 }], steps: [{ instruction: '沿南后街向北步行', distanceMeters: 300 }] })
   vm.runInNewContext(read('pages/map/index.js'), {
-    require: name => name.endsWith('/spot-search-return') ? require('../miniprogram/utils/spot-search-return') : name.endsWith('/map') ? maps : { request: async (url) => { requests.push(url); return responder(url) }, media: value => value },
+    require: name => name.endsWith('/session') ? { get: () => null }
+      : name.endsWith('/map-places') ? require('../miniprogram/utils/map-places')
+      : name.endsWith('/spot-search-return') ? require('../miniprogram/utils/spot-search-return') : name.endsWith('/map') ? maps : { request: async (url) => { requests.push(url); return responder(url) }, media: value => value },
     Page: value => { definition = value },
     getApp: () => app,
     wx: {

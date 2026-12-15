@@ -22,7 +22,9 @@ function setup() {
     }
   }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../miniprogram/pages/map/index.js'), 'utf8'), {
-    require: name => name.endsWith('/spot-search-return') ? require('../miniprogram/utils/spot-search-return') : name.endsWith('/map') ? maps : api,
+    require: name => name.endsWith('/session') ? { get: () => null }
+      : name.endsWith('/map-places') ? require('../miniprogram/utils/map-places')
+      : name.endsWith('/spot-search-return') ? require('../miniprogram/utils/spot-search-return') : name.endsWith('/map') ? maps : api,
     Page: value => { definition = value },
     getApp: () => ({ globalData: {} }),
     wx: {

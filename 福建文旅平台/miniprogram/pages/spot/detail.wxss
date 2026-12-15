@@ -132,6 +132,29 @@
 }
 .ticket-name { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .ticket-link { flex: none; font-size: 23rpx; }
+.link-heading { display: flex; align-items: center; justify-content: space-between; margin: 28rpx 0 10rpx; min-height: 44px; }
+.link-heading .chapter { margin: 0; }
+.link-list { background: #fff; border: 1rpx solid #dce6db; border-radius: 18rpx; }
+.link-hint { padding: 18rpx 20rpx; color: #52695a; font-size: 25rpx; line-height: 1.6; }
+.link-list .link-row, .link-list .link-retry {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  width: 100%;
+  min-height: 44px;
+  padding: 18rpx 20rpx;
+  margin: 0;
+  background: transparent;
+  text-align: left;
+  color: #245339;
+  font-size: 27rpx;
+  line-height: 1.5;
+}
+.link-row + .link-row { border-top: 1rpx solid #e5ebe3; }
+.link-image { flex: none; width: 112rpx; height: 100rpx; border-radius: 12rpx; background: #eaf2e9; }
+.link-copy { flex: 1; min-width: 0; }
+.link-title { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.link-subtitle { display: block; color: #52695a; font-size: 24rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .photo-credit { margin-top: 26rpx; color: #375743; font-size: 26rpx; line-height: 1.6; }
 .photo-credit-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; padding: 0; text-align: left; }
 .photo-credit-content { padding: 10rpx 0 18rpx; overflow-wrap: anywhere; }

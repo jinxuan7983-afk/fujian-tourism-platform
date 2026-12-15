@@ -57,7 +57,9 @@ function harness() {
   }
   const app = { globalData: { mapTargetId: '' } }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'miniprogram/pages/map/index.js'), 'utf8'), {
-    require: name => name.endsWith('/spot-search-return') ? searchReturn : name.endsWith('/map') ? maps : {
+    require: name => name.endsWith('/session') ? { get: () => null }
+      : name.endsWith('/map-places') ? require('../miniprogram/utils/map-places')
+      : name.endsWith('/spot-search-return') ? searchReturn : name.endsWith('/map') ? maps : {
       request: async url => { requests.push(url); return responder(url) }, media: value => value
     },
     Page: value => { definition = value }, getApp: () => app, console,

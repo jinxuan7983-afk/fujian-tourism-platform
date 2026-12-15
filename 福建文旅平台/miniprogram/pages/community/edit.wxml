@@ -1,13 +1,44 @@
 <view class="community-page community-editor">
   <view class="community-overview">
-    <view class="community-title">{{id ? '编辑游记' : '写一篇游记'}}</view>
-    <view class="community-sub">可以先保存草稿，审核通过后游记才会公开。</view>
-    <view wx:if="{{(dirty || id) && !loading && !loadFailed && !needsLogin && !unavailable}}" class="editor-save-state {{dirty ? 'editor-save-dirty' : ''}}">{{dirty ? '有未保存的修改' : '已保存'}}</view>
+    <view class="draft-heading">
+      <view class="community-title">{{previewing ? '游记预览' : id ? '编辑游记' : '写一篇游记'}}</view>
+      <button wx:if="{{!loading && !loadFailed && !needsLogin && !unavailable && !localPending}}" id="preview-note" class="community-button draft-preview-button" bindtap="togglePreview" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}">{{previewing ? '继续编辑' : '预览'}}</button>
+    </view>
+    <view class="community-sub">{{previewing ? '仅本人可见。返回编辑后可保存草稿或提交审核。' : '修改会自动暂存到本机。请手动保存到服务器，审核通过后才会公开。'}}</view>
+    <block wx:if="{{!loading && !loadFailed && !needsLogin && !unavailable}}">
+      <view wx:if="{{(dirty || id) && !localPending}}" class="editor-save-state {{dirty ? 'editor-save-dirty' : ''}}">{{dirty ? (localSaved ? '本机已暂存，尚未保存到服务器' : '有未保存的修改') : '已保存到服务器'}}</view>
+      <view wx:if="{{localError}}" class="editor-tip">{{localError}}</view>
+    </block>
   </view>
   <view wx:if="{{unavailable}}" class="booking-error"><text>{{error}}</text><button class="booking-secondary" bindtap="back">返回我的游记</button></view>
   <view wx:elif="{{needsLogin}}" id="editor-login" class="booking-error"><text>{{error || '请登录后继续编辑'}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-primary" bindtap="login">微信登录，继续编辑</button></view>
   <view wx:elif="{{loading}}" class="state-box">正在读取游记…</view>
   <view wx:elif="{{loadFailed}}" class="booking-error"><text>{{error}}</text><text wx:if="{{requestId}}" bindtap="copyRequestId">复制追踪编号</text><button class="booking-secondary" bindtap="retryLoad">重新读取</button></view>
+  <view wx:elif="{{localPending}}" class="community-reading-card">
+    <view class="editor-label">{{localPending.conflict ? '服务器版本已更新，请核对两版内容' : '找到未同步的本机草稿'}}</view>
+    <block wx:if="{{localPending.conflict}}">
+      <view class="comment-tip">服务器 · {{title || '未命名游记'}} · {{images.length}} 张照片</view>
+      <scroll-view scroll-y class="draft-excerpt">{{content || '暂无正文'}}</scroll-view>
+    </block>
+    <view class="comment-tip">本机 · {{localPending.title}} · {{localPending.count}} 张照片</view>
+    <scroll-view scroll-y class="draft-excerpt">{{localPending.content || '暂无正文'}}</scroll-view>
+    <view class="community-action-row">
+      <button class="community-button community-button-secondary" disabled="{{confirming}}" data-action="discard" bindtap="resolveLocal">放弃本机稿</button>
+      <button class="community-button community-button-primary" disabled="{{confirming}}" data-action="restore" bindtap="resolveLocal">恢复本机稿</button>
+    </view>
+  </view>
+  <view wx:elif="{{previewing}}" class="community-reading-card">
+    <view class="detail-title">{{title || '未填写标题'}}</view>
+    <view class="detail-content" user-select>{{content || '暂未填写正文'}}</view>
+    <view wx:if="{{images.length}}" class="detail-images">
+      <block wx:for="{{images}}" wx:key="id">
+        <image wx:if="{{item.url}}" src="{{item.url}}" mode="widthFix" lazy-load data-id="{{item.id}}" data-url="{{item.url}}" bindtap="previewImage" binderror="imageFailed"/>
+        <view wx:else class="editor-tip">照片暂不可用，请返回编辑重试。</view>
+      </block>
+    </view>
+    <view wx:if="{{scenicId}}" class="detail-scenic">关联景点 · {{spotNames[scenicIndex]}}</view>
+    <button class="community-button community-button-secondary draft-back" bindtap="togglePreview">返回编辑</button>
+  </view>
   <block wx:else>
     <view wx:if="{{notice}}" id="editor-notice" class="editor-tip">{{notice}}</view>
     <view wx:if="{{settling}}" class="editor-tip">正在确认上次操作结果，请稍候再保存或提交。</view>
@@ -30,7 +61,8 @@
     <view class="community-reading-card editor-field"><view class="editor-label"><text>旅途照片</text><text>{{images.length}} / 9</text></view>
       <view class="editor-images">
         <view wx:for="{{images}}" wx:key="id" class="editor-image">
-          <image src="{{item.url}}" mode="aspectFill" data-url="{{item.url}}" bindtap="previewImage"/>
+          <image wx:if="{{item.url}}" src="{{item.url}}" mode="aspectFill" data-id="{{item.id}}" data-url="{{item.url}}" bindtap="previewImage" binderror="imageFailed"/>
+          <button wx:else class="community-button community-button-secondary draft-retry" data-index="{{index}}" bindtap="retryImage" disabled="{{settling || saving || selecting || uploading || submitting || confirming || deleting}}">重试读取</button>
           <button class="remove" aria-label="移除此图片" data-index="{{index}}" disabled="{{selecting || uploading || confirming || deleting}}" bindtap="removeImage">×</button>
         </view>
         <button wx:if="{{images.length < 9}}" class="editor-add" disabled="{{selecting || uploading || confirming || deleting || saving || submitting || settling}}" bindtap="chooseImages">

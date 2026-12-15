@@ -20,7 +20,8 @@ function harness(screen = 'index') {
   const api = module('utils/api.js', name => ({ './session': session, './local-images': localImages, './wechat-login': { getWechatCode() { throw Error('Fixture must not call wx.login') } } })[name])
   const loginFlow = module('utils/login-flow.js', name => ({ './session': session, './hotel': require('../miniprogram/utils/hotel') })[name])
   const profilePage = module('utils/profile-page.js', name => ({ './api': api, './session': session })[name])
-  const modules = { '../../utils/api': api, '../../utils/session': session, '../../utils/login-flow': loginFlow, '../../utils/profile-page': profilePage }
+  const modules = { '../../utils/inbox': require('../miniprogram/utils/inbox'),
+    '../../utils/note-draft': require('../miniprogram/utils/note-draft'), '../../utils/api': api, '../../utils/session': session, '../../utils/login-flow': loginFlow, '../../utils/profile-page': profilePage }
   function makePage(name) {
     let definition
     vm.runInNewContext(read('pages/me/' + name + '.js'), { ...environment, Page: value => { definition = value }, require: dependency => modules[dependency] })
@@ -304,11 +305,15 @@ const profileRequest = h => h.requests.findLast(row => row.url.endsWith('/me'))
 
 test('我的页只取一次订单计数，不保存订单内容，点击四个数量进入对应队列', async () => {
   const h = harness(), loading = h.page.onShow()
-  assert.equal(h.requests.length, 2)
+  assert.equal(h.requests.length, 3)
+  assert.equal(h.requests.filter(row => row.url.includes('/me/orders?')).length, 1)
+  const alert = h.requests.find(row => row.url.endsWith('/me/messages?page=1&size=10'))
+  h.respond(alert, { items: [{ id: 'ORDER-8-0', target: '不可带入资料页' }] })
   assert.equal(countRequest(h).header.Authorization, 'Bearer fixture-session-a')
   h.respond(countRequest(h), { items: [{ orderNo: '不可带入资料页' }], counts: { ...counts, extra: '不可带入资料页' } })
   h.respond(profileRequest(h), profile('a'))
   await loading
+  assert.equal(h.page.data.hasUnread, true)
   assert.deepEqual(structuredClone(h.page.data.orderCounts), counts)
   assert.doesNotMatch(JSON.stringify(h.page.data), /不可带入资料页|fixture-session-a/)
   assert.equal(h.session.get().profile.orderCounts, undefined)
@@ -388,6 +393,10 @@ test('换账号、同账号换令牌后只呈现新会话统计，当前会话�
     await next
     h.respond(old, { counts: { ...counts, pendingTicket: 100 } })
     await first
+    const oldInbox = h.requests.find(row => row.url.includes('/me/messages?'))
+    h.respond(oldInbox, { items: [{ id: 'ORDER-7-0' }] })
+    await flush()
+    assert.equal(h.page.data.hasUnread, false)
     assert.deepEqual(structuredClone(h.page.data.orderCounts), counts)
     const expired = h.page.loadOrderCounts()
     h.respond(countRequest(h), null, 401, 'UNAUTHENTICATED')

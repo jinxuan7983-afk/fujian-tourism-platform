@@ -53,7 +53,7 @@ class M6ContractMatrixTest {
     @MockitoSpyBean BusinessClock clock;
     static HttpServer upstream;
     static final Path DESIGN=Path.of("../../开发文档/05_接口设计文档.md");
-    static final int ENDPOINT_COUNT=114;
+    static final int ENDPOINT_COUNT=115;
     final List<Map<String,Object>> rows=new ArrayList<>();
     static final String PASSWORD="MatrixOnly_12345678";
     String prefix,adminToken,userToken,otherToken,expiredToken,revokedToken,orderNo,otherOrder;
@@ -189,6 +189,7 @@ class M6ContractMatrixTest {
         case "U43"->plan(method,"/map/places?keyword="+prefix+"&city=福州",null,200,"places");
         case "U44"->hotelRefundRequest(e);
         case "U45"->guestCheckIn(e);
+        case "U46"->plan(method,"/me/messages",null,200,"page");
         case "A63","A64","A65","A66"->hotelAction(e);
         case "C01"->plan(method,"/assets",null,201,"id");case "C02"->plan(method,"/assets/"+privateImage+"/access",null,200,"access");case "C03"->plan(method,media.link(privateImage,"PRIVATE_USER",user,0).substring(7),null,200,"media");
         case "A01"->plan(method,"/admin/auth/login",m("username",prefix,"password",PASSWORD),200,"session");case "A02"->plan(method,"/admin/me",null,200,"profile");case "A03"->plan(method,"/admin/auth/logout",null,200,"ack");case "A04"->plan(method,"/admin/me/password",m("oldPassword",PASSWORD,"newPassword","MatrixChanged_1234"),200,"ack");
@@ -239,7 +240,7 @@ class M6ContractMatrixTest {
         if(e.path().contains("{"))return new Plan(p.method(),base.replaceFirst("/(?:[0-9]+|[TH][0-9a-f]{32})(?=/|$)","/!"),p.body(),400,p.shape());
         return new Plan("GET",base+"?page=0",null,400,p.shape());
     }
-    String role(Endpoint e){if(e.id().equals("A01")||e.id().equals("U01"))return "LOGIN";if(e.id().startsWith("A"))return "ADMIN";if(e.id().equals("C02"))return "FILE_ACCESS";if(e.id().equals("C03"))return "SIGNED";if(e.id().equals("C01"))return "BOTH";return Set.of("U02","U03","U04","U20","U21","U22","U23","U24","U27","U28","U29","U30","U31","U32","U33","U35","U36","U37","U38","U39","U44","U45").contains(e.id())?"USER":"PUBLIC";}
+    String role(Endpoint e){if(e.id().equals("A01")||e.id().equals("U01"))return "LOGIN";if(e.id().startsWith("A"))return "ADMIN";if(e.id().equals("C02"))return "FILE_ACCESS";if(e.id().equals("C03"))return "SIGNED";if(e.id().equals("C01"))return "BOTH";return Set.of("U02","U03","U04","U20","U21","U22","U23","U24","U27","U28","U29","U30","U31","U32","U33","U35","U36","U37","U38","U39","U44","U45","U46").contains(e.id())?"USER":"PUBLIC";}
     void assertShape(Endpoint e,Plan p,JsonNode data){switch(p.shape()){
         case "page"->{assertTrue(data.path("items").isArray());assertTrue(data.path("total").isIntegralNumber());assertTrue(data.path("page").isInt());assertTrue(data.path("size").isInt());for(var item:data.path("items"))if(item.has("id"))assertTrue(item.path("id").isTextual());}
         case "array"->assertTrue(data.isArray());case "id","profile"->{assertTrue(data.path("id").isTextual());assertFalse(data.has("passwordHash"));assertFalse(data.has("openid"));}

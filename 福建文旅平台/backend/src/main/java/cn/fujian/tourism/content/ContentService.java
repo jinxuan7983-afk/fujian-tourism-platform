@@ -22,6 +22,9 @@ public class ContentService {
     private static LocalDateTime date(Object value){return value instanceof LocalDateTime t?t:((java.sql.Timestamp)value).toLocalDateTime();}
     private static LocalDateTime local(OffsetDateTime value){if(!value.getOffset().equals(ZoneOffset.ofHours(8)))throw Problem.invalid("活动日期时间须带+08:00时区");return value.toLocalDateTime();}
     public Map<String,Object> list(String type,Long admin,int page,int size,String keyword,String category,String city,String status,String phase) {
+        return list(type,admin,page,size,keyword,category,city,status,phase,"");
+    }
+    public Map<String,Object> list(String type,Long admin,int page,int size,String keyword,String category,String city,String status,String phase,String scenicId) {
         boolean article=table(type).equals("article");
         if(page<1 || page>100000 || size<1 || size>50 || keyword.length()>50 || city.length()>32)throw Problem.invalid("查询参数不正确");
         if(!category.isEmpty() && !Set.of("NEWS","GUIDE").contains(category))throw Problem.invalid("资讯分类不正确");
@@ -29,6 +32,12 @@ public class ContentService {
         if(!phase.isEmpty() && !Set.of("UPCOMING","ONGOING","ENDED").contains(phase))throw Problem.invalid("活动阶段不正确");
         var args=new ArrayList<Object>();String where=admin==null?" WHERE status='PUBLISHED'":" WHERE 1=1";
         if(!keyword.isBlank()){where+=" AND title LIKE ? ESCAPE '!'";args.add("%"+keyword.trim().replace("!","!!").replace("%","!%").replace("_","!_")+"%");}
+        if(!scenicId.isEmpty()){
+            if(!article || admin!=null || !"GUIDE".equals(category))throw Problem.invalid("仅公开旅行攻略支持景点筛选");
+            where+=" AND EXISTS (SELECT 1 FROM scenic_spot s WHERE s.id=? AND s.status='PUBLISHED' "
+                    +"AND (LOCATE(s.name,article.title)>0 OR LOCATE(s.name,article.summary)>0))";
+            args.add(CatalogService.id(scenicId));
+        }
         if(article && !category.isEmpty()){where+=" AND category=?";args.add(category);}
         if(!article && !city.isEmpty()){where+=" AND city=?";args.add(city);}
         if(admin!=null && !status.isEmpty()){where+=" AND status=?";args.add(status);}

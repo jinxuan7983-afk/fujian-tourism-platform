@@ -6,7 +6,7 @@
 .panel-title{min-width:0;font-size:38rpx;font-weight:650;color:#234d3d}
 .city-picker{display:flex;align-items:center;min-height:68rpx;max-width:238rpx;padding:10rpx 18rpx;border-radius:14rpx;background:#edf2e7;border:1rpx solid #dce5d7;font-size:24rpx;line-height:1.4;color:#315f45}
 .tour-map{width:100%;height:40vh;min-height:440rpx;max-height:560rpx}
-.map-panel{padding:22rpx 28rpx calc(36rpx + env(safe-area-inset-bottom))}.map-toolbar{display:flex;gap:12rpx;align-items:center}
+.map-panel{padding:22rpx 28rpx calc(36rpx + env(safe-area-inset-bottom))}.map-toolbar{display:flex;flex-wrap:wrap;gap:12rpx;align-items:center}
 .tool-button{display:flex;align-items:center;justify-content:center;min-height:72rpx;background:#fff;border:1rpx solid #dce5d4!important;border-radius:14rpx;font-size:24rpx;color:#315f45}
 .help-button{min-height:72rpx;margin-left:auto!important;padding:0 10rpx!important;background:transparent;font-size:24rpx;color:#546858}
 .map-legend{display:flex;flex-wrap:wrap;gap:10rpx 24rpx;margin-top:12rpx;color:#506454;font-size:22rpx;line-height:1.6}
@@ -122,3 +122,17 @@
 .place-result-source{flex:none;white-space:nowrap}
 .route-travel-note{margin:8rpx 0 16rpx;color:#70522e}
 .retained-target{color:#506b47}
+.target-actions{display:flex;gap:10rpx;margin-top:6rpx}
+.target-actions button{flex:1;min-height:44px;padding:8rpx;border-radius:12rpx;font-size:24rpx}
+.save-target{background:#fff;color:#315f45;border:1rpx solid #c9daca}
+.target-saved{background:#fff8e8;color:#765726;border-color:#ebdab4}
+.map-open-target{background:#e6f1e5;color:#1f5136}
+.shelf-tabs,.shelf-row{display:flex;align-items:center;gap:8rpx}
+.shelf-tabs{flex-wrap:wrap;padding-bottom:8rpx}
+.shelf-tabs button,.shelf-row button{min-height:44px;padding:0 10rpx;font-size:23rpx;background:transparent;color:#496052}
+.shelf-tabs .shelf-active{background:#dfeadd;border-radius:12rpx;font-weight:600;color:#1f5136}
+.shelf-tabs .shelf-clear{margin-left:auto;color:#735d3c}
+.shelf-row{height:52px;box-sizing:border-box;border-top:1rpx solid #dfe7da}
+.shelf-row .shelf-place{flex:1;text-align:left;padding-left:4rpx}
+.shelf-row .shelf-navigate{flex:none;color:#1f5136;font-weight:600}
+.shelf-row .shelf-remove{flex:none;width:44px;font-size:36rpx;color:#735d3c}

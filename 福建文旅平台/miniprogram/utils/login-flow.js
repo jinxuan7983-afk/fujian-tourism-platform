@@ -2,7 +2,7 @@ const session = require('./session')
 const hotel = require('./hotel')
 const HOME = '/pages/index/index'
 const TABS = [HOME, '/pages/community/list', '/pages/me/index']
-const ROUTES = [...TABS, '/pages/me/edit', '/pages/spot/detail', '/pages/content/list', '/pages/content/detail', '/pages/booking/index', '/pages/orders/index', '/pages/orders/detail', '/pages/hotel/list', '/pages/hotel/detail', '/pages/hotel/booking', '/pages/community/detail', '/pages/community/edit', '/pages/community/mine', '/pages/community/comments', '/pages/community/favorites']
+const ROUTES = [...TABS, '/pages/me/edit', '/pages/me/messages', '/pages/spot/detail', '/pages/content/list', '/pages/content/detail', '/pages/booking/index', '/pages/orders/index', '/pages/orders/detail', '/pages/hotel/list', '/pages/hotel/detail', '/pages/hotel/booking', '/pages/community/detail', '/pages/community/edit', '/pages/community/mine', '/pages/community/comments', '/pages/community/favorites']
 function validId(id) { return /^[1-9]\d{0,18}$/.test(id || '') && !(id.length === 19 && id > '9223372036854775807') }
 function normalize(value) {
   if (typeof value !== 'string') return null
@@ -21,7 +21,7 @@ function normalize(value) {
     if (!Object.keys(query).every(key => ['scenicId','city','keyword'].includes(key)) || query.scenicId && !validId(query.scenicId) || (query.city || '').length > 32 || (query.keyword || '').length > 100) return null
     const params = ['scenicId','city','keyword'].filter(key => query[key]).map(key => key + '=' + encodeURIComponent(query[key])); return route + (params.length ? '?' + params.join('&') : '')
   }
-  if (TABS.includes(route) || route === '/pages/me/edit') return Object.keys(query).length ? null : route
+  if (TABS.includes(route) || route === '/pages/me/edit' || route === '/pages/me/messages') return Object.keys(query).length ? null : route
   if (route === '/pages/community/detail') return Object.keys(query).every(key => key === 'id') && validId(query.id) ? route + '?id=' + query.id : null
   if (route === '/pages/community/edit') return Object.keys(query).length === 0 ? route : Object.keys(query).length === 1 && validId(query.id) ? route + '?id=' + query.id : null
   if (['/pages/community/mine', '/pages/community/comments', '/pages/community/favorites'].includes(route)) return Object.keys(query).length ? null : route
@@ -45,7 +45,7 @@ function normalize(value) {
 function safeReturn(value) { return normalize(value) || HOME }
 function pageUrl(page) {
   const path = '/' + String(page.route || '').replace(/^\//, '')
-  if (TABS.includes(path) || path === '/pages/me/edit') return path
+  if (TABS.includes(path) || path === '/pages/me/edit' || path === '/pages/me/messages') return path
   const options = page.options || {}
   if (['/pages/orders/index','/pages/community/mine','/pages/community/comments','/pages/community/favorites'].includes(path)) return path
   const keys = path === '/pages/hotel/booking' ? ['hotelId','roomTypeId','checkIn','checkOut','quantity'] : path === '/pages/hotel/list' ? ['scenicId','city','keyword'] : ['/pages/hotel/detail','/pages/spot/detail','/pages/community/detail','/pages/community/edit'].includes(path) ? ['id'] : path === '/pages/booking/index' ? ['scenicId','ticketProductId'] : path === '/pages/orders/detail' ? ['orderNo'] : path === '/pages/content/detail' ? ['type','id'] : ['type','category','phase','city']

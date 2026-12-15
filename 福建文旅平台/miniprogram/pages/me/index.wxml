@@ -84,6 +84,10 @@
     <view class="card feature-card">
       <view class="section-title">更多服务</view>
       <view class="feature-grid more-grid">
+        <button id="me-messages" class="tile" bindtap="messages" aria-label="{{hasUnread ? '消息中心，有新消息' : '消息中心'}}">
+          <view class="message-icon"><view class="envelope"></view><view wx:if="{{hasUnread}}" class="unread-dot"></view></view>
+          <text>消息中心</text>
+        </button>
         <navigator id="me-news" class="tile" url="/pages/content/list?type=articles" hover-class="tile-pressed">
           <image class="more-icon" src="/assets/me/news.png" mode="aspectFit"/>
           <text>文旅资讯</text>

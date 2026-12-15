@@ -237,3 +237,8 @@ page{background:#f2f5ef}
   .identity-avatar{width:90rpx;height:90rpx}
   .account-hero button.identity-action,.explore-card button.explore-action{width:134rpx;min-width:134rpx;max-width:134rpx}
 }
+
+.message-icon{position:relative;width:48rpx;height:48rpx;display:flex;align-items:center;justify-content:center}
+.envelope{width:38rpx;height:29rpx;border:3rpx solid #315c4b;border-radius:7rpx;overflow:hidden;box-sizing:border-box}
+.envelope:before{content:"";display:block;width:22rpx;height:22rpx;border:3rpx solid #315c4b;transform:translate(2rpx,-17rpx) rotate(45deg);border-radius:4rpx}
+.unread-dot{position:absolute;right:-6rpx;top:-4rpx;width:14rpx;height:14rpx;border:3rpx solid white;border-radius:50%;background:#ce503c}

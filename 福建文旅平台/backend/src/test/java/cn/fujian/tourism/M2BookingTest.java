@@ -219,6 +219,16 @@ class M2BookingTest {
         assertEquals(2400,approved.path("refundedAmountCents").asInt());
         assertEquals("REFUNDED",call("POST",adminPath+"/refund",approval,adminToken,200).at("/data/refundStatus").asText());
         assertEquals(7,approved.path("events").size());
+        var feed=call("GET","/api/v1/me/messages?size=2",null,ownerToken,200).path("data");
+        // 同一用户还有一张未付款即取消的门票，创建、取消各产生一条消息。
+        assertEquals(9,feed.path("total").asInt());
+        assertEquals(no,feed.at("/items/0/target").asText());
+        assertEquals("DEMO_REFUND",feed.at("/items/0/action").asText());
+        assertEquals("REFUND_REQUEST",feed.at("/items/1/action").asText());
+        assertFalse(feed.toString().contains(approval.get("reason").toString()));
+        var older=call("GET","/api/v1/me/messages?page=2&size=2",null,ownerToken,200).path("data");
+        assertEquals("REFUND_REJECT",older.at("/items/0/action").asText());
+        assertNotEquals(feed.at("/items/1/id"),older.at("/items/1/id"));
         assertEquals(1,count("SELECT COUNT(*) FROM order_event WHERE order_id=? AND action='DEMO_REFUND'",raw(no).get("id")));
         stock(0,0);
     }
@@ -249,6 +259,11 @@ class M2BookingTest {
         var revealed=call("GET","/api/v1/admin/orders/"+no+"?revealPhone=true",null,adminToken,200).path("data");
         assertEquals("13800001234",revealed.path("contactPhone").asText());
         assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE action='ORDER_PHONE_VIEW' AND target_id=?",no));
+        var messages=call("GET","/api/v1/me/messages",null,tokens.get(0),200).path("data");
+        assertEquals(no,messages.at("/items/0/target").asText());
+        assertEquals("CREATE",messages.at("/items/0/action").asText());
+        assertFalse(messages.toString().contains("contact"));
+        assertEquals(0,call("GET","/api/v1/me/messages",null,tokens.get(1),200).at("/data/total").asInt(-1));
         String logPath="/api/v1/admin/operation-logs?orderNo=";
         var trace=call("GET",logPath+no.toUpperCase(java.util.Locale.ROOT),null,adminToken,200).path("data");
         assertEquals(1,trace.path("total").asInt());

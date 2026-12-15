@@ -3,6 +3,7 @@ const session = require('../../utils/session')
 const { uuid } = require('../../utils/behavior')
 const community = require('../../utils/community')
 const receipts = require('../../utils/community-receipt')
+const drafts = require('../../utils/note-draft')
 const loginFlow = require('../../utils/login-flow')
 const idle = { selecting: false, uploading: false, saving: false, submitting: false, confirming: false, deleting: false, settling: false }
 Page({
@@ -11,7 +12,7 @@ Page({
     spotNames: ['不关联景点'], spots: [], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, scenicNotice: '', scenicChecking: false,
     images: [], loading: true, loadFailed: false, reloadAvailable: false,
     ...idle, error: '', requestId: '', dirty: false, unavailable: false, needsLogin: false,
-    published: false, notice: ''
+    published: false, notice: '', previewing: false, localSaved: false, localError: '', localPending: null
   },
   onLoad(options) {
     this._unloaded = false
@@ -31,6 +32,7 @@ Page({
     const value = session.get()
     this._owner = community.identityKey(value)
     this._ownerId = value && value.profile ? String(value.profile.id) : ''
+    this._draftScope = value?.token ? drafts.scope(getApp().globalData, this._ownerId) : ''
     this._logoutVersion = this.logoutVersion()
     this.paint({ id: this._id })
     if (!value) {
@@ -49,7 +51,7 @@ Page({
     const enabled = this._visible !== false && !this._unloaded && !this._invalidated && (this.data.dirty || this.data.settling || this.data.saving || this.data.submitting || this.data.uploading)
     if (enabled && !this._leaveGuardEnabled && typeof wx.enableAlertBeforeUnload === 'function') {
       const attempt = {}; this._leaveGuardAttempt = attempt
-      wx.enableAlertBeforeUnload({ message: '内容尚未保存或操作未完成。可继续编辑并保存草稿，或确认放弃本页修改。',
+      wx.enableAlertBeforeUnload({ message: '修改尚未保存到服务器或操作未完成。离开前请确认本机草稿已保存。',
         success: () => { if (this._leaveGuardAttempt === attempt && !this._unloaded) this._leaveGuardReady = true },
         fail: () => { if (this._leaveGuardAttempt === attempt) { this._leaveGuardReady = false; this._leaveGuardEnabled = false } } })
       this._leaveGuardEnabled = true
@@ -62,18 +64,23 @@ Page({
   cancelRedirect() { clearTimeout(this._redirectTimer); this._redirectTimer = null },
   context() { return { epoch: this._epoch, owner: this._owner } },
   sameContext(context) { return !this._unloaded && !this._invalidated && context.epoch === this._epoch && context.owner === this._owner && (context.loadSerial === undefined || context.loadSerial === this._loadSerial) },
-  isOwner() { return !this._unloaded && !this._invalidated && !this.data.needsLogin && this._logoutVersion === this.logoutVersion() && !!this._owner && this._owner === community.identityKey(session.get()) },
+  sameEnvironment() { return !this._draftScope || this._draftScope === drafts.scope(getApp().globalData, this._ownerId) },
+  isOwner() { return !this._unloaded && !this._invalidated && !this.data.needsLogin && this.sameEnvironment() && this._logoutVersion === this.logoutVersion() && !!this._owner && this._owner === community.identityKey(session.get()) },
   syncSession(error) {
     if (this._unloaded || this._invalidated || !this._ownerId) return false
     const current = session.get(), id = current && current.profile ? String(current.profile.id) : ''
-    if (this._logoutVersion !== this.logoutVersion() || (current && id !== this._ownerId)) {
+    if (!this.sameEnvironment() || this._logoutVersion !== this.logoutVersion() || (current && id !== this._ownerId)) {
+      if (this._logoutVersion !== this.logoutVersion()) this.clearLocal()
+      this.stopLocalTimer(); this._local = null
       this._invalidated = true; this._draftRequest = null; this._draftReceipt = null; this._epoch++; this._operation = null; this._receipt = null; this.cancelRedirect()
       this._spotSequence++; this._scenicSequence++; this._spotMatches = []; this._spotQuery = ''; this._selectedSpot = null
-      this.paint({ ...idle, title: '', content: '', images: [], scenicId: '', scenicIndex: 0, scenicNotice: '', scenicChecking: false, spots: [], spotNames: ['不关联景点'], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, dirty: false, loading: false, needsLogin: false, unavailable: true, notice: '', requestId: '', error: '登录身份已变化，请从我的游记重新打开' })
+      this.paint({ ...idle, title: '', content: '', images: [], scenicId: '', scenicIndex: 0, scenicNotice: '', scenicChecking: false, spots: [], spotNames: ['不关联景点'], spotKeyword: '', spotLoading: false, spotError: '', spotPage: 0, spotTotal: 0, spotLoadedCount: 0, spotHasMore: false, dirty: false, loading: false, needsLogin: false, unavailable: true, notice: '', requestId: '', error: '登录身份或环境已变化，请从我的游记重新打开',
+        previewing: false, localPending: null, localSaved: false, localError: '' })
       return false
     }
     if (!current) {
       if (!this.data.needsLogin) {
+        this.stopLocalTimer()
         this._epoch++; this._operation = null; this.cancelRedirect()
         this.paint({ ...idle, settling: !!this._pendingWrite, loading: false, spotLoading: false, scenicChecking: false, needsLogin: true, error: error ? error.message : '登录已过期，未提交内容已保留，请重新登录后继续', requestId: error && error.requestId || '' })
       }
@@ -82,8 +89,9 @@ Page({
     const owner = community.identityKey(current)
     if (owner !== this._owner || this.data.needsLogin) {
       this._epoch++; this._owner = owner; this._operation = null; this.cancelRedirect()
-      this.paint({ ...idle, settling: !!this._pendingWrite, needsLogin: false, error: '', requestId: '', notice: this._pendingWrite ? '登录已恢复，正在确认上次操作结果，请稍候' : '登录已恢复，当前内容尚未自动保存或提交' })
+      this.paint({ ...idle, settling: !!this._pendingWrite, needsLogin: false, error: '', requestId: '', notice: this._pendingWrite ? '登录已恢复，正在确认上次操作结果，请稍候' : '登录已恢复，未自动提交游记' })
       if (!this._ready) this.bootstrap()
+      else this.flushLocal()
     }
     this.applyReceipt()
     return true
@@ -97,10 +105,138 @@ Page({
     }
     this.syncLeaveGuard()
   },
-  onHide() { this._visible = false; this.disableLeaveGuard() },
-  onUnload() { this._unloaded = true; this._epoch++; this._spotSequence++; this._operation = null; this.cancelRedirect(); this.disableLeaveGuard() },
+  onHide() { this._visible = false; this.flushLocal(); this.disableLeaveGuard() },
+  onUnload() { this._visible = false; this.flushLocal(); this._unloaded = true; this._epoch++; this._spotSequence++; this._operation = null; this.cancelRedirect(); this.disableLeaveGuard() },
   login() { loginFlow.open(this._returnTo) },
   draftReceiptAddress() { return receipts.slot(getApp().globalData, this._ownerId, 'draft') },
+  stopLocalTimer() { clearTimeout(this._localTimer); this._localTimer = null },
+  localFailure(error) {
+    const message = error?.code === 'LOCAL_DRAFT_CONFLICT' ? error.message : '本机草稿存取失败，请检查存储空间并手动保存到服务器。'
+    this.paint({ localSaved: false, localError: message })
+  },
+  openLocal(recovering = false) {
+    if (!this._draftScope || !this.isOwner()) return
+    try {
+      const local = drafts.open(wx, this._draftScope, this._id)
+      this._local = local
+      if (recovering && !local.current) {
+        const original = drafts.open(wx, this._draftScope, '')
+        if (original.current) {
+          if (!drafts.matches(original.current, this.data)) local.write(original.current)
+          original.clear()
+        }
+      }
+      if (local.current && drafts.matches(local.current, this.data)) local.clear()
+      const item = local.current
+      this.paint({ localError: '', localSaved: false, localPending: item ? {
+        title: item.title || '未命名游记', content: item.content,
+        count: item.imageAssetIds.length, conflict: item.version !== this.data.version
+      } : null })
+    } catch (error) { this.localFailure(error) }
+  },
+  flushLocal() {
+    this.stopLocalTimer()
+    if (!this._local || !this._ready || !this.data.dirty || this.data.localPending || this.data.unavailable ||
+        this._local.id !== this._id || this.data.localSaved) return
+    try {
+      if (!this.isOwner()) return
+      this._local.write(drafts.snapshot(this.data))
+      this.paint({ localSaved: true, localError: '' })
+    } catch (error) { this.localFailure(error) }
+  },
+  clearLocal() {
+    this.stopLocalTimer()
+    try { this._local?.clear(); this.paint({ localSaved: false, localPending: null, localError: '' }) }
+    catch (error) { this.localFailure(error) }
+  },
+  acknowledgeLocal() {
+    if (!this._local || !this.isOwner()) return
+    // 新建请求成功时，期间继续输入的内容改用新游记编号和最新版本保存。
+    try {
+      if (this._local.id !== this._id) {
+        const next = drafts.open(wx, this._draftScope, this._id)
+        if (next.current) throw drafts.conflict()
+        if (this.data.dirty) next.write(drafts.snapshot(this.data))
+        this._local.clear()
+        this._local = next
+      } else if (this.data.dirty) this._local.write(drafts.snapshot(this.data))
+      else this._local.clear()
+      this.stopLocalTimer()
+      this.paint({ localSaved: this.data.dirty, localError: '' })
+    } catch (error) { this.localFailure(error) }
+  },
+  async localImage(id) {
+    try {
+      const access = await api.request('/assets/' + id + '/access')
+      if (String(access.assetId) === id && access.url) return { id, url: api.media(access.url) }
+    } catch (_) { /* 图片可能已清理，保留编号，让作者重试或主动移除。 */ }
+    return { id, url: '' }
+  },
+  imageFailed(event) {
+    if (!this.isOwner()) return
+    const { id, url } = event.currentTarget.dataset
+    const index = this.data.images.findIndex(item => item.id === id && item.url === url)
+    if (index < 0 || !url) return
+    // 即使图片签名过期，也只撤下过期链接，不得丢失作者挑选的图片编号。
+    const images = this.data.images.slice()
+    images[index] = { id, url: '' }
+    this.paint({ images })
+  },
+  async retryImage(event) {
+    const index = Number(event.currentTarget.dataset.index), image = this.data.images[index]
+    if (!image || image.url) return
+    const operation = this.begin('selecting'); if (!operation) return
+    try {
+      const resolved = await this.localImage(image.id)
+      if (!this.active(operation)) return
+      if (!resolved.url) { wx.showToast({ title: '照片暂不可用，可移除后重传', icon: 'none' }); return }
+      const images = this.data.images.slice(); images[index] = resolved
+      this.paint({ images })
+    } finally { this.finish(operation) }
+  },
+  async resolveLocal(event) {
+    const pending = this.data.localPending
+    if (!pending || !this._local?.current) return
+    const restore = event.currentTarget.dataset.action === 'restore'
+    const operation = this.begin('confirming', true); if (!operation) return
+    try {
+      if (!restore || pending.conflict) {
+        const confirmed = await new Promise(resolve => wx.showModal({
+          title: restore ? '服务器版本已更新' : '放弃本机草稿？',
+          content: restore ? '将用本机内容继续编辑。请核对两版差异，手动保存后才会替换服务器内容。' : '此操作会清除此份本机草稿，无法恢复。',
+          confirmText: restore ? '继续编辑' : '确认放弃', success: res => resolve(res.confirm), fail: () => resolve(false)
+        }))
+        if (!confirmed || !this.active(operation)) return
+      }
+      this._local.verify()
+      if (!restore) { this.clearLocal(); return }
+      const { title, content, scenicId, imageAssetIds } = this._local.current
+      const [selected, images] = await Promise.all([
+        scenicId ? this._spotMatches.find(item => item.id === scenicId) || this.fetchScenic(scenicId) : null,
+        Promise.all(imageAssetIds.map(id => this.data.images.find(item => item.id === id && item.url) || this.localImage(id)))
+      ])
+      if (!this.active(operation)) return
+      this._local.verify()
+      this._revision++; this._scenicSequence++; this._selectedSpot = selected
+      this.paint({ title, content, scenicId, images, ...this.spotOptions(scenicId), dirty: true,
+        localSaved: false, localPending: null, notice: [this.data.notice, '已恢复本机草稿。请核对后手动保存到服务器。'].filter(Boolean).join(' ') })
+      this.flushLocal()
+    } catch (error) {
+      if (!this.active(operation)) return
+      // 恢复提示页只展示已保存的两版。另一页此时写入或删除，不能继续用旧快照确认。
+      if (error?.code === 'LOCAL_DRAFT_CONFLICT') {
+        this.openLocal()
+        this.paint({ localError: '其他页面已更新本机草稿，请重新核对。' })
+      } else this.localFailure(error)
+    }
+    finally { this.finish(operation) }
+  },
+  togglePreview() {
+    if (!this.syncSession() || !this._ready || this._operation || this._pendingWrite || this.data.unavailable || this.data.localPending) return
+    this.flushLocal()
+    this.paint({ previewing: !this.data.previewing })
+    if (wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 0 })
+  },
   async bootstrap() {
     const context = { ...this.context(), loadSerial: ++this._loadSerial, revision: this._revision }
     this.paint({ loading: true, loadFailed: false, error: '', requestId: '' })
@@ -125,13 +261,14 @@ Page({
       }
       if (this._id) {
         const loaded = await this.loadNote(context)
+        if (loaded && this.current(context)) this.openLocal(!!this._recoveringDraft)
         if (loaded && this._recoveringDraft) {
           receipts.clear(wx, this._recoveringDraft)
           this._recoveringDraft = null
           this._draftReceipt = null
           this.paint({ notice: '已找回上次保存的游记，可以继续编辑。' })
         }
-      } else { this._ready = true; this.paint({ loading: false }) }
+      } else { this._ready = true; this.paint({ loading: false }); this.openLocal() }
     } catch (error) {
       if (this.sameContext(context) && this.syncSession(error) && this.sameContext(context)) {
         this.paint({ loading: false, loadFailed: true, error: error.message, requestId: error.requestId || '' })
@@ -195,7 +332,10 @@ Page({
       const selected = scenicId ? this._spotMatches.find(spot => spot.id === scenicId) || await this.fetchScenic(scenicId) : null
       if (!this.current(context) || context.revision !== this._revision) { if (this.sameContext(context)) this.paint({ loading: false }); return }
       this._selectedSpot = selected; this._scenicSequence++
-      const reason = note.status === 'HIDDEN' ? '游记已下架：' + (note.reviewReason || '请修改内容') + '。保存为草稿后可重新提交审核。' : ''
+      const reason = ['HIDDEN', 'REJECTED'].includes(note.status)
+        ? (note.status === 'HIDDEN' ? '游记已下架。' : '游记审核未通过。') +
+          (note.reviewReason || '请修改内容') + '。保存为草稿后可重新提交审核。'
+        : ''
       this._ready = true
       this.paint({
         id: String(note.id), loading: false, loadFailed: false, reloadAvailable: false, version: note.version, status: note.status, title: note.title, content: note.content,
@@ -212,10 +352,12 @@ Page({
   },
   noteImages(note) { return (note.imageAssetIds || []).map((id, index) => ({ id: String(id), url: api.media((note.imageUrls || [])[index]) })) },
   change(patch) {
-    if (!this.syncSession() || !this._ready || this.data.unavailable || this.data.deleting || this.data.confirming) return
+    if (!this.syncSession() || !this._ready || this.data.unavailable || this.data.localPending || this.data.previewing || this.data.deleting || this.data.confirming) return
     if (this._redirectTimer) patch.notice = '内容已更新，新修改尚未保存；已提交的版本仍需审核'
     this.cancelRedirect(); this._revision++
-    this.paint({ ...patch, dirty: true })
+    this.paint({ ...patch, dirty: true, localSaved: false })
+    this.stopLocalTimer()
+    if (this._local) this._localTimer = setTimeout(() => this.flushLocal(), 600)
   },
   titleInput(event) { this.change({ title: event.detail.value }) },
   contentInput(event) { this.change({ content: event.detail.value }) },
@@ -229,8 +371,8 @@ Page({
     this._selectedSpot = spot
     this.change({ scenicIndex: index, scenicId: spot ? spot.id : '', scenicNotice: this.scenicMessage(spot), scenicChecking: false })
   },
-  begin(kind) {
-    if (!this.syncSession() || !this._ready || this.data.unavailable || this._operation || this._pendingWrite || this.data.loading || this.data.loadFailed) return null
+  begin(kind, resolving = false) {
+    if (!this.syncSession() || !this._ready || this.data.unavailable || this.data.previewing || (this.data.localPending && !resolving) || this._operation || this._pendingWrite || this.data.loading || this.data.loadFailed) return null
     this.cancelRedirect()
     const operation = { ...this.context(), kind }
     this._operation = operation
@@ -244,7 +386,7 @@ Page({
     this.paint({ error: error.message, requestId: error.requestId || '', reloadAvailable: error.code === 'VERSION_CONFLICT' || error.code === 'STATE_CONFLICT' })
   },
   recoverable(pending) {
-    if (this._unloaded || this._invalidated || pending.ownerId !== this._ownerId || pending.logoutVersion !== this.logoutVersion()) return false
+    if (this._unloaded || this._invalidated || !this.sameEnvironment() || pending.ownerId !== this._ownerId || pending.logoutVersion !== this.logoutVersion()) return false
     const current = session.get()
     return !current || current.profile && String(current.profile.id) === pending.ownerId
   },
@@ -253,11 +395,13 @@ Page({
     const receipt = this._receipt; this._receipt = null
     this._id = receipt.id
     if (receipt.deleted) {
+      this.clearLocal()
       this.paint({ id: receipt.id, unavailable: true, dirty: false, title: '', content: '', images: [], notice: '', error: '上次操作已删除这篇游记' })
     } else {
       // Only acknowledge server identity/version; the current local draft always wins.
       this.paint({ id: receipt.id, version: receipt.version, status: receipt.status, published: receipt.status === 'PUBLISHED', dirty: true, reloadAvailable: false,
         notice: '上次操作已完成，当前修改已保留，请核对后再保存或提交' })
+      this.acknowledgeLocal()
     }
   },
   async write(operation, path, options) {
@@ -285,6 +429,7 @@ Page({
     try {
       const confirmed = await new Promise(resolve => wx.showModal({ title: '重新读取游记', content: '将放弃此页尚未保存的修改，读取服务器的最新版本。', confirmText: '重新读取', success: res => resolve(res.confirm), fail: () => resolve(false) }))
       if (!confirmed || !this.active(operation)) return
+      this.clearLocal()
       this._ready = false; this._operation = null; this._revision++
       this.paint({ ...idle })
       await this.bootstrap()
@@ -314,8 +459,10 @@ Page({
     const images = this.data.images.slice(); images.splice(index, 1)
     this.change({ images })
   },
-  previewImage(event) { if (this.isOwner()) wx.previewImage({ current: event.currentTarget.dataset.url, urls: this.data.images.map(item => item.url) }) },
+  previewImage(event) { if (this.isOwner() && event.currentTarget.dataset.url) wx.previewImage({ current: event.currentTarget.dataset.url, urls: this.data.images.map(item => item.url).filter(Boolean) }) },
   async saveDraft(operation, silent) {
+    // 点击保存可能早于防抖计时器，先保留当前内容，避免请求返回 401 后会话丢失无法暂存。
+    this.flushLocal()
     const revision = this._revision, title = this.data.title.trim(), content = this.data.content.trim()
     if (title.length > 60) throw new Error('标题最多60个字符')
     if (content.length > 10000) throw new Error('正文最多10000个字符，请精简后再保存')
@@ -354,6 +501,7 @@ Page({
           receipts.clear(wx, pending)
           this.paint({ id: result.id, version: previous.version, status: previous.status, published: previous.status === 'PUBLISHED', dirty: true,
             notice: '已找到上次保存的游记。当前输入仍保留，请核对后再次保存。' })
+          this.acknowledgeLocal()
           return null
         }
       }
@@ -370,6 +518,7 @@ Page({
     this.paint({ id: this._id, version: note.version, status: note.status, dirty, published: false, reloadAvailable: false,
       ...(dirty ? {} : { title: note.title, content: note.content, images: this.noteImages(note) }),
       notice: dirty ? '发送时的草稿已保存，后续修改尚未保存，请核对后再次保存' : '' })
+    this.acknowledgeLocal()
     this._receipt = null
     if (pending) {
       this._draftReceipt = null
@@ -399,6 +548,7 @@ Page({
       const dirty = revision !== this._revision
       this.paint({ version: submitted.version, status: submitted.status, dirty, published: false,
         notice: dirty ? '发送时的版本已提交审核，后来修改仍在此页，请保存后重新提交' : '已提交，等待审核' })
+      this.acknowledgeLocal()
       this._receipt = null
       wx.showToast({ title: dirty ? '已提交旧稿，新修改已保留' : '已提交，等待审核', icon: 'none', duration: 2200 })
       if (!dirty) this.redirectAfter(operation, revision, 600)
@@ -429,6 +579,7 @@ Page({
       this.paint({ confirming: false, deleting: true })
       await this.write(operation, `/me/notes/${this._id}?version=${this.data.version}`, { method: 'DELETE' })
       if (!this.active(operation)) return
+      this.clearLocal()
       this.paint({ unavailable: true, dirty: false, title: '', content: '', images: [], notice: '', error: '游记已删除' })
       this._receipt = null
       wx.showToast({ title: '已删除', icon: 'success' })
@@ -452,7 +603,12 @@ Page({
       choice = await new Promise(resolve => wx.showActionSheet({ itemList: ['保存草稿并离开', '放弃修改并离开', '继续编辑'], success: res => resolve(res.tapIndex), fail: () => resolve(2) }))
       if (!this.active(operation)) return
     } finally { this.finish(operation) }
-    if (choice === 1) this.leave()
+    if (choice === 1) {
+      this.clearLocal()
+      if (this.data.localError) return
+      this.paint({ dirty: false })
+      this.leave()
+    }
     else if (choice === 0) {
       await this.save()
       if (this.isOwner() && !this.data.dirty && !this.data.error && !this.data.saving) this.leave()
