@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import { request } from './api'
+import { stockLabels, stockStatus } from './inventoryStatus.js'
 import { useInventoryCalendar } from './useInventoryCalendar.js'
 const props = defineProps({ product: { type: Object, required: true }, upcoming: Boolean, kind: { type: String, default: 'tickets', validator: value => ['tickets','room-types'].includes(value) } })
 const emit = defineEmits(['close'])
@@ -10,6 +11,9 @@ const {
   changes, missing, canSaveMissing, nextMonth, fillMissing, today, range, days,
   loading, saving, error, notice, bulk, canEdit, load, fill, save
 } = useInventoryCalendar(props, request, { confirmOverwrite })
+const changedDates = computed(() => new Set(changes.value.map(row => row.date)))
+const statusByDate = computed(() => Object.fromEntries(days.value.map(day =>
+  [day.date, stockStatus(day, changedDates.value.has(day.date))])))
 async function confirmOverwrite(summary) {
   try {
     await ElMessageBox.confirm(summary, `确认修改「${props.product.name}」`, {
@@ -37,7 +41,12 @@ onMounted(() => props.upcoming ? nextMonth() : load())
     </div>
     <div class="calendar-bulk"><label>批量单价（分）<el-input-number v-model="bulk.priceCents" :min="0" :max="100000000" :precision="0" :disabled="saving" /></label><label>批量总量<el-input-number v-model="bulk.totalCount" :min="0" :max="1000000" :precision="0" :disabled="saving" /></label><label>售卖状态<el-select v-model="bulk.saleStatus" :disabled="saving"><el-option label="开放售卖" value="OPEN"/><el-option label="关闭售卖" value="CLOSED"/></el-select></label><el-button :disabled="!canEdit" @click="fill">填入本页日期</el-button></div>
     <el-alert v-if="error" :title="error" type="error" :closable="false" show-icon/><el-alert v-if="notice" :title="notice" type="success" :closable="false"/>
-    <div v-loading="loading" class="calendar-days"><article v-for="day in days" :key="`${day.date}:${day.version ?? 'new'}:${saving}`" class="calendar-day"><strong class="day-date">{{ day.date }} <small v-if="day.date < today">历史只读</small><small v-else-if="day.version == null">待配置</small></strong><label>单价（分）<el-input-number v-model="day.priceCents" :min="0" :max="100000000" :precision="0" :controls="false" :disabled="saving || day.date < today" /></label><label>总量<el-input-number v-model="day.totalCount" :min="0" :max="1000000" :precision="0" :controls="false" :disabled="saving || day.date < today" /></label><span>占用 <b>{{ day.heldCount }}</b></span><span>已售 <b>{{ day.soldCount }}</b></span><span>可售 <b>{{ day.totalCount - day.heldCount - day.soldCount }}</b></span><label>售卖<el-select v-model="day.saleStatus" :disabled="saving || day.date < today"><el-option label="开放" value="OPEN"/><el-option label="关闭" value="CLOSED"/></el-select></label></article><div v-if="!days.length && !loading" class="catalog-empty">请选择日期并加载日历</div></div>
+    <div class="stock-legend">
+      <span v-for="(label, key) in stockLabels" :key="key" class="stock-chip" :data-stock="key">{{ label }}</span>
+      <span>余量低指剩余 1 至 5 {{ isRoom ? '间' : '张' }}，编辑时预览保存后的状态</span>
+    </div>
+    <div v-loading="loading" class="calendar-days"><article v-for="day in days" :key="`${day.date}:${day.version ?? 'new'}:${saving}`" class="calendar-day" :data-stock="statusByDate[day.date]"><strong class="day-date">{{ day.date }}
+      <span class="stock-chip">{{ stockLabels[statusByDate[day.date]] }}</span> <small v-if="day.date < today">历史只读</small><small v-else-if="changedDates.has(day.date)">待保存</small></strong><label>单价（分）<el-input-number v-model="day.priceCents" :min="0" :max="100000000" :precision="0" :controls="false" :disabled="saving || day.date < today" /></label><label>总量<el-input-number v-model="day.totalCount" :min="0" :max="1000000" :precision="0" :controls="false" :disabled="saving || day.date < today" /></label><span>占用 <b>{{ day.heldCount }}</b></span><span>已售 <b>{{ day.soldCount }}</b></span><span>可售 <b>{{ day.saleStatus === 'OPEN' ? Math.max(0, day.totalCount - day.heldCount - day.soldCount) : 0 }}</b></span><label>售卖<el-select v-model="day.saleStatus" :disabled="saving || day.date < today"><el-option label="开放" value="OPEN"/><el-option label="关闭" value="CLOSED"/></el-select></label></article><div v-if="!days.length && !loading" class="catalog-empty">请选择日期并加载日历</div></div>
     <template #footer>
       <div class="calendar-footer">
         <span aria-live="polite">{{ changes.length ? `待保存 ${changes.length} 天，仅提交有变动的日期` : '暂无待保存的变更' }}</span>
@@ -49,6 +58,17 @@ onMounted(() => props.upcoming ? nextMonth() : load())
 </template>
 
 <style scoped>
+.stock-legend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#536759;font-size:12px;margin-top:16px}
+[data-stock=available]{--ink:#206342;--tint:#e8f5eb}
+[data-stock=low]{--ink:#90530b;--tint:#fff0d5}
+[data-stock=sold]{--ink:#a13731;--tint:#fdecea}
+[data-stock=paused]{--ink:#465676;--tint:#ebeff9}
+[data-stock=missing]{--ink:#596465;--tint:#eef1f1}
+.stock-chip{display:inline-block;padding:3px 7px;color:var(--ink);background:var(--tint);border-radius:5px;font-weight:500}
+.day-date .stock-chip{display:block;margin-top:5px;width:fit-content}
+.calendar-day[data-stock]{border-left:3px solid var(--ink)}
+@media(max-width:800px){.day-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.day-date .stock-chip{margin:0}}
+
 .calendar-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
 .calendar-footer>span{margin-right:auto;text-align:left;font-size:13px;color:#526e61}
 .calendar-footer :deep(.el-button){margin-left:0}

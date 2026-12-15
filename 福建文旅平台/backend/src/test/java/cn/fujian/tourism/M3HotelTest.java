@@ -267,6 +267,11 @@ class M3HotelTest {
         assertEquals(0,call("GET",query,null,adminToken,200).path("data").path("total").asInt());
         doReturn(date.plusDays(3).atTime(12,0)).when(clock).now();
         assertEquals(2,call("GET",query,null,adminToken,200).path("data").path("total").asInt());
+        var overview=call("GET","/admin/stats/overview?startDate="+date+"&endDate="+date,null,adminToken,200).path("data");
+        assertEquals(2,overview.at("/tasks/overdue").asInt(-1));
+        assertEquals(1,overview.at("/tasks/checkOut").asInt(-1));
+        assertEquals(1,overview.at("/rates/hotel/numerator").asInt(-1));
+        assertEquals(2,overview.at("/rates/hotel/denominator").asInt(-1));
         assertEquals(1,call("GET",query+"&status=CHECKED_IN",null,adminToken,200).path("data").path("total").asInt());
         call("GET",query,null,tokens.get(0),403);
         call("GET","/admin/orders?overdue=true&type=TICKET",null,adminToken,400);

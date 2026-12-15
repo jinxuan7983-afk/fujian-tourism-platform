@@ -112,6 +112,12 @@ class M5AnalyticsTest {
     @Test void amountsUseConfirmationDateAndKeepCancelledConfirmationHistory(){
         order("cancelled","CANCELLED",10000,time.minusDays(3),time.minusDays(1));order("complete","COMPLETED",20000,time.minusDays(1),time.minusDays(1));order("pending","PENDING_PAYMENT",5000,time.minusDays(1),null);
         var report=stats.overview("2080-03-31","2080-04-01");assertEquals("DEMO",report.get("paymentMode"));assertEquals(2L,report.get("createdOrderCount"));assertEquals(2L,report.get("confirmedOrderCount"));assertEquals(30000L,report.get("confirmedAmountCents"));assertEquals(20000L,report.get("currentValidAmountCents"));
+        var rates=(Map<?,?>)report.get("rates");
+        assertEquals(Map.of("numerator",0L,"denominator",2L),rates.get("refund"));
+        assertEquals(Map.of("numerator",0L,"denominator",0L),rates.get("ticket"));
+        var onUseDay=stats.overview("2080-04-10","2080-04-10");
+        assertEquals(Map.of("numerator",1L,"denominator",1L),((Map<?,?>)onUseDay.get("rates")).get("ticket"));
+        assertEquals(((List<?>)report.get("inventoryAlerts")).size(),((Map<?,?>)report.get("tasks")).get("inventory"));
         var daily=stats.orders("2080-03-31","2080-04-01","TICKET");assertEquals(2L,daily.get(0).get("createdCount"));assertEquals(30000L,daily.get(0).get("confirmedAmountCents"));assertEquals(0L,daily.get(1).get("confirmedAmountCents"));assertEquals(0L,stats.orders("2080-03-31","2080-04-01","HOTEL").get(0).get("createdCount"));
     }
     @Test void heatIsRecomputableWithWindowAndOnlyPublicCandidates(){

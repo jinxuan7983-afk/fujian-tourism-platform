@@ -39,7 +39,35 @@ public class StatsService {
             FROM booking_order WHERE payment_mode='DEMO' AND status='CANCELLED'
             AND refund_requested_at IS NOT NULL AND refunded_at IS NULL AND refund_rejected_at IS NULL
             """)));
-        out.put("inventoryAlerts",inventoryAlerts(clock.now().toLocalDate()));
+        var now=clock.now();
+        var today=now.toLocalDate();
+        var alerts=inventoryAlerts(today);
+        out.put("inventoryAlerts",alerts);
+        out.put("tasks",Map.of(
+            "ticket",count("SELECT COUNT(*) FROM booking_order WHERE order_type='TICKET' AND status='CONFIRMED' AND use_date=?",today),
+            "checkIn",count("SELECT COUNT(*) FROM booking_order WHERE order_type='HOTEL' AND status='CONFIRMED' AND check_in=?",today),
+            "checkOut",count("SELECT COUNT(*) FROM booking_order WHERE order_type='HOTEL' AND status='CHECKED_IN' AND check_out=?",today),
+            "overdue",count("SELECT COUNT(*) FROM booking_order WHERE order_type='HOTEL' AND status IN ('CONFIRMED','CHECKED_IN') AND check_out<=?",
+                now.toLocalTime().isBefore(LocalTime.NOON)?today.minusDays(1):today),
+            "refund",out.get("pendingRefundCount"),
+            "notes",count("SELECT COUNT(*) FROM travel_note WHERE status='PENDING'"),
+            "inventory",alerts.size()));
+        // 退款率按支付日归组，核销率与入住率按服务日归组，分母为零时交由前端展示空值。
+        out.put("rates",Map.of(
+            "refund",numeric(db.queryForMap("""
+                SELECT COUNT(refunded_at) numerator,COUNT(*) denominator FROM booking_order
+                WHERE payment_mode='DEMO' AND confirmed_at>=? AND confirmed_at<?
+                """,r.from(),r.until())),
+            "ticket",numeric(db.queryForMap("""
+                SELECT COUNT(CASE WHEN status='COMPLETED' THEN 1 END) numerator,COUNT(*) denominator
+                FROM booking_order WHERE order_type='TICKET' AND confirmed_at IS NOT NULL
+                AND status<>'CANCELLED' AND use_date BETWEEN ? AND ?
+                """,r.start(),r.end())),
+            "hotel",numeric(db.queryForMap("""
+                SELECT COUNT(checked_in_at) numerator,COUNT(*) denominator FROM booking_order
+                WHERE order_type='HOTEL' AND confirmed_at IS NOT NULL
+                AND status<>'CANCELLED' AND check_in BETWEEN ? AND ?
+                """,r.start(),r.end()))));
         var confirmed=confirmTotals(r,"");out.put("confirmedOrderCount",confirmed.get("confirmedCount"));out.put("confirmedAmountCents",confirmed.get("confirmedAmountCents"));out.put("currentValidAmountCents",confirmed.get("currentValidAmountCents"));return out;
     }
     private List<Map<String,Object>> inventoryAlerts(LocalDate today) {
@@ -89,10 +117,18 @@ public class StatsService {
             .sorted(Comparator.<Map<String,Object>>comparingDouble(r->((Number)r.get("heatScore")).doubleValue()).reversed().thenComparingLong(r->Long.parseLong(r.get("spotId").toString()))).limit(limit).toList();
     }
     public Map<String,Object> logs(int page,int size,String admin,String action,String target,String start,String end){
+        return logs(page,size,admin,action,target,start,end,"");
+    }
+    public Map<String,Object> logs(int page,int size,String admin,String action,String target,String start,String end,String orderNo){
         if(page<1 || page>100000 || size<1 || size>50)throw Problem.invalid("分页范围不正确");
         if(!action.isEmpty() && !action.matches("[A-Z_]{1,64}"))throw Problem.invalid("动作格式不正确");
         if(!target.isEmpty() && !target.matches("[A-Za-z_]{1,32}"))throw Problem.invalid("对象类型格式不正确");
         StringBuilder where=new StringBuilder(" WHERE 1=1");var args=new ArrayList<Object>();
+        if(!orderNo.isEmpty()){
+            if(!orderNo.matches("[TtHh][a-fA-F0-9]{32}"))throw Problem.invalid("请输入完整门票或住宿订单号");
+            where.append(" AND target_type='ORDER' AND target_id=?");
+            args.add(Character.toUpperCase(orderNo.charAt(0))+orderNo.substring(1).toLowerCase(Locale.ROOT));
+        }
         if(!admin.isEmpty()){where.append(" AND admin_id=?");args.add(CatalogService.id(admin));}
         if(!action.isEmpty()){where.append(" AND action=?");args.add(action);}
         if(!target.isEmpty()){where.append(" AND target_type=?");args.add(target);}

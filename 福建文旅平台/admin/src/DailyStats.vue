@@ -1,16 +1,24 @@
 <script setup>
 import { computed } from 'vue'
-import { money } from './analytics'
+import { dailyRows, money } from './analytics'
 const props = defineProps({ orders: { type: Array, default: () => [] }, users: { type: Array, default: () => [] } })
-const rows = computed(() => { const users = new Map(props.users.map(row => [row.date, row])); return props.orders.map(row => ({ ...row, ...users.get(row.date) })) })
+const rows = computed(() => dailyRows(props.orders, props.users))
+const amount = value => value == null ? '—' : money(value)
 </script>
 
 <template>
   <section class="daily-stats" aria-label="逐日统计">
-    <h3>逐日记录</h3><p>按北京时间自然日，空档补零；活跃为有计数浏览记录的登录用户。</p>
+    <h3>逐日记录</h3><p>按北京时间自然日统计。活跃用户指有计数浏览记录的登录用户。「—」代表该项数据暂未返回。</p>
     <div class="table-scroll" tabindex="0" aria-label="逐日统计表，可横向滚动">
       <table><thead><tr><th>日期</th><th>新增用户</th><th>活跃用户</th><th>创建订单</th><th>曾确认订单</th><th>曾确认演示金额</th><th>当前有效演示金额</th></tr></thead>
-        <tbody><tr v-for="row in rows" :key="row.date"><th scope="row">{{ row.date }}</th><td>{{ row.newUserCount }}</td><td>{{ row.activeUserCount }}</td><td>{{ row.createdCount }}</td><td>{{ row.confirmedCount }}</td><td>{{ money(row.confirmedAmountCents) }}</td><td>{{ money(row.currentValidAmountCents) }}</td></tr></tbody>
+        <tbody>
+          <tr v-for="row in rows" :key="row.date">
+            <th scope="row">{{ row.date }}</th>
+            <td>{{ row.newUserCount ?? '—' }}</td><td>{{ row.activeUserCount ?? '—' }}</td>
+            <td>{{ row.createdCount ?? '—' }}</td><td>{{ row.confirmedCount ?? '—' }}</td>
+            <td>{{ amount(row.confirmedAmountCents) }}</td><td>{{ amount(row.currentValidAmountCents) }}</td>
+          </tr>
+        </tbody>
       </table>
     </div>
   </section>

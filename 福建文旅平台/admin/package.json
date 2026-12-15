@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": { "dev": "vite --host 127.0.0.1 --port 5173 --strictPort", "build": "vite build", "preview": "vite preview --host 127.0.0.1 --port 4173" },
-  "dependencies": { "vue": "3.5.44", "element-plus": "2.14.7" },
+  "dependencies": { "vue": "3.5.44", "element-plus": "2.14.7", "fflate": "0.8.2" },
   "devDependencies": { "vite": "^7.0.0", "@vitejs/plugin-vue": "^6.0.0" }
 }

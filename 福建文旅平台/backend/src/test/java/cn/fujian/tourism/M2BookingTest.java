@@ -249,6 +249,14 @@ class M2BookingTest {
         var revealed=call("GET","/api/v1/admin/orders/"+no+"?revealPhone=true",null,adminToken,200).path("data");
         assertEquals("13800001234",revealed.path("contactPhone").asText());
         assertEquals(1,count("SELECT COUNT(*) FROM operation_log WHERE action='ORDER_PHONE_VIEW' AND target_id=?",no));
+        String logPath="/api/v1/admin/operation-logs?orderNo=";
+        var trace=call("GET",logPath+no.toUpperCase(java.util.Locale.ROOT),null,adminToken,200).path("data");
+        assertEquals(1,trace.path("total").asInt());
+        assertEquals(no,trace.at("/items/0/targetId").asText());
+        assertEquals("ORDER_PHONE_VIEW",trace.at("/items/0/action").asText());
+        assertEquals(0,call("GET",logPath+no+"&targetType=HOTEL",null,adminToken,200).at("/data/total").asInt(-1));
+        call("GET",logPath+"123",null,adminToken,400);
+        call("GET",logPath+no,null,tokens.get(0),403);
         assertEquals("CREATE",detail.path("events").get(0).path("action").asText());call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of(),adminToken,400);call("POST","/api/v1/admin/orders/"+no+"/cancel",Map.of("reason","演示取消"),adminToken,200);stock(0,0);
     }
     @Test void lostResponseLookupIsScopedToOwnerAndAdvertisesCurrentWindow()throws Exception {

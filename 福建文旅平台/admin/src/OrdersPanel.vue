@@ -4,20 +4,33 @@ import { request } from './api'
 import { useOrderQueue } from './useOrderQueue.js'
 import { statusLabel, refundStates, money, orderDates, orderQuantity, refundLabel } from './booking'
 import { useResponsiveList } from './useResponsiveList'
+import OrderExport from './OrderExport.vue'
 import OrderDetail from './OrderDetail.vue'
-const props = defineProps({ compact: Boolean })
+const props = defineProps({ compact: Boolean, initialTask: String })
 const actionColumnWidth = 150
 const { listElement, useCards } = useResponsiveList(() => props.compact, 230 + 180 + 250 + 110 + 124 + 125 + actionColumnWidth)
-const { filters, statusOptions, filtersChanged, rows, selected, page, size, total, loading, error,
+const { query, filters, statusOptions, filtersChanged, rows, selected, page, size, total, loading, error,
   load, search, task, overdue, overdueTask, overdueHint, reset, changeType, openOrder } = useOrderQueue(request)
-onMounted(() => load())
+onMounted(() => {
+  switch (props.initialTask) {
+    case 'ticket': return task('TICKET', 'CONFIRMED')
+    case 'checkIn': return task('HOTEL', 'CONFIRMED')
+    case 'checkOut': return task('HOTEL', 'CHECKED_IN', true)
+    case 'overdue': return overdueTask()
+    case 'refund': return task()
+    default: return load()
+  }
+})
 </script>
 
 <template>
   <section class="resource-panel order-panel">
     <div class="panel-heading">
       <div><h2>预订订单</h2><p>管理演示订单状态，审核游客退款申请</p></div>
-      <el-button :loading="loading" @click="load()">刷新</el-button>
+      <div class="header-actions">
+        <OrderExport :query="query" :total="total" :disabled="loading || filtersChanged || !!error" />
+        <el-button :loading="loading" @click="load()">刷新</el-button>
+      </div>
     </div>
     <div class="order-queue" aria-label="订单待办">
       <button @click="task('TICKET', 'CONFIRMED')">今日待核销</button>
@@ -106,6 +119,8 @@ onMounted(() => load())
 </template>
 
 <style scoped>
+.header-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.header-actions :deep(.el-button){margin-left:0}
 .order-retry{display:flex;flex-direction:column;align-items:center;gap:12px;overflow-wrap:anywhere;color:#586d60}
 .order-queue{display:flex;flex:none;gap:8px;flex-wrap:wrap;padding:0 24px 12px}
 .order-queue button{border:1px solid #d4e5dc;background:#f4f9f6;padding:7px 12px;border-radius:8px;color:#26634d;font-size:13px;cursor:pointer}

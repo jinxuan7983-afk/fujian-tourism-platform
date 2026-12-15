@@ -87,6 +87,6 @@ export function useOrderQueue(request) {
     if (loading.value || error.value || filtersChanged.value || !rows.value.includes(toRaw(row))) return
     selected.value = { orderNo: row.orderNo, actionsOnly }
   }
-  return { filters, statusOptions, filtersChanged, rows, selected, page, size, total, loading, error,
+  return { query, filters, statusOptions, filtersChanged, rows, selected, page, size, total, loading, error,
     load, search, task, overdue, overdueTask, overdueHint, reset, changeType, openOrder }
 }
