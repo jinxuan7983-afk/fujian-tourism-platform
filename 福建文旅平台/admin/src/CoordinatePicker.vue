@@ -1,4 +1,5 @@
 <script setup>
+import { ElDialog } from './workspaceElements'
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { request } from './api'
 import { toQuery } from './api/query'

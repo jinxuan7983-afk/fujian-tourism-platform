@@ -1,6 +1,7 @@
 <script setup>
+import { ElMessageBox } from 'element-plus/es/components/message-box/index'
+import { ElAlert, ElDrawer } from './workspaceElements'
 import { shallowRef, computed, onMounted, onBeforeUnmount } from 'vue'
-import { ElMessageBox } from 'element-plus'
 import { request } from './api'
 import { bookingError, statusLabel, refundStates, money, orderDates, orderQuantity, orderInformation, orderRefundInformation, canReviewRefund } from './booking'
 const props = defineProps({ orderNo: { type: String, required: true }, actionsOnly: Boolean })

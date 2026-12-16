@@ -2,6 +2,7 @@
 
 所有大样本与合成身份只写随机端口t38_perf独立实例。smoke仅检查驱动，不作性能验收。
 """
+from current_contract import migrations_match
 import argparse
 import base64
 from collections import Counter
@@ -121,7 +122,7 @@ def setup():
     check('实际MySQL监听进程已验证且父进程属于本轮',launcher_pid==mysql.pid,dict(serverPid=server_pid,launcherPid=launcher_pid))
     RESOURCE_PIDS.update(mysql=server_pid,backend=backend.pid)
     REPORT['resourceProcessIdentity']=dict(mysqlServerPid=server_pid,mysqlLauncherPid=launcher_pid,backendPid=backend.pid,source='verified loopback listener, executable path, isolated data directory and owned launcher ancestry')
-    check('隔离库迁移V1至V13完成',sql('SELECT COUNT(*) FROM t38_perf.flyway_schema_history WHERE success=1')=='13')
+    check('隔离库迁移历史与当前源码一致',migrations_match(sql, 't38_perf'))
     REPORT['environment']=dict(hostLogicalCpus=os.cpu_count(),javaActiveProcessors=4,jvmMaxHeapMiB=1024,mysqlBufferPoolMiB=512,transport='same-host loopback HTTP; not LAN/4-core-8GB certification',jarSha256=hashlib.sha256((ROOT/'backend/target/tourism-0.1.0.jar').read_bytes()).hexdigest(),mysqlVersion=sql('SELECT VERSION()'))
     return mysql,backend
 

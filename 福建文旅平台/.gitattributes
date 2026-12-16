@@ -28,3 +28,7 @@ miniprogram/pages/content/detail.json -text whitespace=cr-at-eol
 # Map rendering acceptance binds the exact executed bytes.
 miniprogram/pages/map/index.js -text whitespace=cr-at-eol
 miniprogram/pages/map/index.wxml -text whitespace=cr-at-eol
+一键备份.bat -text whitespace=cr-at-eol
+一键验证恢复.bat -text whitespace=cr-at-eol
+定期校验备份.bat -text whitespace=cr-at-eol
+一键诊断.bat -text whitespace=cr-at-eol

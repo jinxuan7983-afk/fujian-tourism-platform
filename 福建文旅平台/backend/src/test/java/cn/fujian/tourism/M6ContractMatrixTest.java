@@ -265,7 +265,7 @@ class M6ContractMatrixTest {
         case "stats"->{assertEquals("DEMO",data.path("paymentMode").asText());assertTrue(data.path("confirmedAmountCents").isIntegralNumber());}case "media"->{}default->fail("缺少DTO断言");
     }
         String id=e.id();if(id.equals("U02")||id.equals("U03"))assertEquals(s(user),data.path("id").asText());
-        if(Set.of("U21","U27","U36","U39").contains(id)){String serialized=data.toString();assertFalse(serialized.contains(otherOrder));assertFalse(serialized.contains(prefix+"other"));if(id.equals("U39"))assertFalse(serialized.contains("\"id\":\""+hiddenSpot+"\""));}
+        if(Set.of("U21","U27","U36","U39","U46").contains(id)){String serialized=data.toString();assertFalse(serialized.contains(otherOrder));assertFalse(serialized.contains(prefix+"other"));if(id.equals("U39"))assertFalse(serialized.contains("\"id\":\""+hiddenSpot+"\""));}
         if(Set.of("A63","U45").contains(id)){assertEquals("CHECKED_IN",data.path("status").asText());assertTrue(data.path("checkedInAt").isTextual());}
         if(id.equals("U44")){assertEquals("CANCELLED",data.path("status").asText());assertEquals("PENDING",data.path("refundStatus").asText());assertTrue(data.path("refundRequestedAt").isTextual());}
         if(id.equals("A64")){assertEquals("CANCELLED",data.path("status").asText());assertEquals("REFUNDED",data.path("refundStatus").asText());assertEquals(2400,data.path("refundedAmountCents").asInt());}
@@ -316,7 +316,7 @@ class M6ContractMatrixTest {
         if(Set.of("U22","U23","U24","U29","U30","U31","U32","U37","U44","U45").contains(e.id()) || e.id().equals("C02"))record("ownership","另一有效用户访问本人对象仍为404",()->request(p,otherToken,404,"NOT_FOUND"));
         else if(Set.of("U02","U03").contains(e.id()))record("ownership","身份从会话派生，另一用户只读取或修改自己",()->assertEquals(s(other),request(p,otherToken,200,"OK").path("id").asText()));
         else if(Set.of("U20","U28","U35").contains(e.id()))record("ownership","拒绝请求体伪造userId",()->{var body=m();((Map<?,?>)p.body()).forEach((k,v)->body.put(k.toString(),v));body.put("userId",s(other));request(new Plan(p.method(),p.path(),body,p.status(),p.shape()),token,400,"INVALID_ARGUMENT");});
-        else if(Set.of("U21","U27","U36","U39").contains(e.id()))record("ownership","额外userId查询参数不扩大本人列表",()->{var data=request(new Plan(p.method(),p.path()+"?userId="+other,p.body(),200,p.shape()),token,200,"OK");assertShape(e,p,data);});
+        else if(Set.of("U21","U27","U36","U39","U46").contains(e.id()))record("ownership","额外userId查询参数不扩大本人列表",()->{var data=request(new Plan(p.method(),p.path()+"?userId="+other,p.body(),200,p.shape()),token,200,"OK");assertShape(e,p,data);});
         else if(e.id().equals("U33"))record("ownership","取消本人点赞不删除他人点赞",()->{request(p,otherToken,200,"OK");request(new Plan(p.method(),p.path(),m("liked",false),200,p.shape()),userToken,200,"OK");assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM note_like WHERE user_id=? AND note_id=?",Integer.class,other,published));});
         else if(e.id().equals("U38"))record("ownership","取消自己的收藏不影响另一用户收藏",()->{request(new Plan(p.method(),p.path(),m("favorite",false),200,p.shape()),otherToken,200,"OK");assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM scenic_favorite WHERE user_id=? AND scenic_id=?",Integer.class,user,spot));});
         else if(e.id().equals("C03"))record("ownership","签名绑定subject，篡改主体拒绝",()->request(new Plan("GET",p.path().replace("subject="+user+"&","subject="+other+"&"),null,403,"id"),null,403,"FORBIDDEN"));

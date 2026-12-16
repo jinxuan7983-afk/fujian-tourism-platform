@@ -1,7 +1,16 @@
 <script setup>
+import { ElMessage } from 'element-plus/es/components/message/index'
+import { ElAlert, ElDialog, ElInputNumber, ElOption, ElPagination, ElSelect, ElTable, ElTableColumn } from './workspaceElements'
+import { ElRadioButton, ElRadioGroup } from 'element-plus/es/components/radio/index'
+import { ElTabPane, ElTabs } from 'element-plus/es/components/tabs/index'
+import { ElTag } from 'element-plus/es/components/tag/index'
+import 'element-plus/es/components/radio-button/style/css'
+import 'element-plus/es/components/radio-group/style/css'
+import 'element-plus/es/components/tab-pane/style/css'
+import 'element-plus/es/components/tabs/style/css'
+import 'element-plus/es/components/tag/style/css'
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { toQuery } from './api/query'
-import { ElMessage } from 'element-plus'
 import { request } from './api'
 import { useResponsiveList } from './useResponsiveList.js'
 const props = defineProps({ compact: Boolean })

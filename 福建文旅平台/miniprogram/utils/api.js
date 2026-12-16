@@ -34,7 +34,7 @@ function request(path, options = {}) {
       header: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(!lan && options.creationKey ? { 'Idempotency-Key': options.creationKey } : {}) },
       timeout: 10000,
       success(res) {
-        try { resolve(localImages.prepare(result(res, token), apiBase, /^\/(articles|activities)\/[1-9]\d*(\?|$)/.test(path), deploymentMode)) } catch (error) { reject(error) }
+        try { resolve(localImages.prepare(result(res, token), apiBase, /^\/(articles|activities)\/[1-9]\d*(\?|$)/.test(path), deploymentMode, path)) } catch (error) { reject(error) }
       },
       fail(cause) {
         if (!lan) {

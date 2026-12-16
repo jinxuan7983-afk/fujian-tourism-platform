@@ -1,6 +1,9 @@
 <script setup>
+import { ElMessageBox } from 'element-plus/es/components/message-box/index'
+import { ElAlert, ElDialog, ElInputNumber, ElOption, ElSelect } from './workspaceElements'
+import { ElDatePicker } from 'element-plus/es/components/date-picker/index'
+import 'element-plus/es/components/date-picker/style/css'
 import { computed, onMounted } from 'vue'
-import { ElMessageBox } from 'element-plus'
 import { request } from './api'
 import { stockLabels, stockStatus } from './inventoryStatus.js'
 import { useInventoryCalendar } from './useInventoryCalendar.js'

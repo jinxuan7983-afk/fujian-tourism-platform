@@ -3,6 +3,7 @@
 后台18087/15175，独立随机MySQL；微信/地图密钥仅在服务端私有内存中加载。
 通过.local/t37-command.json控制自己创建的后端断开/恢复/结束，不操作主项目。
 """
+from current_contract import migrations_match
 import argparse
 import base64
 import datetime as dt
@@ -208,7 +209,7 @@ def main(*, route_fixture=False):
         for key,env_key in fields.items():
             if config.get(key):ENV[env_key]=str(config[key])
     start_backend('backend')
-    check('真实JAR完成V1至V13迁移',sql('SELECT COUNT(*) FROM t37_e2e.flyway_schema_history WHERE success=1;')=='13')
+    check('真实JAR迁移历史与当前源码一致',migrations_match(sql, 't37_e2e'))
     fixture=prepare(route_fixture=route_fixture)
     vite=launch([str(NODE),str(ROOT/'admin/node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','15175','--strictPort'],'admin',ENV,ROOT/'admin')
     wait_http('http://127.0.0.1:15175/',vite)

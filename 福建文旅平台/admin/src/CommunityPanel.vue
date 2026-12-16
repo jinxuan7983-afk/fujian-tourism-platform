@@ -1,7 +1,9 @@
 <script setup>
+import { ElMessage } from 'element-plus/es/components/message/index'
+import { ElMessageBox } from 'element-plus/es/components/message-box/index'
+import { ElAlert, ElDrawer, ElOption, ElPagination, ElSelect, ElTable, ElTableColumn } from './workspaceElements'
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { toQuery } from './api/query'
-import { ElMessage, ElMessageBox } from 'element-plus'
 import { request } from './api'
 import { useResponsiveList } from './useResponsiveList.js'
 

@@ -1,4 +1,5 @@
 """T40独立演示生命周期/HTTP验收。--keep留第二轮供真实界面操作，finish收尾。"""
+from current_contract import migrations_match
 import argparse
 import datetime as dt
 import json
@@ -73,7 +74,7 @@ def prepare(keep):
         one, s1 = wait_ready(first, previous)
         one_dir = demo.BASE / one
         db1, fixture1, cfg1 = material(one_dir)
-        check(report, '全新V1至V13迁移、两合成用户及零订单', db1.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1') == '13' and db1.sql('SELECT COUNT(*) FROM app_user') == '2' and db1.sql('SELECT COUNT(*) FROM booking_order') == '0')
+        check(report, '全部源码迁移、两合成用户及零订单', migrations_match(db1.sql) and db1.sql('SELECT COUNT(*) FROM app_user') == '2' and db1.sql('SELECT COUNT(*) FROM booking_order') == '0')
         duplicate = run(['serve','--no-browser'], private / 'duplicate.log')
         check(report, '重复启动拒绝且原runner仍存活', duplicate.wait(timeout=20) == 1 and first.poll() is None)
         app = demo.Demo()  # request helpers only; no start, no new directories

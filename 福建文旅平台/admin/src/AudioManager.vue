@@ -1,7 +1,11 @@
 <script setup>
+import { ElMessage } from 'element-plus/es/components/message/index'
+import { ElMessageBox } from 'element-plus/es/components/message-box/index'
+import { ElAlert, ElDialog, ElInputNumber, ElOption, ElPagination, ElSelect, ElUpload } from './workspaceElements'
+import { ElTag } from 'element-plus/es/components/tag/index'
+import 'element-plus/es/components/tag/style/css'
 import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { toQuery } from './api/query'
-import { ElMessage, ElMessageBox } from 'element-plus'
 import { request } from './api'
 import { bookingError } from './booking'
 

@@ -87,3 +87,29 @@ test('图片读取不回调时仍能结束业务响应，迟到成功不会覆�
   download.success({ path: 'wxfile://late.png' })
   assert.equal(value.coverUrl, signed)
 })
+
+test('仅公开列表封面请求缩略图，详情、私有、第三方和局域网链接保留', async () => {
+  wx.getDeviceInfo = () => ({ platform: 'devtools' })
+  for (const path of ['/spots?page=2', '/hotels', '/articles', '/activities', '/notes', '/me/favorites', '/recommendations?limit=4']) {
+    const row = { coverUrl: signed, galleryUrls: [signed] }
+    const original = path.startsWith('/recommendations') ? [row] : { items: [row], total: 1 }
+    const data = await prepare(original, base, false, 'local', path)
+    const cover = (data.items || data)[0]
+    assert.equal(cover.coverUrl, signed + '&thumbnail=true')
+    assert.deepEqual(cover.galleryUrls, [signed])
+    assert.equal(row.coverUrl, signed)
+  }
+  const list = { items: [{ coverUrl: signed }] }
+  assert.deepEqual(await prepare(list, base, false, 'lan', '/spots'), list)
+  assert.deepEqual(await prepare(list, base, false, 'local', '/spots/2'), list)
+  for (const url of [signed.replace('PUBLIC', 'PRIVATE_USER'), 'https://example.org'+signed, signed + '&thumbnail=true']) {
+    const data = { items: [{ coverUrl: url }] }
+    assert.deepEqual(await prepare(data, base, false, 'local', '/notes'), data)
+  }
+})
+test('真机在临时文件转换之前请求缩略图，同一响应中重复封面只取一次', async () => {
+  const data = await prepare({ items: [{ coverUrl: signed }, { coverUrl: signed }] }, base, false, 'local', '/spots')
+  assert.equal(calls.length, 1)
+  assert.ok(calls[0].src.endsWith('&thumbnail=true'))
+  assert.equal(data.items[0].coverUrl, data.items[1].coverUrl)
+})

@@ -1,6 +1,6 @@
 <script setup>
+import { ElMessage } from 'element-plus/es/components/message/index'
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
-import { ElMessage } from 'element-plus'
 import { request } from './api.js'
 import { bookingError, businessDay } from './booking.js'
 

@@ -1,5 +1,6 @@
 """Run the U42 HTTP workload on a new, owner-verified local MySQL instance."""
 
+from current_contract import migrations_match
 import argparse
 import base64
 from collections import Counter
@@ -98,8 +99,8 @@ def setup(jar):
     mysql_version = perf.sql('SELECT VERSION()')
     perf.check('实际 JVM21 与 MySQL26.7 版本确认', vm.returncode == 0 and '21.0.12' in vm.stdout
                and mysql_version == '26.7.0', dict(vm=vm.stdout.strip().splitlines(), mysql=mysql_version))
-    perf.check('当前 JAR 隔离库迁移 V1 至 V13 成功',
-               perf.sql(f'SELECT COUNT(*) FROM {SCHEMA}.flyway_schema_history WHERE success=1') == '13')
+    perf.check('当前 JAR 隔离库迁移历史与源码一致',
+               migrations_match(perf.sql, SCHEMA))
     REPORT['environment'] = dict(hostLogicalCpus=os.cpu_count(), javaActiveProcessors=4,
                                  jvmMaxHeapMiB=1024, mysqlBufferPoolMiB=512,
                                  jarSha256=bundle.sha(jar), mysqlVersion=mysql_version,

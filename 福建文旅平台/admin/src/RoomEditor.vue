@@ -1,4 +1,5 @@
 <script setup>
+import { ElAlert, ElDialog, ElInputNumber, ElOption, ElSelect } from './workspaceElements'
 import { ref, reactive, onBeforeUnmount, computed } from 'vue'
 import { request } from './api'
 import { bookingError } from './booking'

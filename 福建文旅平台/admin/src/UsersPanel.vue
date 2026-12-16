@@ -1,7 +1,15 @@
 <script setup>
+import { ElMessage } from 'element-plus/es/components/message/index'
+import { ElAlert, ElDialog, ElDrawer, ElOption, ElPagination, ElSelect, ElTable, ElTableColumn } from './workspaceElements'
+import { ElAvatar } from 'element-plus/es/components/avatar/index'
+import { ElDescriptions, ElDescriptionsItem } from 'element-plus/es/components/descriptions/index'
+import { ElTag } from 'element-plus/es/components/tag/index'
+import 'element-plus/es/components/avatar/style/css'
+import 'element-plus/es/components/descriptions/style/css'
+import 'element-plus/es/components/descriptions-item/style/css'
+import 'element-plus/es/components/tag/style/css'
 import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { toQuery } from './api/query'
-import { ElMessage } from 'element-plus'
 import { request } from './api'
 import { useResponsiveList } from './useResponsiveList.js'
 

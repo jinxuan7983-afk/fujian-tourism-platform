@@ -260,8 +260,8 @@ public class OrderService {
         }
         if(!type.isEmpty()){where+=" AND order_type=?";args.add(type);}if(!status.isEmpty()){where+=" AND status=?";args.add(status);}if(!orderNo.isEmpty()){
             if(user==null && orderNo.matches("[a-fA-F0-9]{10}")){
-                where+=" AND order_type='TICKET' AND order_no LIKE ?";
-                args.add("%"+orderNo.toLowerCase(Locale.ROOT));
+                where+=" AND order_type='TICKET' AND RIGHT(order_no,10)=?";
+                args.add(orderNo.toLowerCase(Locale.ROOT));
             }else{where+=" AND order_no=?";args.add(orderNo);}
         }if(start!=null){where+=" AND created_at>=?";args.add(start.atStartOfDay());}if(end!=null){where+=" AND created_at<?";args.add(end.plusDays(1).atStartOfDay());}
         if(!options.keyword().isEmpty()){
@@ -288,6 +288,9 @@ public class OrderService {
         if(serviceDate!=null){
             if(dateKind.equals("CHECK_OUT")){
                 where+=" AND order_type='HOTEL' AND check_out=?";
+                args.add(serviceDate);
+            }else if("HOTEL".equals(type) || "TICKET".equals(type)){
+                where+="HOTEL".equals(type)?" AND check_in=?":" AND use_date=?";
                 args.add(serviceDate);
             }else{
                 where+=" AND ((order_type='TICKET' AND use_date=?) OR (order_type='HOTEL' AND check_in=?))";

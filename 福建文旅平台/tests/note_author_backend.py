@@ -1,4 +1,5 @@
 """Author-state regression: private source build and owned MySQL, no main test writes."""
+from current_contract import matrix_matches, migrations_match
 import base64,datetime as dt,hashlib,json,os,shutil,socket,subprocess,sys,time,uuid,xml.etree.ElementTree as ET
 from pathlib import Path
 import t39_restore as helper
@@ -82,13 +83,13 @@ try:
     check('隔离真实Spring数据库测试通过且无跳过',test_exit==0 and totals['tests']>0 and totals['failures']==totals['errors']==totals['skipped']==0,totals)
     if PHASE!='修复前':
         matrix=json.loads((work/'验收记录/m6-private.json').read_text(encoding='utf-8'));REPORT['contractMatrix']=matrix;save()
-        check('107接口矩阵完整通过且设计原文摘要一致',matrix['complete'] and matrix['endpoints']==107 and matrix['failedChecks']==0 and matrix['designSha256']==B.sha(DESIGN))
+        check('当前接口矩阵逐项通过且设计原文摘要一致',matrix_matches(matrix, DESIGN))
         check('私有源码构建新JAR',command([maven,'-B','-DskipTests','package'],'package',work/'backend',env)==0)
         jar=work/'backend/target/tourism-0.1.0.jar';REPORT['newJarSha256']=B.sha(jar);save()
         instance.profile['schema']='note_author_http';instance.db=B.Database(instance.profile);instance.db.sql('CREATE DATABASE note_author_http CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',False)
         cfg=helper.configure(instance);original=instance.launch
         def launch(args,label,env=None):return original([str(jar) if str(v)==str(MAIN_JAR) else v for v in args],label,env)
-        instance.launch=launch;instance.start(instance.profile);check('私有新JAR迁移V1至V13',instance.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')=='13')
+        instance.launch=launch;instance.start(instance.profile);check('私有新JAR迁移历史与当前源码一致',migrations_match(instance.db.sql))
         http_checks(instance,cfg)
     REPORT['complete']=True
 except Exception as error:REPORT.update(complete=False,failureType=type(error).__name__,failure=str(error)[:200] if isinstance(error,RuntimeError) else 'private diagnostics retained')

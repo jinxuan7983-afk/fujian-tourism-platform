@@ -1,4 +1,5 @@
 <script setup>
+import { ElAlert } from './workspaceElements'
 import { computed, onMounted, useTemplateRef } from 'vue'
 import { request } from './api'
 import { money, rateCards, taskCards } from './analytics'

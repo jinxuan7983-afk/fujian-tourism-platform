@@ -1,4 +1,5 @@
 """本机M3最终版本、跨用户隔离、逐晚库存与前序门票回归审计；公开报告不含秘密。"""
+from current_contract import migrations_match
 import datetime as dt
 import hashlib
 import json
@@ -62,7 +63,7 @@ def run():
         }
         values = {name:int(sql(q+';')) for name,q in invariants.items()}
         check('全库十项门票酒店订单与库存不变量零违例', all(n==0 for n in values.values()), values)
-        check('V1至V7均成功且三张酒店业务表齐全', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;')=='7'
+        check('迁移历史与当前源码一致且三张酒店业务表齐全', migrations_match(sql)
               and sql("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN ('hotel','room_type','room_inventory');")=='3')
         jar = ROOT / 'backend/target/tourism-0.1.0.jar'
         with zipfile.ZipFile(jar) as z:

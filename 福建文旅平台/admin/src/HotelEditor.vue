@@ -1,4 +1,5 @@
 <script setup>
+import { ElAlert, ElDialog, ElInputNumber, ElOption, ElSelect } from './workspaceElements'
 import { ref, reactive, onMounted, onBeforeUnmount, computed } from 'vue'
 import { toQuery } from './api/query'
 import { request } from './api'

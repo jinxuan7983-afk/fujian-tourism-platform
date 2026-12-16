@@ -2,8 +2,22 @@
 const single = new Set(['coverUrl', 'avatarUrl', 'authorAvatarUrl', 'previewUrl'])
 const multiple = new Set(['galleryUrls', 'imageUrls'])
 const temporaryFile = /^(wxfile:\/\/|http:\/\/tmp\/)/
-function prepare(value, apiBase, richContent = false, deploymentMode) {
+// 只对公开列表封面请求缩略图。详情、相册、编辑预览和局域网只读网关仍使用原链接。
+function listCovers(value, path) {
+  if (!/^\/(spots|recommendations|hotels|notes|articles|activities|me\/favorites)(?:\?|$)/.test(path)) return value
+  const rows = Array.isArray(value) ? value : value?.items
+  if (!Array.isArray(rows)) return value
+  const mapped = rows.map(row => {
+    const url = row?.coverUrl
+    if (typeof url !== 'string' || !/^\/api\/v1\/media\/[1-9]\d*\?scope=PUBLIC(?:_(?:ARTICLE|ACTIVITY|HOTEL|ROOM|NOTE))?&/.test(url)
+      || /[?&]thumbnail=/.test(url)) return row
+    return { ...row, coverUrl: url + '&thumbnail=true' }
+  })
+  return Array.isArray(value) ? mapped : { ...value, items: mapped }
+}
+function prepare(value, apiBase, richContent = false, deploymentMode, path = '') {
   const lan = deploymentMode === 'lan'
+  if (!lan) value = listCovers(value, path)
   const useDownload = lan && typeof wx.downloadFile === 'function'
   if ((!lan && !/^http:\/\/127\.0\.0\.1:\d+\/api\/v1$/.test(apiBase || '')) || (!useDownload && typeof wx.getImageInfo !== 'function')) return value
   let platform

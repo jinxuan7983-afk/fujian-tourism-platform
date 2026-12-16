@@ -3,6 +3,7 @@
 默认只验证新实例。--activate 在全部验证通过后切换 mysqlDataRoot，
 原目录、原配置、订单/微信密钥与旧库逻辑导出全部保留。仅适用于本项目本机。
 """
+from current_contract import migrations_match
 import argparse
 import datetime as dt
 import hashlib
@@ -172,7 +173,7 @@ def main(activate):
         time.sleep(.25)
     else:
         raise RuntimeError('候选后端启动超时')
-    check('V1至V13全迁移成功', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;', 'fujian_tourism') == '13')
+    check('重建库迁移历史与当前源码一致', migrations_match(sql, 'fujian_tourism'))
     env.update(TOURISM_SEED_DB_PORT=str(PORT), TOURISM_SEED_API_BASE=f'http://127.0.0.1:{API_PORT}/api/v1')
     seed = launch([sys.executable, '-X', 'utf8', str(ROOT / 'tests/seed_real.py')], 'seed', env)
     seed.wait(timeout=240)

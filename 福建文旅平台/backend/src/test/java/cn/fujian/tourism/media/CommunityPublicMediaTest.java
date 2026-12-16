@@ -136,6 +136,36 @@ class CommunityPublicMediaTest {
         mvc.perform(get(renewed(asset, token(author)))).andExpect(status().isOk()).andExpect(content().bytes(source));
     }
 
+    @Test void publicThumbnailRechecksSignatureAndPublicationEvenAfterCacheHit() throws Exception {
+        long author=user(), note=note(author,"DRAFT");
+        var photo=new java.awt.image.BufferedImage(1280,720,java.awt.image.BufferedImage.TYPE_INT_RGB);
+        var random=new java.util.Random(8);
+        for (int y=0;y<720;y++) for (int x=0;x<1280;x++) photo.setRGB(x,y,random.nextInt());
+        var bytes=new java.io.ByteArrayOutputStream();
+        assertTrue(ImageIO.write(photo,"jpeg",bytes));
+        String asset=upload("NOTE_IMAGE",author,bytes.toByteArray());
+        db.update("UPDATE file_asset SET status='ACTIVE' WHERE id=?",asset);
+        db.update("INSERT INTO note_image(note_id,asset_id,sort_order,created_at,updated_at) VALUES (?,?,0,?,?)",
+                note,asset,Api.now(),Api.now());
+        String privateUrl=renewed(asset,token(author));
+        mvc.perform(get(privateUrl+"&thumbnail=true")).andExpect(status().isOk()).andExpect(content().bytes(bytes.toByteArray()));
+        publish(note);
+        String url=renewed(asset,null);
+        String thumbnail=url+"&thumbnail=true";
+        byte[] cover=mvc.perform(get(thumbnail)).andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control","no-store")).andReturn().getResponse().getContentAsByteArray();
+        var decoded=ImageIO.read(new ByteArrayInputStream(cover));
+        assertEquals(640,decoded.getWidth());
+        assertEquals(360,decoded.getHeight());
+        assertTrue(cover.length < bytes.size());
+        mvc.perform(get(thumbnail)).andExpect(status().isOk()).andExpect(content().bytes(cover));
+        mvc.perform(get(thumbnail.replace("signature=","signature=0"))).andExpect(status().isForbidden());
+        var original=mvc.perform(get(url)).andReturn().getResponse().getContentAsByteArray();
+        assertEquals(1280,ImageIO.read(new ByteArrayInputStream(original)).getWidth());
+        hide(note);
+        mvc.perform(get(thumbnail)).andExpect(status().isNotFound());
+    }
+
     private long user() {
         String openId = "community-media-" + UUID.randomUUID();
         db.update("INSERT INTO app_user(openid,nickname,status,created_at,updated_at) VALUES (?,'合成游客','ENABLED',?,?)",

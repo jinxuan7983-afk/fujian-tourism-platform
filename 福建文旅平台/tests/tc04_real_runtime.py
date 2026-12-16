@@ -1,4 +1,5 @@
 """TC04 real WeChat first-login concurrency, isolated database and actual gateway."""
+from current_contract import migrations_match
 import datetime as dt
 import hashlib
 import json
@@ -89,7 +90,7 @@ def main():
             return original_launch(args,label,env)
         instance.launch=launch
         instance.start(instance.profile)
-        check('真实JAR迁移V1至V13',instance.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')=='13')
+        check('真实JAR迁移历史与当前源码一致',migrations_match(instance.db.sql))
         initial=phase_state(instance)
         check('真实首次登录前隔离库无用户和USER会话',initial==dict(users='0\t0\t0',sessions='0\t0\t0'),initial)
         project=PRIVATE/'miniprogram';(project/'pages/probe').mkdir(parents=True)

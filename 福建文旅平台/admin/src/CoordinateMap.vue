@@ -1,4 +1,6 @@
 <script setup>
+import { ElCheckbox } from 'element-plus/es/components/checkbox/index'
+import 'element-plus/es/components/checkbox/style/css'
 import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { project, provinceCenter, unproject, visibleTiles } from './coordinateMap'
 

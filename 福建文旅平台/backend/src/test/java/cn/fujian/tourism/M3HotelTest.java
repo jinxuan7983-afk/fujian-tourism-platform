@@ -251,6 +251,47 @@ class M3HotelTest {
         stock(0,2);
     }
 
+    @Test void orderLookupPlansUseSelectiveIndexesOnSyntheticOrders(){
+        // 同一连接上的临时表复制迁移后的实际列、约束和索引，不写入业务表。
+        baseTx.executeWithoutResult(status->{
+            db.execute("CREATE TEMPORARY TABLE queue_plan_fixture LIKE booking_order");
+            try {
+                db.update("""
+                    INSERT INTO queue_plan_fixture(order_no,user_id,client_request_id,request_hash,order_type,
+                      ticket_product_id,room_type_id,use_date,check_in,check_out,quantity,amount_cents,product_snapshot,
+                      contact_name,contact_phone_cipher,phone_key_version,contact_phone_last4,status,expires_at,
+                      cancel_deadline,confirmed_at,cancelled_at,refund_attempt,refund_requested_at,created_at,updated_at)
+                    WITH RECURSIVE nums(n) AS (SELECT 0 UNION ALL SELECT n+1 FROM nums WHERE n<99),
+                      sample AS (SELECT a.n*100+b.n i FROM nums a CROSS JOIN nums b),
+                      fixture AS (SELECT i,MOD(i,2)=0 hotel,MOD(i,500)=0 refund,MOD(i,10)=0 cancelled,
+                           DATE_ADD('2032-01-01',INTERVAL MOD(i,365) DAY) d FROM sample)
+                    SELECT CONCAT(IF(hotel,'H','T'),LPAD(LOWER(HEX(i)),32,'0')),1,LPAD(i,36,'0'),REPEAT('0',64),
+                           IF(hotel,'HOTEL','TICKET'),IF(hotel,NULL,1),IF(hotel,1,NULL),
+                           IF(hotel,NULL,d),IF(hotel,d,NULL),IF(hotel,DATE_ADD(d,INTERVAL 1 DAY),NULL),
+                           1,5000,'{}','测试',X'00','v1','0000',IF(cancelled,'CANCELLED','CONFIRMED'),
+                           NOW(),d,NOW(),IF(cancelled,NOW(),NULL),refund,IF(refund,NOW(),NULL),NOW(),NOW()
+                    FROM fixture
+                    """);
+                assertEquals(10000,db.queryForObject("SELECT COUNT(*) FROM queue_plan_fixture",Integer.class));
+                // 1000 笔已取消中只有 20 笔待审核，单按已取消状态过滤不足以定位退款队列。
+                assertEquals(1000,db.queryForObject("SELECT COUNT(*) FROM queue_plan_fixture WHERE status='CANCELLED'",Integer.class));
+                assertEquals(20,db.queryForObject("SELECT COUNT(*) FROM queue_plan_fixture WHERE refund_requested_at IS NOT NULL",Integer.class));
+                assertLookup("ix_order_ticket_code","order_type='TICKET' AND RIGHT(order_no,10)=?","0000000001");
+                assertLookup("ix_order_check_in","order_type='HOTEL' AND status='CONFIRMED' AND check_in=?","2032-02-03");
+                assertLookup("ix_order_check_out","order_type='HOTEL' AND status='CONFIRMED' AND check_out=?","2032-02-04");
+                assertLookup("ix_order_refund_queue","status='CANCELLED' AND payment_mode='DEMO' AND refunded_at IS NULL "
+                    +"AND refund_rejected_at IS NULL AND refund_requested_at IS NOT NULL");
+            } finally { db.execute("DROP TEMPORARY TABLE queue_plan_fixture"); }
+        });
+    }
+    private void assertLookup(String index,String predicate,Object... args){
+        var plan=db.queryForMap("EXPLAIN FORMAT=TRADITIONAL SELECT * FROM queue_plan_fixture WHERE "+predicate
+                +" ORDER BY created_at DESC,id DESC LIMIT 10",args);
+        assertEquals(index,plan.get("key"),plan::toString);
+        assertTrue(((Number)plan.get("rows")).longValue()<500,plan::toString);
+        assertTrue(db.queryForObject("SELECT COUNT(*) FROM queue_plan_fixture WHERE "+predicate,Long.class,args)>0);
+    }
+
     @Test void overdueQueueIncludesBothOpenStatesAtNoonUntilManuallyHandled()throws Exception {
         String stayed=create(),missed=create();
         long owner=AuthService.id(user);

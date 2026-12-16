@@ -4,6 +4,7 @@
 --serve通过后暂留隔离后端18085/后台15173，写.local/m5-verification-stop结束；
 私有会话仅供自动化，进程结束正常关闭自己的MySQL，保留目录与日志供排查。
 """
+from current_contract import migrations_match
 import argparse
 import base64
 import datetime as dt
@@ -133,7 +134,7 @@ def main(options):
     env['DB_URL'] = env['DB_URL'].replace('/m5_suite?', '/m5_ui?'); env['SERVER_PORT'] = '18085'; env['SERVER_ADDRESS'] = '127.0.0.1'
     backend = launch([str(JAVA_HOME / 'bin/java.exe'), '-jar', str(ROOT / 'backend/target/tourism-0.1.0.jar')], 'backend-http', env)
     wait_http('http://127.0.0.1:18085/actuator/health', backend)
-    check('真实JAR在全新UI库执行V1至V13迁移', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1', 'm5_ui') == '13')
+    check('真实JAR在全新UI库执行全部源码迁移', migrations_match(sql, 'm5_ui'))
     http_smoke()
     env['TOURISM_API_PROXY'] = 'http://127.0.0.1:18085'
     vite = launch([str(NODE_HOME / 'node.exe'), str(ROOT / 'admin/node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', '15173', '--strictPort'], 'admin-ui', env, ROOT / 'admin')

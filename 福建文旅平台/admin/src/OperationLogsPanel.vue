@@ -1,4 +1,5 @@
 <script setup>
+import { ElAlert, ElDrawer, ElPagination, ElTable, ElTableColumn } from './workspaceElements'
 import { shallowRef, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { actionName } from './auditAction'
 import { request } from './api'

@@ -1,4 +1,5 @@
 <script setup>
+import { ElAlert, ElDialog, ElOption, ElPagination, ElSelect, ElTable, ElTableColumn } from './workspaceElements'
 import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { toQuery } from './api/query'
 import { request } from './api'

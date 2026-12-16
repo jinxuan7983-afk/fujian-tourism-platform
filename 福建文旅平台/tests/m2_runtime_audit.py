@@ -1,4 +1,5 @@
 """当前运行版本、真实HTTP权限和数据库不变量复核；报告不保存会话、手机号或密钥。"""
+from current_contract import migrations_match
 import datetime as dt
 import hashlib
 import json
@@ -70,7 +71,7 @@ def run():
         }
         invariant_values = {name: int(sql(statement + ';')) for name, statement in invariants.items()}
         check('全库六项订单和库存不变量均无违例', all(n == 0 for n in invariant_values.values()), invariant_values)
-        check('V1至V6已应用且M2新增五张表齐全', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;') == '6'
+        check('迁移历史与当前源码一致且M2新增五张表齐全', migrations_match(sql)
               and sql("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN ('ticket_product','ticket_inventory','booking_order','order_inventory','order_event');") == '5')
         jar = ROOT / 'backend/target/tourism-0.1.0.jar'
         with zipfile.ZipFile(jar) as archive:

@@ -1,6 +1,7 @@
 <script setup>
+import { ElMessage } from 'element-plus/es/components/message/index'
+import { ElUpload } from './workspaceElements'
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { ElMessage } from 'element-plus'
 import { request } from './api'
 const props = defineProps({ modelValue: { type: String, default: '' }, disabled: Boolean })
 const emit = defineEmits(['update:modelValue', 'uploading'])

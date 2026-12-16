@@ -1,4 +1,7 @@
 <script setup>
+import { ElOption, ElPagination, ElSelect, ElTable, ElTableColumn } from './workspaceElements'
+import { ElDatePicker } from 'element-plus/es/components/date-picker/index'
+import 'element-plus/es/components/date-picker/style/css'
 import { onMounted } from 'vue'
 import { request } from './api'
 import { useOrderQueue } from './useOrderQueue.js'

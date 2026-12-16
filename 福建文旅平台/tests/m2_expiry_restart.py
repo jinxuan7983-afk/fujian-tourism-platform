@@ -1,4 +1,5 @@
 """真实进程重启及@Scheduled验收；全新隔离库、专用数据库账号，最终只清理本脚本创建的对象。"""
+from current_contract import migrations_match
 import base64
 import datetime as dt
 import hashlib
@@ -138,7 +139,7 @@ def run():
                         'DEMO_PAYMENT_ENABLED': 'true', 'MEDIA_CLEANUP_ENABLED': 'false',
                         'ORDER_PHONE_KEY': base64.b64encode(secrets.token_bytes(32)).decode()})
     first = start('before-interruption', False, environment)
-    check('空隔离库由当前JAR实际执行V1至V6迁移', sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;') == '6')
+    check('空隔离库由当前JAR执行全部源码迁移', migrations_match(sql))
     admin = api('POST', '/admin/auth/login', {'username': 'm2_recovery_admin', 'password': ADMINPASS})['token']
     # 页面素材不是本专项的测试对象；这些最小外键夹具仅存在于隔离库。
     sql("""INSERT INTO scenic_category(name,created_at,updated_at) VALUES ('隔离恢复夹具',NOW(),NOW());

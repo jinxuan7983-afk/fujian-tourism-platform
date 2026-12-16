@@ -2,7 +2,11 @@
 import datetime as dt
 import json
 import re
+from current_contract import migrations_match
 from password_smoke import ROOT, sql
+
+M1_TABLES = {'admin_user', 'app_user', 'auth_session', 'file_asset', 'scenic_category', 'resource_tag',
+             'scenic_spot', 'scenic_tag', 'user_behavior', 'operation_log', 'article', 'activity'}
 
 
 def main():
@@ -23,7 +27,7 @@ def main():
         {'name': '十一条原生测试景点创建与两次状态变更均有实际审计', 'pass': counts.get('SPOT_CREATE') == '11' and counts.get('SPOT_STATUS') == '22'},
         {'name': '管理审计均有实际HTTP追踪编号', 'pass': traces == 0},
         {'name': '本轮临时景点已全部下架保留历史', 'pass': hidden == 11},
-        {'name': 'M1十二张业务表及V5迁移已存在', 'pass': len(business) == 12 and migration == '5'}
+        {'name': 'M1十二张业务表齐全且迁移历史与当前源码一致', 'pass': M1_TABLES.issubset(business) and migrations_match(sql)}
     ]
     report = {'time': dt.datetime.now(dt.timezone.utc).isoformat(), 'scope': '只读数据库核验；原生流程管理动作经真实HTTP完成', 'checks': checks,
               'tables': business, 'migration': migration, 'nativeFixtureIds': ids, 'actions': {name: int(value) for name, value in counts.items()},

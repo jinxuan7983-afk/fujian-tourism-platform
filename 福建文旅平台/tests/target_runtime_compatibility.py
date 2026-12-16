@@ -2,6 +2,7 @@
 
 不替换主项目JAR、运行配置、系统PATH或服务；不将回环兼容性当目标性能验收。
 """
+from current_contract import matrix_matches, migrations_match
 import base64
 import datetime as dt
 import hashlib
@@ -106,7 +107,7 @@ def main():
         INSTANCE.start()
         identity = INSTANCE.db.identity()
         check('实际SQL为MySQL8.4独立端口', identity['mysqlVersion'].startswith('8.4.') and identity['dbPort'] not in (3306, 3307), dict(version=identity['mysqlVersion'], port=identity['dbPort']))
-        check('现有JAR在目标组合完成13迁移和27表', INSTANCE.db.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1') == '13' and len(INSTANCE.db.sql('SHOW TABLES').splitlines()) == 27)
+        check('现有JAR在目标组合完成全部源码迁移和27表', migrations_match(INSTANCE.db.sql) and len(INSTANCE.db.sql('SHOW TABLES').splitlines()) == 27)
         runtime_version('原生产JAR')
         fixture = bundle.read_json(INSTANCE.private / 'fixture-private.json'); token = fixture['sessions'][0]['token']
         body = dict(clientRequestId=str(uuid.uuid4()), orderType='TICKET', ticketProductId=fixture['ticketId'], useDate=fixture['date'], quantity=2, contactName='基线合成游客', contactPhone='13800001001', expectedAmountCents=2400)
@@ -148,7 +149,7 @@ def main():
         demo.atomic(ROOT / '验收记录' / ('M6_基线环境_JUnit_' + INSTANCE.run_id + '.json'), dict(runId=INSTANCE.run_id, scope='sanitized actual Surefire XML results; raw logs/properties private', suites=suites, **REPORT['junit']))
         check('Java17完整编译打包及全部后端测试无失败跳过', code == 0 and totals['tests'] >= 253 and not any(totals[k] for k in ['failures', 'errors', 'skipped']) and versions and all(v.startswith('17.') for v in versions), REPORT['junit'])
         matrix = bundle.read_json(reports['m6.contract.report'])
-        check('8.4全107接口矩阵成功', matrix['complete'] and matrix['endpoints'] == 107 and matrix['failedChecks'] == 0)
+        check('8.4当前接口矩阵逐项通过且设计原文摘要一致', matrix_matches(matrix))
         REPORT['matrix'] = dict(file=reports['m6.contract.report'].name, sha256=bundle.sha(reports['m6.contract.report']), requests=sum(len(c.get('requests', [])) for item in matrix['items'] for c in item['checks']))
         built = backend / 'target/tourism-0.1.0.jar'; REPORT['builtJarSha256'] = bundle.sha(built)
         INSTANCE.backend.terminate(); INSTANCE.backend.wait(timeout=25)

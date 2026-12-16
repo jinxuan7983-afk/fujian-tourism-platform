@@ -1,4 +1,5 @@
 """酒店多晚订单真实进程中断、重启和定时释放；复用M2隔离进程辅助函数。"""
+from current_contract import migrations_match
 import base64
 import datetime as dt
 import hashlib
@@ -30,7 +31,7 @@ def run():
                BOOTSTRAP_ADMIN='m3_recovery_admin', BOOTSTRAP_PASSWORD=h.ADMINPASS,
                DEMO_PAYMENT_ENABLED='true', MEDIA_CLEANUP_ENABLED='false', ORDER_PHONE_KEY=base64.b64encode(secrets.token_bytes(32)).decode())
     first = h.start('m3-before-interruption', False, env)
-    h.check('空隔离库由运行JAR真实执行V1至V7迁移', h.sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;') == '7')
+    h.check('空隔离库由运行JAR执行全部源码迁移', migrations_match(h.sql))
     admin = h.api('POST', '/admin/auth/login', dict(username='m3_recovery_admin', password=h.ADMINPASS))['token']
     h.sql("""INSERT INTO file_asset(owner_type,owner_admin_id,purpose,storage_key,original_name,mime_type,size_bytes,sha256,status,created_at,updated_at)
         SELECT 'ADMIN',id,'RESOURCE_IMAGE','m3-isolated.png','fixture.png','image/png',1,REPEAT('0',64),'ACTIVE',NOW(),NOW() FROM admin_user LIMIT 1;
