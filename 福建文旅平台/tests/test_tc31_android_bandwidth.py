@@ -55,6 +55,22 @@ class RunJarReceiptTests(unittest.TestCase):
                 self.assertEqual(report['androidBandwidth']['expectedJarSha256'], digest)
                 self.assertEqual(report['androidBandwidth']['backendPid'], backend.pid)
                 event.assert_called_once_with('androidSharedBandwidthPrepared', **report['androidBandwidth'])
+                self.assertEqual(report['androidBandwidth']['rateBytesPerSecond'], 12000)
+                fixture.prepare(instance, {}, digest, 'launcher', natural_probe=True)
+                self.assertEqual(report['androidBandwidth']['rateBytesPerSecond'], 30000)
+                self.assertEqual(report['androidBandwidth']['responseRateBytesPerSecond'], 15000)
+                self.assertEqual(report['androidBandwidth']['mode'], 'fixed_per_response_with_shared_ceiling')
+
+    def test_probe_observes_only_existing_registrations_in_the_clone(self):
+        source = (fixture.ROOT / 'miniprogram/components/audio-panel/index.js').read_text(encoding='utf-8')
+        clone = fixture.observe_clone_callbacks(source)
+        self.assertEqual(source.count('context.on'), clone.count('context.on'))
+        self.assertIn("tc31Observed('error'); if (active())", clone)
+        self.assertIn("tc31Observed('stop'); pausePlayback()", clone)
+        self.assertNotIn('tc31Observed', source)
+        for changed in (source.replace('context.onError', 'context.unavailable'), source + source):
+            with self.assertRaises(RuntimeError):
+                fixture.observe_clone_callbacks(changed)
 
 
 class SharedBandwidthTests(unittest.TestCase):
@@ -142,6 +158,22 @@ class SharedBandwidthTests(unittest.TestCase):
             budget.rate = 20000
         with self.assertRaises(ValueError):
             budget.handoff(b'x' * 8193, lambda data: None, threading.Event())
+
+    def test_parallel_response_caps_still_use_one_shared_writer_and_keep_real_receipts(self):
+        budget = SharedBandwidth(20000, 'split', chunk_bytes=1000, response_rate=10000)
+        stop = threading.Event()
+        left, right = budget.for_response(), budget.for_response()
+        start = time.monotonic()
+        first = left(b'a' * 1000, lambda data: None, stop)
+        second = right(b'b' * 1000, lambda data: None, stop)
+        self.assertGreaterEqual(second['writeStartedMonotonicNs'] - first['handedMonotonicNs'], 50_000_000)
+        third = right(b'b' * 1000, lambda data: None, stop)
+        self.assertGreaterEqual(third['writeStartedMonotonicNs'] - second['handedMonotonicNs'], 100_000_000)
+        self.assertGreaterEqual(time.monotonic() - start, .15)
+        stop.set()
+        self.assertIsNone(left(b'a' * 1000, self.fail, stop))
+        with self.assertRaises(ValueError):
+            SharedBandwidth(20000, 'bad', response_rate=20001)
 
 
 class UpstreamFixture(BaseHTTPRequestHandler):
@@ -290,6 +322,17 @@ class AndroidStreamHttpTests(unittest.TestCase):
         self.assertEqual(int(headers['Content-Length']), len(self.upstream.media))
         self.assertEqual(self.ended()['bytesSent'], 0)
         self.assertEqual(self.budget.calls, 0)
+
+    def test_capped_response_preserves_bytes_and_keeps_only_coarse_client_hint(self):
+        with mock.patch.object(fixture, 'BUDGET', SharedBandwidth(2000000, 'test', response_rate=1000000)):
+            status, headers, body = self.request('/api/v1/media/asset-1?exp=9999999999',
+                                               headers={'User-Agent': 'Android private-device-name/1.0'})
+        self.assertEqual(status, 200)
+        self.assertEqual(body, self.upstream.media)
+        self.assertEqual(self.ended()['clientHint'], 'android')
+        self.assertNotIn('private-device-name', str(self.events))
+        self.assertEqual(self.ended()['bytesSent'], len(body))
+        self.assertTrue(self.ended()['completeBodyHandedToSocket'])
 
     def test_original_expired_401_body_is_unshaped_and_exact(self):
         status, headers, body = self.request('/api/v1/media/asset-1?exp=1')

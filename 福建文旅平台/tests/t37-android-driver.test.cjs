@@ -7,7 +7,7 @@ function harness(platform = 'android') {
   let storage = { token: 'original-phone-session', profile: { id: '9' } }
   const calls = [], writes = []
   const cfg = { schema: 't37_e2e', backendPort: 18087, dbPort: 43001, stamp: '20261120T181908Z', runId: 'a'.repeat(32) }
-  const runtime = { apiBase: projectTools.API_BASE }
+  const runtime = { apiBase: projectTools.API_BASE, sessionNamespace: 't37-' + cfg.runId }
   const mini = {
     async systemInfo() { calls.push('systemInfo'); return { platform, brand: 'test-brand', model: 'test-model', system: 'test-os', version: 'test-wechat', SDKVersion: 'test-sdk' } },
     async callWxMethod(method, key, value) {
@@ -96,6 +96,13 @@ test('首次连接若不是gateway或指向正式后端则不读取会话', asyn
   h.mini.currentPage = async () => ({ path: projectTools.GATEWAY })
   h.runtime.apiBase = 'http://127.0.0.1:8081/api/v1'
   await assert.rejects(h.driver.beginDevice())
+  assert.equal(h.calls.includes('getStorageSync'), false)
+})
+
+test('API 地址和轮次正确但缺少缓存隔离时不读取手机会话', async () => {
+  const h = harness(); await h.driver.connect()
+  h.runtime.sessionNamespace = ''
+  await assert.rejects(h.driver.beginDevice(), /缓存命名空间/)
   assert.equal(h.calls.includes('getStorageSync'), false)
 })
 

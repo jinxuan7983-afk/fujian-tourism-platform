@@ -2,7 +2,9 @@
 
 Reuses the unchanged 1200-second A/B/C fixture and ordinary 600-second backend
 signatures. Lists and error bodies remain live, unshaped upstream responses.
-Successful media bodies alone share one run-wide token bucket. No stale URLs,
+Successful media bodies alone share one run-wide token bucket. The optional
+natural-expiry probe also caps each response to reproduce simultaneous Android
+downloads; its receipts cannot qualify as the default full run. No stale URLs,
 synthetic 401, deliberate connection cut, native callback or clock replacement.
 The existing desktop runner and its source files are not modified.
 """
@@ -41,12 +43,15 @@ class SharedBandwidth:
     catch-up burst. A failed write may have handed an unknown partial chunk to
     the socket; the handler records that uncertainty separately.
     """
-    def __init__(self, rate, phase, chunk_bytes=CHUNK_BYTES):
+    def __init__(self, rate, phase, chunk_bytes=CHUNK_BYTES, *, response_rate=None):
         if not isinstance(rate, int) or not 1000 <= rate <= 10000000:
             raise ValueError('invalid bandwidth rate')
         if not isinstance(chunk_bytes, int) or not 0 < chunk_bytes <= CHUNK_BYTES:
             raise ValueError('invalid bandwidth burst bound')
+        if response_rate is not None and (not isinstance(response_rate, int) or not 1000 <= response_rate <= rate):
+            raise ValueError('invalid per-response rate')
         self._rate, self.phase, self.capacity = rate, phase, chunk_bytes
+        self.response_rate = response_rate
         self._tokens = float(chunk_bytes)
         self._updated = time.monotonic_ns()
         self._condition = threading.Condition()
@@ -55,6 +60,23 @@ class SharedBandwidth:
     @property
     def rate(self):
         return self._rate
+
+    def for_response(self):
+        if self.response_rate is None:
+            return self.handoff
+        local = SharedBandwidth(self.response_rate, self.phase, self.capacity)
+
+        def handoff(data, write, stop):
+            # A client can queue for the shared budget after earning its local
+            # permit. Only the shared writer knows when the socket accepted it.
+            receipt = None
+            def send(chunk):
+                nonlocal receipt
+                receipt = self.handoff(chunk, write, stop)
+            local.handoff(data, send, stop)
+            return receipt
+
+        return handoff
 
     def handoff(self, data, write, stop):
         if not 0 < len(data) <= self.capacity:
@@ -172,6 +194,10 @@ class AndroidStreamHandler(BASE_HANDLER):
                       rateBytesPerSecond=BUDGET.rate, burstBoundBytes=BUDGET.capacity,
                       injected=False, explicitTransportTruncation=False)
         if case:
+            # Keep only a coarse diagnostic, never the raw client identifier.
+            agent = self.headers.get('User-Agent', '').lower()
+            common['clientHint'] = next((hint for hint in ('wechatdevtools', 'windows', 'android',
+                                              'stagefright', 'okhttp') if hint in agent), 'unknown')
             try:
                 common['expiresAtEpoch'] = int(parse_qs(parsed.query).get('exp', ['0'])[0])
             except (ValueError, TypeError) as error:
@@ -260,9 +286,10 @@ class AndroidStreamHandler(BASE_HANDLER):
                 return
             match = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', metadata['contentRange'] or '')
             range_start = int(match[1]) if match else (0 if status == 200 else None)
+            handoff = BUDGET.for_response()
             for offset in range(0, len(data), CHUNK_BYTES):
                 chunk = data[offset:offset + CHUNK_BYTES]
-                receipt = BUDGET.handoff(chunk, write, runtime.STOP)
+                receipt = handoff(chunk, write, runtime.STOP)
                 if receipt is None:
                     break
                 receipt.update(bodyOffset=offset,
@@ -288,7 +315,7 @@ class AndroidStreamHandler(BASE_HANDLER):
                           uncertainPartialWriteMaxBytes=write_uncertain, errorType=error_type, **common)
 
 
-def prepare(instance, fixture, expected_jar_sha256, launcher_id=None):
+def prepare(instance, fixture, expected_jar_sha256, launcher_id=None, natural_probe=False):
     global BUDGET
     status = bundle.read_json(instance.private / 'status.json')
     bundle.require(status.get('runId') == instance.run_id and status.get('status') == 'ready' and
@@ -299,16 +326,23 @@ def prepare(instance, fixture, expected_jar_sha256, launcher_id=None):
                    '隔离 Demo 运行包与验收目标 SHA-256 不符')
     runtime.REPORT['jarSha256'] = jar_sha256
     result = long.prepare(instance, fixture)
-    rate = math.ceil(runtime.REPORT['media']['bytes'] / 1200 * 1.2)
-    BUDGET = SharedBandwidth(rate, 'ANDROID_SHARED_FIXED_' + instance.run_id)
+    per_second = runtime.REPORT['media']['bytes'] / 1200
+    if natural_probe:
+        response_rate = math.ceil(per_second * 1.5)
+        BUDGET = SharedBandwidth(response_rate * 2, 'ANDROID_RESPONSE_CAPPED_' + instance.run_id,
+                                 response_rate=response_rate)
+        profile = dict(responseRateBytesPerSecond=response_rate, responseRateFormula='ceil(encodedBytes/1200*1.5)',
+                       rateFormula='2*responseRateBytesPerSecond', mode='fixed_per_response_with_shared_ceiling')
+    else:
+        BUDGET = SharedBandwidth(math.ceil(per_second * 1.2), 'ANDROID_SHARED_FIXED_' + instance.run_id)
+        profile = dict(rateFormula='ceil(encodedBytes/1200*1.2)', mode='fixed_per_run_shared_token_bucket')
     runtime.REPORT.update(sourceFiles=SOURCES,
         androidEntrypointSha256=SOURCES[Path(__file__).relative_to(ROOT).as_posix()],
         longFixtureScope='Android explicit shared-bandwidth test; live unchanged backend signatures and media; not an automatic acceptance claim',
         androidBandwidth=dict(phase=BUDGET.phase, runnerPid=os.getpid(), launcherId=launcher_id,
             backendPid=status['backendPid'], jarSha256=jar_sha256, expectedJarSha256=expected_jar_sha256,
-            rateBytesPerSecond=rate,
-            burstBoundBytes=CHUNK_BYTES, rateFormula='ceil(encodedBytes/1200*1.2)',
-            mode='fixed_per_run_shared_token_bucket', clock='monotonic_ns',
+            rateBytesPerSecond=BUDGET.rate,
+            burstBoundBytes=CHUNK_BYTES, **profile, clock='monotonic_ns',
             listsAndErrorsShaped=False, nativeCallbacksModified=False,
             signaturesModified=False, explicitTransportTruncation=False,
             legacyAudioBytesPerSecondControlIgnored=True))
@@ -316,9 +350,44 @@ def prepare(instance, fixture, expected_jar_sha256, launcher_id=None):
     return result
 
 
+def observe_clone_callbacks(source):
+    """Log existing callback invocations only in the separate Android test copy.
+
+    A second registration can replace the app's own onError on some runtimes.
+    Refuse a changed source layout rather than silently lose a measurement.
+    """
+    hooks = {
+        '      let nativePlaying = false': '''      const tc31Observed = (type) => {
+        const app = getApp().globalData, record = app.__tc31Android
+        if (!record || record.runId !== app.verificationRunId || record.component !== this || record.context !== context) return
+        record.eventCounts[type] = (record.eventCounts[type] || 0) + 1
+        if (record.events.length < 256) record.events.push({ type, at: Date.now() })
+        const cleanup = app.__tc31AndroidCleanup
+        if (type === 'stop' && cleanup && cleanup.observer === record) cleanup.stops += 1
+      }
+      let nativePlaying = false''',
+    }
+    for event in ('Play', 'Seeked', 'Ended', 'Error'):
+        marker = 'context.on' + event + '(() => {'
+        hooks[marker] = marker + " tc31Observed('" + event.lower() + "');"
+    for event in ('Stop', 'Pause'):
+        marker = 'context.on' + event
+        hooks[marker + '(pausePlayback)'] = marker + "(() => { tc31Observed('" + event.lower() + "'); pausePlayback() })"
+    for marker, replacement in hooks.items():
+        bundle.require(source.count(marker) == 1, '播放器观测插入点不唯一')
+        source = source.replace(marker, replacement, 1)
+    return source
+
+
 def clone(*args):
     value = long.clone(*args)
     if args[2] == 'TC31':
+        if BUDGET.response_rate is not None:
+            component = Path(value['path']) / 'components/audio-panel/index.js'
+            source = component.read_text(encoding='utf-8')
+            component.write_text(observe_clone_callbacks(source), encoding='utf-8')
+            runtime.REPORT['androidBandwidth']['appTelemetryComponentSha256'] = bundle.sha(component)
+            runtime.REPORT['androidBandwidth']['appTelemetry'] = 'record existing callbacks in isolated clone only'
         page = Path(value['path']) / 'pages/verification-audio/index.wxml'
         page.write_text('<view style="padding:32rpx"><view>TC31 Android共享带宽隔离验收</view>'
             '<view>同批真实20分钟A/B/C音轨；仅测试网络限速，原签名及播放器保持。</view>'
@@ -327,11 +396,11 @@ def clone(*args):
     return value
 
 
-def main(launcher_id=None, expected_jar_sha256=None):
+def main(launcher_id=None, expected_jar_sha256=None, natural_probe=False):
     jar_sha256 = bundle.sha(BACKEND_JAR)
     expected_jar_sha256 = expected_jar_sha256 or jar_sha256
     bundle.require(jar_sha256 == expected_jar_sha256, '本机运行包与验收目标 SHA-256 不符')
-    runtime.prepare_long = lambda instance, fixture: prepare(instance, fixture, expected_jar_sha256, launcher_id)
+    runtime.prepare_long = lambda instance, fixture: prepare(instance, fixture, expected_jar_sha256, launcher_id, natural_probe)
     runtime.clone = clone
     runtime.Handler, runtime.ThreadingHTTPServer = AndroidStreamHandler, DrainingServer
     runtime.main()
@@ -354,6 +423,7 @@ def main(launcher_id=None, expected_jar_sha256=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--launcher-id')
+    parser.add_argument('--natural-expiry-probe', action='store_true')
     parser.add_argument('--expected-jar-sha256', type=str.lower)
     args = parser.parse_args()
     if args.launcher_id is not None and not re.fullmatch(r'[0-9a-f]{32}', args.launcher_id):
@@ -361,7 +431,7 @@ if __name__ == '__main__':
     if args.expected_jar_sha256 is not None and not re.fullmatch(r'[0-9a-f]{64}', args.expected_jar_sha256):
         parser.error('Invalid expected JAR SHA-256')
     try:
-        main(args.launcher_id, args.expected_jar_sha256)
+        main(args.launcher_id, args.expected_jar_sha256, args.natural_expiry_probe)
     except Exception as error:
         print('TC31 Android共享带宽隔离失败：' +
               (str(error) if isinstance(error, RuntimeError) else type(error).__name__), file=sys.stderr)

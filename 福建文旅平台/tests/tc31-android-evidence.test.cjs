@@ -36,6 +36,77 @@ function oldPrefix() {
   return [request, chunk('prefix', 0, 81), ended('prefix')]
 }
 
+test('分流自然到期专项与常规整轮的带宽、观测条件不能互换', () => {
+  const common = { burstBoundBytes: 8192, signaturesModified: false, nativeCallbacksModified: false, explicitTransportTruncation: false }
+  const normal = { ...common, mode: 'fixed_per_run_shared_token_bucket', phase: 'ANDROID_SHARED_FIXED_run', rateBytesPerSecond: 15377 }
+  const probe = { ...common, mode: 'fixed_per_response_with_shared_ceiling', phase: 'ANDROID_RESPONSE_CAPPED_run',
+    responseRateBytesPerSecond: 19221, rateBytesPerSecond: 38442, appTelemetryComponentSha256: 'a'.repeat(64) }
+  const matches = (profile, isolate) => context.bandwidthMatches(profile, 15376246, 'run', isolate)
+  assert.equal(matches(normal, false), true)
+  assert.equal(matches(probe, true), true)
+  assert.equal(matches(probe, false), false)
+  assert.equal(matches(normal, true), false)
+  for (const invalid of [{ responseRateBytesPerSecond: 19222 }, { rateBytesPerSecond: 38441 },
+    { appTelemetryComponentSha256: null }, { signaturesModified: true }, { explicitTransportTruncation: true }]) {
+    assert.equal(matches({ ...probe, ...invalid }, true), false)
+  }
+})
+
+test('真实拖动模式下206结束仍需检查起播及换链后的并行200', () => {
+  const full = id => ({ ...response(id), case: 'B' })
+  const end = (id, status = 200) => ({ ...ended(id), case: 'B', downstreamStatus: status, errorType: 'ConnectionAbortedError' })
+  const trace = network(full('initial'), { ...response('range', 100, 50000, 1000), case: 'B' },
+    full('refreshed'), end('range', 206))
+  assert.equal(context.mediaDrainState(trace).passed, false)
+  trace.events.push(end('initial'))
+  const withPending = context.mediaDrainState(trace)
+  assert.equal(withPending.passed, false)
+  assert.deepEqual(Array.from(withPending.rows.filter(r => !r.terminal), r => r.requestId), ['refreshed'])
+  for (const invalid of [{ stopRequested: true }, { stopTruncated: true }, { errorType: 'TimeoutError' },
+    { downstreamStatus: null }, { errorType: null, completeBodyHandedToSocket: false }]) {
+    assert.equal(context.mediaDrainState(network(...trace.events, { ...end('refreshed'), ...invalid })).passed, false)
+  }
+  trace.events.push(end('refreshed'))
+  const closed = context.mediaDrainState(trace)
+  assert.equal(closed.passed, true)
+  assert.equal(context.quietDrain(closed, context.mediaDrainState(trace)), true)
+  for (const extra of [[full('retry'), end('retry')], [chunk('initial', 0, 100)], [
+    { kind: 'androidStreamMediaRequestStarted', case: 'C', requestId: 'new', method: 'HEAD' }]]) {
+    assert.equal(context.quietDrain(closed, context.mediaDrainState(network(...trace.events, ...extra))), false)
+  }
+})
+
+test('离页45秒合用同一截止时间，超时保留未排空记录', async () => {
+  const report = {}
+  const ctx = vm.createContext({ report, performance: { now: () => 47001 }, trace() { throw Error('No time left') },
+    sleep() {}, save() {}, sdkTimeout: 30000 })
+  vm.runInContext(source.slice(source.indexOf('async function until('), source.indexOf('const mediaAll')), ctx)
+  vm.runInContext(source.slice(source.indexOf('async function verifyReleaseDrain('), source.indexOf('function bandwidthMatches(')), ctx)
+  const initial = { rows: [{ requestId: 'pending', terminal: false }], passed: false }
+  await assert.rejects(ctx.verifyReleaseDrain(2000, initial), /超时/)
+  assert.equal(report.httpDrain.passed, false)
+  assert.equal(report.httpDrain.observedMs, 45001)
+  assert.equal(report.httpDrain.final.rows[0].requestId, 'pending')
+})
+
+test('临时超时只补读一次原生进度，断连、硬截止不重试', async () => {
+  const timeout = () => Error('timeout waiting for automator response')
+  let count = 0, retries = 0
+  const sample = await context.readAudioSample(async () => {
+    if (++count === 1) throw timeout()
+    return 23
+  }, () => retries++)
+  assert.equal(sample, 23)
+  assert.equal(count, 2)
+  assert.equal(retries, 1)
+  for (const [error, attempts] of [[timeout(), 2], [Error('Remote debug connection lost'), 1],
+    [Object.assign(timeout(), { code: 'TC31_SDK_DEADLINE' }), 1]]) {
+    count = 0
+    await assert.rejects(context.readAudioSample(async () => { count++; throw error }, () => {}), e => e === error)
+    assert.equal(count, attempts)
+  }
+})
+
 test('用真机采样时间判断连续播放并拒绝暂停、停滞或跳播', () => {
   const sample = (at, currentTime, eventCounts = { play: 1 }, paused = false) =>
     ({ at, native: { currentTime, paused }, eventCounts })

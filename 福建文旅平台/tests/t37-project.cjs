@@ -49,6 +49,8 @@ function validIdentity(identity) {
   return identity && validNonce(identity.runId) && validNonce(identity.attemptId)
 }
 
+const namespace = identity => 't37-' + identity.runId
+
 function prepareProject({ root, project, identity, projectName }) {
   if (!validIdentity(identity)) throw Error('T37 轮次或尝试编号无效')
   if (typeof projectName !== 'string' || !projectName.trim()) throw Error('T37 副本项目名称无效')
@@ -68,7 +70,7 @@ function prepareProject({ root, project, identity, projectName }) {
   const appData = /\bglobalData\s*:\s*\{/g
   const usesDeployment = deploymentApi.test(app) && deploymentImport.test(app)
   if ((!directApi.test(app) && !usesDeployment) || Array.from(app.matchAll(localApi)).length !== 1 ||
-      Array.from(app.matchAll(appData)).length !== 1 || /\bt37Verification\b/.test(app)) {
+      Array.from(app.matchAll(appData)).length !== 1 || /\b(t37Verification|sessionNamespace)\b/.test(app)) {
     throw Error('无法唯一确认小程序源码里的本机 API 配置')
   }
   if (usesDeployment) regularFile(path.join(source, 'utils', 'deployment.js'))
@@ -99,7 +101,10 @@ function prepareProject({ root, project, identity, projectName }) {
   }
 
   const marker = { runId: identity.runId, attemptId: identity.attemptId }
-  const isolatedApp = app.replace(localApi, (_, quote) => quote + API_BASE + quote)
+  // local 的 createRuntime 会返回空命名空间。必须在展开之后设置本轮缓存范围。
+  const isolatedApp = app.replace(usesDeployment ? deploymentApi : directApi, config =>
+    config.replace(localApi, (_, quote) => quote + API_BASE + quote) +
+      ',\n    sessionNamespace: ' + JSON.stringify(namespace(identity)))
     .replace(appData, match => match + '\n    t37Verification: ' + JSON.stringify(marker) + ',')
   fs.writeFileSync(path.join(destination, 'app.js'), isolatedApp)
   if (usesDeployment) {
@@ -124,13 +129,14 @@ async function verifyRuntime(mini, identity) {
   if (!validIdentity(identity)) throw Error('T37 轮次或尝试编号无效')
   const actual = await mini.evaluate(() => {
     const data = getApp().globalData
-    return { apiBase: data.apiBase, t37Verification: data.t37Verification }
+    return { apiBase: data.apiBase, t37Verification: data.t37Verification, sessionNamespace: data.sessionNamespace }
   })
   if (actual?.apiBase !== API_BASE) throw Error('实际 API 地址不是本轮隔离后端')
   const marker = actual.t37Verification
   if (marker?.runId !== identity.runId || marker.attemptId !== identity.attemptId) {
     throw Error('实际小程序不是本轮准备的 T37 副本')
   }
+  if (actual.sessionNamespace !== namespace(identity)) throw Error('T37 本轮缓存命名空间不匹配')
   return actual
 }
 

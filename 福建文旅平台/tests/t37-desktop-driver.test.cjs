@@ -13,13 +13,13 @@ function harness({ storage = { token: 'original-desktop-token', profile: { id: '
     sessions: [{ token: 'synthetic-desktop-token', profile: { id: '41' } }]
   }
   const state = {
-    apiBase: projectSupport.API_BASE, pagePath: projectSupport.GATEWAY, receipt: cfg
+    apiBase: projectSupport.API_BASE, pagePath: projectSupport.GATEWAY, receipt: cfg, sessionNamespace: 't37-' + cfg.runId
   }
   let stored = storage
   const mini = {
     async evaluate() {
       calls.push('evaluate')
-      return { apiBase: state.apiBase, t37Verification: state.identity }
+      return { apiBase: state.apiBase, t37Verification: state.identity, sessionNamespace: state.sessionNamespace }
     },
     async systemInfo() {
       calls.push('systemInfo')
@@ -82,6 +82,7 @@ function harness({ storage = { token: 'original-desktop-token', profile: { id: '
 for (const [change, expected] of [
   [h => { h.state.apiBase = 'http://127.0.0.1:8081/api/v1' }, /不是本轮隔离后端/],
   [h => { h.state.identity.attemptId = '0'.repeat(32) }, /不是本轮准备/],
+  [h => { h.state.sessionNamespace = 't37-' + '0'.repeat(32) }, /缓存命名空间/],
   [h => { h.state.pagePath = 'pages/index/index' }, /无请求连接页/],
   [h => { h.state.receipt = { ...h.cfg, runId: 'f'.repeat(32) } }, /轮次已改变/]
 ]) {

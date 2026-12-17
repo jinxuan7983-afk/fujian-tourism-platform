@@ -60,10 +60,14 @@ function Check([string]$Name, [scriptblock]$Action) {
 }
 
 function Write-Receipt([int]$RunnerPid=$PID, [string]$Owner=$launcherId, [switch]$NotReady, [switch]$Finished,
-                       [string]$JarSha256=$script:jarSha256, [string]$PreparedSha256=$JarSha256) {
+                       [string]$JarSha256=$script:jarSha256, [string]$PreparedSha256=$JarSha256, [switch]$NaturalExpiryProbe) {
     @{ runId=$runId; directory=$runDirectory.FullName } | ConvertTo-Json | Set-Content -LiteralPath $activeFile
     $bandwidth = @{ runnerPid=$RunnerPid; launcherId=$Owner; phase="ANDROID_SHARED_FIXED_$runId"; mode='fixed_per_run_shared_token_bucket';
         backendPid=123; jarSha256=$JarSha256; expectedJarSha256=$script:jarSha256 }
+    if ($NaturalExpiryProbe) {
+        $bandwidth.phase = "ANDROID_RESPONSE_CAPPED_$runId"
+        $bandwidth.mode = 'fixed_per_response_with_shared_ceiling'
+    }
     $prepared = $bandwidth.Clone()
     $prepared.kind = 'androidSharedBandwidthPrepared'
     $prepared.jarSha256 = $PreparedSha256
@@ -143,6 +147,14 @@ Check '启动回执必须匹配当前进程和命令专用标识' {
     Write-Receipt
     $owned = Read-Receipt
     Expect ($owned.Id -ceq $runId -and $owned.Directory -eq $runDirectory.FullName) 'Expected this runner'
+}
+Check '分流专项与常规整轮拒绝彼此的就绪回执' {
+    Write-Receipt -NaturalExpiryProbe
+    Expect ($null -eq (Read-Receipt)) 'Normal mode must not accept natural-only report'
+    $request = @{LocalRoot=$local.FullName; RunnerPid=$PID; LauncherId=$launcherId; NaturalExpiryProbe=$true}
+    Expect ((Get-OwnedTC31AndroidRun @request).Id -ceq $runId) 'Natural-only run missing'
+    Write-Receipt
+    Expect ($null -eq (Get-OwnedTC31AndroidRun @request)) 'Normal full-run report accepted as natural-only'
 }
 Check '拒绝未就绪、已停止、损坏和目录被改写的回执' {
     Write-Receipt -NotReady
@@ -235,6 +247,9 @@ Check '真机驱动正常退出，保留本轮私有日志' {
     Set-Content -LiteralPath $script -Value "console.log(JSON.stringify(process.argv.slice(2)))"
     Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 -StartupProbe
     Expect ((Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw).Trim() -eq '["--startup-probe"]') 'Startup flag missing from native driver'
+    Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 -NaturalExpiryProbe -ManualQr
+    Expect ((Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw).Trim() -eq '["--natural-expiry-probe","--manual-qr"]') 'Natural probe arguments missing'
+    Expect-Failure { Invoke-OwnedTC31AndroidDriver -StartupProbe -NaturalExpiryProbe } '须分开'
     $hostExe = (Get-Process -Id $PID).Path
     Invoke-OwnedTC31AndroidDriver -Node $node -ProjectRoot $project.FullName -LogDirectory $local.FullName -TimeoutMilliseconds 10000 -Adb $hostExe -TransportId '21'
     $arguments = Get-Content -LiteralPath (Join-Path $local 'driver.log') -Raw | ConvertFrom-Json

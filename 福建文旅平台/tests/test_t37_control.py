@@ -200,7 +200,7 @@ class T37ControlTest(unittest.TestCase):
             result = runner.prepare_route_fixture(origin, hidden, template, 'isolated-admin')
             self.assertTrue(runner.REPORT['checks'][0]['passed'])
         self.assertEqual(result, {'originSpotId': '10', 'destinationSpotId': '12'})
-        upload.assert_called_once_with(self.local / 'm4-covers/xihu.png', 'RESOURCE_IMAGE', 'isolated-admin')
+        upload.assert_called_once_with(self.root / 'data/demo_catalog/landscape.png', 'RESOURCE_IMAGE', 'isolated-admin')
         self.assertEqual(template['coverAssetId'], 'origin-cover')
         self.assertEqual(api.call_args_list[0].args[2]['coverAssetId'], 'destination-cover')
         self.assertEqual(api.call_args_list[1], mock.call('/admin/spots/12/status', 'PATCH',

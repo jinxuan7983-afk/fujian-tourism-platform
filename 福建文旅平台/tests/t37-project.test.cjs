@@ -8,6 +8,7 @@ const { createRequire } = require('node:module')
 const { API_BASE, GATEWAY, loadRuntime, prepareProject, verifyRuntime } = require('./t37-project.cjs')
 
 const identity = { runId: 'a'.repeat(32), attemptId: 'b'.repeat(32) }
+const sessionNamespace = 't37-' + identity.runId
 const defaultBase = 'http://127.0.0.1:8081/api/v1'
 const localApp = `App({ globalData: { apiBase: '${defaultBase}', mapTargetId: '' } })\n`
 
@@ -49,7 +50,7 @@ function runtimeData(project) {
 test('新 T37 副本固定指向 18087 并标识轮次，最先进入无请求连接页', t => {
   const f = fixture(t)
   assert.equal(f.prepare(), f.project)
-  assert.deepEqual(runtimeData(f.project), { apiBase: API_BASE, t37Verification: identity, mapTargetId: '' })
+  assert.deepEqual(runtimeData(f.project), { apiBase: API_BASE, t37Verification: identity, sessionNamespace, mapTargetId: '' })
   const manifest = JSON.parse(fs.readFileSync(path.join(f.project, 'app.json'), 'utf8'))
   assert.deepEqual(manifest.pages, [GATEWAY, 'pages/index/index'])
   assert.equal(fs.readFileSync(path.join(f.project, GATEWAY + '.js'), 'utf8'), 'Page({})\n')
@@ -69,11 +70,37 @@ App({ globalData: { ...createRuntime(deployment, '${defaultBase}'), mapTargetId:
   const config = path.join(f.source, 'utils/deployment.js')
   const original = 'module.exports = { mode: "cloud", apiBase: "https://example.invalid/api/v1" }\n'
   fs.writeFileSync(config, original)
-  fs.writeFileSync(path.join(f.source, 'utils/runtime-config.js'),
-    'exports.createRuntime = (config, fallback) => ({ mode: config.mode, apiBase: config.apiBase || fallback })\n')
+  fs.copyFileSync(path.join(__dirname, '../miniprogram/utils/runtime-config.js'), path.join(f.source, 'utils/runtime-config.js'))
   f.prepare()
-  assert.deepEqual(runtimeData(f.project), { apiBase: API_BASE, mode: 'local', t37Verification: identity, mapTargetId: '' })
+  assert.deepEqual(runtimeData(f.project), { apiBase: API_BASE, deploymentMode: 'local', t37Verification: identity, sessionNamespace, mapTargetId: '' })
   assert.equal(fs.readFileSync(config, 'utf8'), original)
+})
+
+test('同端口同游客编号的新轮次不读取旧草稿、常用地点或已读状态，同轮重连仍能恢复', t => {
+  const drafts = require('../miniprogram/utils/note-draft')
+  const places = require('../miniprogram/utils/map-places')
+  const inbox = require('../miniprogram/utils/inbox')
+  const f = fixture(t)
+  const first = runtimeData(f.prepare())
+  const retry = runtimeData(f.prepare({ project: path.join(f.local, 'retry'),
+    identity: { ...identity, attemptId: 'e'.repeat(32) } }))
+  const next = runtimeData(f.prepare({ project: path.join(f.local, 'next'),
+    identity: { ...identity, runId: 'd'.repeat(32) } }))
+  const data = new Map()
+  const storage = { getStorageSync: key => data.get(key), setStorageSync: (key, value) => data.set(key, value) }
+  const draft = runtime => drafts.open(storage, drafts.scope(runtime, '1'), '')
+  const key = runtime => places.storageKey(runtime, { profile: { id: '1' } })
+  draft(first).write({ version: 0, title: '上一轮', content: '', scenicId: '', imageAssetIds: [] })
+  places.write(storage, key(first), { favorites: [{ id: '1', name: '上一轮' }], history: [] })
+  assert.equal(inbox.mark(storage, first, '1', ['NOTE-1-1']), true)
+  for (const runtime of [next, { apiBase: API_BASE }]) {
+    assert.equal(draft(runtime).current, null)
+    assert.deepEqual(places.read(storage, key(runtime)).favorites, [])
+    assert.equal(inbox.readIds(storage, runtime, '1').size, 0)
+  }
+  assert.equal(draft(retry).current.title, '上一轮')
+  assert.equal(places.read(storage, key(retry)).favorites[0].name, '上一轮')
+  assert.equal(inbox.readIds(storage, retry, '1').has('NOTE-1-1'), true)
 })
 
 test('拒绝把验收副本放到 .local 之外或经目录链接复制，并拒绝不明确 API', t => {
@@ -84,6 +111,8 @@ test('拒绝把验收副本放到 .local 之外或经目录链接复制，并拒
 
   const original = path.join(f.source, 'app.js')
   fs.writeFileSync(original, localApp + `// '${defaultBase}'\n`)
+  assert.throws(() => f.prepare(), /无法唯一确认/)
+  fs.writeFileSync(original, localApp.replace("mapTargetId: ''", "sessionNamespace: ''"))
   assert.throws(() => f.prepare(), /无法唯一确认/)
   assert.ok(!fs.existsSync(f.project))
   fs.writeFileSync(original, localApp)
@@ -109,8 +138,8 @@ test('隔离配置必须绑定合法轮次与端口，解析错误不会暴露�
   assert.throws(() => loadRuntime(f.root), { message: '无法读取 T37 本轮隔离配置' })
 })
 
-test('SDK 只读取实际 API 与副本标识，拒绝主项目、旧轮次或同轮其他尝试', async () => {
-  let actual = { apiBase: API_BASE, t37Verification: identity }
+test('SDK 核对实际 API、缓存范围与副本标识，拒绝主项目、旧轮次或同轮其他尝试', async () => {
+  let actual = { apiBase: API_BASE, t37Verification: identity, sessionNamespace }
   const mini = {
     async evaluate(fn) {
       return JSON.parse(JSON.stringify(vm.runInNewContext(`(${fn})()`, {

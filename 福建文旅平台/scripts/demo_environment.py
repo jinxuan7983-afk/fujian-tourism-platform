@@ -14,6 +14,7 @@ import json
 import msvcrt
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import socket
@@ -267,12 +268,20 @@ class Demo:
         api('/admin/auth/logout', 'POST', token=admin)
         return dict(spotId=spot['id'], hiddenSpotId=hidden['id'], ticketId=ticket['id'], hotelId=hotel['id'], roomId=room['id'], articleId=article['id'], activityId=activity['id'], pendingNoteId=pending['id'], date=day.isoformat(), checkOut=(day+dt.timedelta(days=2)).isoformat(), sessions=sessions, storageKey='tourism-demo-session-' + self.run_id, catalog=portfolio)
 
-    def clone_clients(self, fixture):
+    def clone_miniprogram(self, fixture):
         mini = self.private / 'miniprogram'
         shutil.copytree(ROOT / 'miniprogram', mini, ignore=shutil.ignore_patterns('project.private.config.json'))
         app = mini / 'app.js'; app_source = app.read_text(encoding='utf-8')
-        bundle.require(app_source.count('127.0.0.1:8081') == 1, '小程序API源配置发生变化，拒绝演示克隆')
-        app.write_text(app_source.replace('127.0.0.1:8081', '127.0.0.1:' + str(API_PORT)), encoding='utf-8')
+        runtime = re.compile(r"""\.\.\.\s*createRuntime\s*\(\s*deployment\s*,\s*(['"])http://127\.0\.0\.1:8081/api/v1\1\s*\)""")
+        bundle.require(app_source.count('127.0.0.1:8081') == 1 and len(runtime.findall(app_source)) == 1
+                       and 'sessionNamespace' not in app_source, '小程序API源配置发生变化，拒绝演示克隆')
+        # 演示始终使用副本 app.js 的回环地址，TC16/TC31 会再改为各自的独立代理端口。
+        (mini / 'utils/deployment.js').write_text(
+            "module.exports = { mode: 'local', apiBase: '', sessionNamespace: '' }\n", encoding='utf-8')
+        namespace = 'demo-' + hashlib.sha256(self.run_id.encode()).hexdigest()[:32]
+        isolated = runtime.sub(lambda m: m[0].replace('127.0.0.1:8081', '127.0.0.1:' + str(API_PORT))
+                               + ',\n    sessionNamespace: ' + json.dumps(namespace), app_source)
+        app.write_text(isolated, encoding='utf-8')
         session = mini / 'utils/session.js'; session_source = session.read_text(encoding='utf-8')
         bundle.require(session_source.count('fujian-tourism-user-session') == 1, '小程序会话源配置发生变化，拒绝演示克隆')
         session.write_text(session_source.replace('fujian-tourism-user-session', fixture['storageKey']), encoding='utf-8')
@@ -353,6 +362,10 @@ Page({
   cancel() { flow.cancel() }
 })
 ''', encoding='utf-8')
+        return mini
+
+    def clone_clients(self, fixture):
+        mini = self.clone_miniprogram(fixture)
         admin = self.private / 'admin'
         shutil.copytree(ROOT / 'admin', admin, ignore=shutil.ignore_patterns('node_modules', 'dist'))
         # Only this explicit dependency junction is allowed; data/media paths are plain.

@@ -2,6 +2,8 @@
 param(
     [switch]$CheckDevice,
     [switch]$StartupProbe,
+    [switch]$NaturalExpiryProbe,
+    [switch]$ManualQr,
     [string]$TrustedProject,
     [string]$AndroidSerial = '',
     [string]$Adb = 'D:/Program Files/微信web开发者工具/resources/app.asar.unpacked/bin/adb-win/adb.exe',
@@ -72,7 +74,8 @@ function Get-TC31TrustedProject {
 }
 
 function Get-OwnedTC31AndroidRun {
-    param([string]$LocalRoot, [int]$RunnerPid, [string]$LauncherId, [string]$RunId = '', [switch]$Finished)
+    param([string]$LocalRoot, [int]$RunnerPid, [string]$LauncherId, [string]$RunId = '', [switch]$Finished,
+        [switch]$NaturalExpiryProbe)
     try {
         if ($LauncherId -cnotmatch '^[0-9a-f]{32}$' -or !(Test-TC31NoReparsePoint -Path $LocalRoot)) { return }
         $active = $null
@@ -88,11 +91,13 @@ function Get-OwnedTC31AndroidRun {
         $networkFile = Join-Path $directory 'network.json'
         if (!(Test-TC31NoReparsePoint -Path $directory) -or !(Test-TC31NoReparsePoint -Path $networkFile)) { return }
         $network = Get-Content -Raw -LiteralPath $networkFile -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+        $phase = if ($NaturalExpiryProbe) { 'ANDROID_RESPONSE_CAPPED_' } else { 'ANDROID_SHARED_FIXED_' }
+        $mode = if ($NaturalExpiryProbe) { 'fixed_per_response_with_shared_ceiling' } else { 'fixed_per_run_shared_token_bucket' }
         if ($network.runId -cne $RunId -or [bool]$network.finishedAt -ne [bool]$Finished -or
             $network.androidBandwidth.runnerPid -ne $RunnerPid -or
             $network.androidBandwidth.launcherId -cne $LauncherId -or
-            $network.androidBandwidth.phase -cne ('ANDROID_SHARED_FIXED_' + $RunId) -or
-            $network.androidBandwidth.mode -cne 'fixed_per_run_shared_token_bucket' -or
+            $network.androidBandwidth.phase -cne ($phase + $RunId) -or
+            $network.androidBandwidth.mode -cne $mode -or
             !($network.events | Where-Object kind -eq 'ready' | Select-Object -First 1)) { return }
         [pscustomobject]@{ Id = $RunId; Directory = $directory; Network = $network }
     } catch {
@@ -125,12 +130,13 @@ function Assert-TC31LoopbackPortFree {
 }
 
 function Wait-TC31AndroidProxy {
-    param([string]$LocalRoot, [Diagnostics.Process]$Runner, [string]$LauncherId, [string]$ExpectedJarSha256)
+    param([string]$LocalRoot, [Diagnostics.Process]$Runner, [string]$LauncherId, [string]$ExpectedJarSha256,
+        [switch]$NaturalExpiryProbe)
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $healthError = ''
     while ($clock.Elapsed.TotalSeconds -lt 180) {
         if ($Runner.HasExited) { throw "隔离服务在启动时退出，退出码 $($Runner.ExitCode)。" }
-        $run = Get-OwnedTC31AndroidRun -LocalRoot $LocalRoot -RunnerPid $Runner.Id -LauncherId $LauncherId
+        $run = Get-OwnedTC31AndroidRun -LocalRoot $LocalRoot -RunnerPid $Runner.Id -LauncherId $LauncherId -NaturalExpiryProbe:$NaturalExpiryProbe
         if ($run) {
             $listeners = @(Get-NetTCPConnection -LocalPort 18098 -State Listen -ErrorAction SilentlyContinue)
             if ($listeners.Count -ne 1 -or $listeners[0].LocalAddress -ne '127.0.0.1' -or $listeners[0].OwningProcess -ne $Runner.Id) {
@@ -153,13 +159,14 @@ function Wait-TC31AndroidProxy {
 }
 
 function Stop-OwnedTC31AndroidRunner {
-    param([string]$LocalRoot, [Diagnostics.Process]$Runner, [string]$LauncherId, [string]$RunId)
+    param([string]$LocalRoot, [Diagnostics.Process]$Runner, [string]$LauncherId, [string]$RunId,
+        [switch]$NaturalExpiryProbe)
     if ($Runner.HasExited) {
         throw "独立运行器提前退出，退出码 $($Runner.ExitCode)。"
     }
     $stopError = ''
     try {
-        $run = Get-OwnedTC31AndroidRun -LocalRoot $LocalRoot -RunnerPid $Runner.Id -LauncherId $LauncherId -RunId $RunId
+        $run = Get-OwnedTC31AndroidRun -LocalRoot $LocalRoot -RunnerPid $Runner.Id -LauncherId $LauncherId -RunId $RunId -NaturalExpiryProbe:$NaturalExpiryProbe
         if ($run) {
             $stop = Join-Path $run.Directory 'STOP'
             if (!(Test-Path -LiteralPath $stop)) { [IO.File]::Open($stop, [IO.FileMode]::CreateNew).Dispose() }
@@ -182,11 +189,15 @@ function Stop-OwnedTC31AndroidRunner {
 
 function Invoke-OwnedTC31AndroidDriver {
     param([string]$Node, [string]$ProjectRoot, [string]$LogDirectory, [switch]$StartupProbe,
+        [switch]$NaturalExpiryProbe, [switch]$ManualQr,
         [string]$Adb, [string]$TransportId,
         [ValidateRange(1, 1800000)][int]$TimeoutMilliseconds = 1800000)
 
     $driverArguments = @('tests/tc31_android_ui.cjs')
+    if ($StartupProbe -and $NaturalExpiryProbe) { throw '起播对照和自然到期专项须分开执行。' }
     if ($StartupProbe) { $driverArguments += '--startup-probe' }
+    if ($NaturalExpiryProbe) { $driverArguments += '--natural-expiry-probe' }
+    if ($ManualQr) { $driverArguments += '--manual-qr' }
     if ($Adb -and $TransportId -match '^[1-9][0-9]*$') {
         $adbPath = (Get-Command $Adb -CommandType Application -ErrorAction Stop).Source
         $driverArguments += @('--adb', ('"{0}"' -f $adbPath), '--transport-id', $TransportId)
@@ -225,6 +236,7 @@ $connection = $null
 $jarStream = $null
 $exitCode = 0
 try {
+    if ($StartupProbe -and $NaturalExpiryProbe) { throw '起播对照和自然到期专项须分开执行。' }
     $device = Select-TC31PhysicalDevice -Adb $Adb -Serial $AndroidSerial
     if ($CheckDevice) {
         Write-Host '已找到授权的 Android 设备，等待启动 TC31 隔离环境。'
@@ -262,8 +274,9 @@ try {
     Write-Host "启动 TC31 隔离环境，运行日志位于 $logDirectory"
     $runtimeArguments = @('-X','utf8','tests/tc31_android_runtime.py','--launcher-id',$launcherId,
         '--expected-jar-sha256',$ExpectedJarSha256)
+    if ($NaturalExpiryProbe) { $runtimeArguments += '--natural-expiry-probe' }
     $runner = Start-Process -FilePath $Python -ArgumentList $runtimeArguments -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDirectory 'runtime.log') -RedirectStandardError (Join-Path $logDirectory 'runtime.err.log')
-    $run = Wait-TC31AndroidProxy -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -ExpectedJarSha256 $ExpectedJarSha256
+    $run = Wait-TC31AndroidProxy -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -ExpectedJarSha256 $ExpectedJarSha256 -NaturalExpiryProbe:$NaturalExpiryProbe
 
     $prepare = @('-X','utf8',(Join-Path $PSScriptRoot 'tc31_prepare_gui.py'),'--run-id',$run.Id,'--trusted-project',$TrustedProject,'--cli-root',$CliRoot,'--ide-port',"$IdePort")
     if ($AutoPortCompat) { $prepare += '--auto-port-compat' }
@@ -275,7 +288,8 @@ try {
     $connection = Connect-AndroidDebugBackend @sameDevice -Port 18098 -TrackOwnership
     $null = Select-TC31PhysicalDevice @sameDevice
     Write-Host '请保持 USB 连接，并在手机上进入微信开发者工具的真机调试会话。'
-    Invoke-OwnedTC31AndroidDriver -Node $Node -ProjectRoot $projectRoot -LogDirectory $logDirectory -StartupProbe:$StartupProbe -Adb $Adb -TransportId $device.TransportId
+    Invoke-OwnedTC31AndroidDriver -Node $Node -ProjectRoot $projectRoot -LogDirectory $logDirectory -StartupProbe:$StartupProbe -Adb $Adb -TransportId $device.TransportId `
+        -NaturalExpiryProbe:$NaturalExpiryProbe -ManualQr:$ManualQr
     $null = Select-TC31PhysicalDevice @sameDevice
 } catch {
     Write-Host "TC31 启动或验收失败。$($_.Exception.Message)" -ForegroundColor Red
@@ -289,9 +303,9 @@ try {
     }
     try {
         if ($runner) {
-            Stop-OwnedTC31AndroidRunner -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -RunId $run.Id
+            Stop-OwnedTC31AndroidRunner -LocalRoot $localRoot -Runner $runner -LauncherId $launcherId -RunId $run.Id -NaturalExpiryProbe:$NaturalExpiryProbe
             if ($run) {
-                $finished = Get-OwnedTC31AndroidRun -LocalRoot $localRoot -RunnerPid $runner.Id -LauncherId $launcherId -RunId $run.Id -Finished
+                $finished = Get-OwnedTC31AndroidRun -LocalRoot $localRoot -RunnerPid $runner.Id -LauncherId $launcherId -RunId $run.Id -Finished -NaturalExpiryProbe:$NaturalExpiryProbe
                 Assert-TC31AndroidJarReceipt -Run $finished -ExpectedJarSha256 $ExpectedJarSha256
             }
         }

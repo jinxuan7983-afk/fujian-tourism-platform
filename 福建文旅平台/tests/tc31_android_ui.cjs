@@ -6,6 +6,9 @@ const { atomicJson } = require('./evidence-file.cjs')
 const { mediaRequests, probeAndroidStartup } = require('./tc31_android_startup.cjs')
 const { createAudioMonitor, bindPlayingTrack, confirmAudioRelease } = require('./tc31_android_audio_service.cjs')
 const startupProbe = process.argv.includes('--startup-probe')
+const naturalProbe = process.argv.includes('--natural-expiry-probe')
+const manualQr = process.argv.includes('--manual-qr')
+if (naturalProbe && startupProbe) throw Error('起播对照和自然到期专项须分开执行')
 function argument(name) {
   const index = process.argv.indexOf(name)
   return index < 0 ? undefined : process.argv[index + 1]
@@ -17,12 +20,13 @@ const active = JSON.parse(fs.readFileSync(path.join(root, '.local/resilience-act
 if (!/^\d{8}T\d{6}\+0800-[a-z0-9]{8}$/.test(active.runId)) throw Error('Invalid isolated run id')
 const cfg = JSON.parse(fs.readFileSync(path.join(active.directory, 'runtime-private.json'), 'utf8'))
 if (cfg.runId !== active.runId || cfg.projects.TC31.port !== 18098) throw Error('Isolated configuration mismatch')
-const reportName = startupProbe ? 'Android起播请求对照' : 'Android长音频'
+const reportName = startupProbe ? 'Android起播请求对照' : naturalProbe ? 'Android长音频自然到期复测' : 'Android长音频'
 const output = path.join(root, '验收记录', `M6_TC31_${reportName}_${cfg.runId}.json`)
 const networkFile = path.join(cfg.privateDirectory, 'network.json')
 const report = { runId: cfg.runId, at: new Date().toISOString(), complete: false,
-  strictRangeScenarioPassed: false, backgroundAccepted: false, visualEvidenceComplete: false,
+  strictRangeScenarioPassed: false, backgroundAccepted: false, visualEvidenceComplete: false, naturalProbe,
   scope: startupProbe ? 'Physical Android startup comparison on isolated, separately signed tracks; no expiry, Range recovery or background acceptance'
+    : naturalProbe ? 'Physical Android, natural expiry and release only, no A preflight. Per-response 1.5x, combined 3x, 600s signatures, isolated callback telemetry and synthetic session.'
     : 'Physical Android, explicit shared-bandwidth test: requested-offset bytes and same-context near-19-minute native progress; no precise time-to-AAC-frame attribution; original 600s signatures, synthetic fixture session only; no background or real WeChat-login acceptance',
   driverSha256: sha(fs.readFileSync(__filename)), checks: [], samples: [], screenshots: [], screenshotFailures: [] }
 let mini, page, component, verified = false, owned = false, currentCase, fixtureFingerprint, configuredCases
@@ -152,6 +156,66 @@ async function drainedEvidence(target, milliseconds = 45000) {
     return !!prior && prior.requests.every(request => requestEnd(network, request))
   }, milliseconds)
 }
+function mediaDrainState(network) {
+  const requests = mediaAll(network)
+  const ends = new Map(), bytes = new Map()
+  let batches = 0
+  for (const event of network.events) {
+    if (event.kind === 'androidStreamResponseEnded') ends.set(event.requestId, event)
+    if (event.kind === 'androidStreamSocketHandoffs') {
+      batches++
+      bytes.set(event.requestId, event.bodyBytesHandedToSocket)
+    }
+  }
+  const rows = requests.map(r => {
+    const end = ends.get(r.requestId)
+    const clientClosed = ['ConnectionAbortedError', 'ConnectionResetError', 'BrokenPipeError'].includes(end?.errorType)
+    const clean = !!end && !end.stopRequested && !end.stopTruncated && !r.injected && !r.explicitTransportTruncation
+      && Number.isInteger(r.upstreamStatus) && end.downstreamStatus === r.upstreamStatus
+      && (clientClosed || (!end.errorType && end.completeBodyHandedToSocket === true))
+    return { requestId: r.requestId, case: r.case, method: r.method, clientHint: r.clientHint,
+      status: r.upstreamStatus, rangeStart: rangeStart(r.range), sent: end?.bytesSent ?? bytes.get(r.requestId) ?? 0,
+      terminal: !!end, clean, error: end?.errorType, serviceStopped: !!(end?.stopRequested || end?.stopTruncated) }
+  })
+  return { rows, batches, passed: rows.length > 0 && rows.every(r => r.clean) }
+}
+function quietDrain(before, after) {
+  return before.passed && after.passed && before.batches === after.batches
+    && JSON.stringify(before.rows) === JSON.stringify(after.rows)
+}
+// One 45s budget measured from leave, including the time acquiring release
+// evidence. Check every stream, including full GETs opened after re-signing.
+async function verifyReleaseDrain(started, initial) {
+  const limitMs = 45000
+  let snapshot = initial, network
+  try {
+    network = await until(trace, n => {
+      snapshot = mediaDrainState(n)
+      return snapshot.rows.length > 0 && snapshot.rows.every(r => r.terminal)
+    }, limitMs - (performance.now() - started))
+  } finally {
+    report.httpDrain = { limitMs, observedMs: Math.ceil(performance.now() - started), initial, final: snapshot,
+      passed: false }
+    save()
+  }
+  check('离页45秒内全部音频请求正常结束且未靠停服截断', snapshot.passed && report.httpDrain.observedMs <= limitMs, snapshot)
+  await sleep(2500)
+  network = await trace()
+  const later = mediaDrainState(network)
+  report.httpDrain.passed = quietDrain(snapshot, later)
+  check('排空后2.5秒没有新增媒体请求或发送', report.httpDrain.passed, later)
+  return network
+}
+function bandwidthMatches(profile, bytes, id, probe) {
+  if (!profile || profile.burstBoundBytes !== 8192 || profile.signaturesModified !== false
+    || profile.nativeCallbacksModified !== false || profile.explicitTransportTruncation !== false) return false
+  if (!probe) return profile.mode === 'fixed_per_run_shared_token_bucket' && profile.phase === 'ANDROID_SHARED_FIXED_' + id
+    && profile.rateBytesPerSecond === Math.ceil(bytes / 1200 * 1.2)
+  const rate = Math.ceil(bytes / 1200 * 1.5)
+  return profile.mode === 'fixed_per_response_with_shared_ceiling' && profile.phase === 'ANDROID_RESPONSE_CAPPED_' + id
+    && profile.rateBytesPerSecond === 2 * rate && profile.responseRateBytesPerSecond === rate
+    && /^[a-f0-9]{64}$/.test(profile.appTelemetryComponentSha256 || '')
+}
 // A/B share encoded bytes. Seek A beyond B so forward read-ahead on A's
 // tail is less likely to cover B's target. Actual byte receipts decide this.
 const seekPercent = { A: 98, B: 95 }
@@ -180,8 +244,22 @@ function naturalCadence(start, previous, current) {
       && audioInterval <= sampleInterval + 2 && audioInterval >= Math.max(0, sampleInterval * .65 - 2)
       && !eventChanged }
 }
+// Only repeat a read-only snapshot when the SDK reports a transient timeout.
+// Keep the original 30s deadline, device timestamps and event counters. A
+// disconnect or an outstanding action must never trigger another play/seek.
+async function readAudioSample(read, onRetry) {
+  const started = performance.now()
+  try {
+    return await sdk(read(), 'native audio sample')
+  } catch (error) {
+    const remaining = sdkTimeout - (performance.now() - started)
+    if (error?.message !== 'timeout waiting for automator response' || error.code === sdkDeadlineCode || remaining <= 0) throw error
+    onRetry()
+    return deadline(read(), remaining, 'native audio resample')
+  }
+}
 async function sample() {
-  const value = await sdk(mini.evaluate(() => {
+  const value = await readAudioSample(() => mini.evaluate(() => {
     const m = getApp().globalData.__tc31Android
     if (!m) return null
     const c = m.component, x = m.context, native = {}
@@ -193,7 +271,10 @@ async function sample() {
       native, position: c._position, displayed: c.data.currentTime, playing: c.data.playing,
       recovered: c._recovered, recovering: c.data.recovering, notice: c.data.notice,
       events: m.events.slice(), eventCounts: { ...m.eventCounts } }
-  }), 'native audio sample')
+  }), () => {
+    report.readTimeouts = (report.readTimeouts || 0) + 1
+    save()
+  })
   if (value) { report.samples.push(value); save() }
   return value
 }
@@ -208,13 +289,14 @@ async function observe(purpose, audioId) {
     const c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio')
     return !!c?._context && String(c.data.currentId) === id
   }, String(audioId)), Boolean)
-  check('只附加被动原生观察器 ' + purpose, await sdk(mini.evaluate(({ purpose, audioId, runId }) => {
+  check((naturalProbe ? '记录隔离副本已有回调 ' : '只附加被动原生观察器 ') + purpose, await sdk(mini.evaluate(({ purpose, audioId, runId, cloneTelemetry }) => {
     const g = getApp().globalData, c = getCurrentPages().slice(-1)[0].selectComponent('#tc31-audio'), x = c._context
     const o = g.__tc31AndroidOwnership
     if (!x || String(c.data.currentId) !== audioId || g.verificationRunId !== runId || !o || o.runId !== runId || o.case !== purpose || o.owner !== c) return false
     o.context = x; o.observerBound = true
     const m = { runId, ownership: o, component: c, context: x, case: purpose, events: [], eventCounts: {}, lastTime: 0 }
     getApp().globalData.__tc31Android = m
+    if (cloneTelemetry) return true
     const event = (type, extra = {}) => {
       m.eventCounts[type] = (m.eventCounts[type] || 0) + 1
       if (m.events.length < 256) m.events.push({ type, at: Date.now(), ...extra })
@@ -225,7 +307,7 @@ async function observe(purpose, audioId) {
     x.onError(error => event('error', { errCode: error.errCode }))
     x.onTimeUpdate(() => { if (Date.now() - m.lastTime >= 10000) { m.lastTime = Date.now(); event('time', { currentTime: x.currentTime }) } })
     return true
-  }, { purpose, audioId: String(audioId), runId: cfg.runId }), 'attach native audio observer'))
+  }, { purpose, audioId: String(audioId), runId: cfg.runId, cloneTelemetry: naturalProbe }), 'attach native audio observer'))
   currentCase = purpose
 }
 async function shot(label) {
@@ -310,9 +392,9 @@ function cleanupEvidence(sample, systemRelease) {
     && sample.hadContext && (callbackRelease || systemRelease)), callbackRelease: Boolean(callbackRelease), systemRelease }
 }
 async function leaveOwned({ failureCleanup = false } = {}) {
-  const args = { runId: cfg.runId, purpose: currentCase, failureCleanup }
+  const args = { runId: cfg.runId, purpose: currentCase, failureCleanup, cloneTelemetry: naturalProbe }
   const read = () => mini.evaluate(readCleanupState, args)
-  let playingTrack
+  let playingTrack, ctxDrain
   const current = await sdk(mini.currentPage(), 'get cleanup page')
   if (current.path === 'pages/index/index') {
     const stored = await sdk(read(), 'read cleanup snapshot')
@@ -337,7 +419,7 @@ async function leaveOwned({ failureCleanup = false } = {}) {
       const m = { runId: input.runId, case: input.purpose, ownership: o, owner, context: o.context,
         observer: o.observerBound ? observer : null, unobservedFailureCleanup: !o.observerBound, stops: 0 }
       g.__tc31AndroidCleanup = m
-      if (m.context) m.context.onStop(() => { m.stops += 1 })
+      if (m.context && !input.cloneTelemetry) m.context.onStop(() => { m.stops += 1 })
       return true
     }, args), 'capture cleanup ownership')
     if (!captured && failureCleanup) { report.failureCleanup = { acceptanceEvidence: false, reason: 'Current page/owner/context did not match; no blind navigation performed' }; save(); return false }
@@ -345,6 +427,10 @@ async function leaveOwned({ failureCleanup = false } = {}) {
     const leave = await sdk(current.$('#leave-audio'), 'find audio exit control')
     if (!failureCleanup && readAudioSnapshot && audioBeforePlay.get(currentCase)) {
       playingTrack = bindPlayingTrack(audioBeforePlay.get(currentCase), await readAudioSnapshot().catch(() => null))
+    }
+    if (!failureCleanup && currentCase === 'B') {
+      const initial = mediaDrainState(await trace())
+      ctxDrain = { initial, started: performance.now() }
     }
     await sdk(leave.tap(), 'leave audio page')
     await until(() => mini.currentPage(), p => p?.path === 'pages/index/index')
@@ -367,18 +453,15 @@ async function leaveOwned({ failureCleanup = false } = {}) {
   const evidence = cleanupEvidence(later, systemRelease ?? null)
   report.cleanupSamples = report.cleanupSamples || []; report.cleanupSamples.push({ ...later, ...evidence })
   check('同case同context真实离页停止并释放引用 ' + currentCase, evidence.accepted, { ...later, ...evidence })
-  return true
+  return ctxDrain || true
 }
 async function main() {
   fs.writeFileSync(output, JSON.stringify(report, null, 2), { flag: 'wx' }); owned = true
   const n0 = await trace(), cases = n0.longCases; configuredCases = cases
   check('读取前明确隔离会话键与非空合成凭据', cfg.projects.TC31.storageKey === `tourism-demo-session-${cfg.runId}-TC31`
     && typeof cfg.fixture?.sessions?.[0]?.token === 'string' && cfg.fixture.sessions[0].token.length > 0)
-  check('独立Android共享带宽网络场景明确', n0.runId === cfg.runId && n0.androidBandwidth?.mode === 'fixed_per_run_shared_token_bucket'
-    && n0.androidBandwidth.burstBoundBytes === 8192 && n0.androidBandwidth.signaturesModified === false
-    && n0.androidBandwidth.nativeCallbacksModified === false && n0.androidBandwidth.explicitTransportTruncation === false
-    && n0.androidBandwidth.phase === 'ANDROID_SHARED_FIXED_' + cfg.runId
-    && n0.androidBandwidth.rateBytesPerSecond === Math.ceil(n0.media.bytes / 1200 * 1.2)
+  check('独立Android带宽场景与启动参数匹配', n0.runId === cfg.runId
+    && bandwidthMatches(n0.androidBandwidth, n0.media.bytes, cfg.runId, naturalProbe)
     && ['A', 'B', 'C'].every(k => cases[k]?.durationSeconds === 1200 && cases[k].fileBytes === n0.media.bytes))
   console.log(JSON.stringify({ phase: 'connecting-official-sdk', runId: cfg.runId, at: new Date().toISOString() }))
   mini = await sdk(automator.connect({ wsEndpoint: 'ws://127.0.0.1:19449' }), 'connect official SDK')
@@ -391,7 +474,9 @@ async function main() {
     if (String(info.platform).toLowerCase() !== 'android') {
       connectionPhase = 'waiting-physical-android'
       console.log(JSON.stringify({ phase: connectionPhase, runId: cfg.runId, waitingSince, at: new Date().toISOString() }))
-      try { await deadline(mini.remote(true), 120000, 'remote Android connection') }
+      if (manualQr) {
+        await until(() => mini.systemInfo().catch(() => null), system => system?.platform === 'android', 330000)
+      } else try { await deadline(mini.remote(true), 120000, 'remote Android connection') }
       catch (error) {
         // The SDK can time out while the original invitation is still open.
         // Wait on that connection before deciding the invitation failed.
@@ -409,6 +494,11 @@ async function main() {
   check('实际Android平台API和编译运行号三门槛', String(info.platform).toLowerCase() === 'android'
     && actual.apiBase === 'http://127.0.0.1:18098/api/v1' && actual.runId === cfg.runId)
   verified = true
+  if (naturalProbe) {
+    report.keepScreenRequested = true
+    const kept = await sdk(mini.callWxMethod('setKeepScreenOn', { keepScreenOn: true }), 'enable temporary keep-awake')
+    check('本轮临时保持小程序亮屏', !kept?.errMsg || kept.errMsg === 'setKeepScreenOn:ok')
+  }
   report.device = Object.fromEntries(['platform', 'brand', 'model', 'system', 'version', 'SDKVersion'].map(k => [k, info[k]]))
   report.bandwidth = n0.androidBandwidth; save()
   const gate = await sdk(mini.reLaunch('/pages/demo/index'), 'open fixture identity page')
@@ -434,6 +524,14 @@ async function main() {
     report.complete = true
     return
   }
+  if (naturalProbe) {
+    check('专项起播前无任何媒体请求', mediaAll(await trace()).length === 0)
+  } else {
+    await validRangePreflight(cases)
+  }
+  await naturalExpiry(cases)
+}
+async function validRangePreflight(cases) {
   const a = await mount('A', cases), initialA = await play('A', cases), aPlayWall = Date.now()
   const aTarget = Math.round(cases.A.durationSeconds * seekPercent.A / 100)
   await sleep(25000); const laterA = healthy(await sample(), 'A'), aNetwork = await trace()
@@ -473,9 +571,11 @@ async function main() {
     && requestEnd(afterQuiet, farA)?.downstreamStatus === 206 && deliveredOffset(afterQuiet, farA, rangeStart(farA.range))
     && afterQuiet.events.filter(e => e.kind === 'androidStreamSocketHandoffs' && e.case === 'A').length === handoffCountA, closedA)
   report.streamingPreflightPassed = true
-
+}
+async function naturalExpiry(cases) {
   check('B自然轮尚无媒体请求，包括HEAD', mediaAll(await trace(), 'B').length === 0)
   const b = await mount('B', cases), started = await play('B', cases)
+  if (naturalProbe) await shot('正常播放')
   const bTarget = Math.round(cases.B.durationSeconds * seekPercent.B / 100)
   const firstB = await until(async () => firstMediaGet(await trace(), 'B'), Boolean)
   check('B首次请求逐字对应本次实时原描述符', firstB.signedPathSha256 === b.descriptor.signedPathSha256
@@ -545,15 +645,16 @@ async function main() {
     && (later.eventCounts.seeked || 0) <= 32, { freshRequest: fresh, first: restored.native, second: later.native, eventCounts: later.eventCounts })
   await shot('自然过期Range恢复目标')
   check('媒体401未清理本轮业务会话', fixtureFingerprint === fingerprint(await sdk(mini.callWxMethod('getStorageSync', cfg.projects.TC31.storageKey), 'read isolated session after recovery')))
-  await leaveOwned()
-  await until(trace, n => !!requestEnd(n, fresh), 45000)
-  const bDrained = await drainedEvidence(old), finalBProof = uncachedOffsetProof(bDrained, old)
+  const drain = await leaveOwned()
+  check('本轮B离页计时证据完整', Number.isFinite(drain.started) && !!drain.initial)
+  const bDrained = await verifyReleaseDrain(drain.started, drain.initial)
+  const finalBProof = uncachedOffsetProof(bDrained, old)
   check('离页排空后全ABC前序写入仍未覆盖B目标偏移', finalBProof.passed, finalBProof)
   check('B原始首次GET确已下发音频字节', requestEnd(bDrained, firstB)?.downstreamStatus === firstB.upstreamStatus
     && bDrained.events.some(e => e.kind === 'androidStreamSocketHandoffs' && e.requestId === firstB.requestId && e.handoffs.some(h => h.bytes > 0)))
   check('恢复206终态确认目标字节实际交付', requestEnd(bDrained, fresh)?.downstreamStatus === 206
     && deliveredOffset(bDrained, fresh, rangeStart(old.range)))
-  report.strictRangeScenarioPassed = true
+  report.strictRangeScenarioPassed = !naturalProbe && report.streamingPreflightPassed === true
   await shot('离页已停止')
   report.complete = true
 }
@@ -570,13 +671,24 @@ main().catch(error => { report.failure = safeError(error) }).finally(async () =>
         }
       }
     } catch (error) { report.finalizationFailure = safeError(error); report.complete = false; report.strictRangeScenarioPassed = false }
-    finally { try { await sdk(mini.disconnect(), 'disconnect SDK'); report.sdkDisconnected = true } catch (error) { report.disconnectFailure = safeError(error); report.complete = false; report.strictRangeScenarioPassed = false } }
+    finally {
+      if (verified && report.keepScreenRequested) {
+        try {
+          const released = await sdk(mini.callWxMethod('setKeepScreenOn', { keepScreenOn: false }), 'release temporary keep-awake')
+          if (released?.errMsg && released.errMsg !== 'setKeepScreenOn:ok') throw Error('释放常亮失败')
+          report.keepScreenOnReleased = true
+        } catch (error) { report.keepScreenOnReleaseFailure = safeError(error); report.complete = false }
+      }
+      try { await sdk(mini.disconnect(), 'disconnect SDK'); report.sdkDisconnected = true } catch (error) { report.disconnectFailure = safeError(error); report.complete = false; report.strictRangeScenarioPassed = false }
+    }
   }
+  report.naturalExpiryProbePassed = report.naturalProbe === true && report.complete && report.httpDrain?.passed === true
   report.visualEvidenceComplete = report.screenshots.length === 4 && report.screenshotFailures.length === 0
   report.finishedAt = new Date().toISOString()
   const summary = JSON.stringify({ complete: report.complete, strictRangeScenarioPassed: report.strictRangeScenarioPassed,
-    backgroundAccepted: false, report: path.basename(output), failure: (report.failure || report.finalizationFailure || report.disconnectFailure)?.message })
-  const timedOut = [report.failure, report.finalizationFailure, report.disconnectFailure].some(error => error?.code === sdkDeadlineCode)
+    naturalExpiryProbePassed: report.naturalExpiryProbePassed, backgroundAccepted: false, report: path.basename(output),
+    failure: (report.failure || report.finalizationFailure || report.keepScreenOnReleaseFailure || report.disconnectFailure)?.message })
+  const timedOut = [report.failure, report.finalizationFailure, report.disconnectFailure, report.keepScreenOnReleaseFailure].some(error => error?.code === sdkDeadlineCode)
   if (timedOut) {
     try { save(); fs.writeSync(1, summary + '\n') }
     finally { process.exit(1) } // A pending handshake can own a live socket with no mini handle.
